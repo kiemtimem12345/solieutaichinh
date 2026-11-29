@@ -39,3 +39,35 @@ assert c["revised_vnd"]-c["original_vnd"]==13652756081
 assert abs(q["roa"]-q["net_profit"]*400/q["average_total_assets"])<Decimal("0.000000001")
 assert abs(q["roe"]-q["net_profit"]*400/q["average_equity"])<Decimal("0.000000001")
 print("DPG Q2 official correction, source reconciliation and quarterly cash bridge passed")
+
+h=q["source_validation"]["reviewed_h1"]["values_vnd_except_eps"]
+assert h["total_assets"]==7311948843959
+assert h["total_assets"]==h["total_liabilities"]+h["equity"]
+assert h["net_profit_ytd"]==204518615479
+assert h["net_profit_ytd"]==h["net_profit_attributable_ytd"]+h["net_profit_non_controlling_interests_ytd"]
+assert h["operating_cash_flow_ytd"]==-1082148730972
+assert h["investing_cash_flow_ytd"]==-12555095004
+assert h["financing_cash_flow_ytd"]==975173098482
+assert h["cash_ending"]==897034831285
+assert h["net_cash_change_ytd"]==sum(h[k+"_ytd"] for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))
+assert h["cash_ending"]==h["cash_beginning"]+h["net_cash_change_ytd"]+h["foreign_exchange_effect_ytd"]
+assert h["cash_ending"]-v("cash_ending")==-2000000000
+q=next(x for x in rows if x["period"]=="2025-Q3")
+expected_q3={"total_assets":7209578182530,"total_liabilities":4404605815813,"equity":2804972366717,"inventory":2127583877771,"fixed_assets":2095745610551,"revenue":1176004267697,"cost_of_goods_sold":1040826777919,"gross_profit":135177489778,"pretax_profit":98690379149,"net_profit":83312533914,"net_profit_attributable":72090013395,"net_profit_non_controlling_interests":11222520519,"operating_cash_flow":-45661790586,"investing_cash_flow":-315913448677,"financing_cash_flow":69951716286,"net_cash_change":-291623522977,"capital_expenditure":-272683280243,"dividends_paid":-46176204000,"foreign_exchange_effect":0,"cash_beginning":897034831285,"cash_ending":605411308308}
+for k,x in expected_q3.items(): assert v(k)==x,(k,v(k),x)
+assert q["eps"]==705
+assert v("total_assets")==v("total_liabilities")+v("equity")
+assert v("gross_profit")==v("revenue")-v("cost_of_goods_sold")
+assert v("net_profit")==v("net_profit_attributable")+v("net_profit_non_controlling_interests")
+assert v("net_cash_change")==sum(v(k) for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))
+assert v("cash_ending")==v("cash_beginning")+v("net_cash_change")+v("foreign_exchange_effect")
+assert v("cash_beginning")==h["cash_ending"]
+assert v("cash_beginning_reported_ytd")==h["cash_beginning"]
+assert v("cash_ending")==v("cash_and_equivalents")
+for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","net_cash_change","capital_expenditure","dividends_paid","foreign_exchange_effect"):
+    assert v(k+"_ytd")==v(k)+h[k+"_ytd"]
+for k in ("pretax_profit","net_profit","net_profit_attributable"):
+    assert v(k+"_ytd")-h[k+"_ytd"]-v(k)==-4
+assert abs(q["roa"]-q["net_profit"]*400/q["average_total_assets"])<Decimal("0.000000001")
+assert abs(q["roe"]-q["net_profit"]*400/q["average_equity"])<Decimal("0.000000001")
+print("DPG Q3 signed source, reviewed H1 bridge and preserved four-VND differences passed")
