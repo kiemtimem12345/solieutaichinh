@@ -1925,23 +1925,23 @@
     {
       "symbol": "DPG",
       "period": "2026-Q2",
-      "total_assets": 9718968,
-      "total_liabilities": 6043938,
-      "equity": 3675030,
-      "pretax_profit": 149613,
-      "net_profit": 130813,
-      "net_profit_attributable": null,
-      "revenue": 1858765,
-      "roa": 5.4,
-      "roe": 14.34,
+      "total_assets": 9718967.637937,
+      "total_liabilities": 6043938.170428,
+      "equity": 3675029.467509,
+      "pretax_profit": 149613.499998,
+      "net_profit": 130812.992423,
+      "net_profit_attributable": 110901.741572,
+      "revenue": 1858760.986589,
+      "roa": 5.471636201419096,
+      "roe": 14.350037089200967,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/DPG_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
       "source_index_url": "https://finance.vietstock.vn/DPG/tai-tai-lieu.htm?doctype=1",
-      "report_type": "BCTC hợp nhất DPG 2026-Q2 (phát hiện tự động qua VietstockFinance; chờ trích xuất)",
-      "source_pages": "Bảng cân đối trang 7–9; KQKD trang 10.",
-      "quarter_profit_basis": "Chỉ lưu số liệu khi cột phát sinh riêng của quý được trích xuất và cân đối hợp lệ.",
-      "verification_status": "auto_extracted_pending_visual_review",
+      "report_type": "BCTC hợp nhất DPG Q2/2026 ký 29/07/2026",
+      "source_pages": "PDF 5–13, trang in 2–10",
+      "quarter_profit_basis": "Cột riêng quý II/2026",
+      "verification_status": "partial_source_verified_quarter_cashflow_pending",
       "source_validation": {
         "reviewed_at": "2026-10-23T15:46:40+00:00",
         "single_source_policy": "Chỉ danh mục VietstockFinance và tệp do danh mục đó liên kết.",
@@ -1949,11 +1949,154 @@
         "source_document_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/DPG_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
         "listing_title": "Báo cáo tài chính Hợp nhất quý 2 năm 2026  | BCTC Hợp nhất quý 2 năm 2026  | https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY 2/DPG_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
         "document_id": "555718",
-        "manually_visual_reviewed": false,
-        "extraction_deferred_for_short_batch": true,
+        "manually_visual_reviewed": true,
+        "extraction_deferred_for_short_batch": false,
         "last_extraction_attempt_at": "2026-10-24T09:20:00Z",
         "rounding_adjustment_million_vnd": 1,
-        "note": "Đã rà soát văn bản trích xuất trang 10 để sửa doanh thu; chưa xác nhận trực quan toàn bộ bản PDF."
+        "note": "Source read directly; H1 reviewed and independent WiData pending.",
+        "source_bytes_sha256": "cebeec54de24c812b1a7c4d0425283623c9a7276c358043623fd3a4db6d7a943",
+        "artifact_id": 15315380355,
+        "printed_pages": "2–10",
+        "exact_checks_vnd": {
+          "current": 0,
+          "noncurrent": 0,
+          "assets": 0,
+          "balance": 0,
+          "debt": 0,
+          "equity": 0,
+          "fixed": 0,
+          "gross": 0,
+          "op": 0,
+          "other": 0,
+          "pbt": 0,
+          "tax": 0,
+          "pat": 0,
+          "cfo_pre": 0,
+          "cfo": 0,
+          "cfi": 0,
+          "cff": 0,
+          "net_ytd": 0,
+          "cash_ytd": 0,
+          "cashB01": 0,
+          "revenue_bridge": 0,
+          "pretax_profit_bridge": 0,
+          "net_profit_bridge": 0,
+          "net_profit_attributable_bridge": 0,
+          "net_profit_non_controlling_interests_bridge": 0
+        },
+        "previous_automated_values": {
+          "cash_and_equivalents": 815345,
+          "short_term_investments": 390406,
+          "short_term_receivables": 1173763,
+          "inventory": 2316048,
+          "fixed_assets": 185,
+          "total_assets": 9718968,
+          "total_liabilities": 6043938,
+          "equity": 3675030,
+          "retained_earnings": 1254007,
+          "revenue": 1858765,
+          "cost_of_goods_sold": 13223,
+          "gross_profit": 196079,
+          "financial_income": 19911,
+          "financial_expense": 38158,
+          "interest_expense": 35654,
+          "selling_expense": 4,
+          "admin_expense": 17843,
+          "operating_profit": 1,
+          "pretax_profit": 149613,
+          "income_tax": 18800,
+          "net_profit": 130813,
+          "foreign_exchange_effect_ytd": 15345,
+          "cash_beginning_reported_ytd": 34166,
+          "foreign_exchange_effect": 15345,
+          "cash_beginning": 34166
+        },
+        "previous_rejected_values": {
+          "operating_cash_flow": {
+            "value": -106865,
+            "reason": "cash-flow components do not reconcile to reported net cash change"
+          },
+          "investing_cash_flow": {
+            "value": 848680,
+            "reason": "cash-flow components do not reconcile to reported net cash change"
+          },
+          "financing_cash_flow": {
+            "value": 922065,
+            "reason": "cash-flow components do not reconcile to reported net cash change"
+          },
+          "net_cash_change": {
+            "value": -37072,
+            "reason": "cash-flow components do not reconcile to reported net cash change"
+          },
+          "capital_expenditure": {
+            "value": 505925,
+            "reason": "cash-flow components do not reconcile to reported net cash change"
+          },
+          "operating_cash_flow_ytd": {
+            "value": 0,
+            "reason": "cash-flow components do not reconcile to reported net cash change"
+          },
+          "investing_cash_flow_ytd": {
+            "value": 296,
+            "reason": "cash-flow components do not reconcile to reported net cash change"
+          },
+          "financing_cash_flow_ytd": {
+            "value": 1577282,
+            "reason": "cash-flow components do not reconcile to reported net cash change"
+          },
+          "net_cash_change_ytd": {
+            "value": 838,
+            "reason": "cash-flow components do not reconcile to reported net cash change"
+          },
+          "capital_expenditure_ytd": {
+            "value": 865,
+            "reason": "cash-flow components do not reconcile to reported net cash change"
+          },
+          "dividends_paid_ytd": {
+            "value": 463,
+            "reason": "cash-flow components do not reconcile to reported net cash change"
+          },
+          "cash_beginning": {
+            "value": 34166,
+            "reason": "cash-flow components do not reconcile to reported net cash change"
+          },
+          "current_assets": {
+            "value": 407329,
+            "reason": "asset subtotals do not reconcile"
+          },
+          "non_current_assets": {
+            "value": 175914,
+            "reason": "asset subtotals do not reconcile"
+          },
+          "current_liabilities": {
+            "value": 616,
+            "reason": "liability subtotals do not reconcile"
+          },
+          "long_term_liabilities": {
+            "value": 3494820,
+            "reason": "liability subtotals do not reconcile"
+          }
+        },
+        "quarter_cashflow_status": "pending_comparable_basis_and_reviewed_h1",
+        "candidate_mixed_opening_bridge_vnd": {
+          "operating_cash_flow": 217110003347,
+          "investing_cash_flow": -724823264236,
+          "financing_cash_flow": 573892374947,
+          "capital_expenditure": -682339245891,
+          "dividends_paid": 0,
+          "net_cash_change": 66179114058,
+          "foreign_exchange_effect": 0,
+          "opening_cash_q1": 834166280417,
+          "closing_cash": 815345394475,
+          "opening_basis_adjustment": -85000000000
+        },
+        "opening_cash_h1_vnd": 711256459555,
+        "opening_cash_q1_vnd": 796256459555,
+        "reviewed_h1_source_url": "https://www.datphuong.com.vn/storage/bctc/2026/bctc-hop-nhat-6t-dau-nam-2026-n.pdf",
+        "opening_cash_note": "Q2 opening cash 85bn below audited/Q1 opening; cause not yet verified. Do not assign to CFO/CFI/CFF.",
+        "cashflow_line24_note": "Code24 printed negative -401103800000 VND; CFI total exactly reconciles. Retain original sign.",
+        "comparative_q2_2025_eps": 705,
+        "comparative_q2_2025_pat_vnd": 104252365520
       },
       "published_at": "2026-07-31",
       "source_archive_file": "reports/raw/DPG/auto-dpg-20261021/cebeec54de24c812.pdf",
@@ -1968,9 +2111,9 @@
         "total_assets",
         "total_liabilities"
       ],
-      "core_financial_extraction_status": "auto_extracted_pending_visual_review",
-      "core_financial_extraction_note": "Doanh thu quý II/2026 đã đối chiếu với trang 10 của PDF BCTC hợp nhất trong kho: 1.858.764.986.589 VND, quy đổi thành 1.858.765 triệu VND. Các chỉ tiêu khác vẫn cần rà soát trực quan bản PDF.",
-      "verification_status_note": "Các chỉ tiêu lõi đã được trích xuất tự động từ BCTC hợp nhất VietstockFinance; cần đối chiếu trực quan trước khi coi là xác minh.",
+      "core_financial_extraction_status": "issuer_signed_original_source_verified",
+      "core_financial_extraction_note": "Chỉ tiêu lõi đọc trực tiếp từ PDF.",
+      "verification_status_note": "B01, B02 và B03 lũy kế đã đối chiếu; dòng tiền riêng quý chờ xác minh cơ sở đầu năm.",
       "core_financial_extraction_parser_version": "2026-10-23-ngan-vnd-unit-v2-statement-rows",
       "core_financial_extraction_evidence_fingerprint": "30dbea33d1b494180c7edc656ee10caa9b445804a462f4912162ec79d171ab51",
       "core_financial_extraction_evidence_attempt_count": 0,
@@ -1985,51 +2128,34 @@
       ],
       "core_financial_extraction_updated_at": "2026-10-25T09:43:45+00:00",
       "core_financial_extraction_calculations": {
-        "balance_totals_withheld": "asset/liability/equity totals did not fully reconcile"
+        "total_liabilities": "Mã 300 trực tiếp."
       },
       "financial_line_items_rejected_fields": [
-        "capital_expenditure",
-        "capital_expenditure_ytd",
-        "cash_and_equivalents_current_asset_component_check",
-        "cash_beginning",
-        "cost_of_goods_sold_gross_profit_equation_check",
-        "current_assets",
-        "current_assets_asset_total_check",
-        "current_liabilities",
-        "current_liabilities_liability_total_check",
-        "dividends_paid_ytd",
-        "financing_cash_flow",
-        "financing_cash_flow_ytd",
-        "gross_profit_gross_profit_equation_check",
-        "income_tax_tax_reconciliation_check",
-        "inventory_current_asset_component_check",
-        "investing_cash_flow",
-        "investing_cash_flow_ytd",
-        "long_term_liabilities",
-        "long_term_liabilities_liability_total_check",
-        "net_cash_change",
-        "net_cash_change_ytd",
-        "non_current_assets",
-        "non_current_assets_asset_total_check",
         "operating_cash_flow",
-        "operating_cash_flow_ytd",
-        "short_term_receivables_current_asset_component_check"
+        "investing_cash_flow",
+        "financing_cash_flow",
+        "capital_expenditure",
+        "dividends_paid",
+        "net_cash_change",
+        "foreign_exchange_effect",
+        "cash_beginning",
+        "exchange_rate_effect_on_cash"
       ],
       "financial_line_items_rejected_updated_at": "2026-10-24T12:28:41+00:00",
-      "financial_line_items_note": "Một số chỉ tiêu bị giữ trống vì không vượt qua kiểm tra cân đối kế toán hoặc đối chiếu chéo; xem danh sách trường bị loại. Trích xuất từ văn bản PDF/ZIP đã lưu; cần đối chiếu trực quan với báo cáo gốc. Tổng thuế được đối chiếu từ lợi nhuận trước thuế trừ lợi nhuận sau thuế. Dòng tiền tự trích xuất bị ẩn vì tổng các luồng tiền không khớp biến động tiền thuần. Doanh thu được tái lập từ lợi nhuận gộp và giá vốn do số OCR không khớp; cần đối chiếu trực quan. Tổng thuế được đối chiếu từ lợi nhuận trước thuế trừ lợi nhuận sau thuế. Tài sản ngắn hạn/dài hạn bị ẩn do tổng không khớp tổng tài sản. Nợ ngắn hạn/dài hạn bị ẩn do tổng không khớp nợ phải trả. Doanh thu được tái lập từ lợi nhuận gộp và giá vốn do số OCR không khớp; cần đối chiếu trực quan. Doanh thu DPG Q2/2026 được sửa theo dòng Net sales trang 10 của PDF lưu trữ; giá trị OCR cũ bị đánh dấu sai.",
-      "short_term_investments": 390406,
-      "fixed_assets": 185,
-      "retained_earnings": 1254007,
-      "cost_of_goods_sold": 13223,
-      "gross_profit": 196079,
-      "financial_income": 19911,
-      "financial_expense": 38158,
-      "interest_expense": 35654,
-      "selling_expense": 4,
-      "admin_expense": 17843,
-      "operating_profit": 1,
-      "foreign_exchange_effect_ytd": 15345,
-      "cashflow_period_basis": "year_to_date",
+      "financial_line_items_note": "Chi phí B02 dương; B03 giữ dấu nguồn. Không công bố phép trừ dòng tiền khác cơ sở.",
+      "short_term_investments": 390405.8425,
+      "fixed_assets": 2050823.709506,
+      "retained_earnings": 1254007.457404,
+      "cost_of_goods_sold": 1672682.0487,
+      "gross_profit": 186078.937889,
+      "financial_income": 5678.291626,
+      "financial_expense": 38157.710602,
+      "interest_expense": 35654.313121,
+      "selling_expense": 361.775677,
+      "admin_expense": 17542.875996,
+      "operating_profit": 148918.071294,
+      "foreign_exchange_effect_ytd": 0,
+      "cashflow_period_basis": "ytd_reported",
       "financial_line_items_extracted_fields": [
         "admin_expense",
         "cash_and_equivalents",
@@ -2048,95 +2174,78 @@
         "revenue",
         "selling_expense",
         "short_term_investments",
-        "short_term_receivables"
+        "short_term_receivables",
+        "current_assets",
+        "other_current_assets",
+        "non_current_assets",
+        "long_term_receivables",
+        "long_term_construction_in_progress",
+        "long_term_investments",
+        "other_non_current_assets",
+        "total_assets",
+        "total_liabilities",
+        "current_liabilities",
+        "long_term_liabilities",
+        "short_term_borrowings",
+        "long_term_borrowings",
+        "equity",
+        "share_of_profit_in_associates",
+        "other_income",
+        "other_expense",
+        "other_profit",
+        "pretax_profit",
+        "income_tax_current",
+        "income_tax_deferred",
+        "net_profit",
+        "net_profit_attributable",
+        "net_profit_non_controlling_interests",
+        "revenue_ytd",
+        "pretax_profit_ytd",
+        "net_profit_ytd",
+        "net_profit_attributable_ytd",
+        "net_profit_non_controlling_interests_ytd",
+        "operating_cash_flow_ytd",
+        "investing_cash_flow_ytd",
+        "financing_cash_flow_ytd",
+        "capital_expenditure_ytd",
+        "dividends_paid_ytd",
+        "net_cash_change_ytd",
+        "cash_beginning_reported_ytd",
+        "cash_ending",
+        "cash_ending_ytd",
+        "eps",
+        "diluted_eps",
+        "roa",
+        "roe",
+        "average_total_assets",
+        "average_equity",
+        "share_of_profit_of_associates",
+        "non_controlling_interest_profit",
+        "long_term_work_in_progress",
+        "exchange_rate_effect_on_cash_ytd"
       ],
-      "financial_line_items_status": "auto_extracted_pending_visual_review",
+      "financial_line_items_status": "partial_source_verified_quarter_cashflow_pending",
       "financial_line_items_schema_version": "2026-10-26-bank-reconciliation-cashflow-v5",
       "financial_line_items_schema_updated_at": "2026-10-25T21:26:34+00:00",
       "financial_line_items_source": "reports/raw/DPG/auto-dpg-20261021/cebeec54de24c812.pdf",
       "financial_line_items_updated_at": "2026-10-25T21:26:37+00:00",
-      "operating_cash_flow_calculation": "current YTD minus previous quarter YTD",
-      "investing_cash_flow_calculation": "current YTD minus previous quarter YTD",
-      "financing_cash_flow_calculation": "current YTD minus previous quarter YTD",
-      "capital_expenditure_calculation": "current YTD minus previous quarter YTD",
-      "net_cash_change_calculation": "current YTD minus previous quarter YTD",
-      "foreign_exchange_effect": 15345,
-      "foreign_exchange_effect_calculation": "current YTD minus previous quarter YTD",
-      "cash_beginning_calculation": "previous quarter closing cash",
+      "operating_cash_flow_calculation": "Chưa xác minh dòng tiền riêng quý do số dư đầu năm khác nhau",
+      "investing_cash_flow_calculation": "Chưa xác minh dòng tiền riêng quý do số dư đầu năm khác nhau",
+      "financing_cash_flow_calculation": "Chưa xác minh dòng tiền riêng quý do số dư đầu năm khác nhau",
+      "capital_expenditure_calculation": "Chưa xác minh dòng tiền riêng quý do số dư đầu năm khác nhau",
+      "net_cash_change_calculation": "Chưa xác minh dòng tiền riêng quý do số dư đầu năm khác nhau",
+      "foreign_exchange_effect": null,
+      "foreign_exchange_effect_calculation": "Chưa xác minh dòng tiền riêng quý do số dư đầu năm khác nhau",
+      "cash_beginning_calculation": "Chờ đối chiếu cùng cơ sở",
       "financial_line_items_prior_values": {
         "revenue": 1858765,
         "income_tax": 129702
       },
-      "financial_line_items_rejected_values": {
-        "operating_cash_flow": {
-          "value": -106865,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "investing_cash_flow": {
-          "value": 848680,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "financing_cash_flow": {
-          "value": 922065,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "net_cash_change": {
-          "value": -37072,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "capital_expenditure": {
-          "value": 505925,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "operating_cash_flow_ytd": {
-          "value": 0,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "investing_cash_flow_ytd": {
-          "value": 296,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "financing_cash_flow_ytd": {
-          "value": 1577282,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "net_cash_change_ytd": {
-          "value": 838,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "capital_expenditure_ytd": {
-          "value": 865,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "dividends_paid_ytd": {
-          "value": 463,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "cash_beginning": {
-          "value": 34166,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "current_assets": {
-          "value": 407329,
-          "reason": "asset subtotals do not reconcile"
-        },
-        "non_current_assets": {
-          "value": 175914,
-          "reason": "asset subtotals do not reconcile"
-        },
-        "current_liabilities": {
-          "value": 616,
-          "reason": "liability subtotals do not reconcile"
-        },
-        "long_term_liabilities": {
-          "value": 3494820,
-          "reason": "liability subtotals do not reconcile"
-        }
-      },
-      "income_tax": 18800,
+      "financial_line_items_rejected_values": {},
+      "income_tax": 18800.507575,
       "income_tax_calculation": "Lợi nhuận trước thuế - lợi nhuận sau thuế; chỉ dùng khi hai tổng lợi nhuận của cùng kỳ đã có.",
-      "cash_beginning": 34166,
-      "revenue_calculation": "Doanh thu thuần 1.858.764.986.589 VND từ dòng Net sales trang 10 của PDF hợp nhất DPG Q2/2026; quy đổi sang triệu VND.",
+      "cash_beginning": null,
+      "revenue_calculation": "B02 mã 10, 1.858.760.986.589 VND trực tiếp.",
       "financial_line_items_revenue_reconciliation": {
         "previous_value": 209302,
         "reconstructed_value": 1858765,
@@ -2145,10 +2254,59 @@
         "source_page": 10,
         "evidence_pattern": "Net sales ... 1.858.764.986.S89"
       },
-      "cash_and_equivalents": 815345,
-      "short_term_receivables": 1173763,
-      "inventory": 2316048,
-      "cash_beginning_reported_ytd": 34166
+      "cash_and_equivalents": 815345.394475,
+      "short_term_receivables": 1173763.057858,
+      "inventory": 2316048.349334,
+      "cash_beginning_reported_ytd": 711256.459555,
+      "current_assets": 5102891.936294,
+      "other_current_assets": 407329.292127,
+      "non_current_assets": 4616075.701643,
+      "long_term_receivables": 3369.238854,
+      "long_term_construction_in_progress": 2299208.207302,
+      "long_term_investments": 86760.548516,
+      "other_non_current_assets": 175913.997465,
+      "current_liabilities": 2549117.849879,
+      "long_term_liabilities": 3494820.320549,
+      "short_term_borrowings": 1313717.179685,
+      "long_term_borrowings": 3494063.52323,
+      "share_of_profit_in_associates": 13223.204054,
+      "other_income": 937.809777,
+      "other_expense": 242.381073,
+      "other_profit": 695.428704,
+      "income_tax_current": 19690.960471,
+      "income_tax_deferred": -890.452896,
+      "net_profit_non_controlling_interests": 19911.250851,
+      "revenue_ytd": 2355404.979032,
+      "pretax_profit_ytd": 256478.99619,
+      "net_profit_ytd": 232088.825121,
+      "net_profit_attributable_ytd": 180581.646959,
+      "net_profit_non_controlling_interests_ytd": 51507.178162,
+      "operating_cash_flow_ytd": 100013.778298,
+      "investing_cash_flow_ytd": -1573206.841411,
+      "financing_cash_flow_ytd": 1577281.998033,
+      "capital_expenditure_ytd": -1187399.206469,
+      "dividends_paid_ytd": -59235.9,
+      "net_cash_change_ytd": 104088.93492,
+      "cash_ending": 815345.394475,
+      "cash_ending_ytd": 815345.394475,
+      "operating_cash_flow": null,
+      "investing_cash_flow": null,
+      "financing_cash_flow": null,
+      "capital_expenditure": null,
+      "dividends_paid": null,
+      "net_cash_change": null,
+      "eps": 914,
+      "diluted_eps": 914,
+      "share_of_profit_of_associates": 13223.204054,
+      "non_controlling_interest_profit": 19911.250851,
+      "long_term_work_in_progress": 2299208.207302,
+      "exchange_rate_effect_on_cash": null,
+      "exchange_rate_effect_on_cash_ytd": 0,
+      "average_total_assets": 9562989.029795,
+      "average_equity": 3646345.7650975,
+      "roe_formula": "LNST hợp nhất riêng quý × 4 / bình quân cuối Q1 và Q2 × 100",
+      "roa_formula": "LNST hợp nhất riêng quý × 4 / bình quân cuối Q1 và Q2 × 100",
+      "dividends_paid_calculation": "Chưa xác minh dòng tiền riêng quý do số dư đầu năm khác nhau"
     }
   ],
   "sync_status": "records_found",
