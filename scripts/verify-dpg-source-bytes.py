@@ -23,6 +23,10 @@ if os.environ.get("DPG_SOURCE_BATCH") == "2025-FY-2026-Q1":
       "2025-FY-audited":["https://www.datphuong.com.vn/storage/bctc/2025/20-03-2026-dpg-bctc-hop-nhat-nam-2025-da-kiem-toan.pdf","https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/NAM/DPG_Baocaotaichinh_2025_Kiemtoan_Hopnhat.pdf"],
       "2026-Q1":["https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/DPG_Baocaotaichinh_Q1_2026_Hopnhat.pdf"]
     }
+EXPECTED["2025-FY-audited"]="5ec10beb03dac789167ebe9e14942440f92c5e6003b795eae05327931973aabc"
+EXPECTED["2026-Q1"]="7f4aca59275675d3cf9a8dd1e3199b659a03ef35ec106aa7ed4a62c60aa2937b"
+if os.environ.get("DPG_SOURCE_BATCH") == "2026-Q2":
+    SOURCES={"2026-Q2":["https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/DPG_Baocaotaichinh_Q2_2026_Hopnhat.pdf"]}
 class SafeRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if urlparse(newurl).scheme != "https" or urlparse(newurl).hostname not in ALLOWED:
