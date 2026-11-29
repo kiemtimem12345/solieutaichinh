@@ -2,7 +2,9 @@ import os, concurrent.futures, hashlib, json, pathlib, subprocess, tempfile, url
 from urllib.parse import urlparse
 SOURCES={"2025-Q1":["https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/DPG_Baocaotaichinh_Q1_2025_Hopnhat.pdf"]}
 ALLOWED={"static2.vietstock.vn"}
-EXPECTED={}
+EXPECTED={"2025-Q1":"0cbea7350b235dda0ce46700f97ddab066cbbcbddd24efbc164e62a204104a39"}
+if os.environ.get("DPG_SOURCE_BATCH") == "2025-Q2":
+    SOURCES={"2025-Q2":["https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/DPG_Baocaotaichinh_Q2_2025_Hopnhat.pdf"]}
 class SafeRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if urlparse(newurl).scheme != "https" or urlparse(newurl).hostname not in ALLOWED:
