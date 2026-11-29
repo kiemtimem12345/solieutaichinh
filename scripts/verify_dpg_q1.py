@@ -166,3 +166,18 @@ for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","net
     assert v(k+"_ytd")==v(k)+h[k+"_ytd"],k
 assert len(rows)==7 and len({x["period"] for x in rows})==7
 print("DPG Q3 and reviewed H1 exact same-basis regression passed")
+
+q2=next(x for x in rows if x["period"]=="2026-Q2")
+n=q2["source_validation"]["opening_cash_note_bridge"]
+c=n["notes"]["cash"]
+r=n["notes"]["restricted_deposits"]
+b=n["bridge"]
+assert c["opening_cash_on_hand"]+c["opening_demand_deposits"]+c["opening_cash_equivalents"]==711746980692
+assert c["closing_cash_on_hand"]+c["closing_demand_deposits"]+c["closing_cash_equivalents"]==892614846530
+assert r["opening_bidv"]+r["opening_vietcombank"]==85000000000
+assert r["closing_bidv"]+r["closing_vietcombank"]==52400000000
+assert b["original_q1_opening"]+b["restricted_deposit_reclassification"]+b["reviewed_accrued_interest"]==b["reviewed_h1_opening"]
+assert b["reviewed_h1_opening"]==q2["source_validation"]["reviewed_h1"]["values_vnd_except_eps"]["cash_beginning"]
+assert q2["source_validation"]["quarter_exception_queue"]["status"]=="open"
+assert all(q2[k] is None for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","net_cash_change","cash_beginning"))
+print("DPG V.1/V.8 restricted deposits and explicit quarterly exception passed")
