@@ -27,6 +27,12 @@ EXPECTED["2025-FY-audited"]="5ec10beb03dac789167ebe9e14942440f92c5e6003b795eae05
 EXPECTED["2026-Q1"]="7f4aca59275675d3cf9a8dd1e3199b659a03ef35ec106aa7ed4a62c60aa2937b"
 if os.environ.get("DPG_SOURCE_BATCH") == "2026-Q2":
     SOURCES={"2026-Q2":["https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/DPG_Baocaotaichinh_Q2_2026_Hopnhat.pdf"]}
+EXPECTED["2026-Q2"]="cebeec54de24c812b1a7c4d0425283623c9a7276c358043623fd3a4db6d7a943"
+if os.environ.get("DPG_SOURCE_BATCH") == "2026-H1-Q3":
+    SOURCES={
+      "2026-H1-reviewed":["https://www.datphuong.com.vn/storage/bctc/2026/bctc-hop-nhat-6t-dau-nam-2026-n.pdf"],
+      "2026-Q3":["https://datphuong.com.vn/storage/bctc/2026/bctc-hop-nhat-q3-2026.pdf"]
+    }
 class SafeRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if urlparse(newurl).scheme != "https" or urlparse(newurl).hostname not in ALLOWED:
