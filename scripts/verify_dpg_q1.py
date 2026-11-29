@@ -92,3 +92,34 @@ for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","net
 assert abs(q["roa"]-q["net_profit"]*400/q["average_total_assets"])<Decimal("0.000000001")
 assert abs(q["roe"]-q["net_profit"]*400/q["average_equity"])<Decimal("0.000000001")
 print("DPG Q4 original B01/B02/B03 and exact cumulative bridge passed")
+
+a=q["source_validation"]["audited_fy"]["values_vnd_except_eps"]
+assert a["total_assets"]==8127916614037
+assert a["total_assets"]==a["total_liabilities"]+a["equity"]
+assert a["net_profit_ytd"]==445137889212
+assert a["net_profit_ytd"]==a["net_profit_attributable_ytd"]+a["net_profit_non_controlling_interests_ytd"]
+assert a["operating_cash_flow_ytd"]==-780800555475
+assert a["investing_cash_flow_ytd"]==-758052140246
+assert a["financing_cash_flow_ytd"]==1318543596497
+assert a["net_cash_change_ytd"]==sum(a[k+"_ytd"] for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))
+assert a["cash_ending"]==796256459555
+assert a["cash_ending"]==a["cash_beginning"]+a["net_cash_change_ytd"]+a["foreign_exchange_effect_ytd"]
+assert a["cash_ending"]-v("cash_ending")==25360
+q=next(x for x in rows if x["period"]=="2026-Q1")
+expected_26q1={"total_assets":9407010421653,"total_liabilities":5789348358967,"equity":3617662062686,"current_assets":5494332554949,"non_current_assets":3912677866704,"fixed_assets":2075644407910,"revenue":496643992443,"cost_of_goods_sold":351765496231,"gross_profit":144878496212,"pretax_profit":106865496192,"net_profit":101275832698,"net_profit_attributable":69679905387,"net_profit_non_controlling_interests":31595927311,"operating_cash_flow":-117096225049,"investing_cash_flow":-848383577175,"financing_cash_flow":1003389623086,"net_cash_change":37909820862,"capital_expenditure":-505059960578,"dividends_paid":-59235900000,"foreign_exchange_effect":0,"cash_beginning":796256459555,"cash_ending":834166280417}
+for k,x in expected_26q1.items(): assert v(k)==x,(k,v(k),x)
+assert q["eps"]==664
+assert v("total_assets")==v("total_liabilities")+v("equity")
+assert v("total_assets")==v("current_assets")+v("non_current_assets")
+assert v("gross_profit")==v("revenue")-v("cost_of_goods_sold")
+assert v("net_profit")==v("net_profit_attributable")+v("net_profit_non_controlling_interests")
+assert v("net_cash_change")==sum(v(k) for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))
+assert v("cash_ending")==v("cash_beginning")+v("net_cash_change")+v("foreign_exchange_effect")
+assert v("cash_ending")==v("cash_and_equivalents")
+assert v("cash_beginning")==a["cash_ending"]
+assert q["source_validation"]["opening_reclassification_vnd"]=={"short_term_investments":31300000000,"short_term_receivables":-31300000000}
+for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","net_cash_change","capital_expenditure","dividends_paid","foreign_exchange_effect","revenue","pretax_profit","net_profit","net_profit_attributable","net_profit_non_controlling_interests"):
+    assert v(k+"_ytd")==v(k),k
+assert abs(q["roa"]-q["net_profit"]*400/q["average_total_assets"])<Decimal("0.000000001")
+assert abs(q["roe"]-q["net_profit"]*400/q["average_equity"])<Decimal("0.000000001")
+print("DPG audited FY2025 and Q1/2026 audited opening regression passed")
