@@ -168,3 +168,17 @@ for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","net
     assert v(k+"_ytd")==v(k)+h[k+"_ytd"]
 assert len(rows)==7 and len({x["period"] for x in rows})==7
 print("HHV reviewed H1 and Q3 same-basis source regression passed")
+
+q2=next(x for x in rows if x["period"]=="2026-Q2")
+bridge=q2["source_validation"]["opening_cash_note_bridge"]
+o=bridge["original_q1_opening"]
+h=bridge["reviewed_h1_opening"]
+delta=bridge["delta"]
+for k in o:
+    assert delta[k]==h[k]-o[k]
+assert sum(o[k] for k in ("cash","demand_deposits","cash_in_transit","equivalents"))==586763423469
+assert sum(h[k] for k in ("cash","demand_deposits","cash_in_transit","equivalents"))==571735568582
+assert delta["equivalents"]==-15027854887
+assert delta["vietinbank_da_nang"]+delta["tpbank_thang_long"]+delta["accrued_interest_separately_presented"]==delta["equivalents"]
+assert q2["source_validation"]["quarter_exception_queue"]["status"]=="open"
+print("HHV opening cash note component bridge and explicit exception assertions passed")
