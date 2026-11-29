@@ -1,0 +1,26 @@
+name: DPG source evidence
+on:
+  pull_request:
+    paths:
+      - 'scripts/verify-dpg-source-bytes.py'
+      - '.github/workflows/dpg-source-verification.yml'
+permissions:
+  contents: read
+jobs:
+  retrieve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: python3 scripts/verify-dpg-source-bytes.py
+        env:
+          DPG_SOURCE_BATCH: '2026-H1-notes'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dpg-source-evidence
+          path: |
+            dpg-page-evidence/
+            dpg-source-verification.json
+          retention-days: 3
