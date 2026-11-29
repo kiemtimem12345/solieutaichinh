@@ -123,3 +123,23 @@ for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","net
 assert abs(q["roa"]-q["net_profit"]*400/q["average_total_assets"])<Decimal("0.000000001")
 assert abs(q["roe"]-q["net_profit"]*400/q["average_equity"])<Decimal("0.000000001")
 print("DPG audited FY2025 and Q1/2026 audited opening regression passed")
+
+q1_26=q
+q=next(x for x in rows if x["period"]=="2026-Q2")
+expected_26q2={"total_assets":9718967637937,"total_liabilities":6043938170428,"equity":3675029467509,"revenue":1858760986589,"cost_of_goods_sold":1672682048700,"gross_profit":186078937889,"net_profit":130812992423,"net_profit_attributable":110901741572,"operating_cash_flow_ytd":100013778298,"investing_cash_flow_ytd":-1573206841411,"financing_cash_flow_ytd":1577281998033,"net_cash_change_ytd":104088934920,"cash_beginning_reported_ytd":711256459555,"cash_ending":815345394475}
+for k,x in expected_26q2.items(): assert v(k)==x,(k,v(k),x)
+assert v("total_assets")==v("total_liabilities")+v("equity")
+assert v("gross_profit")==v("revenue")-v("cost_of_goods_sold")
+assert v("net_profit")==v("net_profit_attributable")+v("net_profit_non_controlling_interests")
+assert v("net_cash_change_ytd")==sum(v(k+"_ytd") for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))
+assert v("cash_ending")==v("cash_beginning_reported_ytd")+v("net_cash_change_ytd")+v("foreign_exchange_effect_ytd")
+assert v("cash_ending")==v("cash_and_equivalents")
+c=q["source_validation"]["candidate_mixed_opening_bridge_vnd"]
+for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","net_cash_change","capital_expenditure","dividends_paid","foreign_exchange_effect"):
+    assert q[k] is None and k in q["financial_line_items_rejected_fields"]
+    assert c[k]==v(k+"_ytd")-int(Decimal(q1_26[k+"_ytd"])*1000000)
+assert c["opening_basis_adjustment"]==-85000000000
+assert c["closing_cash"]==c["opening_cash_q1"]+c["net_cash_change"]+c["opening_basis_adjustment"]
+assert q["cash_beginning"] is None
+assert q["source_validation"]["quarter_cashflow_status"]=="pending_comparable_basis_and_reviewed_h1"
+print("DPG Q2 original YTD reconciliation and 85bn opening-basis quarantine passed")
