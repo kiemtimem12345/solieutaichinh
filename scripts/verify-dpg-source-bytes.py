@@ -1,10 +1,17 @@
 import os, concurrent.futures, hashlib, json, pathlib, subprocess, tempfile, urllib.request
 from urllib.parse import urlparse
 SOURCES={"2025-Q1":["https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/DPG_Baocaotaichinh_Q1_2025_Hopnhat.pdf"]}
-ALLOWED={"static2.vietstock.vn"}
+ALLOWED={"static2.vietstock.vn","datphuong.com.vn","www.datphuong.com.vn"}
 EXPECTED={"2025-Q1":"0cbea7350b235dda0ce46700f97ddab066cbbcbddd24efbc164e62a204104a39"}
 if os.environ.get("DPG_SOURCE_BATCH") == "2025-Q2":
     SOURCES={"2025-Q2":["https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/DPG_Baocaotaichinh_Q2_2025_Hopnhat.pdf"]}
+EXPECTED["2025-Q2"]="2c3e49e48cbf78c552fab981cbee87e80a8ceb24c1d8c697999829f0eb4f803e"
+if os.environ.get("DPG_SOURCE_BATCH") == "2025-H1-Q3":
+    SOURCES={
+      "2025-H1-reviewed":["https://datphuong.com.vn/storage/bctc/2025/bctc-hop-nhat-6t-nam-2025.pdf"],
+      "2025-Q3":["https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/DPG_Baocaotaichinh_Q3_2025_Hopnhat.pdf"],
+      "2025-Q2-correction":["https://datphuong.com.vn/storage/bctc/2025/31-07-2025-dinh-chinh-thong-tin-da-duoc-cong-bo-tren-bctc-hop-nhat-quy-2-2025.pdf"]
+    }
 class SafeRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if urlparse(newurl).scheme != "https" or urlparse(newurl).hostname not in ALLOWED:
