@@ -1657,7 +1657,55 @@
           },
           "liabilities_basis": "Derived assets less equity; direct liability page not inspected in this step."
         },
-        "reviewed_opening_delta_vs_q1_vnd": -15027854887
+        "reviewed_opening_delta_vs_q1_vnd": -15027854887,
+        "opening_cash_note_bridge": {
+          "unit": "VND",
+          "reviewed_h1_pdf_page": 43,
+          "printed_page": 40,
+          "notes_artifact_id": 15273791148,
+          "reviewed_h1_sha256": "306ffee5fefbe622999437bae77202ac597e349b21a6baa9bbeabf980ac78301",
+          "q1_note_transcription_url": "https://financialfilings.com/filings/cong-ty-co-phan-au-tu-ha-tang-giao-thong-eo-ca/interim-quarterly-report/2026/76037574/",
+          "q1_note_printed_page": 39,
+          "original_q1_opening": {
+            "cash": 1653542893,
+            "demand_deposits": 444299002976,
+            "cash_in_transit": 169896000,
+            "equivalents": 140640981600,
+            "vietinbank_da_nang": 24633079469,
+            "tpbank_thang_long": 19074592000,
+            "accrued_interest_separately_presented": 0
+          },
+          "reviewed_h1_opening": {
+            "cash": 1653542893,
+            "demand_deposits": 444299002976,
+            "cash_in_transit": 169896000,
+            "equivalents": 125613126713,
+            "vietinbank_da_nang": 9566403000,
+            "tpbank_thang_long": 19000000000,
+            "accrued_interest_separately_presented": 113413582
+          },
+          "delta": {
+            "cash": 0,
+            "demand_deposits": 0,
+            "cash_in_transit": 0,
+            "equivalents": -15027854887,
+            "vietinbank_da_nang": -15066676469,
+            "tpbank_thang_long": -74592000,
+            "accrued_interest_separately_presented": 113413582
+          },
+          "opening_totals": {
+            "original": 586763423469,
+            "reviewed": 571735568582
+          },
+          "status": "components_reconciled_cashflow_classification_unconfirmed",
+          "note": "H1 note directly inspected; Q1 note from public transcription, not original note scan in this step. Zero separately presented accrued interest means no separate line in Q1, not proof of no interest. Entire difference traced to equivalents; economic cause and placement in cash flows not confirmed. Do not force CFO or CFI adjustment."
+        },
+        "quarter_exception_queue": {
+          "status": "open",
+          "reason": "Same-basis Q1/2026 cash flow unavailable; independent WiData/WiChart quarterly corroboration not obtained.",
+          "next_action": "Seek revised Q1 B03 or independent corroborated quarterly figures; retain verified H1 YTD and leave quarter-only flow fields null.",
+          "allow_other_periods_release": true
+        }
       },
       "published_at": "2026-07-31",
       "source_archive_file": "reports/raw/HHV/auto-hhv-20261021/87f6b65a84fa3698.pdf",
