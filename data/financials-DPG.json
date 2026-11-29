@@ -2170,6 +2170,57 @@
           "original_q2_opening_cash": 711256459555,
           "reviewed_delta_vs_original": 490521137,
           "note": "85bn opening code165 visible; note V.8 and V.1 needed to identify nature and confirm classification; standalone Q2 remains quarantined."
+        },
+        "opening_cash_note_bridge": {
+          "source_url": "https://www.datphuong.com.vn/storage/bctc/2026/bctc-hop-nhat-6t-dau-nam-2026-n.pdf",
+          "sha256": "28fbe9c0bd398cc1f450c28351b37c47fcc49eb71d573d55a4ba8e6c709629fc",
+          "artifact_id": 15316323396,
+          "notes": {
+            "cash": {
+              "pdf_page": 27,
+              "printed_page": 26,
+              "opening_cash_on_hand": 1120937485,
+              "opening_demand_deposits": 327085522070,
+              "opening_cash_equivalents": 383540521137,
+              "opening_accrued_interest": 490521137,
+              "closing_cash_on_hand": 1159641742,
+              "closing_demand_deposits": 273453417365,
+              "closing_cash_equivalents": 618001787423,
+              "closing_accrued_interest": 269452055
+            },
+            "restricted_deposits": {
+              "pdf_page": 31,
+              "printed_page": 30,
+              "opening_bidv": 70000000000,
+              "opening_vietcombank": 15000000000,
+              "closing_bidv": 50000000000,
+              "closing_vietcombank": 2400000000,
+              "description": "Tiền gửi kỳ hạn từ 1 đến 3 tháng bị phong tỏa để cầm cố bảo đảm nghĩa vụ vay ngân hàng, giải tỏa khi hoàn tất nghĩa vụ; tham chiếu V.19."
+            }
+          },
+          "bridge": {
+            "original_q1_opening": 796256459555,
+            "restricted_deposit_reclassification": -85000000000,
+            "reviewed_accrued_interest": 490521137,
+            "reviewed_h1_opening": 711746980692
+          },
+          "status": "restricted_deposits_identified_opening_bridge_exact_quarter_flows_unconfirmed",
+          "note": "V.1/V.8 directly inspected, arithmetic bridge exact; no proof of comparable Q1 B03 or full quarterly CFO/CFI/CFF allocation. Interest is separately presented in reviewed note; no claim about its original recognition."
+        },
+        "quarter_exception_queue": {
+          "status": "open",
+          "reason": "Restricted deposits identified; comparable Q1 B03 unavailable and independent quarterly CFO/CFI/CFF not established.",
+          "next_action": "Seek restated Q1 B03 or corroborated comparable quarterly data; recheck FY2026 audited notes.",
+          "allow_other_periods_release": true
+        },
+        "independent_crosscheck": {
+          "source_url": "https://www.iwinstock.com/stock/DPG/financial-reports/",
+          "basis": "Rounded B01, reviewed H1",
+          "cash_h1_billion": 892.6,
+          "cash_q1_billion": 834.2,
+          "cash_q3_billion": 603.7,
+          "restricted_other_current_assets_h1_billion": 52.4,
+          "limitation": "No independent quarterly B03 or WiData confirmation."
         }
       },
       "published_at": "2026-07-31",
@@ -2187,7 +2238,7 @@
       ],
       "core_financial_extraction_status": "issuer_signed_original_source_verified",
       "core_financial_extraction_note": "Chỉ tiêu lõi đọc trực tiếp từ PDF.",
-      "verification_status_note": "B01, B02 và B03 lũy kế đã đối chiếu; dòng tiền riêng quý chờ xác minh cơ sở đầu năm.",
+      "verification_status_note": "B01/B02/B03 lũy kế bản tự lập đã xác minh. Thuyết minh V.8 H1 soát xét xác nhận 85 tỷ tiền gửi phong tỏa đầu năm; V.1 có 490.521.137 VND lãi dự thu. Dòng tiền riêng quý giữ trống do thiếu Q1 cùng cơ sở.",
       "core_financial_extraction_parser_version": "2026-10-23-ngan-vnd-unit-v2-statement-rows",
       "core_financial_extraction_evidence_fingerprint": "30dbea33d1b494180c7edc656ee10caa9b445804a462f4912162ec79d171ab51",
       "core_financial_extraction_evidence_attempt_count": 0,
