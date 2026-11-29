@@ -33,6 +33,10 @@ if os.environ.get("DPG_SOURCE_BATCH") == "2026-H1-Q3":
       "2026-H1-reviewed":["https://www.datphuong.com.vn/storage/bctc/2026/bctc-hop-nhat-6t-dau-nam-2026-n.pdf"],
       "2026-Q3":["https://datphuong.com.vn/storage/bctc/2026/bctc-hop-nhat-q3-2026.pdf"]
     }
+EXPECTED["2026-H1-reviewed"]="28fbe9c0bd398cc1f450c28351b37c47fcc49eb71d573d55a4ba8e6c709629fc"
+EXPECTED["2026-Q3"]="69d61bf2669a35d25ea38af6adbd037d522bba3c762fc02d1254ba969065f2bb"
+if os.environ.get("DPG_SOURCE_BATCH") == "2026-H1-notes":
+    SOURCES={"2026-H1-reviewed":["https://www.datphuong.com.vn/storage/bctc/2026/bctc-hop-nhat-6t-dau-nam-2026-n.pdf"]}
 class SafeRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if urlparse(newurl).scheme != "https" or urlparse(newurl).hostname not in ALLOWED:
@@ -59,7 +63,7 @@ def verify(item):
                 p.write_bytes(data)
                 info=subprocess.run(["pdfinfo",str(p)],capture_output=True,text=True,timeout=30,check=True).stdout
                 pages=int(next(line.split(":")[1] for line in info.splitlines() if line.startswith("Pages:")))
-                first,last=1,min(pages,22)
+                first,last=(23,min(pages,48)) if os.environ.get('DPG_SOURCE_BATCH')=='2026-H1-notes' else (1,min(pages,22))
                 extract=subprocess.run(["pdftotext","-f",str(first),"-l",str(last),str(p),"-"],capture_output=True,timeout=60,check=True).stdout
                 evidence = pathlib.Path("dpg-page-evidence") / period
                 evidence.mkdir(parents=True, exist_ok=True)
