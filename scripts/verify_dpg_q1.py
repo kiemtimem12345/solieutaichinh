@@ -18,3 +18,24 @@ for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","cap
 assert abs(q["roa"]-q["net_profit"]*400/q["average_total_assets"])<Decimal("0.000000001")
 assert abs(q["roe"]-q["net_profit"]*400/q["average_equity"])<Decimal("0.000000001")
 print("DPG Q1 signed-source, positive B02 expense convention, B03 and ratios passed")
+
+q1=q
+q=next(x for x in rows if x["period"]=="2025-Q2")
+expected_q2={"total_assets":7313255110955,"current_assets":4394302495316,"total_liabilities":4604075278152,"equity":2709179832803,"fixed_assets":2105850704808,"revenue":1141522755949,"cost_of_goods_sold":981138611948,"gross_profit":160384144001,"pretax_profit":111119532236,"net_profit":102572365516,"net_profit_attributable":70425930060,"net_profit_non_controlling_interests":32146435456,"operating_cash_flow":-720258071793,"investing_cash_flow":-140150249130,"financing_cash_flow":988004198865,"capital_expenditure":-96465349382,"dividends_paid":-35907700000,"foreign_exchange_effect":0,"net_cash_change":127595877942,"cash_beginning":771438953343,"cash_ending":899034831285}
+for k,x in expected_q2.items(): assert v(k)==x,(k,v(k),x)
+assert v("total_assets")==v("total_liabilities")+v("equity")
+assert v("gross_profit")==v("revenue")-v("cost_of_goods_sold")
+assert v("net_profit")==v("net_profit_attributable")+v("net_profit_non_controlling_interests")
+assert v("net_cash_change")==sum(v(k) for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))
+assert v("cash_ending")==v("cash_beginning")+v("net_cash_change")+v("foreign_exchange_effect")
+assert v("cash_ending")==v("cash_and_equivalents")
+for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","capital_expenditure","dividends_paid","foreign_exchange_effect","net_cash_change"):
+    assert v(k+"_ytd")==v(k)+int(Decimal(q1[k+"_ytd"])*1000000)
+assert v("net_profit_non_controlling_interests_ytd")==v("net_profit_non_controlling_interests")+int(Decimal(q1["net_profit_non_controlling_interests"])*1000000)
+c=q["source_validation"]["correction"]
+assert c["document"]=="345/CV-ĐP-KT" and c["signed_date"]=="2025-07-31"
+assert c["original_vnd"]==18493679375 and c["revised_vnd"]==v("net_profit_non_controlling_interests")
+assert c["revised_vnd"]-c["original_vnd"]==13652756081
+assert abs(q["roa"]-q["net_profit"]*400/q["average_total_assets"])<Decimal("0.000000001")
+assert abs(q["roe"]-q["net_profit"]*400/q["average_equity"])<Decimal("0.000000001")
+print("DPG Q2 official correction, source reconciliation and quarterly cash bridge passed")
