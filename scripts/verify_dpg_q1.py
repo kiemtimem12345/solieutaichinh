@@ -143,3 +143,26 @@ assert c["closing_cash"]==c["opening_cash_q1"]+c["net_cash_change"]+c["opening_b
 assert q["cash_beginning"] is None
 assert q["source_validation"]["quarter_cashflow_status"]=="pending_comparable_basis_and_reviewed_h1"
 print("DPG Q2 original YTD reconciliation and 85bn opening-basis quarantine passed")
+
+h=q["source_validation"]["reviewed_h1"]["values_vnd_except_eps"]
+assert h["cash_beginning"]==711746980692
+assert h["cash_ending"]==892614846530
+assert h["total_assets"]==h["total_liabilities"]+h["equity"]
+assert h["operating_cash_flow_ytd"]==-124238063733
+assert h["investing_cash_flow_ytd"]==-1242516188940
+assert h["financing_cash_flow_ytd"]==1547622118511
+assert h["cash_ending"]==h["cash_beginning"]+h["net_cash_change_ytd"]
+assert h["net_cash_change_ytd"]==sum(h[k+"_ytd"] for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))
+q=next(x for x in rows if x["period"]=="2026-Q3")
+expected={"total_assets":11108293920035,"total_liabilities":7332901674464,"equity":3775392245571,"revenue":1854261720867,"gross_profit":181236137195,"net_profit":105365433991,"net_profit_attributable":110878611064,"net_profit_non_controlling_interests":-5513177073,"operating_cash_flow":318354937094,"investing_cash_flow":-1384098227177,"financing_cash_flow":776830092107,"net_cash_change":-288913197976,"capital_expenditure":-1258669313039,"dividends_paid":-71152257600,"cash_beginning":892614846530,"cash_ending":603701648554}
+for k,x in expected.items(): assert v(k)==x,(k,v(k),x)
+assert v("cash_beginning_reported_ytd")==h["cash_beginning"]
+assert v("cash_beginning")==h["cash_ending"]
+assert v("cash_ending")==v("cash_beginning")+v("net_cash_change")+v("foreign_exchange_effect")
+assert v("cash_ending")==v("cash_and_equivalents")
+assert v("total_assets")==v("total_liabilities")+v("equity")
+assert v("net_profit")==v("net_profit_attributable")+v("net_profit_non_controlling_interests")
+for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","net_cash_change","capital_expenditure","dividends_paid","foreign_exchange_effect","revenue","pretax_profit","net_profit","net_profit_attributable","net_profit_non_controlling_interests"):
+    assert v(k+"_ytd")==v(k)+h[k+"_ytd"],k
+assert len(rows)==7 and len({x["period"] for x in rows})==7
+print("DPG Q3 and reviewed H1 exact same-basis regression passed")
