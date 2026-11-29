@@ -71,3 +71,24 @@ for k in ("pretax_profit","net_profit","net_profit_attributable"):
 assert abs(q["roa"]-q["net_profit"]*400/q["average_total_assets"])<Decimal("0.000000001")
 assert abs(q["roe"]-q["net_profit"]*400/q["average_equity"])<Decimal("0.000000001")
 print("DPG Q3 signed source, reviewed H1 bridge and preserved four-VND differences passed")
+
+q3=q
+q=next(x for x in rows if x["period"]=="2025-Q4")
+expected_q4={"total_assets":8125816055123,"total_liabilities":5201759901200,"equity":2924056153923,"current_assets":4656091248115,"non_current_assets":3469724807008,"fixed_assets":2102414375917,"revenue":1638629631184,"cost_of_goods_sold":1409436910258,"gross_profit":229192720926,"pretax_profit":170122802302,"net_profit":156830087206,"net_profit_attributable":117252534116,"net_profit_non_controlling_interests":39577553090,"operating_cash_flow":439516307326,"investing_cash_flow":-462880546994,"financing_cash_flow":214209365555,"net_cash_change":190845125887,"capital_expenditure":-460180509220,"dividends_paid":0,"foreign_exchange_effect":0,"cash_beginning":605411308308,"cash_ending":796256434195}
+for k,x in expected_q4.items(): assert v(k)==x,(k,v(k),x)
+assert q["eps"]==1153
+assert v("total_assets")==v("total_liabilities")+v("equity")
+assert v("total_assets")==v("current_assets")+v("non_current_assets")
+assert v("fixed_assets")==2058116050828+44298325089
+assert v("gross_profit")==v("revenue")-v("cost_of_goods_sold")
+assert v("net_profit")==v("net_profit_attributable")+v("net_profit_non_controlling_interests")
+assert v("net_cash_change")==sum(v(k) for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))
+assert v("cash_ending")==v("cash_beginning")+v("net_cash_change")+v("foreign_exchange_effect")
+assert v("cash_ending")==v("cash_and_equivalents")
+assert v("cash_beginning")==int(Decimal(q3["cash_ending"])*1000000)
+assert v("cash_beginning_reported_ytd")==int(Decimal(q3["cash_beginning_reported_ytd"])*1000000)
+for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","net_cash_change","capital_expenditure","dividends_paid","foreign_exchange_effect","revenue","pretax_profit","net_profit","net_profit_attributable","net_profit_non_controlling_interests"):
+    assert v(k+"_ytd")==v(k)+int(Decimal(q3[k+"_ytd"])*1000000),k
+assert abs(q["roa"]-q["net_profit"]*400/q["average_total_assets"])<Decimal("0.000000001")
+assert abs(q["roe"]-q["net_profit"]*400/q["average_equity"])<Decimal("0.000000001")
+print("DPG Q4 original B01/B02/B03 and exact cumulative bridge passed")
