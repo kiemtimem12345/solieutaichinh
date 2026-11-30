@@ -1342,8 +1342,24 @@
         return !/riêng lẻ|riêng/.test(description);
       });
     };
+    const plxAuditedCashPresentation = (item, ticker) => {
+      const view = item?.source_validation?.audited_cashflow_presentation;
+      return ticker === 'PLX' && item?.period === '2025-Q4' &&
+        item?.source_validation?.source_scope === 'consolidated' &&
+        !hasUnverifiedReportScope(item) &&
+        view?.scope === 'consolidated' && view?.unit === 'VND' &&
+        view?.status === 'corroborated_derived_presentation_pending_acceptance_tests' ? view : null;
+    };
     const cashflowValue = (item, field, rows, ticker) => {
       const mode = cashflowBasisSelect?.value || 'quarter';
+      // The first-issued statement remains immutable. Never mix its detail
+      // rows with the audited cash-flow presentation.
+      const audited = plxAuditedCashPresentation(item, ticker);
+      if (audited) {
+        const values = mode === 'ytd' ? audited.annual_vnd : audited.quarter_vnd;
+        const value = values?.[field];
+        return Number.isSafeInteger(value) ? value / 1000000 : null;
+      }
       // A source-verified YTD row may still have an unresolved quarter basis.
       // Do not resurrect rejected quarterly amounts through aliases or fallback formulas.
       if (mode !== 'ytd' && item?.source_validation?.quarter_cashflow_status === 'pending_comparable_basis_and_reviewed_h1' &&
@@ -2267,7 +2283,9 @@
           const pdfLink = sourceDocumentUrl
             ? '<a class="statement-source-link statement-period-pdf" href="' + escapeHtml(sourceDocumentUrl) + '" target="_blank" rel="noopener noreferrer" title="Mở tài liệu báo cáo gốc" aria-label="Mở tài liệu báo cáo ' + escapeHtml(displayPeriod(period)) + '">▧</a>'
             : '';
-          return '<th class="statement-period">' + pdfLink + escapeHtml(displayPeriod(period)) + '</th>';
+          const auditedLabel = activeStatement === 'cashflow' && plxAuditedCashPresentation(report, ticker)
+            ? ' <small title="B03 năm kiểm toán; riêng quý là số suy ra; B01/B02 giữ bản gốc">Kiểm toán*</small>' : '';
+          return '<th class="statement-period">' + pdfLink + escapeHtml(displayPeriod(period)) + auditedLabel + '</th>';
         }).join('') + '</tr>';
 
       let body = '';
@@ -2341,7 +2359,7 @@
             }
             if (def.text) return '<td class="statement-text-cell">' + escapeHtml(value || '—') + '</td>';
             const resolved = activeStatement === 'cashflow'
-              ? { value: cashflowValue(item, def.key, sourceRows, ticker), formula: cashflowBasisSelect?.value === 'ytd' ? '' : item.cashflow_period_basis === 'quarter_derived_mixed_vintage_explicit_adjustment' ? 'Số riêng quý tính từ hai phiên bản báo cáo; không hoàn toàn cùng cơ sở so sánh. Khoản điều chỉnh cơ sở được trình bày riêng, không phải dòng tiền.' : item.source_validation?.quarter_cashflow_status === 'pending_comparable_basis_and_reviewed_h1' ? 'Chưa xác minh dòng tiền riêng quý do số dư đầu năm khác cơ sở; xem số lũy kế.' : item.source_validation?.quarter_opening_basis && validNumber(item.source_validation?.opening_cash_delta_vs_original_q2_vnd) ? 'Cơ sở: ' + item.source_validation.quarter_opening_basis + '. Chênh tiền đầu quý so với bản Q2 tự lập: ' + new Intl.NumberFormat('vi-VN').format(item.source_validation.opening_cash_delta_vs_original_q2_vnd) + ' VND. Không cộng chênh phiên bản vào dòng tiền.' : '' }
+              ? { value: cashflowValue(item, def.key, sourceRows, ticker), formula: plxAuditedCashPresentation(item, ticker) ? 'PLX Q4/2025: B03 năm đã kiểm toán; riêng quý = năm kiểm toán trừ 9 tháng đã công bố. B01/B02 giữ bản công bố ban đầu; chênh tiền cuối năm -127.355.301.578 VND. Chi tiết chưa xác minh để trống.' : cashflowBasisSelect?.value === 'ytd' ? '' : item.cashflow_period_basis === 'quarter_derived_mixed_vintage_explicit_adjustment' ? 'Số riêng quý tính từ hai phiên bản báo cáo; không hoàn toàn cùng cơ sở so sánh. Khoản điều chỉnh cơ sở được trình bày riêng, không phải dòng tiền.' : item.source_validation?.quarter_cashflow_status === 'pending_comparable_basis_and_reviewed_h1' ? 'Chưa xác minh dòng tiền riêng quý do số dư đầu năm khác cơ sở; xem số lũy kế.' : item.source_validation?.quarter_opening_basis && validNumber(item.source_validation?.opening_cash_delta_vs_original_q2_vnd) ? 'Cơ sở: ' + item.source_validation.quarter_opening_basis + '. Chênh tiền đầu quý so với bản Q2 tự lập: ' + new Intl.NumberFormat('vi-VN').format(item.source_validation.opening_cash_delta_vs_original_q2_vnd) + ' VND. Không cộng chênh phiên bản vào dòng tiền.' : '' }
               : resolveStatementValue(item, def.key, sourceRows, ticker);
             const resolvedValue = resolved.value;
             // An explicitly verified source credit is not a positive expense magnitude.
