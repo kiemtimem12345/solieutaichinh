@@ -65,6 +65,17 @@
           "balance": "B02/TCTD-HN",
           "income": "B03/TCTD-HN",
           "cashflow": "B04/TCTD-HN"
+        },
+        "pb_basis": {
+          "price_date": "31/03/2025",
+          "price_unadjusted_vnd": 64000,
+          "price_source": "https://pinetree.vn/en/post/20250331/market-brief-31-03-2025/",
+          "shares_source": "https://vsdc.vn/vi/s-detail/63",
+          "issuer_shares_source": "https://cafef.vn/du-lieu/vcb-2159140/vcb-so-luong-co-phieu-co-quyen-bieu-quyet-dang-luu-hanh-la-8355675094-cp.chn",
+          "balance_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VCB_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+          "ordinary_shares_outstanding": 8355675094,
+          "parent_equity_million_vnd": 204839882,
+          "method": "unadjusted closing price divided by book value per ordinary share excluding NCI; market cap million VND"
         }
       },
       "published_at": "2025-04-29",
@@ -509,7 +520,12 @@
         "cash_beginning_reported_ytd",
         "cash_ending_ytd"
       ],
-      "financial_line_items_rejected_fields": []
+      "financial_line_items_rejected_fields": [],
+      "price": 64000,
+      "shares_outstanding": 8355675094,
+      "bvps": 24515.06068577156,
+      "pb": 2.61,
+      "market_cap": 534763206.016
     },
     {
       "symbol": "VCB",
@@ -571,7 +587,18 @@
         "quarter_cash_sections_residual_million": "0",
         "quarter_cash_openclose_residual_million": "0",
         "source_38_accounting_identities_zero_million": true,
-        "bank_cashflow_period_basis_confirmed": "6M H1 YTD from source, Q2 quarter derived from Q1 signed"
+        "bank_cashflow_period_basis_confirmed": "6M H1 YTD from source, Q2 quarter derived from Q1 signed",
+        "pb_basis": {
+          "price_date": "30/06/2025",
+          "price_unadjusted_vnd": 57000,
+          "price_source": "https://pinetree.vn/en/post/20250630/market-brief-30-06-2025/",
+          "shares_source": "https://vsdc.vn/vi/s-detail/63",
+          "issuer_shares_source": "https://cafef.vn/du-lieu/vcb-2159140/vcb-so-luong-co-phieu-co-quyen-bieu-quyet-dang-luu-hanh-la-8355675094-cp.chn",
+          "balance_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/VCB_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+          "ordinary_shares_outstanding": 8355675094,
+          "parent_equity_million_vnd": 213642071,
+          "method": "unadjusted closing price divided by book value per ordinary share excluding NCI; market cap million VND"
+        }
       },
       "published_at": "2025-07-31",
       "source_archive_file": "reports/raw/VCB/auto-vcb-20261021/789948b37004bdfc.pdf",
@@ -1143,7 +1170,12 @@
         "cash_beginning",
         "cash_ending",
         "bank_cash_and_equivalents_cashflow_basis"
-      ]
+      ],
+      "price": 57000,
+      "shares_outstanding": 8355675094,
+      "bvps": 25568.499085539,
+      "pb": 2.23,
+      "market_cap": 476273480.358
     },
     {
       "symbol": "VCB",
