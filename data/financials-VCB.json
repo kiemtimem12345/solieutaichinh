@@ -2865,8 +2865,8 @@
       "net_profit": 14550959,
       "net_profit_attributable": 14542276,
       "revenue": 26371601,
-      "roa": null,
-      "roe": null,
+      "roa": 2.23,
+      "roe": 24.12,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/VCB_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
@@ -2901,7 +2901,19 @@
         "source_quarter_cashflow_zero_residual": true,
         "bank_cash_equivalents_not_cash_on_hand": true,
         "source_vintage_2025_audited_comparative_unmodified": true,
-        "source_q2_cash_and_earnings_in_millionVND": true
+        "source_q2_cash_and_earnings_in_millionVND": true,
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2026-Q1",
+          "closing_period": "2026-Q2",
+          "annualization_factor": 4,
+          "rounding_decimals": 2,
+          "net_profit_million_vnd": 14550959,
+          "opening_assets_million_vnd": 2550963342,
+          "closing_assets_million_vnd": 2657440573,
+          "opening_equity_million_vnd": 234031329,
+          "closing_equity_million_vnd": 248490506
+        }
       },
       "published_at": "2026-07-31",
       "source_archive_file": "reports/raw/VCB/auto-vcb-20261021/fb0bc8ebbad76c17.pdf",
@@ -3423,7 +3435,11 @@
         "cash_ending",
         "bank_cash_and_equivalents_cashflow_basis"
       ],
-      "financial_line_items_rejected_fields": []
+      "financial_line_items_rejected_fields": [],
+      "average_total_assets": 2604201957.5,
+      "average_equity": 241260917.5,
+      "roa_formula": "Quarter PAT × 4 / average opening and closing consolidated assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing consolidated equity × 100"
     },
     {
       "symbol": "VCB",
@@ -3435,8 +3451,8 @@
       "net_profit": 9041121,
       "net_profit_attributable": 9033302,
       "revenue": 25431117,
-      "roa": null,
-      "roe": null,
+      "roa": 1.35,
+      "roe": 14.4,
       "unit": "triệu VND",
       "ratio_unit": "%",
       "eps": 1081,
@@ -3473,7 +3489,19 @@
         "B04_Q3_begin_end_residual_million": "0",
         "bank_cash_equiv_not_B02_vault_cash": true,
         "FY2025_comparative_restated_vintage_in_private_queue": true,
-        "source_precision": "integer triệu VND; not underlying exact VND"
+        "source_precision": "integer triệu VND; not underlying exact VND",
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2026-Q2",
+          "closing_period": "2026-Q3",
+          "annualization_factor": 4,
+          "rounding_decimals": 2,
+          "net_profit_million_vnd": 9041121,
+          "opening_assets_million_vnd": 2657440573,
+          "closing_assets_million_vnd": 2682408935,
+          "opening_equity_million_vnd": 248490506,
+          "closing_equity_million_vnd": 253761146
+        }
       },
       "financial_line_items_extracted_fields": [
         "total_assets",
@@ -3945,7 +3973,11 @@
       "net_cash_change": -54037126,
       "cash_beginning": 672039664,
       "cash_ending": 618002538,
-      "bank_cash_and_equivalents_cashflow_basis": 618002538
+      "bank_cash_and_equivalents_cashflow_basis": 618002538,
+      "average_total_assets": 2669924754,
+      "average_equity": 251125826,
+      "roa_formula": "Quarter PAT × 4 / average opening and closing consolidated assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing consolidated equity × 100"
     }
   ],
   "sync_status": "records_found",
