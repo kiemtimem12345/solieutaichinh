@@ -1746,6 +1746,49 @@
           "statement": "Issuer confirms less than 5 percent difference between pre-audit and post-audit 2025 financial results, thus not required to explain profit difference; confirms exact 2025 audited consolidated net profit. Does not provide a B03 adjustment-by-line reconciliation or authorize deriving Q4 from mismatched reporting vintages.",
           "b03_comparative_variance_explained": false,
           "annual_report_signed_source_verified": true
+        },
+        "audited_cashflow_presentation": {
+          "status": "corroborated_derived_presentation_pending_acceptance_tests",
+          "scope": "consolidated",
+          "unit": "VND",
+          "basis": "FY2025 KPMG audited minus signed Q3/2025 9M; derived, not an independently audited quarter; original B01/B02 and first-issued B03 retained",
+          "quarter_vnd": {
+            "operating_cash_flow": 5146872074269,
+            "investing_cash_flow": -362171707370,
+            "financing_cash_flow": -6696716632277,
+            "net_cash_change": -1912016265378,
+            "foreign_exchange_effect": -28743126775,
+            "cash_beginning": 12616557939958,
+            "cash_ending": 10675798547805,
+            "dividends_paid": -146879152932,
+            "capital_expenditure": -1743747609693
+          },
+          "annual_vnd": {
+            "operating_cash_flow": 3990368093758,
+            "investing_cash_flow": -7318982155223,
+            "financing_cash_flow": -928898351454,
+            "net_cash_change": -4257512412919,
+            "foreign_exchange_effect": 242168409,
+            "cash_beginning": 14933068792315,
+            "cash_ending": 10675798547805,
+            "dividends_paid": -1724767984432,
+            "capital_expenditure": -2662439492218
+          },
+          "corroboration": {
+            "url": "https://ishareinvest.com/vi/insights/stocks/plx/bao-cao-tai-chinh/",
+            "checked_on": "2026-11-30",
+            "rounded_billion_vnd": {
+              "operating_cash_flow": 5146.9,
+              "investing_cash_flow": -362.2,
+              "financing_cash_flow": -6696.7,
+              "net_cash_change": -1912,
+              "capital_expenditure": -1743.7,
+              "dividends_paid": -146.9,
+              "cash_ending": 10675.8
+            },
+            "note": "External quarterly FX displays annual +0.2bn rather than derived quarterly FX -28.743bn; do not use that external FX value. nmquan direct request timed out."
+          },
+          "original_b01_cash_difference_vnd": -127355301578
         }
       },
       "published_at": "2026-02-02",
