@@ -12,7 +12,7 @@ function fragment(start,end) {
   return js.slice(a,b);
 }
 const context=vm.createContext({rows,q2,q4, cashflowBasisSelect:{value:'quarter'}, validNumber:v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v)), resolveStatementValue:(row,key)=>({value:row[key]??null})});
-vm.runInContext(fragment('const cashflowValue = ','const displayPeriod = ')+';globalThis.calc=cashflowValue;',context);
+vm.runInContext(fragment('const plxAuditedCashPresentation = ','const displayPeriod = ')+';globalThis.calc=cashflowValue;',context);
 const calc=(row,field)=>context.calc(row,field,rows,'NVL');
 const vnd=x=>Math.round(x*1e6);
 assert.equal(vnd(calc(q2,'cash_opening_basis_adjustment')),-45552261468);
