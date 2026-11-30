@@ -1997,14 +1997,37 @@
           "reported_operating_profit": 5764494.758773,
           "difference": 0,
           "status": "PASS"
-        }
+        },
+        "quarter_cashflow_status": "reviewed_h1_bridge_corroborated_with_explicit_opening_adjustment",
+        "quarter_opening_basis": "H1 soát xét",
+        "q3_b03_pdf_page": 6,
+        "q3_b03_pretax_vnd": 16980511052183,
+        "quarter_cash_bridge_vnd": {
+          "operating_cash_flow": 5615341019294,
+          "investing_cash_flow": -2320844826468,
+          "financing_cash_flow": 1233301494084,
+          "net_cash_change": 4527797686910,
+          "foreign_exchange_effect": -42869243006,
+          "opening": 11055638145352,
+          "closing": 15540551492269,
+          "adjustment": -15096987,
+          "sections_residual": 0,
+          "adjusted_cash_residual": 0,
+          "pretax_bridge_residual": 0
+        },
+        "quarter_cashflow_corroboration": [
+          "https://ishareinvest.com/vi/insights/stocks/gas/bao-cao-tai-chinh/",
+          "https://nmquan.vn/data/ma/GAS/luu-chuyen-tien-te",
+          "https://live.algolab.vn/report/ticker/GAS/GAS-20261112-AlgolabX-phan-tich"
+        ],
+        "opening_adjustment_cause": "Not established; arithmetic difference between annual opening values only."
       },
       "financial_line_items_schema_version": "2026-11-17-manual-visual-B01-B02-B03YTD-v2",
       "financial_line_items_schema_updated_at": "2026-11-17T13:00:00+07:00",
       "financial_line_items_updated_at": "2026-11-17T13:00:00+07:00",
       "cashflow_period_basis_ytd": "ytd_9m_reported_not_quarterized",
-      "cashflow_period_basis": "standalone_q3_pending_q2_comparator",
-      "cashflow_period_note": "Các trường *_ytd là số lũy kế 9 tháng ghi trên B03 Q3; trường operating_cash_flow/investing_cash_flow/financing_cash_flow của quý III được để trống cho đến khi có B03 Q2 cùng phạm vi.",
+      "cashflow_period_basis": "quarter_derived_mixed_vintage_explicit_adjustment",
+      "cashflow_period_note": "Q3 = 9M gốc trừ H1 soát xét; chênh số dư đầu năm -15.096.987 VND trình bày riêng, không phải dòng tiền. Giữ nguyên Q1/Q2 gốc.",
       "report_type": "BCTC hợp nhất GAS Q3/2026",
       "source_url": "https://www.pvgas.com.vn/DesktopModules/EasyDNNNews/DocumentDownload.ashx?articleid=14699&documentid=3432&moduleid=648&portalid=0",
       "source_index_url": "https://www.pvgas.com.vn/quan-he-co-%C4%91ong/bao-cao-tai-chinh-hop-nhat-quy-32026",
@@ -2114,7 +2137,15 @@
         "status": "printed_subtotal_component_mismatch_preserved",
         "note": "Giữ nguyên subtotal in trên BCTC; không sửa hoặc cân lại các cấu phần."
       },
-      "data_quality_flags": []
+      "data_quality_flags": [],
+      "operating_cash_flow": 5615341.019294,
+      "investing_cash_flow": -2320844.826468,
+      "financing_cash_flow": 1233301.494084,
+      "net_cash_change": 4527797.68691,
+      "foreign_exchange_effect": -42869.243006,
+      "cash_beginning": 11055638.145352,
+      "cash_ending": 15540551.492269,
+      "cash_opening_basis_adjustment": -15.096987
     }
   ],
   "sync_status": "records_found",
