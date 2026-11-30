@@ -113,7 +113,17 @@ def check(a,d):
  assert row["report_type"].startswith("BCTC hợp nhất MBB Q3/2026")
  assert row["unit"]=="triệu VND" and row["symbol"]=="MBB"
  assert row["verification_status"]=="issuer_signed_original_visual_verified_B02a_B03a_B04a_Q3_9M_minus_H1_27_exact_million_vnd_checks"
- assert row["roa"] is None and row["roe"] is None and row["eps"] is None
+ assert row["eps"] is None
+ # Derived ratios are not source-transcribed BCTC fields.
+ assert row["average_total_assets"]==(q2["total_assets"]+row["total_assets"])/2
+ assert row["average_equity"]==(q2["equity"]+row["equity"])/2
+ assert row["roa"]==round(row["net_profit"]*400/row["average_total_assets"],2)==1.85
+ assert row["roe"]==round(row["net_profit"]*400/row["average_equity"],2)==20.57
+ rb=row["source_validation"]["derived_ratio_basis"]
+ assert rb["scope"]=="consolidated" and rb["opening_period"]=="2026-Q2" and rb["closing_period"]=="2026-Q3"
+ assert rb["annualization_factor"]==4 and rb["rounding_decimals"]==2
+ for k,expected in (("net_profit_million_vnd",row["net_profit"]),("opening_assets_million_vnd",q2["total_assets"]),("closing_assets_million_vnd",row["total_assets"]),("opening_equity_million_vnd",q2["equity"]),("closing_equity_million_vnd",row["equity"])):
+  assert rb[k]==expected,k
  assert row["eps_ytd"]==2563
  assert row["source_url"]==a["signed_pdf"]["Q3"]["url"]
  sv=row["source_validation"]
@@ -172,9 +182,13 @@ def main():
  x=json.loads(json.dumps(d))
  next(z for z in x["items"] if z["period"]=="2026-Q3")["cash_beginning"]=239259989
  deny(x)
+ for key in ("roa","roe","average_total_assets","average_equity"):
+  x=json.loads(json.dumps(d))
+  next(z for z in x["items"] if z["period"]=="2026-Q3")[key]+=1
+  deny(x)
  print("PASS MBB consolidated Q3 2026 signed specialist B02a/B03a/B04a bank model; "
        "27/27 exact million-VND accounting identities, 9M-minus-H1 standalone cash "
        "CFO -12,063,094 CFI -789,880 CFF +5,047,866, Q3 PAT 8,251,873, "
-       "MBB seven financial periods in scope; 5 negative tests.")
+       "MBB seven financial periods in scope; 9 negative tests; annualized ROA/ROE verified.")
 if __name__=="__main__":
  main()
