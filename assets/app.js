@@ -1338,8 +1338,12 @@
         // but their financial values are blanked by rowsFor until the scope is verified.
         if (hasUnverifiedReportScope(item)) return basis !== 'separate';
         const description = String(item.report_type || '').toLowerCase();
-        if (basis === 'separate') return /riêng lẻ|riêng/.test(description) && !/hợp nhất/.test(description);
-        return !/riêng lẻ|riêng/.test(description);
+        // "KQKD riêng quý" describes the period, not the reporting entity.
+        // Explicit consolidated scope takes precedence over incidental wording.
+        const declared = String(item?.source_validation?.source_scope || item?.source_validation?.scope || '').toLowerCase();
+        if (declared === 'consolidated' || /hợp nhất/.test(description)) return basis !== 'separate';
+        if (declared === 'parent_company' || /riêng lẻ|công ty mẹ|^bctc riêng\b/.test(description)) return basis === 'separate';
+        return basis === 'separate' ? /riêng/.test(description) : !/riêng/.test(description);
       });
     };
     const plxAuditedCashPresentation = (item, ticker) => {
@@ -1631,6 +1635,9 @@
           : []
       );
       if (rejectedDetailFields.has(key)) return { value: null, formula: '' };
+      if (key === 'pb' && validNumber(item.pb) && item.source_validation?.pb_basis) {
+        return { value: Number(item.pb), formula: 'P/B cuối kỳ = giá đóng cửa chưa điều chỉnh / BVPS thuộc cổ đông công ty mẹ; số cổ phiếu lưu hành cùng kỳ.' };
+      }
       const industry = industryFor(String(ticker || 'MBB').toUpperCase());
 
       // For securities companies the official statement's operating-revenue
@@ -2154,7 +2161,9 @@
         { label: 'Hệ số thanh toán nhanh (lần)', formula: 'quick_ratio', ratio: true, level: 1 },
         { label: 'Cơ sở tính ROA', key: 'roa_formula', text: true },
         { label: 'Cơ sở tính ROE', key: 'roe_formula', text: true },
-        { label: 'Đơn vị tỷ số', key: 'ratio_unit', text: true }
+        { label: 'Đơn vị tỷ số', key: 'ratio_unit', text: true },
+        { label: 'ĐỊNH GIÁ THEO GIÁ CUỐI KỲ', type: 'section' },
+        { label: 'P/B (lần)', key: 'pb', ratio: true, level: 1 }
       ];
       if (activeStatement === 'valuation') return [
         { label: 'CHỈ SỐ ĐỊNH GIÁ', type: 'section' },
@@ -2369,7 +2378,9 @@
               validNumber(resolvedValue) && Number(resolvedValue) > 0 &&
               Math.round((Number(item.revenue) + Number(resolvedValue) - Number(item.gross_profit)) * 1000000) === 0;
             const displayValue = def.negativeExpense && !preserveSourceCredit && validNumber(resolvedValue) ? -Math.abs(Number(resolvedValue)) : resolvedValue;
-            const displayed = statementNumber(displayValue, item, Boolean(def.ratio));
+            const displayed = def.key === 'pb' && validNumber(displayValue)
+              ? new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(displayValue))
+              : statementNumber(displayValue, item, Boolean(def.ratio));
             const derivedTitle = resolved.formula ? ' title="' + escapeHtml(resolved.formula) + '"' : '';
             const ratioSuffix = ['pb','pe','ev_ebitda'].includes(def.key) ? ' lần'
               : def.key === 'eps' ? ' đ/cp'
