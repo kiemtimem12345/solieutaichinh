@@ -2158,7 +2158,9 @@
         { label: 'Hệ số thanh toán nhanh (lần)', formula: 'quick_ratio', ratio: true, level: 1 },
         { label: 'Cơ sở tính ROA', key: 'roa_formula', text: true },
         { label: 'Cơ sở tính ROE', key: 'roe_formula', text: true },
-        { label: 'Đơn vị tỷ số', key: 'ratio_unit', text: true }
+        { label: 'Đơn vị tỷ số', key: 'ratio_unit', text: true },
+        { label: 'ĐỊNH GIÁ THEO GIÁ CUỐI KỲ', type: 'section' },
+        { label: 'P/B (lần)', key: 'pb', ratio: true, level: 1 }
       ];
       if (activeStatement === 'valuation') return [
         { label: 'CHỈ SỐ ĐỊNH GIÁ', type: 'section' },
