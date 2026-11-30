@@ -344,8 +344,8 @@
       "net_profit": 183901.83689,
       "net_profit_attributable": 183901.83689,
       "revenue": 1159674.86634,
-      "roa": null,
-      "roe": null,
+      "roa": 3.22,
+      "roe": 5.88,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/VCI_Baocaotaichinh_Q2_2025.pdf",
@@ -404,7 +404,19 @@
         "old_cfo_cfi_cff_null_until_signed_validation": false,
         "source_verified_B01_B02_B03": true,
         "original_pdf_hash_verified": true,
-        "cashflow_period_validated": "2025-H1 YTD minus 2025-Q1 YTD on exact signed original current-period, no customer custody"
+        "cashflow_period_validated": "2025-H1 YTD minus 2025-Q1 YTD on exact signed original current-period, no customer custody",
+        "derived_ratio_basis": {
+          "scope": "single_company_no_subsidiaries",
+          "opening_period": "2025-Q1",
+          "closing_period": "2025-Q2",
+          "annualization_factor": 4,
+          "net_profit_million_vnd": 183901.83689,
+          "opening_assets_million_vnd": 23727625.262449,
+          "closing_assets_million_vnd": 21897761.800316,
+          "opening_equity_million_vnd": 12580122.587585,
+          "closing_equity_million_vnd": 12439055.746396,
+          "rounding_decimals": 2
+        }
       },
       "published_at": "2025-07-18",
       "source_archive_file": "reports/raw/VCI/auto-vci-20261021/70c08fb3733de0e5.pdf",
@@ -648,7 +660,11 @@
         "foreign_exchange_effect_ytd",
         "cash_equivalents_only"
       ],
-      "financial_line_items_rejected_fields": []
+      "financial_line_items_rejected_fields": [],
+      "average_total_assets": 22812693.5313825,
+      "average_equity": 12509589.1669905,
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
     },
     {
       "symbol": "VCI",
@@ -660,8 +676,8 @@
       "net_profit": 420260.805822,
       "net_profit_attributable": 420260.805822,
       "revenue": 1443289.075867,
-      "roa": null,
-      "roe": null,
+      "roa": 6.51,
+      "roe": 13.39,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://www.vietcap.com.vn/api/cms-api/uploads/froala/files/20251015%20-%20VCI%20-%20CBTT%20BCTC%20Q3.2025.pdf",
@@ -699,7 +715,19 @@
         "source_verified_B01_B02_B03": true,
         "q3_quarter_cashflow_verified_exact_vnd": true,
         "quarter_cash_bridge_residual_vnd": "0",
-        "reviewed_prior_H1_source_ledger": "reports/source-audits/VCI-2025Q2-signed-original-reviewed-H1-exact-VND.json"
+        "reviewed_prior_H1_source_ledger": "reports/source-audits/VCI-2025Q2-signed-original-reviewed-H1-exact-VND.json",
+        "derived_ratio_basis": {
+          "scope": "single_company_no_subsidiaries",
+          "opening_period": "2025-Q2",
+          "closing_period": "2025-Q3",
+          "annualization_factor": 4,
+          "net_profit_million_vnd": 420260.805822,
+          "opening_assets_million_vnd": 21897761.800316,
+          "closing_assets_million_vnd": 29717532.042853,
+          "opening_equity_million_vnd": 12439055.746396,
+          "closing_equity_million_vnd": 12669964.550972,
+          "rounding_decimals": 2
+        }
       },
       "published_at": "2025-10-15",
       "source_archive_file": "reports/raw/VCI/auto-vci-20261021/ceeef626c2647bcb.pdf",
@@ -973,7 +1001,11 @@
         "net_profit_attributable",
         "foreign_exchange_effect_ytd"
       ],
-      "financial_line_items_rejected_fields": []
+      "financial_line_items_rejected_fields": [],
+      "average_total_assets": 25807646.9215845,
+      "average_equity": 12554510.148683999,
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
     },
     {
       "symbol": "VCI",
@@ -985,8 +1017,8 @@
       "net_profit": 442924.08184,
       "net_profit_attributable": 442924.08184,
       "revenue": 1526308.619569,
-      "roa": null,
-      "roe": null,
+      "roa": 5.39,
+      "roe": 11.55,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://www.vietcap.com.vn/api/cms-api/uploads/froala/files/20260119%20%20-%20VCI%20-%20CBTT%20Bao%20cao%20tai%20chinh%20Q4.2025.pdf",
@@ -1025,7 +1057,19 @@
         "b01_b02_b03_issuer_original_exact_vnd": true,
         "year_end_audited_FY2025_checked_current_year_fields_match": true,
         "q4_quarter_cashflow_zero_residual_vnd": "0",
-        "disclosure_accounting_vintage": "2025Q4 as-filed vs PwC audited FY2025 both retained, tested 19 key fields same; other uninspected notes not declared equal"
+        "disclosure_accounting_vintage": "2025Q4 as-filed vs PwC audited FY2025 both retained, tested 19 key fields same; other uninspected notes not declared equal",
+        "derived_ratio_basis": {
+          "scope": "single_company_no_subsidiaries",
+          "opening_period": "2025-Q3",
+          "closing_period": "2025-Q4",
+          "annualization_factor": 4,
+          "net_profit_million_vnd": 442924.08184,
+          "opening_assets_million_vnd": 29717532.042853,
+          "closing_assets_million_vnd": 36005864.835815,
+          "opening_equity_million_vnd": 12669964.550972,
+          "closing_equity_million_vnd": 18009896.539949,
+          "rounding_decimals": 2
+        }
       },
       "published_at": "2026-01-19",
       "source_archive_file": "reports/raw/VCI/auto-vci-20261021/50ea490edbd4fd71.zip",
@@ -1306,7 +1350,11 @@
       "investing_cash_flow_calculation": "2025 FY signed original B03 / PwC audited CFI minus signed 2025 9M CFI, exact VND",
       "financing_cash_flow_calculation": "2025 FY signed original B03 / PwC audited CFF minus signed 2025 9M CFF, exact VND",
       "cash_beginning_calculation": "2025Q3 signed issuer 9M B03 Sept30 ending cash",
-      "cash_ending_calculation": "2025 FY issuer and PwC audit B03 year-end cash, equal B01 code111"
+      "cash_ending_calculation": "2025 FY issuer and PwC audit B03 year-end cash, equal B01 code111",
+      "average_total_assets": 32861698.439333998,
+      "average_equity": 15339930.5454605,
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
     },
     {
       "symbol": "VCI",
@@ -1318,8 +1366,8 @@
       "net_profit": 340729.881088,
       "net_profit_attributable": 340729.881088,
       "revenue": 1406482.341875,
-      "roa": null,
-      "roe": null,
+      "roa": 3.73,
+      "roe": 7.72,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://www.vietcap.com.vn/api/cms-api/uploads/froala/files/20260420%20-%20VCI%20-%20Bao%20Cao%20Tai%20Chinh%20Q1.2026.pdf",
@@ -1355,7 +1403,19 @@
         "client_cash_outside_company_B01_verified": true,
         "issuer_original_exact_vnd_18_identities": true,
         "source_verified_B01_B02_B03": true,
-        "prior_year_opening_cash_equivalent_match_exact": true
+        "prior_year_opening_cash_equivalent_match_exact": true,
+        "derived_ratio_basis": {
+          "scope": "single_company_no_subsidiaries",
+          "opening_period": "2025-Q4",
+          "closing_period": "2026-Q1",
+          "annualization_factor": 4,
+          "net_profit_million_vnd": 340729.881088,
+          "opening_assets_million_vnd": 36005864.835815,
+          "closing_assets_million_vnd": 37097383.539481,
+          "opening_equity_million_vnd": 18009896.539949,
+          "closing_equity_million_vnd": 17319426.802265,
+          "rounding_decimals": 2
+        }
       },
       "published_at": "2026-04-20",
       "source_archive_file": "reports/raw/VCI/auto-vci-20261021/f9f79b469fb94e87.zip",
@@ -1594,7 +1654,11 @@
         "cash_beginning_reported_ytd",
         "cash_ending_ytd"
       ],
-      "financial_line_items_rejected_fields": []
+      "financial_line_items_rejected_fields": [],
+      "average_total_assets": 36551624.187648,
+      "average_equity": 17664661.671107,
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
     },
     {
       "symbol": "VCI",
@@ -1606,8 +1670,8 @@
       "net_profit": 250588.812865,
       "net_profit_attributable": 250588.812865,
       "revenue": 1175848.817294,
-      "roa": null,
-      "roe": null,
+      "roa": 2.61,
+      "roe": 5.82,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/VCI_Baocaotaichinh_Q2_2026_1.pdf",
@@ -1656,7 +1720,19 @@
         },
         "automatic_extraction_exhausted_historical": true,
         "signed_source_manual_resolution_complete": true,
-        "legacy_automatic_extraction_exhausted_flag_interpreted_as_historical": true
+        "legacy_automatic_extraction_exhausted_flag_interpreted_as_historical": true,
+        "derived_ratio_basis": {
+          "scope": "single_company_no_subsidiaries",
+          "opening_period": "2026-Q1",
+          "closing_period": "2026-Q2",
+          "annualization_factor": 4,
+          "net_profit_million_vnd": 250588.812865,
+          "opening_assets_million_vnd": 37097383.539481,
+          "closing_assets_million_vnd": 39727391.134343,
+          "opening_equity_million_vnd": 17319426.802265,
+          "closing_equity_million_vnd": 17137894.988461,
+          "rounding_decimals": 2
+        }
       },
       "published_at": "2026-07-20",
       "source_archive_file": "reports/raw/VCI/auto-vci-20261021/a8fec422bac195c1.pdf",
@@ -1925,7 +2001,11 @@
         "broker_custody_revenue",
         "broker_total_operating_revenue"
       ],
-      "financial_line_items_rejected_fields": []
+      "financial_line_items_rejected_fields": [],
+      "average_total_assets": 38412387.336912,
+      "average_equity": 17228660.895363,
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
     },
     {
       "symbol": "VCI",
@@ -1937,8 +2017,8 @@
       "net_profit": 367407.505316,
       "net_profit_attributable": null,
       "revenue": 1304683.609187,
-      "roa": null,
-      "roe": null,
+      "roa": 3.67,
+      "roe": 8.62,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2506191/20261020%20-%20VCI%20-%20BCTC%20Q3.2026%20va%20Giai%20trinh%20chenh%20lech%20loi%20nhuan.pdf",
@@ -1993,7 +2073,19 @@
         ],
         "h1_vs_q2_same_6m_cashflow_exact_match": true,
         "signed_q3_ytd_cashflow_verified_against_reviewed_h1": true,
-        "visual_evidence_workflow_run": 44918419435
+        "visual_evidence_workflow_run": 44918419435,
+        "derived_ratio_basis": {
+          "scope": "single_company_no_subsidiaries",
+          "opening_period": "2026-Q2",
+          "closing_period": "2026-Q3",
+          "annualization_factor": 4,
+          "net_profit_million_vnd": 367407.505316,
+          "opening_assets_million_vnd": 39727391.134343,
+          "closing_assets_million_vnd": 40401402.835579,
+          "opening_equity_million_vnd": 17137894.988461,
+          "closing_equity_million_vnd": 16948055.184291,
+          "rounding_decimals": 2
+        }
       },
       "published_at": "2026-10-20",
       "source_archive_file": "reports/raw/VCI/auto-vci-20261021/6f334985f6fb89bb.pdf",
@@ -2210,7 +2302,11 @@
       "investing_cash_flow_calculation": "Signed Q3 9M B03 CFI minus PwC-reviewed issuer H1 6M B03 CFI, exact VND",
       "financing_cash_flow_calculation": "Signed Q3 9M B03 CFF minus PwC-reviewed issuer H1 6M B03 CFF, exact VND",
       "cash_beginning_calculation": "Reviewed H1 B03 June 30 closing cash; same original Q2 B03 six-month cash balance",
-      "cash_ending_calculation": "Signed Q3 9M B03 cash ending; exact bridge zero VND"
+      "cash_ending_calculation": "Signed Q3 9M B03 cash ending; exact bridge zero VND",
+      "average_total_assets": 40064396.984961,
+      "average_equity": 17042975.086376,
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
     }
   ],
   "source_index_url": "https://finance.vietstock.vn/VCI/tai-tai-lieu.htm?doctype=1",
