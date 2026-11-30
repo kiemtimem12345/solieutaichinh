@@ -39,6 +39,8 @@ jobs:
         run: python scripts/verify_mbb_2026q3_signed_original.py
       - name: Verify MBB historical P/B across seven quarters
         run: python scripts/verify_mbb_historical_pb.py
+      - name: Verify ACB reviewed H1 2026 cash and quarter quarantine
+        run: python scripts/verify_acb_h1_2026.py
       - name: Verify 7 quarters MBB bank P&L against signed B03a current-quarter sources
         run: python scripts/verify_mbb_income.py
       - name: Audit report scope and distinguish missing from unconfirmed
