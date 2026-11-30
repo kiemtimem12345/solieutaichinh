@@ -1635,6 +1635,9 @@
           : []
       );
       if (rejectedDetailFields.has(key)) return { value: null, formula: '' };
+      if (key === 'pb' && validNumber(item.pb) && item.source_validation?.pb_basis) {
+        return { value: Number(item.pb), formula: 'P/B cuối kỳ = giá đóng cửa chưa điều chỉnh / BVPS thuộc cổ đông công ty mẹ; số cổ phiếu lưu hành cùng kỳ.' };
+      }
       const industry = industryFor(String(ticker || 'MBB').toUpperCase());
 
       // For securities companies the official statement's operating-revenue
@@ -2375,7 +2378,9 @@
               validNumber(resolvedValue) && Number(resolvedValue) > 0 &&
               Math.round((Number(item.revenue) + Number(resolvedValue) - Number(item.gross_profit)) * 1000000) === 0;
             const displayValue = def.negativeExpense && !preserveSourceCredit && validNumber(resolvedValue) ? -Math.abs(Number(resolvedValue)) : resolvedValue;
-            const displayed = statementNumber(displayValue, item, Boolean(def.ratio));
+            const displayed = def.key === 'pb' && validNumber(displayValue)
+              ? new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(displayValue))
+              : statementNumber(displayValue, item, Boolean(def.ratio));
             const derivedTitle = resolved.formula ? ' title="' + escapeHtml(resolved.formula) + '"' : '';
             const ratioSuffix = ['pb','pe','ev_ebitda'].includes(def.key) ? ' lần'
               : def.key === 'eps' ? ' đ/cp'
