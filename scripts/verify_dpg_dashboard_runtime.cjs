@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const js=fs.readFileSync('assets/app.js','utf8');
 const rows=JSON.parse(fs.readFileSync('data/financials-DPG.json','utf8')).items;
-const a=js.indexOf('const cashflowValue = '),b=js.indexOf('const displayPeriod = ',a);
+const a=js.indexOf('const plxAuditedCashPresentation = '),b=js.indexOf('const displayPeriod = ',a);
 assert(a>=0&&b>a);
 const ctx=vm.createContext({cashflowBasisSelect:{value:'quarter'},validNumber:v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v)),resolveStatementValue:()=>({value:999999})});
 vm.runInContext(js.slice(a,b)+';globalThis.calc=cashflowValue;',ctx);
