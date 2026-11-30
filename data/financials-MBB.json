@@ -2622,7 +2622,13 @@
         "revenue",
         "revenue_ytd",
         "total_assets",
-        "total_liabilities"
+        "total_liabilities",
+        "bank_trading_securities_gross",
+        "bank_trading_securities_provision",
+        "bank_debt_purchases_net",
+        "bank_debt_purchases_gross",
+        "bank_debt_purchases_provision",
+        "bank_non_controlling_equity"
       ],
       "financial_line_items_manually_verified_fields": [
         "bank_available_for_sale_securities",
@@ -2688,7 +2694,13 @@
         "revenue",
         "revenue_ytd",
         "total_assets",
-        "total_liabilities"
+        "total_liabilities",
+        "bank_trading_securities_gross",
+        "bank_trading_securities_provision",
+        "bank_debt_purchases_net",
+        "bank_debt_purchases_gross",
+        "bank_debt_purchases_provision",
+        "bank_non_controlling_equity"
       ],
       "financial_line_items_rejected_fields": [],
       "bank_income_statement_review": {
@@ -2761,12 +2773,19 @@
           "annualization_factor": 4,
           "rounding_decimals": 2,
           "source": "previously verified signed quarterly statements"
-        }
+        },
+        "source_ledger_balance_fields_completed": true
       },
       "average_total_assets": 1785435057,
       "average_equity": 160452126,
       "roa_formula": "Lợi nhuận sau thuế quý / bình quân tổng tài sản đầu và cuối quý × 4 × 100",
-      "roe_formula": "Lợi nhuận sau thuế quý / bình quân vốn chủ sở hữu đầu và cuối quý × 4 × 100"
+      "roe_formula": "Lợi nhuận sau thuế quý / bình quân vốn chủ sở hữu đầu và cuối quý × 4 × 100",
+      "bank_trading_securities_gross": 41494707,
+      "bank_trading_securities_provision": -51022,
+      "bank_debt_purchases_net": 6435425,
+      "bank_debt_purchases_gross": 6489462,
+      "bank_debt_purchases_provision": -54037,
+      "bank_non_controlling_equity": 7124845
     }
   ],
   "note": "Đã xác minh thủ công 10 kỳ hợp nhất từ Q1/2024 đến Q2/2026 theo tài liệu trong danh mục VietstockFinance. Đơn vị tiền tệ: triệu VND. Lợi nhuận lấy theo cột phát sinh trong quý, không dùng số lũy kế. ROA/ROE là tỷ suất thường niên hóa tự tính từ lợi nhuận sau thuế quý và bình quân số dư đầu/cuối quý; không phải tỷ lệ được trích nguyên văn từ báo cáo. Chưa có Q3/2026 trong danh mục tài liệu được kiểm tra tại thời điểm này. | Bổ sung 6 kỳ B03a KQKD hợp nhất MBB Q1/2025–Q2/2026: 19 dòng mới/đã thiếu mỗi kỳ, kiểm tra 8 đẳng thức/kỳ từ trang PDF nguồn, giữ đơn vị triệu VND.",
