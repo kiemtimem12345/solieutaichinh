@@ -1484,7 +1484,9 @@
           "opening_equity_million_vnd": 18009896.539949,
           "closing_equity_million_vnd": 17319426.802265,
           "rounding_decimals": 2
-        }
+        },
+        "pb_pending_reason": "2026-03-26 ex-right price reset before April bonus-share completion; verify period-end outstanding count and comparable economic denominator, disclose legal vs pro forma valuation rather than mixing bases.",
+        "pb_pending_price_url": "https://web.stockbiz.vn/Stocks/VCI/LookupQuote.aspx?Date=01/04/2026"
       },
       "published_at": "2026-04-20",
       "source_archive_file": "reports/raw/VCI/auto-vci-20261021/f9f79b469fb94e87.zip",
@@ -1801,6 +1803,18 @@
           "opening_equity_million_vnd": 17319426.802265,
           "closing_equity_million_vnd": 17137894.988461,
           "rounding_decimals": 2
+        },
+        "pb_basis": {
+          "scope": "single_company_no_subsidiaries",
+          "price_date": "30/06/2026",
+          "price_unadjusted_vnd": 24350,
+          "price_source": "https://web.stockbiz.vn/Stocks/VCI/LookupQuote.aspx?Date=30%2F06%2F2026",
+          "shares_source": "https://vsdc.vn/vi/ad/194687",
+          "shares_corroboration_url": "https://www.vietcap.com.vn/tin-tuc/vietcap-dat-duoc-loi-nhuan-truoc-thue-271-ty-dong-trong-q2-2026",
+          "ordinary_shares_outstanding": 1147631925,
+          "parent_equity_million_vnd": 17137894.988461,
+          "balance_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/VCI_Baocaotaichinh_Q2_2026_1.pdf",
+          "method": "Unadjusted close divided by equity per actual ordinary share; no subsidiaries; market cap million VND"
         }
       },
       "published_at": "2026-07-20",
@@ -2074,7 +2088,12 @@
       "average_total_assets": 38412387.336912,
       "average_equity": 17228660.895363,
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
-      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
+      "price": 24350,
+      "shares_outstanding": 1147631925,
+      "bvps": 14933.267901606168,
+      "pb": 1.63,
+      "market_cap": 27944837.37375
     },
     {
       "symbol": "VCI",
@@ -2154,6 +2173,18 @@
           "opening_equity_million_vnd": 17137894.988461,
           "closing_equity_million_vnd": 16948055.184291,
           "rounding_decimals": 2
+        },
+        "pb_basis": {
+          "scope": "single_company_no_subsidiaries",
+          "price_date": "30/09/2026",
+          "price_unadjusted_vnd": 19350,
+          "price_source": "https://web.stockbiz.vn/Stocks/VCI/LookupQuote.aspx?Date=30%2F09%2F2026",
+          "shares_source": "https://vsdc.vn/vi/ad/198629",
+          "shares_corroboration_url": "https://www.vietcap.com.vn/tin-tuc/vietcap-dat-duoc-loi-nhuan-truoc-thue-271-ty-dong-trong-q2-2026",
+          "ordinary_shares_outstanding": 1152231925,
+          "parent_equity_million_vnd": 16948055.184291,
+          "balance_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2506191/20261020%20-%20VCI%20-%20BCTC%20Q3.2026%20va%20Giai%20trinh%20chenh%20lech%20loi%20nhuan.pdf",
+          "method": "Unadjusted close divided by equity per actual ordinary share; no subsidiaries; market cap million VND"
         }
       },
       "published_at": "2026-10-20",
@@ -2375,7 +2406,12 @@
       "average_total_assets": 40064396.984961,
       "average_equity": 17042975.086376,
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
-      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
+      "price": 19350,
+      "shares_outstanding": 1152231925,
+      "bvps": 14708.892208737405,
+      "pb": 1.32,
+      "market_cap": 22295687.74875
     }
   ],
   "source_index_url": "https://finance.vietstock.vn/VCI/tai-tai-lieu.htm?doctype=1",
