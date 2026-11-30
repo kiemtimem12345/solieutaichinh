@@ -65,7 +65,9 @@
           "closing_equity_million_vnd": 12580122.587585,
           "rounding_decimals": 2,
           "opening_source": "Vietcap 2024 annual report, audited B01-CTCK, text extraction; visual confirmation pending",
-          "opening_source_status": "text_extracted_visual_pending"
+          "opening_source_status": "text_extracted_visual_pending",
+          "opening_corroboration_url": "https://www.vietcap.com.vn/api/cms-api/uploads/froala/files/20250814%20-%20VCI%20-%20CBTT%20BCTC%206T%20nam%202025.pdf",
+          "opening_corroboration_status": "reviewed H1 text and issuer Q1 results corroborate; PDF screenshot size limit"
         }
       },
       "published_at": "2025-04-18",
@@ -435,6 +437,17 @@
           "opening_equity_million_vnd": 12580122.587585,
           "closing_equity_million_vnd": 12439055.746396,
           "rounding_decimals": 2
+        },
+        "pb_basis": {
+          "scope": "single_company_no_subsidiaries",
+          "price_date": "30/06/2025",
+          "price_unadjusted_vnd": 35750,
+          "price_source": "https://web.stockbiz.vn/Stocks/VCI/LookupQuote.aspx?Date=30%2F06%2F2025",
+          "shares_source": "https://www.vietcap.com.vn/api/cms-api/uploads/froala/files/20250814%20-%20VCI%20-%20CBTT%20BCTC%206T%20nam%202025.pdf#page=67",
+          "ordinary_shares_outstanding": 718099480,
+          "parent_equity_million_vnd": 12439055.746396,
+          "balance_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/VCI_Baocaotaichinh_Q2_2025.pdf",
+          "method": "Unadjusted close divided by equity per actual ordinary share; no subsidiaries; market cap million VND"
         }
       },
       "published_at": "2025-07-18",
@@ -683,7 +696,12 @@
       "average_total_assets": 22812693.5313825,
       "average_equity": 12509589.1669905,
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
-      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
+      "price": 35750,
+      "shares_outstanding": 718099480,
+      "bvps": 17322.190160054146,
+      "pb": 2.06,
+      "market_cap": 25672056.41
     },
     {
       "symbol": "VCI",
@@ -746,6 +764,17 @@
           "opening_equity_million_vnd": 12439055.746396,
           "closing_equity_million_vnd": 12669964.550972,
           "rounding_decimals": 2
+        },
+        "pb_basis": {
+          "scope": "single_company_no_subsidiaries",
+          "price_date": "30/09/2025",
+          "price_unadjusted_vnd": 43450,
+          "price_source": "https://web.stockbiz.vn/Stocks/VCI/LookupQuote.aspx?Date=30%2F09%2F2025",
+          "shares_source": "https://web.vsd.vn/vi/ad/185542",
+          "ordinary_shares_outstanding": 722600000,
+          "parent_equity_million_vnd": 12669964.550972,
+          "balance_source": "https://www.vietcap.com.vn/api/cms-api/uploads/froala/files/20251015%20-%20VCI%20-%20CBTT%20BCTC%20Q3.2025.pdf",
+          "method": "Unadjusted close divided by equity per actual ordinary share; no subsidiaries; market cap million VND"
         }
       },
       "published_at": "2025-10-15",
@@ -1024,7 +1053,12 @@
       "average_total_assets": 25807646.9215845,
       "average_equity": 12554510.148683999,
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
-      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
+      "price": 43450,
+      "shares_outstanding": 722600000,
+      "bvps": 17533.856284212565,
+      "pb": 2.48,
+      "market_cap": 31396970
     },
     {
       "symbol": "VCI",
@@ -1088,6 +1122,17 @@
           "opening_equity_million_vnd": 12669964.550972,
           "closing_equity_million_vnd": 18009896.539949,
           "rounding_decimals": 2
+        },
+        "pb_basis": {
+          "scope": "single_company_no_subsidiaries",
+          "price_date": "31/12/2025",
+          "price_unadjusted_vnd": 35300,
+          "price_source": "https://web.stockbiz.vn/Stocks/VCI/LookupQuote.aspx?Date=31%2F12%2F2025",
+          "shares_source": "https://cafef.vn/du-lieu/vci-2364207/vci-so-luong-co-phieu-co-quyen-bieu-quyet-dang-luu-hanh-la-850100000-cp.chn",
+          "ordinary_shares_outstanding": 850100000,
+          "parent_equity_million_vnd": 18009896.539949,
+          "balance_source": "https://www.vietcap.com.vn/api/cms-api/uploads/froala/files/20260119%20%20-%20VCI%20-%20CBTT%20Bao%20cao%20tai%20chinh%20Q4.2025.pdf",
+          "method": "Unadjusted close divided by equity per actual ordinary share; no subsidiaries; market cap million VND"
         }
       },
       "published_at": "2026-01-19",
@@ -1373,7 +1418,12 @@
       "average_total_assets": 32861698.439333998,
       "average_equity": 15339930.5454605,
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
-      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
+      "price": 35300,
+      "shares_outstanding": 850100000,
+      "bvps": 21185.621150392893,
+      "pb": 1.67,
+      "market_cap": 30008530
     },
     {
       "symbol": "VCI",
