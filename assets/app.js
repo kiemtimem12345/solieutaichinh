@@ -1338,8 +1338,12 @@
         // but their financial values are blanked by rowsFor until the scope is verified.
         if (hasUnverifiedReportScope(item)) return basis !== 'separate';
         const description = String(item.report_type || '').toLowerCase();
-        if (basis === 'separate') return /riêng lẻ|riêng/.test(description) && !/hợp nhất/.test(description);
-        return !/riêng lẻ|riêng/.test(description);
+        // "KQKD riêng quý" describes the period, not the reporting entity.
+        // Explicit consolidated scope takes precedence over incidental wording.
+        const declared = String(item?.source_validation?.source_scope || item?.source_validation?.scope || '').toLowerCase();
+        if (declared === 'consolidated' || /hợp nhất/.test(description)) return basis !== 'separate';
+        if (declared === 'parent_company' || /riêng lẻ|công ty mẹ|^bctc riêng\b/.test(description)) return basis === 'separate';
+        return basis === 'separate' ? /riêng/.test(description) : !/riêng/.test(description);
       });
     };
     const plxAuditedCashPresentation = (item, ticker) => {
