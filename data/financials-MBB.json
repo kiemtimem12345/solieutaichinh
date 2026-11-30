@@ -382,7 +382,27 @@
       },
       "financial_line_items_rejected_fields": [],
       "financing_cash_flow_calculation": "signed Q1 equals Q1 YTD",
-      "net_cash_change_calculation": "signed Q1 equals Q1 YTD"
+      "net_cash_change_calculation": "signed Q1 equals Q1 YTD",
+      "pb": 1.24,
+      "price": 24100,
+      "market_cap": 147064771.0819,
+      "bvps": 19432.64347998384,
+      "shares_outstanding": 6102272659,
+      "source_validation": {
+        "pb_basis": {
+          "price_date": "31/03/2025",
+          "price_unadjusted_vnd": 24100,
+          "price_source": "https://web.stockbiz.vn/Stocks/MBB/LookupQuote.aspx?Date=31%2F03%2F2025",
+          "shares_source": "https://www.mbbank.com.vn/nha-dau-tu/thong-bao/thong-bao-giao-dich-chung-khoan-thay-doi-dang-ky-niem-yet-2025-2-28-9-0-22",
+          "balance_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/MBB_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+          "balance_pdf_page": 4,
+          "charter_capital_million_vnd": 61022727,
+          "shares_basis": "Exact count from issuer/registration disclosure, corroborated by period-end signed charter capital at 10000 VND par, no treasury deduction shown; not weighted EPS shares",
+          "ordinary_shares_outstanding": 6102272659,
+          "parent_equity_million_vnd": 118583289,
+          "method": "unadjusted closing price / (consolidated equity less NCI, converted to VND / actual ordinary shares outstanding); market cap in million VND"
+        }
+      }
     },
     {
       "symbol": "MBB",
@@ -790,7 +810,27 @@
       },
       "financial_line_items_rejected_fields": [],
       "financing_cash_flow_calculation": "signed first-issued H1 YTD minus signed Q1 YTD",
-      "net_cash_change_calculation": "signed first-issued H1 YTD minus signed Q1 YTD"
+      "net_cash_change_calculation": "signed first-issued H1 YTD minus signed Q1 YTD",
+      "pb": 1.28,
+      "price": 25800,
+      "market_cap": 157438634.6022,
+      "bvps": 20097.980515360647,
+      "shares_outstanding": 6102272659,
+      "source_validation": {
+        "pb_basis": {
+          "price_date": "30/06/2025",
+          "price_unadjusted_vnd": 25800,
+          "price_source": "https://web.stockbiz.vn/Stocks/MBB/LookupQuote.aspx?Date=30%2F06%2F2025",
+          "shares_source": "https://www.mbbank.com.vn/nha-dau-tu/thong-bao/thong-bao-giao-dich-chung-khoan-thay-doi-dang-ky-niem-yet-2025-2-28-9-0-22",
+          "balance_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/MBB_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+          "balance_pdf_page": 4,
+          "charter_capital_million_vnd": 61022727,
+          "shares_basis": "Exact count from issuer/registration disclosure, corroborated by period-end signed charter capital at 10000 VND par, no treasury deduction shown; not weighted EPS shares",
+          "ordinary_shares_outstanding": 6102272659,
+          "parent_equity_million_vnd": 122643357,
+          "method": "unadjusted closing price / (consolidated equity less NCI, converted to VND / actual ordinary shares outstanding); market cap in million VND"
+        }
+      }
     },
     {
       "symbol": "MBB",
@@ -1197,7 +1237,27 @@
       "financial_line_items_rejected_fields": [],
       "investing_cash_flow_calculation": "signed 9M YTD minus reviewed H1 YTD",
       "financing_cash_flow_calculation": "signed 9M YTD minus reviewed H1 YTD",
-      "net_cash_change_calculation": "signed 9M YTD minus reviewed H1 YTD"
+      "net_cash_change_calculation": "signed 9M YTD minus reviewed H1 YTD",
+      "pb": 1.66,
+      "price": 26200,
+      "market_cap": 211040997.6158,
+      "bvps": 15822.165417730237,
+      "shares_outstanding": 8054999909,
+      "source_validation": {
+        "pb_basis": {
+          "price_date": "30/09/2025",
+          "price_unadjusted_vnd": 26200,
+          "price_source": "https://web.stockbiz.vn/Stocks/MBB/LookupQuote.aspx?Date=30%2F09%2F2025",
+          "shares_source": "https://vsdc.vn/vi/ad/186856",
+          "balance_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/MBB_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
+          "balance_pdf_page": 4,
+          "charter_capital_million_vnd": 80549999,
+          "shares_basis": "Exact count from issuer/registration disclosure, corroborated by period-end signed charter capital at 10000 VND par, no treasury deduction shown; not weighted EPS shares",
+          "ordinary_shares_outstanding": 8054999909,
+          "parent_equity_million_vnd": 127447541,
+          "method": "unadjusted closing price / (consolidated equity less NCI, converted to VND / actual ordinary shares outstanding); market cap in million VND"
+        }
+      }
     },
     {
       "symbol": "MBB",
@@ -2031,7 +2091,27 @@
       },
       "investing_cash_flow_calculation": "signed Q1 equals Q1 YTD",
       "financing_cash_flow_calculation": "signed Q1 equals Q1 YTD",
-      "net_cash_change_calculation": "signed Q1 equals Q1 YTD"
+      "net_cash_change_calculation": "signed Q1 equals Q1 YTD",
+      "pb": 1.48,
+      "price": 26450,
+      "market_cap": 213054747.59305,
+      "bvps": 17825.477296352383,
+      "shares_outstanding": 8054999909,
+      "source_validation": {
+        "pb_basis": {
+          "price_date": "31/03/2026",
+          "price_unadjusted_vnd": 26450,
+          "price_source": "https://web.stockbiz.vn/Stocks/MBB/LookupQuote.aspx?Date=31%2F03%2F2026",
+          "shares_source": "https://vsdc.vn/vi/ad/186856",
+          "balance_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/MBB_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+          "balance_pdf_page": 4,
+          "charter_capital_million_vnd": 80549999,
+          "shares_basis": "Exact count from issuer/registration disclosure, corroborated by period-end signed charter capital at 10000 VND par, no treasury deduction shown; not weighted EPS shares",
+          "ordinary_shares_outstanding": 8054999909,
+          "parent_equity_million_vnd": 143584218,
+          "method": "unadjusted closing price / (consolidated equity less NCI, converted to VND / actual ordinary shares outstanding); market cap in million VND"
+        }
+      }
     },
     {
       "symbol": "MBB",
@@ -2472,7 +2552,27 @@
       },
       "investing_cash_flow_calculation": "reviewed H1 YTD minus signed Q1 YTD",
       "financing_cash_flow_calculation": "reviewed H1 YTD minus signed Q1 YTD",
-      "net_cash_change_calculation": "reviewed H1 YTD minus signed Q1 YTD"
+      "net_cash_change_calculation": "reviewed H1 YTD minus signed Q1 YTD",
+      "pb": 1.36,
+      "price": 25200,
+      "market_cap": 202985997.7068,
+      "bvps": 18539.6629034276,
+      "shares_outstanding": 8054999909,
+      "source_validation": {
+        "pb_basis": {
+          "price_date": "30/06/2026",
+          "price_unadjusted_vnd": 25200,
+          "price_source": "https://web.stockbiz.vn/Stocks/MBB/LookupQuote.aspx?Date=30%2F06%2F2026",
+          "shares_source": "https://vsdc.vn/vi/ad/186856",
+          "balance_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/MBB_Baocaotaichinh_Q2_2026_Hopnhat.pdf?ver=8b5fd9ba",
+          "balance_pdf_page": 4,
+          "charter_capital_million_vnd": 80549999,
+          "shares_basis": "Exact count from issuer/registration disclosure, corroborated by period-end signed charter capital at 10000 VND par, no treasury deduction shown; not weighted EPS shares",
+          "ordinary_shares_outstanding": 8054999909,
+          "parent_equity_million_vnd": 149336983,
+          "method": "unadjusted closing price / (consolidated equity less NCI, converted to VND / actual ordinary shares outstanding); market cap in million VND"
+        }
+      }
     },
     {
       "symbol": "MBB",
