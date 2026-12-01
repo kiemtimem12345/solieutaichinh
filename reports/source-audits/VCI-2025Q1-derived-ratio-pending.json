@@ -42,9 +42,15 @@
       "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/VCI_Baocaotaichinh_Q1_2025_27052025135806.pdf",
       "provenance": "third-party document mirror, exact copy not yet validated",
       "error": "HTTP 400"
+    },
+    {
+      "artifact_id": 14713441571,
+      "workflow_run_id": 44919423302,
+      "error": "GitHub artifact download HTTP 404",
+      "provenance": "prior signed-original visual evidence"
     }
   ],
-  "next_evidence_step": "Retrieve signed Q1 B01 pages 5–7 via original visual evidence artifact 14713441571 or a new verified source; inspect opening total assets/equity/liabilities; compare exact VND.",
+  "next_evidence_step": "Recover exact signed Q1 B01 pages 5–7 through archived original or newly accessible official mirror, inspect opening assets/equity/liabilities; no identical retry without changed condition.",
   "prior_visual_ledger": "reports/source-audits/VCI-2025Q1-signed-original-visual-vnd.json",
   "prior_draft_commit": "f5625186a6e3545b19a5d98653fb33a783dc39b1"
 }
