@@ -13,8 +13,8 @@
       "net_profit": 294867.782406,
       "net_profit_attributable": null,
       "revenue": 850928.963332,
-      "roa": 4.69,
-      "roe": 9.24,
+      "roa": null,
+      "roe": null,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VCI_Baocaotaichinh_Q1_2025.pdf",
@@ -52,22 +52,10 @@
         "source_verified_B01_B02_B03": true,
         "exact_vnd_10_checks_pass": true,
         "source_scope_caveat": "Single company without subsidiaries; economic-equivalent group scope for dashboard, not issuer consolidated filing",
-        "derived_ratio_basis": {
-          "scope": "single_company_no_subsidiaries",
-          "opening_period": "2024-12-31",
-          "closing_period": "2025-Q1",
-          "annualization_factor": 4,
-          "net_profit_million_vnd": 294867.782406,
-          "opening_assets_million_vnd": 26592124.47924,
-          "opening_equity_million_vnd": 12944305.447861,
-          "opening_liabilities_million_vnd": 13647819.031379,
-          "closing_assets_million_vnd": 23727625.262449,
-          "closing_equity_million_vnd": 12580122.587585,
-          "rounding_decimals": 2,
-          "opening_source": "Vietcap 2024 annual report, audited B01-CTCK, text extraction; visual confirmation pending",
-          "opening_source_status": "text_extracted_visual_pending",
-          "opening_corroboration_url": "https://www.vietcap.com.vn/api/cms-api/uploads/froala/files/20250814%20-%20VCI%20-%20CBTT%20BCTC%206T%20nam%202025.pdf",
-          "opening_corroboration_status": "reviewed H1 text and issuer Q1 results corroborate; PDF screenshot size limit"
+        "derived_ratio_pending": {
+          "status": "pending_visual_source_review",
+          "production_eligible": false,
+          "audit": "reports/source-audits/VCI-2025Q1-derived-ratio-pending.json"
         }
       },
       "published_at": "2025-04-18",
@@ -349,11 +337,7 @@
       "financing_cash_flow_calculation": "Issuer signed standalone 3M Q1 B03, exact VND; Q1 = 2025 YTD",
       "cash_beginning_calculation": "Issuer 2025Q1 signed B03 code 101, identical to opening balance",
       "cash_ending_calculation": "Issuer 2025Q1 signed B03 code 103, identical B01 code 111",
-      "income_tax_deferred": -12643.864866,
-      "average_total_assets": 25159874.8708445,
-      "average_equity": 12762214.017723002,
-      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
-      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
+      "income_tax_deferred": -12643.864866
     },
     {
       "symbol": "VCI",
