@@ -42,7 +42,8 @@ def ck(r):
 
 assert a["unit"]==b["unit"]=="triệu VND"
 assert a["eps"]==1220 and b["eps"]==2385
-assert a["roa"] is None and b["roa"] is None and a["roe"] is None and b["roe"] is None
+assert abs(a["roa"]-12.85)<1e-9 and abs(a["roe"]-17.33)<1e-9
+assert abs(b["roa"]-24.60)<1e-9 and abs(b["roe"]-34.20)<1e-9
 assert a["verification_status"]==b["verification_status"]=="issuer_original_pdf_visual_verified_b01_b02_b03_with_cross_report_anomalies_flagged"
 for r,pages,sha,n_fields in (
     (a,[4,5,6,7],"853ad22dfe045d2477d9e027fa3d161a9eb2bed37c2a37bec8942fa815008deb",49),
