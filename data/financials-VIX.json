@@ -302,8 +302,8 @@
       "net_profit": 1301610.967642,
       "net_profit_attributable": null,
       "revenue": 1976150.333018,
-      "roa": null,
-      "roe": null,
+      "roa": 23.14,
+      "roe": 30.5,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/VIX_Baocaotaichinh_Q2_2025.pdf",
@@ -394,7 +394,21 @@
         "b01_b02_status": "full_original_visual_verified_exact_vnd",
         "source_archive_verified_full_document_sha256": "9a2a0aa50ef32c5a87bc5f62005c376f2b423874e139bf7b4b3c77c4db911328",
         "b01_b02_consolidated_data_not_used": true,
-        "original_issuer_and_vietstock_relation": "PDF has different cover page 2 but all other 42 pages visual render identical"
+        "original_issuer_and_vietstock_relation": "PDF has different cover page 2 but all other 42 pages visual render identical",
+        "derived_ratio_basis": {
+          "scope": "separate",
+          "opening_period": "2025-Q1",
+          "closing_period": "2025-Q2",
+          "opening_source_ledger": "reports/source-audits/VIX-2025Q1Q2-original-B01-B02-exact-vnd.json",
+          "closing_source_ledger": "reports/source-audits/VIX-2025Q1Q2-original-B01-B02-exact-vnd.json",
+          "opening_assets_vnd": "20610738530166",
+          "opening_equity_vnd": "16417017839209",
+          "closing_assets_vnd": "24385197959515",
+          "closing_equity_vnd": "17718628806851",
+          "net_profit_vnd": "1301610967642",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
+        }
       },
       "published_at": "2025-07-18",
       "source_archive_file": "reports/raw/VIX/auto-vix-20261021/1131acc3cfefeb0a.pdf",
@@ -568,7 +582,15 @@
       "revenue_ytd": 2955834.486577,
       "net_profit_ytd": 1673887.907413,
       "broker_total_operating_revenue_ytd": 2955834.486577,
-      "pretax_profit_ytd": 2067712.190248
+      "pretax_profit_ytd": 2067712.190248,
+      "average_total_assets": 22497968.2448405,
+      "average_equity": 17067823.32303,
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
+      "financial_line_items_manually_verified_fields": [
+        "roa",
+        "roe"
+      ]
     },
     {
       "symbol": "VIX",
@@ -580,8 +602,8 @@
       "net_profit": 2449423.347569,
       "net_profit_attributable": null,
       "revenue": 3221825.111028,
-      "roa": null,
-      "roe": null,
+      "roa": 35.04,
+      "roe": 51.72,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/VIX_Baocaotaichinh_Q3_2025.pdf",
@@ -656,6 +678,20 @@
           "capital_expenditure": "-350000000",
           "cash_beginning": "1053870185574",
           "cash_ending": "909902606614"
+        },
+        "derived_ratio_basis": {
+          "scope": "separate",
+          "opening_period": "2025-Q2",
+          "closing_period": "2025-Q3",
+          "opening_source_ledger": "reports/source-audits/VIX-2025Q1Q2-original-B01-B02-exact-vnd.json",
+          "closing_source_ledger": "reports/source-audits/VIX-2025Q3-original-B01-B02-B03-exact-vnd.json",
+          "opening_assets_vnd": "24385197959515",
+          "opening_equity_vnd": "17718628806851",
+          "closing_assets_vnd": "31534673037863",
+          "closing_equity_vnd": "20168052154420",
+          "net_profit_vnd": "2449423347569",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
         }
       },
       "published_at": "2025-10-08",
@@ -879,7 +915,15 @@
       "cash_ending": 909902.606614,
       "cashflow_ytd_period_basis": "nine_months",
       "investing_cash_flow_calculation": "2025 Q3 signed 9M separate B03 minus signed Q2 H1 separate B03, original exact VND",
-      "cash_beginning_calculation": "Q2 signed H1 B03 ending cash, same company separate scope"
+      "cash_beginning_calculation": "Q2 signed H1 B03 ending cash, same company separate scope",
+      "average_total_assets": 27959935.498689,
+      "average_equity": 18943340.4806355,
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
+      "financial_line_items_manually_verified_fields": [
+        "roa",
+        "roe"
+      ]
     },
     {
       "symbol": "VIX",
@@ -891,8 +935,8 @@
       "net_profit": 1286710.92322,
       "net_profit_attributable": null,
       "revenue": 2101485.787083,
-      "roa": null,
-      "roe": null,
+      "roa": 15.67,
+      "roe": 24.73,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://vixs.vn/wp-content/uploads/2026/01/20260112-VIX-Baocaotaichinh-Quy-4-2025.pdf",
@@ -969,7 +1013,21 @@
         "original_issuer_pdf_pages": 43,
         "fy2025_self_filed_corrected_pdf_sha256": "74d89731ce8efbb393f5f94a39cec377d9031c8889568a49aaaa8176133e22d8",
         "fy2025_self_filed_corrected_pdf_bytes": 9386876,
-        "fy2025_self_filed_corrected_pdf_pages": 42
+        "fy2025_self_filed_corrected_pdf_pages": 42,
+        "derived_ratio_basis": {
+          "scope": "separate",
+          "opening_period": "2025-Q3",
+          "closing_period": "2025-Q4",
+          "opening_source_ledger": "reports/source-audits/VIX-2025Q3-original-B01-B02-B03-exact-vnd.json",
+          "closing_source_ledger": "reports/source-audits/VIX-2025Q4-original-B01-B02-B03-exact-vnd.json",
+          "opening_assets_vnd": "31534673037863",
+          "opening_equity_vnd": "20168052154420",
+          "closing_assets_vnd": "34167047236850",
+          "closing_equity_vnd": "21454763077640",
+          "net_profit_vnd": "1286710923220",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
+        }
       },
       "published_at": "2026-01-15",
       "source_archive_file": "reports/raw/VIX/auto-vix-20261021/eb378ead40b9d808.zip",
@@ -1127,7 +1185,15 @@
       "operating_cash_flow_calculation": "2025 Q4 original signed 12M company separate B03 minus signed 2025 Q3 9M same scope",
       "investing_cash_flow_calculation": "2025 Q4 original signed 12M company separate B03 minus signed 2025 Q3 9M same scope",
       "financing_cash_flow_calculation": "2025 Q4 original signed 12M company separate B03 minus signed 2025 Q3 9M same scope",
-      "cash_beginning_calculation": "signed Q3/2025 company separate ending cash (same scope)"
+      "cash_beginning_calculation": "signed Q3/2025 company separate ending cash (same scope)",
+      "average_total_assets": 32850860.1373565,
+      "average_equity": 20811407.61603,
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
+      "financial_line_items_manually_verified_fields": [
+        "roa",
+        "roe"
+      ]
     },
     {
       "symbol": "VIX",
@@ -1139,8 +1205,8 @@
       "net_profit": 138370.269055,
       "net_profit_attributable": null,
       "revenue": 1653403.555824,
-      "roa": null,
-      "roe": null,
+      "roa": 1.74,
+      "roe": 2.57,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://vixs.vn/wp-content/uploads/2026/04/20260417-VIX-BAO-CAO-TAI-CHINH-QUY-I-2026.pdf",
@@ -1218,7 +1284,21 @@
           "cash_ending": "970994021164"
         },
         "legal_compliance_certified": false,
-        "original_signed_pdf_sha256": "90845a76928739230468c0f8ea3f3890e29475fe91239cbb51c5e9b28aab852f"
+        "original_signed_pdf_sha256": "90845a76928739230468c0f8ea3f3890e29475fe91239cbb51c5e9b28aab852f",
+        "derived_ratio_basis": {
+          "scope": "separate",
+          "opening_period": "2025-Q4",
+          "closing_period": "2026-Q1",
+          "opening_source_ledger": "reports/source-audits/VIX-2025Q4-original-B01-B02-B03-exact-vnd.json",
+          "closing_source_ledger": "reports/source-audits/VIX-2026Q1Q2Q3-original-signed-VND.json",
+          "opening_assets_vnd": "34167047236850",
+          "opening_equity_vnd": "21454763077640",
+          "closing_assets_vnd": "29598210995041",
+          "closing_equity_vnd": "21593133346695",
+          "net_profit_vnd": "138370269055",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
+        }
       },
       "published_at": "2026-04-17",
       "source_archive_file": "reports/raw/VIX/auto-vix-20261021/12eeacc1ff499088.zip",
@@ -1371,7 +1451,15 @@
       "revenue_ytd": 1653403.555824,
       "capital_expenditure_ytd": -1204.478618,
       "capital_expenditure": -1204.478618,
-      "client_brokerage_cash_off_balance": 992703.552815
+      "client_brokerage_cash_off_balance": 992703.552815,
+      "average_total_assets": 31882629.1159455,
+      "average_equity": 21523948.2121675,
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
+      "financial_line_items_manually_verified_fields": [
+        "roa",
+        "roe"
+      ]
     },
     {
       "symbol": "VIX",
@@ -1383,8 +1471,8 @@
       "net_profit": 75882.025127,
       "net_profit_attributable": null,
       "revenue": 1349303.071717,
-      "roa": null,
-      "roe": null,
+      "roa": 0.89,
+      "roe": 1.12,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://vixs.vn/wp-content/uploads/2026/07/20260717-VIX-Bao-cao-tai-chinh-Quy-2-nam-2026.pdf",
@@ -1447,7 +1535,21 @@
         },
         "legal_compliance_certified": false,
         "original_signed_pdf_sha256": "41ea9b8482afff88b81297139afac8fd9c2075aa01ecea350992beda23e622c0",
-        "original_pdf_sha256_pending": false
+        "original_pdf_sha256_pending": false,
+        "derived_ratio_basis": {
+          "scope": "separate",
+          "opening_period": "2026-Q1",
+          "closing_period": "2026-Q2",
+          "opening_source_ledger": "reports/source-audits/VIX-2026Q1Q2Q3-original-signed-VND.json",
+          "closing_source_ledger": "reports/source-audits/VIX-2026Q1Q2Q3-original-signed-VND.json",
+          "opening_assets_vnd": "29598210995041",
+          "opening_equity_vnd": "21593133346695",
+          "closing_assets_vnd": "38592337487368",
+          "closing_equity_vnd": "32695309239822",
+          "net_profit_vnd": "75882025127",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
+        }
       },
       "published_at": "2026-07-18",
       "source_archive_file": "reports/raw/VIX/auto-vix-20261021/97416af22d4461f3.zip",
@@ -1599,7 +1701,15 @@
       "investing_cash_flow_calculation": "Signed VIX CTCK 2026 H1 original 6M less signed Q1 original 3M, exact VND",
       "financing_cash_flow_calculation": "Signed VIX CTCK 2026 H1 original 6M less signed Q1 original 3M, exact VND",
       "cash_beginning_calculation": "Previous signed VIX separate quarter closing cash",
-      "client_brokerage_cash_off_balance": 1274960.191376
+      "client_brokerage_cash_off_balance": 1274960.191376,
+      "average_total_assets": 34095274.2412045,
+      "average_equity": 27144221.2932585,
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
+      "financial_line_items_manually_verified_fields": [
+        "roa",
+        "roe"
+      ]
     },
     {
       "symbol": "VIX",
@@ -1611,8 +1721,8 @@
       "net_profit": 173835.663136,
       "net_profit_attributable": null,
       "revenue": 2047598.563765,
-      "roa": null,
-      "roe": null,
+      "roa": 1.77,
+      "roe": 2.12,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/VIX_Baocaotaichinh_Q3_2026.zip?ver=8c766727",
@@ -1680,7 +1790,21 @@
           "english_pdf_sha256": "64ef26327d91aea75f699337efe86e7c3580701fa3dd66cbd6025e1e20d847f4",
           "english_is_translated_same_separate_reporting_scope": true
         },
-        "direct_issuer_pdf_unavailable_in_tool": true
+        "direct_issuer_pdf_unavailable_in_tool": true,
+        "derived_ratio_basis": {
+          "scope": "separate",
+          "opening_period": "2026-Q2",
+          "closing_period": "2026-Q3",
+          "opening_source_ledger": "reports/source-audits/VIX-2026Q1Q2Q3-original-signed-VND.json",
+          "closing_source_ledger": "reports/source-audits/VIX-2026Q1Q2Q3-original-signed-VND.json",
+          "opening_assets_vnd": "38592337487368",
+          "opening_equity_vnd": "32695309239822",
+          "closing_assets_vnd": "39860148439643",
+          "closing_equity_vnd": "32865667571237",
+          "net_profit_vnd": "173835663136",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
+        }
       },
       "published_at": "2026-10-20",
       "source_archive_file": "reports/raw/VIX/auto-vix-20261021/2ff2a874c70297e2.zip",
@@ -1830,7 +1954,15 @@
       "financing_cash_flow_calculation": "Signed VIX CTCK 2026 9M original less signed H1 original 6M, exact VND",
       "cash_beginning_calculation": "Previous signed VIX separate quarter closing cash",
       "client_brokerage_cash_off_balance": 793011.707807,
-      "eps": null
+      "eps": null,
+      "average_total_assets": 39226242.9635055,
+      "average_equity": 32780488.4055295,
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
+      "financial_line_items_manually_verified_fields": [
+        "roa",
+        "roe"
+      ]
     }
   ],
   "sync_status": "records_found",
