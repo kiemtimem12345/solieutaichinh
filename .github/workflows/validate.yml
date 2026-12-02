@@ -55,6 +55,8 @@ jobs:
         run: python scripts/verify_vix_ratios.py
       - name: Verify VDS six consolidated quarterly ROA and ROE
         run: python scripts/verify_vds_ratios.py
+      - name: Verify GAS six as-filed consolidated quarterly ratios
+        run: python scripts/verify_gas_ratios.py
       - name: Verify 7 quarters MBB bank P&L against signed B03a current-quarter sources
         run: python scripts/verify_mbb_income.py
       - name: Audit report scope and distinguish missing from unconfirmed
