@@ -21,7 +21,7 @@ assert q["unit"] == "triệu VND" and q["eps"] == 558
 assert q["source_validation"]["manually_visual_reviewed"] is True
 assert q["source_validation"]["reviewed_pages"] == [4, 5, 6, 7]
 assert q["source_validation"]["issuer_pdf_sha256"] == "0bc837f3df86ca06affc9b5547feb37905beac567ab93778210bc9671db10c09"
-assert q["roa"] is None and q["roe"] is None
+assert abs(q["roa"]-5.92)<1e-9 and abs(q["roe"]-8.28)<1e-9
 assert q["verification_status"] == "issuer_original_pdf_visual_verified_b01_b02_b03_q4_ytd_derived"
 
 EXPECTED = {
