@@ -1,0 +1,23 @@
+{
+  "ticker": "VCI",
+  "period": "2026-Q1",
+  "status": "pending_source_review",
+  "production_eligible": false,
+  "reason": "2026-03-26 ex-right price reset before April bonus-share completion; verify period-end outstanding count and comparable economic denominator, disclose legal vs pro forma valuation rather than mixing bases.",
+  "candidate": {
+    "price_date": "31/03/2026",
+    "price_unadjusted_vnd": 26700,
+    "price_source": "https://web.stockbiz.vn/Stocks/VCI/LookupQuote.aspx?Date=06%2F04%2F2026",
+    "ex_right_date": "26/03/2026",
+    "distribution_end_date": "27/03/2026",
+    "additional_shares_distributed": 297531925,
+    "pre_issue_shares": 850100000,
+    "pro_forma_shares": 1147631925,
+    "pro_forma_bvps": 15091.447375224421,
+    "pro_forma_pb": 1.77,
+    "issue_result_source": "https://www.vietcap.com.vn/quan-he-co-dong/bao-cao-ket-qua-dot-phat-hanh-co-phieu-de-tang-von-co-phan-tu-nguon-von-chu-so-huu",
+    "listing_notice": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2455502/20260421%20-%20VCI%20-%20TB%20NY%20%26%20GD%20CP%20NYBS%20CP%20Phat%20Hanh%20Tu%20Nguon%20VCSH.pdf",
+    "status": "pro_forma_only_not_canonical_until_signed_q1_share_note_verified"
+  },
+  "next_evidence_step": "Verify signed Q1 share note and effective economic denominator before publishing canonical P/B."
+}
