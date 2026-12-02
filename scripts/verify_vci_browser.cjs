@@ -20,7 +20,7 @@ const cell=async(label,period)=>{
  return (await row.locator('td').nth(col).innerText()).trim();
 };
 await page.locator('#stockReportBasis').selectOption('consolidated');
-const number=s=>Number(s.replace(/,/g,''));
+const number=s=>{assert.match(s,/^-?[\d,]+(?:\.\d+)?%$/,'Expected percentage cell: '+s); return Number(s.slice(0,-1).replace(/,/g,''));};
 await page.locator('[data-statement="ratios"]').click();
 for(const [period,pb] of Object.entries({'Q2/2025':2.06,'Q3/2025':2.48,'Q4/2025':1.67,'Q2/2026':1.63,'Q3/2026':1.32})){
  const raw=await cell(/^P\/B \(lần\)$/i,period);
