@@ -1,0 +1,56 @@
+{
+  "ticker": "VCI",
+  "period": "2025-Q1",
+  "status": "pending_visual_source_review",
+  "production_eligible": false,
+  "reason": "Opening balance visually unconfirmed; existing Q1 signed source audit validates closing values only. No changes to previously verified financial statements.",
+  "candidate": {
+    "roa": 4.69,
+    "roe": 9.24,
+    "average_total_assets": 25159874.8708445,
+    "average_equity": 12762214.017723002,
+    "basis": {
+      "scope": "single_company_no_subsidiaries",
+      "opening_period": "2024-12-31",
+      "closing_period": "2025-Q1",
+      "annualization_factor": 4,
+      "net_profit_million_vnd": 294867.782406,
+      "opening_assets_million_vnd": 26592124.47924,
+      "opening_equity_million_vnd": 12944305.447861,
+      "opening_liabilities_million_vnd": 13647819.031379,
+      "closing_assets_million_vnd": 23727625.262449,
+      "closing_equity_million_vnd": 12580122.587585,
+      "rounding_decimals": 2,
+      "opening_source": "Vietcap 2024 annual report, audited B01-CTCK, text extraction; visual confirmation pending",
+      "opening_source_status": "text_extracted_visual_pending",
+      "opening_corroboration_url": "https://www.vietcap.com.vn/api/cms-api/uploads/froala/files/20250814%20-%20VCI%20-%20CBTT%20BCTC%206T%20nam%202025.pdf",
+      "opening_corroboration_status": "reviewed H1 text and issuer Q1 results corroborate; PDF screenshot size limit"
+    }
+  },
+  "source_attempts": [
+    {
+      "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VCI_Baocaotaichinh_Q1_2025.pdf",
+      "provenance": "official original report via Vietstock",
+      "error": "Web fetch size 13356823 bytes exceeds limit"
+    },
+    {
+      "url": "https://www.vietcap.com.vn/api/cms-api/uploads/froala/files/20250418%20-%20VCI%20-%20CBTT%20BCTC%20Q1-2025.pdf",
+      "provenance": "official issuer copy",
+      "error": "Web fetch size 14888299 exceeds limit; container download failed"
+    },
+    {
+      "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/VCI_Baocaotaichinh_Q1_2025_27052025135806.pdf",
+      "provenance": "third-party document mirror, exact copy not yet validated",
+      "error": "HTTP 400"
+    },
+    {
+      "artifact_id": 14713441571,
+      "workflow_run_id": 44919423302,
+      "error": "GitHub artifact download HTTP 404",
+      "provenance": "prior signed-original visual evidence"
+    }
+  ],
+  "next_evidence_step": "Recover exact signed Q1 B01 pages 5–7 through archived original or newly accessible official mirror, inspect opening assets/equity/liabilities; no identical retry without changed condition.",
+  "prior_visual_ledger": "reports/source-audits/VCI-2025Q1-signed-original-visual-vnd.json",
+  "prior_draft_commit": "f5625186a6e3545b19a5d98653fb33a783dc39b1"
+}

@@ -45,6 +45,10 @@ jobs:
         run: python scripts/verify_vcb_2026_ratios.py
       - name: Verify VCB historical P/B across seven quarters
         run: python scripts/verify_vcb_historical_pb.py
+      - name: Verify VCI seven quarterly ROA and ROE
+        run: python scripts/verify_vci_ratios.py
+      - name: Verify VCI historical P/B and ex-right quarantine
+        run: python scripts/verify_vci_historical_pb.py
       - name: Verify 7 quarters MBB bank P&L against signed B03a current-quarter sources
         run: python scripts/verify_mbb_income.py
       - name: Audit report scope and distinguish missing from unconfirmed
