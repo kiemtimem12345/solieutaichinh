@@ -16,7 +16,7 @@ def v(key): return int((Decimal(str(q[key]))*Decimal(1000000)).to_integral_exact
 def s(*keys):return sum(v(k) for k in keys)
 
 assert q["unit"]=="triệu VND" and q["eps"]==q["diluted_eps"]==51
-assert q["roa"] is None and q["roe"] is None
+assert abs(q["roa"] - (0.51)) < 1e-9 and abs(q["roe"] - (1.29)) < 1e-9
 assert "hợp nhất" in q["report_type"].lower()
 assert q["source_validation"]["manually_visual_reviewed"] is True
 assert q["source_validation"]["original_pdf_sha256"]=="eba8fa6cde5e7325a8ab6fef5d2776807e81e6e3e17da24ed7a116f191baab95"

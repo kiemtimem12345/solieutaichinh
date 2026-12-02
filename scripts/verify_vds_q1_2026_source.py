@@ -24,7 +24,7 @@ assert q["source_validation"]["issuer_report_signed_on"]=="2026-04-24"
 assert q["source_validation"]["original_issuer_pdf_sha256"]=="f48b349d51f0158185764b8862648386b9560c271fdb11c65c8bb5710b8e90ec"
 assert q["source_validation"]["issuer_pdf_pages"]==list(range(6,17))
 assert q["eps"] == q["diluted_eps"] == -105
-assert q["roa"] is None and q["roe"] is None and q["selling_expense"] is None
+assert abs(q["roa"] - (-1.48)) < 1e-9 and abs(q["roe"] - (-3.85)) < 1e-9 and q["selling_expense"] is None
 assert q["financial_line_items_status"]=="issuer_original_visual_B01_B02_B03_q1_verified"
 assert len(q["financial_line_items_manually_verified_fields"])==88
 assert set(q["financial_line_items_manually_verified_fields"])==set(q["financial_line_items_extracted_fields"])

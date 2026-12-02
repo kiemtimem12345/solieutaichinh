@@ -65,7 +65,10 @@ for period,r in (("2025-Q1",q),("2025-Q2",h)):
         assert v(r,k)==expected,(period,k,v(r,k),expected)
     assert r["unit"]=="triệu VND"
     assert r["source_validation"]["manually_visual_reviewed"] is True
-    assert r["roa"] is None and r["roe"] is None
+    if period == "2025-Q1":
+        assert r["roa"] is None and r["roe"] is None
+    else:
+        assert abs(r["roa"] - (-0.68)) < 1e-9 and abs(r["roe"] - (-1.58)) < 1e-9
     assert r["selling_expense"] is None
     assert r["cashflow_period_basis"]=="year_to_date"
     assert len(r["financial_line_items_extracted_fields"])==120

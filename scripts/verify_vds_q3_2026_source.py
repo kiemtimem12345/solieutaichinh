@@ -19,7 +19,7 @@ def s(*names):
     return sum(v(k) for k in names)
 assert q["symbol"]=="VDS" and "hợp nhất" in q["report_type"].lower()
 assert q["unit"]=="triệu VND" and q["eps"]==-382 and q["diluted_eps"]==-382
-assert q["roa"] is None and q["roe"] is None
+assert abs(q["roa"] - (-5.85)) < 1e-9 and abs(q["roe"] - (-15.39)) < 1e-9
 assert q["source_validation"]["manually_visual_reviewed"] is True
 assert q["source_validation"]["source_unit"]=="VND"
 assert q["verification_status"]=="issuer_original_visual_verified_b01_b02_b03_9m_and_q3_standalone_cash"
