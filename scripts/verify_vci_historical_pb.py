@@ -26,7 +26,12 @@ for period in ("2025-Q1","2026-Q1"):
     q=rows[period]
     assert q.get("pb") is None and q.get("shares_outstanding") is None
 q=rows["2026-Q1"]
-m=q["source_validation"]["pb_ex_right_candidate"]
+assert "pb_ex_right_candidate" not in q["source_validation"]
+pending=q["source_validation"]["pb_ex_right_pending"]
+assert pending["production_eligible"] is False
+audit=json.loads(Path(pending["audit"]).read_text(),parse_float=Decimal)
+assert audit["production_eligible"] is False and audit["period"]=="2026-Q1"
+m=audit["candidate"]
 assert m["pre_issue_shares"]+m["additional_shares_distributed"]==m["pro_forma_shares"]==1147631925
 assert (Decimal(m["price_unadjusted_vnd"])*m["pro_forma_shares"]/(q["equity"]*1000000)).quantize(Decimal(".01"))==m["pro_forma_pb"]==Decimal("1.77")
 assert m["status"]=="pro_forma_only_not_canonical_until_signed_q1_share_note_verified"
