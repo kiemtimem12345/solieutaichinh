@@ -27,6 +27,19 @@ for(const [period,pb] of Object.entries({'Q2/2025':2.06,'Q3/2025':2.48,'Q4/2025'
  assert.equal(parseFloat(raw.replace(/,/g,'')),pb,period+': '+raw);
 }
 for(const period of ['Q1/2025','Q1/2026'])assert.equal(await cell(/^P\/B \(lần\)$/i,period),'—');
+const expectedRatios={'Q2/2025':[3.22,5.88],'Q3/2025':[6.51,13.39],'Q4/2025':[5.39,11.55],'Q1/2026':[3.73,7.72],'Q2/2026':[2.61,5.82],'Q3/2026':[3.67,8.62]};
+for(const unit of ['billion','million']){
+ await page.locator('#stockUnit').selectOption(unit);
+ for(const [period,ratios] of Object.entries(expectedRatios)){
+  for(const [i,label] of [/^ROA \(%\)$/i,/^ROE \(%\)$/i].entries()){
+   const raw=await cell(label,period);
+   assert.notEqual(raw,'—',period+' '+label);
+   assert.ok(Math.abs(number(raw)-ratios[i])<=0.0500001,period+' '+label+': '+raw);
+  }
+ }
+ for(const label of [/^ROA \(%\)$/i,/^ROE \(%\)$/i])assert.equal(await cell(label,'Q1/2025'),'—');
+}
+console.log('VCI six quarterly ROA/ROE rendered in both monetary units; missing source stays blank');
 await page.screenshot({path:'vci-quarter-browser.png',fullPage:true});
 assert.deepEqual(errors,[]);
 console.log('VCI browser acceptance checks passed');
