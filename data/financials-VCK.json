@@ -53,7 +53,8 @@
         "client_cash_outside_issuer_balance_sheet": true,
         "accounting_identities_exact_vnd": 19,
         "quarter_profit_column_verified": true,
-        "prior_Q1_scope_hold_resolved": true
+        "prior_Q1_scope_hold_resolved": true,
+        "source_scope": "issuer_standalone"
       },
       "published_at": "2025-04-17",
       "source_archive_source": "VietstockFinance document index",
@@ -475,7 +476,8 @@
           "q3_cfi": 0,
           "q3_cff": 0,
           "client": 0
-        }
+        },
+        "source_scope": "issuer_standalone"
       },
       "published_at": "2025-07-19",
       "source_archive_source": "VietstockFinance document index",
@@ -1087,8 +1089,8 @@
       "equity": 13927325.964063,
       "net_profit": 1126503.656172,
       "net_profit_attributable": 1126503.656172,
-      "roa": null,
-      "roe": null,
+      "roa": 12.64,
+      "roe": 33.72,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://static2.vietstock.vn/data/OTC/2025/BCTC/VN/QUY%203/VPSS_Baocaotaichinh_Q3_2025.zip",
@@ -1132,7 +1134,22 @@
         "ey_audited_H1_income_quarter_bridge_residual_vnd": "0",
         "ey_audited_H1_cash_quarter_bridge_residual_vnd": "0",
         "exact_vnd_accounting_identites": 25,
-        "notes": "VPS issuer signed PDF zip member is the VI financial statement, not unrelated EN/cover PDF. Exact signed B01 B02 B03 visual page source."
+        "notes": "VPS issuer signed PDF zip member is the VI financial statement, not unrelated EN/cover PDF. Exact signed B01 B02 B03 visual page source.",
+        "derived_ratio_basis": {
+          "scope": "issuer_standalone_post_subsidiary_disposal",
+          "opening_period": "2025-Q2",
+          "closing_period": "2025-Q3",
+          "opening_source_ledger": "reports/source-audits/VCK-2025Q2-VPSS-original-and-EY-H1-vintage-vnd.json",
+          "closing_source_ledger": "reports/source-audits/VCK-2025Q3-VPS-original-signed-EY-H1-vnd.json",
+          "opening_assets_vnd": "32138287500860",
+          "opening_equity_vnd": "12800822307891",
+          "closing_assets_vnd": "39177958193814",
+          "closing_equity_vnd": "13927325964063",
+          "net_profit_vnd": "1126503656172",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
+        },
+        "source_scope": "issuer_standalone"
       },
       "published_at": "2025-10-14",
       "source_archive_source": "VietstockFinance original VPSS signed ZIP; PDF member hash verified",
@@ -1263,8 +1280,8 @@
       "financial_line_items_rejected_values": {},
       "pretax_profit": 1394617.853844,
       "revenue": 2708413.90622,
-      "average_total_assets": null,
-      "average_equity": null,
+      "average_total_assets": 35658122.847337,
+      "average_equity": 13364074.135977,
       "eps": null,
       "diluted_eps": null,
       "core_financial_extraction_manual_terminal": true,
@@ -1459,8 +1476,12 @@
         "broker_trading_expense",
         "broker_financial_income",
         "broker_financial_expense",
-        "income_tax_current"
-      ]
+        "income_tax_current",
+        "roa",
+        "roe"
+      ],
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
     },
     {
       "symbol": "VCK",
@@ -1470,8 +1491,8 @@
       "equity": 28835109.255467,
       "net_profit": 1014257.104149,
       "net_profit_attributable": 1014257.104149,
-      "roa": null,
-      "roe": null,
+      "roa": 9.26,
+      "roe": 18.97,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/VCK_Baocaotaichinh_Q4_2025.zip",
@@ -1516,7 +1537,22 @@
         "EY_FY2025_company_cash_net_profit_PBT_match_signed_Q4": true,
         "EY_FY2025_operating_revenue_expense_reclassification_logged": true,
         "source_vintage_variance_note": "EY FY revenue and operating expenses each lower 6600452055 VND than original Q4 12M, offset in PBT; Q4 direct quarterly B02 as-filed preserved.",
-        "accounting_identities_exact_vnd": 32
+        "accounting_identities_exact_vnd": 32,
+        "derived_ratio_basis": {
+          "scope": "issuer_standalone_post_subsidiary_disposal",
+          "opening_period": "2025-Q3",
+          "closing_period": "2025-Q4",
+          "opening_source_ledger": "reports/source-audits/VCK-2025Q3-VPS-original-signed-EY-H1-vnd.json",
+          "closing_source_ledger": "reports/source-audits/VCK-2025Q4-original-EY-FY2025-exact-vnd.json",
+          "opening_assets_vnd": "39177958193814",
+          "opening_equity_vnd": "13927325964063",
+          "closing_assets_vnd": "48402380273658",
+          "closing_equity_vnd": "28835109255467",
+          "net_profit_vnd": "1014257104149",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
+        },
+        "source_scope": "issuer_standalone"
       },
       "published_at": "2026-01-19",
       "source_archive_source": "VietstockFinance document index",
@@ -1668,8 +1704,8 @@
       "financial_line_items_rejected_values": {},
       "pretax_profit": 1279411.027421,
       "revenue": 2366904.499271,
-      "average_total_assets": null,
-      "average_equity": null,
+      "average_total_assets": 43790169.233736,
+      "average_equity": 21381217.609765,
       "eps": null,
       "diluted_eps": null,
       "core_financial_extraction_manual_terminal": true,
@@ -1901,8 +1937,12 @@
         "broker_interest_expense",
         "broker_financial_income",
         "broker_financial_expense",
-        "income_tax_current"
-      ]
+        "income_tax_current",
+        "roa",
+        "roe"
+      ],
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
     },
     {
       "symbol": "VCK",
@@ -1912,8 +1952,8 @@
       "equity": 30097333.594587,
       "net_profit_attributable": 1235241.204014,
       "revenue": 2519183.762365,
-      "roa": null,
-      "roe": null,
+      "roa": 9.72,
+      "roe": 16.77,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/VCK_Baocaotaichinh_Q1_2026.zip",
@@ -1956,7 +1996,22 @@
         "client_cash_outside_company_B01_verified": true,
         "company_cash_2025FY_opening_match_exact": true,
         "cashflow_residual_exact_vnd": "0",
-        "source_accounting_identities": 23
+        "source_accounting_identities": 23,
+        "derived_ratio_basis": {
+          "scope": "issuer_standalone_post_subsidiary_disposal",
+          "opening_period": "2025-Q4",
+          "closing_period": "2026-Q1",
+          "opening_source_ledger": "reports/source-audits/VCK-2025Q4-original-EY-FY2025-exact-vnd.json",
+          "closing_source_ledger": "reports/source-audits/VCK-2026Q1-issuer-signed-original-vnd.json",
+          "opening_assets_vnd": "48402380273658",
+          "opening_equity_vnd": "28835109255467",
+          "closing_assets_vnd": "53217094278047",
+          "closing_equity_vnd": "30097333594587",
+          "net_profit_vnd": "1235241204014",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
+        },
+        "source_scope": "issuer_standalone"
       },
       "published_at": "2026-04-13",
       "source_archive_source": "VietstockFinance document index",
@@ -2104,8 +2159,8 @@
       "income_tax_calculation": "Lợi nhuận trước thuế - lợi nhuận sau thuế; chỉ dùng khi hai tổng lợi nhuận của cùng kỳ đã có.",
       "pretax_profit": 1546916.54957,
       "net_profit": 1235241.204014,
-      "average_total_assets": null,
-      "average_equity": null,
+      "average_total_assets": 50809737.2758525,
+      "average_equity": 29466221.425027,
       "eps": null,
       "diluted_eps": null,
       "core_financial_extraction_attempt_count": 3,
@@ -2323,9 +2378,13 @@
         "net_cash_change_ytd",
         "cash_beginning_reported_ytd",
         "cash_ending_ytd",
-        "net_profit_attributable"
+        "net_profit_attributable",
+        "roa",
+        "roe"
       ],
-      "financial_line_items_rejected_fields": []
+      "financial_line_items_rejected_fields": [],
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
     },
     {
       "symbol": "VCK",
@@ -2336,8 +2395,8 @@
       "pretax_profit": 1378410.31293,
       "net_profit": 1104330.413192,
       "net_profit_attributable": 1104330.413192,
-      "roa": null,
-      "roe": null,
+      "roa": 8.74,
+      "roe": 14.41,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/VCK_Baocaotaichinh_Q2_2026.pdf",
@@ -2384,7 +2443,22 @@
         "quarter_income_vintage_difference_vnd": "29595000",
         "quarter_income_difference_less_than_0_01_percent": true,
         "old_manual_extraction_exhausted_is_historical": true,
-        "source_verified_b01_b02_b03": true
+        "source_verified_b01_b02_b03": true,
+        "derived_ratio_basis": {
+          "scope": "issuer_standalone_post_subsidiary_disposal",
+          "opening_period": "2026-Q1",
+          "closing_period": "2026-Q2",
+          "opening_source_ledger": "reports/source-audits/VCK-2026Q1-issuer-signed-original-vnd.json",
+          "closing_source_ledger": "reports/source-audits/VCK-2026Q2-issuer-signed-original-and-Q1-quarter-vnd.json",
+          "opening_assets_vnd": "53217094278047",
+          "opening_equity_vnd": "30097333594587",
+          "closing_assets_vnd": "47889303869390",
+          "closing_equity_vnd": "31206270512265",
+          "net_profit_vnd": "1104330413192",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
+        },
+        "source_scope": "issuer_standalone"
       },
       "published_at": "2026-07-20",
       "source_archive_source": "VietstockFinance document index",
@@ -2514,8 +2588,8 @@
       "financial_line_items_prior_values": {},
       "financial_line_items_rejected_values": {},
       "revenue": 2353844.251179,
-      "average_total_assets": null,
-      "average_equity": null,
+      "average_total_assets": 50553199.0737185,
+      "average_equity": 30651802.053426,
       "eps": null,
       "diluted_eps": null,
       "core_financial_extraction_status": "manual_review_required_pending_extraction",
@@ -2777,9 +2851,13 @@
         "broker_financial_expense",
         "broker_interest_expense",
         "income_tax_current",
-        "net_profit_attributable"
+        "net_profit_attributable",
+        "roa",
+        "roe"
       ],
-      "financial_line_items_rejected_fields": []
+      "financial_line_items_rejected_fields": [],
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
     },
     {
       "symbol": "VCK",
@@ -2791,8 +2869,8 @@
       "net_profit": 893528.387742,
       "net_profit_attributable": 893528.387742,
       "revenue": 2076361.607668,
-      "roa": null,
-      "roe": null,
+      "roa": 7.39,
+      "roe": 11.3,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2505926/20261020%20-%20VCK%20-%20Bao%20cao%20tai%20chinh%20Quy%203.2026%20-%20signed.pdf",
@@ -2868,14 +2946,29 @@
         "original_pdf_pages": 61,
         "original_pdf_mirror_source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/VCK_Baocaotaichinh_Q3_2026.pdf",
         "original_pdf_source_workflow": 44969525235,
-        "original_pdf_preview_artifact_id": 14733320500
+        "original_pdf_preview_artifact_id": 14733320500,
+        "derived_ratio_basis": {
+          "scope": "issuer_standalone_post_subsidiary_disposal",
+          "opening_period": "2026-Q2",
+          "closing_period": "2026-Q3",
+          "opening_source_ledger": "reports/source-audits/VCK-2026Q2-issuer-signed-original-and-Q1-quarter-vnd.json",
+          "closing_source_ledger": "reports/source-audits/VCK-2026Q3-issuer-signed-9M-reviewed-H1-exact-vnd.json",
+          "opening_assets_vnd": "47889303869390",
+          "opening_equity_vnd": "31206270512265",
+          "closing_assets_vnd": "48808808409666",
+          "closing_equity_vnd": "32074396095469",
+          "net_profit_vnd": "893528387742",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
+        },
+        "source_scope": "issuer_standalone"
       },
       "published_at": "2026-10-20",
       "source_archive_source": "VietstockFinance document index",
       "source_archive_title": "Báo cáo tài chính quý 3 năm 2026 Báo cáo tài chính quý 3 năm 2026  ",
       "source_archive_linked_at": "2026-10-23T08:51:38.987431+00:00",
-      "average_total_assets": null,
-      "average_equity": null,
+      "average_total_assets": 48349056.139528,
+      "average_equity": 31640333.303867,
       "eps": null,
       "diluted_eps": null,
       "core_financial_extraction_status": "manual_review_required_pending_extraction",
@@ -3250,9 +3343,13 @@
         "broker_financial_expense",
         "broker_interest_expense",
         "income_tax_current",
-        "net_profit_attributable"
+        "net_profit_attributable",
+        "roa",
+        "roe"
       ],
-      "financial_line_items_rejected_fields": []
+      "financial_line_items_rejected_fields": [],
+      "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
     }
   ],
   "sync_status": "records_found",
