@@ -37,6 +37,23 @@ assert.equal(number(await cell(labels[0],'Q3/2026')),12070.7);
 await page.locator('#stockReportBasis').selectOption('separate');
 assert.equal(number(await cell(labels[0],'Q3/2026')),11306.1);
 assert.equal(await page.locator('#stockTableBody td.statement-row-label').filter({hasText:adjustment}).count(),0);
+await page.locator('#stockReportBasis').selectOption('consolidated');
+await page.locator('[data-statement="ratios"]').click();
+const expectedRatios={'Q2/2025':[22.54,28.90],'Q3/2025':[11.45,15.47],'Q4/2025':[5.92,8.28],'Q1/2026':[12.85,17.33],'Q2/2026':[24.60,34.20],'Q3/2026':[17.58,25.23]};
+const percent=s=>{assert.match(s,/^-?[\d,]+(?:\.\d+)?%$/);return Number(s.slice(0,-1).replace(/,/g,''));};
+for(const unit of ['billion','million']){
+ await page.locator('#stockUnit').selectOption(unit);
+ for(const [period,pair] of Object.entries(expectedRatios)){
+  for(const [i,label] of [/^ROA \(%\)$/i,/^ROE \(%\)$/i].entries()){
+   const raw=await cell(label,period);
+   assert.ok(Math.abs(percent(raw)-pair[i])<=0.0500001,period+' '+label+': '+raw);
+  }
+ }
+ for(const label of [/^ROA \(%\)$/i,/^ROE \(%\)$/i])assert.equal(await cell(label,'Q1/2025'),'—');
+}
+await page.locator('#stockReportBasis').selectOption('separate');
+for(const label of [/^ROA \(%\)$/i,/^ROE \(%\)$/i])assert.equal(await cell(label,'Q3/2026'),'—');
+console.log('GAS six consolidated quarterly ratios in both units; parent and absent opening guard');
 assert.deepEqual(errors,[]);
 console.log('GAS browser acceptance checks passed');
 }catch(e){
