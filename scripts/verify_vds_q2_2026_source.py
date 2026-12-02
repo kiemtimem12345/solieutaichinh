@@ -16,7 +16,7 @@ def v(k):
 def s(*keys):
     return sum(v(k) for k in keys)
 assert q["unit"]=="triệu VND" and q["eps"]==q["diluted_eps"]==134
-assert q["roa"] is None and q["roe"] is None
+assert abs(q["roa"] - (1.68)) < 1e-9 and abs(q["roe"] - (4.38)) < 1e-9
 assert q["verification_status"]=="issuer_original_visual_verified_b01_b02_b03_and_q2_standalone_cash"
 assert q["source_validation"]["manually_visual_reviewed"] is True
 assert q["source_validation"]["issuer_original_visual_artifact"].endswith("and others")
