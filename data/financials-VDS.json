@@ -571,8 +571,8 @@
       "net_profit": -11193.905667,
       "net_profit_attributable": -9900.252664,
       "revenue": 180998.605171,
-      "roa": null,
-      "roe": null,
+      "roa": -0.68,
+      "roe": -1.58,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://www.vdsc.com.vn/data/api/app/file-storage/e3e3cf34-e344-47e1-b7f1-08ddcef672b6/VDSC_Cong%20bo%20BCTC%20HN%20Quy%202%20nam%202025%20va%20Giai%20trinh%20chenh%20lech%20loi%20nhuan.pdf?downloadFrom=ManagementDocument-912",
@@ -708,6 +708,20 @@
           "review_conclusion": "Reviewed issuer H1/2025 B02 pages 20-22 reproduce original Q2 2025 H1 cumulative parent (8,071,151,977) and NCI (-252,715,388) exactly. Original Q1+Q2 columns differ in distribution by 1,117,693,283 opposite each, consolidated net identical. Review provides no quarter-specific attribution; preserve original source versions and flag cross-period allocation unresolved.",
           "verification_status": "confirmed_source_originals_not_resolved_per_quarter_allocation",
           "no_quarterly_adjustment_without_issuer_evidence": true
+        },
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2025-Q1",
+          "closing_period": "2025-Q2",
+          "opening_source_regression": "scripts/verify_vds_q1q2_2025_source.py",
+          "closing_source_regression": "scripts/verify_vds_q1q2_2025_source.py",
+          "opening_assets_vnd": "6348196110824",
+          "opening_equity_vnd": "2845961246081",
+          "closing_assets_vnd": "6856334146952",
+          "closing_equity_vnd": "2834203435047",
+          "net_profit_vnd": "-11193905667",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
         }
       },
       "published_at": "2025-07-30",
@@ -1180,7 +1194,11 @@
         "securities_operating_expense_ytd",
         "total_assets",
         "total_liabilities"
-      ]
+      ],
+      "average_total_assets": 6602265.128888,
+      "average_equity": 2840082.340564,
+      "roa_formula": "Quarter consolidated PAT × 4 / average consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average consolidated equity × 100"
     },
     {
       "symbol": "VDS",
@@ -1192,8 +1210,8 @@
       "net_profit": 264257.096287,
       "net_profit_attributable": 261233.437741,
       "revenue": 469935.41354,
-      "roa": null,
-      "roe": null,
+      "roa": 14.49,
+      "roe": 35.3,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://www.vdsc.com.vn/data/api/app/file-storage/8656c204-2255-4ed2-0bbf-08de15b97c34/VDSC_Cong%20bo%20BCTC%20HN%20Quy%203%20nam%202025%20va%20giai%20trinh%20chenh%20lech%20loi%20nhuan.pdf?downloadFrom=ManagementDocument-963",
@@ -1283,7 +1301,21 @@
           "q3_cash_sections": "0",
           "q3_capex": "0"
         },
-        "source_h1_vintage_COGS_reclassification_note": "H1 2025 revenue and securities expense are each 26,645,133 VND higher when deriving 9M minus Q3 reported standalone; PBT/net match exactly. Keep Q2 and Q3 standalone issuer columns."
+        "source_h1_vintage_COGS_reclassification_note": "H1 2025 revenue and securities expense are each 26,645,133 VND higher when deriving 9M minus Q3 reported standalone; PBT/net match exactly. Keep Q2 and Q3 standalone issuer columns.",
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2025-Q2",
+          "closing_period": "2025-Q3",
+          "opening_source_regression": "scripts/verify_vds_q1q2_2025_source.py",
+          "closing_source_regression": "scripts/verify_vds_q3_2025_source.py",
+          "opening_assets_vnd": "6856334146952",
+          "opening_equity_vnd": "2834203435047",
+          "closing_assets_vnd": "7732966527561",
+          "closing_equity_vnd": "3154257666334",
+          "net_profit_vnd": "264257096287",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
+        }
       },
       "published_at": "2025-10-28",
       "source_archive_file": "reports/raw/VDS/auto-vds-20261021/bd7db8914d33e414.pdf",
@@ -1770,7 +1802,11 @@
         "securities_operating_expense_ytd",
         "total_assets",
         "total_liabilities"
-      ]
+      ],
+      "average_total_assets": 7294650.3372565,
+      "average_equity": 2994230.5506905,
+      "roa_formula": "Quarter consolidated PAT × 4 / average consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average consolidated equity × 100"
     },
     {
       "symbol": "VDS",
@@ -1782,8 +1818,8 @@
       "net_profit": 10092.207009,
       "net_profit_attributable": 13821.476572,
       "revenue": 221975.460374,
-      "roa": null,
-      "roe": null,
+      "roa": 0.51,
+      "roe": 1.29,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://www.vdsc.com.vn/data/api/app/file-storage/8308ae9d-cdf4-47da-21e6-08de5fe7b04e/VDSC_Cong%20bo%20BCTC%20HN%20Quy%204%20nam%202025.pdf?downloadFrom=ManagementDocument-983",
@@ -1878,7 +1914,21 @@
           "operating_profit": "0",
           "other_profit": "0"
         },
-        "q4_standalone_verified_on": "2026-11-19"
+        "q4_standalone_verified_on": "2026-11-19",
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2025-Q3",
+          "closing_period": "2025-Q4",
+          "opening_source_regression": "scripts/verify_vds_q3_2025_source.py",
+          "closing_source_regression": "scripts/verify_vds_q4_2025_source.py",
+          "opening_assets_vnd": "7732966527561",
+          "opening_equity_vnd": "3154257666334",
+          "closing_assets_vnd": "8121452969623",
+          "closing_equity_vnd": "3099129510066",
+          "net_profit_vnd": "10092207009",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
+        }
       },
       "published_at": "2026-01-30",
       "source_archive_file": "reports/raw/VDS/auto-vds-20261021/d2252c9c1aaafbaf.pdf",
@@ -2348,7 +2398,11 @@
         "securities_operating_expense_ytd",
         "total_assets",
         "total_liabilities"
-      ]
+      ],
+      "average_total_assets": 7927209.748592,
+      "average_equity": 3126693.5882,
+      "roa_formula": "Quarter consolidated PAT × 4 / average consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average consolidated equity × 100"
     },
     {
       "symbol": "VDS",
@@ -2360,8 +2414,8 @@
       "net_profit": -29490.800446,
       "net_profit_attributable": -28526.203886,
       "revenue": 202757.30699,
-      "roa": null,
-      "roe": null,
+      "roa": -1.48,
+      "roe": -3.85,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://www.vdsc.com.vn/data/api/app/file-storage/a22de0e9-c1c8-49fe-d79a-08dea20313d6/VDSC_Cong%20bo%20BCTC%20HN%20Quy%201.2026.pdf?downloadFrom=ManagementDocument-1019",
@@ -2445,7 +2499,21 @@
         "h1_parent_nci_profit_allocation_difference_vnd": "141501685",
         "h1_comparison_handling": "Q1 original and Q2 original quarter columns remain immutable. Cumulative H1 source nets -6,063,861,335 of FVTPL revenue and same operating expenses; no impact on operating profit or net, 141,501,685 VND owner/NCI redistribution in H1; keep source vintages and flag until issuer confirmed.",
         "visual_source_run": "GitHub Actions 44506806233, artifact 14519881822, original pages 6–16; independent web PDF screenshots",
-        "issuer_original_pdf_bytes": 5424585
+        "issuer_original_pdf_bytes": 5424585,
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2025-Q4",
+          "closing_period": "2026-Q1",
+          "opening_source_regression": "scripts/verify_vds_q4_2025_source.py",
+          "closing_source_regression": "scripts/verify_vds_q1_2026_source.py",
+          "opening_assets_vnd": "8121452969623",
+          "opening_equity_vnd": "3099129510066",
+          "closing_assets_vnd": "7868505982599",
+          "closing_equity_vnd": "3029073049621",
+          "net_profit_vnd": "-29490800446",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
+        }
       },
       "published_at": "2026-04-25",
       "source_archive_file": "reports/raw/VDS/auto-vds-20261021/2720dd850acfbd95.pdf",
@@ -2845,7 +2913,11 @@
         "revenue_ytd",
         "total_assets",
         "total_liabilities"
-      ]
+      ],
+      "average_total_assets": 7994979.476111,
+      "average_equity": 3064101.2798435,
+      "roa_formula": "Quarter consolidated PAT × 4 / average consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average consolidated equity × 100"
     },
     {
       "symbol": "VDS",
@@ -2857,8 +2929,8 @@
       "net_profit": 33098.945211,
       "net_profit_attributable": 36516.641493,
       "revenue": 262152.978583,
-      "roa": null,
-      "roe": null,
+      "roa": 1.68,
+      "roe": 4.38,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://www.vdsc.com.vn/data/api/app/file-storage/b0d720b4-5481-47f3-a9ad-08deed64b48e/VDSC_Cong_bo_BCTC_HN_Q2.2026.pdf?downloadFrom=ManagementDocument-1034",
@@ -2960,7 +3032,21 @@
         "issuer_b01_page3_shareholder_equity_code418_vnd": "56506662501",
         "prior_incorrect_noncontrolling_equity_vnd": "-56506662501",
         "parent_equity_vnd": "2957968452602",
-        "equity_split_exact_residual_vnd": "0"
+        "equity_split_exact_residual_vnd": "0",
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2026-Q1",
+          "closing_period": "2026-Q2",
+          "opening_source_regression": "scripts/verify_vds_q1_2026_source.py",
+          "closing_source_regression": "scripts/verify_vds_q2_2026_source.py",
+          "opening_assets_vnd": "7868505982599",
+          "opening_equity_vnd": "3029073049621",
+          "closing_assets_vnd": "7906589387452",
+          "closing_equity_vnd": "3014475115103",
+          "net_profit_vnd": "33098945211",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
+        }
       },
       "published_at": "2026-07-31",
       "source_archive_file": "reports/raw/VDS/auto-vds-20261021/6ca61e80d55ffaac.zip",
@@ -3374,7 +3460,11 @@
         "total_liabilities"
       ],
       "capital_expenditure": -23.7465,
-      "parent_equity": 2957968.452602
+      "parent_equity": 2957968.452602,
+      "average_total_assets": 7887547.6850255,
+      "average_equity": 3021774.082362,
+      "roa_formula": "Quarter consolidated PAT × 4 / average consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average consolidated equity × 100"
     },
     {
       "symbol": "VDS",
@@ -3386,8 +3476,8 @@
       "net_profit": -112109.3551,
       "net_profit_attributable": -103872.007558,
       "revenue": 192250.618894,
-      "roa": null,
-      "roe": null,
+      "roa": -5.85,
+      "roe": -15.39,
       "unit": "triệu VND",
       "ratio_unit": "%/năm (chờ xác minh mẫu số bình quân tài sản/vốn chủ sở hữu)",
       "source_url": "https://www.vdsc.com.vn/data/api/app/file-storage/0a48e73d-8e80-4aeb-52c9-08df35c2eb9d/VDSC_Cong%20bo%20BCTC%20HN%20Quy%203.2026.pdf?downloadFrom=ManagementDocument-1061",
@@ -3483,7 +3573,21 @@
           "q3_b03_bridge": "0",
           "q3_b03_capex": "0"
         },
-        "q3_standalone_cash_flow_verified_on": "2026-11-19"
+        "q3_standalone_cash_flow_verified_on": "2026-11-19",
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2026-Q2",
+          "closing_period": "2026-Q3",
+          "opening_source_regression": "scripts/verify_vds_q2_2026_source.py",
+          "closing_source_regression": "scripts/verify_vds_q3_2026_source.py",
+          "opening_assets_vnd": "7906589387452",
+          "opening_equity_vnd": "3014475115103",
+          "closing_assets_vnd": "7424891063002",
+          "closing_equity_vnd": "2812266263963",
+          "net_profit_vnd": "-112109355100",
+          "annualization_factor": 4,
+          "rounding_decimals": 2
+        }
       },
       "current_assets": 6161151.738346,
       "non_current_assets": 1263739.324656,
@@ -3779,7 +3883,11 @@
       "financing_cash_flow": -218500,
       "net_cash_change": 69908.81015,
       "capital_expenditure": -458.91,
-      "cash_beginning": 801617.758652
+      "cash_beginning": 801617.758652,
+      "average_total_assets": 7665740.225227,
+      "average_equity": 2913370.689533,
+      "roa_formula": "Quarter consolidated PAT × 4 / average consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average consolidated equity × 100"
     }
   ],
   "sync_status": "records_found",
