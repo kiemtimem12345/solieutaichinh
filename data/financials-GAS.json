@@ -258,10 +258,10 @@
       "net_profit": 4808599.034503,
       "net_profit_attributable": 4747605.078583,
       "revenue": 30080421.244663,
-      "roa": null,
-      "roe": null,
+      "roa": 22.54,
+      "roe": 28.9,
       "unit": "triệu VND",
-      "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý; không điều chỉnh chênh lệch phiên bản)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/GAS_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
       "source_index_url": "https://finance.vietstock.vn/GAS/tai-tai-lieu.htm?doctype=1",
       "report_type": "BCTC hợp nhất GAS 2025-Q2 (phát hiện tự động qua VietstockFinance; chờ trích xuất)",
@@ -331,7 +331,21 @@
         "source_scope": "consolidated B01-DN/HN, B02-DN/HN, B03-DN/HN",
         "original_source_arithmetic_checked": true,
         "original_source_accounting_check_count": 23,
-        "source_cashflow_signs_reviewed": true
+        "source_cashflow_signs_reviewed": true,
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "vintage": "original_as_filed_quarter_not_reallocated_from_reviewed_ytd",
+          "opening_period": "2025-Q1",
+          "closing_period": "2025-Q2",
+          "opening_source_regression": "scripts/verify_gas_q1_source.py",
+          "closing_source_regression": "scripts/verify_gas_q2_source.py",
+          "opening_assets_vnd": "82020779538795",
+          "opening_equity_vnd": "64327188590115",
+          "closing_assets_vnd": "88634139110702",
+          "closing_equity_vnd": "68773347082576",
+          "net_profit_vnd": "4808599034503",
+          "annualization_factor": 4
+        }
       },
       "published_at": "2025-07-31",
       "source_archive_file": "reports/raw/GAS/auto-gas-20261021/c21bc4e88e2ce3d8.pdf",
@@ -502,7 +516,11 @@
         "short_term_receivables",
         "total_assets",
         "total_liabilities"
-      ]
+      ],
+      "average_total_assets": 85327459.3247485,
+      "average_equity": 66550267.8363455,
+      "roa_formula": "Quarter consolidated as-filed PAT × 4 / average as-filed consolidated assets × 100",
+      "roe_formula": "Quarter consolidated as-filed PAT × 4 / average as-filed consolidated equity × 100"
     },
     {
       "symbol": "GAS",
@@ -514,10 +532,10 @@
       "net_profit": 2612819.725552,
       "net_profit_attributable": 2549118.933504,
       "revenue": 35690134.900226,
-      "roa": null,
-      "roe": null,
+      "roa": 11.45,
+      "roe": 15.47,
       "unit": "triệu VND",
-      "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý; không điều chỉnh chênh lệch phiên bản)",
       "source_url": "https://www.pvgas.com.vn/DesktopModules/EasyDNNNews/DocumentDownload.ashx?articleid=14381&documentid=3214&moduleid=648&portalid=0",
       "source_index_url": "https://finance.vietstock.vn/GAS/tai-tai-lieu.htm?doctype=1",
       "report_type": "BCTC hợp nhất GAS 2025-Q3 (phát hiện tự động qua VietstockFinance; chờ trích xuất)",
@@ -571,7 +589,21 @@
         "h1_vs_9m_beginning_cash_difference_vnd": "-15534247",
         "q3_cash_bridge_discrepancy_vnd": "15534247",
         "q3_cash_bridge_discrepancy_percent_of_closing": 0.0001334435552294174,
-        "cash_flow_derivation": "9M YTD Q3 less validated H1 YTD Q2; no adjustment to prior snapshots"
+        "cash_flow_derivation": "9M YTD Q3 less validated H1 YTD Q2; no adjustment to prior snapshots",
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "vintage": "original_as_filed_quarter_not_reallocated_from_reviewed_ytd",
+          "opening_period": "2025-Q2",
+          "closing_period": "2025-Q3",
+          "opening_source_regression": "scripts/verify_gas_q2_source.py",
+          "closing_source_regression": "scripts/verify_gas_q3_visual.py",
+          "opening_assets_vnd": "88634139110702",
+          "opening_equity_vnd": "68773347082576",
+          "closing_assets_vnd": "93864613349663",
+          "closing_equity_vnd": "66377304972681",
+          "net_profit_vnd": "2612819725552",
+          "annualization_factor": 4
+        }
       },
       "published_at": "2025-10-31",
       "source_archive_file": "reports/raw/GAS/auto-gas-20261021/e43210f30cce593e.pdf",
@@ -745,7 +777,11 @@
         "short_term_receivables",
         "total_assets",
         "total_liabilities"
-      ]
+      ],
+      "average_total_assets": 91249376.2301825,
+      "average_equity": 67575326.0276285,
+      "roa_formula": "Quarter consolidated as-filed PAT × 4 / average as-filed consolidated assets × 100",
+      "roe_formula": "Quarter consolidated as-filed PAT × 4 / average as-filed consolidated equity × 100"
     },
     {
       "symbol": "GAS",
@@ -757,10 +793,10 @@
       "net_profit": 1387429.975481,
       "net_profit_attributable": 1361084.899485,
       "revenue": 43683070.609001,
-      "roa": null,
-      "roe": null,
+      "roa": 5.92,
+      "roe": 8.28,
       "unit": "triệu VND",
-      "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý; không điều chỉnh chênh lệch phiên bản)",
       "source_url": "https://www.pvgas.com.vn/DesktopModules/EasyDNNNews/DocumentDownload.ashx?articleid=14435&documentid=3245&moduleid=648&portalid=0",
       "source_index_url": "https://www.pvgas.com.vn/sanpham-dich-vu/bao-cao-tai-chinh-hop-nhat-nam-2025",
       "report_type": "BCTC hợp nhất GAS Q4/2025 — B01/B02 phát sinh quý, B03 12 tháng trừ 9 tháng cùng phạm vi",
@@ -885,6 +921,20 @@
             10
           ],
           "audited_profit_and_revenue_check": "Audited B02 FY2025 pages 11 reported revenue 135129055328395, pretax 14359435183859, net 11571631226008 VND, identical to Q4 original year-to-date reported and Q1–Q4 summed quarterly; B01/B03 adjusted without changing FY net profit."
+        },
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "vintage": "original_as_filed_quarter_not_reallocated_from_reviewed_ytd",
+          "opening_period": "2025-Q3",
+          "closing_period": "2025-Q4",
+          "opening_source_regression": "scripts/verify_gas_q3_visual.py",
+          "closing_source_regression": "scripts/verify_gas_q4_visual.py",
+          "opening_assets_vnd": "93864613349663",
+          "opening_equity_vnd": "66377304972681",
+          "closing_assets_vnd": "93531511866676",
+          "closing_equity_vnd": "67653389117936",
+          "net_profit_vnd": "1387429975481",
+          "annualization_factor": 4
         }
       },
       "published_at": "2026-02-03",
@@ -1073,7 +1123,11 @@
         "total_assets",
         "total_liabilities"
       ],
-      "cashflow_period_basis": "year_to_date"
+      "cashflow_period_basis": "year_to_date",
+      "average_total_assets": 93698062.6081695,
+      "average_equity": 67015347.0453085,
+      "roa_formula": "Quarter consolidated as-filed PAT × 4 / average as-filed consolidated assets × 100",
+      "roe_formula": "Quarter consolidated as-filed PAT × 4 / average as-filed consolidated equity × 100"
     },
     {
       "symbol": "GAS",
@@ -1085,10 +1139,10 @@
       "net_profit": 2994115.272577,
       "net_profit_attributable": 2944603.136328,
       "revenue": 38019609.031268,
-      "roa": null,
-      "roe": null,
+      "roa": 12.85,
+      "roe": 17.33,
       "unit": "triệu VND",
-      "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý; không điều chỉnh chênh lệch phiên bản)",
       "source_url": "https://www.pvgas.com.vn/DesktopModules/EasyDNNNews/DocumentDownload.ashx?articleid=14496&documentid=3276&moduleid=648&portalid=0",
       "source_index_url": "https://www.pvgas.com.vn/sanpham-dich-vu/bao-cao-tai-chinh-hop-nhat-quy-1-nam-2026",
       "report_type": "BCTC hợp nhất GAS 2026-Q1 — B01 B02 B03 trích từ PDF gốc PV GAS",
@@ -1150,6 +1204,20 @@
           "h1_cogs_difference_vs_q1_plus_q2_vnd": "-10160150278",
           "h1_pretax_and_profit_difference_vs_q1_plus_q2_vnd": "10160150278",
           "handling": "Original Q1 source stays unchanged; reviewed H1 does not document which historical quarter to reallocate."
+        },
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "vintage": "original_as_filed_quarter_not_reallocated_from_reviewed_ytd",
+          "opening_period": "2025-Q4",
+          "closing_period": "2026-Q1",
+          "opening_source_regression": "scripts/verify_gas_q4_visual.py",
+          "closing_source_regression": "scripts/verify_gas_2026_q1_q2_visual.py",
+          "opening_assets_vnd": "93531511866676",
+          "opening_equity_vnd": "67653389117936",
+          "closing_assets_vnd": "92923423491919",
+          "closing_equity_vnd": "70589777885259",
+          "net_profit_vnd": "2994115272577",
+          "annualization_factor": 4
         }
       },
       "published_at": "2026-04-24",
@@ -1352,7 +1420,11 @@
         "total_assets",
         "total_liabilities"
       ],
-      "cashflow_period_basis": "year_to_date"
+      "cashflow_period_basis": "year_to_date",
+      "average_total_assets": 93227467.6792975,
+      "average_equity": 69121583.5015975,
+      "roa_formula": "Quarter consolidated as-filed PAT × 4 / average as-filed consolidated assets × 100",
+      "roe_formula": "Quarter consolidated as-filed PAT × 4 / average as-filed consolidated equity × 100"
     },
     {
       "symbol": "GAS",
@@ -1364,10 +1436,10 @@
       "net_profit": 6021399.337485,
       "net_profit_attributable": 5849936.309728,
       "revenue": 43249135.951689,
-      "roa": null,
-      "roe": null,
+      "roa": 24.6,
+      "roe": 34.2,
       "unit": "triệu VND",
-      "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý; không điều chỉnh chênh lệch phiên bản)",
       "source_url": "https://www.pvgas.com.vn/DesktopModules/EasyDNNNews/DocumentDownload.ashx?articleid=14585&documentid=3358&moduleid=648&portalid=0",
       "source_index_url": "https://www.pvgas.com.vn/sanpham-dich-vu/bao-cao-tai-chinh-hop-nhat-quy-22026",
       "report_type": "BCTC hợp nhất GAS 2026-Q2 — B01 B02 B03 trích từ PDF gốc PV GAS",
@@ -1594,6 +1666,20 @@
             "visually_checked": "Original Q1/2026 PDF page 6 and Q2/2026 page 5, earlier visual QA; Q3/2026 consolidated original/mirror page 5 visually reviewed on 2026-11-19",
             "reviewed_on": "2026-11-19"
           }
+        },
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "vintage": "original_as_filed_quarter_not_reallocated_from_reviewed_ytd",
+          "opening_period": "2026-Q1",
+          "closing_period": "2026-Q2",
+          "opening_source_regression": "scripts/verify_gas_2026_q1_q2_visual.py",
+          "closing_source_regression": "scripts/verify_gas_2026_q1_q2_visual.py",
+          "opening_assets_vnd": "92923423491919",
+          "opening_equity_vnd": "70589777885259",
+          "closing_assets_vnd": "102869897500506",
+          "closing_equity_vnd": "70254641437403",
+          "net_profit_vnd": "6021399337485",
+          "annualization_factor": 4
         }
       },
       "published_at": "2026-07-31",
@@ -1800,7 +1886,11 @@
         "total_assets",
         "total_liabilities"
       ],
-      "cashflow_period_basis": "year_to_date"
+      "cashflow_period_basis": "year_to_date",
+      "average_total_assets": 97896660.4962125,
+      "average_equity": 70422209.661331,
+      "roa_formula": "Quarter consolidated as-filed PAT × 4 / average as-filed consolidated assets × 100",
+      "roe_formula": "Quarter consolidated as-filed PAT × 4 / average as-filed consolidated equity × 100"
     },
     {
       "symbol": "GAS",
@@ -2020,7 +2110,21 @@
           "https://nmquan.vn/data/ma/GAS/luu-chuyen-tien-te",
           "https://live.algolab.vn/report/ticker/GAS/GAS-20261112-AlgolabX-phan-tich"
         ],
-        "opening_adjustment_cause": "Not established; arithmetic difference between annual opening values only."
+        "opening_adjustment_cause": "Not established; arithmetic difference between annual opening values only.",
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "vintage": "original_as_filed_quarter_not_reallocated_from_reviewed_ytd",
+          "opening_period": "2026-Q2",
+          "closing_period": "2026-Q3",
+          "opening_source_regression": "scripts/verify_gas_2026_q1_q2_visual.py",
+          "closing_source_regression": "scripts/verify_gas_2026_h1_q3_bridge.py",
+          "opening_assets_vnd": "102869897500506",
+          "opening_equity_vnd": "70254641437403",
+          "closing_assets_vnd": "105020476624320",
+          "closing_equity_vnd": "74618145193902",
+          "net_profit_vnd": "4568974088511",
+          "annualization_factor": 4
+        }
       },
       "financial_line_items_schema_version": "2026-11-17-manual-visual-B01-B02-B03YTD-v2",
       "financial_line_items_schema_updated_at": "2026-11-17T13:00:00+07:00",
@@ -2145,7 +2249,14 @@
       "foreign_exchange_effect": -42869.243006,
       "cash_beginning": 11055638.145352,
       "cash_ending": 15540551.492269,
-      "cash_opening_basis_adjustment": -15.096987
+      "cash_opening_basis_adjustment": -15.096987,
+      "roa": 17.58,
+      "roe": 25.23,
+      "average_total_assets": 103945187.062413,
+      "average_equity": 72436393.3156525,
+      "roa_formula": "Quarter consolidated as-filed PAT × 4 / average as-filed consolidated assets × 100",
+      "roe_formula": "Quarter consolidated as-filed PAT × 4 / average as-filed consolidated equity × 100",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý; không điều chỉnh chênh lệch phiên bản)"
     }
   ],
   "sync_status": "records_found",
