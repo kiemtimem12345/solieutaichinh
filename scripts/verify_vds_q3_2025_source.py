@@ -20,7 +20,7 @@ assert q["source_validation"]["original_pdf_sha256"]=="93580147a2c34adb8118a83ed
 assert q["source_validation"]["original_pdf_bytes"]==10076199
 assert q["source_validation"]["original_pdf_pages"]==[6,7,8,11,12,13,14,15,16,17]
 assert q["eps"]==q["diluted_eps"]==960
-assert q["roa"] is None and q["roe"] is None and q["selling_expense"] is None
+assert abs(q["roa"] - (14.49)) < 1e-9 and abs(q["roe"] - (35.3)) < 1e-9 and q["selling_expense"] is None
 assert len(q["financial_line_items_extracted_fields"])==124
 assert set(q["financial_line_items_extracted_fields"])==set(q["financial_line_items_manually_verified_fields"])
 assert v(q,"operating_cash_flow")==-1214198760707
