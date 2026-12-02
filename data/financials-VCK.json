@@ -53,7 +53,8 @@
         "client_cash_outside_issuer_balance_sheet": true,
         "accounting_identities_exact_vnd": 19,
         "quarter_profit_column_verified": true,
-        "prior_Q1_scope_hold_resolved": true
+        "prior_Q1_scope_hold_resolved": true,
+        "source_scope": "issuer_standalone"
       },
       "published_at": "2025-04-17",
       "source_archive_source": "VietstockFinance document index",
@@ -475,7 +476,8 @@
           "q3_cfi": 0,
           "q3_cff": 0,
           "client": 0
-        }
+        },
+        "source_scope": "issuer_standalone"
       },
       "published_at": "2025-07-19",
       "source_archive_source": "VietstockFinance document index",
@@ -1146,7 +1148,8 @@
           "net_profit_vnd": "1126503656172",
           "annualization_factor": 4,
           "rounding_decimals": 2
-        }
+        },
+        "source_scope": "issuer_standalone"
       },
       "published_at": "2025-10-14",
       "source_archive_source": "VietstockFinance original VPSS signed ZIP; PDF member hash verified",
@@ -1473,7 +1476,9 @@
         "broker_trading_expense",
         "broker_financial_income",
         "broker_financial_expense",
-        "income_tax_current"
+        "income_tax_current",
+        "roa",
+        "roe"
       ],
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
       "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
@@ -1546,7 +1551,8 @@
           "net_profit_vnd": "1014257104149",
           "annualization_factor": 4,
           "rounding_decimals": 2
-        }
+        },
+        "source_scope": "issuer_standalone"
       },
       "published_at": "2026-01-19",
       "source_archive_source": "VietstockFinance document index",
@@ -1931,7 +1937,9 @@
         "broker_interest_expense",
         "broker_financial_income",
         "broker_financial_expense",
-        "income_tax_current"
+        "income_tax_current",
+        "roa",
+        "roe"
       ],
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
       "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
@@ -2002,7 +2010,8 @@
           "net_profit_vnd": "1235241204014",
           "annualization_factor": 4,
           "rounding_decimals": 2
-        }
+        },
+        "source_scope": "issuer_standalone"
       },
       "published_at": "2026-04-13",
       "source_archive_source": "VietstockFinance document index",
@@ -2369,7 +2378,9 @@
         "net_cash_change_ytd",
         "cash_beginning_reported_ytd",
         "cash_ending_ytd",
-        "net_profit_attributable"
+        "net_profit_attributable",
+        "roa",
+        "roe"
       ],
       "financial_line_items_rejected_fields": [],
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
@@ -2446,7 +2457,8 @@
           "net_profit_vnd": "1104330413192",
           "annualization_factor": 4,
           "rounding_decimals": 2
-        }
+        },
+        "source_scope": "issuer_standalone"
       },
       "published_at": "2026-07-20",
       "source_archive_source": "VietstockFinance document index",
@@ -2839,7 +2851,9 @@
         "broker_financial_expense",
         "broker_interest_expense",
         "income_tax_current",
-        "net_profit_attributable"
+        "net_profit_attributable",
+        "roa",
+        "roe"
       ],
       "financial_line_items_rejected_fields": [],
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
@@ -2946,7 +2960,8 @@
           "net_profit_vnd": "893528387742",
           "annualization_factor": 4,
           "rounding_decimals": 2
-        }
+        },
+        "source_scope": "issuer_standalone"
       },
       "published_at": "2026-10-20",
       "source_archive_source": "VietstockFinance document index",
@@ -3328,7 +3343,9 @@
         "broker_financial_expense",
         "broker_interest_expense",
         "income_tax_current",
-        "net_profit_attributable"
+        "net_profit_attributable",
+        "roa",
+        "roe"
       ],
       "financial_line_items_rejected_fields": [],
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
