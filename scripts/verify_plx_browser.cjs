@@ -33,6 +33,19 @@ await page.locator('#stockCashflowBasis').selectOption('ytd');
 for(const [i,n] of [3990.4,-7319,-928.9].entries())assert.equal(number(await cell(labels[i],'Q4/2025')),n);
 await page.locator('#stockReportBasis').selectOption('separate');
 assert.doesNotMatch(await page.locator('#stockStatementHead').innerText(),/Kiểm toán/);
+await page.locator('#stockReportBasis').selectOption('consolidated');
+await page.locator('[data-statement="ratios"]').click();
+const percent=s=>{assert.match(s,/^-?[\d,]+(?:\.\d+)?%$/);return Number(s.slice(0,-1).replace(/,/g,''));};
+for(const unit of ['billion','million']){
+ await page.locator('#stockUnit').selectOption(unit);
+ for(const [label,expected] of [[/^ROA \(%\)$/i,5.54],[/^ROE \(%\)$/i,18.02]]){
+  const raw=await cell(label,'Q3/2026');
+  assert.ok(Math.abs(percent(raw)-expected)<=0.0500001,raw);
+ }
+}
+await page.locator('#stockReportBasis').selectOption('separate');
+for(const label of [/^ROA \(%\)$/i,/^ROE \(%\)$/i])assert.equal(await cell(label,'Q3/2026'),'—');
+console.log('PLX Q3 consolidated ratios in both units; parent isolated');
 assert.deepEqual(errors,[]);
 console.log('PLX browser acceptance checks passed');
 }catch(e){
