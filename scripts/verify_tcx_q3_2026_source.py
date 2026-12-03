@@ -12,7 +12,23 @@ assert q["source_validation"]["client_cash_off_balance_sheet"] is True
 assert q["cashflow_period_basis"]=="quarter" and q["unit"]=="triệu VND"
 B,P,Y,H,C,J,Q=(l[k] for k in ("q3_b01","q3_b02","nine_month_b02","reviewed_h1_b02","nine_month_b03","reviewed_h1_b03","derived_q3_cash"))
 def v(k): return D(q[k])*1000000
-for k,n in {**B,**P,**Q}.items(): assert v(k)==n,k
+quarantine={"asset_disposal_proceeds","share_issue_proceeds"}
+assert set(l["quarter_component_exceptions"])==quarantine
+assert set(q["financial_line_items_rejected_fields"])==quarantine
+for k,n in {**B,**P,**Q}.items():
+    if k in quarantine:
+        assert q.get(k) is None
+        assert k not in q["financial_line_items_manually_verified_fields"]
+        z=l["quarter_component_exceptions"][k]
+        assert z["production_eligible"] is False
+        assert z["arithmetic_delta_vnd"]==n<0
+        assert z["h1_original_and_reviewed_vnd"]==J[k]==l["original_q2_b03_crosscheck"][k]
+        assert z["q3_ytd_vnd"]==C[k]
+    else:
+        assert v(k)==n,k
+for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","net_cash_change","cash_beginning","cash_ending"):
+    assert l["original_q2_b03_crosscheck"][k]==J[k]
+assert q["source_url"]==l["source_q3"]["url"]
 for k,n in Y.items(): assert v(k+"_ytd")==n,k
 for k,n in C.items(): assert v("cash_beginning_reported_ytd" if k=="cash_beginning" else k+"_ytd")==n,k
 assert B["total_assets"]==B["total_liabilities"]+B["equity"]
