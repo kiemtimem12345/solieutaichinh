@@ -5,8 +5,8 @@
   "source_unit": "VND",
   "scope": "issuer_standalone",
   "source_q3": {
-    "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/Bao-cao-tai-chinh-Quy-III.2026.pdf",
-    "catalog": "https://www.tcbs.com.vn/quan-he-nha-dau-tu/bao-cao-tai-chinh/cbtt-ve-bao-cao-tai-chinh-quy-3-2026/",
+    "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/Bao-cao-tai-chinh-Quy-III.2026.pdf",
+    "catalog": "https://www.tcbs.com.vn/nha-dau-tu/thong-tin-tai-chinh/bao-cao-ket-qua-kinh-doanh/",
     "signed_date": "2026-10-19",
     "pages": 63,
     "reviewed_zero_based_pages": [
@@ -22,7 +22,8 @@
       10,
       11,
       12
-    ]
+    ],
+    "previous_url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/Bao-cao-tai-chinh-Quy-III.2026.pdf"
   },
   "source_h1": {
     "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/09/Bao-cao-tai-chinh-ban-nien-2026-da-duoc-soat-xet.pdf",
@@ -441,6 +442,39 @@
   },
   "notes": [
     "Issuer company-level B01a/B02a/B03a, not consolidated. Old OCR picked YTD PBT and retained realized profit as net income. Client cash off balance sheet. No FX row on B03; not inferred.",
-    "Full PDF hashes pending; source screenshot review and selected statement values exact. Candidate only until CI and release."
-  ]
+    "Full PDF hashes pending; source screenshot review and selected statement values exact. Candidate only until CI and release.",
+    "2026-12-03: direct issuer catalog resolves Q3 PDF October URL; original Q2 B03 and reviewed H1 B03 pages match codes 62/71 and section totals exactly. Differences are real published cumulative-vintage differences; cause unproven. Keep YTD values and verified section totals, quarantine negative quarter gross receipts, do not invent reclassification or residual. Reopen on signed issuer explanation or FY2026 audited source."
+  ],
+  "original_q2_b03_crosscheck": {
+    "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/07/TCBS-Bao-cao-tai-chinh-QII.2026.pdf",
+    "reviewed_zero_based_pages": [
+      11,
+      12
+    ],
+    "same_as_reviewed_h1": true,
+    "asset_disposal_proceeds": 49670823551,
+    "share_issue_proceeds": 12717413607,
+    "operating_cash_flow": -14297190746884,
+    "investing_cash_flow": 178884893621,
+    "financing_cash_flow": 17164732877510,
+    "net_cash_change": 3046427024247,
+    "cash_beginning": 3108078221717,
+    "cash_ending": 6154505245964
+  },
+  "quarter_component_exceptions": {
+    "asset_disposal_proceeds": {
+      "code": 62,
+      "q3_ytd_vnd": 49325892632,
+      "h1_original_and_reviewed_vnd": 49670823551,
+      "arithmetic_delta_vnd": -344930919,
+      "production_eligible": false
+    },
+    "share_issue_proceeds": {
+      "code": 71,
+      "q3_ytd_vnd": 8319970000,
+      "h1_original_and_reviewed_vnd": 12717413607,
+      "arithmetic_delta_vnd": -4397443607,
+      "production_eligible": false
+    }
+  }
 }
