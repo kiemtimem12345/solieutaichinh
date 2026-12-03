@@ -2,7 +2,7 @@ name: PLX live acceptance
 on:
   pull_request:
     paths:
-      - '.github/workflows/plx-live-acceptance.yml'
+      - '.github/workflows/plx-ratio-live-acceptance.yml'
   workflow_dispatch:
 permissions:
   contents: read
