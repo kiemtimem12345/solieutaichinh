@@ -25,7 +25,7 @@ assert r["source_validation"]["manually_visual_reviewed"] is True
 assert len(r["financial_line_items_extracted_fields"])==101
 assert set(r["financial_line_items_extracted_fields"])==set(r["financial_line_items_manually_verified_fields"])
 assert r["eps"]==22 and r["diluted_eps"]==21
-assert r["roa"] is None and r["roe"] is None
+assert abs(r["roa"]-(0.21))<1e-9 and abs(r["roe"]-(0.48))<1e-9
 assert all(r.get(k) is None for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","net_cash_change","cash_beginning","capital_expenditure","dividends_paid","foreign_exchange_effect"))
 anchors={
  "total_assets":15481663386076,"total_liabilities":8730633735292,"equity":6751029650784,

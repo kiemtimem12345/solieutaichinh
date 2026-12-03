@@ -66,7 +66,7 @@ assert q["source_validation"]["q2_standalone_cashflow_status"]=="derived_from_ve
 assert all(x=="0" for x in q["source_validation"]["q2_standalone_residuals_vnd"].values())
 assert v(q,"cash_beginning")+v(q,"net_cash_change")+v(q,"foreign_exchange_effect")==v(q,"cash_ending")
 assert v(q,"net_cash_change")==s(q,"operating_cash_flow","investing_cash_flow","financing_cash_flow")
-assert q["roa"] is None and q["roe"] is None
+assert abs(q["roa"]-(4.08))<1e-9 and abs(q["roe"]-(9.8))<1e-9
 assert q["financial_line_items_rejected_values"]["auto_eps_prior_vnd"]==70
 assert q["financial_line_items_prior_values"]["prior_auto_2025Q2_unverified_before_original_20261119"]["operating_cash_flow_ytd"]==555421
 

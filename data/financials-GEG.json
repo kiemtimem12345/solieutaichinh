@@ -538,10 +538,10 @@
       "net_profit": 157714.859439,
       "net_profit_attributable": 165820.759376,
       "revenue": 624339.137173,
-      "roa": null,
-      "roe": null,
+      "roa": 4.08,
+      "roe": 9.8,
       "unit": "triệu VND",
-      "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/GEG_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
       "source_index_url": "https://finance.vietstock.vn/GEG/tai-tai-lieu.htm?doctype=1",
       "report_type": "BCTC hợp nhất GEG 2025-Q2 — signed original B01/B02 quarterly and B03 H1 YTD",
@@ -628,7 +628,21 @@
           "q2_cash_bridge": "0",
           "q2_capex": "0"
         },
-        "Q1_Q2_source_crosscheck_exact": true
+        "Q1_Q2_source_crosscheck_exact": true,
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2025-Q1",
+          "closing_period": "2025-Q2",
+          "opening_source_regression": "scripts/verify_geg_q1_2025_original.py",
+          "closing_source_regression": "scripts/verify_geg_q2_2025_original.py",
+          "closing_evidence_type": "exact_vnd_source_fixture",
+          "opening_assets_vnd": "15707017796798",
+          "opening_equity_vnd": "6377213656625",
+          "closing_assets_vnd": "15185463396529",
+          "closing_equity_vnd": "6496848142186",
+          "net_profit_vnd": "157714859439",
+          "annualization_factor": 4
+        }
       },
       "published_at": "2025-07-29",
       "source_archive_file": "reports/raw/GEG/auto-geg-20261021/4a525617c885ff3f.pdf",
@@ -1061,7 +1075,11 @@
         "short_term_receivables",
         "total_assets",
         "total_liabilities"
-      ]
+      ],
+      "average_total_assets": 15446240.5966635,
+      "average_equity": 6437030.8994055,
+      "roa_formula": "Quarter consolidated PAT × 4 / average consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average consolidated equity × 100"
     },
     {
       "symbol": "GEG",
@@ -1073,10 +1091,10 @@
       "net_profit": 80062.920312,
       "net_profit_attributable": 74645.813663,
       "revenue": 671328.091438,
-      "roa": null,
-      "roe": null,
+      "roa": 2.1,
+      "roe": 4.9,
       "unit": "triệu VND",
-      "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/GEG_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
       "source_index_url": "https://finance.vietstock.vn/GEG/tai-tai-lieu.htm?doctype=1",
       "report_type": "BCTC hợp nhất GEG Q3/2025 — B01 B02 riêng Q3 và B03 9 tháng YTD",
@@ -1158,7 +1176,21 @@
           "q3_cash_bridge": "0",
           "q3_capex": "0"
         },
-        "reviewed_q2_2025_original_on": "2026-11-19"
+        "reviewed_q2_2025_original_on": "2026-11-19",
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2025-Q2",
+          "closing_period": "2025-Q3",
+          "opening_source_regression": "scripts/verify_geg_q2_2025_original.py",
+          "closing_source_regression": "scripts/verify_geg_q3_2025_original.py",
+          "closing_evidence_type": "exact_vnd_source_fixture",
+          "opening_assets_vnd": "15185463396529",
+          "opening_equity_vnd": "6496848142186",
+          "closing_assets_vnd": "15247952050819",
+          "closing_equity_vnd": "6573190084325",
+          "net_profit_vnd": "80062920312",
+          "annualization_factor": 4
+        }
       },
       "published_at": "2025-10-30",
       "source_archive_file": "reports/raw/GEG/auto-geg-20261021/770d2246aaa4f701.pdf",
@@ -1636,7 +1668,11 @@
         "total_assets",
         "total_liabilities"
       ],
-      "dividends_paid": -49.6772
+      "dividends_paid": -49.6772,
+      "average_total_assets": 15216707.723674,
+      "average_equity": 6535019.1132555,
+      "roa_formula": "Quarter consolidated PAT × 4 / average consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average consolidated equity × 100"
     },
     {
       "symbol": "GEG",
@@ -1648,10 +1684,10 @@
       "net_profit": 96055.064822,
       "net_profit_attributable": 83445.048823,
       "revenue": 590444.253989,
-      "roa": null,
-      "roe": null,
+      "roa": 2.53,
+      "roe": 5.88,
       "unit": "triệu VND",
-      "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/GEG_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
       "source_index_url": "https://finance.vietstock.vn/GEG/tai-tai-lieu.htm?doctype=1",
       "report_type": "BCTC hợp nhất GEG Q4/2025 — B01 B02 quý IV và B03 12 tháng YTD",
@@ -1771,7 +1807,21 @@
           "net_profit_attributable": "0",
           "non_controlling_interest_profit": "0"
         },
-        "q4_quarter_cashflow_verified_on": "2026-11-19"
+        "q4_quarter_cashflow_verified_on": "2026-11-19",
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2025-Q3",
+          "closing_period": "2025-Q4",
+          "opening_source_regression": "scripts/verify_geg_q3_2025_original.py",
+          "closing_source_regression": "scripts/verify_geg_q4_2025_original.py",
+          "closing_evidence_type": "exact_vnd_source_fixture",
+          "opening_assets_vnd": "15247952050819",
+          "opening_equity_vnd": "6573190084325",
+          "closing_assets_vnd": "15110888031702",
+          "closing_equity_vnd": "6497711865827",
+          "net_profit_vnd": "96055064822",
+          "annualization_factor": 4
+        }
       },
       "published_at": "2026-01-28",
       "source_archive_file": "reports/raw/GEG/auto-geg-20261021/a5dc3fd9e734420f.pdf",
@@ -2255,7 +2305,11 @@
         "short_term_receivables",
         "total_assets",
         "total_liabilities"
-      ]
+      ],
+      "average_total_assets": 15179420.0412605,
+      "average_equity": 6535450.975076,
+      "roa_formula": "Quarter consolidated PAT × 4 / average consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average consolidated equity × 100"
     },
     {
       "symbol": "GEG",
@@ -2267,10 +2321,10 @@
       "net_profit": 263653.973396,
       "net_profit_attributable": 206675.501563,
       "revenue": 767379.199934,
-      "roa": null,
-      "roe": null,
+      "roa": 6.97,
+      "roe": 15.91,
       "unit": "triệu VND",
-      "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý)",
       "source_url": "https://static2.vietstock.vn/vietstock/2026/4/29/20260429___geg___bao_cao_tai_chinh_hop_nhat_q1_2026___giai_trinh__song_ngu_.pdf",
       "source_index_url": "https://stock.hoana.vn/bao-cao-tai-chinh/GEG",
       "report_type": "BCTC hợp nhất GEG 2026-Q1 — B01-DN/HN B02-DN/HN B03-DN/HN",
@@ -2374,7 +2428,21 @@
         "q1_2026_march31_restricted_deposit_explicit_figure_available": false,
         "q1_2026_march31_collateral_exclusion_unknown": true,
         "q2_standalone_cashflow_awaits_march31_restricted_cash_amount": true,
-        "q1_2026_new_notes_visual_review_run": 44869922268
+        "q1_2026_new_notes_visual_review_run": 44869922268,
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2025-Q4",
+          "closing_period": "2026-Q1",
+          "opening_source_regression": "scripts/verify_geg_q4_2025_original.py",
+          "closing_source_regression": "scripts/verify_geg_q1_2026_source.py",
+          "closing_evidence_type": "exact_vnd_source_fixture",
+          "opening_assets_vnd": "15110888031702",
+          "opening_equity_vnd": "6497711865827",
+          "closing_assets_vnd": "15135066404510",
+          "closing_equity_vnd": "6761059916446",
+          "net_profit_vnd": "263653973396",
+          "annualization_factor": 4
+        }
       },
       "published_at": "2026-05-04",
       "source_archive_file": "reports/raw/GEG/auto-geg-20261021/d8dade2f27045243.pdf",
@@ -2761,7 +2829,11 @@
         "short_term_receivables",
         "total_assets",
         "total_liabilities"
-      ]
+      ],
+      "average_total_assets": 15122977.218106,
+      "average_equity": 6629385.8911365,
+      "roa_formula": "Quarter consolidated PAT × 4 / average consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average consolidated equity × 100"
     },
     {
       "symbol": "GEG",
@@ -2773,10 +2845,10 @@
       "net_profit": 8152.005814,
       "net_profit_attributable": 28179.986219,
       "revenue": 580335.2071,
-      "roa": null,
-      "roe": null,
+      "roa": 0.21,
+      "roe": 0.48,
       "unit": "triệu VND",
-      "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/GEG_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
       "source_index_url": "https://stock.hoana.vn/bao-cao-tai-chinh/GEG",
       "report_type": "BCTC hợp nhất GEG 2026-Q2 — B01-DN/HN, B02-DN/HN Q2, B03-DN/HN H1 lũy kế",
@@ -2917,7 +2989,21 @@
         "canonical_issuer_report_policy": "retain_signed_original_Q2_fields; signed_reviewed_H1_values_priority_reference_for_year_to_date; do_not_blend_unlabeled_versions",
         "opening_pledged_deposit_reclassification_accepted_as_source_explained_vnd": "11422218903",
         "accepted_nonpublication_of_independent_Q2_cash_flow": true,
-        "future_revision_checkpoint": "wait for GEG consolidated audited FY2026 to compare and adjust if signed source requires"
+        "future_revision_checkpoint": "wait for GEG consolidated audited FY2026 to compare and adjust if signed source requires",
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2026-Q1",
+          "closing_period": "2026-Q2",
+          "opening_source_regression": "scripts/verify_geg_q1_2026_source.py",
+          "closing_source_regression": "scripts/verify_geg_q2_2026_source.py",
+          "closing_evidence_type": "exact_vnd_source_fixture",
+          "opening_assets_vnd": "15135066404510",
+          "opening_equity_vnd": "6761059916446",
+          "closing_assets_vnd": "15481663386076",
+          "closing_equity_vnd": "6751029650784",
+          "net_profit_vnd": "8152005814",
+          "annualization_factor": 4
+        }
       },
       "published_at": "2026-07-30",
       "source_archive_file": "reports/raw/GEG/auto-geg-20261021/e5c84e9cb42b1698.pdf",
@@ -3342,7 +3428,11 @@
         "short_term_receivables",
         "total_assets",
         "total_liabilities"
-      ]
+      ],
+      "average_total_assets": 15308364.895293,
+      "average_equity": 6756044.783615,
+      "roa_formula": "Quarter consolidated PAT × 4 / average consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average consolidated equity × 100"
     },
     {
       "symbol": "GEG",
@@ -3541,6 +3631,20 @@
           "ending_cash_vnd": "96057123821",
           "exact_cash_bridge_residual_vnd": "0",
           "production_q3_original_quarter_values_preserved": true
+        },
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2026-Q2",
+          "closing_period": "2026-Q3",
+          "opening_source_regression": "scripts/verify_geg_q2_2026_source.py",
+          "closing_source_regression": "scripts/verify_geg_2026q3_reviewed_h1_bridge.py",
+          "closing_evidence_type": "existing_visual_source_snapshot_and_reviewed_h1_cash_regression",
+          "opening_assets_vnd": "15481663386076",
+          "opening_equity_vnd": "6751029650784",
+          "closing_assets_vnd": "15850403302421",
+          "closing_equity_vnd": "6851267429041",
+          "net_profit_vnd": "100417778257",
+          "annualization_factor": 4
         }
       },
       "financial_line_items_schema_version": "2026-11-17-manual-visual-B01-B02-B03Q3-v3",
@@ -3651,7 +3755,14 @@
       "short_term_receivables": 946212.217374,
       "inventory": 69491.280699,
       "non_current_assets": 14160499.798068,
-      "fixed_assets": 12691085.004788
+      "fixed_assets": 12691085.004788,
+      "roa": 2.56,
+      "roe": 5.91,
+      "average_total_assets": 15666033.3442485,
+      "average_equity": 6801148.5399125,
+      "roa_formula": "Quarter consolidated PAT × 4 / average consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average consolidated equity × 100",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý)"
     }
   ],
   "sync_status": "records_found",

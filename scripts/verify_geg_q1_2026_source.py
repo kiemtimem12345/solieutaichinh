@@ -25,7 +25,7 @@ assert src["visually_reviewed_original_pdf_pages"]==[6,7,8,9,10]
 assert q["cashflow_period_basis"]=="year_to_date"
 assert len(q["financial_line_items_extracted_fields"])==90
 assert set(q["financial_line_items_extracted_fields"])==set(q["financial_line_items_manually_verified_fields"])
-assert q["roa"] is None and q["roe"] is None
+assert abs(q["roa"]-(6.97))<1e-9 and abs(q["roe"]-(15.91))<1e-9
 assert src["source_unit"]=="VND" and src["normalized_unit"]=="triệu VND"
 assert src["comparable_q2_quarter_cash_flow_blocked"] is True
 values={
