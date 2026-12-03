@@ -3523,6 +3523,19 @@
           "h1_aftertax_from_9m_less_q3_original_exact_vnd": "2389769308768",
           "h1_reported_rounding_difference_vnd": "308768",
           "net_profit_q3_and_h1_independent_hose_checks_passed": true
+        },
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2026-Q2",
+          "closing_period": "2026-Q3",
+          "opening_source_ledger": "reports/source-audits/PLX-2026Q2-consolidated-signed-original-vnd.txt",
+          "closing_source_regression": "scripts/verify_plx_q3_2026_consolidated_original.py",
+          "opening_assets_vnd": "87876314405848",
+          "opening_equity_vnd": "29153584431446",
+          "closing_assets_vnd": "109008605779427",
+          "closing_equity_vnd": "31358992964756",
+          "net_profit_vnd": "1363096640781",
+          "annualization_factor": 4
         }
       },
       "net_profit": 1363096.640781,
@@ -3638,7 +3651,13 @@
       "diluted_eps": 835,
       "eps_ytd": 2163,
       "cashflow_period_basis": "quarter",
-      "cashflow_ytd_period_basis": "nine_months"
+      "cashflow_ytd_period_basis": "nine_months",
+      "roa": 5.54,
+      "roe": 18.02,
+      "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
+      "ratio_calculation_status": "source_original_exact_quarter_annualized",
+      "ratio_calculation_note": "ROA and ROE annualized from original signed Q3 quarterly consolidated PAT and average original Q2/Q3 consolidated B01 balances; no reviewed H1 reallocation.",
+      "ratio_source_basis": "Original Q2 signed B01 assets 87,876,314,405,848 / equity 29,153,584,431,446 and Q3 signed B01 assets 109,008,605,779,427 / equity 31,358,992,964,756; Q3 standalone B02 PAT 1,363,096,640,781 VND."
     },
     {
       "symbol": "PLX",

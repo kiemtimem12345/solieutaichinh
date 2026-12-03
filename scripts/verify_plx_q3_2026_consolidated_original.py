@@ -128,3 +128,20 @@ assert all(int(val)==0 for val in src["statement_identity_residuals_vnd"].values
 assert src["q3_standalone_cashflow_status"]=="verified_signed_9m_minus_reviewed_signed_h1_same_consolidated_scope_and_cash_bridge_exact"
 assert src["original_parent_q3_cff_anomaly_isolated"].startswith("Parent Q3 signed PDF")
 print("PASS PLX 2026 Q3 consolidated signed original B01/B02/B03 108 VND numeric fields + 3 EPS, 40 source exact-VND identities; 9M-minus-reviewed-H1 Q3 standalone CFO/CFI/CFF and cash bridge 0 VND. Parent Q3 87,654,015,000 VND printed CFF anomaly remains blocked.")
+
+# Derived indicators are separate from signed B01/B02/B03 field counts.
+from decimal import ROUND_HALF_UP
+opening=next(x for x in data["items"] if x["period"]=="2026-Q2" and x["source_validation"].get("source_scope")=="consolidated")
+assert opening["source_validation"]["manually_visual_reviewed"]
+m=q["source_validation"]["derived_ratio_basis"]
+assert m["scope"]=="consolidated" and m["annualization_factor"]==4
+assert m["opening_period"]==opening["period"] and m["closing_period"]==q["period"]
+for row,prefix in ((opening,"opening"),(q,"closing")):
+    for k,field in (("assets","total_assets"),("equity","equity")):
+        assert Decimal(m[prefix+"_"+k+"_vnd"])==Decimal(str(row[field]))*1000000
+assert Decimal(m["net_profit_vnd"])==Decimal(str(q["net_profit"]))*1000000
+for key,field,expected in (("roa","total_assets","5.54"),("roe","equity","18.02")):
+    average=(Decimal(str(opening[field]))+Decimal(str(q[field])))/2
+    assert Decimal(str(q[key]))==(Decimal(str(q["net_profit"]))*400/average).quantize(Decimal(".01"),rounding=ROUND_HALF_UP)==Decimal(expected)
+assert parent.get("roa") is None and parent.get("roe") is None
+print("PASS PLX Q3 2026 consolidated ROA 5.54 and ROE 18.02; parent scope isolated")
