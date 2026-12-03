@@ -588,10 +588,10 @@
       "net_profit": 415963.90722,
       "net_profit_attributable": 297573.101125,
       "revenue": 1763197.891011,
-      "roa": null,
-      "roe": null,
+      "roa": 8.53,
+      "roe": 22.82,
       "unit": "triệu VND",
-      "ratio_unit": "%/năm (ROA/ROE để null khi chưa có mẫu số xác minh)",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý)",
       "source_url": "https://static2.vietstock.vn/data/HNX/2025/BCTC/VN/QUY%202/IDC_Baocaotaichinh_Q2_2025_Hopnhat.zip",
       "source_index_url": "https://finance.vietstock.vn/IDC/tai-tai-lieu.htm?doctype=1",
       "report_type": "BCTC hợp nhất IDC Q2/2025 — B01 cuối 6M, B02 quý II/6M, B03 6M lũy kế",
@@ -849,6 +849,19 @@
           "q2_from_ytd_cfo": "0",
           "q2_from_ytd_cfi": "0",
           "q2_from_ytd_cff": "0"
+        },
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2025-Q1",
+          "closing_period": "2025-Q2",
+          "opening_source_regression": null,
+          "closing_source_regression": null,
+          "opening_assets_vnd": "19410468097703",
+          "opening_equity_vnd": "7129632802994",
+          "closing_assets_vnd": "19606417044848",
+          "closing_equity_vnd": "7455471726043",
+          "net_profit_vnd": "415963907220",
+          "annualization_factor": 4
         }
       },
       "published_at": "2025-07-30",
@@ -1234,7 +1247,11 @@
         "total_assets",
         "total_liabilities"
       ],
-      "q2_standalone_cashflow_status": "verified_original_h1_6m_minus_original_q1_3m_same_consolidated_scope"
+      "q2_standalone_cashflow_status": "verified_original_h1_6m_minus_original_q1_3m_same_consolidated_scope",
+      "average_total_assets": 19508442.5712755,
+      "average_equity": 7292552.2645185,
+      "roa_formula": "Quarter consolidated PAT × 4 / average original consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average original consolidated equity × 100"
     },
     {
       "symbol": "IDC",
@@ -1246,10 +1263,10 @@
       "net_profit": 981137.501988,
       "net_profit_attributable": 841835.881584,
       "revenue": 2871329.472687,
-      "roa": null,
-      "roe": null,
+      "roa": 19.19,
+      "roe": 49.61,
       "unit": "triệu VND",
-      "ratio_unit": "%/năm (chờ xác minh mẫu số bình quân tài sản và vốn chủ sở hữu)",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý)",
       "source_url": "https://static2.vietstock.vn/data/HNX/2025/BCTC/VN/QUY%203/IDC_Baocaotaichinh_Q3_2025_Hopnhat.zip",
       "source_index_url": "https://www.hnx.vn/vi-vn/cophieu-etfs/chi-tiet-chung-khoan-ny-IDC.html?_des_tab=1",
       "report_type": "BCTC hợp nhất IDC Q3/2025 — B01 B02 riêng quý III và B03 9 tháng",
@@ -1373,6 +1390,19 @@
             "q3_cash_open_fx_close": "0",
             "b01_equals_b03_cash": "0"
           }
+        },
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2025-Q2",
+          "closing_period": "2025-Q3",
+          "opening_source_regression": null,
+          "closing_source_regression": "scripts/verify_idc_q3_2025_original.py",
+          "opening_assets_vnd": "19606417044848",
+          "opening_equity_vnd": "7455471726043",
+          "closing_assets_vnd": "21293030253931",
+          "closing_equity_vnd": "8366782289631",
+          "net_profit_vnd": "981137501988",
+          "annualization_factor": 4
         }
       },
       "published_at": "2025-10-30",
@@ -1771,7 +1801,11 @@
         "total_assets",
         "total_liabilities"
       ],
-      "q3_standalone_cashflow_status": "verified_9m_minus_reviewed_h1_same_consolidated_scope"
+      "q3_standalone_cashflow_status": "verified_9m_minus_reviewed_h1_same_consolidated_scope",
+      "average_total_assets": 20449723.6493895,
+      "average_equity": 7911127.007837,
+      "roa_formula": "Quarter consolidated PAT × 4 / average original consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average original consolidated equity × 100"
     },
     {
       "symbol": "IDC",
@@ -1783,10 +1817,10 @@
       "net_profit": 539995.121238,
       "net_profit_attributable": 449103.567116,
       "revenue": 2160138.111718,
-      "roa": null,
-      "roe": null,
+      "roa": 9.71,
+      "roe": 25.98,
       "unit": "triệu VND",
-      "ratio_unit": "%/năm (chờ xác minh mẫu số bình quân tài sản/vốn chủ sở hữu)",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý)",
       "source_url": "https://admin.idico.com.vn/uploads/VIE_BCTC_HOP_NHAT_Q4_2025_170f9f2fa3.pdf",
       "source_index_url": "https://www.idico.com.vn/vi/quan-he-co-dong/cong-bo-thong-tin",
       "report_type": "BCTC hợp nhất IDC Q4/2025 — B01 cuối năm, B02 quý IV và B03 FY2025 12M",
@@ -1909,7 +1943,20 @@
           "net_profit_attributable": "0",
           "non_controlling_interest_profit": "0"
         },
-        "standalone_q4_source_verified_on": "2026-11-19"
+        "standalone_q4_source_verified_on": "2026-11-19",
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2025-Q3",
+          "closing_period": "2025-Q4",
+          "opening_source_regression": "scripts/verify_idc_q3_2025_original.py",
+          "closing_source_regression": "scripts/verify_idc_q4_2025_original.py",
+          "opening_assets_vnd": "21293030253931",
+          "opening_equity_vnd": "8366782289631",
+          "closing_assets_vnd": "23201490679523",
+          "closing_equity_vnd": "8263030891756",
+          "net_profit_vnd": "539995121238",
+          "annualization_factor": 4
+        }
       },
       "published_at": "2026-01-29",
       "source_archive_file": "reports/raw/IDC/auto-idc-20261021/5ff8f3ce069a369e.zip",
@@ -2334,7 +2381,11 @@
         "short_term_receivables",
         "total_assets",
         "total_liabilities"
-      ]
+      ],
+      "average_total_assets": 22247260.466727,
+      "average_equity": 8314906.5906935,
+      "roa_formula": "Quarter consolidated PAT × 4 / average original consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average original consolidated equity × 100"
     },
     {
       "symbol": "IDC",
@@ -2346,10 +2397,10 @@
       "net_profit": 337907.181059,
       "net_profit_attributable": 270595.917639,
       "revenue": 1485524.640421,
-      "roa": null,
-      "roe": null,
+      "roa": 5.78,
+      "roe": 15.8,
       "unit": "triệu VND",
-      "ratio_unit": "%/năm (chờ xác minh bình quân tài sản và vốn chủ sở hữu)",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý)",
       "source_url": "https://static2.vietstock.vn/data/HNX/2026/BCTC/VN/QUY%201/IDC_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
       "source_index_url": "https://www.hnx.vn/vi-vn/cophieu-etfs/chi-tiet-chung-khoan-ny-IDC.html?_des_tab=1",
       "report_type": "BCTC hợp nhất IDC Q1/2026 — B01 B02 quý I và B03 3M",
@@ -2462,7 +2513,20 @@
         "Q1_2026_TT43_same_current_period_original_comparator_unverified": true,
         "IDC_Q2_2026_standalone_cashflow_promotion_blocked_current_basis": true,
         "issuer_Q1_2026_signed_restated_TT43_B03_not_yet_recovered": true,
-        "related_q2_case_closure_link": "reports/source-audits/IDC-2026Q2-issuer-source-accepted-closure-pending-audited-FY2026.json"
+        "related_q2_case_closure_link": "reports/source-audits/IDC-2026Q2-issuer-source-accepted-closure-pending-audited-FY2026.json",
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2025-Q4",
+          "closing_period": "2026-Q1",
+          "opening_source_regression": "scripts/verify_idc_q4_2025_original.py",
+          "closing_source_regression": "scripts/verify_idc_q1_2026_original.py",
+          "opening_assets_vnd": "23201490679523",
+          "opening_equity_vnd": "8263030891756",
+          "closing_assets_vnd": "23539502630420",
+          "closing_equity_vnd": "8849738171815",
+          "net_profit_vnd": "337907181059",
+          "annualization_factor": 4
+        }
       },
       "published_at": "2026-05-06",
       "source_archive_file": "reports/raw/IDC/auto-idc-20261021/229a1ff9af9d3e1b.pdf",
@@ -2846,7 +2910,11 @@
         "short_term_receivables",
         "total_assets",
         "total_liabilities"
-      ]
+      ],
+      "average_total_assets": 23370496.6549715,
+      "average_equity": 8556384.5317855,
+      "roa_formula": "Quarter consolidated PAT × 4 / average original consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average original consolidated equity × 100"
     },
     {
       "symbol": "IDC",
@@ -2858,10 +2926,10 @@
       "net_profit": 663333.806279,
       "net_profit_attributable": 609810.412292,
       "revenue": 2270489.379557,
-      "roa": null,
-      "roe": null,
+      "roa": 11.27,
+      "roe": 30.02,
       "unit": "triệu VND",
-      "ratio_unit": "%/năm (chờ xác minh mẫu số bình quân tài sản/vốn chủ)",
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý)",
       "source_url": "https://static2.vietstock.vn/data/HNX/2026/BCTC/VN/QUY%202/IDC_Baocaotaichinh_Q2_2026_Hopnhat.zip?ver=fec9e0e5",
       "source_index_url": "https://www.hnx.vn/vi-vn/cophieu-etfs/chi-tiet-chung-khoan-ny-IDC.html?_des_tab=1",
       "report_type": "BCTC hợp nhất IDC Q2/2026 — B01 B02 quý II và B03 6 tháng YTD",
@@ -3030,7 +3098,20 @@
           "signed_2026Q1_TT43_current_period_restatement_unavailable": true
         },
         "closure_policy_no_regular_reprocessing": true,
-        "closure_requires_FY2026_audited_source_to_reopen": true
+        "closure_requires_FY2026_audited_source_to_reopen": true,
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2026-Q1",
+          "closing_period": "2026-Q2",
+          "opening_source_regression": "scripts/verify_idc_q1_2026_original.py",
+          "closing_source_regression": "scripts/verify_idc_q2_2026_original.py",
+          "opening_assets_vnd": "23539502630420",
+          "opening_equity_vnd": "8849738171815",
+          "closing_assets_vnd": "23546025947580",
+          "closing_equity_vnd": "8830148737674",
+          "net_profit_vnd": "663333806279",
+          "annualization_factor": 4
+        }
       },
       "published_at": "2026-08-01",
       "source_archive_file": "reports/raw/IDC/auto-idc-20261021/5e5637e71fa303a7.zip",
@@ -3484,15 +3565,19 @@
         "short_term_receivables",
         "total_assets",
         "total_liabilities"
-      ]
+      ],
+      "average_total_assets": 23542764.289,
+      "average_equity": 8839943.4547445,
+      "roa_formula": "Quarter consolidated PAT × 4 / average original consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average original consolidated equity × 100"
     },
     {
       "symbol": "IDC",
       "period": "2026-Q3",
       "unit": "triệu VND",
-      "ratio_unit": "%/năm (chờ dữ liệu bình quân đầu/cuối kỳ đã kiểm chứng)",
-      "roa": null,
-      "roe": null,
+      "ratio_unit": "%/năm (BCTC hợp nhất gốc từng quý)",
+      "roa": 9.16,
+      "roe": 23.77,
       "source_url": "https://www.bsc.com.vn/News/NewsAttachedFile/1632697-1",
       "source_index_url": "https://www.hnx.vn/vi-vn/cophieu-etfs/chi-tiet-chung-khoan-ny-IDC.html?_des_tab=1",
       "report_type": "BCTC hợp nhất IDC Q3/2026 — B01/B02 riêng quý III, B03 lũy kế 9 tháng",
@@ -3605,6 +3690,19 @@
           "accepted_case_ledger": "reports/source-audits/IDC-2026Q2-issuer-source-accepted-closure-pending-audited-FY2026.json",
           "no_change_to_previously_verified_q3_original_signed_9m_or_q3_cash": true,
           "q3_cash_bridge_residual_vnd": "0"
+        },
+        "derived_ratio_basis": {
+          "scope": "consolidated",
+          "opening_period": "2026-Q2",
+          "closing_period": "2026-Q3",
+          "opening_source_regression": "scripts/verify_idc_q2_2026_original.py",
+          "closing_source_regression": "scripts/verify_idc_q3_2026_original.py",
+          "opening_assets_vnd": "23546025947580",
+          "opening_equity_vnd": "8830148737674",
+          "closing_assets_vnd": "23631671909723",
+          "closing_equity_vnd": "9358528522059",
+          "net_profit_vnd": "540374922785",
+          "annualization_factor": 4
         }
       },
       "total_assets": 23631671.909723,
@@ -3949,7 +4047,11 @@
         "short_term_receivables",
         "total_assets",
         "total_liabilities"
-      ]
+      ],
+      "average_total_assets": 23588848.9286515,
+      "average_equity": 9094338.6298665,
+      "roa_formula": "Quarter consolidated PAT × 4 / average original consolidated assets × 100",
+      "roe_formula": "Quarter consolidated PAT × 4 / average original consolidated equity × 100"
     }
   ],
   "sync_status": "records_found",
