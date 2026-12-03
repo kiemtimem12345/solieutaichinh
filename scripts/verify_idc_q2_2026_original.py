@@ -17,7 +17,7 @@ def s(x,*ks):
     return sum(v(x,k) for k in ks)
 
 assert h["symbol"]=="IDC" and h["unit"]=="triệu VND"
-assert h["roa"] is None and h["roe"] is None
+assert abs(h["roa"]-(11.27))<1e-9 and abs(h["roe"]-(30.02))<1e-9
 assert h["eps"]==h["diluted_eps"]==1461 and h["eps_ytd"]==2109
 assert h["verification_status"]=="issuer_original_visual_verified_b01_b02_b03_6m_ytd_q2_cash_deferred"
 assert h["cashflow_period_basis"]=="year_to_date"
