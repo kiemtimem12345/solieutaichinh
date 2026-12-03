@@ -29,7 +29,7 @@ assert q["source_validation"]["reviewed_pdf_pages"]==[8,9,10,11,12,13,14]
 assert q["source_validation"]["source_recovery_actions_run"]==44550845936
 assert len(q["financial_line_items_extracted_fields"])==102
 assert q["financial_line_items_manually_verified_fields"]==q["financial_line_items_extracted_fields"]
-assert q["roa"] is None and q["roe"] is None
+assert abs(q["roa"]-(19.19))<1e-9 and abs(q["roe"]-(49.61))<1e-9
 assert q["eps"]==q["diluted_eps"]==2218
 assert q["q3_standalone_cashflow_status"]=="verified_9m_minus_reviewed_h1_same_consolidated_scope"
 h1=q["source_validation"]["q3_standalone_B03_source_h1"]

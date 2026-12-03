@@ -22,7 +22,7 @@ assert q["source_validation"]["issuer_pdf_sha256"]=="229a1ff9af9d3e1bffd777a0c9b
 assert q["source_validation"]["issuer_pdf_bytes"]==16372834
 assert q["source_validation"]["visual_page_numbers"]==[8,9,10,11,12,13,14]
 assert q["source_validation"]["source_pdf_scope"].startswith("Consolidated")
-assert q["roa"] is None and q["roe"] is None
+assert abs(q["roa"]-(5.78))<1e-9 and abs(q["roe"]-(15.8))<1e-9
 assert q["cashflow_period_basis"]=="year_to_date"
 assert len(q["financial_line_items_extracted_fields"])==88
 assert set(q["financial_line_items_extracted_fields"])==set(q["financial_line_items_manually_verified_fields"])
