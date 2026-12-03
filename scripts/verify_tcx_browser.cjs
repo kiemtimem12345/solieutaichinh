@@ -11,6 +11,7 @@ await page.route('https://**/*',async route=>{
 });
 await page.goto('http://127.0.0.1:8765/#co-phieu',{waitUntil:'domcontentloaded'});
 await page.locator('#stockSymbol').selectOption('TCX');
+await page.locator('#stockReportBasis').selectOption('separate');
 await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026')&&document.querySelector('#stockStatementHead')?.textContent.includes('Q1/2025'));
 await page.locator('#stockUnit').selectOption('billion');
 const cell=async(label,period)=>{
@@ -19,7 +20,6 @@ const cell=async(label,period)=>{
  const row=page.locator('#stockTableBody tr').filter({has:page.locator('td.statement-row-label',{hasText:label})}).first();
  return (await row.locator('td').nth(col).innerText()).trim();
 };
-await page.locator('#stockReportBasis').selectOption('separate');
 const number=s=>Number(s.replace(/,/g,''));
 for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  await page.locator('#stockUnit').selectOption(unit);
