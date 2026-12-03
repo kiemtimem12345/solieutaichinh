@@ -26,7 +26,7 @@ assert q["source_validation"]["source_unit"]=="VND"
 assert q["source_validation"]["normalized_unit"]=="triệu VND"
 assert len(q["financial_line_items_extracted_fields"])==109
 assert q["financial_line_items_extracted_fields"]==q["financial_line_items_manually_verified_fields"]
-assert q["roa"] is None and q["roe"] is None
+assert abs(q["roa"]-(9.71))<1e-9 and abs(q["roe"]-(25.98))<1e-9
 assert q["eps"]==1183 and q["diluted_eps"]==1183
 assert all(q.get(k) is not None for k in (
     "operating_cash_flow","investing_cash_flow","financing_cash_flow",
