@@ -23,7 +23,7 @@ assert q["symbol"] == "IDC"
 assert q["unit"] == "triệu VND"
 assert q["eps"] == 1181 and q["diluted_eps"] == 1181
 assert q["eps_ytd"] == 3290
-assert q["roa"] is None and q["roe"] is None
+assert abs(q["roa"]-(9.16))<1e-9 and abs(q["roe"]-(23.77))<1e-9
 assert q["cashflow_period_basis"] == "year_to_date"
 assert q["verification_status"] == "issuer_original_visual_verified_b01_b02_b03_9m_and_q3_standalone_cash"
 assert q["source_validation"]["manually_visual_reviewed"] is True
