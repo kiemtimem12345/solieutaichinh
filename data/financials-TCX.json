@@ -896,7 +896,7 @@
       "period": "2026-Q3",
       "unit": "triệu VND",
       "published_at": "2026-10-19",
-      "source_url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/Bao-cao-tai-chinh-Quy-III.2026.pdf",
+      "source_url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/Bao-cao-tai-chinh-Quy-III.2026.pdf",
       "source_index_url": "https://finance.vietstock.vn/TCX/tai-tai-lieu.htm?doctype=1",
       "report_type": "BCTC riêng TCX Q3/2026 — B01a/B02a/B03a-CTCK, signed original",
       "source_pages": "PDF pages 5–8 B01, 9–11 B02, 12–13 B03",
@@ -917,8 +917,8 @@
         "normalized_unit": "triệu VND",
         "source_audit_ledger": "reports/source-audits/TCX-2026Q3-original-reviewed-H1-exact-vnd.json",
         "source_q3": {
-          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/Bao-cao-tai-chinh-Quy-III.2026.pdf",
-          "catalog": "https://www.tcbs.com.vn/quan-he-nha-dau-tu/bao-cao-tai-chinh/cbtt-ve-bao-cao-tai-chinh-quy-3-2026/",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/Bao-cao-tai-chinh-Quy-III.2026.pdf",
+          "catalog": "https://www.tcbs.com.vn/nha-dau-tu/thong-tin-tai-chinh/bao-cao-ket-qua-kinh-doanh/",
           "signed_date": "2026-10-19",
           "pages": 63,
           "reviewed_zero_based_pages": [
@@ -934,7 +934,8 @@
             10,
             11,
             12
-          ]
+          ],
+          "previous_url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/Bao-cao-tai-chinh-Quy-III.2026.pdf"
         },
         "source_h1": {
           "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/09/Bao-cao-tai-chinh-ban-nien-2026-da-duoc-soat-xet.pdf",
@@ -1007,7 +1008,40 @@
         },
         "reviewed_h1_cashflow_basis": "9M original less same company reviewed H1",
         "client_cash_off_balance_sheet": true,
-        "full_pdf_sha256_unverified": true
+        "full_pdf_sha256_unverified": true,
+        "original_q2_b03_crosscheck": {
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/07/TCBS-Bao-cao-tai-chinh-QII.2026.pdf",
+          "reviewed_zero_based_pages": [
+            11,
+            12
+          ],
+          "same_as_reviewed_h1": true,
+          "asset_disposal_proceeds": 49670823551,
+          "share_issue_proceeds": 12717413607,
+          "operating_cash_flow": -14297190746884,
+          "investing_cash_flow": 178884893621,
+          "financing_cash_flow": 17164732877510,
+          "net_cash_change": 3046427024247,
+          "cash_beginning": 3108078221717,
+          "cash_ending": 6154505245964
+        },
+        "quarter_component_exceptions": {
+          "asset_disposal_proceeds": {
+            "code": 62,
+            "q3_ytd_vnd": 49325892632,
+            "h1_original_and_reviewed_vnd": 49670823551,
+            "arithmetic_delta_vnd": -344930919,
+            "production_eligible": false
+          },
+          "share_issue_proceeds": {
+            "code": 71,
+            "q3_ytd_vnd": 8319970000,
+            "h1_original_and_reviewed_vnd": 12717413607,
+            "arithmetic_delta_vnd": -4397443607,
+            "production_eligible": false
+          }
+        },
+        "cashflow_component_exception_note": "Q3 riêng: mã 62 và 71 không công bố phát sinh quý vì lũy kế 9M thấp hơn H1 gốc và soát xét. Giữ lũy kế gốc và tổng CFO/CFI/CFF đã đối chiếu; không suy diễn nguyên nhân."
       },
       "total_assets": 96974062.769232,
       "current_assets": 93291524.374447,
@@ -1074,12 +1108,12 @@
       "cash_ending": 4252039.747554,
       "capital_expenditure": -2291.61097,
       "dividends_paid": 0,
-      "share_issue_proceeds": -4397.443607,
+      "share_issue_proceeds": null,
       "new_borrowings": 19465416.880491,
       "borrowing_repayments": -25094172.967405,
       "investment_disbursements": -3291000,
       "investment_recoveries": 3256239.488289,
-      "asset_disposal_proceeds": -344.930919,
+      "asset_disposal_proceeds": null,
       "revenue_ytd": 10062016.51535,
       "broker_total_operating_expenses_ytd": 1177003.358352,
       "financial_income_ytd": 250159.564496,
@@ -1193,12 +1227,10 @@
         "cash_ending",
         "capital_expenditure",
         "dividends_paid",
-        "share_issue_proceeds",
         "new_borrowings",
         "borrowing_repayments",
         "investment_disbursements",
         "investment_recoveries",
-        "asset_disposal_proceeds",
         "revenue_ytd",
         "broker_total_operating_expenses_ytd",
         "financial_income_ytd",
@@ -1305,12 +1337,10 @@
         "cash_ending",
         "capital_expenditure",
         "dividends_paid",
-        "share_issue_proceeds",
         "new_borrowings",
         "borrowing_repayments",
         "investment_disbursements",
         "investment_recoveries",
-        "asset_disposal_proceeds",
         "revenue_ytd",
         "broker_total_operating_expenses_ytd",
         "financial_income_ytd",
@@ -1350,7 +1380,21 @@
         "eps",
         "eps_ytd",
         "net_profit_attributable"
-      ]
+      ],
+      "financial_line_items_rejected_fields": [
+        "asset_disposal_proceeds",
+        "share_issue_proceeds"
+      ],
+      "financial_line_items_rejected_values": {
+        "asset_disposal_proceeds": {
+          "value": -344.930919,
+          "reason": "Negative cumulative-vintage difference for gross receipt; quarter attribution unverified"
+        },
+        "share_issue_proceeds": {
+          "value": -4397.443607,
+          "reason": "Negative cumulative-vintage difference for gross receipt; quarter attribution unverified"
+        }
+      }
     }
   ],
   "note": "Số liệu lấy từ danh mục VietstockFinance và bản lưu báo cáo. Đơn vị: triệu VND. LNST TCX Q3/Q4 2025 đã được khôi phục từ B02a-CTCK và đối chiếu với số lũy kế; ROA/ROE tính theo công thức thống nhất. Các giá trị cân đối có kiểm tra tài sản = nợ phải trả + vốn chủ sở hữu. Còn bước soát hình ảnh gốc trước khi đánh dấu verified.",
