@@ -161,6 +161,19 @@
       "evidence_ledger": "reports/source-audits/VCI-2026Q1-pb-ex-right-pending.json",
       "next_evidence_step": "Verify signed Q1 share note and effective economic denominator before publishing canonical P/B.",
       "private_only": true
+    },
+    {
+      "id": "TCX-2026Q3-B03-gross-receipt-vintage",
+      "ticker": "TCX",
+      "period": "2026-Q3",
+      "status": "pending_signed_source_explanation",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "evidence_ledger": "reports/source-audits/TCX-2026Q3-original-reviewed-H1-exact-vnd.json",
+      "reason": "Signed original Q2 and reviewed H1 match code 62 and code 71; Q3 nine-month gross receipts are lower by 344930919 and 4397443607 VND respectively. Keep exact original YTD values, quarter CFO/CFI/CFF and cash bridge; quarantine only two quarter-derived gross receipts. Cause not established.",
+      "next_evidence_step": "Inspect signed issuer explanation/corrected B03 or FY2026 audited statements and relevant notes when available; do not repeat identical source review.",
+      "private_only": true
     }
   ]
 }
