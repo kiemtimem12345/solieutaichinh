@@ -1,0 +1,52 @@
+{
+  "ticker": "BSR",
+  "periods": [
+    "2026-Q1",
+    "2026-Q2"
+  ],
+  "scope": "consolidated",
+  "unit": "VND",
+  "status": "Q1_signed_visual_B03_verified_Q2_original_recovery_pending",
+  "production_eligible": false,
+  "q1_original_exact_vnd": {
+    "operating_cash_flow": -597729675727,
+    "investing_cash_flow": -3262905004551,
+    "financing_cash_flow": 2893539191471,
+    "net_cash_change": -967095488807,
+    "cash_beginning": 7625822768599,
+    "foreign_exchange_effect": -23809104811,
+    "cash_ending": 6634918174981,
+    "capital_expenditure": -208332334300,
+    "asset_disposal_proceeds": 112700000,
+    "investment_disbursements": -3358500000000,
+    "investment_recoveries": 0,
+    "dividends_received": 303814629749,
+    "net_borrowing_proceeds_reported": 2893539191471,
+    "dividends_paid": 0
+  },
+  "q1_checks": {
+    "sections": 0,
+    "cash": 0,
+    "cfi": 0,
+    "cff": 0,
+    "cfo_pre": 0,
+    "cfo": 0
+  },
+  "q1_visual_pages_1_based": [
+    7,
+    8
+  ],
+  "q1_signed_date": "2026-04-29",
+  "q1_source_expected_sha256": "dd4f8c6376b3e6f760fae3f9324b95a9467d41a3cdda5db19bfe255161fdaa33",
+  "q2_source_expected_sha256": "539ad3ec85853f923ea4cd50b280fb78c13c849dc3249f7a6c04856eec1a9c45",
+  "source_urls": {
+    "q1_vietstock": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/BSR_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+    "q2_vietstock": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/BSR_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
+    "q2_hose": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2485158/20260730%20-%20BSR%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Quy%202%20nam%202026.pdf",
+    "issuer_review_explanation": "https://cmsv6.fiingroup.vn/medialib/FG/2026/2026-08/2026-08-28/BSR/20260827BSRGiaitrinhlienquanBCTCbanniensausoatxet.pdf"
+  },
+  "h1_reviewed_audit": "reports/source-audits/BSR-2026Q3-visual-vnd-pending-H1.json",
+  "reviewed_minus_q1_annual_opening_vnd": 37186004645,
+  "review_explanation_status": "Signed issuer letter 6199/BSR-TCKT dated 27 Aug 2026 visually reviewed both pages: confirms 15,933 billion consolidated H1 PAT and comparative growth factors and equitization emphasis; does NOT explain exact 206165797750 VND original-vs-reviewed difference or cash opening reclassification.",
+  "q1_source_anomaly": "Continuation page header erroneously reads Q4/2025, but same PDF Q1 title, Q1 opening and closing, cash identities, dated signature Apr29 2026 corroborate current Q1; do not treat as FY2025."
+}
