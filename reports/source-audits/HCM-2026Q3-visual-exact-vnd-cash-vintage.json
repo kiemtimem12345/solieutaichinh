@@ -1,0 +1,167 @@
+{
+  "ticker": "HCM",
+  "period": "2026-Q3",
+  "status": "signed_visual_opening_cash_reclassification_amount_matched_quarter_basis_pending",
+  "production_eligible": false,
+  "unit": "VND",
+  "scope": "issuer company B01a/B02a/B03(b)a CTCK",
+  "artifact_id": 15751344718,
+  "source_sha256": {
+    "q3": "ab0f344908015b386619f96011399fe1550310768ae7a61f0db6007bcee175f1",
+    "h1": "b15b4a7c48009c332acc7806e3e5863e5164acc74c33a9514dd5a7c9566ac75f",
+    "q2": "bcab4a473a7d023a6bfe44fe0741d6ac800f16e9d48f91d6da2b17be88cd08a8"
+  },
+  "visual_pages_1_based": {
+    "q3": [
+      2,
+      3,
+      6,
+      7,
+      8,
+      10,
+      15
+    ],
+    "h1": [
+      15,
+      16
+    ]
+  },
+  "q3_exact_vnd": {
+    "assets": 43044446170256,
+    "current_assets": 42876307557596,
+    "noncurrent_assets": 168138612660,
+    "liabilities": 28539275411247,
+    "equity": 14505170759009,
+    "cash": 2133809024226,
+    "fvtpl": 9362552059955,
+    "htm": 2058020883349,
+    "loans": 29169878109274,
+    "short_borrowings": 22455542953631,
+    "retained_earnings": 2464678374803,
+    "fixed_assets": 36929544032,
+    "revenue": 1243579931949,
+    "revenue_parts": [
+      142295370879,
+      166955850558,
+      757696119448,
+      151879546287,
+      4430638215,
+      8700613225,
+      11621793337
+    ],
+    "operating_expenses": 753257635921,
+    "expense_parts": [
+      62246028315,
+      508114330882,
+      22199411979,
+      145284022071,
+      4569672140,
+      8202158462,
+      2642012072
+    ],
+    "financial_income": 479188881,
+    "admin_expense": 119643622891,
+    "other_income": 1388889,
+    "pbt": 371159250907,
+    "tax": 73937571391,
+    "pat": 297221679516,
+    "pbt_ytd": 1074984820355,
+    "pat_ytd": 861118061374,
+    "cfo_ytd": 10118897707838,
+    "cfi_ytd": -16803923776,
+    "cff_ytd": -9297518581534,
+    "net_ytd": 804575202528,
+    "opening_ytd": 1329233821698,
+    "closing_ytd": 2133809024226,
+    "capex_ytd": -16825423776,
+    "disposal_ytd": 21500000,
+    "borrowings_ytd": 173033252722354,
+    "repayments_ytd": -181466857836328,
+    "dividends_ytd": -863913467560
+  },
+  "h1_reviewed_exact_vnd": {
+    "pbt": 703825569448,
+    "cfo": 4054514912070,
+    "cfi": -5315262088,
+    "cff": -5227873586061,
+    "net": -1178673936079,
+    "opening": 3381062619328,
+    "closing": 2202388683249
+  },
+  "checks": {
+    "balance": 0,
+    "asset_split": 0,
+    "revenue": 0,
+    "expenses": 0,
+    "pretax": 0,
+    "tax": 0,
+    "pbt_ytd_bridge": 0,
+    "cash_9m": 0,
+    "cash_9m_bridge": 0,
+    "cash_b01": 0,
+    "cfi_components": 0,
+    "cff_components": 0,
+    "h1_cash": 0,
+    "h1_bridge": 0
+  },
+  "opening_difference_vnd": -2051828797630,
+  "diagnostic_net_subtraction_vnd": 1983249138607,
+  "actual_cash_delta_vnd": -68579659023,
+  "quarter_cash_bridge_residual_vnd": 2051828797630,
+  "quarter_cash": null,
+  "notes": "Opening delta exactly matches Q3 Note 3.2b term deposits; H1 Note 11 explicitly confirms prior warrant collateral reclassification. June comparable term deposits not established; quarter cashflow remains null.",
+  "additional_visual_review": {
+    "h1_pages_1_based": [
+      43,
+      48,
+      92,
+      93
+    ],
+    "q3_pages_1_based": [
+      35,
+      38
+    ],
+    "h1_note11": "Warrant collateral deposits reclassified from cash to HTM: opening 3701562619328 less 320500000000 = 3381062619328; 214000000000 short-term and 106500000000 long-term.",
+    "h1_cash_note3_1": {
+      "closing_bank_deposits": 2201704507300,
+      "closing_cash": 2202388683249,
+      "closing_pledged_for_overdraft": 1801740624307,
+      "opening_pledged_for_overdraft": 1677328796682
+    },
+    "q3_note3_2b": {
+      "opening_term_deposits": 2051828797630,
+      "closing_term_deposits": 1676520883349,
+      "opening_short_term_warrant_collateral": 214000000000,
+      "opening_long_term_warrant_collateral": 106500000000,
+      "closing_warrant_collateral": 381500000000,
+      "opening_short_term_htm": 2265828797630,
+      "closing_short_term_htm": 2058020883349
+    },
+    "checks": {
+      "h1_note11_cash": 0,
+      "h1_note11_collateral": 0,
+      "q3_opening_cash": 0,
+      "q3_opening_htm": 0,
+      "q3_closing_htm": 0
+    },
+    "conclusion": "Exact opening-cash difference matches Q3 Note 3.2b term deposits. H1 note 3.1 identifies pledged overdraft collateral, not proven identical to June term deposits. No comparable June cash or CFO bridge yet; keep quarter cash flow null."
+  },
+  "reviewed_h1_b01_ratio_basis": {
+    "assets": 41258918871493,
+    "liabilities": 26619123923600,
+    "equity": 14639794947893,
+    "source_pages_1_based": [
+      9,
+      10
+    ],
+    "source_printed_pages": [
+      6,
+      7
+    ],
+    "quarter_pat_vnd": 297221679516,
+    "roa_percent": 2.82,
+    "roe_percent": 8.16,
+    "formula": "4 * Q3 standalone PAT / average H1 reviewed and Q3 signed balance * 100",
+    "balance_residual_vnd": 0
+  }
+}

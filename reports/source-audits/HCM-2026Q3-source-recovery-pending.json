@@ -1,0 +1,55 @@
+{
+  "ticker": "HCM",
+  "period": "2026-Q3",
+  "production_eligible": false,
+  "status": "parsed_source_pending_visual_and_reviewed_H1",
+  "source_unit": "VND",
+  "sources": {
+    "q3_hose": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2506028/20261020%20-%20HCM%20-%20Bao%20cao%20tai%20chinh%20Q3.2026.pdf",
+    "q3_issuer_copy": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/2026/11/HSC-BCTC_Q3.2026_VIE_V2.pdf",
+    "q2_original": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/BCTC_HSC_Q2_2026_VIE_compressed_a78d5c6219/BCTC_HSC_Q2_2026_VIE_compressed_a78d5c6219.pdf",
+    "h1_reviewed": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/20260814_HCM_Bao_cao_tai_chinh_ban_nien_2026_da_soat_xet_f1c3bc87ad/20260814_HCM_Bao_cao_tai_chinh_ban_nien_2026_da_soat_xet_f1c3bc87ad.pdf",
+    "catalog": "https://www.hsc.com.vn/vi/tai-chinh/bao-cao-tai-chinh"
+  },
+  "q3_parsed_b01": {
+    "total_assets": 43044446170256,
+    "total_liabilities": 28539275411247,
+    "equity": 14505170759009
+  },
+  "q3_parsed_b02": {
+    "pretax_profit": 371159250907,
+    "income_tax": 73937571391,
+    "net_profit": 297221679516,
+    "pretax_profit_ytd": 1074984820355,
+    "net_profit_ytd": 861118061374
+  },
+  "q3_parsed_b03": {
+    "operating_cash_flow": 10118897707838,
+    "investing_cash_flow": -16803923776,
+    "financing_cash_flow": -9297518581534,
+    "net_cash_change": 804575202528,
+    "cash_beginning": 1329233821698,
+    "cash_ending": 2133809024226
+  },
+  "q2_original_parsed_b03": {
+    "investing_cash_flow": -5315262088,
+    "financing_cash_flow": -5227873586061,
+    "net_cash_change": -1178673936079,
+    "cash_beginning": 3381062619328,
+    "cash_ending": 2202388683249
+  },
+  "checks": {
+    "b01_balance_vnd": 0,
+    "b02_pat_vnd": 0,
+    "b03_sections_vnd": 0,
+    "b03_cash_bridge_vnd": 0,
+    "opening_cash_9m_minus_original_h1_vnd": -2051828797630
+  },
+  "visual_reviewed": false,
+  "full_pdf_sha256_verified": false,
+  "blockers": [
+    "Web PDF screenshots for both Q3 mirrors failed; local curl DNS failure. Parsed exact cells are provisional, not manually verified.",
+    "Original Q2 B03 opening cash differs from Q3 B03; do not subtract cumulative sections for quarter without reviewed H1 and source-vintage evidence."
+  ],
+  "next_evidence": "Retrieve original PDFs via bounded GitHub Actions, render relevant pages, compare reviewed H1 and original Q2, inspect scope and notes, then stage only verified source values."
+}

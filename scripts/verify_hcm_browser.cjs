@@ -1,0 +1,58 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+(async()=>{
+const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});
+try {
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.route('https://**/*',async route=>{
+ if(route.request().url().includes('chart.js@4.4.8')) return route.fulfill({path:require('node:path').join(require('node:path').dirname(require.resolve('chart.js')),'chart.umd.js'),contentType:'application/javascript'});
+ return route.abort();
+});
+await page.goto('http://127.0.0.1:8765/#co-phieu',{waitUntil:'domcontentloaded'});
+await page.locator('#stockSymbol').selectOption('HCM');
+await page.locator('#stockReportBasis').selectOption('separate');
+await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
+await page.locator('#stockUnit').selectOption('billion');
+const cell=async(label,period)=>{
+ const headers=await page.locator('#stockStatementHead th').allTextContents();
+ const col=headers.findIndex(h=>h.includes(period));assert(col>0,period);
+ const row=page.locator('#stockTableBody tr').filter({has:page.locator('td.statement-row-label',{hasText:label})}).first();
+ return (await row.locator('td').nth(col).innerText()).trim();
+};
+const number=s=>Number(s.replace(/,/g,''));
+for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
+ await page.locator('#stockUnit').selectOption(unit);
+ const check=async(label,expected)=>{const raw=await cell(label,'Q3/2026');assert.notEqual(raw,'—');assert.ok(Math.abs(number(raw)-expected/scale)<=tol,label+': '+raw);};
+ await page.locator('[data-statement="balance"]').click();
+ await check(/^Tổng cộng tài sản$/i,43044446.170256);
+ await page.locator('[data-statement="income"]').click();
+ await check(/^Tổng doanh thu hoạt động theo BCTC CTCK$/i,1243579.931949);
+ await check(/^Lợi nhuận trước thuế$/i,371159.250907);
+ await check(/^Lợi nhuận sau thuế$/i,297221.679516);
+ await page.locator('[data-statement="cashflow"]').click();
+ await page.locator('#stockCashflowBasis').selectOption('quarter');
+ const labels=[/^Lưu chuyển tiền thuần từ hoạt động kinh doanh$/,/^Lưu chuyển tiền thuần từ hoạt động đầu tư$/,/^Lưu chuyển tiền thuần từ hoạt động tài chính$/];
+ for(const label of labels) assert.equal(await cell(label,'Q3/2026'),'—',String(label));
+ await page.locator('#stockCashflowBasis').selectOption('ytd');
+ for(const [i,n] of [10118897.707838,-16803.923776,-9297518.581534].entries())await check(labels[i],n);
+ await page.locator('[data-statement="ratios"]').click();
+ for(const [label,n] of [[/^ROA \(%\)$/i,2.82],[/^ROE \(%\)$/i,8.16]]){
+  const raw=await cell(label,'Q3/2026');assert.match(raw,/^-?[\d,]+(?:\.\d+)?%$/);assert.ok(Math.abs(number(raw.slice(0,-1))-n)<=0.0500001,raw);
+ }
+}
+assert.ok(!(await page.locator('#stockStatementHead').innerText()).includes('Q1/2025'),'historical scope not source verified');
+await page.locator('#stockReportBasis').selectOption('consolidated');
+await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q1/2025')&&!document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
+await page.locator('#stockReportBasis').selectOption('separate');
+await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
+await page.screenshot({path:'hcm-quarter-browser.png',fullPage:true});
+assert.deepEqual(errors,[]);
+console.log('HCM browser acceptance checks passed');
+}catch(e){
+ console.error('DOM headers:',await page.locator('#stockStatementHead').innerText().catch(()=>''));
+ console.error('DOM row labels:',await page.locator('#stockTableBody td.statement-row-label').allTextContents().catch(()=>[]));
+ await page.screenshot({path:'hcm-quarter-browser.png',fullPage:true}).catch(()=>{});
+ throw e;
+}finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

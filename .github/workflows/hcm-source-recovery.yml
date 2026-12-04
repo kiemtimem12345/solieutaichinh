@@ -1,0 +1,45 @@
+name: HCM source recovery
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/hcm-source-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Recover issuer original and reviewed H1 and render source pages
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json, subprocess, pathlib, hashlib
+          data=json.loads(pathlib.Path("reports/source-audits/HCM-2026Q3-source-recovery-pending.json").read_text())
+          outcomes={}
+          for key in ("q3_issuer_copy","q3_hose","h1_reviewed","q2_original"):
+              path=pathlib.Path("evidence")/(key+".pdf")
+              try:
+                  subprocess.run(["curl","--fail","--location","--connect-timeout","12","--max-time","75","--retry","1","--output",str(path),data["sources"][key]],check=True)
+                  if path.read_bytes()[:5]!=b"%PDF-": raise ValueError("not PDF")
+                  info=subprocess.check_output(["pdfinfo",str(path)],text=True)
+                  sha=hashlib.sha256(path.read_bytes()).hexdigest()
+                  subprocess.run(["pdftotext","-layout",str(path),str(path.with_suffix(".txt"))],check=True)
+                  subprocess.run(["pdftoppm","-f","1","-l","19","-r","135","-png",str(path),str(path.with_suffix(""))],check=True)
+                  outcomes[key]={"sha256":sha,"bytes":path.stat().st_size,"pdfinfo":info}
+              except Exception as e:
+                  outcomes[key]={"error":str(e)}
+          pathlib.Path("evidence/manifest.json").write_text(json.dumps(outcomes,indent=2))
+          print(json.dumps(outcomes,indent=2))
+          if not any("sha256" in outcomes[k] for k in ("q3_issuer_copy","q3_hose")) or "sha256" not in outcomes["h1_reviewed"]:
+              raise SystemExit("Required source recovery incomplete")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hcm-source-review-evidence
+          path: evidence/
+          retention-days: 3
