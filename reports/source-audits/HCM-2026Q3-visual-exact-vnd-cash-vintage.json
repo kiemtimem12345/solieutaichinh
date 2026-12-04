@@ -1,7 +1,7 @@
 {
   "ticker": "HCM",
   "period": "2026-Q3",
-  "status": "partial_signed_visual_verified_cash_vintage_blocked",
+  "status": "signed_visual_opening_cash_reclassification_amount_matched_quarter_basis_pending",
   "production_eligible": false,
   "unit": "VND",
   "scope": "issuer company B01a/B02a/B03(b)a CTCK",
@@ -109,5 +109,41 @@
   "actual_cash_delta_vnd": -68579659023,
   "quarter_cash_bridge_residual_vnd": 2051828797630,
   "quarter_cash": null,
-  "notes": "Q3 B01 31/12/2025 cash agrees with Q3 B03 opening, not reviewed H1 opening. Do not publish B03 quarter by subtraction. H1 B03 comparison 2025 labeled restated Note 11; cause of 2026 opening difference not yet established. Q2 PDF hash verified but no full Q2 visual acceptance. Preserve existing six historical records. Next inspect Note 3.1 and Note 11 plus audited FY2025 and same-basis H1 comparator; stage only verified fields with null quarter cash after SOP and CI gates."
+  "notes": "Opening delta exactly matches Q3 Note 3.2b term deposits; H1 Note 11 explicitly confirms prior warrant collateral reclassification. June comparable term deposits not established; quarter cashflow remains null.",
+  "additional_visual_review": {
+    "h1_pages_1_based": [
+      43,
+      48,
+      92,
+      93
+    ],
+    "q3_pages_1_based": [
+      35,
+      38
+    ],
+    "h1_note11": "Warrant collateral deposits reclassified from cash to HTM: opening 3701562619328 less 320500000000 = 3381062619328; 214000000000 short-term and 106500000000 long-term.",
+    "h1_cash_note3_1": {
+      "closing_bank_deposits": 2201704507300,
+      "closing_cash": 2202388683249,
+      "closing_pledged_for_overdraft": 1801740624307,
+      "opening_pledged_for_overdraft": 1677328796682
+    },
+    "q3_note3_2b": {
+      "opening_term_deposits": 2051828797630,
+      "closing_term_deposits": 1676520883349,
+      "opening_short_term_warrant_collateral": 214000000000,
+      "opening_long_term_warrant_collateral": 106500000000,
+      "closing_warrant_collateral": 381500000000,
+      "opening_short_term_htm": 2265828797630,
+      "closing_short_term_htm": 2058020883349
+    },
+    "checks": {
+      "h1_note11_cash": 0,
+      "h1_note11_collateral": 0,
+      "q3_opening_cash": 0,
+      "q3_opening_htm": 0,
+      "q3_closing_htm": 0
+    },
+    "conclusion": "Exact opening-cash difference matches Q3 Note 3.2b term deposits. H1 note 3.1 identifies pledged overdraft collateral, not proven identical to June term deposits. No comparable June cash or CFO bridge yet; keep quarter cash flow null."
+  }
 }
