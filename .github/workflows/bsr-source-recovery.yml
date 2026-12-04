@@ -1,8 +1,5 @@
 name: BSR signed Q3 and reviewed H1 source recovery
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/bsr-source-recovery.yml'
   workflow_dispatch:
 permissions:
   contents: read
