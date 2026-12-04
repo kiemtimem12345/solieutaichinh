@@ -12,7 +12,7 @@ await page.route('https://**/*',async route=>{
 await page.goto('http://127.0.0.1:8765/#co-phieu',{waitUntil:'domcontentloaded'});
 await page.locator('#stockSymbol').selectOption('HCM');
 await page.locator('#stockReportBasis').selectOption('separate');
-await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026')&&document.querySelector('#stockStatementHead')?.textContent.includes('Q1/2025'));
+await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
 await page.locator('#stockUnit').selectOption('billion');
 const cell=async(label,period)=>{
  const headers=await page.locator('#stockStatementHead th').allTextContents();
@@ -39,6 +39,11 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  await page.locator('[data-statement="ratios"]').click();
  for(const label of [/^ROA \(%\)$/i,/^ROE \(%\)$/i]) assert.equal(await cell(label,'Q3/2026'),'—',String(label));
 }
+assert.ok(!(await page.locator('#stockStatementHead').innerText()).includes('Q1/2025'),'historical scope not source verified');
+await page.locator('#stockReportBasis').selectOption('consolidated');
+await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q1/2025')&&!document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
+await page.locator('#stockReportBasis').selectOption('separate');
+await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
 await page.screenshot({path:'hcm-quarter-browser.png',fullPage:true});
 assert.deepEqual(errors,[]);
 console.log('HCM browser acceptance checks passed');
