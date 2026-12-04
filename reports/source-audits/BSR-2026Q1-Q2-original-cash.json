@@ -6,7 +6,7 @@
   ],
   "scope": "consolidated",
   "unit": "VND",
-  "status": "Q1_signed_visual_B03_verified_Q2_original_recovery_pending",
+  "status": "Q1_Q2_original_signed_cash_exact_verified_pending_CI",
   "production_eligible": false,
   "q1_original_exact_vnd": {
     "operating_cash_flow": -597729675727,
@@ -48,5 +48,75 @@
   "h1_reviewed_audit": "reports/source-audits/BSR-2026Q3-visual-vnd-pending-H1.json",
   "reviewed_minus_q1_annual_opening_vnd": 37186004645,
   "review_explanation_status": "Signed issuer letter 6199/BSR-TCKT dated 27 Aug 2026 visually reviewed both pages: confirms 15,933 billion consolidated H1 PAT and comparative growth factors and equitization emphasis; does NOT explain exact 206165797750 VND original-vs-reviewed difference or cash opening reclassification.",
-  "q1_source_anomaly": "Continuation page header erroneously reads Q4/2025, but same PDF Q1 title, Q1 opening and closing, cash identities, dated signature Apr29 2026 corroborate current Q1; do not treat as FY2025."
+  "q1_source_anomaly": "Continuation page header erroneously reads Q4/2025, but same PDF Q1 title, Q1 opening and closing, cash identities, dated signature Apr29 2026 corroborate current Q1; do not treat as FY2025.",
+  "q2_original_h1_exact_vnd": {
+    "operating_cash_flow": 6831076339360,
+    "investing_cash_flow": -9992001146011,
+    "financing_cash_flow": 2262135708651,
+    "net_cash_change": -898789098000,
+    "cash_beginning": 7625822768599,
+    "foreign_exchange_effect": -67377006235,
+    "cash_ending": 6659656664364,
+    "capital_expenditure": -300779272710,
+    "asset_disposal_proceeds": 112700000,
+    "investment_disbursements": -10417560000010,
+    "investment_recoveries": 0,
+    "dividends_received": 726225426709,
+    "net_borrowing_proceeds_reported": 2262135708651,
+    "dividends_paid": 0
+  },
+  "q2_derived_cash_exact_vnd": {
+    "operating_cash_flow": 7428806015087,
+    "investing_cash_flow": -6729096141460,
+    "financing_cash_flow": -631403482820,
+    "net_cash_change": 68306390807,
+    "foreign_exchange_effect": -43567901424,
+    "capital_expenditure": -92446938410,
+    "asset_disposal_proceeds": 0,
+    "investment_disbursements": -7059060000010,
+    "investment_recoveries": 0,
+    "dividends_received": 422410796960,
+    "net_borrowing_proceeds_reported": -631403482820,
+    "dividends_paid": 0,
+    "cash_beginning": 6634918174981,
+    "cash_ending": 6659656664364
+  },
+  "q2_checks": {
+    "sections": 0,
+    "cash": 0,
+    "cfi": 0,
+    "cff": 0,
+    "cfo_pre": 0,
+    "cfo": 0,
+    "b01_cash": 0,
+    "opening": 0,
+    "q2_sections": 0,
+    "q2_cash": 0,
+    "q2_cfi": 0,
+    "q2_cff": 0,
+    "reviewed_delta_cash": 0,
+    "reviewed_delta_sections": 0
+  },
+  "source_hashes": {
+    "q1": "dd4f8c6376b3e6f760fae3f9324b95a9467d41a3cdda5db19bfe255161fdaa33",
+    "q2": "539ad3ec85853f923ea4cd50b280fb78c13c849dc3249f7a6c04856eec1a9c45"
+  },
+  "source_hashes_verified": true,
+  "source_artifact_id": 15864888481,
+  "q2_visual_pages_1_based": [
+    4,
+    7,
+    8
+  ],
+  "q2_signed_date": "2026-07-30",
+  "q2_original_vs_reviewed_cash_delta_vnd": {
+    "opening": 37186004645,
+    "cfo": -37461287475,
+    "cfi": 271800010,
+    "cff": 3482820,
+    "net": -37186004645,
+    "fx": 0,
+    "closing": 0
+  },
+  "source_note": "Original Q1 and Q2 share identical opening cash and reconcile exactly. Original H1 investment code23/24 net presentation differs from reviewed H1 gross, therefore canonical original B03 totals and signed values kept; no gross borrowing or gross investment receipts inferred from net rows. Reviewed H1 opening and net movement changes offset exactly, ending unchanged; cause not established. Q3 remains reviewed H1 basis, with explicit vintage metadata."
 }
