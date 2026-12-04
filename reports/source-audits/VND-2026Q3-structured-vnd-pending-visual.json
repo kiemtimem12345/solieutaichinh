@@ -125,7 +125,7 @@
     "cash": 0,
     "b01_cash": 0
   },
-  "source_note": "Q3 original PDF retrieved via Vietstock ZIP, SHA256 independently checked. H1 signed issuer PDF visually reviewed via screenshots; H1 full PDF SHA256 not yet verified. H1 B03 code65 630500922 visually confirmed, EN parsed copy incorrectly uses B02 financial income 4066385750. Correct source amount used. Same opening cash and ten income bridges, client cash off balance. Original OCR source ledger retained via Git history.",
+  "source_note": "Q3 original PDF retrieved via Vietstock ZIP, SHA256 independently checked. H1 signed issuer PDF visually reviewed via screenshots; H1 issuer CMS PDF 79 pages retrieved; SHA256 independently recomputed and matched manifest. Locally rendered pages 17–18 (1-based) corroborate B03 and code65. H1 B03 code65 630500922 visually confirmed, EN parsed copy incorrectly uses B02 financial income 4066385750. Correct source amount used. Same opening cash and ten income bridges, client cash off balance. Original OCR source ledger retained via Git history.",
   "h1_reviewed_exact_vnd": {
     "total_assets": 49866116931034,
     "total_liabilities": 28433992252836,
@@ -229,5 +229,10 @@
     17
   ],
   "h1_reviewed_auditor": "KPMG",
-  "h1_reviewed_date": "2026-08-14"
+  "h1_reviewed_date": "2026-08-14",
+  "h1_full_pdf_sha256_verified": true,
+  "h1_pdf_sha256": "3adc6a98a543d809154029c81d5c66cd26a19aac2be78dcadfcbfb192a642569",
+  "h1_pdf_pages": 79,
+  "h1_pdf_bytes": 4709965,
+  "h1_pdf_artifact_id": 15858797125
 }
