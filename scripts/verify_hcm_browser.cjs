@@ -26,6 +26,10 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  const check=async(label,expected)=>{const raw=await cell(label,'Q3/2026');assert.notEqual(raw,'—');assert.ok(Math.abs(number(raw)-expected/scale)<=tol,label+': '+raw);};
  await page.locator('[data-statement="balance"]').click();
  await check(/^Tổng cộng tài sản$/i,43044446.170256);
+ await page.locator('[data-statement="income"]').click();
+ await check(/^Tổng doanh thu hoạt động theo BCTC CTCK$/i,1243579.931949);
+ await check(/^Lợi nhuận trước thuế$/i,371159.250907);
+ await check(/^Lợi nhuận sau thuế$/i,297221.679516);
  await page.locator('[data-statement="cashflow"]').click();
  await page.locator('#stockCashflowBasis').selectOption('quarter');
  const labels=[/^Lưu chuyển tiền thuần từ hoạt động kinh doanh$/,/^Lưu chuyển tiền thuần từ hoạt động đầu tư$/,/^Lưu chuyển tiền thuần từ hoạt động tài chính$/];
