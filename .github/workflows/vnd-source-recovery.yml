@@ -1,0 +1,94 @@
+name: VND signed source recovery
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/vnd-source-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Recover source PDFs without repeat OCR
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json, hashlib, pathlib, subprocess, zipfile, re, urllib.parse, concurrent.futures
+          from html.parser import HTMLParser
+          l=json.loads(pathlib.Path("reports/source-audits/VND-2026Q3-structured-vnd-pending-visual.json").read_text())
+          u=l["source_urls"]
+          root=pathlib.Path("evidence")
+          def fetch(key,url):
+              p=root/(key+".download")
+              subprocess.run(["curl","--fail","--location","--connect-timeout","10","--max-time","65","--retry","1","--max-filesize","100000000","-o",str(p),url],check=True)
+              return p
+          def inspect(key,p,url):
+              out=[]
+              if zipfile.is_zipfile(p):
+                  with zipfile.ZipFile(p) as z:
+                      members=[x for x in z.infolist() if x.filename.lower().endswith(".pdf") and x.file_size<=80000000]
+                      for i,m in enumerate(members[:5]):
+                          f=root/(key+"-"+str(i)+".pdf")
+                          f.write_bytes(z.read(m))
+                          out.append((f,m.filename))
+              elif p.open("rb").read(5)==b"%PDF-":
+                  f=root/(key+".pdf")
+                  f.write_bytes(p.read_bytes());out.append((f,p.name))
+              else: raise ValueError("not PDF or ZIP")
+              result=[]
+              for f,name in out:
+                  info=subprocess.check_output(["pdfinfo",str(f)],text=True)
+                  subprocess.run(["pdftotext","-layout",str(f),str(f.with_suffix(".txt"))],check=True)
+                  subprocess.run(["pdftoppm","-f","1","-l","22","-r","130","-png",str(f),str(f.with_suffix(""))],check=True)
+                  result.append({"file":f.name,"member":name,"source_url":url,"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size,"pdfinfo":info})
+              if not result: raise ValueError("no usable PDF")
+              return result
+          def group(g,keys):
+              attempts={}
+              if g=="q3":
+                  p=pathlib.Path("reports/raw/VND/auto-vnd-20261017/6f5f9c1c77faa1c1.zip")
+                  if p.is_file():
+                      try: return {"archive":inspect("q3_archive",p,u["q3_vietstock_zip"])}
+                      except Exception as e: attempts["archive"]=str(e)
+              for key in keys:
+                  try:
+                      p=fetch(key,u[key]);attempts[key]=inspect(key,p,u[key]);p.unlink();return attempts
+                  except Exception as e: attempts[key]=str(e)
+              if g=="h1":
+                  class Links(HTMLParser):
+                      def __init__(self): super().__init__();self.urls=[]
+                      def handle_starttag(self,tag,attrs):
+                          for k,v in attrs:
+                              if v and k in ("href","src","data-url","data-href") and ".pdf" in v.lower():
+                                  self.urls.append(urllib.parse.urljoin(u["h1_catalog"],v))
+                  try:
+                      p=fetch("h1_catalog",u["h1_catalog"]);parser=Links();parser.feed(p.read_text(errors="replace"))
+                      candidates=[x for x in dict.fromkeys(parser.urls) if urllib.parse.urlsplit(x).hostname in ("www.vndirect.com.vn","vndirect.com.vn") and re.search(r"20260814|interim.financial",x,re.I) and not re.search(r"safety|explanation|CBTT",x,re.I)]
+                      for i,url in enumerate(candidates[:3]):
+                          key="h1_issuer_"+str(i)
+                          try: p=fetch(key,url);attempts[key]=inspect(key,p,url);p.unlink();break
+                          except Exception as e: attempts[key]=str(e)
+                  except Exception as e: attempts["catalog"]=str(e)
+              return attempts
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              a=pool.submit(group,"q3",["q3_vietstock_zip","q3_issuer"])
+              b=pool.submit(group,"h1",["h1_hose"])
+              results={"q3":a.result(),"h1":b.result()}
+          (root/"manifest.json").write_text(json.dumps(results,indent=2))
+          print(json.dumps(results,indent=2))
+          if not all(any(isinstance(v,list) and v for v in x.values()) for x in results.values()): raise SystemExit("Required source recovery incomplete")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vnd-source-visual-evidence
+          path: |
+            evidence/*.pdf
+            evidence/*.txt
+            evidence/*.png
+            evidence/manifest.json
+          retention-days: 3
