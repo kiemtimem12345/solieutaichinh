@@ -31,6 +31,13 @@ assert row["cashflow_period_basis"]=="nine_months_only"
 assert row["source_validation"]["quarter_cashflow_status"]=="pending_comparable_basis_and_reviewed_h1"
 for k in row["financial_line_items_rejected_fields"]:
     assert row[k] is None and k not in row["financial_line_items_manually_verified_fields"],k
-assert all(row[k] is None for k in ["operating_cash_flow","investing_cash_flow","financing_cash_flow","net_cash_change","cash_beginning","roa","roe","pb"])
+assert all(row[k] is None for k in ["operating_cash_flow","investing_cash_flow","financing_cash_flow","net_cash_change","cash_beginning","pb"])
 assert row["source_validation"]["source_scope"]=="issuer_standalone"
+b=ledger["reviewed_h1_b01_ratio_basis"]
+assert b["assets"]==b["liabilities"]+b["equity"]
+assert row["average_total_assets"]*2000000==b["assets"]+q["assets"]
+assert row["average_equity"]*2000000==b["equity"]+q["equity"]
+assert row["roa"]==round(Decimal(q["pat"])*800/(b["assets"]+q["assets"]),2)==Decimal("2.82")
+assert row["roe"]==round(Decimal(q["pat"])*800/(b["equity"]+q["equity"]),2)==Decimal("8.16")
+print("PASS HCM PwC reviewed opening B01 and annualized ROA 2.82 ROE 8.16")
 print("PASS HCM signed B01 B02 B03 YTD, 19 stored exact VND identities, term-deposit opening reconciliation; quarter cashflow quarantined")
