@@ -1,0 +1,40 @@
+name: VND signed H1 source hash verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Verify newly discovered issuer H1 PDF only
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json, subprocess, hashlib, pathlib
+          u=json.loads(pathlib.Path("reports/source-audits/VND-2026Q3-structured-vnd-pending-visual.json").read_text())["source_urls"]
+          result={}
+          for k in ("h1_issuer_cms","h1_issuer"):
+              p=pathlib.Path("evidence/h1_issuer.pdf")
+              try:
+                  subprocess.run(["curl","--fail","--location","--connect-timeout","10","--max-time","65","--max-filesize","100000000","-o",str(p),u[k]],check=True)
+                  if p.open("rb").read(5)!=b"%PDF-": raise ValueError("Not PDF")
+                  info=subprocess.check_output(["pdfinfo",str(p)],text=True)
+                  result[k]={"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"bytes":p.stat().st_size,"pdfinfo":info}
+                  break
+              except Exception as e:
+                  result[k]={"error":str(e)}
+                  p.unlink(missing_ok=True)
+          pathlib.Path("evidence/manifest.json").write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          if not any("sha256" in x for x in result.values()): raise SystemExit("H1 byte retrieval unavailable; screenshot evidence retained")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vnd-h1-hash-evidence
+          path: evidence/
+          retention-days: 3
