@@ -9,7 +9,7 @@ on:
       - 'scripts/verify_vnd_q3_2026_source.py'
       - 'reports/source-audits/VND-2026Q3-structured-vnd-pending-visual.json'
       - '.github/workflows/vnd-browser.yml'
-permivndons:
+permissions:
   contents: read
 jobs:
   browser:
