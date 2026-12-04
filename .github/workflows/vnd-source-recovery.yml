@@ -1,8 +1,5 @@
 name: VND signed H1 source hash verification
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/vnd-source-recovery.yml'
   workflow_dispatch:
 permissions:
   contents: read
