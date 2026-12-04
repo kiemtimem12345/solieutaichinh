@@ -1484,6 +1484,16 @@
           "q3_opening_cash": 0,
           "q3_opening_htm": 0,
           "q3_closing_htm": 0
+        },
+        "reviewed_h1_b01_ratio_basis": {
+          "assets": 41258918871493,
+          "liabilities": 26619123923600,
+          "equity": 14639794947893,
+          "source_pages_1_based": [
+            9,
+            10
+          ],
+          "balance_residual_vnd": 0
         }
       },
       "total_assets": 43044446.170256,
@@ -1555,8 +1565,8 @@
       "investment_recoveries": null,
       "share_issue_proceeds": null,
       "foreign_exchange_effect": null,
-      "roa": null,
-      "roe": null,
+      "roa": 2.82,
+      "roe": 8.16,
       "pb": null,
       "financial_line_items_extracted_fields": [
         "total_assets",
@@ -1613,7 +1623,11 @@
         "asset_disposal_proceeds_ytd",
         "new_borrowings_ytd",
         "borrowing_repayments_ytd",
-        "dividends_paid_ytd"
+        "dividends_paid_ytd",
+        "roa",
+        "roe",
+        "average_total_assets",
+        "average_equity"
       ],
       "financial_line_items_manually_verified_fields": [
         "total_assets",
@@ -1670,7 +1684,11 @@
         "asset_disposal_proceeds_ytd",
         "new_borrowings_ytd",
         "borrowing_repayments_ytd",
-        "dividends_paid_ytd"
+        "dividends_paid_ytd",
+        "roa",
+        "roe",
+        "average_total_assets",
+        "average_equity"
       ],
       "financial_line_items_rejected_fields": [
         "operating_cash_flow",
@@ -1731,7 +1749,12 @@
         "foreign_exchange_effect": {
           "reason": "Quarter basis not comparable; do not derive from different cumulative vintages"
         }
-      }
+      },
+      "average_total_assets": 42151682.5208745,
+      "average_equity": 14572482.853451,
+      "ratio_unit": "%/năm (BCTC riêng quý; bình quân H1 soát xét và Q3 ký gốc)",
+      "roa_formula": "4 × LNST quý III / bình quân tài sản H1 và Q3 × 100",
+      "roe_formula": "4 × LNST quý III / bình quân vốn chủ sở hữu H1 và Q3 × 100"
     }
   ],
   "note": "Số liệu trích xuất từ tệp BCTC lưu từ danh mục tài liệu VietstockFinance. Đơn vị lưu trữ: triệu VND. Các dòng nguồn được OCR và đã đối soát phương trình tài sản = nợ phải trả + vốn chủ sở hữu và lợi nhuận trước thuế - lợi nhuận sau thuế; trạng thái vẫn chờ kiểm tra trực quan cuối cùng do nguồn là OCR. ROA/ROE được thường niên hóa từ lợi nhuận quý và bình quân số dư đầu/cuối quý.",
