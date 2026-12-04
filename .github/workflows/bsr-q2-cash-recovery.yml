@@ -1,7 +1,5 @@
 name: BSR original Q1 Q2 cash source recovery
 on:
-  pull_request:
-    paths: ['.github/workflows/bsr-q2-cash-recovery.yml']
   workflow_dispatch:
 permissions:
   contents: read
