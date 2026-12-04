@@ -174,6 +174,20 @@
       "reason": "Signed original Q2 and reviewed H1 match code 62 and code 71; Q3 nine-month gross receipts are lower by 344930919 and 4397443607 VND respectively. Keep exact original YTD values, quarter CFO/CFI/CFF and cash bridge; quarantine only two quarter-derived gross receipts. Cause not established.",
       "next_evidence_step": "Inspect signed issuer explanation/corrected B03 or FY2026 audited statements and relevant notes when available; do not repeat identical source review.",
       "private_only": true
+    },
+    {
+      "id": "HCM-2026Q3-quarter-cash-term-deposit-basis",
+      "ticker": "HCM",
+      "period": "2026-Q3",
+      "status": "pending_comparable_basis_and_reviewed_h1",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "evidence_ledger": "reports/source-audits/HCM-2026Q3-visual-exact-vnd-cash-vintage.json",
+      "opening_cash_difference_vnd": -2051828797630,
+      "reason": "H1 vs Q3 opening cash difference exactly matches Q3 opening HTM term deposits. H1 June pledged overdraft collateral is not confirmed to be comparable term deposits. Section quarterly derivation blocked; signed B01 B02 and 9M B03 and ROA/ROE separately eligible after CI.",
+      "next_evidence_step": "Obtain signed June comparator on Q3 classification basis or issuer corrected H1 B03; inspect FY2025 and FY2026 audited disclosure when available. Do not substitute pledged collateral or force cash bridge."
     }
   ]
 }
