@@ -1,0 +1,46 @@
+name: SSI reviewed H1 source recovery
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ssi-h1-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Recover original PDFs and verify hashes
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json, subprocess, pathlib, hashlib
+          ledger=json.loads(pathlib.Path("reports/source-audits/SSI-2026Q3-consolidated-visual-vnd-pending-H1.json").read_text())
+          results={}
+          for group, keys in [('q3', ['q3_issuer','q3_vietstock']), ('h1',['h1_issuer','h1_hose','h1_mirror'])]:
+              for key in keys:
+                  path=pathlib.Path('evidence')/(key+'.pdf')
+                  try:
+                      subprocess.run(['curl','--fail','--location','--connect-timeout','12','--max-time','60','--retry','1','--output',str(path),ledger['source_urls'][key]],check=True)
+                      if path.read_bytes()[:5]!=b'%PDF-': raise ValueError('not PDF')
+                      info=subprocess.check_output(['pdfinfo',str(path)],text=True)
+                      subprocess.run(['pdftotext','-layout',str(path),str(path.with_suffix('.txt'))],check=True)
+                      subprocess.run(['pdftoppm','-f','1','-l','22','-r','130','-png',str(path),str(path.with_suffix(''))],check=True)
+                      results[key]={'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'bytes':path.stat().st_size,'pdfinfo':info}
+                      break
+                  except Exception as e:
+                      results[key]={'error':str(e)}
+          pathlib.Path('evidence/manifest.json').write_text(json.dumps(results,indent=2))
+          print(json.dumps(results,indent=2))
+          if not all(any(k.startswith(g) and 'sha256' in v for k,v in results.items()) for g in ('q3','h1')):
+              raise SystemExit('Source recovery incomplete')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ssi-q3-reviewed-h1-evidence
+          path: evidence/
+          retention-days: 3
