@@ -1,0 +1,40 @@
+name: VND browser acceptance
+on:
+  pull_request:
+    paths:
+      - 'assets/app.js'
+      - 'index.html'
+      - 'data/financials-VND.json'
+      - 'scripts/verify_vnd_browser.cjs'
+      - 'scripts/verify_vnd_q3_2026_source.py'
+      - 'reports/source-audits/VND-2026Q3-structured-vnd-pending-visual.json'
+      - '.github/workflows/vnd-browser.yml'
+permivndons:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 scripts/verify_vnd_q3_2026_source.py
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1 chart.js@4.4.8
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/vnd-http.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8765/index.html > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8765/index.html > /dev/null
+          node scripts/verify_vnd_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vnd-browser-evidence
+          path: vnd-quarter-browser.png
+          retention-days: 3
+          if-no-files-found: ignore
