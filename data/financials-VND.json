@@ -1571,7 +1571,7 @@
         "source_audit_ledger": "reports/source-audits/VND-2026Q3-structured-vnd-pending-visual.json",
         "q3_pdf_sha256": "6db038daeed38c4900793505049a6730e0bc1f95df6d0a3463490e3950a867dc",
         "q3_pdf_member": "m88_20261020_20261020___vnd___bao_cao_tai_chinh_q31792496102841ldpjuin2.pdf",
-        "h1_full_pdf_sha256_verified": false,
+        "h1_full_pdf_sha256_verified": true,
         "reviewed_h1_source": "https://www.vndirect.com.vn/20260814-VND-Bao-cao-tai-chinh-soat-xet-ban-nien-2026.HSX-2.pdf",
         "reviewed_h1_exact_vnd": {
           "total_assets": 49866116931034,
@@ -1659,7 +1659,10 @@
           "financial_expense": 10,
           "operating_cash_flow": 3755878,
           "cash_beginning_reported_ytd": 4950504
-        }
+        },
+        "h1_pdf_sha256": "3adc6a98a543d809154029c81d5c66cd26a19aac2be78dcadfcbfb192a642569",
+        "h1_pdf_pages": 79,
+        "h1_pdf_bytes": 4709965
       },
       "total_assets": 45635930.816558,
       "current_assets": 44584372.590647,
