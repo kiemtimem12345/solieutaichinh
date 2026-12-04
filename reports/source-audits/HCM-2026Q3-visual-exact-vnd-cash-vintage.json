@@ -145,5 +145,23 @@
       "q3_closing_htm": 0
     },
     "conclusion": "Exact opening-cash difference matches Q3 Note 3.2b term deposits. H1 note 3.1 identifies pledged overdraft collateral, not proven identical to June term deposits. No comparable June cash or CFO bridge yet; keep quarter cash flow null."
+  },
+  "reviewed_h1_b01_ratio_basis": {
+    "assets": 41258918871493,
+    "liabilities": 26619123923600,
+    "equity": 14639794947893,
+    "source_pages_1_based": [
+      9,
+      10
+    ],
+    "source_printed_pages": [
+      6,
+      7
+    ],
+    "quarter_pat_vnd": 297221679516,
+    "roa_percent": 2.82,
+    "roe_percent": 8.16,
+    "formula": "4 * Q3 standalone PAT / average H1 reviewed and Q3 signed balance * 100",
+    "balance_residual_vnd": 0
   }
 }
