@@ -44,6 +44,23 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
   const raw=await cell(label,'Q3/2026');assert.match(raw,/^-?[\d,]+(?:\.\d+)?%$/);assert.ok(Math.abs(number(raw.slice(0,-1))-n)<=0.0500001,raw);
  }
 }
+for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
+ await page.locator('#stockUnit').selectOption(unit);
+ await page.locator('[data-statement="cashflow"]').click();
+ const labels=[/^Lưu chuyển tiền thuần từ hoạt động kinh doanh$/,/^Lưu chuyển tiền thuần từ hoạt động đầu tư$/,/^Lưu chuyển tiền thuần từ hoạt động tài chính$/,/^Ảnh hưởng thay đổi tỷ giá ngoại tệ$/i,/^Tiền và tương đương tiền cuối kỳ$/i];
+ const q1=[-597729.675727,-3262905.004551,2893539.191471,-23809.104811,6634918.174981];
+ const q2=[7428806.015087,-6729096.141460,-631403.482820,-43567.901424,6659656.664364];
+ const h1=[6831076.339360,-9992001.146011,2262135.708651,-67377.006235,6659656.664364];
+ for(const [basis,period,values] of [['quarter','Q1/2026',q1],['quarter','Q2/2026',q2],['ytd','Q2/2026',h1]]){
+  await page.locator('#stockCashflowBasis').selectOption(basis);
+  for(const [i,expected] of values.entries()){
+   const raw=await cell(labels[i],period);
+   assert.notEqual(raw,'—',period+' '+basis+' '+labels[i]);
+   assert.ok(Math.abs(number(raw)-expected/scale)<=tol,period+' '+basis+' '+labels[i]+': '+raw);
+  }
+ }
+}
+console.log('BSR original Q1/Q2 cash and FX in both units passed; Q3 reviewed H1 basis retained');
 await page.locator('#stockReportBasis').selectOption('separate');
 await page.waitForFunction(()=>!document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
 await page.locator('#stockReportBasis').selectOption('consolidated');
