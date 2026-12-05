@@ -1,0 +1,29 @@
+{
+  "ticker": "GAS",
+  "period": "2026-Q3",
+  "scope": "parent",
+  "unit": "VND",
+  "status": "parent_comparable_H1_recovery_pending",
+  "production_eligible": false,
+  "source_urls": {
+    "q2_issuer": "https://www.pvgas.com.vn/DesktopModules/EasyDNNNews/DocumentDownload.ashx?articleid=14584&documentid=3356&moduleid=648&portalid=0",
+    "h1_issuer": "https://www.pvgas.com.vn/DesktopModules/EasyDNNNews/DocumentDownload.ashx?articleid=14605&documentid=3377&moduleid=576&portalid=0",
+    "q2_catalog": "https://www.pvgas.com.vn/sanpham-dichvu/bao-cao-tai-chinh-cong-ty-me-quy-22026",
+    "h1_catalog": "https://www.pvgas.com.vn/bai-viet/bao-cao-tai-chinh-rieng-da-soat-xet-cho-6-thang-dau-nam-2026",
+    "q3_issuer": "https://www.pvgas.com.vn/DesktopModules/EasyDNNNews/DocumentDownload.ashx?articleid=14699&documentid=3430&moduleid=648&portalid=0"
+  },
+  "q3_previously_verified_values_vnd": {
+    "operating_cash_flow_ytd": 11306087931243,
+    "investing_cash_flow_ytd": -4030297699258,
+    "financing_cash_flow_ytd": 1179833259964,
+    "net_cash_change_ytd": 8455623491949,
+    "cash_beginning_ytd": 4994571701559,
+    "cash_ending_ytd": 13407987830913,
+    "foreign_exchange_effect_ytd": -42207362595
+  },
+  "source_note": "Existing signed Q3 parent values reused from main blob169985ed5720e4b7281f27010003a9fba1a8e994; do not reprocess consolidated scope or redownload verified Q3. Q2 and H1 official source links confirmed from issuer catalog, direct web PDF inaccessible. Recover both, visually verify B01/B02/B03 and exact same-scope cash bridge before deriving Q3. Do not infer values from consolidated Q2.",
+  "q3_prior_checks": {
+    "sections": 0,
+    "cash": 0
+  }
+}
