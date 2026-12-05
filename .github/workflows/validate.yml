@@ -301,6 +301,8 @@ jobs:
         run: python scripts/verify_vnd_q3_2026_source.py
       - name: Verify BSR signed Q3 and Deloitte H1 cash and vintage basis
         run: python scripts/verify_bsr_q3_2026_source.py
+      - name: Verify BSR original Q1 and Q2 cash bridges
+        run: python scripts/verify_bsr_q2_2026_cash.py
       - name: Validate SFTP scripts syntax
         run: bash -n scripts/check_sftp.sh scripts/deploy_sftp.sh scripts/verify_hostinger_ssh_hostkey.sh
       - name: Validate production JSON and archived JS syntax

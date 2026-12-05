@@ -1,0 +1,51 @@
+name: BSR original Q1 Q2 cash source recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Recover original reports, not previously verified reviewed H1
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json, pathlib, hashlib, subprocess, concurrent.futures
+          l=json.loads(pathlib.Path("reports/source-audits/BSR-2026Q1-Q2-original-cash.json").read_text())
+          root=pathlib.Path("evidence")
+          def recover(g,keys,archive):
+              result={}
+              for k in keys:
+                  p=root/(k+".pdf")
+                  try:
+                      if pathlib.Path(archive).is_file(): p.write_bytes(pathlib.Path(archive).read_bytes())
+                      else: subprocess.run(["curl","--fail","--location","--connect-timeout","10","--max-time","65","--max-filesize","100000000","-o",str(p),l["source_urls"][k]],check=True)
+                      if p.open("rb").read(5)!=b"%PDF-": raise ValueError("not PDF")
+                      sha=hashlib.sha256(p.read_bytes()).hexdigest()
+                      info=subprocess.check_output(["pdfinfo",str(p)],text=True)
+                      subprocess.run(["pdftotext","-layout",str(p),str(p.with_suffix(".txt"))],check=True)
+                      subprocess.run(["pdftoppm","-f","1","-l","12","-r","150","-png",str(p),str(p.with_suffix(""))],check=True)
+                      result[k]={"sha256":sha,"matches_archived_hash":sha==l[g+"_source_expected_sha256"],"bytes":p.stat().st_size,"pdfinfo":info}
+                      break
+                  except Exception as e:
+                      result[k]={"error":str(e)}
+                      p.unlink(missing_ok=True)
+              return result
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              a=pool.submit(recover,"q1",["q1_vietstock"],"reports/raw/BSR/vietstock-bsr-2024-2026-20261019/dd4f8c6376b3e6f7.pdf")
+              b=pool.submit(recover,"q2",["q2_vietstock","q2_hose"],"reports/raw/BSR/vietstock-bsr-2024-2026-20261019/539ad3ec85853f92.pdf")
+              result={"q1":a.result(),"q2":b.result()}
+          (root/"manifest.json").write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          if not all(any("sha256" in x for x in group.values()) for group in result.values()): raise SystemExit("Original source recovery incomplete")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bsr-original-q1-q2-cash-evidence
+          path: evidence/
+          retention-days: 3
