@@ -1,0 +1,44 @@
+name: GAS parent original Q2 and reviewed H1 recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Recover only missing parent comparator PDFs
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json, pathlib, hashlib, subprocess, concurrent.futures
+          l=json.loads(pathlib.Path("reports/source-audits/GAS-2026Q3-parent-cash-comparator.json").read_text())
+          root=pathlib.Path("evidence")
+          def recover(k):
+              p=root/(k+".pdf")
+              try:
+                  subprocess.run(["curl","--fail","--location","--connect-timeout","12","--max-time","90","--max-filesize","100000000","-o",str(p),l["source_urls"][k]],check=True)
+                  if p.open("rb").read(5)!=b"%PDF-": raise ValueError("not PDF")
+                  info=subprocess.check_output(["pdfinfo",str(p)],text=True)
+                  subprocess.run(["pdftotext","-layout",str(p),str(p.with_suffix(".txt"))],check=True)
+                  subprocess.run(["pdftoppm","-f","1","-l","14","-r","150","-png",str(p),str(p.with_suffix(""))],check=True)
+                  return {"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"bytes":p.stat().st_size,"pdfinfo":info}
+              except Exception as e:
+                  p.unlink(missing_ok=True)
+                  return {"error":str(e)}
+          keys=["q2_vietstock_candidate","h1_vietstock_candidate","q2_hose","h1_hose"]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              result=dict(zip(keys,pool.map(recover,keys)))
+          (root/"manifest.json").write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          if not all(any("sha256" in result[k] for k in keys if k.startswith(group+"_")) for group in ("q2","h1")): raise SystemExit("Parent comparator recovery incomplete")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gas-parent-h1-alternate-evidence
+          path: evidence/
+          retention-days: 3

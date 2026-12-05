@@ -33,6 +33,9 @@ for key in expected:
     except AssertionError:
         continue
     raise AssertionError("tamper accepted: "+key)
-assert all(parent.get(k) is None for k in expected)
+assert parent['source_validation']['quarter_cashflow_status']=='verified_reviewed_parent_h1_same_annual_opening'
+assert parent.get('cash_opening_basis_adjustment') is None
+assert v(parent,'cash_ending')==13407987830913
+assert v(parent,'operating_cash_flow')==5233451773013
 assert len(rows)==8 and len({x["period"] for x in rows})==7
 print("GAS exact cash bridge, parent isolation and eight one-VND tamper guards passed")
