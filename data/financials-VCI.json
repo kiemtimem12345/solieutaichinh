@@ -6,6 +6,11 @@
     {
       "symbol": "VCI",
       "period": "2025-Q1",
+      "price": 38300,
+      "shares_outstanding": 718099480,
+      "bvps": 17518.63486600074,
+      "pb": 2.19,
+      "market_cap": 27503210.084,
       "total_assets": 23727625.262449,
       "total_liabilities": 11147502.674864,
       "equity": 12580122.587585,
@@ -52,6 +57,20 @@
         "source_verified_B01_B02_B03": true,
         "exact_vnd_10_checks_pass": true,
         "source_scope_caveat": "Single company without subsidiaries; economic-equivalent group scope for dashboard, not issuer consolidated filing",
+        "pb_basis": {
+          "scope": "single_company_no_subsidiaries",
+          "price_date": "31/03/2025",
+          "price_unadjusted_vnd": 38300,
+          "price_source": "https://agriseco.com.vn/Report/ReportFile/1152688#page=1",
+          "price_source_note": "Agriseco report dated 01/04/2025, page 1 closing price 31/03/2025 visually inspected",
+          "shares_source": "https://vsdc.vn/vi/ad/177138",
+          "shares_next_registration_source": "https://vsdc.vn/vi/ad/185542",
+          "shares_source_note": "718099480 registered since December 2024; next registration in July 2025 adds 4500520; audited FY2024 ordinary outstanding and prior Q1 source note agree",
+          "ordinary_shares_outstanding": 718099480,
+          "parent_equity_million_vnd": 12580122.587585,
+          "balance_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VCI_Baocaotaichinh_Q1_2025.pdf",
+          "method": "Unadjusted close divided by equity per actual ordinary share; no subsidiaries; market cap million VND"
+        },
         "derived_ratio_pending": {
           "status": "pending_visual_source_review",
           "production_eligible": false,
