@@ -3,7 +3,7 @@
   "period": "2026-Q3",
   "scope": "consolidated",
   "unit": "million VND as printed; rounded source, no claim exact unrounded VND",
-  "status": "signed_visual_Q3_and_corrected_reviewed_H1_pending_rounding_review_hash_and_CI",
+  "status": "signed_mirror_hash_verified_source_precision_and_cash_bridge_pending_CI",
   "production_eligible": false,
   "source_urls": {
     "q3_vietstock_catalog": "https://finance.vietstock.vn/VHM/tai-tai-lieu.htm?doctype=1",
@@ -282,5 +282,31 @@
     "average_total_assets": 1226195972.5,
     "average_equity": 296282611.5
   },
-  "source_note": "Both signed consolidated PDF mirror screenshots inspected. Source reports in million VND, EPS VND. Do not force rounding residuals to zero. Q3 code22 gross receipt 9M lower than reviewed H1; negative quarter subtraction not a verified receipt. Need quarantine and verify remaining nonzero residuals and source hashes before release. Correction letter covers bank name, do not mix separate statements."
+  "source_note": "Recovered both signed consolidated mirrors, ZIP integrity and independent PDF hashes match manifest. HOSE direct timed out; no assertion that mirror bytes match HOSE. Rechecked Q3 PDF p15 printed B02 including six +/-1 million residuals, Q3 p17 and corrected H1 p16 code22 923246 vs1387835; negative quarter delta -464589 million withheld, not an actual negative cash receipt. Source unit million VND, EPS VND. Corrected H1 used for quarter cash/ratio comparator, historical as-filed preserved.",
+  "source_hashes": {
+    "q3_signed_mirror": "b381af0a4e15300fddff0d0833dae227b5a59c3c3bdbf2b555b610a5cacaaae7",
+    "h1_corrected_signed_mirror": "a64033fd35eb40b1f2fd3670e9e877ba479a3acb6d69d148589f8394f885c854"
+  },
+  "source_pdf_pages": {
+    "q3": 74,
+    "h1": 115
+  },
+  "source_pdf_bytes": {
+    "q3": 8699464,
+    "h1": 7407910
+  },
+  "source_artifact_id": 15927332473,
+  "full_pdf_sha256_verified": true,
+  "hose_direct_timeout": true,
+  "source_precision_policy": "Original statements rounded to million VND. Retain printed totals and components independently; six observed +/-1 million residuals in detailed B02 are compatible with source rounding but no unrounded figures available. Main B01 balance and cash bridge remain exact at published precision. Cross-vintage B02 deltas retained, no replacement with implied values.",
+  "rounding_residuals_million_vnd": {
+    "q3_op": -1,
+    "q3_other": 1,
+    "q3_nci": -1,
+    "9m_op": -1,
+    "9m_pbt": 1,
+    "9m_nci": -1
+  },
+  "quarter_asset_disposal_status": "pending_comparable_gross_receipt_source",
+  "quarter_asset_disposal_delta_million_vnd": -464589
 }
