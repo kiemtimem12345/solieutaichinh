@@ -36,6 +36,12 @@ await page.locator('#stockUnit').selectOption('billion');
 assert.equal(number(await cell(labels[0],'Q3/2026')),12070.7);
 await page.locator('#stockReportBasis').selectOption('separate');
 assert.equal(number(await cell(labels[0],'Q3/2026')),11306.1);
+await page.locator('#stockCashflowBasis').selectOption('quarter');
+for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
+ await page.locator('#stockUnit').selectOption(unit);
+ for(const [i,v] of [5233451.773013,-2106028.507165,1569409.443027].entries())assert.ok(Math.abs(number(await cell(labels[i],'Q3/2026'))-v/scale)<=tol,labels[i]);
+ assert.ok(Math.abs(number(await cell(/^Tiền và tương đương tiền cuối kỳ$/i,'Q3/2026'))-13407987.830913/scale)<=tol);
+}
 assert.equal(await page.locator('#stockTableBody td.statement-row-label').filter({hasText:adjustment}).count(),0);
 await page.locator('#stockReportBasis').selectOption('consolidated');
 await page.locator('[data-statement="ratios"]').click();
@@ -52,8 +58,8 @@ for(const unit of ['billion','million']){
  for(const label of [/^ROA \(%\)$/i,/^ROE \(%\)$/i])assert.equal(await cell(label,'Q1/2025'),'—');
 }
 await page.locator('#stockReportBasis').selectOption('separate');
-for(const label of [/^ROA \(%\)$/i,/^ROE \(%\)$/i])assert.equal(await cell(label,'Q3/2026'),'—');
-console.log('GAS six consolidated quarterly ratios in both units; parent and absent opening guard');
+for(const [label,v] of [[/^ROA \(%\)$/i,18.33],[/^ROE \(%\)$/i,25.67]])assert.ok(Math.abs(percent(await cell(label,'Q3/2026'))-v)<=0.0500001);
+console.log('GAS consolidated ratios preserved; parent Q3 cash and ratios verified in both units');
 assert.deepEqual(errors,[]);
 console.log('GAS browser acceptance checks passed');
 }catch(e){
