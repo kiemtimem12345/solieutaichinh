@@ -201,6 +201,19 @@
       "evidence_ledger": "reports/source-audits/BSR-2026Q3-visual-vnd-pending-H1.json",
       "reason": "B03 reviewed H1 footnote confirms <=3-month borrowings and repayments netted; Q3 B03 code33 and code34 only support net flow. Gross receipts and repayments withheld; preserve reported net value. B02 direct quarter and YTD totals exact within each vintage; cross-vintage finance income and expense -4368769 each, attribution +1/-1 VND, no net effect; H1 profit revision +206165797750 VND confirmed but specific adjustment cause not yet established.",
       "next_evidence_step": "Obtain signed issuer reviewed H1 explanation and Q3 gross borrowing disclosure or audited FY2026; do not repeat verified source review."
+    },
+    {
+      "id": "NLG-2026Q3-gross-borrowing-vintage",
+      "ticker": "NLG",
+      "period": "2026-Q3",
+      "status": "pending_comparable_gross_source",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "evidence_ledger": "reports/source-audits/NLG-2026Q3-visual-vnd-reviewed-H1.json",
+      "reason": "9M code33 less than EY H1 by 22595489762 VND. Do not publish negative gross loan receipts or presume gross repayments comparable. Quarterly net CFF and cash bridge exact, 9M original retained. Other income and expense each cross-vintage delta -1523366756 VND, zero net profit impact; preserve direct columns.",
+      "next_evidence_step": "Compare signed issuer Q2 original and Q3 note23.4 to H1 note22.4, seek corrected or audited comparable cash disclosure; do not infer cause or rerun unchanged source."
     }
   ]
 }
