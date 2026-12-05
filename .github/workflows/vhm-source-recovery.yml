@@ -1,8 +1,5 @@
 name: VHM signed Q3 and corrected reviewed H1 source recovery
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/vhm-source-recovery.yml'
   workflow_dispatch:
 permissions:
   contents: read
