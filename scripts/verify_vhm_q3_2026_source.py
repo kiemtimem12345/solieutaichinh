@@ -1,0 +1,58 @@
+import json
+from decimal import Decimal
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+def load(p):
+    return json.loads((ROOT/p).read_text(encoding="utf-8"),parse_float=Decimal)
+l=load("reports/source-audits/VHM-2026Q3-visual-million-vnd-reviewed-H1.json")
+q,h,c=(l[k] for k in ("q3_as_reported_million_vnd","h1_reviewed_as_reported_million_vnd","q3_derived_cash_million_vnd"))
+rows=load("data/financials-VHM.json")["items"]
+assert [x["period"] for x in rows]==["2025-Q1","2025-Q2","2025-Q3","2025-Q4","2026-Q1","2026-Q2","2026-Q3"]
+row=rows[-1]
+assert row["source_validation"]["source_scope"]=="consolidated"
+assert row["source_validation"]["full_pdf_sha256_verified"] is True
+assert row["source_validation"]["source_hashes"]==l["source_hashes"]
+assert row["cashflow_period_basis"]=="quarter"
+assert q["cash_beginning_reported_ytd"]==h["cash_beginning_reported_ytd"]
+for x in (q,h):
+    assert x["total_assets"]==x["total_liabilities"]+x["equity"]
+    assert x["total_assets"]==x["current_assets"]+x["non_current_assets"]
+    assert x["total_liabilities"]==x["current_liabilities"]+x["long_term_liabilities"]
+residual={}
+for x,s,tag in ((q,"","q3"),(q,"_ytd","9m"),(h,"","h1")):
+    def v(k): return x[k+s]
+    checks={"gross":v("revenue")-v("cost_of_goods_sold")-v("gross_profit"),"op":v("gross_profit")+v("investment_property_disposal_gain")+v("financial_income")-v("financial_expense")+v("share_of_profit_in_associates")-v("selling_expense")-v("admin_expense")-v("operating_profit"),"other":v("other_income")-v("other_expense")-v("other_profit"),"pbt":v("operating_profit")+v("other_profit")-v("pretax_profit"),"tax":v("income_tax_current")+v("income_tax_deferred")-v("income_tax"),"pat":v("pretax_profit")-v("income_tax")-v("net_profit"),"nci":v("net_profit")-v("net_profit_attributable")-v("non_controlling_interest_profit")}
+    residual.update({tag+"_"+k:n for k,n in checks.items() if n})
+assert residual==l["rounding_residuals_million_vnd"]=={"q3_op":-1,"q3_other":1,"q3_nci":-1,"9m_op":-1,"9m_pbt":1,"9m_nci":-1}
+ex={}
+for k in ("revenue","cost_of_goods_sold","gross_profit","investment_property_disposal_gain","financial_income","financial_expense","interest_expense","share_of_profit_in_associates","selling_expense","admin_expense","operating_profit","other_income","other_expense","other_profit","pretax_profit","income_tax_current","income_tax_deferred","income_tax","net_profit","net_profit_attributable","non_controlling_interest_profit"):
+    d=q[k+"_ytd"]-h[k]-q[k]
+    if d: ex[k]=d
+assert ex==l["cross_vintage_income_residuals_million_vnd"]=={"financial_income":1,"interest_expense":1,"operating_profit":1,"other_expense":1,"net_profit_attributable":2,"non_controlling_interest_profit":-2}
+cfkeys=("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","equity_investment_disbursements","equity_investment_recoveries","investment_income_received")
+ffkeys=("share_issue_proceeds","capital_return_and_share_repurchase","new_borrowings","borrowing_repayments","finance_lease_repayments","dividends_paid")
+for x,s in ((q,"_ytd"),(h,""),(c,"")):
+    assert sum(x[k+s] for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))==x["net_cash_change"+s]
+    opening=x["cash_beginning"] if x is c else x["cash_beginning_reported_ytd"]
+    assert opening+x["net_cash_change"+s]==x["cash_ending"+s]
+    assert sum(x[k+s] for k in cfkeys)==x["investing_cash_flow"+s]
+    assert sum(x[k+s] for k in ffkeys)==x["financing_cash_flow"+s]
+assert c["cash_beginning"]==h["cash_ending"]
+assert c["cash_ending"]==q["cash_and_equivalents"]
+for k in c:
+    if k not in ("cash_beginning","cash_ending"):
+        assert c[k]==q[k+"_ytd"]-h[k],k
+assert c["asset_disposal_proceeds"]==-464589
+assert row["asset_disposal_proceeds"] is None
+assert "asset_disposal_proceeds" in row["financial_line_items_rejected_fields"]
+assert "asset_disposal_proceeds" not in row["financial_line_items_manually_verified_fields"]
+for k,v in {**q,**c}.items():
+    if k=="asset_disposal_proceeds": continue
+    assert row[k]==v,k
+    assert k in row["financial_line_items_manually_verified_fields"],k
+for k,den in (("roa","total_assets"),("roe","equity")):
+    assert row[k]==round(Decimal(q["net_profit"])*800/(h[den]+q[den]),2)
+assert row["pb"] is None
+assert sum(v==0 for v in l["checks_residuals_million_vnd"].values())==58
+assert {k:v for k,v in l["checks_residuals_million_vnd"].items() if v}==residual
+print("PASS VHM Q3 and corrected EY H1: 58 zero checks at printed million VND, six explicit source residuals, exact B01/B03, code22 quarantine")
