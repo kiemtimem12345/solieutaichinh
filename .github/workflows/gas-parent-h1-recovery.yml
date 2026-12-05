@@ -1,8 +1,5 @@
 name: GAS parent original Q2 and reviewed H1 recovery
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/gas-parent-h1-recovery.yml'
   workflow_dispatch:
 permissions:
   contents: read
