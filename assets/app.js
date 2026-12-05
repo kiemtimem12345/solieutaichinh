@@ -2137,9 +2137,38 @@
       }
       if (activeStatement === 'cashflow') return [
         { label: 'LƯU CHUYỂN TIỀN TỆ', type: 'section' },
+        ...(activeTicker === 'NVL' ? [
+          { label: 'Lợi nhuận kế toán trước thuế', key: 'cf_pretax', level: 1, verifiedCashDetail: true },
+          { label: 'Khấu hao và phân bổ lợi thế thương mại', key: 'cf_depreciation', level: 1, verifiedCashDetail: true },
+          { label: 'Các khoản dự phòng', key: 'cf_provisions', level: 1, verifiedCashDetail: true },
+          { label: 'Lãi/lỗ chênh lệch tỷ giá', key: 'cf_fx_revaluation', level: 1, verifiedCashDetail: true },
+          { label: 'Lãi/lỗ từ đầu tư, tài chính', key: 'cf_investment_gains', level: 1, verifiedCashDetail: true },
+          { label: 'Chi phí đi vay', key: 'cf_interest_expense', level: 1, verifiedCashDetail: true },
+          { label: 'Lợi nhuận trước thay đổi vốn lưu động', key: 'cash_operating_before_wc', level: 1, verifiedCashDetail: true },
+          { label: 'Thay đổi các khoản phải thu', key: 'cf_receivables', level: 1, verifiedCashDetail: true },
+          { label: 'Thay đổi hàng tồn kho', key: 'cf_inventory', level: 1, verifiedCashDetail: true },
+          { label: 'Thay đổi các khoản phải trả', key: 'cf_payables', level: 1, verifiedCashDetail: true },
+          { label: 'Thay đổi chi phí chờ phân bổ', key: 'cf_prepaid', level: 1, verifiedCashDetail: true },
+          { label: 'Chi phí đi vay đã trả', key: 'cf_interest_paid', level: 1, verifiedCashDetail: true },
+          { label: 'Thuế TNDN đã nộp', key: 'cf_taxes_paid', level: 1, verifiedCashDetail: true }
+        ] : []),
         { label: 'Lưu chuyển tiền thuần từ hoạt động kinh doanh', key: 'operating_cash_flow', strong: true },
         { label: 'Chi đầu tư tài sản cố định', key: 'capital_expenditure', level: 1 },
+        ...(activeTicker === 'NVL' ? [
+          { label: 'Thu thanh lý, nhượng bán tài sản dài hạn', key: 'asset_disposal_proceeds', level: 1, verifiedCashDetail: true },
+          { label: 'Chi cho vay, mua công cụ nợ', key: 'investment_disbursements', level: 1, verifiedCashDetail: true },
+          { label: 'Thu hồi cho vay, công cụ nợ', key: 'investment_recoveries', level: 1, verifiedCashDetail: true },
+          { label: 'Chi đầu tư góp vốn', key: 'equity_investment_disbursements', level: 1, verifiedCashDetail: true },
+          { label: 'Thu hồi vốn đầu tư', key: 'equity_investment_recoveries', level: 1, verifiedCashDetail: true },
+          { label: 'Thu lãi, cổ tức và lợi nhuận được chia', key: 'investment_income_received', level: 1, verifiedCashDetail: true }
+        ] : []),
         { label: 'Lưu chuyển tiền thuần từ hoạt động đầu tư', key: 'investing_cash_flow', strong: true },
+        ...(activeTicker === 'NVL' ? [
+          { label: 'Thu từ phát hành cổ phiếu, nhận vốn góp', key: 'share_issue_proceeds', level: 1, verifiedCashDetail: true },
+          { label: 'Trả vốn góp, mua lại cổ phiếu', key: 'capital_return_and_share_repurchase', level: 1, verifiedCashDetail: true },
+          { label: 'Thu từ đi vay', key: 'new_borrowings', level: 1, verifiedCashDetail: true },
+          { label: 'Trả nợ gốc vay', key: 'borrowing_repayments', level: 1, verifiedCashDetail: true }
+        ] : []),
         { label: 'Lưu chuyển tiền thuần từ hoạt động tài chính', key: 'financing_cash_flow', strong: true },
         { label: 'Ảnh hưởng thay đổi tỷ giá ngoại tệ', key: 'foreign_exchange_effect', level: 1 },
         { label: 'Cổ tức, lợi nhuận đã trả cho chủ sở hữu', key: 'dividends_paid', level: 1 },
@@ -2357,6 +2386,14 @@
               const rendered = validComputed ? new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 }).format(computed) : '—';
               const suffix = ['liabilities_to_equity','current_ratio','quick_ratio'].includes(def.formula) ? ' lần' : '%';
               return '<td>' + rendered + (validComputed ? suffix : '') + '</td>';
+            }
+            if (def.verifiedCashDetail) {
+              const field = cashflowBasisSelect?.value === 'ytd' ? def.key + '_ytd' : def.key;
+              const approved = !hasUnverifiedReportScope(item) && item?.source_validation?.source_scope_verified === true &&
+                Array.isArray(item.financial_line_items_manually_verified_fields) &&
+                item.financial_line_items_manually_verified_fields.includes(field) &&
+                !item.financial_line_items_rejected_fields?.includes(field);
+              return '<td>' + (approved && validNumber(item[field]) ? statementNumber(item[field], item) : '—') + '</td>';
             }
             const value = item[def.key];
             if (def.link) {
