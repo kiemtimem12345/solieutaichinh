@@ -1341,7 +1341,7 @@
           "q3": 59,
           "h1": 67
         },
-        "full_pdf_sha256_verified": false,
+        "full_pdf_sha256_verified": true,
         "reviewed_h1_source": "https://static2.vietstock.vn/vietstock/2026/8/21/20260820___nlg___bao_cao_tai_chinh_hop_nhat_soat_xet_ban_nien_2026.pdf",
         "reviewed_h1_exact_vnd": {
           "total_assets": 25475548019160,
@@ -1461,7 +1461,15 @@
         "quarter_cashflow_basis": "9M signed original minus EY reviewed H1, identical annual opening; gross loan receipts/repayments quarter quarantined",
         "borrowing_receipts_delta_vnd": -22595489762,
         "borrowing_repayments_delta_vnd": -123258233246,
-        "quarter_borrowing_detail_status": "pending_comparable_gross_source"
+        "quarter_borrowing_detail_status": "pending_comparable_gross_source",
+        "source_hashes": {
+          "q3_vietstock": "5c7bd5742886747575824de8a7e124a10e7cbffaaf72c8dad2be6fe99d2c1f63",
+          "h1_vietstock": "a97844569ffb3727f23d2adcb5ac121684c021a057e5ecab85db617679857274"
+        },
+        "source_pdf_bytes": {
+          "q3": 8501709,
+          "h1": 8365053
+        }
       },
       "total_assets": 26472353.732121,
       "current_assets": 17589900.550107,
