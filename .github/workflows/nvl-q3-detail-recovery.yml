@@ -1,0 +1,53 @@
+name: NVL targeted Q3 detail and H1 comparator recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Recover pinned source hashes for missing detail only
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json, pathlib, hashlib, subprocess, concurrent.futures
+          l=json.loads(pathlib.Path("reports/source-audits/NVL-2026Q3-targeted-detail.json").read_text())
+          root=pathlib.Path("evidence")
+          def recover(item):
+              k,s=item
+              p=root/(k+".pdf")
+              attempts=[]
+              for url in s["urls"]:
+                  try:
+                      subprocess.run(["curl","--fail","--location","--connect-timeout","12","--max-time","75","--max-filesize","100000000","-o",str(p),url],check=True)
+                      if p.open("rb").read(5)!=b"%PDF-": raise ValueError("Not PDF")
+                      digest=hashlib.sha256(p.read_bytes()).hexdigest()
+                      if digest!=s["sha256"]: raise ValueError("Different source vintage SHA256="+digest)
+                      info=subprocess.check_output(["pdfinfo",str(p)],text=True)
+                      pages=int(next(x.split(":")[1] for x in info.splitlines() if x.startswith("Pages:")))
+                      first,last=(10,11) if k=="q3" else (1,min(18,pages))
+                      subprocess.run(["pdftoppm","-f",str(first),"-l",str(last),"-r","160","-png",str(p),str(root/k)],check=True)
+                      subprocess.run(["pdftotext","-layout","-f",str(first),"-l",str(last),str(p),str(root/(k+".txt"))],check=True)
+                      result={"sha256":digest,"bytes":p.stat().st_size,"pages":pages,"url":url,"selected_pages":[first,last],"attempts":attempts}
+                      p.unlink()
+                      return result
+                  except Exception as e:
+                      attempts.append({"url":url,"error":str(e)})
+                      p.unlink(missing_ok=True)
+              return {"attempts":attempts}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              result=dict(zip(l["sources"],pool.map(recover,l["sources"].items())))
+          (root/"manifest.json").write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          if not all("sha256" in x for x in result.values()): raise SystemExit("Pinned source recovery incomplete")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nvl-q3-targeted-detail-evidence
+          path: evidence/
+          retention-days: 3
