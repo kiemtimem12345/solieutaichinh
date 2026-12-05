@@ -1204,7 +1204,7 @@
           "q3": 58,
           "h1": 60
         },
-        "full_pdf_sha256_verified": false,
+        "full_pdf_sha256_verified": true,
         "reviewed_h1_source": "https://kinhbaccity.vn/pic/FileLibrary/20260828-kbc-bao-cao-tai-chinh-hop-nhat-6-thang-nam-2026-soat-xet_1108.pdf",
         "reviewed_h1_exact_vnd": {
           "total_assets": 74071580845780,
@@ -1341,6 +1341,14 @@
           "financing_cash_flow": 457033,
           "cash_beginning_reported_ytd": 5522441.017,
           "net_profit_attributable_prior": 917255
+        },
+        "source_hashes": {
+          "q3_vietstock": "e5e107ac51bdb756f4b4e10a2f3a94b8b113e9ecb976efab8ab5bde9fd10b1c0",
+          "h1_issuer": "6e679bbbd515ac0e3a62aba006d12669d8643d6002d6f9b8c9a06763b0600b4a"
+        },
+        "source_pdf_bytes": {
+          "q3": 3252691,
+          "h1": 3443769
         }
       },
       "total_assets": 76673779.293752,
