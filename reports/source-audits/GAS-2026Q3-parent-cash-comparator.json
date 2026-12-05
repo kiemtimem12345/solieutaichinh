@@ -3,14 +3,18 @@
   "period": "2026-Q3",
   "scope": "parent",
   "unit": "VND",
-  "status": "parent_comparable_H1_recovery_pending",
+  "status": "parent_comparator_issuer_403_alternate_sources_pending",
   "production_eligible": false,
   "source_urls": {
     "q2_issuer": "https://www.pvgas.com.vn/DesktopModules/EasyDNNNews/DocumentDownload.ashx?articleid=14584&documentid=3356&moduleid=648&portalid=0",
     "h1_issuer": "https://www.pvgas.com.vn/DesktopModules/EasyDNNNews/DocumentDownload.ashx?articleid=14605&documentid=3377&moduleid=576&portalid=0",
     "q2_catalog": "https://www.pvgas.com.vn/sanpham-dichvu/bao-cao-tai-chinh-cong-ty-me-quy-22026",
     "h1_catalog": "https://www.pvgas.com.vn/bai-viet/bao-cao-tai-chinh-rieng-da-soat-xet-cho-6-thang-dau-nam-2026",
-    "q3_issuer": "https://www.pvgas.com.vn/DesktopModules/EasyDNNNews/DocumentDownload.ashx?articleid=14699&documentid=3430&moduleid=648&portalid=0"
+    "q3_issuer": "https://www.pvgas.com.vn/DesktopModules/EasyDNNNews/DocumentDownload.ashx?articleid=14699&documentid=3430&moduleid=648&portalid=0",
+    "q2_vietstock_candidate": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/GAS_Baocaotaichinh_Q2_2026_Congtyme.pdf",
+    "h1_vietstock_candidate": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/GAS_Baocaotaichinh_6T_2026_Soatxet_Congtyme.pdf",
+    "q2_hose": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2484943/20260730%20-%20GAS%20-%20Bao%20cao%20tai%20chinh%20Q2%202026%20cong%20ty%20me.pdf",
+    "h1_hose": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2489539/20260814%20-%20GAS%20-%20Bao%20cao%20tai%20chinh%20rieng%20soat%20xet%206T2026.pdf"
   },
   "q3_previously_verified_values_vnd": {
     "operating_cash_flow_ytd": 11306087931243,
@@ -25,5 +29,14 @@
   "q3_prior_checks": {
     "sections": 0,
     "cash": 0
-  }
+  },
+  "failed_source_attempts": [
+    {
+      "run": 47516379381,
+      "q2": "HTTP 403",
+      "h1": "HTTP 403",
+      "artifact": 15931491420
+    }
+  ],
+  "hose_link_discovery": "https://stock.hoana.vn/bao-cao-tai-chinh/GAS — direct HOSE links, no third-party numbers used"
 }
