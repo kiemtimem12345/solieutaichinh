@@ -138,19 +138,6 @@
       "user_visibility": "only_if_user_explicitly_asks_for_missing_ticker_or_period_list"
     },
     {
-      "id": "VCI-2025Q1-derived-ratios-opening-visual",
-      "ticker": "VCI",
-      "period": "2025-Q1",
-      "status": "pending_visual_source_review",
-      "production_eligible": false,
-      "blocks_sequential_processing": false,
-      "resume_only_with_new_source_evidence": true,
-      "evidence_ledger": "reports/source-audits/VCI-2025Q1-derived-ratio-pending.json",
-      "reason": "Opening balance visually unconfirmed; existing Q1 signed source audit validates closing values only. No changes to previously verified financial statements.",
-      "next_evidence_step": "Recover exact signed Q1 B01 pages 5–7 through archived original or newly accessible official mirror, inspect opening assets/equity/liabilities; no identical retry without changed condition.",
-      "private_only": true
-    },
-    {
       "id": "VCI-2026Q1-pb-ex-right-basis",
       "ticker": "VCI",
       "period": "2026-Q1",

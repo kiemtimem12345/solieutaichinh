@@ -3,6 +3,7 @@ from decimal import Decimal
 from pathlib import Path
 rows={q["period"]:q for q in json.loads(Path("data/financials-VCI.json").read_text(),parse_float=Decimal)["items"]}
 expected={
+"2025-Q1":(38300,718099480,"2.19"),
 "2025-Q2":(35750,718099480,"2.06"),
 "2025-Q3":(43450,722600000,"2.48"),
 "2025-Q4":(35300,850100000,"1.67"),
@@ -22,7 +23,7 @@ for period,(price,shares,pb) in expected.items():
     assert m["ordinary_shares_outstanding"]==shares and m["parent_equity_million_vnd"]==q["equity"]
     assert m["price_unadjusted_vnd"]==price
     assert m["price_source"].startswith("https://") and m["shares_source"].startswith("https://")
-for period in ("2025-Q1","2026-Q1"):
+for period in ("2026-Q1",):
     q=rows[period]
     assert q.get("pb") is None and q.get("shares_outstanding") is None
 q=rows["2026-Q1"]
@@ -35,4 +36,4 @@ m=audit["candidate"]
 assert m["pre_issue_shares"]+m["additional_shares_distributed"]==m["pro_forma_shares"]==1147631925
 assert (Decimal(m["price_unadjusted_vnd"])*m["pro_forma_shares"]/(q["equity"]*1000000)).quantize(Decimal(".01"))==m["pro_forma_pb"]==Decimal("1.77")
 assert m["status"]=="pro_forma_only_not_canonical_until_signed_q1_share_note_verified"
-print("PASS VCI five verified P/B and two quarantined periods; pro forma only")
+print("PASS VCI six verified P/B and one quarantined period; pro forma only")
