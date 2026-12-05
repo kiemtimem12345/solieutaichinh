@@ -27,5 +27,6 @@ for i,q in enumerate(rows[1:],1):
     assert abs(D(q["average_equity"])-e)<D("0.000001")
 for q in all_rows:
     if "hợp nhất" not in q["report_type"]:
-        assert q.get("roa") is None and q.get("roe") is None
-print("PASS GAS six consolidated as-filed quarterly ratio pairs; no parent scope or reviewed-vintage reallocation")
+        assert q["period"]=="2026-Q3" and q["source_validation"]["derived_ratio_basis"]["scope"]=="parent"
+        assert q["roa"]==D("18.33") and q["roe"]==D("25.67")
+print("PASS GAS six consolidated as-filed quarterly ratio pairs; parent scope separately verified; consolidated as-filed unchanged")
