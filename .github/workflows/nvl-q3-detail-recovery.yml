@@ -1,8 +1,5 @@
 name: NVL targeted Q3 detail and H1 comparator recovery
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/nvl-q3-detail-recovery.yml'
   workflow_dispatch:
 permissions:
   contents: read
