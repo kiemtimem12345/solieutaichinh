@@ -227,6 +227,19 @@
       "evidence_ledger": "reports/source-audits/VHM-2026Q3-visual-million-vnd-reviewed-H1.json",
       "reason": "B03 code22 original 9M923246 vs corrected reviewed H11387835 million VND, negative quarter delta -464589 million. Keep YTD as printed, quarter gross disposal proceeds null, total CFI and exact cash bridge independently verified. Six printed B02 residuals +/-1 million retained; no claim of unrounded VND precision.",
       "next_evidence_step": "Obtain issuer explanation or corrected comparable B03 and inspect FY2026 audited notes, no rerun of identical verified sources."
+    },
+    {
+      "id": "KBC-2026Q3-code22-25-vintage",
+      "ticker": "KBC",
+      "period": "2026-Q3",
+      "status": "pending_comparable_gross_investment_source",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "evidence_ledger": "reports/source-audits/KBC-2026Q3-visual-vnd-reviewed-H1.json",
+      "reason": "Signed 9M code22 zero vs reviewed H1 +6000000000 VND, code25 -712000000000 vs H1 -715900178082 VND. Quarter subtraction produces negative receipt -6000000000 and positive signed expenditure +3900178082; retain signed YTD and exact quarterly CFI, hold both gross quarter fields null.",
+      "next_evidence_step": "Seek issuer explanation or corrected comparable B03 and FY2026 audited notes; do not repeat source verification without new evidence."
     }
   ]
 }

@@ -307,6 +307,8 @@ jobs:
         run: python scripts/verify_nlg_q3_2026_source.py
       - name: Verify VHM signed Q3 and corrected reviewed H1
         run: python scripts/verify_vhm_q3_2026_source.py
+      - name: Verify KBC signed Q3 and Grant Thornton reviewed H1
+        run: python scripts/verify_kbc_q3_2026_source.py
       - name: Validate SFTP scripts syntax
         run: bash -n scripts/check_sftp.sh scripts/deploy_sftp.sh scripts/verify_hostinger_ssh_hostkey.sh
       - name: Validate production JSON and archived JS syntax
