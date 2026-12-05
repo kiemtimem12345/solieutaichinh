@@ -214,6 +214,19 @@
       "evidence_ledger": "reports/source-audits/NLG-2026Q3-visual-vnd-reviewed-H1.json",
       "reason": "9M code33 less than EY H1 by 22595489762 VND. Do not publish negative gross loan receipts or presume gross repayments comparable. Quarterly net CFF and cash bridge exact, 9M original retained. Other income and expense each cross-vintage delta -1523366756 VND, zero net profit impact; preserve direct columns.",
       "next_evidence_step": "Compare signed issuer Q2 original and Q3 note23.4 to H1 note22.4, seek corrected or audited comparable cash disclosure; do not infer cause or rerun unchanged source."
+    },
+    {
+      "id": "VHM-2026Q3-code22-vintage",
+      "ticker": "VHM",
+      "period": "2026-Q3",
+      "status": "pending_comparable_gross_receipt_source",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "evidence_ledger": "reports/source-audits/VHM-2026Q3-visual-million-vnd-reviewed-H1.json",
+      "reason": "B03 code22 original 9M923246 vs corrected reviewed H11387835 million VND, negative quarter delta -464589 million. Keep YTD as printed, quarter gross disposal proceeds null, total CFI and exact cash bridge independently verified. Six printed B02 residuals +/-1 million retained; no claim of unrounded VND precision.",
+      "next_evidence_step": "Obtain issuer explanation or corrected comparable B03 and inspect FY2026 audited notes, no rerun of identical verified sources."
     }
   ]
 }
