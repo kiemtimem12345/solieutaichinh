@@ -1,0 +1,30 @@
+{
+  "ticker": "NVL",
+  "period": "2026-Q3",
+  "status": "targeted_detail_source_recovery_pending",
+  "production_eligible": false,
+  "prior_snapshot_blob": "93e778b2b07e2f54f29f99a3bbb671424934d70d",
+  "prior_evidence_artifact": 15130464525,
+  "prior_artifact_status": "404",
+  "sources": {
+    "q3": {
+      "urls": [
+        "https://www.novaland.com.vn/Data/Sites/1/media/quan-h%E1%BB%87-%C4%91%E1%BA%A7u-t%C6%B0/2026/20261030/20261030_NVLG_BCTC_HN_2026Q3.pdf"
+      ],
+      "sha256": "bda9bbefd267912493ac3c08d7e4bfe099b7dcba007cbf121852ec7d45ee82c0",
+      "pages": [
+        10,
+        11
+      ]
+    },
+    "h1": {
+      "urls": [
+        "https://owa.hnx.vn/ftp/cims/2026/8_W5/000000016821977_VI_BaoCaoTaiChinhHopNhatSoatXet_6T2026.pdf",
+        "https://www.novaland.com.vn/Data/Sites/1/media/quan-h%E1%BB%87-%C4%91%E1%BA%A7u-t%C6%B0/2026/20260828/20260828_NVLG_BCTC_HN_6T2026_SX.pdf"
+      ],
+      "sha256": "20aa7254735542d470f12ada8d02786dfa5e673035274e42d3404352e266a007",
+      "pages": []
+    }
+  },
+  "prior_verified_summary": "Preserve signed expenses convention (negative cost, financial, selling and admin expenses; positive source credit where applicable), existing exact B01/B02 summaries and Q3 cash totals, codes21/36, source hashes. Do not repeat earlier seven-period regressions beyond CI. Recover only Q3 B03 detail pages10–11 and H1 initial statement pages to locate B03 and closing B01 ratio basis. No production changes before source evidence."
+}
