@@ -3,7 +3,7 @@
   "period": "2026-Q3",
   "scope": "consolidated",
   "unit": "VND",
-  "status": "signed_visual_Q3_and_EY_H1_verified_pending_hash_and_CI",
+  "status": "signed_visual_Q3_and_EY_H1_hash_verified_pending_final_CI",
   "production_eligible": false,
   "source_urls": {
     "q3_vietstock": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/NLG_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
@@ -264,5 +264,15 @@
     "average_total_assets": 25973950.8756405,
     "average_equity": 15019686.457306
   },
-  "source_note": "Signed B01/B02/B03 screenshots verified. H1 and Q3 opening cash identical; direct Q3 and YTD income preserved, nonzero cross-vintage income deltas separately recorded. Negative delta of gross borrowing receipts cannot be published as actual quarterly receipts; keep 9M source, quarter total CFF independently exact, quarantine quarter borrowing receipt and any ambiguous gross detail. Full PDF SHA256 pending."
+  "source_note": "Signed B01/B02/B03 screenshots verified. H1 and Q3 opening cash identical; direct Q3 and YTD income preserved, nonzero cross-vintage income deltas separately recorded. Negative delta of gross borrowing receipts cannot be published as actual quarterly receipts; keep 9M source, quarter total CFF independently exact, quarantine quarter borrowing receipt and any ambiguous gross detail. Both complete PDF hashes independently recomputed from artifact15913158245 and match recovery manifest.",
+  "source_hashes": {
+    "q3_vietstock": "5c7bd5742886747575824de8a7e124a10e7cbffaaf72c8dad2be6fe99d2c1f63",
+    "h1_vietstock": "a97844569ffb3727f23d2adcb5ac121684c021a057e5ecab85db617679857274"
+  },
+  "full_pdf_sha256_verified": true,
+  "source_pdf_bytes": {
+    "q3": 8501709,
+    "h1": 8365053
+  },
+  "source_artifact_id": 15913158245
 }
