@@ -1,0 +1,36 @@
+name: VCI Q1 targeted opening balance recovery
+on:
+  pull_request:
+    paths:
+      - .github/workflows/vci-q1-opening-recovery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PDF tools
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Recover original pinned PDF and render only B01 opening pages
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          pdf="$(mktemp)"
+          trap 'rm -f "$pdf"' EXIT
+          curl --fail --location --connect-timeout 14 --max-time 90 --max-filesize 45000000 --user-agent 'Mozilla/5.0' -o "$pdf" 'https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VCI_Baocaotaichinh_Q1_2025.pdf'
+          echo '7be015c6a66aee0387047aa80535da1bf8133ad9d9872c43285847b531dfd69f  '"$pdf" | sha256sum -c -
+          test "$(stat -c %s "$pdf")" = 13356823
+          pdfinfo "$pdf" | tee evidence/pdfinfo.txt
+          test "$(pdfinfo "$pdf" | awk '/^Pages:/ {print $2}')" = 34
+          pdftoppm -f 5 -l 8 -r 180 -png "$pdf" evidence/VCI-Q1-B01
+          test "$(find evidence -name '*.png' | wc -l)" = 4
+          printf '%s\n' 'Pinned PDF hash and four B01 pages recovered; human visual review required, not production approval.' > evidence/status.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vci-q1-opening-targeted
+          path: evidence/
+          retention-days: 3
+          if-no-files-found: error
