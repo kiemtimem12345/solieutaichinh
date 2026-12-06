@@ -21,7 +21,9 @@ assert q["source_validation"]["original_pdf_total_pages"]==83
 assert q["source_validation"]["original_visual_page_numbers"]==[7,8,9,10,11]
 assert q["source_validation"]["signed_report_date"]=="2025-04-28"
 assert q["source_validation"]["original_pdf_sha256"]=="not_computed_source_url_and_images_verified"
-assert q["roa"] is None and q["roe"] is None
+# Derived Q1 ratios now verified from opening B01; original 104 fields stay unchanged.
+assert q["roa"]==15.88 and q["roe"]==40.39
+assert q["source_validation"]["derived_ratio_basis"]["opening_audit"]=="reports/source-audits/GEG-2025Q1-opening-ratios-vnd.json"
 assert len(q["financial_line_items_extracted_fields"])==104
 assert q["financial_line_items_extracted_fields"]==q["financial_line_items_manually_verified_fields"]
 assert q["source_url"]=="https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/GEG_Baocaotaichinh_Q1_2025_Hopnhat.pdf"
