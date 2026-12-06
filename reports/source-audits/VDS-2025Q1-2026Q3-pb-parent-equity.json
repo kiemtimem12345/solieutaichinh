@@ -1,7 +1,7 @@
 {
   "ticker": "VDS",
   "scope": "consolidated",
-  "status": "partial_source_verified_one_period_pending",
+  "status": "source_verified_all_seven_periods",
   "method": "Raw quarter-end price / book value per ordinary share attributable to owners of parent; exact VND group equity minus NCI. Never use total group equity for P/B.",
   "periods": [
     {
@@ -19,6 +19,79 @@
       "pb": 1.63,
       "market_cap_million_vnd": 4568400,
       "status": "source_verified"
+    },
+    {
+      "period": "2025-Q2",
+      "date": "2025-06-30",
+      "price": 14350,
+      "reported_shares": 243000000,
+      "valuation_shares": 267300000,
+      "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVDS~date%3A2025-06-30&size=10",
+      "shares_source": "https://cafef1.mediacdn.vn/download/160625/vds-cac-tai-lieu-lien-quan-den-bao-cao-ket-qua-phat-hanh-co-phieu-de-tra-co-tuc-va-thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-dang-luu-h-0.pdf",
+      "reported_shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/VDS_Baocaotaichinh_Q2_2025_Hopnhat.pdf#page=10",
+      "shares_evidence": "Signed dividend allocation completed 11 June, 24.3m shares issued, no treasury shares; original B01 code006 reports 243m. Actual price after entitlement; use separately labeled valuation denominator 267.3m, not statutory market cap.",
+      "share_source_visual_reviewed": true,
+      "group_equity_vnd": "2834203435047",
+      "nci_vnd": "47250464312",
+      "parent_equity_vnd": "2786952970735",
+      "bvps_post_right_vnd": 10426.311151271979,
+      "pb": 1.38,
+      "market_cap_post_right_million_vnd": 3835755,
+      "basis_type": "post_entitlement_issuer_confirmed_allocation",
+      "status": "source_verified",
+      "allocation_verified": {
+        "url": "https://cafef1.mediacdn.vn/download/160625/vds-cac-tai-lieu-lien-quan-den-bao-cao-ket-qua-phat-hanh-co-phieu-de-tra-co-tuc-va-thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-dang-luu-h-0.pdf",
+        "pdf_pages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "signed_date": "2025-06-16",
+        "completion_date": "2025-06-11",
+        "distributed": 24300000,
+        "ordinary_shares_after": 267300000,
+        "treasury_shares": 0,
+        "visual_reviewed": true
+      },
+      "ex_date": "2025-06-10",
+      "ex_date_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2378989/20250604%20-%20VDS%20-%20TB%20ngay%20dkcc%20thq%20tra%20co%20tuc%20nam%202024%20bang%20co%20phieu.pdf#page=1",
+      "raw_price_evidence": {
+        "workflow_run": 47648036015,
+        "artifact_id": 15987460095,
+        "artifact_zip_sha256": "df1baa5a5bf3f6a86b76bac3d37307f7bd45bfe2b4c513aa14e5c5bbbc8625c2",
+        "artifact_sha_verified": true,
+        "price_date": "2025-06-30",
+        "price_unit": "thousand VND",
+        "vndirect": {
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVDS~date%3A2025-06-30&size=10",
+          "sha256": "33ab2eaa7c557b76b0f79b4f95006cd0352d33152f35d881e59aa9bd214b1f1e",
+          "code": "VDS",
+          "date": "2025-06-30",
+          "close": 14.35,
+          "adClose": 13.046,
+          "nmVolume": 1872100,
+          "open": 14.3,
+          "high": 14.55,
+          "low": 14.3
+        },
+        "cafef": {
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VDS&StartDate=06%2F30%2F2025&EndDate=06%2F30%2F2025&PageIndex=1&PageSize=20",
+          "sha256": "7cf03815b81a37044586c408b07f53445b2c223ae5c75bae3f8700cb0e2d0461",
+          "Symbol": "VDS",
+          "Ngay": "30/06/2025",
+          "GiaDongCua": 14.35,
+          "GiaDieuChinh": 13.05,
+          "KhoiLuongKhopLenh": 1872100
+        },
+        "stockbiz": {
+          "url": "https://web.stockbiz.vn/Stocks/VDS/LookupQuote.aspx?Date=30%2F06%2F2025",
+          "sha256": "72a5e7ec4c78bef5556b012c4ff805742ea2df841dc766461efcb9722ea81043",
+          "close_text": "Giá đóng cửa ngày 30/06/2025 14,35 +0,20/+1,41%",
+          "matching_row": "30/06/2025 +0,20 / +1,41% 14,30 14,55 14,30 14,35 14,43 13,05 1.872.100"
+        },
+        "note": "Exact ticker/date matched independently; CafeF DD/MM query ignored date and was rejected. MM/DD query yielded one exact requested row. Use raw close, never infer from adjusted close."
+      }
     },
     {
       "period": "2025-Q3",
@@ -110,40 +183,5 @@
     "https://vsdc.vn/vi/ad/187489",
     "https://vsdc.vn/vi/ad/203041"
   ],
-  "pending": [
-    {
-      "period": "2025-Q2",
-      "group_equity_vnd": "2834203435047",
-      "nci_vnd": "47250464312",
-      "parent_equity_vnd": "2786952970735",
-      "reported_shares": 243000000,
-      "reported_shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/VDS_Baocaotaichinh_Q2_2025_Hopnhat.pdf#page=10",
-      "reported_shares_visual_reviewed": true,
-      "ex_date": "2025-06-10",
-      "ex_date_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2378989/20250604%20-%20VDS%20-%20TB%20ngay%20dkcc%20thq%20tra%20co%20tuc%20nam%202024%20bang%20co%20phieu.pdf#page=1",
-      "distribution_candidate": 24300000,
-      "post_right_shares_candidate": 267300000,
-      "allocation_disclosure": "https://cafef.vn/du-lieu/vds-2223313/vds-da-phat-hanh-24300000-co-phieu-de-tra-co-tuc.chn",
-      "annual_report": "https://static2.vietstock.vn/vietstock/2026/3/20/20260320___vds___bao_cao_thuong_nien_nam_2025.pdf#page=84",
-      "price_adjusted_rejected": 13050,
-      "price_adjusted_source": "https://cophieu68.vn/quote/history.php?cP=4&id=vds",
-      "reason": "Signed allocation visually verified; only raw closing price 30/06/2025 remains missing. Do not backsolve adjusted price.",
-      "allocation_verified": {
-        "url": "https://cafef1.mediacdn.vn/download/160625/vds-cac-tai-lieu-lien-quan-den-bao-cao-ket-qua-phat-hanh-co-phieu-de-tra-co-tuc-va-thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-dang-luu-h-0.pdf",
-        "pdf_pages": [
-          5,
-          7,
-          8,
-          9
-        ],
-        "signed_date": "2025-06-16",
-        "completion_date": "2025-06-11",
-        "distributed": 24300000,
-        "ordinary_shares_after": 267300000,
-        "treasury_shares": 0,
-        "visual_reviewed": true
-      },
-      "latest_search_note": "Stockbiz target date URLs and CafeF date lookup inaccessible; Index.vn default one-year window starts Nov 2025 and does not reach 30 June 2025. No raw close inferred from adjusted price."
-    }
-  ]
+  "pending": []
 }
