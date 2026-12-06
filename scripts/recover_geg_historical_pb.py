@@ -1,9 +1,10 @@
 """Read-only GEG exact-date raw closing prices and original B01/ownership evidence."""
 import concurrent.futures as cf
 from pathlib import Path
-import hashlib, json, re, urllib.request
+import hashlib, json, re, urllib.request, os
 from urllib.parse import urlencode
 import fitz
+MODE=os.environ.get("GEG_RECOVERY_MODE","prices")
 OUT=Path("/tmp/geg-pb-evidence"); OUT.mkdir(exist_ok=True)
 DATES={"2025-Q1":"2025-03-31","2025-Q2":"2025-06-30","2025-Q3":"2025-09-30","2025-Q4":"2025-12-31","2026-Q1":"2026-03-31","2026-Q2":"2026-06-30","2026-Q3":"2026-09-30"}
 PDFS={"2025-Q1":["https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/GEG_Baocaotaichinh_Q1_2025_Hopnhat.pdf","https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/GEG_Baocaotaichinh_Q1_2025_Hopnhat.pdf"],"2025-Q2":["https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/GEG_Baocaotaichinh_Q2_2025_Hopnhat.pdf","https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/GEG_Baocaotaichinh_Q2_2025_Hopnhat.pdf"],"2025-Q3":["https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/GEG_Baocaotaichinh_Q3_2025_Hopnhat.pdf","https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/GEG_Baocaotaichinh_Q3_2025_Hopnhat.pdf"],"2025-Q4":["https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/GEG_Baocaotaichinh_Q4_2025_Hopnhat.pdf","https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/GEG_Baocaotaichinh_Q4_2025_Hopnhat.pdf"],"2026-Q1":["https://static2.vietstock.vn/vietstock/2026/4/29/20260429___geg___bao_cao_tai_chinh_hop_nhat_q1_2026___giai_trinh__song_ngu_.pdf","https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/GEG_Baocaotaichinh_Q1_2026_Hopnhat.pdf"],"2026-Q2":["https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/GEG_Baocaotaichinh_Q2_2026_Hopnhat.pdf","https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/GEG_Baocaotaichinh_Q2_2026_Hopnhat.pdf"],"2026-Q3":["https://staticfile.hsx.vn/Uploads/UploadDocuments/2509731/20261030%20-%20GEG%20-%20BCTC%20hop%20nhat%20Q3.2026%20%2B%20giai%20trinh.pdf","https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/GEG_Baocaotaichinh_Q3_2026_Hopnhat.pdf"]}
@@ -61,11 +62,18 @@ def pdf(item):
             return result
         except Exception as exc:result["attempts"].append({"url":url,"error":str(exc)})
     return result
-with cf.ThreadPoolExecutor(max_workers=5) as pool:
-    pp=list(pool.map(prices,DATES.items()))
-with cf.ThreadPoolExecutor(max_workers=4) as pool:
-    pdfs=list(pool.map(pdf,PDFS.items()))
-(OUT/"manifest.json").write_text(json.dumps({"prices":pp,"pdfs":pdfs},ensure_ascii=False,indent=2))
-for p in pp:print("PRICE",json.dumps(p,ensure_ascii=False))
-for p in pdfs:print("PDF",json.dumps({**p,"selected":[{"page":s["page"],"image":s["image"],"text_excerpt":s["text"][:5500]} for s in p.get("selected",[])]},ensure_ascii=False)[:35000])
-print("Source retrieval only; no financial JSON changed.")
+# Separate price and PDF jobs so an inaccessible PDF cannot discard verified quotes.
+if MODE=="prices":
+    with cf.ThreadPoolExecutor(max_workers=5) as pool:
+        pp=list(pool.map(prices,DATES.items()))
+    (OUT/"prices.json").write_text(json.dumps(pp,ensure_ascii=False,indent=2))
+    for p in pp:print("PRICE",json.dumps(p,ensure_ascii=False),flush=True)
+    assert len(pp)==7 and all(p["exact_match"] for p in pp),"Incomplete exact-date quote corroboration"
+elif MODE=="q3":
+    p=pdf(("2026-Q3",PDFS["2026-Q3"]))
+    (OUT/"q3-pdf.json").write_text(json.dumps(p,ensure_ascii=False,indent=2))
+    print("PDF",json.dumps({**p,"selected":[{"page":s["page"],"image":s["image"],"text_excerpt":s["text"][:5500]} for s in p.get("selected",[])]},ensure_ascii=False)[:35000],flush=True)
+    assert p.get("selected"),"Q3 PDF not retrieved"
+else:
+    raise ValueError("Unexpected mode")
+print("Read-only source retrieval; no financial snapshot changed.",flush=True)
