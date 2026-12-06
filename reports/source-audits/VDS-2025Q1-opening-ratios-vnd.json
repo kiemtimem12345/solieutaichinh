@@ -1,0 +1,47 @@
+{
+  "ticker": "VDS",
+  "period": "2025-Q1",
+  "status": "source_verified",
+  "scope": "consolidated",
+  "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VDS_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+  "pdf_page_numbers": [
+    7,
+    8
+  ],
+  "printed_pages": [
+    2,
+    3
+  ],
+  "visual_reviewed": true,
+  "source_currency": "VND",
+  "opening_vnd": {
+    "assets": "6394987747825",
+    "liabilities": "3587377224142",
+    "equity": "2807610523683",
+    "nci": "48488925445",
+    "parent_equity": "2759121598238"
+  },
+  "closing_vnd": {
+    "assets": "6348196110824",
+    "liabilities": "3502234864743",
+    "equity": "2845961246081",
+    "nci": "48412169777",
+    "parent_equity": "2797549076304"
+  },
+  "net_profit_vnd": "19012342256",
+  "net_profit_attributable_vnd": "19089097924",
+  "checks": {
+    "opening_balance": "0",
+    "closing_balance": "0",
+    "opening_equity_split": "0",
+    "closing_equity_split": "0"
+  },
+  "ratios": {
+    "annualization_factor": 4,
+    "average_assets_million": 6371591.9293245,
+    "average_equity_million": 2826785.884882,
+    "roa": 1.19,
+    "roe": 2.69
+  },
+  "note": "Opening B01 same consolidated original Q1. Consistent with previous six quarters using total group equity and total group PAT for ROE; P/B must instead exclude NCI. Prior exact-VND signed source regression scripts/verify_vds_q1q2_2025_source.py. No 2024 row added."
+}
