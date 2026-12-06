@@ -1,7 +1,7 @@
 {
   "ticker": "GEG",
   "scope": "consolidated",
-  "status": "source_recovery_pending",
+  "status": "partial_b01_visual_verified_price_manifest_missing_retry_split",
   "base_commit": "e6d8e9dbaac37a26eefcc3fcbd590e708f22ae1a",
   "previous_completed": {
     "pr": 279,
@@ -41,7 +41,25 @@
         3
       ],
       "visual_reviewed": true,
-      "note": "Issuer reports treasury after transaction 7704000 and ownership transfer procedures to be completed; distinguish accounting reduction from VSDC cancellation 2026-03-05. Do not subtract buyback cash again if already reflected."
+      "note": "Issuer reports treasury after transaction 7704000 and ownership transfer procedures to be completed; distinguish accounting reduction from VSDC cancellation 2026-03-05. Do not subtract buyback cash again if already reflected.",
+      "accounting_confirmed": {
+        "period": "2025-Q4",
+        "page": 7,
+        "old_capital_vnd": "642000000000",
+        "new_capital_vnd": "564960000000",
+        "reduction_vnd": "77040000000",
+        "cash_paid_vnd": "82864224000",
+        "difference_vnd": "5824224000",
+        "note": "Capital reduction confirmed. Difference between cash paid and nominal reduction is not a second deduction from equity; check note24 rather than reclassifying residual."
+      }
+    },
+    "liquidation_and_special_event_terms": {
+      "source": "https://static2.vietstock.vn/data/HOSE/2022/NGHI%20QUYET%20DHCD/VN/GEG_Nghiquyet_DHCD%20thuong%20nien_2022.pdf#page=17",
+      "visual_pdf_pages": [
+        17,
+        18
+      ],
+      "note": "Amended charter Article 5 clause 5: under specified dissolution/restructuring/default/change-of-control/asset transfer events preferred holders can receive subscription consideration plus contract-defined amounts and overdue dividend interest/other amounts due. Amounts depend on subscription agreement; no exact full priority claim established. Ordinary equity after subtracting code411b only may be shown as explicitly labeled accounting-capital-basis metric, not verified liquidation or fully diluted equity; ordinary P/B remains withheld until basis and dividend obligations verified."
     }
   },
   "periods": [
@@ -51,7 +69,19 @@
       "parent_equity_million_vnd": 4809647.975997,
       "nci_million_vnd": 1567565.680628,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/GEG_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
-      "status": "pending"
+      "status": "b01_capital_verified_preference_entitlement_pending",
+      "b01_visual": {
+        "page": 8,
+        "printed_page": 2,
+        "artifact_id": 15997035001,
+        "group_equity_vnd": "6377213656625",
+        "nci_vnd": "1567565680628",
+        "parent_equity_vnd": "4809647975997",
+        "ordinary_capital_vnd": "3583083710000",
+        "preferred_capital_vnd": "642000000000",
+        "share_premium_vnd": "20700057484",
+        "treasury_line_present": false
+      }
     },
     {
       "period": "2025-Q2",
@@ -75,7 +105,19 @@
       "parent_equity_million_vnd": 4964645.836433,
       "nci_million_vnd": 1533066.029394,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/GEG_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
-      "status": "pending"
+      "status": "b01_capital_verified_preference_entitlement_pending",
+      "b01_visual": {
+        "page": 7,
+        "printed_page": 2,
+        "artifact_id": 15997035001,
+        "group_equity_vnd": "6497711865827",
+        "nci_vnd": "1533066029394",
+        "parent_equity_vnd": "4964645836433",
+        "ordinary_capital_vnd": "3583083710000",
+        "preferred_capital_vnd": "564960000000",
+        "share_premium_vnd": "14462886313",
+        "treasury_line_present": false
+      }
     },
     {
       "period": "2026-Q1",
@@ -102,5 +144,29 @@
       "status": "pending"
     }
   ],
-  "note": "Preserve GEG H1 2026 cash-vintage exception; never reprocess completed ROA/ROE. Separate Q3 unchanged."
+  "note": "Preserve GEG H1 2026 cash-vintage exception; never reprocess completed ROA/ROE. Separate Q3 unchanged.",
+  "partial_recovery": {
+    "run": 47669606058,
+    "conclusion": "cancelled",
+    "artifact_id": 15997035001,
+    "sha256": "7f40cc63dcad7979a591d1269d122e26b279b5e9aaaf78418f96cefd20b77081",
+    "local_sha256_verified": true,
+    "images": 60,
+    "periods_available": [
+      "2025-Q1",
+      "2025-Q2",
+      "2025-Q3",
+      "2025-Q4",
+      "2026-Q1",
+      "2026-Q2"
+    ],
+    "missing": [
+      "2026-Q3",
+      "manifest.json",
+      "raw_price_evidence"
+    ],
+    "second_run": 47669729352,
+    "second_conclusion": "cancelled",
+    "note": "Artifact from interrupted run is incomplete; never interpret successful upload as successful source retrieval. Reuse existing images; independently recover prices and remaining Q3 PDF."
+  }
 }
