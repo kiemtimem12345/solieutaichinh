@@ -66,13 +66,30 @@ for period,r in (("2025-Q1",q),("2025-Q2",h)):
     assert r["unit"]=="triệu VND"
     assert r["source_validation"]["manually_visual_reviewed"] is True
     if period == "2025-Q1":
-        assert r["roa"] is None and r["roe"] is None
+        # Q1 opening B01 has since been verified; retain original statement fixtures.
+        m=r["source_validation"]["derived_ratio_basis"]
+        a=json.loads((p.parents[1]/m["opening_audit"]).read_text())
+        assert a["status"]=="source_verified" and a["scope"]=="consolidated" and a["visual_reviewed"] is True
+        o=a["opening_vnd"]
+        assert int(o["assets"])==int(o["liabilities"])+int(o["equity"])
+        assert int(o["equity"])==int(o["parent_equity"])+int(o["nci"])
+        assert int(o["assets"])==6394987747825 and int(o["equity"])==2807610523683
+        assert m["opening_assets_vnd"]==o["assets"] and m["opening_equity_vnd"]==o["equity"]
+        assert m["annualization_factor"]==4
+        avg_assets=(Decimal(o["assets"])+v(r,"total_assets"))/2
+        avg_equity=(Decimal(o["equity"])+v(r,"equity"))/2
+        assert Decimal(str(r["roa"]))==(Decimal(v(r,"net_profit"))*400/avg_assets).quantize(Decimal(".01"))==Decimal("1.19")
+        assert Decimal(str(r["roe"]))==(Decimal(v(r,"net_profit"))*400/avg_equity).quantize(Decimal(".01"))==Decimal("2.69")
     else:
         assert abs(r["roa"] - (-0.68)) < 1e-9 and abs(r["roe"] - (-1.58)) < 1e-9
     assert r["selling_expense"] is None
     assert r["cashflow_period_basis"]=="year_to_date"
     assert len(r["financial_line_items_extracted_fields"])==120
-    assert set(r["financial_line_items_extracted_fields"])==set(r["financial_line_items_manually_verified_fields"])
+    # Preserve exact original extraction coverage; derived ratios are separately sourced.
+    extracted=set(r["financial_line_items_extracted_fields"])
+    verified=set(r["financial_line_items_manually_verified_fields"])
+    assert verified==extracted | ({"roa","roe"} if period=="2025-Q1" else set())
+    assert not {"roa","roe"}.intersection(r.get("financial_line_items_rejected_fields",[]))
 
 def identities(r):
     return {
