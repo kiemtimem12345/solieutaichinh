@@ -52,3 +52,28 @@ for i,q in enumerate(rows):
         assert D(q[k])==(D(c["net_profit"])*400/d).quantize(D(".01"),rounding=ROUND_HALF_UP)==D(v)
 assert sum(q["period"] in expected for q in rows)==5
 print("PASS VCK Q1 opening and five additional quarterly ratio pairs from exact signed-source ledgers")
+
+# Verify all listed-quarter P/B on original accounting share basis.
+pb_audit=json.loads(Path("reports/source-audits/VCK-listed-quarter-pb-2025Q4-2026Q3.json").read_text(),parse_float=D)
+assert pb_audit["status"]=="source_verified"
+assert pb_audit["prelisting_periods"]==["2025-Q1","2025-Q2","2025-Q3"]
+assert pb_audit["corporate_action"]["prior_shares"]+pb_audit["corporate_action"]["distributed_shares"]==pb_audit["corporate_action"]["after_shares"]==2434919704
+expected_pb={"2025-Q4":(50100,1521825700,"2.64"),"2026-Q1":(33750,2434919704,"2.73"),"2026-Q2":(33100,2434919704,"2.58"),"2026-Q3":(27950,2434919704,"2.12")}
+for q in rows:
+    if q["period"] not in expected_pb:
+        assert q.get("pb") is None and q.get("price") is None and q.get("shares_outstanding") is None
+        continue
+    price,shares,pb=expected_pb[q["period"]]
+    evidence=next(x for x in pb_audit["periods"] if x["period"]==q["period"])
+    m=q["source_validation"]["pb_basis"]
+    assert evidence["shares_visual_reviewed"] is True and D(evidence["equity_vnd"])==q["equity"]*1000000
+    assert m["audit"]=="reports/source-audits/VCK-listed-quarter-pb-2025Q4-2026Q3.json" and m["ordinary_shares_outstanding"]==shares
+    assert m["price_source"]==evidence["price_source"] and m["shares_source"]==evidence["shares_source"]
+    assert (q["price"],q["shares_outstanding"],q["pb"])==(price,shares,D(pb))
+    assert {"pb","price","market_cap"}.issubset(q["financial_line_items_manually_verified_fields"])
+    assert not {"pb","price","market_cap"}.intersection(q.get("financial_line_items_rejected_fields",[]))
+    bv=q["equity"]*1000000/shares
+    assert abs(q["bvps"]-bv)<D("0.000001")
+    assert q["pb"]==(D(price)/bv).quantize(D(".01"),rounding=ROUND_HALF_UP)
+    assert q["market_cap"]==D(price*shares)/1000000
+print("PASS VCK four listed-quarter P/B and three pre-listing blanks")

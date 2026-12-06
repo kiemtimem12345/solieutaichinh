@@ -1503,6 +1503,11 @@
     {
       "symbol": "VCK",
       "period": "2025-Q4",
+      "price": 50100,
+      "shares_outstanding": 1521825700,
+      "bvps": 18947.70817411416,
+      "pb": 2.64,
+      "market_cap": 76243467.57,
       "total_assets": 48402380.273658,
       "total_liabilities": 19567271.018191,
       "equity": 28835109.255467,
@@ -1519,6 +1524,19 @@
       "quarter_profit_basis": "Issuer Q4 standalone B02 current-quarter exact VND (do not derive revenue from audited FY whose revenue/expense presentation differs)",
       "verification_status": "issuer_signed_VCK_Q4_2025_B01_B02_B03_original_EY_FY_bridge",
       "source_validation": {
+        "pb_basis": {
+          "scope": "issuer_standalone",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-12-31",
+          "price_unadjusted_vnd": 50100,
+          "price_source": "https://index.vn/chung-khoan/VCK/du-lieu-lich-su",
+          "ordinary_shares_outstanding": 1521825700,
+          "shares_source": "https://static2.vietstock.vn/vietstock/2026/4/14/4_vck125005_2026_4_14_eb96212_vi_baocaotaichinh_q1_2026__signed.pdf#page=8",
+          "parent_equity_million_vnd": 28835109.255467,
+          "audit": "reports/source-audits/VCK-listed-quarter-pb-2025Q4-2026Q3.json",
+          "method": "Historical unadjusted close times issuer reported ordinary shares outstanding divided by same-quarter issuer equity; use accounting shares, not exchange-listed/free-float count; no retroactive split adjustment of historical price.",
+          "disclosure_note": "Comparative B01 code006 as of 31 Dec 2025; independently agrees with Q2 and Q3 B01 images. 39,510,000 additional shares registered at VSDC 30 Jan 2026; denominator uses BCTC issued and outstanding, not listed/free-float shares."
+        },
         "reviewed_at": "2026-10-23T08:42:03+00:00",
         "single_source_policy": "Chỉ danh mục VietstockFinance và tệp do danh mục đó liên kết.",
         "source_catalog_url": "https://finance.vietstock.vn/VCK/tai-tai-lieu.htm?doctype=1",
@@ -1956,7 +1974,10 @@
         "broker_financial_expense",
         "income_tax_current",
         "roa",
-        "roe"
+        "roe",
+        "pb",
+        "price",
+        "market_cap"
       ],
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
       "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
@@ -1964,6 +1985,11 @@
     {
       "symbol": "VCK",
       "period": "2026-Q1",
+      "price": 33750,
+      "shares_outstanding": 2434919704,
+      "bvps": 12360.708874770764,
+      "pb": 2.73,
+      "market_cap": 82178540.01,
       "total_assets": 53217094.278047,
       "total_liabilities": 23119760.68346,
       "equity": 30097333.594587,
@@ -1980,6 +2006,19 @@
       "quarter_profit_basis": "Cột quý 1 năm nay từ báo cáo doanh nghiệp ký gốc, đồng thời 3M lũy kế, không dùng năm trước",
       "verification_status": "issuer_signed_VCK_Q1_2026_original_B01_B02_B03_no_subs",
       "source_validation": {
+        "pb_basis": {
+          "scope": "issuer_standalone",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-03-31",
+          "price_unadjusted_vnd": 33750,
+          "price_source": "https://index.vn/chung-khoan/VCK/du-lieu-lich-su",
+          "ordinary_shares_outstanding": 2434919704,
+          "shares_source": "https://static2.vietstock.vn/vietstock/2026/4/14/4_vck125005_2026_4_14_eb96212_vi_baocaotaichinh_q1_2026__signed.pdf#page=8",
+          "parent_equity_million_vnd": 30097333.594587,
+          "audit": "reports/source-audits/VCK-listed-quarter-pb-2025Q4-2026Q3.json",
+          "method": "Historical unadjusted close times issuer reported ordinary shares outstanding divided by same-quarter issuer equity; use accounting shares, not exchange-listed/free-float count; no retroactive split adjustment of historical price.",
+          "disclosure_note": "B01 code006 and note25.1 confirm new issued outstanding count; allocation completed 11 Mar, registration updated 7 May. Both price and accounting denominator are post-right."
+        },
         "reviewed_at": "2026-10-23T08:42:03+00:00",
         "single_source_policy": "Chỉ danh mục VietstockFinance và tệp do danh mục đó liên kết.",
         "source_catalog_url": "https://finance.vietstock.vn/VCK/tai-tai-lieu.htm?doctype=1",
@@ -2397,7 +2436,10 @@
         "cash_ending_ytd",
         "net_profit_attributable",
         "roa",
-        "roe"
+        "roe",
+        "pb",
+        "price",
+        "market_cap"
       ],
       "financial_line_items_rejected_fields": [],
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
@@ -2406,6 +2448,11 @@
     {
       "symbol": "VCK",
       "period": "2026-Q2",
+      "price": 33100,
+      "shares_outstanding": 2434919704,
+      "bvps": 12816.139464886846,
+      "pb": 2.58,
+      "market_cap": 80595842.2024,
       "total_assets": 47889303.86939,
       "total_liabilities": 16683033.357125,
       "equity": 31206270.512265,
@@ -2423,6 +2470,19 @@
       "quarter_profit_basis": "Issuer B02 Q2/2026 standalone current-quarter column, not H1 cash basis; 6M reconciliation preserves signed Q1 administrative-expense delta below 0.01%",
       "verification_status": "issuer_signed_VCK_Q2_2026_B01_B02_reviewed_H1_B03_Q1_cash_bridge",
       "source_validation": {
+        "pb_basis": {
+          "scope": "issuer_standalone",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-06-30",
+          "price_unadjusted_vnd": 33100,
+          "price_source": "https://index.vn/chung-khoan/VCK/du-lieu-lich-su",
+          "ordinary_shares_outstanding": 2434919704,
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/VCK_Baocaotaichinh_Q2_2026.pdf#page=8",
+          "parent_equity_million_vnd": 31206270.512265,
+          "audit": "reports/source-audits/VCK-listed-quarter-pb-2025Q4-2026Q3.json",
+          "method": "Historical unadjusted close times issuer reported ordinary shares outstanding divided by same-quarter issuer equity; use accounting shares, not exchange-listed/free-float count; no retroactive split adjustment of historical price.",
+          "disclosure_note": "Original signed B01 code006 image confirms reported outstanding shares."
+        },
         "reviewed_at": "2026-10-23T08:42:03+00:00",
         "single_source_policy": "Chỉ danh mục VietstockFinance và tệp do danh mục đó liên kết.",
         "source_catalog_url": "https://finance.vietstock.vn/VCK/tai-tai-lieu.htm?doctype=1",
@@ -2870,7 +2930,10 @@
         "income_tax_current",
         "net_profit_attributable",
         "roa",
-        "roe"
+        "roe",
+        "pb",
+        "price",
+        "market_cap"
       ],
       "financial_line_items_rejected_fields": [],
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
@@ -2879,6 +2942,11 @@
     {
       "symbol": "VCK",
       "period": "2026-Q3",
+      "price": 27950,
+      "shares_outstanding": 2434919704,
+      "bvps": 13172.670968483402,
+      "pb": 2.12,
+      "market_cap": 68056005.7268,
       "total_assets": 48808808.409666,
       "total_liabilities": 16734412.314197,
       "equity": 32074396.095469,
@@ -2897,6 +2965,19 @@
       "quarter_profit_basis": "B02 Q3 direct signed issuer income, independently cross-checked with nine-month minus signed/reviewed H1 earnings; same entity/perimeter",
       "verification_status": "issuer_signed_VCK_Q3_2026_HOSE_B01_B02_B03_reviewed_H1_cash_verified",
       "source_validation": {
+        "pb_basis": {
+          "scope": "issuer_standalone",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 27950,
+          "price_source": "https://web.stockbiz.vn/Stocks/VCK/LookupQuote.aspx?Date=30%2F09%2F2026",
+          "ordinary_shares_outstanding": 2434919704,
+          "shares_source": "https://images.vps.com.vn/2026/files/2-vps---bao-cao-tai-chinh-quy-32026-757e.pdf#page=8",
+          "parent_equity_million_vnd": 32074396.095469,
+          "audit": "reports/source-audits/VCK-listed-quarter-pb-2025Q4-2026Q3.json",
+          "method": "Historical unadjusted close times issuer reported ordinary shares outstanding divided by same-quarter issuer equity; use accounting shares, not exchange-listed/free-float count; no retroactive split adjustment of historical price.",
+          "disclosure_note": "Issuer PDF B01 code006 image confirms reported outstanding shares."
+        },
         "reviewed_at": "2026-10-23T08:42:03+00:00",
         "single_source_policy": "Chỉ danh mục VietstockFinance và tệp do danh mục đó liên kết.",
         "source_catalog_url": "https://finance.vietstock.vn/VCK/tai-tai-lieu.htm?doctype=1",
@@ -3362,7 +3443,10 @@
         "income_tax_current",
         "net_profit_attributable",
         "roa",
-        "roe"
+        "roe",
+        "pb",
+        "price",
+        "market_cap"
       ],
       "financial_line_items_rejected_fields": [],
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
