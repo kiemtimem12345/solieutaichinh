@@ -1,7 +1,7 @@
 {
   "ticker": "VDS",
   "scope": "consolidated",
-  "status": "partial_source_verified_four_periods_pending",
+  "status": "partial_source_verified_three_periods_pending",
   "method": "Raw quarter-end price / book value per ordinary share attributable to owners of parent; exact VND group equity minus NCI. Never use total group equity for P/B.",
   "periods": [
     {
@@ -51,6 +51,24 @@
       "pb": 1.52,
       "market_cap_million_vnd": 4596800,
       "status": "source_verified"
+    },
+    {
+      "period": "2026-Q3",
+      "date": "2026-09-30",
+      "price": 9880,
+      "shares": 272000000,
+      "price_source": "https://www.iwinstock.com/stock/VDS/history/",
+      "shares_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2510196/20261030%20-%20VDS%20-%20BCTC%20HN%20Quy%203%20nam%202026%20va%20Giai%20trinh%20CLLN.pdf",
+      "shares_evidence": "HOSE signed consolidated source text code006 and note21.1 both confirm 272000000 ordinary outstanding. Note21.3 confirms equity and NCI. Direct page image unavailable; independent VSDC 10 September table p27 visual confirms 272000000 registered; November dividend occurred after quarter end.",
+      "share_source_visual_reviewed": false,
+      "independent_visual_source": "https://static2.vietstock.vn/vietstock/2026/9/10/vsdc_fol_10_09_2026_2.pdf#page=27",
+      "group_equity_vnd": "2812266263963",
+      "nci_vnd": "48269314959",
+      "parent_equity_vnd": "2763996949004",
+      "status": "source_verified",
+      "bvps_vnd": 10161.753488985294,
+      "pb": 0.97,
+      "market_cap_million_vnd": 2687360
     }
   ],
   "registration_sources": [
@@ -75,7 +93,22 @@
       "annual_report": "https://static2.vietstock.vn/vietstock/2026/3/20/20260320___vds___bao_cao_thuong_nien_nam_2025.pdf#page=84",
       "price_adjusted_rejected": 13050,
       "price_adjusted_source": "https://cophieu68.vn/quote/history.php?cP=4&id=vds",
-      "reason": "Need issuer signed allocation completion date and raw close, not reverse-round an adjusted price. If verified use separate valuation denominator and generic post-right tooltip; retain reported shares and actual parent equity."
+      "reason": "Signed allocation visually verified; only raw closing price 30/06/2025 remains missing. Do not backsolve adjusted price.",
+      "allocation_verified": {
+        "url": "https://cafef1.mediacdn.vn/download/160625/vds-cac-tai-lieu-lien-quan-den-bao-cao-ket-qua-phat-hanh-co-phieu-de-tra-co-tuc-va-thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-dang-luu-h-0.pdf",
+        "pdf_pages": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "signed_date": "2025-06-16",
+        "completion_date": "2025-06-11",
+        "distributed": 24300000,
+        "ordinary_shares_after": 267300000,
+        "treasury_shares": 0,
+        "visual_reviewed": true
+      }
     },
     {
       "period": "2026-Q1",
@@ -96,16 +129,6 @@
       "price_source": "https://cafef.vn/du-lieu/tracuulichsu2/1/hose/30/06/2026.chn",
       "share_count_candidate": 272000000,
       "reason": "Price source search result confirms 13.80; recover original code006 image or explicit comparative and independently verify price table."
-    },
-    {
-      "period": "2026-Q3",
-      "group_equity_vnd": "2812266263963",
-      "nci_vnd": "48269314959",
-      "parent_equity_vnd": "2763996949004",
-      "price": 9880,
-      "price_source": "https://www.iwinstock.com/stock/VDS/history/",
-      "share_count_candidate": 272000000,
-      "reason": "Actual close 9880 vs adjusted 8982, confirmed. Issuer Q3 PDF inaccessible in current session; recover code006 before publish. VSDC November increase must not enter Q3."
     }
   ]
 }
