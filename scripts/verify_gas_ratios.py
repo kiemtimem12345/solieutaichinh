@@ -54,3 +54,35 @@ for q in all_rows:
         assert q["period"]=="2026-Q3" and q["source_validation"]["derived_ratio_basis"]["scope"]=="parent"
         assert q["roa"]==D("18.33") and q["roe"]==D("25.67")
 print("PASS GAS seven consolidated as-filed quarterly ratio pairs; parent scope separately verified; consolidated as-filed unchanged")
+
+# Exact parent-equity P/B (as-filed), no mixing the separate Q3 row.
+audit=json.loads(Path("reports/source-audits/GAS-2025Q1-2026Q3-pb-parent-equity.json").read_text(),parse_float=D)
+assert audit["status"]=="source_verified_all_seven_periods"
+alloc=audit["allocation"]
+assert alloc["visual_reviewed"] and alloc["before"]+alloc["distributed"]==alloc["after"]
+assert alloc["before"]==2342672919 and alloc["after"]==2412949756 and alloc["treasury_shares"]==0
+assert alloc["completion_date"]=="2025-08-29" and alloc["registration_date"]=="2025-09-26"
+for q in rows:
+    ev=next(x for x in audit["periods"] if x["period"]==q["period"])
+    m=q["source_validation"]["pb_basis"]
+    assert m["scope"]=="consolidated" and ev["source_pdf_visual_reviewed"]
+    assert D(ev["group_equity_vnd"])==q["equity"]*1000000
+    assert D(ev["nci_vnd"])==q["non_control_interest_equity"]*1000000
+    eq=q["equity"]-q["non_control_interest_equity"]
+    assert eq==q["parent_equity"]==m["parent_equity_million_vnd"]==D(ev["parent_equity_vnd"])/1000000
+    shares=alloc["before"] if q["period"] in ("2025-Q1","2025-Q2") else alloc["after"]
+    assert shares==q["shares_outstanding"]==ev["shares"]==m["ordinary_shares_outstanding"]
+    assert D(ev["ordinary_capital_vnd"])==shares*ev["par_vnd"] and ev["treasury_shares"]==0 and ev["preferred_share_capital_vnd"]=="0"
+    p=ev["price_evidence"]
+    assert p["exact_match"] and p["date"]==ev["date"]
+    a,b=p["sources"]["vndirect"],p["sources"]["cafef"]
+    assert a["row"]["code"]==b["row"]["Symbol"]=="GAS"
+    assert a["raw_thousand_vnd"]*1000==b["raw_thousand_vnd"]*1000==q["price"]==ev["price"]
+    assert a["volume"]==b["volume"]
+    assert m["price_source"]==ev["price_source"] and m["shares_source"]==ev["shares_source"]
+    assert abs(q["bvps"]-eq*1000000/shares)<D("0.000001")
+    assert q["market_cap"]==D(q["price"]*shares)/1000000
+    assert q["pb"]==(D(q["price"]*shares)/(eq*1000000)).quantize(D(".01"),rounding=ROUND_HALF_UP)==ev["pb"]
+for q in all_rows:
+    if "hợp nhất" not in q["report_type"]: assert q.get("pb") is None
+print("PASS GAS seven exact historical P/B, signed issuance, NCI excluded, separate scope preserved")
