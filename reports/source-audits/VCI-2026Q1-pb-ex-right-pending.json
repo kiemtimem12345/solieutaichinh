@@ -1,9 +1,9 @@
 {
   "ticker": "VCI",
   "period": "2026-Q1",
-  "status": "pending_source_review",
+  "status": "pending_q1_share_note_visual",
   "production_eligible": false,
-  "reason": "2026-03-26 ex-right price reset before April bonus-share completion; verify period-end outstanding count and comparable economic denominator, disclose legal vs pro forma valuation rather than mixing bases.",
+  "reason": "Signed issuer allocation disclosure visually verified; both Vietnamese and English Q1 notes confirm reported shares and later capital registration. Q1 note screenshot still unavailable; retain existing fail-closed production gate.",
   "candidate": {
     "price_date": "31/03/2026",
     "price_unadjusted_vnd": 26700,
@@ -19,5 +19,68 @@
     "listing_notice": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2455502/20260421%20-%20VCI%20-%20TB%20NY%20%26%20GD%20CP%20NYBS%20CP%20Phat%20Hanh%20Tu%20Nguon%20VCSH.pdf",
     "status": "pro_forma_only_not_canonical_until_signed_q1_share_note_verified"
   },
-  "next_evidence_step": "Verify signed Q1 share note and effective economic denominator before publishing canonical P/B."
+  "next_evidence_step": "Review Q1 note images from revised worker. If verified, publish explicitly labeled ex-right P/B with separate valuation denominator and preserve statutory reported shares; update formula tooltip and tests; CI before merge.",
+  "source_evidence": {
+    "allocation": {
+      "url": "https://static2.vietstock.vn/vietstock/2026/4/3/m88_20260403_20260402___vci___cbtt_bao_cao_ket_qua_dot_phat_hanh_cp_de_tang_von_tu_vcsh1775177184389a15slntt.pdf#page=6",
+      "page": 6,
+      "visual_reviewed": true,
+      "signed_date": "2026-04-01",
+      "document_number": "159/2026/CV-IB.VIETCAP",
+      "allocation_date": "2026-03-27",
+      "shares_distributed": 297531925,
+      "cancelled_fractional_shares": 3075,
+      "shares_after_issuance": 1147631925,
+      "treasury_shares": 0,
+      "transfer_expected": "April or May 2026"
+    },
+    "q1_note_vi": {
+      "url": "https://static2.vietstock.vn/vietstock/2026/4/20/m88_20260420_20260420___vci___bctc_q11776680194936phe0whkb.pdf#page=44",
+      "notes": [
+        "21",
+        "23.2"
+      ],
+      "reported_shares": 850100000,
+      "text_reviewed": true,
+      "visual_reviewed": false
+    },
+    "q1_note_en": {
+      "url": "https://static2.vietstock.vn/vietstock/2026/4/20/m88_20260420_20260420___vci___financial_statements_q11776681177359wxpmxvev.pdf#page=43",
+      "notes": [
+        "21",
+        "23.2"
+      ],
+      "reported_shares": 850100000,
+      "text_reviewed": true,
+      "visual_reviewed": false
+    },
+    "price": {
+      "url": "https://web.stockbiz.vn/Stocks/vci/LookupQuote.aspx?Date=01%2F04%2F2026",
+      "date": "2026-03-31",
+      "close_vnd": 26700,
+      "adjusted_close_vnd": 26700,
+      "ex_date": "2026-03-26",
+      "previous_trading_day_close_vnd": 35000
+    }
+  },
+  "valuation_basis": {
+    "reported_shares": 850100000,
+    "valuation_shares": 1147631925,
+    "valuation_basis": "post_entitlement_issuer_confirmed_allocation",
+    "equity_vnd": "17319426802265",
+    "price_vnd": 26700,
+    "market_cap_pro_forma_vnd": "30641772397500",
+    "bvps_pro_forma_vnd": 15091.447375224421,
+    "pb_unrounded": 1.769214001556491,
+    "pb_rounded": 1.77,
+    "share_count_identity_residual": 0,
+    "legal_shares_unchanged": true,
+    "not_statutory_market_cap": true
+  },
+  "recovery": {
+    "failed_run": 47606927162,
+    "reason": "Issuer URL HTTP 400 and HOSE download timed out; allocation mirror visual evidence now recovered; revised worker tries Vietnamese and English mirrors",
+    "revised_worker_commit": "c63eaf19437d2b34594c3b27b23c99cb1d5f4445",
+    "revised_worker_run": 47620539875
+  }
 }
