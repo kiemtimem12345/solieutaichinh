@@ -1,0 +1,50 @@
+{
+  "ticker": "GEG",
+  "period": "2025-Q1",
+  "status": "source_verified",
+  "scope": "consolidated",
+  "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/GEG_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+  "pdf_pages": [
+    7,
+    8,
+    9
+  ],
+  "printed_pages": [
+    1,
+    2,
+    3
+  ],
+  "visual_reviewed": true,
+  "signed_date": "2025-04-28",
+  "source_unit": "VND",
+  "opening_vnd": {
+    "assets": "15173556340436",
+    "liabilities": "9409067317958",
+    "equity": "5764489022478",
+    "nci": "1339449437426",
+    "parent_equity": "4425039585052"
+  },
+  "closing_vnd": {
+    "assets": "15707017796798",
+    "liabilities": "9329804140173",
+    "equity": "6377213656625",
+    "nci": "1567565680628",
+    "parent_equity": "4809647975997"
+  },
+  "net_profit_vnd": "612946008547",
+  "net_profit_attributable_vnd": "378240835561",
+  "checks": {
+    "opening_balance": "0",
+    "closing_balance": "0",
+    "opening_equity_split": "0",
+    "closing_equity_split": "0"
+  },
+  "ratios": {
+    "annualization_factor": 4,
+    "average_assets_million_vnd": 15440287.068617,
+    "average_equity_million_vnd": 6070851.3395515,
+    "roa": 15.88,
+    "roe": 40.39
+  },
+  "note": "Use same signed original B01 opening column, total group assets and equity, group PAT, no FY2024 dashboard row. GEG has convertible dividend preference shares: P/B ordinary requires separately verified preferred equity entitlement, not simply total parent equity or total share count."
+}
