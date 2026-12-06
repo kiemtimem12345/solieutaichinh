@@ -1,0 +1,83 @@
+name: VCI Q1 targeted opening balance recovery
+on:
+  pull_request:
+    paths:
+      - .github/workflows/vci-q1-opening-recovery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PDF tools
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Recover targeted pages using parallel ranges and issuer alternatives
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures as cf, hashlib, json, pathlib, subprocess, tempfile, re
+          root=pathlib.Path("evidence")
+          root.mkdir(exist_ok=True)
+          pin="7be015c6a66aee0387047aa80535da1bf8133ad9d9872c43285847b531dfd69f"
+          total=13356823
+          original="https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VCI_Baocaotaichinh_Q1_2025.pdf"
+          issuer="https://www.vietcap.com.vn/api/cms-api/uploads/froala/files/20250418%20-%20VCI%20-%20CBTT%20BCTC%20Q1-2025.pdf"
+          audited="https://www.vietcap.com.vn/api/cms-api/uploads/froala/files/20250327%20-%20VCI%20-%20BCTC%20NAM%202024.pdf"
+          def curl(url,path,seconds,extra=()):
+              subprocess.run(["curl","--fail","--location","--silent","--show-error","--connect-timeout","15","--max-time",str(seconds),"--max-filesize","50000000","--user-agent","Mozilla/5.0",*extra,"-o",str(path),url],check=True,timeout=seconds+10)
+          def ranged(url,p):
+              size=1024*1024
+              ranges=[(i,min(total-1,i+size-1)) for i in range(0,total,size)]
+              def part(ab):
+                  a,b=ab
+                  dest=p.parent/("part-"+str(a))
+                  headers=dest.with_suffix(".headers")
+                  for attempt in range(2):
+                      try:
+                          curl(url,dest,135,("--range",f"{a}-{b}","--dump-header",str(headers)))
+                          hdr=headers.read_text(errors="replace")
+                          assert re.search(r"(?im)^content-range:\s*bytes\s+"+str(a)+"-"+str(b)+"/"+str(total)+r"\s*$",hdr)
+                          assert dest.stat().st_size==b-a+1
+                          return dest
+                      except Exception:
+                          if attempt==1: raise
+              with cf.ThreadPoolExecutor(max_workers=14) as pool:
+                  parts=list(pool.map(part,ranges))
+              with p.open("wb") as out:
+                  for partfile in parts: out.write(partfile.read_bytes())
+              assert p.stat().st_size==total
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==pin
+          def recover(spec):
+              name,url,first,last,method=spec
+              try:
+                  with tempfile.TemporaryDirectory() as tmp:
+                      p=pathlib.Path(tmp)/"source.pdf"
+                      if method=="range": ranged(url,p)
+                      else: curl(url,p,180)
+                      assert p.open("rb").read(5)==b"%PDF-"
+                      digest=hashlib.sha256(p.read_bytes()).hexdigest()
+                      info=subprocess.check_output(["pdfinfo",str(p)],text=True,timeout=20)
+                      pages=int(next(x.split(":")[1] for x in info.splitlines() if x.startswith("Pages:")))
+                      assert pages>=last
+                      if method=="range": assert digest==pin and pages==34
+                      subprocess.run(["pdftoppm","-f",str(first),"-l",str(last),"-r","180","-png",str(p),str(root/name)],check=True,timeout=90)
+                      return dict(name=name,url=url,sha256=digest,bytes=p.stat().st_size,pages=pages,selected_pages=[first,last],matches_prior_q1_hash=digest==pin,visual_review_required=True)
+              except Exception as exc:
+                  return dict(name=name,url=url,error=str(exc)[:500])
+          specs=[("q1-pinned",original,5,8,"range"),("q1-issuer",issuer,4,10,"direct"),("fy2024-audited",audited,9,12,"direct")]
+          with cf.ThreadPoolExecutor(max_workers=3) as pool:
+              result=list(pool.map(recover,specs))
+          (root/"manifest.json").write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          if not any("sha256" in x for x in result): raise SystemExit("No source recovered")
+          print("Source recovery only; separate issuer/audited vintages require visual review before promotion.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vci-q1-opening-targeted
+          path: evidence/
+          retention-days: 3
+          if-no-files-found: warn

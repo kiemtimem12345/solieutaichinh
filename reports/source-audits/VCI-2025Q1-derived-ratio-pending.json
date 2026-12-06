@@ -1,14 +1,14 @@
 {
   "ticker": "VCI",
   "period": "2025-Q1",
-  "status": "pending_visual_source_review",
-  "production_eligible": false,
-  "reason": "Opening balance visually unconfirmed; existing Q1 signed source audit validates closing values only. No changes to previously verified financial statements.",
+  "status": "source_verified",
+  "production_eligible": true,
+  "reason": "Signed original PDF pages 6 and 7 visually inspected; exact opening and closing B01 equations pass. Page 8 confirms 718099480 outstanding ordinary shares.",
   "candidate": {
     "roa": 4.69,
     "roe": 9.24,
     "average_total_assets": 25159874.8708445,
-    "average_equity": 12762214.017723002,
+    "average_equity": 12762214.017723,
     "basis": {
       "scope": "single_company_no_subsidiaries",
       "opening_period": "2024-12-31",
@@ -21,10 +21,17 @@
       "closing_assets_million_vnd": 23727625.262449,
       "closing_equity_million_vnd": 12580122.587585,
       "rounding_decimals": 2,
-      "opening_source": "Vietcap 2024 annual report, audited B01-CTCK, text extraction; visual confirmation pending",
-      "opening_source_status": "text_extracted_visual_pending",
+      "opening_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VCI_Baocaotaichinh_Q1_2025.pdf",
+      "opening_source_status": "verified_original_signed_visual",
       "opening_corroboration_url": "https://www.vietcap.com.vn/api/cms-api/uploads/froala/files/20250814%20-%20VCI%20-%20CBTT%20BCTC%206T%20nam%202025.pdf",
-      "opening_corroboration_status": "reviewed H1 text and issuer Q1 results corroborate; PDF screenshot size limit"
+      "opening_corroboration_status": "audited FY2024 published table agrees; original Q1 signed images visually verified",
+      "opening_source_pdf_pages": [
+        6,
+        7
+      ],
+      "opening_source_sha256": "7be015c6a66aee0387047aa80535da1bf8133ad9d9872c43285847b531dfd69f",
+      "opening_visual_run": 47561215892,
+      "opening_visual_artifact": 15949314090
     }
   },
   "source_attempts": [
@@ -50,7 +57,38 @@
       "provenance": "prior signed-original visual evidence"
     }
   ],
-  "next_evidence_step": "Recover exact signed Q1 B01 pages 5–7 through archived original or newly accessible official mirror, inspect opening assets/equity/liabilities; no identical retry without changed condition.",
+  "next_evidence_step": "None for Q1/2025 opening ratio; CI and deployment required.",
   "prior_visual_ledger": "reports/source-audits/VCI-2025Q1-signed-original-visual-vnd.json",
-  "prior_draft_commit": "f5625186a6e3545b19a5d98653fb33a783dc39b1"
+  "prior_draft_commit": "f5625186a6e3545b19a5d98653fb33a783dc39b1",
+  "visual_evidence": {
+    "workflow_run": 47561215892,
+    "artifact_id": 15949314090,
+    "artifact_sha256": "2b742a6cfafac7c34db3d884c8ec0439d6cadf46dbdbc08e02fc2fc806988284",
+    "source_sha256": "7be015c6a66aee0387047aa80535da1bf8133ad9d9872c43285847b531dfd69f",
+    "pages_pdf": [
+      6,
+      7,
+      8
+    ],
+    "printed_pages": [
+      4,
+      5,
+      6
+    ],
+    "opening_vnd": {
+      "assets": "26592124479240",
+      "liabilities": "13647819031379",
+      "equity": "12944305447861"
+    },
+    "closing_vnd": {
+      "assets": "23727625262449",
+      "liabilities": "11147502674864",
+      "equity": "12580122587585"
+    },
+    "checks": {
+      "opening_balance_vnd": 0,
+      "closing_balance_vnd": 0
+    },
+    "shares": 718099480
+  }
 }
