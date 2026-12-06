@@ -1642,7 +1642,9 @@
           return { value: Number(item.pb), formula: 'P/B theo BCTC cuối kỳ: giá đóng cửa sau ngày không hưởng quyền, đợt chào bán thu tiền chưa kết thúc; dùng số CP và VCSH đã ghi nhận, không cộng vốn hoặc cổ phiếu phát hành sau kỳ. Không phải P/B quy đổi sau hoàn tất chào bán.' };
         }
         if (item.source_validation.pb_basis.basis_type === 'post_entitlement_issuer_confirmed_allocation') {
-          return { value: Number(item.pb), formula: 'P/B sau quyền (quy đổi): BCTC ghi 850.100.000 CP; số định giá sau phân phối 1.147.631.925 CP. Giá đóng cửa sau quyền / BVPS quy đổi; không phải vốn hóa theo số CP đăng ký tại cuối quý.' };
+          const pbBasis = item.source_validation.pb_basis;
+          const formatShares = value => Number.isSafeInteger(Number(value)) && Number(value) > 0 ? Number(value).toLocaleString('vi-VN') : 'chưa xác minh';
+          return { value: Number(item.pb), formula: 'P/B sau quyền (quy đổi): BCTC ghi ' + formatShares(pbBasis.reported_ordinary_shares_outstanding) + ' CP; số định giá sau phân phối ' + formatShares(pbBasis.valuation_shares_outstanding) + ' CP. Giá đóng cửa sau quyền / BVPS quy đổi; không phải vốn hóa theo số CP đăng ký tại cuối quý.' };
         }
         return { value: Number(item.pb), formula: 'P/B cuối kỳ = giá đóng cửa chưa điều chỉnh / BVPS thuộc cổ đông công ty mẹ; số cổ phiếu lưu hành cùng kỳ.' };
       }

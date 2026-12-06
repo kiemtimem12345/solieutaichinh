@@ -45,22 +45,42 @@ for i,q in enumerate(rows[1:],1):
         assert q[k]==(q["net_profit"]*400/d).quantize(D(".01"),rounding=ROUND_HALF_UP)==D(v)
 print("PASS VDS seven consolidated quarterly ROA/ROE pairs including negative earnings")
 
-# Consolidated valuation excludes NCI and never fills unverified periods.
+# Consolidated valuation excludes NCI and separates the post-right denominator.
 audit=json.loads(Path("reports/source-audits/VDS-2025Q1-2026Q3-pb-parent-equity.json").read_text(),parse_float=D)
 verified={x["period"]:x for x in audit["periods"]}
-assert set(verified)=={"2025-Q1","2025-Q3","2025-Q4","2026-Q1","2026-Q2","2026-Q3"}
-assert {x["period"] for x in audit["pending"]}=={"2025-Q2"}
+assert set(verified)=={q["period"] for q in rows}
+assert audit["pending"]==[] and audit["status"]=="source_verified_all_seven_periods"
 for q in rows:
-    if q["period"] not in verified:
-        assert q.get("pb") is None and q.get("price") is None
-        continue
     ev=verified[q["period"]]; m=q["source_validation"]["pb_basis"]
     equity=q["equity"]-q["non_control_interest_equity"]
     assert D(ev["parent_equity_vnd"])==equity*1000000 and m["parent_equity_million_vnd"]==equity
     assert m["scope"]=="consolidated" and m["audit"]=="reports/source-audits/VDS-2025Q1-2026Q3-pb-parent-equity.json"
-    assert q["price"]==ev["price"] and q["shares_outstanding"]==ev["shares"]
+    assert q["price"]==ev["price"]
     assert m["price_source"]==ev["price_source"] and m["shares_source"]==ev["shares_source"]
-    assert abs(q["bvps"]-equity*1000000/q["shares_outstanding"])<D("0.000001")
-    assert q["pb"]==(D(q["price"]*q["shares_outstanding"])/(equity*1000000)).quantize(D(".01"),rounding=ROUND_HALF_UP)==ev["pb"]
-    assert q["market_cap"]==D(q["price"]*q["shares_outstanding"])/1000000
-print("PASS VDS six source-backed P/B periods with parent equity; one pending remains blank")
+    if q["period"]=="2025-Q2":
+        assert m["basis_type"]=="post_entitlement_issuer_confirmed_allocation"
+        assert q["shares_outstanding"]==m["reported_ordinary_shares_outstanding"]==ev["reported_shares"]==243000000
+        shares=q["valuation_shares_outstanding"]
+        assert shares==m["valuation_shares_outstanding"]==ev["valuation_shares"]==267300000
+        alloc=ev["allocation_verified"]
+        assert alloc["visual_reviewed"] and alloc["completion_date"]=="2025-06-11" and alloc["treasury_shares"]==0
+        assert shares==q["shares_outstanding"]+alloc["distributed"]==alloc["ordinary_shares_after"]
+        assert ev["ex_date"]=="2025-06-10" and q["price"]==14350
+        raw=ev["raw_price_evidence"]
+        assert raw["artifact_sha_verified"] and raw["price_date"]=="2025-06-30"
+        assert raw["vndirect"]["code"]==raw["cafef"]["Symbol"]=="VDS"
+        assert raw["vndirect"]["date"]=="2025-06-30" and raw["cafef"]["Ngay"]=="30/06/2025"
+        assert raw["vndirect"]["close"]*1000==raw["cafef"]["GiaDongCua"]*1000==q["price"]
+        assert raw["vndirect"]["adClose"]!=raw["vndirect"]["close"]
+        assert raw["vndirect"]["nmVolume"]==raw["cafef"]["KhoiLuongKhopLenh"]==1872100
+        assert "14,35" in raw["stockbiz"]["close_text"]
+        assert q.get("market_cap") is None and q.get("bvps") is None
+        bvps,cap=q["bvps_post_right_vnd"],q["market_cap_post_right_million_vnd"]
+    else:
+        shares=q["shares_outstanding"]
+        assert shares==ev["shares"]
+        bvps,cap=q["bvps"],q["market_cap"]
+    assert abs(bvps-equity*1000000/shares)<D("0.000001")
+    assert q["pb"]==(D(q["price"]*shares)/(equity*1000000)).quantize(D(".01"),rounding=ROUND_HALF_UP)==ev["pb"]
+    assert cap==D(q["price"]*shares)/1000000
+print("PASS VDS all seven source-backed P/B periods, exact parent equity and separate post-right basis")

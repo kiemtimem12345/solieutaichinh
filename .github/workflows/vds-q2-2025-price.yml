@@ -1,0 +1,24 @@
+name: VDS Q2 2025 exact raw close recovery
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/vds-q2-2025-price.yml'
+      - 'scripts/recover_vds_q2_2025_price.py'
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/recover_vds_q2_2025_price.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vds-q2-2025-price-evidence
+          path: /tmp/vds-price-evidence/
+          retention-days: 3

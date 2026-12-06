@@ -37,3 +37,7 @@
 - VCK #267/#268: 7/7 ROA/ROE, 4/4 P/B sau niêm yết; sửa danh sách cho phép hiển thị, giữ trống 3 kỳ trước niêm yết; production 47637337113 PASS.
 - VIX #269/#270: 7/7 ROA/ROE/P/B, chú thích chào bán thu tiền; 24/24 CI, merge 7ecbd7e544a5aac69c3c9d13b1bb644ca68e160b, production 47642297664 PASS. Q3/2025 có đối chiếu số CP bằng văn bản và nguồn độc lập, chưa có ảnh trực tiếp mới; không tuyên bố đã đọc lại.
 - Điểm tiếp tục: VDS Q1/2025 ROA/ROE và P/B 7 kỳ; không tái xử lý BCTC đã đạt.
+
+## Bổ sung quy tắc xác minh giá theo ngày — VDS Q2/2025
+- Khi giao diện lịch sử giá không truy xuất được kỳ cũ, dùng API công khai của nguồn đã được phép đối chiếu; truy vấn đúng mã và ngày, giới hạn dung lượng/thời gian, chỉ đọc, lưu SHA256 và dòng dữ liệu cần thiết. Bắt buộc kiểm tra ngày/mã trong phản hồi, không tin ngày ở URL (CafeF có thể bỏ qua định dạng DD/MM, dùng MM/DD và xác minh lại). Phân biệt `close`/`GiaDongCua` với `adClose`/`GiaDieuChinh`, kiểm tra đơn vị nghìn đồng và đối chiếu giá/khối lượng qua nguồn độc lập. Không suy ngược giá đã điều chỉnh. Ví dụ VDS 30/06/2025: ba nguồn khớp 14.350 đồng, 1.872.100 CP; hồ sơ nguồn và artifact tại PR #275.
+- Nhãn sau quyền phải lấy số CP báo cáo và định giá từ metadata từng mã/kỳ, không hardcode số cổ phiếu của một mã. VDS dùng VCSH công ty mẹ (trừ NCI), số BCTC 243 triệu CP và số định giá sau phân phối 267,3 triệu CP; không ghi BVPS/vốn hóa pháp lý bằng số quy đổi. Chỉ công nhận hoàn tất quy trình mới khi CI và production đạt.
