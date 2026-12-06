@@ -4,7 +4,7 @@ from pathlib import Path
 rows = json.loads(Path("data/financials-VCK.json").read_text(), parse_float=D)["items"]
 expected = {"2025-Q3":("12.64","33.72"),"2025-Q4":("9.26","18.97"),"2026-Q1":("9.72","16.77"),"2026-Q2":("8.74","14.41"),"2026-Q3":("7.39","11.30")}
 assert len(rows)==7
-assert rows[0]["period"]=="2025-Q1" and rows[0].get("roa") is None and rows[0].get("roe") is None
+assert rows[0]["period"]=="2025-Q1"
 def fields(q):
     j=json.loads(Path(q["source_validation"]["source_audit_ledger"]).read_text())
     assert j["ticker"]=="VCK" and j["period"]==q["period"]
@@ -12,6 +12,24 @@ def fields(q):
     for k in ("total_assets","equity","net_profit"):
         assert D(f[k])==D(q[k])*1000000
     return f
+q=rows[0]
+m=q["source_validation"]["derived_ratio_basis"]
+j=json.loads(Path(m["opening_audit"]).read_text(),parse_float=D)
+assert j["status"]=="source_verified" and j["visual_reviewed"] is True
+assert j["scope"]=="issuer_standalone_same_entity_opening_and_closing"
+o=j["opening_vnd"]; c=fields(q)
+assert D(o["assets"])==D(o["liabilities"])+D(o["equity"])
+assert o["assets"]=="30367897671475" and o["equity"]=="11362920281297"
+assert m["opening_period"]=="2024-12-31" and m["annualization_factor"]==4
+assert m["opening_assets_vnd"]==o["assets"] and m["opening_equity_vnd"]==o["equity"]
+assert m["closing_assets_vnd"]==c["total_assets"] and m["closing_equity_vnd"]==c["equity"]
+assert m["net_profit_vnd"]==c["net_profit"]
+a=(D(o["assets"])+D(c["total_assets"]))/2
+e=(D(o["equity"])+D(c["equity"]))/2
+assert q["average_total_assets"]==a/1000000 and q["average_equity"]==e/1000000
+assert q["roa"]==(D(c["net_profit"])*400/a).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("8.84")
+assert q["roe"]==(D(c["net_profit"])*400/e).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("25.06")
+assert all(x.get("pb") is None for x in rows[:3])
 for i,q in enumerate(rows):
     if q["period"] not in expected: continue
     p=rows[i-1]
@@ -33,4 +51,4 @@ for i,q in enumerate(rows):
     for k,d,v in (("roa",a,expected[q["period"]][0]),("roe",e,expected[q["period"]][1])):
         assert D(q[k])==(D(c["net_profit"])*400/d).quantize(D(".01"),rounding=ROUND_HALF_UP)==D(v)
 assert sum(q["period"] in expected for q in rows)==5
-print("PASS VCK five additional quarterly ratio pairs from exact signed-source ledgers")
+print("PASS VCK Q1 opening and five additional quarterly ratio pairs from exact signed-source ledgers")
