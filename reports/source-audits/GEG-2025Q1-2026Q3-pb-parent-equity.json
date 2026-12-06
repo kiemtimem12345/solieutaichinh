@@ -27,7 +27,22 @@
     "ordinary_dividend_record_date": "2026-06-11",
     "ordinary_dividend_ratio": "100:5",
     "ordinary_dividend_excludes_preferred": true,
-    "limitations": "Repurchase maximum is not contractual carrying value and not automatically liquidation entitlement. Confirm actual transaction date vs registration cancellation, B01 411a/411b, treasury, preferred dividend/payable and note on profit allocation; review ordinary dividend issuance dates and actual counts."
+    "limitations": "Repurchase maximum is not contractual carrying value and not automatically liquidation entitlement. Confirm actual transaction date vs registration cancellation, B01 411a/411b, treasury, preferred dividend/payable and note on profit allocation; review ordinary dividend issuance dates and actual counts.",
+    "completed_repurchase": {
+      "report_number": "448/2025/CV-GEC",
+      "report_date": "2025-12-16",
+      "paid_date": "2025-12-15",
+      "quantity": 7704000,
+      "price_vnd": 10756,
+      "total_vnd": "82864224000",
+      "source_url": "https://cafef1.mediacdn.vn/download/171225/geg-bao-cao-so-448-2025-va-quyet-dinh-so-171-2025-ngay-16-12-2025-0.pdf",
+      "pdf_pages": [
+        2,
+        3
+      ],
+      "visual_reviewed": true,
+      "note": "Issuer reports treasury after transaction 7704000 and ownership transfer procedures to be completed; distinguish accounting reduction from VSDC cancellation 2026-03-05. Do not subtract buyback cash again if already reflected."
+    }
   },
   "periods": [
     {
