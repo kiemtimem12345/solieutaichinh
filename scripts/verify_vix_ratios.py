@@ -57,3 +57,32 @@ for i,q in enumerate(rows):
         assert D(q[k])==(D(c["net_profit"])*400/d).quantize(D(".01"),rounding=ROUND_HALF_UP)==D(v)
 assert sum(q["period"] in expected for q in rows)==6
 print("PASS VIX seven quarterly ratio pairs from exact signed-source ledgers")
+
+# Historical P/B: actual quarter-end shares, not future capital.
+pb_audit=json.loads(Path("reports/source-audits/VIX-2025Q1-2026Q3-historical-pb.json").read_text(),parse_float=D)
+assert pb_audit["scope"]=="separate"
+assert pb_audit["q3_2025_corroboration"]["source_text_exact_code006_verified"] is True
+assert pb_audit["q3_2025_corroboration"]["source_visual_pending"] is True
+assert pb_audit["rights_2026"]["offering_completed"]=="2026-04-20"
+assert pb_audit["rights_2026"]["issued_shares"]+1531429858==2450287772
+expected_pb={"2025-Q1":(12250,1458513173,"1.09"),"2025-Q2":(12750,1531429858,"1.10"),"2025-Q3":(36100,1531429858,"2.74"),"2025-Q4":(22500,1531429858,"1.61"),"2026-Q1":(16650,1531429858,"1.18"),"2026-Q2":(16900,2450287772,"1.27"),"2026-Q3":(12300,2572788533,"0.96")}
+for q in rows:
+    price,shares,pb=expected_pb[q["period"]]
+    ev=next(x for x in pb_audit["periods"] if x["period"]==q["period"])
+    m=q["source_validation"]["pb_basis"]
+    assert D(ev["equity_vnd"])==q["equity"]*1000000
+    assert ev["shares_visual_reviewed"] or q["period"]=="2025-Q3"
+    assert m["audit"]=="reports/source-audits/VIX-2025Q1-2026Q3-historical-pb.json" and m["ordinary_shares_outstanding"]==shares
+    assert m["price_source"]==ev["price_source"] and m["shares_source"]==ev["shares_source"]
+    assert (q["price"],q["shares_outstanding"],q["pb"])==(price,shares,D(pb))
+    assert {"pb","price","market_cap"}.issubset(q["financial_line_items_manually_verified_fields"])
+    assert not {"pb","price","market_cap"}.intersection(q.get("financial_line_items_rejected_fields",[]))
+    bv=q["equity"]*1000000/shares
+    assert abs(q["bvps"]-bv)<D("0.000001")
+    assert q["pb"]==(D(price)/bv).quantize(D(".01"),rounding=ROUND_HALF_UP)
+    assert q["market_cap"]==D(price*shares)/1000000
+    assert m["basis_type"]==ev["basis_type"]
+    if q["period"]=="2026-Q1":
+        assert m["basis_type"]=="reported_shares_paid_rights_subscription_open"
+        assert q["shares_outstanding"]==1531429858 and q["equity"]==D("21593133.346695")
+print("PASS VIX seven P/B periods and paid-rights actual quarter-end basis")
