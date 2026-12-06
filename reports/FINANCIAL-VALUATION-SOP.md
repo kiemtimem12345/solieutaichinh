@@ -1,0 +1,39 @@
+# SOP chuẩn hóa chỉ số tài chính và định giá — 2026-12-06
+
+Áp dụng bắt buộc cho các mã thuộc dự án, từ Q1/2025 trở đi, lưu tối đa 20 kỳ. Quy trình này bổ sung, không hủy các kiểm soát nguồn và kế toán trước đây. Chỉ đánh dấu hoàn thành sau kiểm thử và xác minh production.
+
+## 1. Checkpoint và phạm vi
+- Đọc main, PR đang mở và nhật ký CI mới nhất; xử lý một mã một lần. Không tải lại kỳ đã đạt nếu không có bằng chứng mâu thuẫn mới. Nếu kỳ có ngoại lệ không thể giải quyết, ghi hàng chờ riêng với điều kiện mở lại, không lặp cùng cách thất bại.
+- Ưu tiên VietstockFinance eDocuments, sau đó WiData, SSC, HOSE/HNX và IR doanh nghiệp khi nguồn chính thiếu hoặc cần đối chiếu. VSDC và lịch sử giá giao dịch là nguồn bổ sung cho cổ phiếu và giá. Không dùng số ước đoán làm dữ liệu chính.
+- B01/B02/B03 (ngân hàng dùng mẫu phù hợp) giữ nguyên phạm vi hợp nhất/riêng lẻ, bản công bố và dấu; đối chiếu nguyên đơn vị VND/triệu VND. Dữ liệu lưu triệu VND, giá/BVPS đồng/cổ phiếu, số cổ phiếu là số nguyên. Không ép khớp bản công bố khác nhau. Chỉ chấp nhận sai lệch <=0,1% nếu có đối chiếu độc lập, ghi rõ sai số và không tự bù vào dòng tiền hoặc lợi nhuận.
+
+## 2. ROA/ROE
+- Dùng LNST quý (toàn doanh nghiệp/hợp nhất tương ứng phạm vi) chia tài sản/VCSH bình quân đầu và cuối quý, nhân 4 và 100. Giữ đúng dấu, làm tròn 2 chữ số. Không dùng YTD thay quý.
+- Q1 dùng cột đầu năm ngay trong B01 gốc cùng phạm vi; xác minh tài sản = nợ + VCSH và số LNST. Không nhập kỳ 2024 vào dashboard chỉ để lấy số đầu kỳ. Không có số đầu kỳ đáng tin cậy thì để trống.
+
+## 3. P/B
+- Giá đóng cửa thực tế chưa điều chỉnh ở phiên cuối kỳ (nếu ngày cuối kỳ nghỉ, lấy phiên trước gần nhất và lưu ngày thật). Không lấy giá điều chỉnh hồi tố theo chia tách hoặc giá hiện tại.
+- Số CP phổ thông lưu hành thực tế theo BCTC cuối kỳ, đối chiếu code006 hoặc thuyết minh vốn, VSDC và báo cáo phát hành. Không dùng CP niêm yết/free float thay CP lưu hành, không dùng vốn điều lệ chia mệnh giá nếu không chứng minh được số CP quỹ.
+- Với BCTC hợp nhất, dùng VCSH thuộc cổ đông công ty mẹ, loại NCI, không lấy tổng VCSH nếu có NCI. Với báo cáo riêng dùng VCSH cùng phạm vi. BVPS = VCSH (VND) / số CP; P/B = giá / BVPS; vốn hóa triệu VND = giá * số CP / 1e6. Giữ số gốc trước làm tròn, P/B 2 chữ số. VCSH không dương, giá/số CP thiếu hoặc chưa niêm yết và không có giá giao dịch xác minh: để null, ghi lý do.
+- Cổ phiếu thưởng/chia tách: nếu giá đã qua ngày không hưởng quyền và số CP thực tế phân phối được xác nhận, nhưng BCTC vẫn ghi số cũ, chỉ công bố P/B quy đổi sau quyền với nhãn riêng. Tách shares_outstanding (theo BCTC) và valuation_shares_outstanding; tách BVPS/vốn hóa quy đổi; không gọi vốn hóa quy đổi là vốn hóa pháp lý. Ví dụ VCI Q1/2026 PR #266.
+- Chào bán thu tiền chưa hoàn tất: không cộng tiền hoặc số CP phát hành sau kỳ vào BCTC trước kỳ. Nếu hiển thị P/B theo số CP và VCSH báo cáo với giá sau quyền, ghi rõ "đang chào bán", không so sánh như chỉ số sau hoàn tất. Không thay bằng P/B pro forma mặc định. Ví dụ VIX Q1/2026 PR #270. Nếu đợt phát hành đã được ghi nhận tại ngày cuối kỳ, dùng CP và VCSH đã ghi nhận; lưu thời điểm đăng ký VSDC riêng.
+- Trước niêm yết: để trống P/B nếu không có giá hợp lệ (VCK Q1–Q3/2025, PR #268). Không điền 0 hoặc dùng giá IPO/giá ngày đầu niêm yết hồi tố.
+- Hồ sơ nguồn từng kỳ: URL, ngày giá, phạm vi, số CP, VCSH nguyên đơn vị, phép tính, nguồn và trang thuyết minh, ngày phát hành/đăng ký, trạng thái kiểm tra ảnh và SHA nếu có. Nếu không truy xuất được ảnh, chỉ dùng văn bản chính thức có chứng cứ độc lập phù hợp; ghi rõ giới hạn, không giả nhận đã đọc ảnh. Nếu nguồn mâu thuẫn, giữ null và xếp hàng chờ.
+
+## 4. Khôi phục nguồn và hiển thị
+- Thử bản IR/Vietstock/HOSE/HNX chính thức thay thế khi URL lỗi. Với PDF lớn, tải theo dải byte có kiểm tra Content-Range, tổng độ dài và SHA256, dựng chỉ trang cần đọc, lưu artifact ngắn hạn. Hash của bản khác không được coi là hash của bản gốc; lưu riêng. Không công khai PDF có quyền hạn chế.
+- Trường mới đã xác minh nhưng bị ẩn bởi trạng thái cũ: thêm đúng trường vào financial_line_items_manually_verified_fields, chỉ khi có hồ sơ nguồn và không có trong danh sách rejected. Không tắt guard phạm vi hoặc tự gỡ các cờ chờ rà soát toàn kỳ. VCK PR #268 là lỗi tái phát đã sửa.
+- Giao diện bảng/biểu đồ/so sánh phải cùng phạm vi, đơn vị, không dùng dữ liệu mã khác. Chú thích cơ sở P/B đặc biệt hiện ngay tại ô và tooltip.
+
+## 5. Gate kiểm thử và hoàn thành
+1. Tạo nhánh/PR, chỉ sửa mục còn thiếu, xác minh diff không thay kỳ đã đạt.
+2. Chạy kiểm thử exact-VND, Decimal, nguồn, công thức, null/negative control, quy đổi đơn vị, phạm vi, danh sách trường xác minh. Kiểm tra trình duyệt cả triệu/tỷ, tab đúng phạm vi; kiểm thử hồi quy tất cả workflow được kích hoạt.
+3. Chỉ merge đúng head SHA khi toàn bộ CI đạt, không bỏ qua lỗi giao diện. Khi CI chưa xong giữ checkpoint, không tuyên bố hoàn thành.
+4. CI sau merge và HTTPS SHA256 khớp các tệp theo manifest production (hiện 45 URL, 41 JSON). Lưu PR/commit, run ID, kết quả và ngoại lệ còn lại. Không coi merge là đã deploy.
+5. Khi đạt, đóng mã trong checkpoint, chuyển mã kế tiếp. Các ngoại lệ có đủ bằng chứng mới mới mở lại.
+
+## Mốc kiểm chứng thực tế
+- VCI #265/#266: 7/7 BCTC, ROA/ROE/P/B; tách P/B cổ phiếu thưởng sau quyền; 25/25 CI và production 47631599410 PASS.
+- VCK #267/#268: 7/7 ROA/ROE, 4/4 P/B sau niêm yết; sửa danh sách cho phép hiển thị, giữ trống 3 kỳ trước niêm yết; production 47637337113 PASS.
+- VIX #269/#270: 7/7 ROA/ROE/P/B, chú thích chào bán thu tiền; 24/24 CI, merge 7ecbd7e544a5aac69c3c9d13b1bb644ca68e160b, production 47642297664 PASS. Q3/2025 có đối chiếu số CP bằng văn bản và nguồn độc lập, chưa có ảnh trực tiếp mới; không tuyên bố đã đọc lại.
+- Điểm tiếp tục: VDS Q1/2025 ROA/ROE và P/B 7 kỳ; không tái xử lý BCTC đã đạt.

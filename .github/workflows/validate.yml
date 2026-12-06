@@ -53,6 +53,8 @@ jobs:
         run: python scripts/verify_vck_ratios.py
       - name: Verify VIX six quarterly ROA and ROE
         run: python scripts/verify_vix_ratios.py
+      - name: Verify standardized valuation and rights treatment across completed tickers
+        run: python scripts/verify_valuation_sop.py
       - name: Verify VDS six consolidated quarterly ROA and ROE
         run: python scripts/verify_vds_ratios.py
       - name: Verify GAS separate Q3 and reviewed H1 exact cash bridge
