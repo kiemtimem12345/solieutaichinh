@@ -1,9 +1,6 @@
 name: GEG historical valuation source recovery
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/geg-historical-pb-sources.yml'
-      - 'scripts/recover_geg_historical_pb.py'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
