@@ -1,7 +1,7 @@
 {
   "ticker": "PLX",
   "scope": "consolidated",
-  "status": "source_recovery_pending",
+  "status": "seven_raw_prices_verified_pdf_visual_review_pending",
   "base_commit": "d946f68fe715af1d4307632b0b6c0c104cf26af9",
   "prior_completed": {
     "ticker": "GAS",
@@ -20,7 +20,16 @@
     "outstanding_after_sale_candidate": 1293878081,
     "audited_2025_share_note": "https://files.petrolimex.com.vn/files/6783dc1271ff449e95b74a9520964169/application%3Dpdf/0cef52a84ed140c4853adea8c1e23de6/20260331%20-%20PLX%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20nam%202025%20sau%20kiem%20toan.pdf#page=56",
     "issuer_sale_notice": "https://pmsf.petrolimex.com.vn/ndi/thong_tin_co_dong/petrolimex-cong-bo-thong-tin-ve-ket-qua-giao-dich-ban-co-phieu-quy.html",
-    "status": "official audited text and issuer announcement located; verify actual quarter B01 and sale completion before publishing"
+    "status": "Signed official sale report visually verified; quarter B01 equity and treasury reconciliation pending; audited FY2025 text obtained, new audited screenshot failed.",
+    "signed_report_image_1": "https://files.petrolimex.com.vn/jpgs/6783dc1271ff449e95b74a9520964169/aed2e90caadf49029ec4adcf9622852d/2026.09.16%20BC%20KQ%20GD%20b%C3%A1n%20CPQ%20k%C3%BD%20s%E1%BB%91_Approved%20final.pdf_Page_1.jpg",
+    "signed_report_image_2": "https://files.petrolimex.com.vn/jpgs/6783dc1271ff449e95b74a9520964169/7cfe577eeab64ac49184a902c1ea2ae6/2026.09.16%20BC%20KQ%20GD%20b%C3%A1n%20CPQ%20k%C3%BD%20s%E1%BB%91_Approved%20final.pdf_Page_2.jpg",
+    "sale_report_number": "2287/PLX-HĐQT",
+    "sale_start": "2026-08-26",
+    "sale_completion": "2026-09-16",
+    "sold_shares": 23285846,
+    "treasury_after_sale": 0,
+    "average_sale_price_vnd": 36252,
+    "signed_sale_report_visually_verified": true
   },
   "periods": [
     {
@@ -28,50 +37,515 @@
       "group_equity_million_vnd": 29520175.346383,
       "nci_million_vnd": 3373133.379319,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/PLX_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
-      "status": "pending_raw_price_and_share_evidence"
+      "status": "raw_price_cross_verified_pending_equity_share_image_check",
+      "price_evidence": {
+        "period": "2025-Q1",
+        "date": "2025-03-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3APLX~date%3A2025-03-31&size=10",
+            "sha256": "cc90c8feb98430c683b12d21b4adb401cec48b9a2b2618e49924a03944b8cade",
+            "raw_thousand_vnd": 39.55,
+            "adjusted_thousand_vnd": 36.944,
+            "volume": 1019000,
+            "row": {
+              "code": "PLX",
+              "date": "2025-03-31",
+              "time": "15:03:25",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 39.8,
+              "ceilingPrice": 42.55,
+              "floorPrice": 37.05,
+              "open": 39.6,
+              "high": 39.65,
+              "low": 39.05,
+              "close": 39.55,
+              "average": 39.317,
+              "adOpen": 36.991,
+              "adHigh": 37.038,
+              "adLow": 36.477,
+              "adClose": 36.944,
+              "adAverage": 36.727,
+              "nmVolume": 1019000,
+              "nmValue": 40064305000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.25,
+              "adChange": -0.2335,
+              "pctChange": -0.6281
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=PLX&StartDate=03%2F31%2F2025&EndDate=03%2F31%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "3aa92591ec4b2fdc76a1ad1f087f3ea7a197b2cdf7da67bb55cfe7017c6d7706",
+            "raw_thousand_vnd": 39.55,
+            "adjusted_thousand_vnd": 36.94,
+            "volume": 1019000,
+            "row": {
+              "Symbol": "PLX",
+              "Ngay": "31/03/2025",
+              "GiaThamChieu": 39.8,
+              "GiaDieuChinh": 36.94,
+              "GiaDongCua": 39.55,
+              "ThayDoi": "-0,25 (-0,63%)",
+              "KhoiLuongKhopLenh": 1019000,
+              "GiaTriKhopLenh": 40.06,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 39.6,
+              "GiaCaoNhat": 39.65,
+              "GiaThapNhat": 39.05
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 39550
+      },
+      "price_vnd": 39550
     },
     {
       "period": "2025-Q2",
       "group_equity_million_vnd": 28178197.883279,
       "nci_million_vnd": 3160555.849966,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/PLX_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
-      "status": "pending_raw_price_and_share_evidence"
+      "status": "raw_price_cross_verified_pending_equity_share_image_check",
+      "price_evidence": {
+        "period": "2025-Q2",
+        "date": "2025-06-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3APLX~date%3A2025-06-30&size=10",
+            "sha256": "7371ff1e1fafb92bc74201578a2b179050077043113ccc8fe589a346779fb51e",
+            "raw_thousand_vnd": 37.25,
+            "adjusted_thousand_vnd": 35.961,
+            "volume": 930200,
+            "row": {
+              "code": "PLX",
+              "date": "2025-06-30",
+              "time": "15:06:03",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 37.3,
+              "ceilingPrice": 39.9,
+              "floorPrice": 34.7,
+              "open": 37.3,
+              "high": 37.5,
+              "low": 37,
+              "close": 37.25,
+              "average": 37.135,
+              "adOpen": 36.009,
+              "adHigh": 36.203,
+              "adLow": 35.72,
+              "adClose": 35.961,
+              "adAverage": 35.85,
+              "nmVolume": 930200,
+              "nmValue": 34543245000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.05,
+              "adChange": -0.0483,
+              "pctChange": -0.134
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=PLX&StartDate=06%2F30%2F2025&EndDate=06%2F30%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "6d774624af26b942da52422f40a086cc9fafafe127a09b508102c3df95bdf0ea",
+            "raw_thousand_vnd": 37.25,
+            "adjusted_thousand_vnd": 35.96,
+            "volume": 930200,
+            "row": {
+              "Symbol": "PLX",
+              "Ngay": "30/06/2025",
+              "GiaThamChieu": 37.3,
+              "GiaDieuChinh": 35.96,
+              "GiaDongCua": 37.25,
+              "ThayDoi": "-0,05 (-0,13%)",
+              "KhoiLuongKhopLenh": 930200,
+              "GiaTriKhopLenh": 34.54,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 37.3,
+              "GiaCaoNhat": 37.5,
+              "GiaThapNhat": 37
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 37250
+      },
+      "price_vnd": 37250
     },
     {
       "period": "2025-Q3",
       "group_equity_million_vnd": 28899659.689362,
       "nci_million_vnd": 3245223.567904,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/PLX_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
-      "status": "pending_raw_price_and_share_evidence"
+      "status": "raw_price_cross_verified_pending_equity_share_image_check",
+      "price_evidence": {
+        "period": "2025-Q3",
+        "date": "2025-09-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3APLX~date%3A2025-09-30&size=10",
+            "sha256": "76705f96fbba72c27d7ddf1450d15c08ecd24038d924c27ff0316c8205bd6e06",
+            "raw_thousand_vnd": 34.2,
+            "adjusted_thousand_vnd": 33.017,
+            "volume": 1610600,
+            "row": {
+              "code": "PLX",
+              "date": "2025-09-30",
+              "time": "15:09:02",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 34.75,
+              "ceilingPrice": 37.15,
+              "floorPrice": 32.35,
+              "open": 34.75,
+              "high": 34.8,
+              "low": 34,
+              "close": 34.2,
+              "average": 34.262,
+              "adOpen": 33.548,
+              "adHigh": 33.596,
+              "adLow": 32.824,
+              "adClose": 33.017,
+              "adAverage": 33.077,
+              "nmVolume": 1610600,
+              "nmValue": 55182360000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.55,
+              "adChange": -0.531,
+              "pctChange": -1.5827
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=PLX&StartDate=09%2F30%2F2025&EndDate=09%2F30%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "93aa0085d2a9dbb483178b74bb813e9991e71768080a45ac1c674cf1b42e1726",
+            "raw_thousand_vnd": 34.2,
+            "adjusted_thousand_vnd": 33.02,
+            "volume": 1610600,
+            "row": {
+              "Symbol": "PLX",
+              "Ngay": "30/09/2025",
+              "GiaThamChieu": 34.75,
+              "GiaDieuChinh": 33.02,
+              "GiaDongCua": 34.2,
+              "ThayDoi": "-0,55 (-1,58%)",
+              "KhoiLuongKhopLenh": 1610600,
+              "GiaTriKhopLenh": 55.18,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 34.75,
+              "GiaCaoNhat": 34.8,
+              "GiaThapNhat": 34
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 34200
+      },
+      "price_vnd": 34200
     },
     {
       "period": "2025-Q4",
       "group_equity_million_vnd": 29476396.899076,
       "nci_million_vnd": null,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/PLX_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
-      "status": "pending_raw_price_and_share_evidence"
+      "status": "raw_price_cross_verified_pending_equity_share_image_check",
+      "price_evidence": {
+        "period": "2025-Q4",
+        "date": "2025-12-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3APLX~date%3A2025-12-31&size=10",
+            "sha256": "3335dfda8aedce4fea84e07c6ae11caff9b4a07e327faa901396b1ce098e2b9e",
+            "raw_thousand_vnd": 35.3,
+            "adjusted_thousand_vnd": 34.079,
+            "volume": 1541000,
+            "row": {
+              "code": "PLX",
+              "date": "2025-12-31",
+              "time": "15:12:12",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 35.75,
+              "ceilingPrice": 38.25,
+              "floorPrice": 33.25,
+              "open": 35.95,
+              "high": 36.3,
+              "low": 35.3,
+              "close": 35.3,
+              "average": 35.847,
+              "adOpen": 34.706,
+              "adHigh": 35.044,
+              "adLow": 34.079,
+              "adClose": 34.079,
+              "adAverage": 34.607,
+              "nmVolume": 1541000,
+              "nmValue": 55239625000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.45,
+              "adChange": -0.4344,
+              "pctChange": -1.2587
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=PLX&StartDate=12%2F31%2F2025&EndDate=12%2F31%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "a4f9c25ecd65bd133681268d892c6b1bdbb7f5bd512e927a572659354cb7ed5a",
+            "raw_thousand_vnd": 35.3,
+            "adjusted_thousand_vnd": 34.08,
+            "volume": 1541000,
+            "row": {
+              "Symbol": "PLX",
+              "Ngay": "31/12/2025",
+              "GiaThamChieu": 35.75,
+              "GiaDieuChinh": 34.08,
+              "GiaDongCua": 35.3,
+              "ThayDoi": "-0,45 (-1,26%)",
+              "KhoiLuongKhopLenh": 1541000,
+              "GiaTriKhopLenh": 55.24,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 35.95,
+              "GiaCaoNhat": 36.3,
+              "GiaThapNhat": 35.3
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 35300
+      },
+      "price_vnd": 35300
     },
     {
       "period": "2026-Q1",
       "group_equity_million_vnd": 28883994.830871,
       "nci_million_vnd": 3480828.768554,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/PLX_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
-      "status": "pending_raw_price_and_share_evidence"
+      "status": "raw_price_cross_verified_pending_equity_share_image_check",
+      "price_evidence": {
+        "period": "2026-Q1",
+        "date": "2026-03-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3APLX~date%3A2026-03-31&size=10",
+            "sha256": "91f11c598f3584d505c17e166356859c7d2c42c970670cdeb176b91a725341c2",
+            "raw_thousand_vnd": 40.4,
+            "adjusted_thousand_vnd": 39.002,
+            "volume": 4149100,
+            "row": {
+              "code": "PLX",
+              "date": "2026-03-31",
+              "time": "15:03:03",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 41.4,
+              "ceilingPrice": 44.25,
+              "floorPrice": 38.55,
+              "open": 41.9,
+              "high": 41.9,
+              "low": 40.35,
+              "close": 40.4,
+              "average": 40.925,
+              "adOpen": 40.45,
+              "adHigh": 40.45,
+              "adLow": 38.954,
+              "adClose": 39.002,
+              "adAverage": 39.509,
+              "nmVolume": 4149100,
+              "nmValue": 169802140000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -1,
+              "adChange": -0.9654,
+              "pctChange": -2.4155
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=PLX&StartDate=03%2F31%2F2026&EndDate=03%2F31%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "24497ec6c257d8278d26624d7d32bca8e38349a408773d0a0b56a3b4404a36d7",
+            "raw_thousand_vnd": 40.4,
+            "adjusted_thousand_vnd": 39,
+            "volume": 4149100,
+            "row": {
+              "Symbol": "PLX",
+              "Ngay": "31/03/2026",
+              "GiaThamChieu": 41.4,
+              "GiaDieuChinh": 39,
+              "GiaDongCua": 40.4,
+              "ThayDoi": "-1,00 (-2,42%)",
+              "KhoiLuongKhopLenh": 4149100,
+              "GiaTriKhopLenh": 169.8,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 41.9,
+              "GiaCaoNhat": 41.9,
+              "GiaThapNhat": 40.35
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 40400
+      },
+      "price_vnd": 40400
     },
     {
       "period": "2026-Q2",
       "group_equity_million_vnd": 29153584.431446,
       "nci_million_vnd": 3413850.798118,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/PLX_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
-      "status": "pending_raw_price_and_share_evidence"
+      "status": "raw_price_cross_verified_pending_equity_share_image_check",
+      "price_evidence": {
+        "period": "2026-Q2",
+        "date": "2026-06-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3APLX~date%3A2026-06-30&size=10",
+            "sha256": "c6fef72bf77794abaaa504f4eb18aa4932b14ee36696159757503c0d7671c28b",
+            "raw_thousand_vnd": 36.95,
+            "adjusted_thousand_vnd": 35.672,
+            "volume": 1153800,
+            "row": {
+              "code": "PLX",
+              "date": "2026-06-30",
+              "time": "15:06:03",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 37.25,
+              "ceilingPrice": 39.85,
+              "floorPrice": 34.65,
+              "open": 37.3,
+              "high": 37.6,
+              "low": 36.9,
+              "close": 36.95,
+              "average": 37.092,
+              "adOpen": 36.009,
+              "adHigh": 36.299,
+              "adLow": 35.623,
+              "adClose": 35.672,
+              "adAverage": 35.809,
+              "nmVolume": 1153800,
+              "nmValue": 42796940000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.3,
+              "adChange": -0.2896,
+              "pctChange": -0.8054
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=PLX&StartDate=06%2F30%2F2026&EndDate=06%2F30%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "c651e54b6a34e4e6f88082115e0402c2e3c79650bd278321321fec04a933be7d",
+            "raw_thousand_vnd": 36.95,
+            "adjusted_thousand_vnd": 35.67,
+            "volume": 1153800,
+            "row": {
+              "Symbol": "PLX",
+              "Ngay": "30/06/2026",
+              "GiaThamChieu": 37.25,
+              "GiaDieuChinh": 35.67,
+              "GiaDongCua": 36.95,
+              "ThayDoi": "-0,30 (-0,81%)",
+              "KhoiLuongKhopLenh": 1153800,
+              "GiaTriKhopLenh": 42.8,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 37.3,
+              "GiaCaoNhat": 37.6,
+              "GiaThapNhat": 36.9
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 36950
+      },
+      "price_vnd": 36950
     },
     {
       "period": "2026-Q3",
       "group_equity_million_vnd": 31358992.964756,
       "nci_million_vnd": 3403885.926136,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/PLX_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
-      "status": "pending_raw_price_and_share_evidence"
+      "status": "raw_price_cross_verified_pending_equity_share_image_check",
+      "price_evidence": {
+        "period": "2026-Q3",
+        "date": "2026-09-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3APLX~date%3A2026-09-30&size=10",
+            "sha256": "d4336690f7d36fb990f22bbdfb4f4a1d31b007434f67868fa6cf5add9091fdfe",
+            "raw_thousand_vnd": 35.6,
+            "adjusted_thousand_vnd": 35.6,
+            "volume": 2712600,
+            "row": {
+              "code": "PLX",
+              "date": "2026-09-30",
+              "time": "15:09:06",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 36.45,
+              "ceilingPrice": 39,
+              "floorPrice": 33.9,
+              "open": 36.2,
+              "high": 36.3,
+              "low": 35.5,
+              "close": 35.6,
+              "average": 35.814,
+              "adOpen": 36.2,
+              "adHigh": 36.3,
+              "adLow": 35.5,
+              "adClose": 35.6,
+              "adAverage": 35.814,
+              "nmVolume": 2712600,
+              "nmValue": 97150390000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.85,
+              "adChange": -0.85,
+              "pctChange": -2.332
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=PLX&StartDate=09%2F30%2F2026&EndDate=09%2F30%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "9d75b6273bd769753d8ebbb8a8e25a2ce859d9e34e3f13cf9a0ded2a600ed63f",
+            "raw_thousand_vnd": 35.6,
+            "adjusted_thousand_vnd": 35.6,
+            "volume": 2712600,
+            "row": {
+              "Symbol": "PLX",
+              "Ngay": "30/09/2026",
+              "GiaThamChieu": 36.45,
+              "GiaDieuChinh": 35.6,
+              "GiaDongCua": 35.6,
+              "ThayDoi": "-0,85 (-2,33%)",
+              "KhoiLuongKhopLenh": 2712600,
+              "GiaTriKhopLenh": 97.15,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 36.2,
+              "GiaCaoNhat": 36.3,
+              "GiaThapNhat": 35.5
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 35600
+      },
+      "price_vnd": 35600
     }
   ],
-  "note": "Q4/2025 NCI missing in snapshot; recover original Q4 not audited FY2025 vintage. Do not use registered shares or free float in place of outstanding. Existing parent CFF exception preserved."
+  "note": "Q4/2025 NCI missing in snapshot; recover original Q4 not audited FY2025 vintage. Do not use registered shares or free float in place of outstanding. Existing parent CFF exception preserved.",
+  "source_recovery": {
+    "workflow_run": 47666925185,
+    "artifact_id": 15995450964,
+    "artifact_sha256_reported": "157f8eca2fad187bf018d8c777265ebf7296828f4ae574f2ceb4dd4d3343d727",
+    "artifact_download_requested": true,
+    "local_sha256_verified": false,
+    "all_seven_pdfs_recovered": true,
+    "ci_run": 47666925110,
+    "ci_result": "success"
+  }
 }
