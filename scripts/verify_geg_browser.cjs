@@ -23,6 +23,16 @@ const cell=async(label,period)=>{
 
 const number=s=>{assert.match(s,/^-?[\d,]+(?:\.\d+)?%$/,'Expected percentage cell: '+s); return Number(s.slice(0,-1).replace(/,/g,''));};
 await page.locator('[data-statement="ratios"]').click();
+const expectedPB={'Q1/2025':1.22,'Q2/2025':1.35,'Q3/2025':1.34,'Q4/2025':1.25,'Q1/2026':1.29,'Q2/2026':1.2,'Q3/2026':0.95};
+for(const unit of ['billion','million']){
+ await page.locator('#stockUnit').selectOption(unit);
+ for(const [period,pb] of Object.entries(expectedPB)){
+  const raw=await cell(/^P\/B \(lần\)$/i,period);
+  assert.equal(parseFloat(raw.replace(/,/g,'')),pb,period);
+  assert.match(raw,/theo vốn góp ưu đãi/);
+ }
+}
+
 const expectedRatios={'Q1/2025':[15.88,40.39],'Q2/2025':[4.08,9.80],'Q3/2025':[2.10,4.90],'Q4/2025':[2.53,5.88],'Q1/2026':[6.97,15.91],'Q2/2026':[0.21,0.48],'Q3/2026':[2.56,5.91]};
 for(const unit of ['billion','million']){
  await page.locator('#stockUnit').selectOption(unit);
@@ -36,7 +46,7 @@ for(const unit of ['billion','million']){
 }
 console.log('GEG seven quarterly ROA/ROE rendered in both monetary units');
 await page.locator('#stockReportBasis').selectOption('separate');
-for(const label of [/^ROA \(%\)$/i,/^ROE \(%\)$/i])assert.equal(await cell(label,'Q3/2026'),'—');
+for(const label of [/^ROA \(%\)$/i,/^ROE \(%\)$/i,/^P\/B \(lần\)$/i])assert.equal(await cell(label,'Q3/2026'),'—');
 await page.locator('#stockReportBasis').selectOption('consolidated');
 await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
 await page.screenshot({path:'geg-quarter-browser.png',fullPage:true});
