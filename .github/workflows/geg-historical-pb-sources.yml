@@ -1,0 +1,25 @@
+name: GEG historical valuation source recovery
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/geg-historical-pb-sources.yml'
+      - 'scripts/recover_geg_historical_pb.py'
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf
+      - run: python scripts/recover_geg_historical_pb.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geg-historical-pb-evidence
+          path: /tmp/geg-pb-evidence/
+          retention-days: 3
