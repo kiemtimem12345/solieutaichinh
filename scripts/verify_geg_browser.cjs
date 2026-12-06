@@ -23,7 +23,7 @@ const cell=async(label,period)=>{
 
 const number=s=>{assert.match(s,/^-?[\d,]+(?:\.\d+)?%$/,'Expected percentage cell: '+s); return Number(s.slice(0,-1).replace(/,/g,''));};
 await page.locator('[data-statement="ratios"]').click();
-const expectedRatios={'Q2/2025':[4.08,9.80],'Q3/2025':[2.10,4.90],'Q4/2025':[2.53,5.88],'Q1/2026':[6.97,15.91],'Q2/2026':[0.21,0.48],'Q3/2026':[2.56,5.91]};
+const expectedRatios={'Q1/2025':[15.88,40.39],'Q2/2025':[4.08,9.80],'Q3/2025':[2.10,4.90],'Q4/2025':[2.53,5.88],'Q1/2026':[6.97,15.91],'Q2/2026':[0.21,0.48],'Q3/2026':[2.56,5.91]};
 for(const unit of ['billion','million']){
  await page.locator('#stockUnit').selectOption(unit);
  for(const [period,ratios] of Object.entries(expectedRatios)){
@@ -33,9 +33,8 @@ for(const unit of ['billion','million']){
    assert.ok(Math.abs(number(raw)-ratios[i])<=0.0500001,period+' '+label+': '+raw);
   }
  }
- for(const label of [/^ROA \(%\)$/i,/^ROE \(%\)$/i])assert.equal(await cell(label,'Q1/2025'),'—');
 }
-console.log('GEG six quarterly ROA/ROE rendered in both monetary units; missing source stays blank');
+console.log('GEG seven quarterly ROA/ROE rendered in both monetary units');
 await page.locator('#stockReportBasis').selectOption('separate');
 for(const label of [/^ROA \(%\)$/i,/^ROE \(%\)$/i])assert.equal(await cell(label,'Q3/2026'),'—');
 await page.locator('#stockReportBasis').selectOption('consolidated');
