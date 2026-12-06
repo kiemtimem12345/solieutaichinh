@@ -1,7 +1,7 @@
 {
   "ticker": "VDS",
   "scope": "consolidated",
-  "status": "partial_source_verified_three_periods_pending",
+  "status": "partial_source_verified_one_period_pending",
   "method": "Raw quarter-end price / book value per ordinary share attributable to owners of parent; exact VND group equity minus NCI. Never use total group equity for P/B.",
   "periods": [
     {
@@ -50,6 +50,40 @@
       "bvps_vnd": 11145.531826363971,
       "pb": 1.52,
       "market_cap_million_vnd": 4596800,
+      "status": "source_verified"
+    },
+    {
+      "period": "2026-Q1",
+      "date": "2026-03-31",
+      "price": 14550,
+      "shares": 272000000,
+      "price_source": "https://index.vn/chung-khoan/VDS/du-lieu-lich-su",
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/VDS_Baocaotaichinh_Q1_2026_Hopnhat.pdf#page=9",
+      "shares_evidence": "Previously directly visually verified code006 272000000 in Q1 consolidated B01; new Index.vn historical close 14550, volume 957500; no back-adjustment.",
+      "share_source_visual_reviewed": true,
+      "group_equity_vnd": "3029073049621",
+      "nci_vnd": "59719114955",
+      "parent_equity_vnd": "2969353934666",
+      "bvps_vnd": 10916.742406860294,
+      "pb": 1.33,
+      "market_cap_million_vnd": 3957600,
+      "status": "source_verified"
+    },
+    {
+      "period": "2026-Q2",
+      "date": "2026-06-30",
+      "price": 13800,
+      "shares": 272000000,
+      "price_source": "https://index.vn/chung-khoan/VDS/du-lieu-lich-su",
+      "shares_source": "https://static2.vietstock.vn/vietstock/2026/7/31/20260730___vds___bctc_hn_quy_2_nam_2026_va_giai_trinh_clln.pdf#page=9",
+      "shares_evidence": "Vietstock public PDF obtained through PHS HOSE announcement attachment; PDF p9 printed p4 code006 272000000 and code007 blank; p10 printed p5 signed 29 July 2026. Direct visual review. Index.vn raw close 13800, volume 858000; corroborates prior CafeF candidate.",
+      "share_source_visual_reviewed": true,
+      "group_equity_vnd": "3014475115103",
+      "nci_vnd": "56506662501",
+      "parent_equity_vnd": "2957968452602",
+      "bvps_vnd": 10874.884016919117,
+      "pb": 1.27,
+      "market_cap_million_vnd": 3753600,
       "status": "source_verified"
     },
     {
@@ -108,27 +142,8 @@
         "ordinary_shares_after": 267300000,
         "treasury_shares": 0,
         "visual_reviewed": true
-      }
-    },
-    {
-      "period": "2026-Q1",
-      "group_equity_vnd": "3029073049621",
-      "nci_vnd": "59719114955",
-      "parent_equity_vnd": "2969353934666",
-      "reported_shares": 272000000,
-      "reported_shares_visual_reviewed": true,
-      "reported_shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/VDS_Baocaotaichinh_Q1_2026_Hopnhat.pdf#page=9",
-      "reason": "Need exact raw closing price 31/03/2026; intraday quote not accepted."
-    },
-    {
-      "period": "2026-Q2",
-      "group_equity_vnd": "3014475115103",
-      "nci_vnd": "56506662501",
-      "parent_equity_vnd": "2957968452602",
-      "raw_price_candidate": 13800,
-      "price_source": "https://cafef.vn/du-lieu/tracuulichsu2/1/hose/30/06/2026.chn",
-      "share_count_candidate": 272000000,
-      "reason": "Price source search result confirms 13.80; recover original code006 image or explicit comparative and independently verify price table."
+      },
+      "latest_search_note": "Stockbiz target date URLs and CafeF date lookup inaccessible; Index.vn default one-year window starts Nov 2025 and does not reach 30 June 2025. No raw close inferred from adjusted price."
     }
   ]
 }

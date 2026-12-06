@@ -48,8 +48,8 @@ print("PASS VDS seven consolidated quarterly ROA/ROE pairs including negative ea
 # Consolidated valuation excludes NCI and never fills unverified periods.
 audit=json.loads(Path("reports/source-audits/VDS-2025Q1-2026Q3-pb-parent-equity.json").read_text(),parse_float=D)
 verified={x["period"]:x for x in audit["periods"]}
-assert set(verified)=={"2025-Q1","2025-Q3","2025-Q4","2026-Q3"}
-assert {x["period"] for x in audit["pending"]}=={"2025-Q2","2026-Q1","2026-Q2"}
+assert set(verified)=={"2025-Q1","2025-Q3","2025-Q4","2026-Q1","2026-Q2","2026-Q3"}
+assert {x["period"] for x in audit["pending"]}=={"2025-Q2"}
 for q in rows:
     if q["period"] not in verified:
         assert q.get("pb") is None and q.get("price") is None
@@ -63,4 +63,4 @@ for q in rows:
     assert abs(q["bvps"]-equity*1000000/q["shares_outstanding"])<D("0.000001")
     assert q["pb"]==(D(q["price"]*q["shares_outstanding"])/(equity*1000000)).quantize(D(".01"),rounding=ROUND_HALF_UP)==ev["pb"]
     assert q["market_cap"]==D(q["price"]*q["shares_outstanding"])/1000000
-print("PASS VDS four source-backed P/B periods with parent equity; three pending remain blank")
+print("PASS VDS six source-backed P/B periods with parent equity; one pending remains blank")
