@@ -1,0 +1,91 @@
+{
+  "ticker": "GEG",
+  "scope": "consolidated",
+  "status": "source_recovery_pending",
+  "base_commit": "e6d8e9dbaac37a26eefcc3fcbd590e708f22ae1a",
+  "previous_completed": {
+    "pr": 279,
+    "financial_run": 47669466985,
+    "production_run": 47669467019
+  },
+  "method": "Exact raw closing prices and ordinary outstanding share count. Compute ordinary book equity only after source-supported allocation of preferred equity; no implied conversion or use of total group equity. Distinguish accounting carrying capital from hypothetical repurchase/liquidation proceeds.",
+  "preferred_shares": {
+    "original_issue_price_vnd": 10000,
+    "initial_count": 64200000,
+    "buyback_count": 7704000,
+    "post_buyback_count": 56496000,
+    "registration_cancellation_date": "2026-03-05",
+    "registration_source": "https://vsdc.vn/vi/ad/192835",
+    "terms_source": "https://static2.vietstock.vn/data/HOSE/2022/NGHI%20QUYET%20DHCD/VN/GEG_Nghiquyet_DHCD%20thuong%20nien_2022.pdf#page=17",
+    "terms_page_visual_reviewed": true,
+    "repurchase_notice": "https://web-cdn.geccom.vn/geccom/ac810d48a5f1011c64d7cb10a3bb7a6d7ff.pdf#page=5",
+    "repurchase_max_2025_vnd": 10936,
+    "repurchase_planned_count": 7704000,
+    "repurchase_planned_total_vnd": 82864224000,
+    "repurchase_notice_visual_unavailable": true,
+    "ordinary_dividend_source": "https://vsdc.vn/vi/ad/196329",
+    "ordinary_dividend_record_date": "2026-06-11",
+    "ordinary_dividend_ratio": "100:5",
+    "ordinary_dividend_excludes_preferred": true,
+    "limitations": "Repurchase maximum is not contractual carrying value and not automatically liquidation entitlement. Confirm actual transaction date vs registration cancellation, B01 411a/411b, treasury, preferred dividend/payable and note on profit allocation; review ordinary dividend issuance dates and actual counts."
+  },
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "group_equity_million_vnd": 6377213.656625,
+      "parent_equity_million_vnd": 4809647.975997,
+      "nci_million_vnd": 1567565.680628,
+      "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/GEG_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "status": "pending"
+    },
+    {
+      "period": "2025-Q2",
+      "group_equity_million_vnd": 6496848.142186,
+      "parent_equity_million_vnd": 4937387.820688,
+      "nci_million_vnd": 1559460.321498,
+      "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/GEG_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+      "status": "pending"
+    },
+    {
+      "period": "2025-Q3",
+      "group_equity_million_vnd": 6573190.084325,
+      "parent_equity_million_vnd": 5008341.099594,
+      "nci_million_vnd": 1564848.984731,
+      "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/GEG_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
+      "status": "pending"
+    },
+    {
+      "period": "2025-Q4",
+      "group_equity_million_vnd": 6497711.865827,
+      "parent_equity_million_vnd": 4964645.836433,
+      "nci_million_vnd": 1533066.029394,
+      "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/GEG_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
+      "status": "pending"
+    },
+    {
+      "period": "2026-Q1",
+      "group_equity_million_vnd": 6761059.916446,
+      "parent_equity_million_vnd": 5171058.145686,
+      "nci_million_vnd": 1590001.77076,
+      "source_url": "https://static2.vietstock.vn/vietstock/2026/4/29/20260429___geg___bao_cao_tai_chinh_hop_nhat_q1_2026___giai_trinh__song_ngu_.pdf",
+      "status": "pending"
+    },
+    {
+      "period": "2026-Q2",
+      "group_equity_million_vnd": 6751029.650784,
+      "parent_equity_million_vnd": 5180453.903641,
+      "nci_million_vnd": 1570575.747143,
+      "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/GEG_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
+      "status": "pending"
+    },
+    {
+      "period": "2026-Q3",
+      "group_equity_million_vnd": 6851267.429041,
+      "parent_equity_million_vnd": null,
+      "nci_million_vnd": null,
+      "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2509731/20261030%20-%20GEG%20-%20BCTC%20hop%20nhat%20Q3.2026%20%2B%20giai%20trinh.pdf",
+      "status": "pending"
+    }
+  ],
+  "note": "Preserve GEG H1 2026 cash-vintage exception; never reprocess completed ROA/ROE. Separate Q3 unchanged."
+}
