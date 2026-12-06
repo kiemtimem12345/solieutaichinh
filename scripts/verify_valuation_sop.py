@@ -3,7 +3,7 @@ from decimal import Decimal as D, ROUND_HALF_UP
 from pathlib import Path
 import json
 
-EXPECTED = {"VCI": (7, 7), "VCK": (7, 4), "VIX": (7, 7), "VDS": (7, 7), "GAS": (7, 7), "PLX": (7, 7)}
+EXPECTED = {"VCI": (7, 7), "VCK": (7, 4), "VIX": (7, 7), "VDS": (7, 7), "GAS": (7, 7), "PLX": (7, 7), "GEG": (7, 7)}
 ROOT = Path(__file__).resolve().parents[1]
 
 def check(ticker, row):
@@ -36,6 +36,16 @@ def check(ticker, row):
         assert row.get("market_cap") is None and row.get("bvps") is None
         bvps = row["bvps_post_right_vnd"]
         cap = row["market_cap_post_right_million_vnd"]
+    elif m.get("basis_type") == "ordinary_book_capital_less_reported_preferred_contribution":
+        assert ticker=="GEG" and m["contractual_priority_claim_fully_quantified"] is False
+        shares=reported
+        assert m["ordinary_shares_outstanding"]==shares
+        preferred=m["preferred_contributed_equity_million_vnd"]
+        assert preferred==row["preferred_contributed_equity"] and preferred>0
+        equity-=preferred
+        assert equity==m["common_book_equity_million_vnd"]==row["common_book_equity_million_vnd"]
+        assert row.get("bvps") is None
+        bvps,cap=row["bvps_common_book_vnd"],row["market_cap"]
     else:
         shares = reported
         assert m["ordinary_shares_outstanding"] == shares
@@ -49,7 +59,7 @@ def check(ticker, row):
 
 for ticker, (period_count, pb_count) in EXPECTED.items():
     rows = json.loads((ROOT / "data" / f"financials-{ticker}.json").read_text(), parse_float=D)["items"]
-    if ticker in {"GAS", "PLX"}:
+    if ticker in {"GAS", "PLX", "GEG"}:
         rows = [r for r in rows if "hợp nhất" in r["report_type"]]
     assert len(rows) >= period_count and len(rows) <= 20
     historical = [r for r in rows if "2025-Q1" <= r["period"] <= "2026-Q3"]
@@ -58,4 +68,4 @@ for ticker, (period_count, pb_count) in EXPECTED.items():
     for row in historical:
         assert row.get("roa") is not None and row.get("roe") is not None
         check(ticker, row)
-print("PASS valuation SOP regression: 42 historical periods, 39 applicable P/B, three prelisting blanks")
+print("PASS valuation SOP regression: 49 historical periods, 46 applicable P/B (including seven labeled accounting-capital proxies), three prelisting blanks")
