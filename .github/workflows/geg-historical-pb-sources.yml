@@ -1,0 +1,42 @@
+name: GEG historical valuation source recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf
+      - run: python scripts/recover_geg_historical_pb.py
+        env:
+          GEG_RECOVERY_MODE: prices
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geg-raw-prices
+          path: /tmp/geg-pb-evidence/
+          retention-days: 3
+  q3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf
+      - run: python scripts/recover_geg_historical_pb.py
+        env:
+          GEG_RECOVERY_MODE: q3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geg-q3-equity-source
+          path: /tmp/geg-pb-evidence/
+          retention-days: 3
