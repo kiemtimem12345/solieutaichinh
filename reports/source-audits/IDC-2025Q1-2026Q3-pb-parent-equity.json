@@ -1,0 +1,108 @@
+{
+  "ticker": "IDC",
+  "scope": "consolidated",
+  "status": "share_capital_crosscheck_price_recovery_pending",
+  "base_commit": "1a44f82262b0e0c785a50e1a881f2cac24273ebf",
+  "corporate_actions": [
+    {
+      "year": 2025,
+      "report": "874/TCT-BTC",
+      "report_date": "2025-08-21",
+      "report_url": "https://owa.hnx.vn/ftp/cims/2025/8_W4/000000015349514_878TCTBTC_2182025.signed.pdf",
+      "visual_page_3_verified": true,
+      "visual_page_4_unavailable": true,
+      "before": 329999929,
+      "treasury_before": 0,
+      "issued": 49498894,
+      "after": 379498823,
+      "registration": "2025-09-11",
+      "registration_source": "https://vsdc.vn/vi/ad/187044"
+    },
+    {
+      "year": 2026,
+      "before": 379498823,
+      "issued": 37948041,
+      "after": 417446864,
+      "registration": "2026-08-20",
+      "registration_source": "https://vsdc.vn/vi/ad/199487",
+      "trading_date": "2026-09-16",
+      "trading_source": "https://cafef.vn/du-lieu/idc-2971562/idc-1692026-giao-dich-37948041-cp-tra-co-tuc-nam-2025.chn",
+      "issuer_result_pending": true
+    }
+  ],
+  "audited_share_note": {
+    "source": "https://cafef1.mediacdn.vn/download/200426/idc-bao-cao-thuong-nien-2025-0-609598.pdf#page=129",
+    "note": "30.4",
+    "text_verified": true,
+    "new_visual_review": false,
+    "opening_issued_and_outstanding": 329999929,
+    "closing_issued_and_outstanding": 379498823,
+    "ordinary_only": true
+  },
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "group_equity_million_vnd": 7129632.802994,
+      "nci_million_vnd": 1665527.856033,
+      "share_capital_million_vnd": 3299999.29,
+      "source_url": "https://static2.vietstock.vn/data/HNX/2025/BCTC/VN/QUY%201/IDC_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "source_hash": "5b3809b3492cb8ac96900d41e9410bbec4155500dd1ecc315485f044e0cbc322",
+      "status": "existing_verified_B01_pending_share_evidence_and_price"
+    },
+    {
+      "period": "2025-Q2",
+      "group_equity_million_vnd": 7455471.726043,
+      "nci_million_vnd": 1713978.886971,
+      "share_capital_million_vnd": 3299999.29,
+      "source_url": "https://static2.vietstock.vn/data/HNX/2025/BCTC/VN/QUY%202/IDC_Baocaotaichinh_Q2_2025_Hopnhat.zip",
+      "source_hash": "04ced780ca282517bc28399e59d1a08dda0338cdda6a523403139a821674003f",
+      "status": "existing_verified_B01_pending_share_evidence_and_price"
+    },
+    {
+      "period": "2025-Q3",
+      "group_equity_million_vnd": 8366782.289631,
+      "nci_million_vnd": 1787088.831649,
+      "share_capital_million_vnd": 3794988.23,
+      "source_url": "https://static2.vietstock.vn/data/HNX/2025/BCTC/VN/QUY%203/IDC_Baocaotaichinh_Q3_2025_Hopnhat.zip",
+      "source_hash": "80c1b3dcb2e5469d4fb84c3a0cbd46c51f664ce7e07a2a0946e10b691ca92ce3",
+      "status": "existing_verified_B01_pending_share_evidence_and_price"
+    },
+    {
+      "period": "2025-Q4",
+      "group_equity_million_vnd": 8263030.891756,
+      "nci_million_vnd": 1803656.728358,
+      "share_capital_million_vnd": 3794988.23,
+      "source_url": "https://admin.idico.com.vn/uploads/VIE_BCTC_HOP_NHAT_Q4_2025_170f9f2fa3.pdf",
+      "source_hash": null,
+      "status": "existing_verified_B01_pending_share_evidence_and_price"
+    },
+    {
+      "period": "2026-Q1",
+      "group_equity_million_vnd": 8849738.171815,
+      "nci_million_vnd": 2123268.090778,
+      "share_capital_million_vnd": 3794988.23,
+      "source_url": "https://static2.vietstock.vn/data/HNX/2026/BCTC/VN/QUY%201/IDC_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+      "source_hash": "229a1ff9af9d3e1bffd777a0c9b92b4bd5cbee5bc02765f02bee5778c2b2085b",
+      "status": "existing_verified_B01_pending_share_evidence_and_price"
+    },
+    {
+      "period": "2026-Q2",
+      "group_equity_million_vnd": 8830148.737674,
+      "nci_million_vnd": 2067621.925587,
+      "share_capital_million_vnd": 3794988.23,
+      "source_url": "https://static2.vietstock.vn/data/HNX/2026/BCTC/VN/QUY%202/IDC_Baocaotaichinh_Q2_2026_Hopnhat.zip?ver=fec9e0e5",
+      "source_hash": "f0bee9c4554b166380098034650b09c0e45f85da55fd016086f0ef08a596354c",
+      "status": "existing_verified_B01_pending_share_evidence_and_price"
+    },
+    {
+      "period": "2026-Q3",
+      "group_equity_million_vnd": 9358528.522059,
+      "nci_million_vnd": 2103161.758828,
+      "share_capital_million_vnd": 4174468.64,
+      "source_url": "https://www.bsc.com.vn/News/NewsAttachedFile/1632697-1",
+      "source_hash": "dde75e3efe8a569a0d264b27f7d7a0d8a4edb4abdf22a56144e0847f2c8dc790",
+      "status": "existing_verified_B01_pending_share_evidence_and_price"
+    }
+  ],
+  "note": "Use already validated B01 exact VND fixtures; no full statement re-extraction. Verify no treasury or preferred shares and exact ordinary outstanding count, not EPS weighted average. Keep Q2 cash-vintage exception."
+}
