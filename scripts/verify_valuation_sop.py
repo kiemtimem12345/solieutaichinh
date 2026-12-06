@@ -3,7 +3,7 @@ from decimal import Decimal as D, ROUND_HALF_UP
 from pathlib import Path
 import json
 
-EXPECTED = {"VCI": (7, 7), "VCK": (7, 4), "VIX": (7, 7), "VDS": (7, 7)}
+EXPECTED = {"VCI": (7, 7), "VCK": (7, 4), "VIX": (7, 7), "VDS": (7, 7), "GAS": (7, 7), "PLX": (7, 7)}
 ROOT = Path(__file__).resolve().parents[1]
 
 def check(ticker, row):
@@ -18,7 +18,8 @@ def check(ticker, row):
     price, reported, equity = row["price"], row["shares_outstanding"], m["parent_equity_million_vnd"]
     assert isinstance(reported, int) and reported > 0 and price > 0 and equity > 0
     if m["scope"]=="consolidated":
-        assert equity==row["equity"]-row["non_control_interest_equity"]
+        nci = row.get("non_control_interest_equity", row.get("non_controlling_interest_equity"))
+        assert nci is not None and equity==row["equity"]-nci
     else:
         assert equity==row["equity"]
     assert m["price_unadjusted_vnd"] == price
@@ -48,6 +49,8 @@ def check(ticker, row):
 
 for ticker, (period_count, pb_count) in EXPECTED.items():
     rows = json.loads((ROOT / "data" / f"financials-{ticker}.json").read_text(), parse_float=D)["items"]
+    if ticker in {"GAS", "PLX"}:
+        rows = [r for r in rows if "hợp nhất" in r["report_type"]]
     assert len(rows) >= period_count and len(rows) <= 20
     historical = [r for r in rows if "2025-Q1" <= r["period"] <= "2026-Q3"]
     assert len(historical) == period_count
@@ -55,4 +58,4 @@ for ticker, (period_count, pb_count) in EXPECTED.items():
     for row in historical:
         assert row.get("roa") is not None and row.get("roe") is not None
         check(ticker, row)
-print("PASS valuation SOP regression: 28 historical periods, 25 applicable P/B, three prelisting blanks")
+print("PASS valuation SOP regression: 42 historical periods, 39 applicable P/B, three prelisting blanks")
