@@ -1974,7 +1974,10 @@
         "broker_financial_expense",
         "income_tax_current",
         "roa",
-        "roe"
+        "roe",
+        "pb",
+        "price",
+        "market_cap"
       ],
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
       "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
@@ -2433,7 +2436,10 @@
         "cash_ending_ytd",
         "net_profit_attributable",
         "roa",
-        "roe"
+        "roe",
+        "pb",
+        "price",
+        "market_cap"
       ],
       "financial_line_items_rejected_fields": [],
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
@@ -2924,7 +2930,10 @@
         "income_tax_current",
         "net_profit_attributable",
         "roa",
-        "roe"
+        "roe",
+        "pb",
+        "price",
+        "market_cap"
       ],
       "financial_line_items_rejected_fields": [],
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
@@ -3434,7 +3443,10 @@
         "income_tax_current",
         "net_profit_attributable",
         "roa",
-        "roe"
+        "roe",
+        "pb",
+        "price",
+        "market_cap"
       ],
       "financial_line_items_rejected_fields": [],
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
