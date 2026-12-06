@@ -1,7 +1,7 @@
 {
   "ticker": "GEG",
   "scope": "consolidated",
-  "status": "partial_b01_visual_verified_price_manifest_missing_retry_split",
+  "status": "seven_raw_closes_six_B01_verified_preference_accounting_reference_only",
   "base_commit": "e6d8e9dbaac37a26eefcc3fcbd590e708f22ae1a",
   "previous_completed": {
     "pr": 279,
@@ -60,6 +60,14 @@
         18
       ],
       "note": "Amended charter Article 5 clause 5: under specified dissolution/restructuring/default/change-of-control/asset transfer events preferred holders can receive subscription consideration plus contract-defined amounts and overdue dividend interest/other amounts due. Amounts depend on subscription agreement; no exact full priority claim established. Ordinary equity after subtracting code411b only may be shown as explicitly labeled accounting-capital-basis metric, not verified liquidation or fully diluted equity; ordinary P/B remains withheld until basis and dividend obligations verified."
+    },
+    "ordinary_share_register_source": "https://vsdc.vn/vi/s-detail/4626",
+    "registered_stock_dividend_date": "2026-07-10",
+    "stock_dividend_issued_shares": 17912154,
+    "accounting_treatment_corroboration": {
+      "url": "https://financialfilings.com/filings/cong-ty-co-phan-ien-gia-lai/interim-quarterly-report/2026/76054030/",
+      "scope": "separate (not consolidated)",
+      "note": "V.19(a–d), printed pp25–26: ordinary 376220525, preferred 56496000 both issued and outstanding; 2026 ordinary stock dividend completed June, 17912154 shares; 2025 preference buyback reduced capital 77040000000 and premium 6237171171; total equity reduction 83277171171; 2026 preference dividends 16948800000 already deducted in retained earnings and recognized payable in V.17. Do not deduct again. This source cannot supply consolidated NCI."
     }
   },
   "periods": [
@@ -69,7 +77,7 @@
       "parent_equity_million_vnd": 4809647.975997,
       "nci_million_vnd": 1567565.680628,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/GEG_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
-      "status": "b01_capital_verified_preference_entitlement_pending",
+      "status": "B01_visual_and_price_verified_accounting_basis_reference_only",
       "b01_visual": {
         "page": 8,
         "printed_page": 2,
@@ -81,6 +89,80 @@
         "preferred_capital_vnd": "642000000000",
         "share_premium_vnd": "20700057484",
         "treasury_line_present": false
+      },
+      "price_evidence": {
+        "period": "2025-Q1",
+        "date": "2025-03-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGEG~date%3A2025-03-31&size=10",
+            "sha256": "d30f07df8870282fd77b56934826774f6873cfca15a1458e390df1992975ee65",
+            "raw_thousand_vnd": 14.15,
+            "adjusted_thousand_vnd": 13.476,
+            "volume": 1231000,
+            "row": {
+              "code": "GEG",
+              "date": "2025-03-31",
+              "time": "15:03:25",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 13.9,
+              "ceilingPrice": 14.85,
+              "floorPrice": 12.95,
+              "open": 13.8,
+              "high": 14.15,
+              "low": 13.7,
+              "close": 14.15,
+              "average": 13.987,
+              "adOpen": 13.143,
+              "adHigh": 13.476,
+              "adLow": 13.048,
+              "adClose": 13.476,
+              "adAverage": 13.321,
+              "nmVolume": 1231000,
+              "nmValue": 17217800000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": 0.25,
+              "adChange": 0.2381,
+              "pctChange": 1.7986
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=GEG&StartDate=03%2F31%2F2025&EndDate=03%2F31%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "071330110da6189150a0a69ef836df3e2206455445179ee87df9c9b47661fb46",
+            "raw_thousand_vnd": 14.15,
+            "adjusted_thousand_vnd": 13.48,
+            "volume": 1231000,
+            "row": {
+              "Symbol": "GEG",
+              "Ngay": "31/03/2025",
+              "GiaThamChieu": 13.9,
+              "GiaDieuChinh": 13.48,
+              "GiaDongCua": 14.15,
+              "ThayDoi": "+0,25 (+1,80%)",
+              "KhoiLuongKhopLenh": 1231000,
+              "GiaTriKhopLenh": 17.22,
+              "KLThoaThuan": 40000,
+              "GtThoaThuan": 0.58,
+              "GiaMoCua": 13.8,
+              "GiaCaoNhat": 14.15,
+              "GiaThapNhat": 13.7
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 14150
+      },
+      "price_vnd": 14150,
+      "accounting_capital_basis_candidate": {
+        "ordinary_shares": 358308371,
+        "ordinary_book_equity_vnd": "4167647975997",
+        "price_vnd": 14150,
+        "bvps_vnd": 11631.455788670368,
+        "pb": 1.22,
+        "status": "reference_only_not_published",
+        "method": "Parent equity less reported code411b preferred capital. Excludes contingent contractual claims; not liquidation value or fully diluted value. Ordinary outstanding count and preference-related accounting treatment require final cross-check before publication."
       }
     },
     {
@@ -89,7 +171,92 @@
       "parent_equity_million_vnd": 4937387.820688,
       "nci_million_vnd": 1559460.321498,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/GEG_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
-      "status": "pending"
+      "status": "B01_visual_and_price_verified_accounting_basis_reference_only",
+      "price_evidence": {
+        "period": "2025-Q2",
+        "date": "2025-06-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGEG~date%3A2025-06-30&size=10",
+            "sha256": "b08d5c7b902f73cfd6fb865e97cf4944733191a4c23654fc173888ae7b48fc86",
+            "raw_thousand_vnd": 16.15,
+            "adjusted_thousand_vnd": 15.381,
+            "volume": 2053800,
+            "row": {
+              "code": "GEG",
+              "date": "2025-06-30",
+              "time": "15:06:02",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 16.25,
+              "ceilingPrice": 17.35,
+              "floorPrice": 15.15,
+              "open": 16.2,
+              "high": 16.45,
+              "low": 16.1,
+              "close": 16.15,
+              "average": 16.209,
+              "adOpen": 15.429,
+              "adHigh": 15.667,
+              "adLow": 15.334,
+              "adClose": 15.381,
+              "adAverage": 15.437,
+              "nmVolume": 2053800,
+              "nmValue": 33289065000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.1,
+              "adChange": -0.0952,
+              "pctChange": -0.6154
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=GEG&StartDate=06%2F30%2F2025&EndDate=06%2F30%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "fbb8f144e55f050f9e04cdec37c9ed71e4805e6f97533dd88863e3c3cb3f5d3c",
+            "raw_thousand_vnd": 16.15,
+            "adjusted_thousand_vnd": 15.38,
+            "volume": 2053800,
+            "row": {
+              "Symbol": "GEG",
+              "Ngay": "30/06/2025",
+              "GiaThamChieu": 16.25,
+              "GiaDieuChinh": 15.38,
+              "GiaDongCua": 16.15,
+              "ThayDoi": "-0,10 (-0,62%)",
+              "KhoiLuongKhopLenh": 2053800,
+              "GiaTriKhopLenh": 33.29,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 16.2,
+              "GiaCaoNhat": 16.45,
+              "GiaThapNhat": 16.1
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 16150
+      },
+      "price_vnd": 16150,
+      "b01_visual": {
+        "page": 8,
+        "printed_page": 2,
+        "artifact_id": 15997035001,
+        "group_equity_vnd": "6496848142186",
+        "nci_vnd": "1559460321498",
+        "parent_equity_vnd": "4937387820688",
+        "ordinary_capital_vnd": "3583083710000",
+        "preferred_capital_vnd": "642000000000",
+        "treasury_line_present": false
+      },
+      "accounting_capital_basis_candidate": {
+        "ordinary_shares": 358308371,
+        "ordinary_book_equity_vnd": "4295387820688",
+        "price_vnd": 16150,
+        "bvps_vnd": 11987.963911365052,
+        "pb": 1.35,
+        "status": "reference_only_not_published",
+        "method": "Parent equity less reported code411b preferred capital. Excludes contingent contractual claims; not liquidation value or fully diluted value. Ordinary outstanding count and preference-related accounting treatment require final cross-check before publication."
+      }
     },
     {
       "period": "2025-Q3",
@@ -97,7 +264,92 @@
       "parent_equity_million_vnd": 5008341.099594,
       "nci_million_vnd": 1564848.984731,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/GEG_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
-      "status": "pending"
+      "status": "B01_visual_and_price_verified_accounting_basis_reference_only",
+      "price_evidence": {
+        "period": "2025-Q3",
+        "date": "2025-09-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGEG~date%3A2025-09-30&size=10",
+            "sha256": "e4bd6dde667a27012ff4c593cb22084767cba8d7c053beb9954d8cad702e2ed7",
+            "raw_thousand_vnd": 16.3,
+            "adjusted_thousand_vnd": 15.524,
+            "volume": 935200,
+            "row": {
+              "code": "GEG",
+              "date": "2025-09-30",
+              "time": "15:09:02",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 16.2,
+              "ceilingPrice": 17.3,
+              "floorPrice": 15.1,
+              "open": 16.2,
+              "high": 16.3,
+              "low": 16,
+              "close": 16.3,
+              "average": 16.169,
+              "adOpen": 15.429,
+              "adHigh": 15.524,
+              "adLow": 15.238,
+              "adClose": 15.524,
+              "adAverage": 15.399,
+              "nmVolume": 935200,
+              "nmValue": 15121010000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": 0.1,
+              "adChange": 0.0952,
+              "pctChange": 0.6173
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=GEG&StartDate=09%2F30%2F2025&EndDate=09%2F30%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "22b34b2ffe07aa49c694078c8af25ad3d4b0a169967ac135b44789896ee84603",
+            "raw_thousand_vnd": 16.3,
+            "adjusted_thousand_vnd": 15.52,
+            "volume": 935200,
+            "row": {
+              "Symbol": "GEG",
+              "Ngay": "30/09/2025",
+              "GiaThamChieu": 16.2,
+              "GiaDieuChinh": 15.52,
+              "GiaDongCua": 16.3,
+              "ThayDoi": "+0,10 (+0,62%)",
+              "KhoiLuongKhopLenh": 935200,
+              "GiaTriKhopLenh": 15.12,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 16.2,
+              "GiaCaoNhat": 16.3,
+              "GiaThapNhat": 16
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 16300
+      },
+      "price_vnd": 16300,
+      "b01_visual": {
+        "page": 6,
+        "printed_page": 2,
+        "artifact_id": 15997035001,
+        "group_equity_vnd": "6573190084325",
+        "nci_vnd": "1564848984731",
+        "parent_equity_vnd": "5008341099594",
+        "ordinary_capital_vnd": "3583083710000",
+        "preferred_capital_vnd": "642000000000",
+        "treasury_line_present": false
+      },
+      "accounting_capital_basis_candidate": {
+        "ordinary_shares": 358308371,
+        "ordinary_book_equity_vnd": "4366341099594",
+        "price_vnd": 16300,
+        "bvps_vnd": 12185.986856539279,
+        "pb": 1.34,
+        "status": "reference_only_not_published",
+        "method": "Parent equity less reported code411b preferred capital. Excludes contingent contractual claims; not liquidation value or fully diluted value. Ordinary outstanding count and preference-related accounting treatment require final cross-check before publication."
+      }
     },
     {
       "period": "2025-Q4",
@@ -105,7 +357,7 @@
       "parent_equity_million_vnd": 4964645.836433,
       "nci_million_vnd": 1533066.029394,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/GEG_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
-      "status": "b01_capital_verified_preference_entitlement_pending",
+      "status": "B01_visual_and_price_verified_accounting_basis_reference_only",
       "b01_visual": {
         "page": 7,
         "printed_page": 2,
@@ -117,6 +369,80 @@
         "preferred_capital_vnd": "564960000000",
         "share_premium_vnd": "14462886313",
         "treasury_line_present": false
+      },
+      "price_evidence": {
+        "period": "2025-Q4",
+        "date": "2025-12-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGEG~date%3A2025-12-31&size=10",
+            "sha256": "ff4dfbc7e3da63857994235f3ef4340b8dd72f74f8ddb0f797c39f084806a9d1",
+            "raw_thousand_vnd": 15.4,
+            "adjusted_thousand_vnd": 14.667,
+            "volume": 1194800,
+            "row": {
+              "code": "GEG",
+              "date": "2025-12-31",
+              "time": "15:12:12",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 15.05,
+              "ceilingPrice": 16.1,
+              "floorPrice": 14,
+              "open": 15.05,
+              "high": 15.4,
+              "low": 14.65,
+              "close": 15.4,
+              "average": 15.156,
+              "adOpen": 14.334,
+              "adHigh": 14.667,
+              "adLow": 13.953,
+              "adClose": 14.667,
+              "adAverage": 14.435,
+              "nmVolume": 1194800,
+              "nmValue": 18108565000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": 0.35,
+              "adChange": 0.3333,
+              "pctChange": 2.3256
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=GEG&StartDate=12%2F31%2F2025&EndDate=12%2F31%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "0942b9f1aa6d1f2d128f348927d5c49554029c670df62243ae20ef856ea9ea18",
+            "raw_thousand_vnd": 15.4,
+            "adjusted_thousand_vnd": 14.67,
+            "volume": 1194800,
+            "row": {
+              "Symbol": "GEG",
+              "Ngay": "31/12/2025",
+              "GiaThamChieu": 15.05,
+              "GiaDieuChinh": 14.67,
+              "GiaDongCua": 15.4,
+              "ThayDoi": "+0,35 (+2,33%)",
+              "KhoiLuongKhopLenh": 1194800,
+              "GiaTriKhopLenh": 18.11,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 15.05,
+              "GiaCaoNhat": 15.4,
+              "GiaThapNhat": 14.65
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 15400
+      },
+      "price_vnd": 15400,
+      "accounting_capital_basis_candidate": {
+        "ordinary_shares": 358308371,
+        "ordinary_book_equity_vnd": "4399685836433",
+        "price_vnd": 15400,
+        "bvps_vnd": 12279.048418974839,
+        "pb": 1.25,
+        "status": "reference_only_not_published",
+        "method": "Parent equity less reported code411b preferred capital. Excludes contingent contractual claims; not liquidation value or fully diluted value. Ordinary outstanding count and preference-related accounting treatment require final cross-check before publication."
       }
     },
     {
@@ -125,7 +451,92 @@
       "parent_equity_million_vnd": 5171058.145686,
       "nci_million_vnd": 1590001.77076,
       "source_url": "https://static2.vietstock.vn/vietstock/2026/4/29/20260429___geg___bao_cao_tai_chinh_hop_nhat_q1_2026___giai_trinh__song_ngu_.pdf",
-      "status": "pending"
+      "status": "B01_visual_and_price_verified_accounting_basis_reference_only",
+      "price_evidence": {
+        "period": "2026-Q1",
+        "date": "2026-03-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGEG~date%3A2026-03-31&size=10",
+            "sha256": "aadac64bab555de511dc9a45d341de79490efdcbffdfb5dd72bc70b10cf5e5f3",
+            "raw_thousand_vnd": 16.55,
+            "adjusted_thousand_vnd": 15.762,
+            "volume": 2493700,
+            "row": {
+              "code": "GEG",
+              "date": "2026-03-31",
+              "time": "15:03:02",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 16.9,
+              "ceilingPrice": 18.05,
+              "floorPrice": 15.75,
+              "open": 17,
+              "high": 17.05,
+              "low": 16.5,
+              "close": 16.55,
+              "average": 16.681,
+              "adOpen": 16.191,
+              "adHigh": 16.238,
+              "adLow": 15.715,
+              "adClose": 15.762,
+              "adAverage": 15.887,
+              "nmVolume": 2493700,
+              "nmValue": 41596845000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.35,
+              "adChange": -0.3333,
+              "pctChange": -2.071
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=GEG&StartDate=03%2F31%2F2026&EndDate=03%2F31%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "6d5705589729eb3d5f2ce64266db07d40f909e7e1a758fd4dbed66faf810b78f",
+            "raw_thousand_vnd": 16.55,
+            "adjusted_thousand_vnd": 15.76,
+            "volume": 2493700,
+            "row": {
+              "Symbol": "GEG",
+              "Ngay": "31/03/2026",
+              "GiaThamChieu": 16.9,
+              "GiaDieuChinh": 15.76,
+              "GiaDongCua": 16.55,
+              "ThayDoi": "-0,35 (-2,07%)",
+              "KhoiLuongKhopLenh": 2493700,
+              "GiaTriKhopLenh": 41.6,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 17,
+              "GiaCaoNhat": 17.05,
+              "GiaThapNhat": 16.5
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 16550
+      },
+      "price_vnd": 16550,
+      "b01_visual": {
+        "page": 7,
+        "printed_page": 2,
+        "artifact_id": 15997035001,
+        "group_equity_vnd": "6761059916446",
+        "nci_vnd": "1590001770760",
+        "parent_equity_vnd": "5171058145686",
+        "ordinary_capital_vnd": "3583083710000",
+        "preferred_capital_vnd": "564960000000",
+        "treasury_line_present": false
+      },
+      "accounting_capital_basis_candidate": {
+        "ordinary_shares": 358308371,
+        "ordinary_book_equity_vnd": "4606098145686",
+        "price_vnd": 16550,
+        "bvps_vnd": 12855.12290106669,
+        "pb": 1.29,
+        "status": "reference_only_not_published",
+        "method": "Parent equity less reported code411b preferred capital. Excludes contingent contractual claims; not liquidation value or fully diluted value. Ordinary outstanding count and preference-related accounting treatment require final cross-check before publication."
+      }
     },
     {
       "period": "2026-Q2",
@@ -133,7 +544,92 @@
       "parent_equity_million_vnd": 5180453.903641,
       "nci_million_vnd": 1570575.747143,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/GEG_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
-      "status": "pending"
+      "status": "B01_visual_and_price_verified_accounting_basis_reference_only",
+      "price_evidence": {
+        "period": "2026-Q2",
+        "date": "2026-06-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGEG~date%3A2026-06-30&size=10",
+            "sha256": "062f9698a6a34f31c1f2bdb0e0c1a4a489898ee38ca7092b331704785c4a7212",
+            "raw_thousand_vnd": 14.7,
+            "adjusted_thousand_vnd": 14.7,
+            "volume": 1151800,
+            "row": {
+              "code": "GEG",
+              "date": "2026-06-30",
+              "time": "15:06:03",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 13.8,
+              "ceilingPrice": 14.75,
+              "floorPrice": 12.85,
+              "open": 13.75,
+              "high": 14.7,
+              "low": 13.65,
+              "close": 14.7,
+              "average": 14.554,
+              "adOpen": 13.75,
+              "adHigh": 14.7,
+              "adLow": 13.65,
+              "adClose": 14.7,
+              "adAverage": 14.554,
+              "nmVolume": 1151800,
+              "nmValue": 16763870000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": 0.9,
+              "adChange": 0.9,
+              "pctChange": 6.5217
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=GEG&StartDate=06%2F30%2F2026&EndDate=06%2F30%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "a3074b2a5ad63b3cba4af0bcb19974e4ecaa744d98b056cb2006508799555f74",
+            "raw_thousand_vnd": 14.7,
+            "adjusted_thousand_vnd": 14.7,
+            "volume": 1151800,
+            "row": {
+              "Symbol": "GEG",
+              "Ngay": "30/06/2026",
+              "GiaThamChieu": 13.8,
+              "GiaDieuChinh": 14.7,
+              "GiaDongCua": 14.7,
+              "ThayDoi": "+0,90 (+6,52%)",
+              "KhoiLuongKhopLenh": 1151800,
+              "GiaTriKhopLenh": 16.76,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 13.75,
+              "GiaCaoNhat": 14.7,
+              "GiaThapNhat": 13.65
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 14700
+      },
+      "price_vnd": 14700,
+      "b01_visual": {
+        "page": 5,
+        "printed_page": 2,
+        "artifact_id": 15997035001,
+        "group_equity_vnd": "6751029650784",
+        "nci_vnd": "1570575747143",
+        "parent_equity_vnd": "5180453903641",
+        "ordinary_capital_vnd": "3762205250000",
+        "preferred_capital_vnd": "564960000000",
+        "treasury_line_present": false
+      },
+      "accounting_capital_basis_candidate": {
+        "ordinary_shares": 376220525,
+        "ordinary_book_equity_vnd": "4615493903641",
+        "price_vnd": 14700,
+        "bvps_vnd": 12268.054497135689,
+        "pb": 1.2,
+        "status": "reference_only_not_published",
+        "method": "Parent equity less reported code411b preferred capital. Excludes contingent contractual claims; not liquidation value or fully diluted value. Ordinary outstanding count and preference-related accounting treatment require final cross-check before publication."
+      }
     },
     {
       "period": "2026-Q3",
@@ -141,10 +637,80 @@
       "parent_equity_million_vnd": null,
       "nci_million_vnd": null,
       "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2509731/20261030%20-%20GEG%20-%20BCTC%20hop%20nhat%20Q3.2026%20%2B%20giai%20trinh.pdf",
-      "status": "pending"
+      "status": "raw_price_verified",
+      "price_evidence": {
+        "period": "2026-Q3",
+        "date": "2026-09-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGEG~date%3A2026-09-30&size=10",
+            "sha256": "f87345e45ba02cb5e2afbf9f035618a88845e657b9932b5b1dd983c85eaf7c0b",
+            "raw_thousand_vnd": 11.9,
+            "adjusted_thousand_vnd": 11.9,
+            "volume": 152700,
+            "row": {
+              "code": "GEG",
+              "date": "2026-09-30",
+              "time": "15:09:04",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 11.95,
+              "ceilingPrice": 12.75,
+              "floorPrice": 11.15,
+              "open": 12.1,
+              "high": 12.1,
+              "low": 11.9,
+              "close": 11.9,
+              "average": 11.938,
+              "adOpen": 12.1,
+              "adHigh": 12.1,
+              "adLow": 11.9,
+              "adClose": 11.9,
+              "adAverage": 11.938,
+              "nmVolume": 152700,
+              "nmValue": 1822980000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.05,
+              "adChange": -0.05,
+              "pctChange": -0.4184
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=GEG&StartDate=09%2F30%2F2026&EndDate=09%2F30%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "674f76c00a4551ef06a03371192d408c74439ae3977500ba743e87a11bc9c592",
+            "raw_thousand_vnd": 11.9,
+            "adjusted_thousand_vnd": 11.9,
+            "volume": 152700,
+            "row": {
+              "Symbol": "GEG",
+              "Ngay": "30/09/2026",
+              "GiaThamChieu": 11.95,
+              "GiaDieuChinh": 11.9,
+              "GiaDongCua": 11.9,
+              "ThayDoi": "-0,05 (-0,42%)",
+              "KhoiLuongKhopLenh": 152700,
+              "GiaTriKhopLenh": 1.82,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 12.1,
+              "GiaCaoNhat": 12.1,
+              "GiaThapNhat": 11.9
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 11900
+      },
+      "price_vnd": 11900,
+      "separate_report_corroboration": {
+        "url": "https://financialfilings.com/filings/cong-ty-co-phan-ien-gia-lai/interim-quarterly-report/2026/76054030/",
+        "scope": "separate (not consolidated)",
+        "note": "V.19(a–d), printed pp25–26: ordinary 376220525, preferred 56496000 both issued and outstanding; 2026 ordinary stock dividend completed June, 17912154 shares; 2025 preference buyback reduced capital 77040000000 and premium 6237171171; total equity reduction 83277171171; 2026 preference dividends 16948800000 already deducted in retained earnings and recognized payable in V.17. Do not deduct again. This source cannot supply consolidated NCI."
+      }
     }
   ],
-  "note": "Preserve GEG H1 2026 cash-vintage exception; never reprocess completed ROA/ROE. Separate Q3 unchanged.",
+  "note": "No published P/B until basis is explicitly labeled and final accounting allocation verified. Q3 consolidated NCI remains missing. All prior ROA/ROE and statements preserved.",
   "partial_recovery": {
     "run": 47669606058,
     "conclusion": "cancelled",
@@ -168,5 +734,20 @@
     "second_run": 47669729352,
     "second_conclusion": "cancelled",
     "note": "Artifact from interrupted run is incomplete; never interpret successful upload as successful source retrieval. Reuse existing images; independently recover prices and remaining Q3 PDF."
+  },
+  "price_recovery": {
+    "run": 47670806729,
+    "job": 146149220442,
+    "conclusion": "success",
+    "artifact_id": 15996995730,
+    "artifact_sha256_reported": "bea25355161299ae4dab6699bf154895394d31ac0f290dc1d98518b3614a6809",
+    "exact_price_volume_match_periods": 7
+  },
+  "q3_recovery": {
+    "run": 47670806729,
+    "job": 146149220681,
+    "conclusion": "cancelled",
+    "official_hose_web_access": "failed",
+    "scope_note": "FinancialFilings results indexed as consolidated actually contain separate report 4,909,789,426,629 equity; never substitute for group. Need consolidated exact NCI from signed B01."
   }
 }
