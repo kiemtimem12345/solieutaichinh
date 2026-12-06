@@ -5,7 +5,28 @@ all_rows=json.loads(Path("data/financials-GEG.json").read_text(),parse_float=D)[
 rows=[r for r in all_rows if "hợp nhất" in r["report_type"]]
 expected={"2025-Q2":("4.08","9.80"),"2025-Q3":("2.10","4.90"),"2025-Q4":("2.53","5.88"),"2026-Q1":("6.97","15.91"),"2026-Q2":("0.21","0.48"),"2026-Q3":("2.56","5.91")}
 assert len(rows)==7 and rows[0]["period"]=="2025-Q1"
-assert rows[0].get("roa") is None and rows[0].get("roe") is None
+q=rows[0]
+m=q["source_validation"]["derived_ratio_basis"]
+j=json.loads(Path(m["opening_audit"]).read_text(),parse_float=D)
+assert j["visual_reviewed"] is True and j["scope"]=="consolidated"
+o,c=j["opening_vnd"],j["closing_vnd"]
+for z in (o,c):
+    assert D(z["assets"])==D(z["liabilities"])+D(z["equity"])
+    assert D(z["equity"])==D(z["parent_equity"])+D(z["nci"])
+assert o["assets"]=="15173556340436" and o["equity"]=="5764489022478"
+assert m["opening_period"]=="2024-12-31" and m["closing_period"]=="2025-Q1"
+assert m["scope"]=="consolidated" and m["annualization_factor"]==4
+assert m["opening_assets_vnd"]==o["assets"] and m["opening_equity_vnd"]==o["equity"]
+assert D(m["closing_assets_vnd"])==q["total_assets"]*1000000==D(c["assets"])
+assert D(m["closing_equity_vnd"])==q["equity"]*1000000==D(c["equity"])
+assert D(c["liabilities"])==q["total_liabilities"]*1000000
+assert D(m["net_profit_vnd"])==q["net_profit"]*1000000==D(j["net_profit_vnd"])
+assert '"net_profit":'+m["net_profit_vnd"] in Path(m["closing_source_regression"]).read_text()
+a=(D(o["assets"])+D(c["assets"]))/2
+e=(D(o["equity"])+D(c["equity"]))/2
+assert q["average_total_assets"]==a/1000000 and q["average_equity"]==e/1000000
+assert q["roa"]==(D(j["net_profit_vnd"])*400/a).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("15.88")
+assert q["roe"]==(D(j["net_profit_vnd"])*400/e).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("40.39")
 for i,q in enumerate(rows[1:],1):
     p=rows[i-1]
     m=q["source_validation"]["derived_ratio_basis"]
@@ -36,4 +57,4 @@ for i,q in enumerate(rows[1:],1):
 for q in all_rows:
     if "hợp nhất" not in q["report_type"]:
         assert q.get("roa") is None and q.get("roe") is None
-print("PASS GEG six consolidated quarterly ratios; parent scope isolated")
+print("PASS GEG seven consolidated quarterly ratios; parent scope isolated")
