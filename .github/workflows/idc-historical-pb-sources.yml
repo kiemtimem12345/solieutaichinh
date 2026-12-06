@@ -1,9 +1,6 @@
 name: IDC historical raw close recovery
 on:
-  pull_request:
-    paths:
-      - 'scripts/recover_idc_historical_pb.py'
-      - '.github/workflows/idc-historical-pb-sources.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
