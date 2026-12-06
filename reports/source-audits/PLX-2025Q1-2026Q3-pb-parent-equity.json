@@ -1,0 +1,77 @@
+{
+  "ticker": "PLX",
+  "scope": "consolidated",
+  "status": "source_recovery_pending",
+  "base_commit": "d946f68fe715af1d4307632b0b6c0c104cf26af9",
+  "prior_completed": {
+    "ticker": "GAS",
+    "pr": 277,
+    "production_run": 47666754854,
+    "financial_run": 47666754777,
+    "production_urls_passed": 45
+  },
+  "method": "Reuse GAS verified dual raw price and B01 visual workflow; parent equity excludes NCI. Preserve original as-filed Q4 and separate Q3 scope, no reassignment of reviewed YTD.",
+  "treasury_share_issue": {
+    "issued_shares": 1293878081,
+    "treasury_before_sale": 23285846,
+    "outstanding_before_sale": 1270592235,
+    "sale_disclosure_date": "2026-09-16",
+    "change_notice_date": "2026-09-17",
+    "outstanding_after_sale_candidate": 1293878081,
+    "audited_2025_share_note": "https://files.petrolimex.com.vn/files/6783dc1271ff449e95b74a9520964169/application%3Dpdf/0cef52a84ed140c4853adea8c1e23de6/20260331%20-%20PLX%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20nam%202025%20sau%20kiem%20toan.pdf#page=56",
+    "issuer_sale_notice": "https://pmsf.petrolimex.com.vn/ndi/thong_tin_co_dong/petrolimex-cong-bo-thong-tin-ve-ket-qua-giao-dich-ban-co-phieu-quy.html",
+    "status": "official audited text and issuer announcement located; verify actual quarter B01 and sale completion before publishing"
+  },
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "group_equity_million_vnd": 29520175.346383,
+      "nci_million_vnd": 3373133.379319,
+      "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/PLX_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "status": "pending_raw_price_and_share_evidence"
+    },
+    {
+      "period": "2025-Q2",
+      "group_equity_million_vnd": 28178197.883279,
+      "nci_million_vnd": 3160555.849966,
+      "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/PLX_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+      "status": "pending_raw_price_and_share_evidence"
+    },
+    {
+      "period": "2025-Q3",
+      "group_equity_million_vnd": 28899659.689362,
+      "nci_million_vnd": 3245223.567904,
+      "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/PLX_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
+      "status": "pending_raw_price_and_share_evidence"
+    },
+    {
+      "period": "2025-Q4",
+      "group_equity_million_vnd": 29476396.899076,
+      "nci_million_vnd": null,
+      "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/PLX_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
+      "status": "pending_raw_price_and_share_evidence"
+    },
+    {
+      "period": "2026-Q1",
+      "group_equity_million_vnd": 28883994.830871,
+      "nci_million_vnd": 3480828.768554,
+      "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/PLX_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+      "status": "pending_raw_price_and_share_evidence"
+    },
+    {
+      "period": "2026-Q2",
+      "group_equity_million_vnd": 29153584.431446,
+      "nci_million_vnd": 3413850.798118,
+      "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/PLX_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
+      "status": "pending_raw_price_and_share_evidence"
+    },
+    {
+      "period": "2026-Q3",
+      "group_equity_million_vnd": 31358992.964756,
+      "nci_million_vnd": 3403885.926136,
+      "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/PLX_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+      "status": "pending_raw_price_and_share_evidence"
+    }
+  ],
+  "note": "Q4/2025 NCI missing in snapshot; recover original Q4 not audited FY2025 vintage. Do not use registered shares or free float in place of outstanding. Existing parent CFF exception preserved."
+}
