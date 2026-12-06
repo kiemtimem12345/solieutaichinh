@@ -1,14 +1,14 @@
 {
   "ticker": "GEG",
   "scope": "consolidated",
-  "status": "seven_raw_closes_six_B01_verified_preference_accounting_reference_only",
+  "status": "seven_accounting_capital_basis_ratios_source_verified_contractual_claims_unquantified",
   "base_commit": "e6d8e9dbaac37a26eefcc3fcbd590e708f22ae1a",
   "previous_completed": {
     "pr": 279,
     "financial_run": 47669466985,
     "production_run": 47669467019
   },
-  "method": "Exact raw closing prices and ordinary outstanding share count. Compute ordinary book equity only after source-supported allocation of preferred equity; no implied conversion or use of total group equity. Distinguish accounting carrying capital from hypothetical repurchase/liquidation proceeds.",
+  "method": "Labeled accounting-capital-basis P/B only: unadjusted ordinary close times ordinary outstanding shares divided by same-period as-filed consolidated parent equity minus reported code411b preference contributed capital. No additional deduction of dividends already recognized in retained earnings or repurchase costs already recorded. Contractual preference rights beyond contributed capital are not fully quantified.",
   "preferred_shares": {
     "original_issue_price_vnd": 10000,
     "initial_count": 64200000,
@@ -50,7 +50,10 @@
         "reduction_vnd": "77040000000",
         "cash_paid_vnd": "82864224000",
         "difference_vnd": "5824224000",
-        "note": "Capital reduction confirmed. Difference between cash paid and nominal reduction is not a second deduction from equity; check note24 rather than reclassifying residual."
+        "note": "Source note24 confirms capital and premium reduction. No additional subtraction of cash paid or difference. 2025 as-filed closing values retained despite later 120,000 VND group and 18,333 VND NCI comparative differences.",
+        "note24_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/GEG_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=39",
+        "reported_total_equity_reduction_vnd": "83277171171",
+        "reported_premium_reduction_vnd": "6237171171"
       }
     },
     "liquidation_and_special_event_terms": {
@@ -59,7 +62,7 @@
         17,
         18
       ],
-      "note": "Amended charter Article 5 clause 5: under specified dissolution/restructuring/default/change-of-control/asset transfer events preferred holders can receive subscription consideration plus contract-defined amounts and overdue dividend interest/other amounts due. Amounts depend on subscription agreement; no exact full priority claim established. Ordinary equity after subtracting code411b only may be shown as explicitly labeled accounting-capital-basis metric, not verified liquidation or fully diluted equity; ordinary P/B remains withheld until basis and dividend obligations verified."
+      "note": "Charter provides additional contractual entitlements in specified events, including contingent amounts; subscription agreement full amounts not public. Accounting-capital basis is a distinct proxy only: parent equity minus separately reported 411b preferred contributed capital. Not exact contractual residual, liquidation, redemption, or diluted BVPS. Visible labels required on table, peers and chart."
     },
     "ordinary_share_register_source": "https://vsdc.vn/vi/s-detail/4626",
     "registered_stock_dividend_date": "2026-07-10",
@@ -68,6 +71,30 @@
       "url": "https://financialfilings.com/filings/cong-ty-co-phan-ien-gia-lai/interim-quarterly-report/2026/76054030/",
       "scope": "separate (not consolidated)",
       "note": "V.19(a–d), printed pp25–26: ordinary 376220525, preferred 56496000 both issued and outstanding; 2026 ordinary stock dividend completed June, 17912154 shares; 2025 preference buyback reduced capital 77040000000 and premium 6237171171; total equity reduction 83277171171; 2026 preference dividends 16948800000 already deducted in retained earnings and recognized payable in V.17. Do not deduct again. This source cannot supply consolidated NCI."
+    },
+    "consolidated_preference_dividend_treatment": {
+      "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/GEG_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=39",
+      "pdf_pages": [
+        39,
+        40
+      ],
+      "printed_pages": [
+        34,
+        35
+      ],
+      "visually_reviewed": true,
+      "ordinary_outstanding": 376220525,
+      "preferred_outstanding": 56496000,
+      "opening_ordinary_outstanding": 358308371,
+      "opening_preferred_outstanding": 56496000,
+      "preferred_capital_vnd": "564960000000",
+      "preference_dividend_already_deducted_vnd": "16948800000",
+      "buyback_2025_capital_reduction_vnd": "77040000000",
+      "buyback_2025_premium_reduction_vnd": "6237171171",
+      "buyback_2025_total_equity_reduction_vnd": "83277171171",
+      "ordinary_stock_dividend_capital_increase_vnd": "179121540000",
+      "nci_vnd": "1581100532967",
+      "group_equity_vnd": "6851267429041"
     }
   },
   "periods": [
@@ -77,7 +104,7 @@
       "parent_equity_million_vnd": 4809647.975997,
       "nci_million_vnd": 1567565.680628,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/GEG_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
-      "status": "B01_visual_and_price_verified_accounting_basis_reference_only",
+      "status": "verified_accounting_capital_basis_only",
       "b01_visual": {
         "page": 8,
         "printed_page": 2,
@@ -161,9 +188,13 @@
         "price_vnd": 14150,
         "bvps_vnd": 11631.455788670368,
         "pb": 1.22,
-        "status": "reference_only_not_published",
-        "method": "Parent equity less reported code411b preferred capital. Excludes contingent contractual claims; not liquidation value or fully diluted value. Ordinary outstanding count and preference-related accounting treatment require final cross-check before publication."
-      }
+        "status": "source_verified_labeled_accounting_basis",
+        "method": "Labeled accounting-capital-basis P/B only: unadjusted ordinary close times ordinary outstanding shares divided by same-period as-filed consolidated parent equity minus reported code411b preference contributed capital. No additional deduction of dividends already recognized in retained earnings or repurchase costs already recorded. Contractual preference rights beyond contributed capital are not fully quantified."
+      },
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/GEG_Baocaotaichinh_Q1_2025_Hopnhat.pdf#page=8",
+      "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGEG~date%3A2025-03-31&size=10",
+      "market_cap_million_vnd": 5070063.44965,
+      "ordinary_share_basis": "411a divided by nominal 10000 VND, no treasury line; corroborated by note24 opening/closing ordinary share count and 2026 stock dividend movement, no conversion assumed."
     },
     {
       "period": "2025-Q2",
@@ -171,7 +202,7 @@
       "parent_equity_million_vnd": 4937387.820688,
       "nci_million_vnd": 1559460.321498,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/GEG_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
-      "status": "B01_visual_and_price_verified_accounting_basis_reference_only",
+      "status": "verified_accounting_capital_basis_only",
       "price_evidence": {
         "period": "2025-Q2",
         "date": "2025-06-30",
@@ -254,9 +285,13 @@
         "price_vnd": 16150,
         "bvps_vnd": 11987.963911365052,
         "pb": 1.35,
-        "status": "reference_only_not_published",
-        "method": "Parent equity less reported code411b preferred capital. Excludes contingent contractual claims; not liquidation value or fully diluted value. Ordinary outstanding count and preference-related accounting treatment require final cross-check before publication."
-      }
+        "status": "source_verified_labeled_accounting_basis",
+        "method": "Labeled accounting-capital-basis P/B only: unadjusted ordinary close times ordinary outstanding shares divided by same-period as-filed consolidated parent equity minus reported code411b preference contributed capital. No additional deduction of dividends already recognized in retained earnings or repurchase costs already recorded. Contractual preference rights beyond contributed capital are not fully quantified."
+      },
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/GEG_Baocaotaichinh_Q2_2025_Hopnhat.pdf#page=8",
+      "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGEG~date%3A2025-06-30&size=10",
+      "market_cap_million_vnd": 5786680.19165,
+      "ordinary_share_basis": "411a divided by nominal 10000 VND, no treasury line; corroborated by note24 opening/closing ordinary share count and 2026 stock dividend movement, no conversion assumed."
     },
     {
       "period": "2025-Q3",
@@ -264,7 +299,7 @@
       "parent_equity_million_vnd": 5008341.099594,
       "nci_million_vnd": 1564848.984731,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/GEG_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
-      "status": "B01_visual_and_price_verified_accounting_basis_reference_only",
+      "status": "verified_accounting_capital_basis_only",
       "price_evidence": {
         "period": "2025-Q3",
         "date": "2025-09-30",
@@ -347,9 +382,13 @@
         "price_vnd": 16300,
         "bvps_vnd": 12185.986856539279,
         "pb": 1.34,
-        "status": "reference_only_not_published",
-        "method": "Parent equity less reported code411b preferred capital. Excludes contingent contractual claims; not liquidation value or fully diluted value. Ordinary outstanding count and preference-related accounting treatment require final cross-check before publication."
-      }
+        "status": "source_verified_labeled_accounting_basis",
+        "method": "Labeled accounting-capital-basis P/B only: unadjusted ordinary close times ordinary outstanding shares divided by same-period as-filed consolidated parent equity minus reported code411b preference contributed capital. No additional deduction of dividends already recognized in retained earnings or repurchase costs already recorded. Contractual preference rights beyond contributed capital are not fully quantified."
+      },
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/GEG_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=6",
+      "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGEG~date%3A2025-09-30&size=10",
+      "market_cap_million_vnd": 5840426.4473,
+      "ordinary_share_basis": "411a divided by nominal 10000 VND, no treasury line; corroborated by note24 opening/closing ordinary share count and 2026 stock dividend movement, no conversion assumed."
     },
     {
       "period": "2025-Q4",
@@ -357,7 +396,7 @@
       "parent_equity_million_vnd": 4964645.836433,
       "nci_million_vnd": 1533066.029394,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/GEG_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
-      "status": "B01_visual_and_price_verified_accounting_basis_reference_only",
+      "status": "verified_accounting_capital_basis_only",
       "b01_visual": {
         "page": 7,
         "printed_page": 2,
@@ -441,9 +480,13 @@
         "price_vnd": 15400,
         "bvps_vnd": 12279.048418974839,
         "pb": 1.25,
-        "status": "reference_only_not_published",
-        "method": "Parent equity less reported code411b preferred capital. Excludes contingent contractual claims; not liquidation value or fully diluted value. Ordinary outstanding count and preference-related accounting treatment require final cross-check before publication."
-      }
+        "status": "source_verified_labeled_accounting_basis",
+        "method": "Labeled accounting-capital-basis P/B only: unadjusted ordinary close times ordinary outstanding shares divided by same-period as-filed consolidated parent equity minus reported code411b preference contributed capital. No additional deduction of dividends already recognized in retained earnings or repurchase costs already recorded. Contractual preference rights beyond contributed capital are not fully quantified."
+      },
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/GEG_Baocaotaichinh_Q4_2025_Hopnhat.pdf#page=7",
+      "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGEG~date%3A2025-12-31&size=10",
+      "market_cap_million_vnd": 5517948.9134,
+      "ordinary_share_basis": "411a divided by nominal 10000 VND, no treasury line; corroborated by note24 opening/closing ordinary share count and 2026 stock dividend movement, no conversion assumed."
     },
     {
       "period": "2026-Q1",
@@ -451,7 +494,7 @@
       "parent_equity_million_vnd": 5171058.145686,
       "nci_million_vnd": 1590001.77076,
       "source_url": "https://static2.vietstock.vn/vietstock/2026/4/29/20260429___geg___bao_cao_tai_chinh_hop_nhat_q1_2026___giai_trinh__song_ngu_.pdf",
-      "status": "B01_visual_and_price_verified_accounting_basis_reference_only",
+      "status": "verified_accounting_capital_basis_only",
       "price_evidence": {
         "period": "2026-Q1",
         "date": "2026-03-31",
@@ -534,9 +577,13 @@
         "price_vnd": 16550,
         "bvps_vnd": 12855.12290106669,
         "pb": 1.29,
-        "status": "reference_only_not_published",
-        "method": "Parent equity less reported code411b preferred capital. Excludes contingent contractual claims; not liquidation value or fully diluted value. Ordinary outstanding count and preference-related accounting treatment require final cross-check before publication."
-      }
+        "status": "source_verified_labeled_accounting_basis",
+        "method": "Labeled accounting-capital-basis P/B only: unadjusted ordinary close times ordinary outstanding shares divided by same-period as-filed consolidated parent equity minus reported code411b preference contributed capital. No additional deduction of dividends already recognized in retained earnings or repurchase costs already recorded. Contractual preference rights beyond contributed capital are not fully quantified."
+      },
+      "shares_source": "https://static2.vietstock.vn/vietstock/2026/4/29/20260429___geg___bao_cao_tai_chinh_hop_nhat_q1_2026___giai_trinh__song_ngu_.pdf#page=7",
+      "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGEG~date%3A2026-03-31&size=10",
+      "market_cap_million_vnd": 5930003.54005,
+      "ordinary_share_basis": "411a divided by nominal 10000 VND, no treasury line; corroborated by note24 opening/closing ordinary share count and 2026 stock dividend movement, no conversion assumed."
     },
     {
       "period": "2026-Q2",
@@ -544,7 +591,7 @@
       "parent_equity_million_vnd": 5180453.903641,
       "nci_million_vnd": 1570575.747143,
       "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/GEG_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
-      "status": "B01_visual_and_price_verified_accounting_basis_reference_only",
+      "status": "verified_accounting_capital_basis_only",
       "price_evidence": {
         "period": "2026-Q2",
         "date": "2026-06-30",
@@ -627,9 +674,13 @@
         "price_vnd": 14700,
         "bvps_vnd": 12268.054497135689,
         "pb": 1.2,
-        "status": "reference_only_not_published",
-        "method": "Parent equity less reported code411b preferred capital. Excludes contingent contractual claims; not liquidation value or fully diluted value. Ordinary outstanding count and preference-related accounting treatment require final cross-check before publication."
-      }
+        "status": "source_verified_labeled_accounting_basis",
+        "method": "Labeled accounting-capital-basis P/B only: unadjusted ordinary close times ordinary outstanding shares divided by same-period as-filed consolidated parent equity minus reported code411b preference contributed capital. No additional deduction of dividends already recognized in retained earnings or repurchase costs already recorded. Contractual preference rights beyond contributed capital are not fully quantified."
+      },
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/GEG_Baocaotaichinh_Q2_2026_Hopnhat.pdf#page=5",
+      "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGEG~date%3A2026-06-30&size=10",
+      "market_cap_million_vnd": 5530441.7175,
+      "ordinary_share_basis": "411a divided by nominal 10000 VND, no treasury line; corroborated by note24 opening/closing ordinary share count and 2026 stock dividend movement, no conversion assumed."
     },
     {
       "period": "2026-Q3",
@@ -637,7 +688,7 @@
       "parent_equity_million_vnd": null,
       "nci_million_vnd": null,
       "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2509731/20261030%20-%20GEG%20-%20BCTC%20hop%20nhat%20Q3.2026%20%2B%20giai%20trinh.pdf",
-      "status": "raw_price_verified",
+      "status": "verified_accounting_capital_basis_only",
       "price_evidence": {
         "period": "2026-Q3",
         "date": "2026-09-30",
@@ -707,10 +758,68 @@
         "url": "https://financialfilings.com/filings/cong-ty-co-phan-ien-gia-lai/interim-quarterly-report/2026/76054030/",
         "scope": "separate (not consolidated)",
         "note": "V.19(a–d), printed pp25–26: ordinary 376220525, preferred 56496000 both issued and outstanding; 2026 ordinary stock dividend completed June, 17912154 shares; 2025 preference buyback reduced capital 77040000000 and premium 6237171171; total equity reduction 83277171171; 2026 preference dividends 16948800000 already deducted in retained earnings and recognized payable in V.17. Do not deduct again. This source cannot supply consolidated NCI."
-      }
+      },
+      "b01_visual": {
+        "page": 7,
+        "printed_page": 2,
+        "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/GEG_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=7",
+        "source_type": "signed issuer consolidated PDF, Vietstock copy, visual screenshot and extracted text",
+        "signed_date": "2026-10-27",
+        "group_equity_vnd": "6851267429041",
+        "nci_vnd": "1581100532967",
+        "parent_equity_vnd": "5270166896074",
+        "ordinary_capital_vnd": "3762205250000",
+        "preferred_capital_vnd": "564960000000",
+        "treasury_line_present": false,
+        "source_pdf_hash_status": "not_downloaded_new_visual_and_text_verified"
+      },
+      "consolidated_note24": {
+        "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/GEG_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=39",
+        "pdf_pages": [
+          39,
+          40
+        ],
+        "printed_pages": [
+          34,
+          35
+        ],
+        "visually_reviewed": true,
+        "ordinary_outstanding": 376220525,
+        "preferred_outstanding": 56496000,
+        "opening_ordinary_outstanding": 358308371,
+        "opening_preferred_outstanding": 56496000,
+        "preferred_capital_vnd": "564960000000",
+        "preference_dividend_already_deducted_vnd": "16948800000",
+        "buyback_2025_capital_reduction_vnd": "77040000000",
+        "buyback_2025_premium_reduction_vnd": "6237171171",
+        "buyback_2025_total_equity_reduction_vnd": "83277171171",
+        "ordinary_stock_dividend_capital_increase_vnd": "179121540000",
+        "nci_vnd": "1581100532967",
+        "group_equity_vnd": "6851267429041"
+      },
+      "consolidated_preference_dividend_payable": {
+        "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/GEG_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=33",
+        "note": 20,
+        "amount_vnd": "16948800000",
+        "text_verified": true,
+        "note24_visual_corroboration": true
+      },
+      "accounting_capital_basis_candidate": {
+        "ordinary_shares": 376220525,
+        "ordinary_book_equity_vnd": "4705206896074",
+        "price_vnd": 11900,
+        "bvps_vnd": 12506.513024705391,
+        "pb": 0.95,
+        "status": "source_verified_labeled_accounting_basis",
+        "method": "Labeled accounting-capital-basis P/B only: unadjusted ordinary close times ordinary outstanding shares divided by same-period as-filed consolidated parent equity minus reported code411b preference contributed capital. No additional deduction of dividends already recognized in retained earnings or repurchase costs already recorded. Contractual preference rights beyond contributed capital are not fully quantified."
+      },
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/GEG_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=40",
+      "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGEG~date%3A2026-09-30&size=10",
+      "market_cap_million_vnd": 4477024.2475,
+      "ordinary_share_basis": "Note24 direct outstanding count"
     }
   ],
-  "note": "No published P/B until basis is explicitly labeled and final accounting allocation verified. Q3 consolidated NCI remains missing. All prior ROA/ROE and statements preserved.",
+  "note": "Source-backed accounting-capital proxy, not unqualified liquidation or contractual common book value. Do not use later comparative Q4 2025 equity/NCI in first-issued quarter. Separate Q3 row, old cash exceptions and prior financial data unchanged.",
   "partial_recovery": {
     "run": 47669606058,
     "conclusion": "cancelled",
@@ -748,6 +857,8 @@
     "job": 146149220681,
     "conclusion": "cancelled",
     "official_hose_web_access": "failed",
-    "scope_note": "FinancialFilings results indexed as consolidated actually contain separate report 4,909,789,426,629 equity; never substitute for group. Need consolidated exact NCI from signed B01."
+    "scope_note": "FinancialFilings results indexed as consolidated actually contain separate report 4,909,789,426,629 equity; never substitute for group. Need consolidated exact NCI from signed B01.",
+    "resolution": "Vietstock original consolidated PDF now opens; direct visual B01 p7 and note24 pp39–40, bilingual text exact. No byte-hash claim for newly viewed PDF; prior failed runner retained in log.",
+    "resolved": true
   }
 }
