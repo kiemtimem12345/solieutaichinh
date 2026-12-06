@@ -1453,6 +1453,12 @@
     {
       "symbol": "VCI",
       "period": "2026-Q1",
+      "price": 26700,
+      "shares_outstanding": 850100000,
+      "valuation_shares_outstanding": 1147631925,
+      "bvps_post_right_vnd": 15091.447375224421,
+      "pb": 1.77,
+      "market_cap_post_right_million_vnd": 30641772.3975,
       "total_assets": 37097383.539481,
       "total_liabilities": 19777956.737216,
       "equity": 17319426.802265,
@@ -1510,11 +1516,21 @@
           "closing_equity_million_vnd": 17319426.802265,
           "rounding_decimals": 2
         },
-        "pb_pending_reason": "2026-03-26 ex-right price reset before April bonus-share completion; verify period-end outstanding count and comparable economic denominator, disclose legal vs pro forma valuation rather than mixing bases.",
-        "pb_pending_price_url": "https://web.stockbiz.vn/Stocks/VCI/LookupQuote.aspx?Date=01/04/2026",
-        "pb_ex_right_pending": {
-          "production_eligible": false,
-          "audit": "reports/source-audits/VCI-2026Q1-pb-ex-right-pending.json"
+        "pb_basis": {
+          "scope": "single_company_no_subsidiaries",
+          "basis_type": "post_entitlement_issuer_confirmed_allocation",
+          "price_date": "31/03/2026",
+          "price_unadjusted_vnd": 26700,
+          "price_source": "https://web.stockbiz.vn/Stocks/vci/LookupQuote.aspx?Date=01%2F04%2F2026",
+          "reported_ordinary_shares_outstanding": 850100000,
+          "valuation_shares_outstanding": 1147631925,
+          "shares_source": "https://static2.vietstock.vn/vietstock/2026/4/3/m88_20260403_20260402___vci___cbtt_bao_cao_ket_qua_dot_phat_hanh_cp_de_tang_von_tu_vcsh1775177184389a15slntt.pdf#page=6",
+          "reported_shares_source": "https://static2.vietstock.vn/vietstock/2026/4/20/m88_20260420_20260420___vci___bctc_q11776680194936phe0whkb.pdf#page=44",
+          "ex_right_date": "2026-03-26",
+          "allocation_date": "2026-03-27",
+          "parent_equity_million_vnd": 17319426.802265,
+          "audit": "reports/source-audits/VCI-2026Q1-pb-ex-right-pending.json",
+          "method": "Post-right closing price divided by post-entitlement BVPS; reported share count preserved separately; no statutory market cap asserted"
         }
       },
       "published_at": "2026-04-20",
