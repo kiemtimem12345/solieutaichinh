@@ -35,6 +35,12 @@ await page.locator('#stockReportBasis').selectOption('separate');
 assert.doesNotMatch(await page.locator('#stockStatementHead').innerText(),/Kiểm toán/);
 await page.locator('#stockReportBasis').selectOption('consolidated');
 await page.locator('[data-statement="ratios"]').click();
+const expectedPB={'Q1/2025':1.92,'Q2/2025':1.89,'Q3/2025':1.69,'Q4/2025':1.72,'Q1/2026':2.02,'Q2/2026':1.82,'Q3/2026':1.65};
+for(const unit of ['billion','million']){
+ await page.locator('#stockUnit').selectOption(unit);
+ for(const [period,pb] of Object.entries(expectedPB)) assert.equal(parseFloat((await cell(/^P\/B \(lần\)$/i,period)).replace(/,/g,'')),pb,period);
+}
+
 const percent=s=>{assert.match(s,/^-?[\d,]+(?:\.\d+)?%$/);return Number(s.slice(0,-1).replace(/,/g,''));};
 for(const unit of ['billion','million']){
  await page.locator('#stockUnit').selectOption(unit);
@@ -44,7 +50,7 @@ for(const unit of ['billion','million']){
  }
 }
 await page.locator('#stockReportBasis').selectOption('separate');
-for(const label of [/^ROA \(%\)$/i,/^ROE \(%\)$/i])assert.equal(await cell(label,'Q3/2026'),'—');
+for(const label of [/^ROA \(%\)$/i,/^ROE \(%\)$/i,/^P\/B \(lần\)$/i])assert.equal(await cell(label,'Q3/2026'),'—');
 console.log('PLX Q3 consolidated ratios in both units; parent isolated');
 assert.deepEqual(errors,[]);
 console.log('PLX browser acceptance checks passed');
