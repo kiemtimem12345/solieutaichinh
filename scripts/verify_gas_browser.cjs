@@ -45,6 +45,11 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
 assert.equal(await page.locator('#stockTableBody td.statement-row-label').filter({hasText:adjustment}).count(),0);
 await page.locator('#stockReportBasis').selectOption('consolidated');
 await page.locator('[data-statement="ratios"]').click();
+for(const [period,pb] of Object.entries({'Q1/2025':2.48,'Q2/2025':2.36,'Q3/2025':2.24,'Q4/2025':2.64,'Q1/2026':2.73,'Q2/2026':2.72,'Q3/2026':2.7})){
+ const raw=await cell(/^P\/B \(lần\)$/i,period);
+ assert.equal(parseFloat(raw.replace(/,/g,'')),pb,period+': '+raw);
+}
+
 const expectedRatios={'Q1/2025':[13.49,17.56],'Q2/2025':[22.54,28.90],'Q3/2025':[11.45,15.47],'Q4/2025':[5.92,8.28],'Q1/2026':[12.85,17.33],'Q2/2026':[24.60,34.20],'Q3/2026':[17.58,25.23]};
 const percent=s=>{assert.match(s,/^-?[\d,]+(?:\.\d+)?%$/);return Number(s.slice(0,-1).replace(/,/g,''));};
 for(const unit of ['billion','million']){
@@ -57,6 +62,7 @@ for(const unit of ['billion','million']){
  }
 }
 await page.locator('#stockReportBasis').selectOption('separate');
+assert.equal(await cell(/^P\/B \(lần\)$/i,'Q3/2026'),'—');
 for(const [label,v] of [[/^ROA \(%\)$/i,18.33],[/^ROE \(%\)$/i,25.67]])assert.ok(Math.abs(percent(await cell(label,'Q3/2026'))-v)<=0.0500001);
 console.log('GAS consolidated ratios preserved; parent Q3 cash and ratios verified in both units');
 assert.deepEqual(errors,[]);
