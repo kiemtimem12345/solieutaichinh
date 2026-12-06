@@ -1,0 +1,43 @@
+{
+  "ticker": "VIX",
+  "period": "2025-Q1",
+  "status": "source_verified",
+  "scope": "separate",
+  "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VIX_Baocaotaichinh_Q1_2025.pdf",
+  "source_pdf_pages": [
+    8,
+    9,
+    10
+  ],
+  "printed_pages": [
+    3,
+    4,
+    5
+  ],
+  "visual_reviewed": true,
+  "prior_verified_source_sha256": "216fe041cc81154b3d3b5ed6c4fa0f3e4b0b677c188b407d388397455a9294ee",
+  "hash_note": "Inherited prior verified full source hash; current visual review used Vietstock PDF pages 8-10, no new byte hash claimed.",
+  "opening_vnd": {
+    "assets": "19606325397605",
+    "liabilities": "3561584498167",
+    "equity": "16044740899438"
+  },
+  "closing_vnd": {
+    "assets": "20610738530166",
+    "liabilities": "4193720690957",
+    "equity": "16417017839209"
+  },
+  "net_profit_vnd": "372276939771",
+  "checks": {
+    "opening_balance_vnd": "0",
+    "closing_balance_vnd": "0"
+  },
+  "ratio": {
+    "annualization_factor": 4,
+    "average_assets_million_vnd": 20108531.9638855,
+    "average_equity_million_vnd": 16230879.3693235,
+    "roa": 7.41,
+    "roe": 9.17
+  },
+  "scope_note": "Opening B01 column of same signed standalone Q1 report; no 2024 row or consolidated data imported."
+}
