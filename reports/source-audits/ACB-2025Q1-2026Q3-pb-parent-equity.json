@@ -1,0 +1,96 @@
+{
+  "ticker": "ACB",
+  "scope": "consolidated",
+  "status": "pending_raw_quotes_and_period_ownership_verification",
+  "base_commit": "d148995501026959e0953388266f2c756d65d673",
+  "completed_previous": {
+    "ticker": "IDC",
+    "pr": 282,
+    "financial_run": 47675595393,
+    "production_run": 47675595391,
+    "production_exact_sha256_urls": 45
+  },
+  "selection": "Read-only coverage scan of all 32 configured tickers; choose ACB first among outstanding bank valuation work. Do not re-extract completed statement fields. Separate scopes must be classified, not counted as absent merely because standalone.",
+  "registered_share_events": [
+    {
+      "date": "2025-06-18",
+      "before": 4466657912,
+      "added": 669998687,
+      "after": 5136656599,
+      "source": "https://vsdc.vn/vi/ad/184108"
+    },
+    {
+      "date": "2026-06-29",
+      "before": 5136656599,
+      "added": 667765358,
+      "after": 5804421957,
+      "source": "https://vsdc.vn/vi/ad/197472"
+    }
+  ],
+  "q3_2026_ownership_note": {
+    "source": "https://acb.com.vn/acbwebsite/files/ACB%20BCTC%20HOP%20NHAT%20Q3-2026_ban%20tra%20cuu.pdf#page=24",
+    "pdf_page": 24,
+    "printed_page": 22,
+    "note": 14,
+    "visually_reviewed": true,
+    "ordinary_outstanding_2025_12_31": 5136656599,
+    "ordinary_outstanding_2026_09_30": 5804421957,
+    "preferred_shares": 0,
+    "issued_equals_outstanding": true,
+    "par_vnd": 10000,
+    "group_equity_million_vnd": 104013132,
+    "opening_group_equity_million_vnd": 94519719
+  },
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "equity_million_vnd": 87074577,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/ACB_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "expected_registered_shares": 4466657912,
+      "status": "pending_exact_ownership_and_nci_confirmation"
+    },
+    {
+      "period": "2025-Q2",
+      "equity_million_vnd": 87210629,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/ACB_Baocaotaichinh_6T_2025_Soatxet_Hopnhat.pdf",
+      "expected_registered_shares": 5136656599,
+      "status": "pending_exact_ownership_and_nci_confirmation"
+    },
+    {
+      "period": "2025-Q3",
+      "equity_million_vnd": 91415500,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/ACB_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
+      "expected_registered_shares": 5136656599,
+      "status": "pending_exact_ownership_and_nci_confirmation"
+    },
+    {
+      "period": "2025-Q4",
+      "equity_million_vnd": 94519719,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/ACB_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
+      "expected_registered_shares": 5136656599,
+      "status": "pending_exact_ownership_and_nci_confirmation"
+    },
+    {
+      "period": "2026-Q1",
+      "equity_million_vnd": 98751052,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/ACB_Baocaotaichinh_Q1_2026_Hopnhat.zip",
+      "expected_registered_shares": 5136656599,
+      "status": "pending_exact_ownership_and_nci_confirmation"
+    },
+    {
+      "period": "2026-Q2",
+      "equity_million_vnd": 99314518,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/ACB_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
+      "expected_registered_shares": 5804421957,
+      "status": "pending_exact_ownership_and_nci_confirmation"
+    },
+    {
+      "period": "2026-Q3",
+      "equity_million_vnd": 104013132,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/ACB_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+      "expected_registered_shares": 5804421957,
+      "status": "pending_exact_ownership_and_nci_confirmation"
+    }
+  ],
+  "note": "Bank statement unit is million VND; round only statement-level amounts as reported; share count from direct note and registration, not rounded capital. Verify NCI zero for every quarter, including H1 reviewed reporting vintage. Prior ROA/ROE unchanged. Quote recovery independent; if volume differs apply IDC three-source gate."
+}
