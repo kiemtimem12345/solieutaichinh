@@ -23,6 +23,12 @@ const cell=async(label,period)=>{
 
 const number=s=>{assert.match(s,/^-?[\d,]+(?:\.\d+)?%$/,'Expected percentage cell: '+s); return Number(s.slice(0,-1).replace(/,/g,''));};
 await page.locator('[data-statement="ratios"]').click();
+for(const [period,pb] of Object.entries({'Q1/2025':1.63,'Q3/2025':1.97,'Q4/2025':1.52,'Q3/2026':0.97})){
+ const raw=await cell(/^P\/B \(lần\)$/i,period);
+ assert.equal(parseFloat(raw.replace(/,/g,'')),pb,period+': '+raw);
+}
+for(const period of ['Q2/2025','Q1/2026','Q2/2026'])assert.equal(await cell(/^P\/B \(lần\)$/i,period),'—');
+
 const expectedRatios={'Q1/2025':[1.19,2.69],'Q2/2025':[-0.68,-1.58],'Q3/2025':[14.49,35.30],'Q4/2025':[0.51,1.29],'Q1/2026':[-1.48,-3.85],'Q2/2026':[1.68,4.38],'Q3/2026':[-5.85,-15.39]};
 for(const unit of ['billion','million']){
  await page.locator('#stockUnit').selectOption(unit);
