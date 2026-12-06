@@ -1,0 +1,57 @@
+{
+  "ticker": "VCK",
+  "period": "2025-Q1",
+  "status": "source_verified",
+  "scope": "issuer_standalone_same_entity_opening_and_closing",
+  "source_url": "https://static2.vietstock.vn/data/OTC/2025/BCTC/VN/QUY%201/VPSS_Baocaotaichinh_Q1_2025.pdf",
+  "source_signed_date": "2025-04-17",
+  "pdf_pages": [
+    5,
+    6
+  ],
+  "printed_pages": [
+    4,
+    5
+  ],
+  "visual_reviewed": true,
+  "original_pdf_hash_verified": false,
+  "opening_vnd": {
+    "assets": "30367897671475",
+    "liabilities": "19004977390178",
+    "equity": "11362920281297",
+    "subsidiary_investment": "535881668"
+  },
+  "closing_vnd": {
+    "assets": "36130495941257",
+    "liabilities": "24032801434855",
+    "equity": "12097694506402",
+    "subsidiary_investment": "0"
+  },
+  "net_profit_vnd": "734774225105",
+  "exact_checks": {
+    "opening_balance_vnd": "0",
+    "closing_balance_vnd": "0"
+  },
+  "ratio": {
+    "annualization_factor": 4,
+    "average_assets_million_vnd": 33249196.806366,
+    "average_equity_million_vnd": 11730307.3938495,
+    "roa": 8.84,
+    "roe": 25.06
+  },
+  "scope_note": "Use opening balances in Q1 signed issuer standalone B01, not FY2024 consolidated. Company disposed of its only subsidiary 21 March 2025; FY2025 audited Note 2.2 confirms no consolidated filing and consistent policies. No 2024 row added.",
+  "corroboration_urls": [
+    "https://static2.vietstock.vn/vietstock/2026/1/31/m88_20260131_20260131___vck___bao_cao_tai_chinh_kiem_toan_2025___2025auditedfinancialstatement___signed17698439545792czbmrtk.pdf",
+    "https://www.iwinstock.com/stock/VCK/financial-reports/"
+  ],
+  "listing": {
+    "first_hose_trading_date": "2025-12-16",
+    "source_url": "https://www.vps.com.vn/bai-viet/co-phieu-vck-cua-chung-khoan-vps-chinh-thuc-niem-yet-tren-hose",
+    "prelisting_pb_status": "not_applicable_no_verified_exchange_close",
+    "periods": [
+      "2025-Q1",
+      "2025-Q2",
+      "2025-Q3"
+    ]
+  }
+}
