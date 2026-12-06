@@ -1638,6 +1638,9 @@
       );
       if (rejectedDetailFields.has(key)) return { value: null, formula: '' };
       if (key === 'pb' && validNumber(item.pb) && item.source_validation?.pb_basis) {
+        if (item.source_validation.pb_basis.basis_type === 'reported_shares_paid_rights_subscription_open') {
+          return { value: Number(item.pb), formula: 'P/B theo BCTC cuối kỳ: giá đóng cửa sau ngày không hưởng quyền, đợt chào bán thu tiền chưa kết thúc; dùng số CP và VCSH đã ghi nhận, không cộng vốn hoặc cổ phiếu phát hành sau kỳ. Không phải P/B quy đổi sau hoàn tất chào bán.' };
+        }
         if (item.source_validation.pb_basis.basis_type === 'post_entitlement_issuer_confirmed_allocation') {
           return { value: Number(item.pb), formula: 'P/B sau quyền (quy đổi): BCTC ghi 850.100.000 CP; số định giá sau phân phối 1.147.631.925 CP. Giá đóng cửa sau quyền / BVPS quy đổi; không phải vốn hóa theo số CP đăng ký tại cuối quý.' };
         }
@@ -2428,7 +2431,8 @@
               : def.key === 'eps' ? ' đ/cp'
               : ['price'].includes(def.key) ? ' đ'
               : def.ratio ? '%' : '';
-            const basisLabel = def.key === 'pb' && displayed !== '—' && item.source_validation?.pb_basis?.basis_type === 'post_entitlement_issuer_confirmed_allocation' ? ' (sau quyền)' : '';
+            const basisType = item.source_validation?.pb_basis?.basis_type;
+            const basisLabel = def.key === 'pb' && displayed !== '—' ? (basisType === 'post_entitlement_issuer_confirmed_allocation' ? ' (sau quyền)' : basisType === 'reported_shares_paid_rights_subscription_open' ? ' (đang chào bán)' : '') : '';
             return '<td' + derivedTitle + '>' + (displayed !== '—' && def.ratio ? displayed + ratioSuffix + basisLabel : displayed) + '</td>';
           }).join('');
           return '<tr class="' + rowClass + '">' + label + cells + '</tr>';
