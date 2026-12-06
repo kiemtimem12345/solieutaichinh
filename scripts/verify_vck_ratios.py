@@ -70,6 +70,8 @@ for q in rows:
     assert m["audit"]=="reports/source-audits/VCK-listed-quarter-pb-2025Q4-2026Q3.json" and m["ordinary_shares_outstanding"]==shares
     assert m["price_source"]==evidence["price_source"] and m["shares_source"]==evidence["shares_source"]
     assert (q["price"],q["shares_outstanding"],q["pb"])==(price,shares,D(pb))
+    assert {"pb","price","market_cap"}.issubset(q["financial_line_items_manually_verified_fields"])
+    assert not {"pb","price","market_cap"}.intersection(q.get("financial_line_items_rejected_fields",[]))
     bv=q["equity"]*1000000/shares
     assert abs(q["bvps"]-bv)<D("0.000001")
     assert q["pb"]==(D(price)/bv).quantize(D(".01"),rounding=ROUND_HALF_UP)
