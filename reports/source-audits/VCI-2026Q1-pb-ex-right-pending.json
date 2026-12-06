@@ -1,9 +1,9 @@
 {
   "ticker": "VCI",
   "period": "2026-Q1",
-  "status": "pending_q1_share_note_visual",
-  "production_eligible": false,
-  "reason": "Signed issuer allocation disclosure visually verified; both Vietnamese and English Q1 notes confirm reported shares and later capital registration. Q1 note screenshot still unavailable; retain existing fail-closed production gate.",
+  "status": "source_verified_post_right_valuation",
+  "production_eligible": true,
+  "reason": "Vietnamese Note 21 printed p42 (PDF44) and English Note 21/23.2 printed p40–41 (PDF42–43) visually inspected; signed allocation result PDF6 verified; separate reported share count and economic valuation denominator.",
   "candidate": {
     "price_date": "31/03/2026",
     "price_unadjusted_vnd": 26700,
@@ -17,9 +17,9 @@
     "pro_forma_pb": 1.77,
     "issue_result_source": "https://www.vietcap.com.vn/quan-he-co-dong/bao-cao-ket-qua-dot-phat-hanh-co-phieu-de-tang-von-co-phan-tu-nguon-von-chu-so-huu",
     "listing_notice": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2455502/20260421%20-%20VCI%20-%20TB%20NY%20%26%20GD%20CP%20NYBS%20CP%20Phat%20Hanh%20Tu%20Nguon%20VCSH.pdf",
-    "status": "pro_forma_only_not_canonical_until_signed_q1_share_note_verified"
+    "status": "verified_post_right_valuation_not_statutory_market_cap"
   },
-  "next_evidence_step": "Review Q1 note images from revised worker. If verified, publish explicitly labeled ex-right P/B with separate valuation denominator and preserve statutory reported shares; update formula tooltip and tests; CI before merge.",
+  "next_evidence_step": "CI and production parity only; verified post-right P/B with explicit basis, not statutory market capitalization.",
   "source_evidence": {
     "allocation": {
       "url": "https://static2.vietstock.vn/vietstock/2026/4/3/m88_20260403_20260402___vci___cbtt_bao_cao_ket_qua_dot_phat_hanh_cp_de_tang_von_tu_vcsh1775177184389a15slntt.pdf#page=6",
@@ -32,17 +32,23 @@
       "cancelled_fractional_shares": 3075,
       "shares_after_issuance": 1147631925,
       "treasury_shares": 0,
-      "transfer_expected": "April or May 2026"
+      "transfer_expected": "April or May 2026",
+      "sha256": "c3bd5b0188b211f9e0730c7fe5459fcacd40e21d2d5531f2b636ca09b32945a5",
+      "bytes": 2167743
     },
     "q1_note_vi": {
       "url": "https://static2.vietstock.vn/vietstock/2026/4/20/m88_20260420_20260420___vci___bctc_q11776680194936phe0whkb.pdf#page=44",
       "notes": [
-        "21",
-        "23.2"
+        "21"
       ],
       "reported_shares": 850100000,
       "text_reviewed": true,
-      "visual_reviewed": false
+      "visual_reviewed": true,
+      "pdf_pages": [
+        44
+      ],
+      "sha256": "7b3b817fb987b7566cd8a23a27dc918077b2302c43878f43486dda1e75dc1da3",
+      "bytes": 15154060
     },
     "q1_note_en": {
       "url": "https://static2.vietstock.vn/vietstock/2026/4/20/m88_20260420_20260420___vci___financial_statements_q11776681177359wxpmxvev.pdf#page=43",
@@ -52,7 +58,13 @@
       ],
       "reported_shares": 850100000,
       "text_reviewed": true,
-      "visual_reviewed": false
+      "visual_reviewed": true,
+      "pdf_pages": [
+        42,
+        43
+      ],
+      "sha256": "a57eff30269e8eb48cf0eabdf23732de21a1f4bee2c9394e32c32a836e1d9d58",
+      "bytes": 14641954
     },
     "price": {
       "url": "https://web.stockbiz.vn/Stocks/vci/LookupQuote.aspx?Date=01%2F04%2F2026",
@@ -82,5 +94,17 @@
     "reason": "Issuer URL HTTP 400 and HOSE download timed out; allocation mirror visual evidence now recovered; revised worker tries Vietnamese and English mirrors",
     "revised_worker_commit": "c63eaf19437d2b34594c3b27b23c99cb1d5f4445",
     "revised_worker_run": 47620539875
+  },
+  "visual_evidence": {
+    "run_id": 47620601133,
+    "artifact_id": 15975666120,
+    "artifact_sha256": "defdd29b410c6b5f6f5c5ab580e4e500cef4c36d7a6d65b05a24f3d0f580ab6f",
+    "zip_sha256_verified_locally": true,
+    "issuer_direct_pin_recovered": false,
+    "mirror_hashes_distinct": true,
+    "ssc_confirmation_date": "2026-04-13",
+    "capital_increase_vnd": "2975319250000",
+    "allocation_as_of": "2026-03-27",
+    "publication_after_period_end": true
   }
 }
