@@ -23,7 +23,8 @@ assert s["issuer_pdf_sha256"]=="5b3809b3492cb8ac96900d41e9410bbec4155500dd1ecc31
 assert s["issuer_pdf_bytes"]==15532917 and s["issuer_pdf_pages"]==62
 assert s["source_recovery_actions_run"]==44565988985
 assert q["eps"]==1040 and q["diluted_eps"]==1040 and q["eps_ytd"]==1040
-assert q["roa"] is None and q["roe"] is None
+assert q["roa"]==8.73 and q["roe"]==23.27
+assert s["derived_ratio_basis"]["opening_audit"]=="reports/source-audits/IDC-2025Q1-opening-ratios-vnd.json"
 def V(key):return int((Decimal(str(q[key]))*1000000).to_integral_exact())
 def S(*ks):return sum(V(k) for k in ks)
 fix={
