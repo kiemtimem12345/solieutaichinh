@@ -1,0 +1,79 @@
+{
+  "ticker": "GAS",
+  "period": "2025-Q1",
+  "status": "source_verified_text_with_audited_corroboration",
+  "scope": "consolidated",
+  "vintage": "original_as_filed_quarter_not_reallocated_from_reviewed_ytd",
+  "source_url": "https://static2.vietstock.vn/vietstock/2025/4/29/20250429_20240429___gas___cbtt_bctc_q1_2025_hop_nhat.pdf#page=4",
+  "source_pdf_pages": [
+    4,
+    5
+  ],
+  "source_printed_pages": [
+    1,
+    2
+  ],
+  "source_published": "2025-04-29",
+  "source_signed": "2025-04-21",
+  "source_text_verified": true,
+  "new_visual_review": false,
+  "prior_visual_review": {
+    "date": "2026-11-20",
+    "pages": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "source_sha256": "b86f8fa9f26731955d41cff2866d68aa9f1fd8692a78ff25b228447a51710d15",
+    "workflow": 44668684322,
+    "artifact_expired_or_unavailable": true
+  },
+  "visual_limitation": "Current screenshot requests failed. Exact B01 comparative text independently matches audited FY2024 and original Q4/2025 comparative. No new image/byte hash claimed.",
+  "audited_corroboration": {
+    "source_url": "https://static2.vietstock.vn/vietstock/2025/3/3/20250303_20250228___gas___cbtt_bctc_kiem_toan_hn___vn.pdf#page=11",
+    "source_pdf_pages": [
+      10,
+      11
+    ],
+    "printed_pages": [
+      6,
+      7
+    ],
+    "signed": "2025-02-20",
+    "scope": "consolidated",
+    "text_verified": true,
+    "opening_match_exact_vnd": true
+  },
+  "q4_corroboration": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/GAS_Baocaotaichinh_Q4_2025_Hopnhat.pdf#page=5",
+  "opening_vnd": {
+    "assets": "81854881408158",
+    "liabilities": "20283886142528",
+    "equity": "61570995265630",
+    "nci": "1323213381181",
+    "parent_equity": "60247781884449"
+  },
+  "closing_vnd": {
+    "assets": "82020779538795",
+    "liabilities": "17693590948680",
+    "equity": "64327188590115",
+    "nci": "1323185954289",
+    "parent_equity": "63004002635826"
+  },
+  "net_profit_vnd": "2762782490472",
+  "net_profit_attributable_vnd": "2756531237258",
+  "checks": {
+    "opening_balance_vnd": "0",
+    "closing_balance_vnd": "0",
+    "opening_equity_split_vnd": "0",
+    "closing_equity_split_vnd": "0"
+  },
+  "ratios": {
+    "annualization_factor": 4,
+    "average_assets_million_vnd": 81937830.4734765,
+    "average_equity_million_vnd": 62949091.9278725,
+    "roa": 13.49,
+    "roe": 17.56
+  },
+  "note": "Do not use unaudited FY2024 assets 81893564503501. Use opening comparative from same Q1 scope, corroborated by audited FY2024. No FY2024 row added. NCI included in group ROE, excluded for future consolidated P/B."
+}
