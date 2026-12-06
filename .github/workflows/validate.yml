@@ -61,7 +61,9 @@ jobs:
         run: python scripts/verify_gas_parent_q3_2026.py
       - name: Verify GAS six as-filed consolidated quarterly ratios
         run: python scripts/verify_gas_ratios.py
-      - name: Verify GEG six consolidated quarterly ratios
+      - name: Verify GEG labeled ordinary accounting-capital P/B and preference share evidence
+        run: python scripts/verify_geg_historical_pb.py
+      - name: Verify GEG seven consolidated quarterly ratios
         run: python scripts/verify_geg_ratios.py
       - name: Verify IDC six consolidated quarterly ratios
         run: python scripts/verify_idc_ratios.py
