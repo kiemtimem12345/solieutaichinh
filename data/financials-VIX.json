@@ -6,6 +6,11 @@
     {
       "symbol": "VIX",
       "period": "2025-Q1",
+      "price": 12250,
+      "shares_outstanding": 1458513173,
+      "bvps": 11255.995587232863,
+      "pb": 1.09,
+      "market_cap": 17866786.36925,
       "total_assets": 20610738.530166,
       "total_liabilities": 4193720.690957,
       "equity": 16417017.839209,
@@ -17,7 +22,7 @@
       "roe": 9.17,
       "average_total_assets": 20108531.9638855,
       "average_equity": 16230879.3693235,
-      "financial_line_items_manually_verified_fields": ["roa","roe"],
+      "financial_line_items_manually_verified_fields": ["roa","roe","pb","price","market_cap"],
       "unit": "triệu VND",
       "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
       "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VIX_Baocaotaichinh_Q1_2025.pdf",
@@ -27,6 +32,19 @@
       "quarter_profit_basis": "Signed B02 Q1 current quarter 3M (same as YTD), separate report",
       "verification_status": "issuer_signed_2025Q1_separate_B01_B02_B03_exact_vnd",
       "source_validation": {
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "31/03/2025",
+          "price_unadjusted_vnd": 12250,
+          "price_source": "https://web.stockbiz.vn/Stocks/VIX/LookupQuote.aspx?Date=04%2F04%2F2025",
+          "ordinary_shares_outstanding": 1458513173,
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VIX_Baocaotaichinh_Q1_2025.pdf#page=11",
+          "parent_equity_million_vnd": 16417017.839209,
+          "audit": "reports/source-audits/VIX-2025Q1-2026Q3-historical-pb.json",
+          "method": "Historical unadjusted closing price divided by same-quarter reported equity per ordinary share. Do not import later capital proceeds or issued shares into earlier periods.",
+          "disclosure_note": "Direct code006 image"
+        },
         "derived_ratio_basis": {
           "scope": "separate",
           "opening_period": "2024-12-31",
@@ -312,6 +330,11 @@
     {
       "symbol": "VIX",
       "period": "2025-Q2",
+      "price": 12750,
+      "shares_outstanding": 1531429858,
+      "bvps": 11569.99043364022,
+      "pb": 1.1,
+      "market_cap": 19525730.6895,
       "total_assets": 24385197.959515,
       "total_liabilities": 6666569.152664,
       "equity": 17718628.806851,
@@ -330,6 +353,19 @@
       "quarter_profit_basis": "Signed B02 Q2 current quarter 3M only; signed H1 YTD saved separately; separate report",
       "verification_status": "issuer_signed_2025Q2_separate_B01_B02_B03_exact_vnd_and_H1_bridge",
       "source_validation": {
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "30/06/2025",
+          "price_unadjusted_vnd": 12750,
+          "price_source": "https://web.stockbiz.vn/Stocks/VIX/LookupQuote.aspx?Date=30%2F06%2F2025",
+          "ordinary_shares_outstanding": 1531429858,
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/VIX_Baocaotaichinh_Q2_2025.pdf#page=11",
+          "parent_equity_million_vnd": 17718628.806851,
+          "audit": "reports/source-audits/VIX-2025Q1-2026Q3-historical-pb.json",
+          "method": "Historical unadjusted closing price divided by same-quarter reported equity per ordinary share. Do not import later capital proceeds or issued shares into earlier periods.",
+          "disclosure_note": "Direct code006; June dividend already reflected, VSDC registration July 9"
+        },
         "reviewed_at": "2026-11-21",
         "single_source_policy": "Chỉ danh mục VietstockFinance và tệp do danh mục đó liên kết.",
         "source_catalog_url": "https://finance.vietstock.vn/VIX/tai-tai-lieu.htm?doctype=1",
@@ -604,14 +640,16 @@
       "average_equity": 17067823.32303,
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
       "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
-      "financial_line_items_manually_verified_fields": [
-        "roa",
-        "roe"
-      ]
+      "financial_line_items_manually_verified_fields": ["roa","roe","pb","price","market_cap"]
     },
     {
       "symbol": "VIX",
       "period": "2025-Q3",
+      "price": 36100,
+      "shares_outstanding": 1531429858,
+      "bvps": 13169.425977340452,
+      "pb": 2.74,
+      "market_cap": 55284617.8738,
       "total_assets": 31534673.037863,
       "total_liabilities": 11366620.883443,
       "equity": 20168052.15442,
@@ -630,6 +668,19 @@
       "quarter_profit_basis": "Signed B02 Q3 current-year standalone quarter (not 9M); separately record 9M YTD",
       "verification_status": "issuer_signed_2025Q3_separate_B01_B02_B03_exact_vnd_9m_minus_H1_quarter_cash",
       "source_validation": {
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "30/09/2025",
+          "price_unadjusted_vnd": 36100,
+          "price_source": "https://web.stockbiz.vn/Stocks/VIX/LookupQuote.aspx?Date=30%2F09%2F2025",
+          "ordinary_shares_outstanding": 1531429858,
+          "shares_source": "https://static2.vietstock.vn/vietstock/2025/10/9/20251008___vix___baocao_tai_chinh_quy_iii_2025__kem_cv_giai_trinh_.pdf#page=11",
+          "parent_equity_million_vnd": 20168052.15442,
+          "audit": "reports/source-audits/VIX-2025Q1-2026Q3-historical-pb.json",
+          "method": "Historical unadjusted closing price divided by same-quarter reported equity per ordinary share. Do not import later capital proceeds or issued shares into earlier periods.",
+          "disclosure_note": "Issuer signed report parsed code006; screenshot inaccessible; Q2/Q4 source images and VSDC July registration corroborate"
+        },
         "reviewed_at": "2026-11-21",
         "single_source_policy": "Chỉ danh mục VietstockFinance và tệp do danh mục đó liên kết.",
         "source_catalog_url": "https://finance.vietstock.vn/VIX/tai-tai-lieu.htm?doctype=1",
@@ -937,14 +988,16 @@
       "average_equity": 18943340.4806355,
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
       "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
-      "financial_line_items_manually_verified_fields": [
-        "roa",
-        "roe"
-      ]
+      "financial_line_items_manually_verified_fields": ["roa","roe","pb","price","market_cap"]
     },
     {
       "symbol": "VIX",
       "period": "2025-Q4",
+      "price": 22500,
+      "shares_outstanding": 1531429858,
+      "bvps": 14009.628299698465,
+      "pb": 1.61,
+      "market_cap": 34457171.805,
       "total_assets": 34167047.23685,
       "total_liabilities": 12712284.15921,
       "equity": 21454763.07764,
@@ -963,6 +1016,19 @@
       "quarter_profit_basis": "Signed B02 2025 Q4 (standalone quarter) vs signed Q4 original 12M annual cumulative; separate report",
       "verification_status": "issuer_signed_2025Q4_separate_B01_B02_B03_exact_vnd_and_12m_minus_9m_cash",
       "source_validation": {
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "31/12/2025",
+          "price_unadjusted_vnd": 22500,
+          "price_source": "https://web.stockbiz.vn/Stocks/VIX/LookupQuote.aspx?Date=31%2F12%2F2025",
+          "ordinary_shares_outstanding": 1531429858,
+          "shares_source": "https://vixs.vn/wp-content/uploads/2026/01/20260112-VIX-Baocaotaichinh-Quy-4-2025.pdf#page=11",
+          "parent_equity_million_vnd": 21454763.07764,
+          "audit": "reports/source-audits/VIX-2025Q1-2026Q3-historical-pb.json",
+          "method": "Historical unadjusted closing price divided by same-quarter reported equity per ordinary share. Do not import later capital proceeds or issued shares into earlier periods.",
+          "disclosure_note": "Direct code006 image"
+        },
         "reviewed_at": "2026-11-21",
         "single_source_policy": "Chỉ danh mục VietstockFinance và tệp do danh mục đó liên kết.",
         "source_catalog_url": "https://finance.vietstock.vn/VIX/tai-tai-lieu.htm?doctype=1",
@@ -1207,14 +1273,16 @@
       "average_equity": 20811407.61603,
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
       "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
-      "financial_line_items_manually_verified_fields": [
-        "roa",
-        "roe"
-      ]
+      "financial_line_items_manually_verified_fields": ["roa","roe","pb","price","market_cap"]
     },
     {
       "symbol": "VIX",
       "period": "2026-Q1",
+      "price": 16650,
+      "shares_outstanding": 1531429858,
+      "bvps": 14099.981944256308,
+      "pb": 1.18,
+      "market_cap": 25498307.1357,
       "total_assets": 29598210.995041,
       "total_liabilities": 8005077.648346,
       "equity": 21593133.346695,
@@ -1233,6 +1301,19 @@
       "quarter_profit_basis": "Signed B02 current quarter separate CTCK form, original VND; signed YTD independently reconciled; EPS standalone blank, YTD source value stored",
       "verification_status": "issuer_signed_2026Q1__separate_B01_B02_B03_exact_vnd",
       "source_validation": {
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "reported_shares_paid_rights_subscription_open",
+          "price_date": "31/03/2026",
+          "price_unadjusted_vnd": 16650,
+          "price_source": "https://web.stockbiz.vn/Stocks/VIX/LookupQuote.aspx?Date=31%2F03%2F2026",
+          "ordinary_shares_outstanding": 1531429858,
+          "shares_source": "https://static2.vietstock.vn/vietstock/2026/4/20/20260417___vix___bao_cao_tai_chinh_quy_i_2026__kem_cv_giai_trinh_.pdf#page=11",
+          "parent_equity_million_vnd": 21593133.346695,
+          "audit": "reports/source-audits/VIX-2025Q1-2026Q3-historical-pb.json",
+          "method": "Historical unadjusted closing price divided by same-quarter reported equity per ordinary share. Do not import later capital proceeds or issued shares into earlier periods.",
+          "disclosure_note": "Direct code006; ex-right price during paid rights subscription; actual quarter-end shares and equity only, not pro forma"
+        },
         "reviewed_at": "2026-11-21",
         "single_source_policy": "Chỉ danh mục VietstockFinance và tệp do danh mục đó liên kết.",
         "source_catalog_url": "https://finance.vietstock.vn/VIX/tai-tai-lieu.htm?doctype=1",
@@ -1473,14 +1554,16 @@
       "average_equity": 21523948.2121675,
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
       "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
-      "financial_line_items_manually_verified_fields": [
-        "roa",
-        "roe"
-      ]
+      "financial_line_items_manually_verified_fields": ["roa","roe","pb","price","market_cap"]
     },
     {
       "symbol": "VIX",
       "period": "2026-Q2",
+      "price": 16900,
+      "shares_outstanding": 2450287772,
+      "bvps": 13343.456884305098,
+      "pb": 1.27,
+      "market_cap": 41409863.3468,
       "total_assets": 38592337.487368,
       "total_liabilities": 5897028.247546,
       "equity": 32695309.239822,
@@ -1499,6 +1582,19 @@
       "quarter_profit_basis": "Signed B02 current quarter separate CTCK form, original VND; signed YTD independently reconciled; EPS standalone blank, YTD source value stored",
       "verification_status": "issuer_signed_2026Q2__separate_B01_B02_B03_exact_vnd_H1_minus_Q1_quarter",
       "source_validation": {
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "30/06/2026",
+          "price_unadjusted_vnd": 16900,
+          "price_source": "https://web.stockbiz.vn/Stocks/VIX/LookupQuote.aspx?Date=30%2F06%2F2026",
+          "ordinary_shares_outstanding": 2450287772,
+          "shares_source": "https://vixs.vn/wp-content/uploads/2026/07/20260717-VIX-Bao-cao-tai-chinh-Quy-2-nam-2026.pdf#page=11",
+          "parent_equity_million_vnd": 32695309.239822,
+          "audit": "reports/source-audits/VIX-2025Q1-2026Q3-historical-pb.json",
+          "method": "Historical unadjusted closing price divided by same-quarter reported equity per ordinary share. Do not import later capital proceeds or issued shares into earlier periods.",
+          "disclosure_note": "Direct code006 after paid offering"
+        },
         "reviewed_at": "2026-11-21",
         "single_source_policy": "Chỉ danh mục VietstockFinance và tệp do danh mục đó liên kết.",
         "source_catalog_url": "https://finance.vietstock.vn/VIX/tai-tai-lieu.htm?doctype=1",
@@ -1723,14 +1819,16 @@
       "average_equity": 27144221.2932585,
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
       "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
-      "financial_line_items_manually_verified_fields": [
-        "roa",
-        "roe"
-      ]
+      "financial_line_items_manually_verified_fields": ["roa","roe","pb","price","market_cap"]
     },
     {
       "symbol": "VIX",
       "period": "2026-Q3",
+      "price": 12300,
+      "shares_outstanding": 2572788533,
+      "bvps": 12774.336930409896,
+      "pb": 0.96,
+      "market_cap": 31645298.9559,
       "total_assets": 39860148.439643,
       "total_liabilities": 6994480.868406,
       "equity": 32865667.571237,
@@ -1749,6 +1847,19 @@
       "quarter_profit_basis": "Signed B02 current quarter separate CTCK form, original VND; signed YTD independently reconciled; EPS standalone blank, YTD source value stored",
       "verification_status": "issuer_signed_2026Q3__separate_B01_B02_B03_exact_vnd_9M_minus_H1_quarter",
       "source_validation": {
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "30/09/2026",
+          "price_unadjusted_vnd": 12300,
+          "price_source": "https://web.stockbiz.vn/Stocks/VIX/LookupQuote.aspx?Date=30%2F09%2F2026",
+          "ordinary_shares_outstanding": 2572788533,
+          "shares_source": "https://vixs.vn/wp-content/uploads/2026/10/20261019-VIX-Baocaotaichinh-Quy-3-nam-2026.pdf#page=12",
+          "parent_equity_million_vnd": 32865667.571237,
+          "audit": "reports/source-audits/VIX-2025Q1-2026Q3-historical-pb.json",
+          "method": "Historical unadjusted closing price divided by same-quarter reported equity per ordinary share. Do not import later capital proceeds or issued shares into earlier periods.",
+          "disclosure_note": "Direct code006, VSDC September 14 corroborates"
+        },
         "reviewed_at": "2026-11-21",
         "single_source_policy": "Chỉ danh mục VietstockFinance và tệp do danh mục đó liên kết.",
         "source_catalog_url": "https://finance.vietstock.vn/VIX/tai-tai-lieu.htm?doctype=1",
@@ -1976,10 +2087,7 @@
       "average_equity": 32780488.4055295,
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
       "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
-      "financial_line_items_manually_verified_fields": [
-        "roa",
-        "roe"
-      ]
+      "financial_line_items_manually_verified_fields": ["roa","roe","pb","price","market_cap"]
     }
   ],
   "sync_status": "records_found",
