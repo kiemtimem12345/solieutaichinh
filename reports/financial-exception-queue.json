@@ -138,18 +138,6 @@
       "user_visibility": "only_if_user_explicitly_asks_for_missing_ticker_or_period_list"
     },
     {
-      "id": "VCI-2026Q1-pb-ex-right-basis",
-      "ticker": "VCI",
-      "period": "2026-Q1",
-      "status": "pending_source_review",
-      "production_eligible": false,
-      "blocks_sequential_processing": false,
-      "resume_only_with_new_source_evidence": true,
-      "evidence_ledger": "reports/source-audits/VCI-2026Q1-pb-ex-right-pending.json",
-      "next_evidence_step": "Verify signed Q1 share note and effective economic denominator before publishing canonical P/B.",
-      "private_only": true
-    },
-    {
       "id": "TCX-2026Q3-B03-gross-receipt-vintage",
       "ticker": "TCX",
       "period": "2026-Q3",

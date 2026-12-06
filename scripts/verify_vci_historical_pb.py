@@ -23,17 +23,28 @@ for period,(price,shares,pb) in expected.items():
     assert m["ordinary_shares_outstanding"]==shares and m["parent_equity_million_vnd"]==q["equity"]
     assert m["price_unadjusted_vnd"]==price
     assert m["price_source"].startswith("https://") and m["shares_source"].startswith("https://")
-for period in ("2026-Q1",):
-    q=rows[period]
-    assert q.get("pb") is None and q.get("shares_outstanding") is None
+# Ex-right price and reported share count are not interchangeable.
 q=rows["2026-Q1"]
-assert "pb_ex_right_candidate" not in q["source_validation"]
-pending=q["source_validation"]["pb_ex_right_pending"]
-assert pending["production_eligible"] is False
-audit=json.loads(Path(pending["audit"]).read_text(),parse_float=Decimal)
-assert audit["production_eligible"] is False and audit["period"]=="2026-Q1"
-m=audit["candidate"]
-assert m["pre_issue_shares"]+m["additional_shares_distributed"]==m["pro_forma_shares"]==1147631925
-assert (Decimal(m["price_unadjusted_vnd"])*m["pro_forma_shares"]/(q["equity"]*1000000)).quantize(Decimal(".01"))==m["pro_forma_pb"]==Decimal("1.77")
-assert m["status"]=="pro_forma_only_not_canonical_until_signed_q1_share_note_verified"
-print("PASS VCI six verified P/B and one quarantined period; pro forma only")
+m=q["source_validation"]["pb_basis"]
+audit=json.loads(Path(m["audit"]).read_text(),parse_float=Decimal)
+assert audit["production_eligible"] is True and audit["status"]=="source_verified_post_right_valuation"
+assert all(audit["source_evidence"][k]["visual_reviewed"] for k in ("q1_note_vi","q1_note_en","allocation"))
+assert audit["visual_evidence"]["zip_sha256_verified_locally"] is True
+assert m["basis_type"]=="post_entitlement_issuer_confirmed_allocation"
+assert q["shares_outstanding"]==m["reported_ordinary_shares_outstanding"]==850100000
+assert q["valuation_shares_outstanding"]==m["valuation_shares_outstanding"]==1147631925
+assert q["shares_outstanding"]+297531925==q["valuation_shares_outstanding"]
+assert q["price"]==26700 and q["equity"]==Decimal("17319426.802265")
+assert m["parent_equity_million_vnd"]==q["equity"]
+assert m["price_unadjusted_vnd"]==q["price"]
+assert m["price_source"].startswith("https://") and m["shares_source"].startswith("https://")
+assert m["ex_right_date"]=="2026-03-26" and m["allocation_date"]=="2026-03-27"
+bv=q["equity"]*1000000/q["valuation_shares_outstanding"]
+assert abs(q["bvps_post_right_vnd"]-bv)<Decimal("0.000001")
+assert (Decimal(q["price"])/bv).quantize(Decimal(".01"))==q["pb"]==Decimal("1.77")
+assert (Decimal(q["price"])*q["shares_outstanding"]/(q["equity"]*1000000)).quantize(Decimal(".01"))!=q["pb"]
+assert q["market_cap_post_right_million_vnd"]==Decimal("30641772.3975")
+assert q["market_cap_post_right_million_vnd"]==Decimal(q["price"]*q["valuation_shares_outstanding"])/1000000
+assert q.get("market_cap") is None and q.get("bvps") is None
+assert "pb_ex_right_pending" not in q["source_validation"]
+print("PASS VCI seven P/B periods; Q1 2026 post-right basis explicit and reported shares preserved")

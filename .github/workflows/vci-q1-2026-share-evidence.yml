@@ -1,0 +1,57 @@
+name: VCI Q1 2026 share basis visual evidence
+on:
+  pull_request:
+    paths:
+      - .github/workflows/vci-q1-2026-share-evidence.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Recover signed Q1 notes and HOSE allocation disclosure
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, hashlib, json, pathlib, subprocess, tempfile
+          root=pathlib.Path("evidence")
+          root.mkdir(exist_ok=True)
+          specs=[
+            ("q1", "https://www.vietcap.com.vn/api/cms-api/uploads/froala/files/20260420%20-%20VCI%20-%20Bao%20Cao%20Tai%20Chinh%20Q1.2026.pdf", "b5562dc6db6a785388e8e2de6e4ea5c10d5c759448de22f27e6d2fcfdcbad2a1", 44, 45),
+            ("vi-mirror", "https://static2.vietstock.vn/vietstock/2026/4/20/m88_20260420_20260420___vci___bctc_q11776680194936phe0whkb.pdf", None, 44, 45),
+            ("en-mirror", "https://static2.vietstock.vn/vietstock/2026/4/20/m88_20260420_20260420___vci___financial_statements_q11776681177359wxpmxvev.pdf", None, 42, 43),
+            ("allocation", "https://static2.vietstock.vn/vietstock/2026/4/3/m88_20260403_20260402___vci___cbtt_bao_cao_ket_qua_dot_phat_hanh_cp_de_tang_von_tu_vcsh1775177184389a15slntt.pdf", None, 6, 6)
+          ]
+          def recover(spec):
+              label,url,pin,first,last=spec
+              try:
+                  with tempfile.TemporaryDirectory() as tmp:
+                      p=pathlib.Path(tmp)/"report.pdf"
+                      subprocess.run(["curl","--fail","--location","--silent","--show-error","--connect-timeout","15","--max-time","240","--max-filesize","50000000","-o",str(p),url],check=True,timeout=255)
+                      assert p.open("rb").read(5)==b"%PDF-"
+                      sha=hashlib.sha256(p.read_bytes()).hexdigest()
+                      if pin: assert sha==pin
+                      info=subprocess.check_output(["pdfinfo",str(p)],text=True)
+                      pages=int(next(x.split(":")[1] for x in info.splitlines() if x.startswith("Pages:")))
+                      assert pages>=last
+                      subprocess.run(["pdftoppm","-f",str(first),"-l",str(last),"-r","160","-png",str(p),str(root/label)],check=True,timeout=100)
+                      return dict(label=label,url=url,sha256=sha,bytes=p.stat().st_size,pages=pages,selected_pages=[first,last],visual_review_required=True)
+              except Exception as exc:
+                  return dict(label=label,url=url,error=str(exc)[:300])
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              result=list(pool.map(recover,specs))
+          (root/"manifest.json").write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          assert any("sha256" in x for x in result if x["label"] in ("q1","vi-mirror","en-mirror")), "No Q1 share-note images recovered"
+          # Allocation page 6 was independently inspected in Vietstock issuer disclosure.
+          # Other vintages must remain separately identified; visual review still required.
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vci-q1-2026-share-basis-evidence
+          path: evidence/
+          retention-days: 3

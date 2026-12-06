@@ -1638,6 +1638,9 @@
       );
       if (rejectedDetailFields.has(key)) return { value: null, formula: '' };
       if (key === 'pb' && validNumber(item.pb) && item.source_validation?.pb_basis) {
+        if (item.source_validation.pb_basis.basis_type === 'post_entitlement_issuer_confirmed_allocation') {
+          return { value: Number(item.pb), formula: 'P/B sau quyền (quy đổi): BCTC ghi 850.100.000 CP; số định giá sau phân phối 1.147.631.925 CP. Giá đóng cửa sau quyền / BVPS quy đổi; không phải vốn hóa theo số CP đăng ký tại cuối quý.' };
+        }
         return { value: Number(item.pb), formula: 'P/B cuối kỳ = giá đóng cửa chưa điều chỉnh / BVPS thuộc cổ đông công ty mẹ; số cổ phiếu lưu hành cùng kỳ.' };
       }
       const industry = industryFor(String(ticker || 'MBB').toUpperCase());
@@ -2425,7 +2428,8 @@
               : def.key === 'eps' ? ' đ/cp'
               : ['price'].includes(def.key) ? ' đ'
               : def.ratio ? '%' : '';
-            return '<td' + derivedTitle + '>' + (displayed !== '—' && def.ratio ? displayed + ratioSuffix : displayed) + '</td>';
+            const basisLabel = def.key === 'pb' && displayed !== '—' && item.source_validation?.pb_basis?.basis_type === 'post_entitlement_issuer_confirmed_allocation' ? ' (sau quyền)' : '';
+            return '<td' + derivedTitle + '>' + (displayed !== '—' && def.ratio ? displayed + ratioSuffix + basisLabel : displayed) + '</td>';
           }).join('');
           return '<tr class="' + rowClass + '">' + label + cells + '</tr>';
         }).join('');

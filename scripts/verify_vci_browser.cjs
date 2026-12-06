@@ -22,11 +22,16 @@ const cell=async(label,period)=>{
 await page.locator('#stockReportBasis').selectOption('consolidated');
 const number=s=>{assert.match(s,/^-?[\d,]+(?:\.\d+)?%$/,'Expected percentage cell: '+s); return Number(s.slice(0,-1).replace(/,/g,''));};
 await page.locator('[data-statement="ratios"]').click();
-for(const [period,pb] of Object.entries({'Q1/2025':2.19,'Q2/2025':2.06,'Q3/2025':2.48,'Q4/2025':1.67,'Q2/2026':1.63,'Q3/2026':1.32})){
+for(const [period,pb] of Object.entries({'Q1/2025':2.19,'Q2/2025':2.06,'Q3/2025':2.48,'Q4/2025':1.67,'Q1/2026':1.77,'Q2/2026':1.63,'Q3/2026':1.32})){
  const raw=await cell(/^P\/B \(lần\)$/i,period);
  assert.equal(parseFloat(raw.replace(/,/g,'')),pb,period+': '+raw);
 }
-for(const period of ['Q1/2026'])assert.equal(await cell(/^P\/B \(lần\)$/i,period),'—');
+const pbHeaders=await page.locator('#stockStatementHead th').allTextContents();
+const pbCol=pbHeaders.findIndex(h=>h.includes('Q1/2026'));assert(pbCol>0);
+const pbRow=page.locator('#stockTableBody tr').filter({has:page.locator('td.statement-row-label',{hasText:/^P\/B \(lần\)$/i})}).first();
+const pbCell=pbRow.locator('td').nth(pbCol);
+assert.match(await pbCell.innerText(),/sau quyền/);
+assert.match(await pbCell.getAttribute('title'),/850\.100\.000.*1\.147\.631\.925/);
 const expectedRatios={'Q1/2025':[4.69,9.24],'Q2/2025':[3.22,5.88],'Q3/2025':[6.51,13.39],'Q4/2025':[5.39,11.55],'Q1/2026':[3.73,7.72],'Q2/2026':[2.61,5.82],'Q3/2026':[3.67,8.62]};
 for(const unit of ['billion','million']){
  await page.locator('#stockUnit').selectOption(unit);
