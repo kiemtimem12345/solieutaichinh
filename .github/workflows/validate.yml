@@ -65,7 +65,9 @@ jobs:
         run: python scripts/verify_geg_historical_pb.py
       - name: Verify GEG seven consolidated quarterly ratios
         run: python scripts/verify_geg_ratios.py
-      - name: Verify IDC six consolidated quarterly ratios
+      - name: Verify IDC historical P/B and three-source price exception gate
+        run: python scripts/verify_idc_historical_pb.py
+      - name: Verify IDC seven consolidated quarterly ratios
         run: python scripts/verify_idc_ratios.py
       - name: Verify FPT Q3 2026 signed and reviewed H1 exact cash bridge
         run: python scripts/verify_fpt_q3_2026_source.py
