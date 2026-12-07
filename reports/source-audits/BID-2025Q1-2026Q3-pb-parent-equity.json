@@ -1,7 +1,7 @@
 {
   "ticker": "BID",
   "scope": "consolidated",
-  "status": "seven_equity_nci_and_raw_prices_verified_issuer_outstanding_note_pending",
+  "status": "seven_pb_calculated_issuer_share_disclosures_verified",
   "base_commit": "8a9e9a8f7f73037b1904c50c8c1495ac63a6e513",
   "previous_completion": {
     "ticker": "ACB",
@@ -40,7 +40,7 @@
       "existing_source_audit": "reports/source-audits/BID-2025Q1-signed-original-consolidated-million-vnd.json",
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/BID_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
       "registered_shares_at_period_end": 7021361917,
-      "ordinary_shares_status": "pending_direct_issuer_note",
+      "ordinary_shares_status": "verified_issuer_disclosure_and_registration_bridge",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2025-Q1",
@@ -106,7 +106,14 @@
         "exact_match": true,
         "price_vnd": 38750
       },
-      "price_vnd": 38750
+      "price_vnd": 38750,
+      "ordinary_shares": 7021361917,
+      "shares_source": "https://bidv.com.vn/wps/wcm/connect/a8d511f6-3b0b-4ac9-b7f1-8e17ac08bf7e/BIDV_BCTN_2025_%282%29_VIE_15mb.pdf?MOD=AJPERES#page=37",
+      "treasury_shares": 0,
+      "preferred_shares": 0,
+      "bvps": 21441.669120557883,
+      "pb": 1.81,
+      "market_cap_million_vnd": 272077774.28375
     },
     {
       "period": "2025-Q2",
@@ -116,7 +123,7 @@
       "existing_source_audit": "reports/source-audits/BID-2025Q2-first-issued-vs-reviewed-H1-million-vnd.json",
       "source": "https://static2.vietstock.vn/vietstock/2025/8/4/2_bid122005_2025_8_4_ba6b664_vi_baocaotaichinhhopnhat_q2_2025.pdf",
       "registered_shares_at_period_end": 7021361917,
-      "ordinary_shares_status": "pending_direct_issuer_note",
+      "ordinary_shares_status": "verified_issuer_disclosure_and_registration_bridge",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2025-Q2",
@@ -182,7 +189,14 @@
         "exact_match": true,
         "price_vnd": 36300
       },
-      "price_vnd": 36300
+      "price_vnd": 36300,
+      "ordinary_shares": 7021361917,
+      "shares_source": "https://bidv.com.vn/wps/wcm/connect/a8d511f6-3b0b-4ac9-b7f1-8e17ac08bf7e/BIDV_BCTN_2025_%282%29_VIE_15mb.pdf?MOD=AJPERES#page=37",
+      "treasury_shares": 0,
+      "preferred_shares": 0,
+      "bvps": 22411.836458536454,
+      "pb": 1.62,
+      "market_cap_million_vnd": 254875437.5871
     },
     {
       "period": "2025-Q3",
@@ -192,7 +206,7 @@
       "existing_source_audit": "reports/source-audits/BID-2025Q3-signed-9M-reviewedH1-exact-million-VND.json",
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/BID_Baocaotaichinh_Q3_2025_Hopnhat_1.pdf",
       "registered_shares_at_period_end": 7021361917,
-      "ordinary_shares_status": "pending_direct_issuer_note",
+      "ordinary_shares_status": "verified_issuer_disclosure_and_registration_bridge",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2025-Q3",
@@ -258,7 +272,14 @@
         "exact_match": true,
         "price_vnd": 40000
       },
-      "price_vnd": 40000
+      "price_vnd": 40000,
+      "ordinary_shares": 7021361917,
+      "shares_source": "https://bidv.com.vn/wps/wcm/connect/a8d511f6-3b0b-4ac9-b7f1-8e17ac08bf7e/BIDV_BCTN_2025_%282%29_VIE_15mb.pdf?MOD=AJPERES#page=37",
+      "treasury_shares": 0,
+      "preferred_shares": 0,
+      "bvps": 23150.793097053796,
+      "pb": 1.73,
+      "market_cap_million_vnd": 280854476.68
     },
     {
       "period": "2025-Q4",
@@ -268,7 +289,7 @@
       "existing_source_audit": "reports/source-audits/BID-2025Q4-signed-original-vs-audited-FY-million-vnd.json",
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/BID_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
       "registered_shares_at_period_end": 7021361917,
-      "ordinary_shares_status": "pending_direct_issuer_note",
+      "ordinary_shares_status": "verified_issuer_disclosure_and_registration_bridge",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2025-Q4",
@@ -334,7 +355,14 @@
         "exact_match": true,
         "price_vnd": 38900
       },
-      "price_vnd": 38900
+      "price_vnd": 38900,
+      "ordinary_shares": 7021361917,
+      "shares_source": "https://bidv.com.vn/wps/wcm/connect/a8d511f6-3b0b-4ac9-b7f1-8e17ac08bf7e/BIDV_BCTN_2025_%282%29_VIE_15mb.pdf?MOD=AJPERES#page=37",
+      "treasury_shares": 0,
+      "preferred_shares": 0,
+      "bvps": 23933.44325310044,
+      "pb": 1.63,
+      "market_cap_million_vnd": 273130978.5713
     },
     {
       "period": "2026-Q1",
@@ -344,7 +372,7 @@
       "existing_source_audit": "reports/source-audits/BID-2026Q1-signed-consolidated-exact-million-vnd.json",
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/BID_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
       "registered_shares_at_period_end": 7021361917,
-      "ordinary_shares_status": "pending_direct_issuer_note",
+      "ordinary_shares_status": "verified_issuer_disclosure_and_registration_bridge",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2026-Q1",
@@ -410,7 +438,14 @@
         "exact_match": true,
         "price_vnd": 39400
       },
-      "price_vnd": 39400
+      "price_vnd": 39400,
+      "ordinary_shares": 7280065210,
+      "shares_source": "https://bidv.com.vn/wps/wcm/connect/d50818e7-174f-4198-81bc-b6acd6fdab46/20260325%2B-%2BBID%2B-%2BCBTT%2BKet%2Bqua%2Bdot%2Bchao%2Bban%2Bco%2Bphieu%2Brieng%2Ble%2Bva%2BThong%2Bbao%2Bthay%2Bdoi%2Bso%2Bluong%2Bco%2Bphieu%2Bco%2Bquyen%2Bbieu%2Bquyet.pdf?CACHEID=ROOTWORKSPACE-d50818e7-174f-4198-81bc-b6acd6fdab46-pQAngY5&MOD=AJPERES#page=19",
+      "treasury_shares": 0,
+      "preferred_shares": 0,
+      "bvps": 25410.342306535465,
+      "pb": 1.55,
+      "market_cap_million_vnd": 286834569.274
     },
     {
       "period": "2026-Q2",
@@ -420,7 +455,7 @@
       "existing_source_audit": "reports/source-audits/BID-2026Q2-original-vs-reviewedH1-quarter-million-vnd.json",
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/BID_Baocaotaichinh_Q2_2026_Hopnhat.pdf?ver=1cd27481",
       "registered_shares_at_period_end": 7280065210,
-      "ordinary_shares_status": "pending_direct_issuer_note",
+      "ordinary_shares_status": "verified_issuer_disclosure_and_registration_bridge",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2026-Q2",
@@ -486,7 +521,14 @@
         "exact_match": true,
         "price_vnd": 42400
       },
-      "price_vnd": 42400
+      "price_vnd": 42400,
+      "ordinary_shares": 7280065210,
+      "shares_source": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/BID_202607302020BID2020CBTT20BCTC20HN20giua20nien20do20Q2_01082026081919.pdf?v=1785547161580#page=28",
+      "treasury_shares": 0,
+      "preferred_shares": 0,
+      "bvps": 26517.596124664382,
+      "pb": 1.6,
+      "market_cap_million_vnd": 308674764.904
     },
     {
       "period": "2026-Q3",
@@ -496,7 +538,7 @@
       "existing_source_audit": "reports/source-audits/BID-2026Q3-official-web-excerpt-preliminary-million-vnd.json",
       "source": "https://cafefnew.mediacdn.vn/download/031126/bid122005-bao-cao-tai-chinh-quy-3-2026-1-640833.pdf?v=1793696065790",
       "registered_shares_at_period_end": 7778229473,
-      "ordinary_shares_status": "pending_direct_issuer_note",
+      "ordinary_shares_status": "verified_issuer_disclosure_and_registration_bridge",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2026-Q3",
@@ -562,7 +604,14 @@
         "exact_match": true,
         "price_vnd": 35950
       },
-      "price_vnd": 35950
+      "price_vnd": 35950,
+      "ordinary_shares": 7778229473,
+      "shares_source": "https://bidv.com.vn/wps/wcm/connect/69a3b6bf-9fb3-4ef3-bb61-156cd541bc7d/20261030%2B-%2BBID%2B-%2BCBTT%2BBCTC%2BHN%2Bgiua%2Bnien%2Bdo%2BQ3.pdf?MOD=AJPERES#page=28",
+      "treasury_shares": 0,
+      "preferred_shares": 0,
+      "bvps": 25348.09787810949,
+      "pb": 1.42,
+      "market_cap_million_vnd": 279627349.55435
     }
   ],
   "price_recovery": {
@@ -576,5 +625,54 @@
       "digest": "sha256:efe87fdbe0194def032636ea267b1fe40d3f102c9d35f94851c4619bc8983a2a"
     },
     "no_redownload_after_checkpoint": true
+  },
+  "ownership_evidence": {
+    "fy2025": {
+      "source": "https://bidv.com.vn/wps/wcm/connect/a8d511f6-3b0b-4ac9-b7f1-8e17ac08bf7e/BIDV_BCTN_2025_%282%29_VIE_15mb.pdf?MOD=AJPERES#page=37",
+      "ordinary_shares": 7021361917,
+      "registration_source": "https://vsdc.vn/vi/ad/180981",
+      "subsequent_preplacement_confirmation": "https://bidv.com.vn/wps/wcm/connect/d50818e7-174f-4198-81bc-b6acd6fdab46/20260325%2B-%2BBID%2B-%2BCBTT%2BKet%2Bqua%2Bdot%2Bchao%2Bban%2Bco%2Bphieu%2Brieng%2Ble%2Bva%2BThong%2Bbao%2Bthay%2Bdoi%2Bso%2Bluong%2Bco%2Bphieu%2Bco%2Bquyen%2Bbieu%2Bquyet.pdf?CACHEID=ROOTWORKSPACE-d50818e7-174f-4198-81bc-b6acd6fdab46-pQAngY5&MOD=AJPERES#page=19"
+    },
+    "q1_2026": {
+      "source": "https://bidv.com.vn/wps/wcm/connect/d50818e7-174f-4198-81bc-b6acd6fdab46/20260325%2B-%2BBID%2B-%2BCBTT%2BKet%2Bqua%2Bdot%2Bchao%2Bban%2Bco%2Bphieu%2Brieng%2Ble%2Bva%2BThong%2Bbao%2Bthay%2Bdoi%2Bso%2Bluong%2Bco%2Bphieu%2Bco%2Bquyen%2Bbieu%2Bquyet.pdf?CACHEID=ROOTWORKSPACE-d50818e7-174f-4198-81bc-b6acd6fdab46-pQAngY5&MOD=AJPERES#page=19",
+      "issuer_notice_date": "2026-03-25",
+      "placement_end": "2026-03-24",
+      "before": 7021361917,
+      "added": 258703293,
+      "after": 7280065210,
+      "treasury": 0,
+      "preferred": 0,
+      "gross_vnd": 10063558097700,
+      "net_vnd": 10020912447892,
+      "original_q1_pdf": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2456972/20260424%20-%20BID%20-%20CBTT%20BCTC%20HN%20giua%20nien%20do%20Q1.pdf",
+      "original_q1_note_visual_pending": true,
+      "method": "Direct signed issuer voting-share notice dated March 25 establishes actual outstanding before quarter end; VSDC April date is registration, not issuance. Net proceeds match B04 issuance 10,020,912 million VND to rounding."
+    },
+    "q2_2026": {
+      "source": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/BID_202607302020BID2020CBTT20BCTC20HN20giua20nien20do20Q2_01082026081919.pdf?v=1785547161580#page=28",
+      "ordinary_outstanding": 7280065210,
+      "prior_year_end": 7021361917,
+      "preferred": 0,
+      "issued_equals_outstanding": true,
+      "note": "13.3",
+      "text_verified": true,
+      "visual_screenshot_unavailable": true
+    },
+    "q3_2026": {
+      "source": "https://bidv.com.vn/wps/wcm/connect/69a3b6bf-9fb3-4ef3-bb61-156cd541bc7d/20261030%2B-%2BBID%2B-%2BCBTT%2BBCTC%2BHN%2Bgiua%2Bnien%2Bdo%2BQ3.pdf?MOD=AJPERES#page=28",
+      "ordinary_outstanding": 7778229473,
+      "prior_year_end": 7021361917,
+      "preferred": 0,
+      "issued_equals_outstanding": true,
+      "note": "13.3",
+      "text_verified": true,
+      "visual_screenshot_unavailable": true
+    }
+  },
+  "checkpoint": {
+    "price_downloads_this_step": 0,
+    "original_q1_note_visual_pending": true,
+    "source_basis": "Q1 direct issuer notice, Q2 Q3 parsed issuer notes, 2025 annual plus VSDC and pre-placement notice",
+    "prior_fields_unchanged": true
   }
 }
