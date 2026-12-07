@@ -169,7 +169,24 @@
           "closing": 0
         },
         "no_2024_dashboard_periods": true,
-        "verification_note": "Verified source signed B02a B03a B04a and independent arithmetic; original PDF 47p scanned, targeted OCR only."
+        "verification_note": "Verified source signed B02a B03a B04a and independent arithmetic; original PDF 47p scanned, targeted OCR only.",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-03-31",
+          "price_unadjusted_vnd": 38300,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASTB~date%3A2025-03-31&size=10",
+          "shares_source": "https://www.sacombank.com.vn/content/dam/sacombank/files/nhadautu/baocaotaichinh/2025/BCTC-Hop-nhat-Q1-2025.pdf",
+          "ordinary_shares_outstanding": 1885215716,
+          "parent_equity_million_vnd": 57862377,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 57862377,
+          "audit": "reports/source-audits/STB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "share_visual_verified": false,
+          "share_text_verified": true,
+          "method": "Existing signed B02 equity/NCI, issuer share note: ordinary issued equals outstanding, no treasury/preferred. Official text with audited and later visual corroboration when screenshots unavailable."
+        }
       },
       "source_archive_file": "reports/raw/STB/auto-stb-20261021/d69ecb46b8b488f4.pdf",
       "source_archive_match": "matched_report_queue_url",
@@ -447,7 +464,15 @@
       "signed_source_b04a_net_cash_change": -6247442,
       "signed_source_b04a_opening_cash": 106493055,
       "signed_source_b04a_FX_effect": -10387,
-      "signed_source_b04a_closing_cash": 100235226
+      "signed_source_b04a_closing_cash": 100235226,
+      "price": 38300,
+      "shares_outstanding": 1885215716,
+      "bvps": 30692.708801924713,
+      "pb": 1.25,
+      "market_cap": 72203761.9228,
+      "parent_equity": 57862377,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0
     },
     {
       "symbol": "STB",
@@ -767,7 +792,24 @@
         "source_B02_balance_exact": true,
         "reviewed_6M_minus_signed_Q1_cash_FX_exact": true,
         "EPS_source_conflict_recorded": true,
-        "no_2024_dashboard_periods": true
+        "no_2024_dashboard_periods": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-06-30",
+          "price_unadjusted_vnd": 46700,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASTB~date%3A2025-06-30&size=10",
+          "shares_source": "https://www.sacombank.com.vn/content/dam/sacombank/files/nhadautu/baocaotaichinh/2025/BCTC-Hop-nhat-ban-nien-soat-xet-30062025.pdf#page=66",
+          "ordinary_shares_outstanding": 1885215716,
+          "parent_equity_million_vnd": 59821207,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 59821207,
+          "audit": "reports/source-audits/STB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "share_visual_verified": false,
+          "share_text_verified": true,
+          "method": "Existing signed B02 equity/NCI, issuer share note: ordinary issued equals outstanding, no treasury/preferred. Official text with audited and later visual corroboration when screenshots unavailable."
+        }
       },
       "signed_source_b02a_cash_vault": 8185140,
       "signed_source_b02a_deposits_SBV": 17032478,
@@ -854,7 +896,15 @@
       "signed_source_b04a_KPMG_H1_net_cash_change": 18812462,
       "signed_source_b04a_KPMG_H1_opening_cash": 106493055,
       "signed_source_b04a_KPMG_H1_FX_effect": 184939,
-      "signed_source_b04a_KPMG_H1_closing_cash": 125490456
+      "signed_source_b04a_KPMG_H1_closing_cash": 125490456,
+      "price": 46700,
+      "shares_outstanding": 1885215716,
+      "bvps": 31731.757003875944,
+      "pb": 1.47,
+      "market_cap": 88039573.9372,
+      "parent_equity": 59821207,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0
     },
     {
       "symbol": "STB",
@@ -911,7 +961,24 @@
         "no_balancing_plug": true,
         "prior_2025H1_1m_FX_CFO_vintage_preserved": true,
         "EPS_Q3_standalone_not_reported": true,
-        "no_2024_dashboard_periods": true
+        "no_2024_dashboard_periods": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-09-30",
+          "price_unadjusted_vnd": 56900,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASTB~date%3A2025-09-30&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/STB_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=34",
+          "ordinary_shares_outstanding": 1885215716,
+          "parent_equity_million_vnd": 62704792,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 62704792,
+          "audit": "reports/source-audits/STB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "share_visual_verified": true,
+          "share_text_verified": false,
+          "method": "Existing signed B02 equity/NCI, issuer share note: ordinary issued equals outstanding, no treasury/preferred. Official text with audited and later visual corroboration when screenshots unavailable."
+        }
       },
       "published_at": "2025-10-29",
       "source_archive_file": "reports/raw/STB/auto-stb-20261021/653a4124dc782bc5.pdf",
@@ -1337,7 +1404,15 @@
       "signed_source_b04a_original_9M_net_cash_change": 31075195,
       "signed_source_b04a_original_9M_opening_cash": 106493055,
       "signed_source_b04a_original_9M_FX_effect": 166291,
-      "signed_source_b04a_original_9M_closing_cash": 137734541
+      "signed_source_b04a_original_9M_closing_cash": 137734541,
+      "price": 56900,
+      "shares_outstanding": 1885215716,
+      "bvps": 33261.33527734711,
+      "pb": 1.71,
+      "market_cap": 107268774.2404,
+      "parent_equity": 62704792,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0
     },
     {
       "symbol": "STB",
@@ -1441,7 +1516,24 @@
         "original_pdf_pages": 47,
         "audited_FY_pdf_sha256": "57f65260cfc9b3d6b089bc831fec8e3f4e483be3e9c1ff2e2e31ccec8343e15f",
         "audited_FY_pdf_bytes": 28901796,
-        "audited_FY_pdf_pages": 108
+        "audited_FY_pdf_pages": 108,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-12-31",
+          "price_unadjusted_vnd": 58000,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASTB~date%3A2025-12-31&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/STB_Baocaothuongnien_2025.pdf#page=121",
+          "ordinary_shares_outstanding": 1885215716,
+          "parent_equity_million_vnd": 59866744,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 59866744,
+          "audit": "reports/source-audits/STB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "share_visual_verified": true,
+          "share_text_verified": false,
+          "method": "Existing signed B02 equity/NCI, issuer share note: ordinary issued equals outstanding, no treasury/preferred. Official text with audited and later visual corroboration when screenshots unavailable."
+        }
       },
       "source_archive_file": "reports/raw/STB/auto-stb-20261021/b0b7438ed502a175.pdf",
       "source_archive_match": "matched_report_queue_url",
@@ -1718,7 +1810,15 @@
       "signed_source_b04a_FY_audited_net_cash_change": 87894716,
       "signed_source_b04a_FY_audited_opening_cash": 106493055,
       "signed_source_b04a_FY_audited_FX_effect": 84812,
-      "signed_source_b04a_FY_audited_closing_cash": 194472583
+      "signed_source_b04a_FY_audited_closing_cash": 194472583,
+      "price": 58000,
+      "shares_outstanding": 1885215716,
+      "bvps": 31755.91179932642,
+      "pb": 1.83,
+      "market_cap": 109342511.528,
+      "parent_equity": 59866744,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0
     },
     {
       "symbol": "STB",
@@ -1768,7 +1868,24 @@
         "EPS_2454_printed_but_not_directly_quarter_verified": true,
         "no_2024_dashboard_periods": true,
         "original_pdf_bytes": 2966556,
-        "original_pdf_pages": 45
+        "original_pdf_pages": 45,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-03-31",
+          "price_unadjusted_vnd": 62200,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASTB~date%3A2026-03-31&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/STB_Baocaotaichinh_Q1_2026_Hopnhat.pdf#page=32",
+          "ordinary_shares_outstanding": 1885215716,
+          "parent_equity_million_vnd": 61476611,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 61476611,
+          "audit": "reports/source-audits/STB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "share_visual_verified": true,
+          "share_text_verified": false,
+          "method": "Existing signed B02 equity/NCI, issuer share note: ordinary issued equals outstanding, no treasury/preferred. Official text with audited and later visual corroboration when screenshots unavailable."
+        }
       },
       "published_at": "2026-04-29",
       "source_archive_file": "reports/raw/STB/auto-stb-20261021/9bdfef933a655d73.pdf",
@@ -2176,7 +2293,15 @@
       "signed_source_b04a_net_cash_change": -58697886,
       "signed_source_b04a_opening_cash": 194472583,
       "signed_source_b04a_FX_effect": 10352,
-      "signed_source_b04a_closing_cash": 135785049
+      "signed_source_b04a_closing_cash": 135785049,
+      "price": 62200,
+      "shares_outstanding": 1885215716,
+      "bvps": 32609.854924421816,
+      "pb": 1.91,
+      "market_cap": 117260417.5352,
+      "parent_equity": 61476611,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0
     },
     {
       "symbol": "STB",
@@ -2241,7 +2366,24 @@
         "original_pdf_pages": 46,
         "reviewed_H1_pdf_pages": 96,
         "original_pdf_bytes": 14625280,
-        "reviewed_H1_pdf_bytes": 20078883
+        "reviewed_H1_pdf_bytes": 20078883,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-06-30",
+          "price_unadjusted_vnd": 73800,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASTB~date%3A2026-06-30&size=10",
+          "shares_source": "https://static2.vietstock.vn/vietstock/2026/8/14/20260814___stb___bctc_hop_nhat_ban_nien_2026_soat_xet.pdf#page=68",
+          "ordinary_shares_outstanding": 1885215716,
+          "parent_equity_million_vnd": 62807249,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 62807249,
+          "audit": "reports/source-audits/STB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "share_visual_verified": true,
+          "share_text_verified": false,
+          "method": "Existing signed B02 equity/NCI, issuer share note: ordinary issued equals outstanding, no treasury/preferred. Official text with audited and later visual corroboration when screenshots unavailable."
+        }
       },
       "published_at": "2026-07-31",
       "source_archive_file": "reports/raw/STB/auto-stb-20261021/b50173a5c871d979.pdf",
@@ -2713,7 +2855,15 @@
       "signed_source_b04a_EY_H1_reviewed_net_cash_change": -43097006,
       "signed_source_b04a_EY_H1_reviewed_opening_cash": 194472583,
       "signed_source_b04a_EY_H1_reviewed_FX_effect": -5700,
-      "signed_source_b04a_EY_H1_reviewed_closing_cash": 151369877
+      "signed_source_b04a_EY_H1_reviewed_closing_cash": 151369877,
+      "price": 73800,
+      "shares_outstanding": 1885215716,
+      "bvps": 33315.682904056586,
+      "pb": 2.22,
+      "market_cap": 139128919.8408,
+      "parent_equity": 62807249,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0
     },
     {
       "symbol": "STB",
@@ -2760,7 +2910,24 @@
         "B03_comparative_vintage_accepted_within_0_01pct": true,
         "no_balancing_plug": true,
         "source_bank_name_changed_ticker_STB_unchanged": true,
-        "no_2024_dashboard_periods": true
+        "no_2024_dashboard_periods": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 74000,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASTB~date%3A2026-09-30&size=10",
+          "shares_source": "https://static2.vietstock.vn/vietstock/2026/10/27/20261027___stb___bctc_hop_nhat_q3_2026.pdf#page=33",
+          "ordinary_shares_outstanding": 1885215716,
+          "parent_equity_million_vnd": 64136639,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 64136639,
+          "audit": "reports/source-audits/STB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "share_visual_verified": true,
+          "share_text_verified": false,
+          "method": "Existing signed B02 equity/NCI, issuer share note: ordinary issued equals outstanding, no treasury/preferred. Official text with audited and later visual corroboration when screenshots unavailable."
+        }
       },
       "cashflow_period_basis": "standalone_Q3_9M_original_minus_EY_reviewed_H1_FX_aware",
       "cashflow_quarter_basis": "signed_9M_B04_minus_EY_reviewed_H1_B04",
@@ -3028,7 +3195,15 @@
       "signed_source_b04a_original_9M_net_cash_change": 30036053,
       "signed_source_b04a_original_9M_opening_cash": 194472583,
       "signed_source_b04a_original_9M_FX_effect": -24032,
-      "signed_source_b04a_original_9M_closing_cash": 224484604
+      "signed_source_b04a_original_9M_closing_cash": 224484604,
+      "price": 74000,
+      "shares_outstanding": 1885215716,
+      "bvps": 34020.848890483154,
+      "pb": 2.18,
+      "market_cap": 139505962.984,
+      "parent_equity": 64136639,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0
     }
   ],
   "sync_status": "records_found",

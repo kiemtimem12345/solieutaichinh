@@ -1,7 +1,7 @@
 {
   "ticker": "STB",
   "scope": "consolidated",
-  "status": "seven_equity_nci_and_raw_prices_verified_four_direct_share_notes_three_pending",
+  "status": "seven_pb_calculated_five_visual_two_official_text_share_notes",
   "base_commit": "70a74e65ca09034b5de9a21a00c9592a9d41233c",
   "previous_shb": {
     "pr": 286,
@@ -42,7 +42,7 @@
       "capital_million_vnd": 18852157,
       "share_premium_million_vnd": 1747651
     },
-    "intermediate_quarter_ownership_notes": "Q1/Q2 2025 and Q2 2026 original URLs inaccessible in web viewer; three remaining direct notes pending, endpoints match.",
+    "intermediate_quarter_ownership_notes": "Resolved via official text Q1/H1 2025 and visually verified reviewed H1 2026. Five direct visual periods, two official text periods corroborated by audited annual and Q3 notes. No EPS denominator substitution.",
     "q3_2025": {
       "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/STB_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=34",
       "pdf_page": 34,
@@ -64,6 +64,44 @@
       "treasury": 0,
       "preferred": 0,
       "visual_verified": true
+    },
+    "q1_2025": {
+      "url": "https://www.sacombank.com.vn/content/dam/sacombank/files/nhadautu/baocaotaichinh/2025/BCTC-Hop-nhat-Q1-2025.pdf",
+      "note": "13.4/13.5",
+      "issued": 1885215716,
+      "outstanding": 1885215716,
+      "treasury": 0,
+      "preferred": 0,
+      "text_verified": true,
+      "visual_verified": false,
+      "visual_limit": "PDF screenshot failed; official indexed text explicitly states issued and outstanding, no treasury or preferred; annual and Q3 visual corroboration"
+    },
+    "q2_2025": {
+      "url": "https://www.sacombank.com.vn/content/dam/sacombank/files/nhadautu/baocaotaichinh/2025/BCTC-Hop-nhat-ban-nien-soat-xet-30062025.pdf#page=66",
+      "pdf_page": 66,
+      "printed_page": 65,
+      "note": "22(b) number of shares",
+      "issued": 1885215716,
+      "outstanding": 1885215716,
+      "treasury": 0,
+      "preferred": 0,
+      "text_verified": true,
+      "visual_verified": false,
+      "visual_limit": "PDF screenshot unavailable; official KPMG reviewed note states entire issued count is outstanding ordinary, annual and Q3 visual corroboration"
+    },
+    "q2_2026": {
+      "url": "https://static2.vietstock.vn/vietstock/2026/8/14/20260814___stb___bctc_hop_nhat_ban_nien_2026_soat_xet.pdf#page=68",
+      "pdf_page": 68,
+      "printed_page": 66,
+      "note": "22.1",
+      "issued": 1885215716,
+      "outstanding": 1885215716,
+      "treasury": 0,
+      "preferred": 0,
+      "visual_verified": true,
+      "equity_note_pdf_page": 67,
+      "equity_million_vnd": 62807249,
+      "opening_equity_million_vnd": 59866744
     }
   },
   "periods": [
@@ -75,7 +113,7 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/STB_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
       "existing_source_audit": "reports/source-audits/STB-2025Q1-original-signed-bank-million-vnd.json",
       "ordinary_shares_candidate": 1885215716,
-      "share_status": "endpoint_bridge_pending_intermediate_note",
+      "share_status": "official_text_verified_and_visual_corroborated",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2025-Q1",
@@ -142,7 +180,12 @@
         "price_vnd": 38300
       },
       "price_vnd": 38300,
-      "pb_candidate": 1.25
+      "pb_candidate": 1.25,
+      "ordinary_shares": 1885215716,
+      "shares_source": "https://www.sacombank.com.vn/content/dam/sacombank/files/nhadautu/baocaotaichinh/2025/BCTC-Hop-nhat-Q1-2025.pdf",
+      "bvps": 30692.708801924713,
+      "pb": 1.25,
+      "market_cap_million_vnd": 72203761.9228
     },
     {
       "period": "2025-Q2",
@@ -152,7 +195,7 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/STB_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
       "existing_source_audit": "reports/source-audits/STB-2025Q2-original-KPMG-reviewed-H1-million-vnd.json",
       "ordinary_shares_candidate": 1885215716,
-      "share_status": "endpoint_bridge_pending_intermediate_note",
+      "share_status": "official_text_verified_and_visual_corroborated",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2025-Q2",
@@ -219,7 +262,12 @@
         "price_vnd": 46700
       },
       "price_vnd": 46700,
-      "pb_candidate": 1.47
+      "pb_candidate": 1.47,
+      "ordinary_shares": 1885215716,
+      "shares_source": "https://www.sacombank.com.vn/content/dam/sacombank/files/nhadautu/baocaotaichinh/2025/BCTC-Hop-nhat-ban-nien-soat-xet-30062025.pdf#page=66",
+      "bvps": 31731.757003875944,
+      "pb": 1.47,
+      "market_cap_million_vnd": 88039573.9372
     },
     {
       "period": "2025-Q3",
@@ -296,7 +344,12 @@
         "price_vnd": 56900
       },
       "price_vnd": 56900,
-      "pb_candidate": 1.71
+      "pb_candidate": 1.71,
+      "ordinary_shares": 1885215716,
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/STB_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=34",
+      "bvps": 33261.33527734711,
+      "pb": 1.71,
+      "market_cap_million_vnd": 107268774.2404
     },
     {
       "period": "2025-Q4",
@@ -373,7 +426,12 @@
         "price_vnd": 58000
       },
       "price_vnd": 58000,
-      "pb_candidate": 1.83
+      "pb_candidate": 1.83,
+      "ordinary_shares": 1885215716,
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/STB_Baocaothuongnien_2025.pdf#page=121",
+      "bvps": 31755.91179932642,
+      "pb": 1.83,
+      "market_cap_million_vnd": 109342511.528
     },
     {
       "period": "2026-Q1",
@@ -450,7 +508,12 @@
         "price_vnd": 62200
       },
       "price_vnd": 62200,
-      "pb_candidate": 1.91
+      "pb_candidate": 1.91,
+      "ordinary_shares": 1885215716,
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/STB_Baocaotaichinh_Q1_2026_Hopnhat.pdf#page=32",
+      "bvps": 32609.854924421816,
+      "pb": 1.91,
+      "market_cap_million_vnd": 117260417.5352
     },
     {
       "period": "2026-Q2",
@@ -460,7 +523,7 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/STB_Baocaotaichinh_Q2_2026_Hopnhat.pdf?ver=5b3df9bf",
       "existing_source_audit": "reports/source-audits/STB-2026Q2-original-EY-reviewed-H1-million-vnd.json",
       "ordinary_shares_candidate": 1885215716,
-      "share_status": "endpoint_bridge_pending_intermediate_note",
+      "share_status": "direct_visual_verified",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2026-Q2",
@@ -527,7 +590,12 @@
         "price_vnd": 73800
       },
       "price_vnd": 73800,
-      "pb_candidate": 2.22
+      "pb_candidate": 2.22,
+      "ordinary_shares": 1885215716,
+      "shares_source": "https://static2.vietstock.vn/vietstock/2026/8/14/20260814___stb___bctc_hop_nhat_ban_nien_2026_soat_xet.pdf#page=68",
+      "bvps": 33315.682904056586,
+      "pb": 2.22,
+      "market_cap_million_vnd": 139128919.8408
     },
     {
       "period": "2026-Q3",
@@ -604,7 +672,12 @@
         "price_vnd": 74000
       },
       "price_vnd": 74000,
-      "pb_candidate": 2.18
+      "pb_candidate": 2.18,
+      "ordinary_shares": 1885215716,
+      "shares_source": "https://static2.vietstock.vn/vietstock/2026/10/27/20261027___stb___bctc_hop_nhat_q3_2026.pdf#page=33",
+      "bvps": 34020.848890483154,
+      "pb": 2.18,
+      "market_cap_million_vnd": 139505962.984
     }
   ],
   "price_recovery": {
@@ -618,5 +691,16 @@
       "digest": "sha256:bd81705882d4fa732c996dddac9279808de3650dbd14e2563efb4655fbdb2aab"
     },
     "no_redownload_after_checkpoint": true
+  },
+  "checkpoint": {
+    "price_downloads_this_step": 0,
+    "prior_fields_unchanged": true,
+    "direct_visual_share_periods": 5,
+    "official_text_share_periods": 2,
+    "screenshot_pending": [
+      "2025-Q1",
+      "2025-Q2"
+    ],
+    "no_unresolved_valuation_input": true
   }
 }
