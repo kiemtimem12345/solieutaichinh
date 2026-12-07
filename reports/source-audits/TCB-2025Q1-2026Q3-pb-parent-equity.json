@@ -1,14 +1,17 @@
 {
   "ticker": "TCB",
   "scope": "consolidated",
-  "status": "seven_visual_equity_nci_verified_ESOP_Q3_2025_accounting_timing_pending_prices_pending",
+  "status": "seven_visual_equity_nci_verified_ESOP_recognition_vintage_documented_prices_workflow_pending",
   "base_commit": "8bb4b8299be38eb708ee7218165887eea9d7bb29",
   "previous_stb": {
     "pr": 287,
     "premerge_ci": 47892097142,
     "merge": "8bb4b8299be38eb708ee7218165887eea9d7bb29",
     "pages_run": 47900124141,
-    "production_pending": true
+    "production_pending": true,
+    "production_run": 47900231186,
+    "pages_last_status": "queued",
+    "production_last_status": "queued"
   },
   "share_evidence": {
     "annual_2024": "https://techcombank.com/nha-dau-tu/bao-cao-thuong-nien/2024/cau-chuyen-cua-tech",
@@ -36,8 +39,17 @@
       "reported_ordinary": 7064851739,
       "reported_capital_million": 70648517,
       "notice_outstanding": 7086240414,
-      "recognition_reason": "pending; no equity increase in note 23.1, verify proceeds and license timing",
-      "note_23_1": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=60"
+      "recognition_reason": "Q3 note23.1 and 23.2 retain prior charter capital, premium and ordinary issued count; 9M B04 does not separately show parent issuance. FY B04 recognizes 213822m. Do not claim a license delay or specific payable classification without source.",
+      "note_23_1": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=60",
+      "cashflow_visual": {
+        "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=11",
+        "pdf_page": 11,
+        "printed_page": 8,
+        "financing_noncontrolling_contributions": 12106839,
+        "financing_total": 12106839,
+        "share_issue_financing_line": "not presented",
+        "conclusion": "No parent share issue receipt separately reported in financing; do not infer the ESOP proceeds location from aggregate liability changes."
+      }
     },
     "q3_2026": {
       "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=65",
@@ -50,6 +62,21 @@
     "later_dividend": {
       "url": "https://vsdc.vn/vi/ad1/201641",
       "status": "after Q3 2026, do not apply retrospectively"
+    },
+    "fy_2025_cashflow_visual": {
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/TCB_Baocaotaichinh_Q4_2025_Hopnhat.pdf#page=10",
+      "pdf_page": 10,
+      "printed_page": 8,
+      "share_issue_net_proceeds_million_vnd": 213822,
+      "noncontrolling_contributions_million_vnd": 12106839,
+      "dividends_million_vnd": -7084911,
+      "financing_total_million_vnd": 5235750,
+      "conclusion": "FY reports parent share issue receipt; charter capital increase 213887m, premium decreases 65m, net change 213822m. Recognition timing is documented, but cause and balance sheet classification of proceeds at Sep30 remain unconfirmed."
+    },
+    "fy_2025_annual_price_crosscheck": {
+      "source": "https://techcombank.com/nha-dau-tu/bao-cao-thuong-nien/2025/cau-chuyen-cua-tech",
+      "close_vnd": 34900,
+      "date": "2025-12-31"
     }
   },
   "periods": [
