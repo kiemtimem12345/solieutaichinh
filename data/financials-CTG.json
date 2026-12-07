@@ -55,7 +55,22 @@
         "original_CFF_zero": true,
         "FX_cash_bridge_exact": true,
         "legacy_OCR_bank_CFO_CFF_provision_misclassification_repaired": true,
-        "no_2024_dashboard_periods": true
+        "no_2024_dashboard_periods": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-03-31",
+          "price_unadjusted_vnd": 41450,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ACTG~date%3A2025-03-31&size=10",
+          "shares_source": "https://investor.vietinbank.vn/vi/w/thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-1",
+          "ordinary_shares_outstanding": 5369991748,
+          "parent_equity_million_vnd": 152930931,
+          "nci_million_vnd": 1051241,
+          "group_equity_million_vnd": 153982172,
+          "audit": "reports/source-audits/CTG-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Verified existing B02a equity/NCI and issuer share notice or visually inspected note 13.1."
+        }
       },
       "published_at": "2025-04-30",
       "source_archive_file": "reports/raw/CTG/auto-ctg-20261021/244171fc77a8ab7e.pdf",
@@ -399,7 +414,15 @@
         "revenue",
         "total_assets",
         "total_liabilities"
-      ]
+      ],
+      "price": 41450,
+      "shares_outstanding": 5369991748,
+      "bvps": 28478.80186351452,
+      "pb": 1.46,
+      "market_cap": 222586157.9546,
+      "parent_equity": 152930931,
+      "non_controlling_interest_equity": 1051241,
+      "bank_non_controlling_equity": 1051241
     },
     {
       "symbol": "CTG",
@@ -468,7 +491,22 @@
         "original_pdf_pages": 62,
         "PwC_reviewed_H1_pdf_sha256": "6dd260b0197fc4994ded9f42e60d24acc49b6c86755b09012e5b67ccfa41bcaa",
         "PwC_reviewed_H1_pdf_pages": 76,
-        "PwC_reviewed_H1_pdf_bytes": 11776646
+        "PwC_reviewed_H1_pdf_bytes": 11776646,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-06-30",
+          "price_unadjusted_vnd": 41900,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ACTG~date%3A2025-06-30&size=10",
+          "shares_source": "https://investor.vietinbank.vn/vi/w/thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-1",
+          "ordinary_shares_outstanding": 5369991748,
+          "parent_equity_million_vnd": 162723916,
+          "nci_million_vnd": 1102280,
+          "group_equity_million_vnd": 163826196,
+          "audit": "reports/source-audits/CTG-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Verified existing B02a equity/NCI and issuer share notice or visually inspected note 13.1."
+        }
       },
       "published_at": "2025-07-31",
       "source_archive_file": "reports/raw/CTG/auto-ctg-20261021/6fafb5d70e3dc9ca.pdf",
@@ -812,7 +850,15 @@
       "signed_source_b04a_PwC_H1_net": 17673723,
       "signed_source_b04a_PwC_H1_opening": 373319556,
       "signed_source_b04a_PwC_H1_FX_cash": 181069,
-      "signed_source_b04a_PwC_H1_closing": 391174348
+      "signed_source_b04a_PwC_H1_closing": 391174348,
+      "price": 41900,
+      "shares_outstanding": 5369991748,
+      "bvps": 30302.45177948456,
+      "pb": 1.38,
+      "market_cap": 225002654.2412,
+      "parent_equity": 162723916,
+      "non_controlling_interest_equity": 1102280,
+      "bank_non_controlling_equity": 1102280
     },
     {
       "symbol": "CTG",
@@ -883,7 +929,22 @@
         "B03_direct_Q3_9M_minus_H1_income_exact": true,
         "PwC_H1_79310_CFO_CFI_reclass_preserved": true,
         "verified_CTG_Q1_Q2_2025_and_Q3_2026_untouched": true,
-        "no_2024_dashboard_periods": true
+        "no_2024_dashboard_periods": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-09-30",
+          "price_unadjusted_vnd": 50800,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ACTG~date%3A2025-09-30&size=10",
+          "shares_source": "https://investor.vietinbank.vn/vi/w/thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-1",
+          "ordinary_shares_outstanding": 5369991748,
+          "parent_equity_million_vnd": 168715041,
+          "nci_million_vnd": 1165959,
+          "group_equity_million_vnd": 169881000,
+          "audit": "reports/source-audits/CTG-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Verified existing B02a equity/NCI and issuer share notice or visually inspected note 13.1."
+        }
       },
       "published_at": "2025-10-30",
       "source_archive_file": "reports/raw/CTG/auto-ctg-20261021/b13adc92b1c92734.zip",
@@ -1272,7 +1333,15 @@
       "signed_source_b04a_9M_net": 83868150,
       "signed_source_b04a_9M_opening": 373319556,
       "signed_source_b04a_9M_FX_cash": 174268,
-      "signed_source_b04a_9M_closing": 457361974
+      "signed_source_b04a_9M_closing": 457361974,
+      "price": 50800,
+      "shares_outstanding": 5369991748,
+      "bvps": 31418.119229482287,
+      "pb": 1.62,
+      "market_cap": 272795580.7984,
+      "parent_equity": 168715041,
+      "non_controlling_interest_equity": 1165959,
+      "bank_non_controlling_equity": 1165959
     },
     {
       "symbol": "CTG",
@@ -1355,7 +1424,22 @@
         "original_and_PwC_FY_CFO_CFI_CFF_net_cash_identical": true,
         "source_accounting_64_zero_identities": true,
         "prior_verified_CTG_2025Q1_Q2_Q3_and_2026Q3_untouched": true,
-        "no_2024_dashboard_periods": true
+        "no_2024_dashboard_periods": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-12-31",
+          "price_unadjusted_vnd": 35750,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ACTG~date%3A2025-12-31&size=10",
+          "shares_source": "https://investor.vietinbank.vn/documents/20126/745243/BCTC%20hop%20nhat%20Quy%20I.2026.pdf.pdf/fe475c57-822f-3c6d-5bf1-53e6612969e9#page=44",
+          "ordinary_shares_outstanding": 7766944637,
+          "parent_equity_million_vnd": 178448572,
+          "nci_million_vnd": 1206433,
+          "group_equity_million_vnd": 179655005,
+          "audit": "reports/source-audits/CTG-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Issuer Dec25 voting share notice and Q1/2026 note 13.1 confirm 7,766,944,637 actual ordinary shares at Dec31 despite January VSDC registration. PwC audited FY equity less NCI."
+        }
       },
       "published_at": "2026-01-30",
       "source_archive_file": "reports/raw/CTG/auto-ctg-20261021/4021fffc0b009734.pdf",
@@ -1718,7 +1802,15 @@
       "signed_source_b04a_PwC_FY_net": 78312312,
       "signed_source_b04a_PwC_FY_opening": 373319556,
       "signed_source_b04a_PwC_FY_FX_cash": 113607,
-      "signed_source_b04a_PwC_FY_closing": 451745475
+      "signed_source_b04a_PwC_FY_closing": 451745475,
+      "price": 35750,
+      "shares_outstanding": 7766944637,
+      "bvps": 22975.38869401883,
+      "pb": 1.56,
+      "market_cap": 277668270.77275,
+      "parent_equity": 178448572,
+      "non_controlling_interest_equity": 1206433,
+      "bank_non_controlling_equity": 1206433
     },
     {
       "symbol": "CTG",
@@ -1786,7 +1878,22 @@
         "Q1_original_pdf_hash_verified": true,
         "Q1_original_pdf_sha256": "0bec0f8f23b6786814f57daaedf21ce6c139a761b1168580bf1a1fdf0cfe216d",
         "source_workflow_run": 45369747279,
-        "Q1_original_pdf_bytes": 6340703
+        "Q1_original_pdf_bytes": 6340703,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-03-31",
+          "price_unadjusted_vnd": 34600,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ACTG~date%3A2026-03-31&size=10",
+          "shares_source": "https://investor.vietinbank.vn/documents/20126/745243/BCTC%20hop%20nhat%20Quy%20I.2026.pdf.pdf/fe475c57-822f-3c6d-5bf1-53e6612969e9#page=44",
+          "ordinary_shares_outstanding": 7766944637,
+          "parent_equity_million_vnd": 187442663,
+          "nci_million_vnd": 1249495,
+          "group_equity_million_vnd": 188692158,
+          "audit": "reports/source-audits/CTG-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Verified existing B02a equity/NCI and issuer share notice or visually inspected note 13.1."
+        }
       },
       "published_at": "2026-04-29",
       "source_archive_file": "reports/raw/CTG/auto-ctg-20261021/0bec0f8f23b67868.pdf",
@@ -2128,7 +2235,15 @@
       "signed_source_b04a_ytd_net": 127164150,
       "signed_source_b04a_ytd_opening": 451745475,
       "signed_source_b04a_ytd_fx": 85384,
-      "signed_source_b04a_ytd_closing": 578995009
+      "signed_source_b04a_ytd_closing": 578995009,
+      "price": 34600,
+      "shares_outstanding": 7766944637,
+      "bvps": 24133.384716953533,
+      "pb": 1.43,
+      "market_cap": 268736284.4402,
+      "parent_equity": 187442663,
+      "non_controlling_interest_equity": 1249495,
+      "bank_non_controlling_equity": 1249495
     },
     {
       "symbol": "CTG",
@@ -2197,7 +2312,22 @@
         "Q1_original_pdf_hash_verified": true,
         "Q1_original_pdf_sha256": "0bec0f8f23b6786814f57daaedf21ce6c139a761b1168580bf1a1fdf0cfe216d",
         "source_workflow_run": 45369747279,
-        "Q1_original_pdf_bytes": 6340703
+        "Q1_original_pdf_bytes": 6340703,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-06-30",
+          "price_unadjusted_vnd": 33950,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ACTG~date%3A2026-06-30&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/CTG_Baocaotaichinh_Q2_2026_Hopnhat.pdf#page=44",
+          "ordinary_shares_outstanding": 7766944637,
+          "parent_equity_million_vnd": 198956547,
+          "nci_million_vnd": 1257755,
+          "group_equity_million_vnd": 200214302,
+          "audit": "reports/source-audits/CTG-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Verified existing B02a equity/NCI and issuer share notice or visually inspected note 13.1."
+        }
       },
       "published_at": "2026-07-31",
       "source_archive_file": "reports/raw/CTG/auto-ctg-20261021/f7453816648cac21.pdf",
@@ -2527,7 +2657,15 @@
       "signed_source_b04a_ytd_net": 90700731,
       "signed_source_b04a_ytd_opening": 451745475,
       "signed_source_b04a_ytd_fx": -23535,
-      "signed_source_b04a_ytd_closing": 542422671
+      "signed_source_b04a_ytd_closing": 542422671,
+      "price": 33950,
+      "shares_outstanding": 7766944637,
+      "bvps": 25615.805995605424,
+      "pb": 1.33,
+      "market_cap": 263687770.42615,
+      "parent_equity": 198956547,
+      "non_controlling_interest_equity": 1257755,
+      "bank_non_controlling_equity": 1257755
     },
     {
       "symbol": "CTG",
@@ -2588,7 +2726,22 @@
         "bank_Q3_cashflow_currency_effect_million": -67131,
         "ratio_source_both_period_B02_original": true,
         "historical_2025_CFO_CFI_classification_exception_not_reprocessed": true,
-        "no_2024_dashboard_records": true
+        "no_2024_dashboard_records": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 30000,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ACTG~date%3A2026-09-30&size=10",
+          "shares_source": "https://investor.vietinbank.vn/documents/20126/0/BCTC%2Bhop%2Bnhat%2BQuy%2B3.2026.pdf/705b46cf-4b1f-7981-7487-131330123101?t=1793359141414#page=44",
+          "ordinary_shares_outstanding": 7766944637,
+          "parent_equity_million_vnd": 206171324,
+          "nci_million_vnd": 1294233,
+          "group_equity_million_vnd": 207465557,
+          "audit": "reports/source-audits/CTG-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Verified existing B02a equity/NCI and issuer share notice or visually inspected note 13.1."
+        }
       },
       "total_assets": 2951844765,
       "total_liabilities": 2744379208,
@@ -2825,7 +2978,15 @@
         "cashflow_fx",
         "cash_beginning",
         "cash_ending"
-      ]
+      ],
+      "price": 30000,
+      "shares_outstanding": 7766944637,
+      "bvps": 26544.71399446387,
+      "pb": 1.13,
+      "market_cap": 233008339.11,
+      "parent_equity": 206171324,
+      "non_controlling_interest_equity": 1294233,
+      "bank_non_controlling_equity": 1294233
     }
   ],
   "sync_status": "records_found",
