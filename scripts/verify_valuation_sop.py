@@ -50,7 +50,7 @@ def check(ticker, row):
         shares = reported
         assert m["ordinary_shares_outstanding"] == shares
         bvps, cap = row["bvps"], row["market_cap"]
-    assert abs(bvps - equity * 1000000 / shares) < D("0.000001")
+    assert abs(bvps - D(equity) * 1000000 / shares) < D("0.000001")
     assert cap == D(price * shares) / 1000000
     assert pb == (D(price * shares) / (equity * 1000000)).quantize(D(".01"), rounding=ROUND_HALF_UP)
     if (ticker, row["period"]) == ("VIX", "2026-Q1"):
