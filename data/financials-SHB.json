@@ -276,6 +276,34 @@
           "bridge": 0
         },
         "notes": "Opening comparator used only for ratio calculations; no 2024 period created. B04 direct Q1, FX zero. Signed report does not explicitly report parent attributable net profit in B03; not inferred."
+      },
+      "price": 12450,
+      "shares_outstanding": 4065250816,
+      "pb": 0.82,
+      "bvps": 15121.609657651195,
+      "market_cap": 50612372.6592,
+      "parent_equity": 61473136,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0,
+      "source_validation": {
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-03-31",
+          "price_unadjusted_vnd": 12450,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHB~date%3A2025-03-31&size=10",
+          "shares_source": "https://vsdc.vn/vi/ad/181121",
+          "ordinary_shares_outstanding": 4065250816,
+          "parent_equity_million_vnd": 61473136,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 61473136,
+          "treasury_shares": 496186,
+          "audit": "reports/source-audits/SHB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "equity_source_vintage": "first-issued consolidated B02 retained",
+          "alternate_vintage": null,
+          "method": "First-issued consolidated equity and ordinary shares less treasury, issuer issue notice checked."
+        }
       }
     },
     {
@@ -581,7 +609,35 @@
           "review_delta_balance": 0
         }
       },
-      "cashflow_quarter_basis": "reviewed H1 less signed Q1"
+      "cashflow_quarter_basis": "reviewed H1 less signed Q1",
+      "price": 12900,
+      "shares_outstanding": 4065250816,
+      "pb": 0.83,
+      "bvps": 15525.280445574357,
+      "market_cap": 52441735.5264,
+      "parent_equity": 63114159,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0,
+      "source_validation": {
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-06-30",
+          "price_unadjusted_vnd": 12900,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHB~date%3A2025-06-30&size=10",
+          "shares_source": "https://vsdc.vn/vi/ad/181121",
+          "ordinary_shares_outstanding": 4065250816,
+          "parent_equity_million_vnd": 63114159,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 63114159,
+          "treasury_shares": 496186,
+          "audit": "reports/source-audits/SHB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "equity_source_vintage": "first-issued consolidated B02 retained",
+          "alternate_vintage": null,
+          "method": "First-issued consolidated equity and ordinary shares less treasury, issuer issue notice checked."
+        }
+      }
     },
     {
       "symbol": "SHB",
@@ -865,7 +921,35 @@
         },
         "note": "Signed current-quarter B03 agrees with 9M less reviewed H1 PBT and net profit. B04 standalone derived from reviewed H1, not first-issued H1. Opening balance labeled restated in Q3 B02; preserve separate source vintages."
       },
-      "cashflow_quarter_basis": "signed 9M less reviewed H1"
+      "cashflow_quarter_basis": "signed 9M less reviewed H1",
+      "price": 16900,
+      "shares_outstanding": 4593703838,
+      "pb": 1.18,
+      "bvps": 14315.519528274823,
+      "market_cap": 77633594.8622,
+      "parent_equity": 65761257,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0,
+      "source_validation": {
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-09-30",
+          "price_unadjusted_vnd": 16900,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHB~date%3A2025-09-30&size=10",
+          "shares_source": "https://www.shb.com.vn/wp-content/uploads/2026/02/20250829-SHB-Thong-bao-thay-doi-so-luong-co-phieu-luu-hanh.pdf",
+          "ordinary_shares_outstanding": 4593703838,
+          "parent_equity_million_vnd": 65761257,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 65761257,
+          "treasury_shares": 496186,
+          "audit": "reports/source-audits/SHB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "equity_source_vintage": "first-issued consolidated B02 retained",
+          "alternate_vintage": null,
+          "method": "First-issued consolidated equity and ordinary shares less treasury, issuer issue notice checked."
+        }
+      }
     },
     {
       "symbol": "SHB",
@@ -1225,7 +1309,40 @@
         },
         "vintage_policy": "Retain first-issued Q4 B02/B03 direct quarter; audited FY B04 less signed 9M canonical; preserve audited FY and first-issued annual values separately. Annual issued B03 has a 3,641,000 million VND net interest to other income reclassification versus signed 9M + direct Q4; don't force direct quarter into FY minus 9M; exact PBT and NP reconcile. Audited FY profit differs; never blend vintages. Audited closing cash matches verified Q1 2026 opening."
       },
-      "cashflow_quarter_basis": "audited FY less signed 9M"
+      "cashflow_quarter_basis": "audited FY less signed 9M",
+      "price": 16350,
+      "shares_outstanding": 4593703838,
+      "pb": 1.1,
+      "bvps": 14801.935735936315,
+      "market_cap": 75107057.7513,
+      "parent_equity": 67995709,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0,
+      "source_validation": {
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-12-31",
+          "price_unadjusted_vnd": 16350,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHB~date%3A2025-12-31&size=10",
+          "shares_source": "https://www.shb.com.vn/wp-content/uploads/2026/02/20250829-SHB-Thong-bao-thay-doi-so-luong-co-phieu-luu-hanh.pdf",
+          "ordinary_shares_outstanding": 4593703838,
+          "parent_equity_million_vnd": 67995709,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 67995709,
+          "treasury_shares": 496186,
+          "audit": "reports/source-audits/SHB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "equity_source_vintage": "first-issued consolidated B02 retained",
+          "alternate_vintage": {
+            "equity_million_vnd": 68130938,
+            "bvps_vnd": 14831.373637196155,
+            "pb": 1.1,
+            "source": "https://www.shb.com.vn/wp-content/uploads/2026/03/20260331-SHB-Bao-cao-tai-chinh-nam-2025-Hop-nhat.pdf#page=8"
+          },
+          "method": "First-issued consolidated equity and ordinary shares less treasury, issuer issue notice checked."
+        }
+      }
     },
     {
       "symbol": "SHB",
@@ -1492,6 +1609,34 @@
           "q1_cash": 0
         },
         "note": "Q1 signed original visually reviewed. Preserve previous Q4 vintage rather than silently replacing it."
+      },
+      "price": 15550,
+      "shares_outstanding": 4593703838,
+      "pb": 1,
+      "bvps": 15613.370502184298,
+      "market_cap": 71432094.6809,
+      "parent_equity": 71723200,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0,
+      "source_validation": {
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-03-31",
+          "price_unadjusted_vnd": 15550,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHB~date%3A2026-03-31&size=10",
+          "shares_source": "https://www.shb.com.vn/wp-content/uploads/2026/02/20250829-SHB-Thong-bao-thay-doi-so-luong-co-phieu-luu-hanh.pdf",
+          "ordinary_shares_outstanding": 4593703838,
+          "parent_equity_million_vnd": 71723200,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 71723200,
+          "treasury_shares": 496186,
+          "audit": "reports/source-audits/SHB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "equity_source_vintage": "first-issued consolidated B02 retained",
+          "alternate_vintage": null,
+          "method": "First-issued consolidated equity and ordinary shares less treasury, issuer issue notice checked."
+        }
       }
     },
     {
@@ -1811,7 +1956,48 @@
       "bank_investment_securities_net": 27048,
       "bank_other_operating_net": 265170,
       "net_profit_attributable": 3561597,
-      "report_signed_at": "2026-07-30"
+      "report_signed_at": "2026-07-30",
+      "price": 13550,
+      "shares_outstanding": 4593703838,
+      "pb": 0.83,
+      "bvps": null,
+      "market_cap": null,
+      "parent_equity": 75154038,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0,
+      "issuer_notice_outstanding_shares": 5343703838,
+      "bvps_accounting_capital_vnd": 16360.227095685048,
+      "market_value_accounting_proxy_million_vnd": 62244687.0049,
+      "source_validation": {
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "reported_accounting_shares_capital_recognition_pending",
+          "price_date": "2026-06-30",
+          "price_unadjusted_vnd": 13550,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHB~date%3A2026-06-30&size=10",
+          "shares_source": "https://www.shb.com.vn/wp-content/uploads/2026/08/hop-nhat-30.6.26-1.pdf#page=41",
+          "ordinary_shares_outstanding": 4593703838,
+          "parent_equity_million_vnd": 75154038,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 75154038,
+          "treasury_shares": 496186,
+          "audit": "reports/source-audits/SHB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "equity_source_vintage": "first-issued consolidated B02 retained",
+          "alternate_vintage": {
+            "equity_million_vnd": 75309442,
+            "bvps_vnd": 16394.056877813025,
+            "pb": 0.83,
+            "source": "https://www.shb.com.vn/wp-content/uploads/2026/08/hop-nhat-30.6.26-1.pdf#page=8"
+          },
+          "issuer_notice_outstanding_shares": 5343703838,
+          "reported_ordinary_shares_outstanding": 4593703838,
+          "pending_capital_recognition": true,
+          "subscription_proceeds_h1_million_vnd": 10018425,
+          "issuer_basis_reference": "https://www.shb.com.vn/shb-khang-dinh-hoat-dong-on-dinh-trien-khai-tang-von-dung-quy-dinh-da-dang-hoa-nguon-luc-tai-chinh/",
+          "method": "P/B on recognized accounting capital and reported share base; not fully issued-share P/B or market capitalization. No pro forma addition to equity."
+        }
+      }
     },
     {
       "symbol": "SHB",
@@ -2006,7 +2192,43 @@
         "average_equity",
         "roa",
         "roe"
-      ]
+      ],
+      "price": 11450,
+      "shares_outstanding": 4593703838,
+      "pb": 0.66,
+      "bvps": null,
+      "market_cap": null,
+      "parent_equity": 79200472,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0,
+      "issuer_notice_outstanding_shares": 5343703838,
+      "bvps_accounting_capital_vnd": 17241.092328338298,
+      "market_value_accounting_proxy_million_vnd": 52597908.9451,
+      "source_validation": {
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "reported_accounting_shares_capital_recognition_pending",
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 11450,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHB~date%3A2026-09-30&size=10",
+          "shares_source": "https://www.shb.com.vn/wp-content/uploads/2026/10/HOP-NHAT-4.pdf#page=36",
+          "ordinary_shares_outstanding": 4593703838,
+          "parent_equity_million_vnd": 79200472,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 79200472,
+          "treasury_shares": 496186,
+          "audit": "reports/source-audits/SHB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "equity_source_vintage": "first-issued consolidated B02 retained",
+          "alternate_vintage": null,
+          "issuer_notice_outstanding_shares": 5343703838,
+          "reported_ordinary_shares_outstanding": 4593703838,
+          "pending_capital_recognition": true,
+          "subscription_proceeds_h1_million_vnd": 10018425,
+          "issuer_basis_reference": "https://www.shb.com.vn/shb-khang-dinh-hoat-dong-on-dinh-trien-khai-tang-von-dung-quy-dinh-da-dang-hoa-nguon-luc-tai-chinh/",
+          "method": "P/B on recognized accounting capital and reported share base; not fully issued-share P/B or market capitalization. No pro forma addition to equity."
+        }
+      }
     }
   ],
   "note": "SHB: 7 periods Q1/2025–Q3/2026; Q3 signed issuer source and reviewed H1 comparison; earlier detail review statuses retained.",

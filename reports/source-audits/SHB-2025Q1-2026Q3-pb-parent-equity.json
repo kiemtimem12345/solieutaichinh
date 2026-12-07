@@ -1,7 +1,7 @@
 {
   "ticker": "SHB",
   "scope": "consolidated",
-  "status": "seven_visual_equity_nci_and_raw_prices_verified_two_capital_recognition_periods_and_audited_vintage_pending",
+  "status": "seven_valuation_periods_calculated_five_standard_two_labeled_recognized_capital_proxies",
   "base_commit": "53bcdc4011531f75dbdcdac3398965700f7b33d5",
   "previous_completion": {
     "ticker": "CTG",
@@ -63,10 +63,11 @@
     "audited_assets": 892008709,
     "first_issued_liabilities": 824574893,
     "audited_liabilities": 823877771,
-    "review": "Above 0.1%; retain original and audited separately; do not overwrite until downstream checks and consistent ROA/ROE/cash basis assessed.",
+    "review": "Preserve established first-issued B02/B03 with audited FY B04 bridge; separately retain audited B02/B03 and audited-equity valuation comparison, no silent substitution or mixed ratios.",
     "visual_verified": true,
     "funds_delta": 2369906,
-    "retained_delta": -2234677
+    "retained_delta": -2234677,
+    "nci": 0
   },
   "capital_timing_exception": "SHB June 2 issuer voting share notice confirms 5,343,703,838 outstanding, but June and September B02 still show charter capital 45,942,000 million. Verify accounting classification of proceeds in notes and avoid mixing expanded share count with pre-issue equity without disclosure. Do not publish P/B before resolution.",
   "periods": [
@@ -91,7 +92,7 @@
       "treasury": 496186,
       "ordinary_outstanding_candidate": 4065250816,
       "price_status": "verified_two_sources_raw_close_and_volume",
-      "share_status": "issuer_notice_and_capital_verified",
+      "share_status": "verified_issuer_notice_and_capital",
       "price_evidence": {
         "period": "2025-Q1",
         "date": "2025-03-31",
@@ -157,7 +158,15 @@
         "price_vnd": 12450
       },
       "price_vnd": 12450,
-      "pb_candidate_as_filed": 0.82
+      "pb_candidate_as_filed": 0.82,
+      "reported_ordinary_outstanding": 4065250816,
+      "issued_less_treasury_notice": 4065250816,
+      "shares_source": "https://vsdc.vn/vi/ad/181121",
+      "valuation_basis": "issuer_reported_ordinary_outstanding",
+      "bvps_vnd": 15121.609657651195,
+      "pb": 0.82,
+      "accounting_proxy_market_value_million_vnd": null,
+      "alternate_vintage": null
     },
     {
       "period": "2025-Q2",
@@ -180,7 +189,7 @@
       "treasury": 496186,
       "ordinary_outstanding_candidate": 4065250816,
       "price_status": "verified_two_sources_raw_close_and_volume",
-      "share_status": "issuer_notice_and_capital_verified",
+      "share_status": "verified_issuer_notice_and_capital",
       "price_evidence": {
         "period": "2025-Q2",
         "date": "2025-06-30",
@@ -246,7 +255,15 @@
         "price_vnd": 12900
       },
       "price_vnd": 12900,
-      "pb_candidate_as_filed": 0.83
+      "pb_candidate_as_filed": 0.83,
+      "reported_ordinary_outstanding": 4065250816,
+      "issued_less_treasury_notice": 4065250816,
+      "shares_source": "https://vsdc.vn/vi/ad/181121",
+      "valuation_basis": "issuer_reported_ordinary_outstanding",
+      "bvps_vnd": 15525.280445574357,
+      "pb": 0.83,
+      "accounting_proxy_market_value_million_vnd": null,
+      "alternate_vintage": null
     },
     {
       "period": "2025-Q3",
@@ -269,7 +286,7 @@
       "treasury": 496186,
       "ordinary_outstanding_candidate": 4593703838,
       "price_status": "verified_two_sources_raw_close_and_volume",
-      "share_status": "issuer_notice_and_capital_verified",
+      "share_status": "verified_issuer_notice_and_capital",
       "price_evidence": {
         "period": "2025-Q3",
         "date": "2025-09-30",
@@ -335,7 +352,15 @@
         "price_vnd": 16900
       },
       "price_vnd": 16900,
-      "pb_candidate_as_filed": 1.18
+      "pb_candidate_as_filed": 1.18,
+      "reported_ordinary_outstanding": 4593703838,
+      "issued_less_treasury_notice": 4593703838,
+      "shares_source": "https://www.shb.com.vn/wp-content/uploads/2026/02/20250829-SHB-Thong-bao-thay-doi-so-luong-co-phieu-luu-hanh.pdf",
+      "valuation_basis": "issuer_reported_ordinary_outstanding",
+      "bvps_vnd": 14315.519528274823,
+      "pb": 1.18,
+      "accounting_proxy_market_value_million_vnd": null,
+      "alternate_vintage": null
     },
     {
       "period": "2025-Q4",
@@ -358,7 +383,7 @@
       "treasury": 496186,
       "ordinary_outstanding_candidate": 4593703838,
       "price_status": "verified_two_sources_raw_close_and_volume",
-      "share_status": "issuer_notice_and_capital_verified",
+      "share_status": "verified_issuer_notice_and_capital",
       "price_evidence": {
         "period": "2025-Q4",
         "date": "2025-12-31",
@@ -424,7 +449,20 @@
         "price_vnd": 16350
       },
       "price_vnd": 16350,
-      "pb_candidate_as_filed": 1.1
+      "pb_candidate_as_filed": 1.1,
+      "reported_ordinary_outstanding": 4593703838,
+      "issued_less_treasury_notice": 4593703838,
+      "shares_source": "https://www.shb.com.vn/wp-content/uploads/2026/02/20250829-SHB-Thong-bao-thay-doi-so-luong-co-phieu-luu-hanh.pdf",
+      "valuation_basis": "issuer_reported_ordinary_outstanding",
+      "bvps_vnd": 14801.935735936315,
+      "pb": 1.1,
+      "accounting_proxy_market_value_million_vnd": null,
+      "alternate_vintage": {
+        "equity_million_vnd": 68130938,
+        "bvps_vnd": 14831.373637196155,
+        "pb": 1.1,
+        "source": "https://www.shb.com.vn/wp-content/uploads/2026/03/20260331-SHB-Bao-cao-tai-chinh-nam-2025-Hop-nhat.pdf#page=8"
+      }
     },
     {
       "period": "2026-Q1",
@@ -447,7 +485,7 @@
       "treasury": 496186,
       "ordinary_outstanding_candidate": 4593703838,
       "price_status": "verified_two_sources_raw_close_and_volume",
-      "share_status": "issuer_notice_and_capital_verified",
+      "share_status": "verified_issuer_notice_and_capital",
       "price_evidence": {
         "period": "2026-Q1",
         "date": "2026-03-31",
@@ -513,7 +551,15 @@
         "price_vnd": 15550
       },
       "price_vnd": 15550,
-      "pb_candidate_as_filed": 1
+      "pb_candidate_as_filed": 1,
+      "reported_ordinary_outstanding": 4593703838,
+      "issued_less_treasury_notice": 4593703838,
+      "shares_source": "https://www.shb.com.vn/wp-content/uploads/2026/02/20250829-SHB-Thong-bao-thay-doi-so-luong-co-phieu-luu-hanh.pdf",
+      "valuation_basis": "issuer_reported_ordinary_outstanding",
+      "bvps_vnd": 15613.370502184298,
+      "pb": 1,
+      "accounting_proxy_market_value_million_vnd": null,
+      "alternate_vintage": null
     },
     {
       "period": "2026-Q2",
@@ -536,7 +582,7 @@
       "treasury": 496186,
       "ordinary_outstanding_candidate": 5343703838,
       "price_status": "verified_two_sources_raw_close_and_volume",
-      "share_status": "issuer_notice_verified_capital_recognition_pending",
+      "share_status": "verified_reported_capital_basis_pending_license",
       "price_evidence": {
         "period": "2026-Q2",
         "date": "2026-06-30",
@@ -602,7 +648,20 @@
         "price_vnd": 13550
       },
       "price_vnd": 13550,
-      "pb_candidate_as_filed": 0.96
+      "pb_candidate_as_filed": 0.96,
+      "reported_ordinary_outstanding": 4593703838,
+      "issued_less_treasury_notice": 5343703838,
+      "shares_source": "https://www.shb.com.vn/wp-content/uploads/2026/08/hop-nhat-30.6.26-1.pdf#page=41",
+      "valuation_basis": "reported_accounting_shares_capital_recognition_pending",
+      "bvps_vnd": 16360.227095685048,
+      "pb": 0.83,
+      "accounting_proxy_market_value_million_vnd": 62244687.0049,
+      "alternate_vintage": {
+        "equity_million_vnd": 75309442,
+        "bvps_vnd": 16394.056877813025,
+        "pb": 0.83,
+        "source": "https://www.shb.com.vn/wp-content/uploads/2026/08/hop-nhat-30.6.26-1.pdf#page=8"
+      }
     },
     {
       "period": "2026-Q3",
@@ -625,7 +684,7 @@
       "treasury": 496186,
       "ordinary_outstanding_candidate": 5343703838,
       "price_status": "verified_two_sources_raw_close_and_volume",
-      "share_status": "issuer_notice_verified_capital_recognition_pending",
+      "share_status": "verified_reported_capital_basis_pending_license",
       "price_evidence": {
         "period": "2026-Q3",
         "date": "2026-09-30",
@@ -691,7 +750,15 @@
         "price_vnd": 11450
       },
       "price_vnd": 11450,
-      "pb_candidate_as_filed": 0.77
+      "pb_candidate_as_filed": 0.77,
+      "reported_ordinary_outstanding": 4593703838,
+      "issued_less_treasury_notice": 5343703838,
+      "shares_source": "https://www.shb.com.vn/wp-content/uploads/2026/10/HOP-NHAT-4.pdf#page=36",
+      "valuation_basis": "reported_accounting_shares_capital_recognition_pending",
+      "bvps_vnd": 17241.092328338298,
+      "pb": 0.66,
+      "accounting_proxy_market_value_million_vnd": 52597908.9451,
+      "alternate_vintage": null
     }
   ],
   "price_recovery": {
@@ -725,5 +792,52 @@
     },
     "interpretation": "Both Note20 equity movements explicitly show zero change to capital and premium; Note19 external payables aggregates without identifying share subscription amounts. Do not infer proceeds from liability movement. Seek issuer H1 reviewed note and share offering results; separate as-filed ratio from any pro forma denominator."
   },
-  "next_source": "https://www.shb.com.vn/bao-cao-tai-chinh-kiem-toan-6-thang-dau-nam-2026/"
+  "next_source": "https://www.shb.com.vn/bao-cao-tai-chinh-kiem-toan-6-thang-dau-nam-2026/",
+  "h1_review": {
+    "source": "https://www.shb.com.vn/wp-content/uploads/2026/08/hop-nhat-30.6.26-1.pdf",
+    "signed": "2026-08-26",
+    "published": "2026-08-28",
+    "balance_pdf_page": 8,
+    "shares_pdf_page": 41,
+    "proceeds_pdf_page": 57,
+    "assets": 962886783,
+    "liabilities": 887577341,
+    "equity": 75309442,
+    "opening_equity": 68130938,
+    "nci": 0,
+    "registered_issued": 4594200024,
+    "treasury": 496186,
+    "reported_end_period_outstanding": 4593703838,
+    "actual_outstanding_at_report_issue": 5343703838,
+    "proceeds_million_vnd": {
+      "private": 3370000,
+      "esop": 906296,
+      "rights": 5742129,
+      "total": 10018425
+    },
+    "cashflow_classification": "Note 41: other changes in operating liabilities; no inferred allocation of balance sheet payable line",
+    "charter_capital": 45942000,
+    "share_premium": 1449603,
+    "vintage_policy": "Keep first-issued Q2 balance in canonical row and retain reviewed H1 alternative explicitly, no blending of B02/B03 or cashflow."
+  },
+  "regulatory_timing": {
+    "source": "https://www.shb.com.vn/shb-khang-dinh-hoat-dong-on-dinh-trien-khai-tang-von-dung-quy-dinh-da-dang-hoa-nguon-luc-tai-chinh/",
+    "issuer_bvps_vnd_2026q2": 16360,
+    "issuer_publication": "2026-10-09",
+    "status_at_publication": "license amendment pending",
+    "decision_source": "https://www.shb.com.vn/wp-content/uploads/2026/11/20261113-SHB-Quyet-dinh-cua-NHNN-vv-sua-doi-von-dieu-le.pdf#page=3",
+    "decision_number": "2475/QĐ-NHNN",
+    "decision_date": "2026-11-12",
+    "amended_charter_capital_vnd": 47942000240000,
+    "decision_after_q3": true
+  },
+  "checkpoint": {
+    "price_downloads_this_step": 0,
+    "first_issued_rows_preserved": true,
+    "alternate_vintages_preserved": true,
+    "capital_pending_resolution_after_q3": true,
+    "normal_pb_periods": 5,
+    "labeled_proxy_periods": 2,
+    "full_financial_vintage_reconciliation_pending": true
+  }
 }

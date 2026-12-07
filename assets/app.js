@@ -1305,7 +1305,7 @@
         return {ticker, value:row ? statementNumericValue(resolved,row,isRatio) : null, row};
       }).filter(item=>item.value!==null);
       drawChart('compare','stockCompareChart','stockCompareNote',{
-        type:'bar', labels:values.map(item=>item.ticker + (metric==='pb' && item.row?.source_validation?.pb_basis?.basis_type==='ordinary_book_capital_less_reported_preferred_contribution' ? ' (vốn góp ưu đãi)' : '')), points:values.map(item=>item.value),
+        type:'bar', labels:values.map(item=>item.ticker + (metric==='pb' && item.row?.source_validation?.pb_basis?.basis_type==='reported_accounting_shares_capital_recognition_pending' ? ' (theo vốn đã ghi nhận)' : (metric==='pb' && item.row?.source_validation?.pb_basis?.basis_type==='ordinary_book_capital_less_reported_preferred_contribution' ? ' (vốn góp ưu đãi)' : ''))), points:values.map(item=>item.value),
         datasets:values.length?[{label:meta.label+((meta.unit==='%'?' (%)':meta.unit==='lần'?' (lần)':'')),data:values.map(item=>item.value),borderWidth:1}]:[],
         beginAtZero:true,
         note:values.length?'Kỳ '+periodLabel(period)+' · '+meta.label+' · cơ sở '+((basisSelect?.value || 'consolidated') === 'separate' ? 'riêng lẻ' : 'hợp nhất')+'. Giá trị tiền tệ đã quy đổi sang cùng đơn vị hiển thị; doanh thu có thể khác định nghĩa tùy ngành.':'',
@@ -1314,7 +1314,7 @@
       const table = $('#stockCompareTable');
       if (table) {
         table.innerHTML = values.length
-          ? '<table><thead><tr><th>Mã</th><th>Kỳ</th><th>'+escapeHtml(meta.label)+'</th><th>Đơn vị</th></tr></thead><tbody>'+values.map(item=>'<tr><td><strong>'+item.ticker+'</strong></td><td>'+escapeHtml(periodLabel(period))+'</td><td>'+numberOrDash(item.value)+(metric==='pb' && item.row?.source_validation?.pb_basis?.basis_type==='ordinary_book_capital_less_reported_preferred_contribution' ? ' (theo vốn góp ưu đãi)' : '')+'</td><td>'+escapeHtml(['roa','roe'].includes(metric)?'%' : ['pb','pe','ev_ebitda'].includes(metric)?'lần':(unitSelect?.value || 'billion')==='billion'?'tỷ đồng':'triệu đồng')+'</td></tr>').join('')+'</tbody></table>'
+          ? '<table><thead><tr><th>Mã</th><th>Kỳ</th><th>'+escapeHtml(meta.label)+'</th><th>Đơn vị</th></tr></thead><tbody>'+values.map(item=>'<tr><td><strong>'+item.ticker+'</strong></td><td>'+escapeHtml(periodLabel(period))+'</td><td>'+numberOrDash(item.value)+(metric==='pb' && item.row?.source_validation?.pb_basis?.basis_type==='reported_accounting_shares_capital_recognition_pending' ? ' (theo vốn đã ghi nhận)' : (metric==='pb' && item.row?.source_validation?.pb_basis?.basis_type==='ordinary_book_capital_less_reported_preferred_contribution' ? ' (theo vốn góp ưu đãi)' : ''))+'</td><td>'+escapeHtml(['roa','roe'].includes(metric)?'%' : ['pb','pe','ev_ebitda'].includes(metric)?'lần':(unitSelect?.value || 'billion')==='billion'?'tỷ đồng':'triệu đồng')+'</td></tr>').join('')+'</tbody></table>'
           : '<div class="empty-state"><h3>Chưa có dữ liệu để so sánh</h3><p>Chỉ những giá trị có nguồn kiểm chứng mới được hiển thị.</p></div>';
       }
     }
@@ -1638,6 +1638,9 @@
       );
       if (rejectedDetailFields.has(key)) return { value: null, formula: '' };
       if (key === 'pb' && validNumber(item.pb) && item.source_validation?.pb_basis) {
+        if (item.source_validation.pb_basis.basis_type === 'reported_accounting_shares_capital_recognition_pending') {
+          return { value: Number(item.pb), formula: 'P/B theo vốn đã ghi nhận: dùng VCSH BCTC công bố lần đầu và 4.593.703.838 CP ghi nhận; 750 triệu CP phát hành thêm đang chờ sửa giấy phép. Không phải P/B sau tăng vốn hoặc vốn hóa thực tế; không cộng tiền chờ tăng vốn vào VCSH.' };
+        }
         if (item.source_validation.pb_basis.basis_type === 'ordinary_book_capital_less_reported_preferred_contribution') {
           return { value: Number(item.pb), formula: 'P/B theo vốn góp ưu đãi: giá đóng cửa gốc × CP phổ thông lưu hành / (VCSH hợp nhất − NCI − vốn cổ phần ưu đãi mã 411b). Cổ tức và mua lại đã ghi sổ không trừ lần nữa. Không phải giá trị thanh lý, quyền ưu tiên theo hợp đồng hoặc sau pha loãng.' };
         }
@@ -2358,7 +2361,7 @@
               const item = items.find(row => row.period === period);
               const resolved = item ? resolveStatementValue(item, metric, items, symbol).value : null;
               const value = item && validNumber(resolved) ? statementNumber(resolved, item, ['roa','roe','pb'].includes(metric)) + ((metric === 'roa' || metric === 'roe') ? '%' : '') : '—';
-              return '<td>' + value + (value !== '—' && metric === 'pb' && item?.source_validation?.pb_basis?.basis_type === 'ordinary_book_capital_less_reported_preferred_contribution' ? ' (theo vốn góp ưu đãi)' : '') + '</td>';
+              return '<td>' + value + (value !== '—' && metric === 'pb' && item?.source_validation?.pb_basis?.basis_type === 'reported_accounting_shares_capital_recognition_pending' ? ' (theo vốn đã ghi nhận)' : (value !== '—' && metric === 'pb' && item?.source_validation?.pb_basis?.basis_type === 'ordinary_book_capital_less_reported_preferred_contribution' ? ' (theo vốn góp ưu đãi)' : '')) + '</td>';
             }).join('') + '</tr>';
         }).join('');
       } else {
@@ -2437,7 +2440,7 @@
               : ['price'].includes(def.key) ? ' đ'
               : def.ratio ? '%' : '';
             const basisType = item.source_validation?.pb_basis?.basis_type;
-            const basisLabel = def.key === 'pb' && displayed !== '—' ? (basisType === 'post_entitlement_issuer_confirmed_allocation' ? ' (sau quyền)' : basisType === 'reported_shares_paid_rights_subscription_open' ? ' (đang chào bán)' : basisType === 'ordinary_book_capital_less_reported_preferred_contribution' ? ' (theo vốn góp ưu đãi)' : '') : '';
+            const basisLabel = def.key === 'pb' && displayed !== '—' ? (basisType === 'post_entitlement_issuer_confirmed_allocation' ? ' (sau quyền)' : basisType === 'reported_shares_paid_rights_subscription_open' ? ' (đang chào bán)' : basisType === 'reported_accounting_shares_capital_recognition_pending' ? ' (theo vốn đã ghi nhận)' : basisType === 'ordinary_book_capital_less_reported_preferred_contribution' ? ' (theo vốn góp ưu đãi)' : '') : '';
             return '<td' + derivedTitle + '>' + (displayed !== '—' && def.ratio ? displayed + ratioSuffix + basisLabel : displayed) + '</td>';
           }).join('');
           return '<tr class="' + rowClass + '">' + label + cells + '</tr>';
