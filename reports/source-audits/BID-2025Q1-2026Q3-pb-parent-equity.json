@@ -1,0 +1,113 @@
+{
+  "ticker": "BID",
+  "scope": "consolidated",
+  "status": "seven_existing_B01_equity_nci_reused_price_and_direct_share_note_pending",
+  "base_commit": "8a9e9a8f7f73037b1904c50c8c1495ac63a6e513",
+  "previous_completion": {
+    "ticker": "ACB",
+    "pr": 283,
+    "financial_run": 47752212345,
+    "production_run": 47752212373,
+    "pages_run": 47752210961
+  },
+  "registration_history": [
+    {
+      "date": "2025-03-19",
+      "shares": 7021361917,
+      "source": "https://vsdc.vn/vi/ad/180981"
+    },
+    {
+      "date": "2026-04-28",
+      "added": 258703293,
+      "shares": 7280065210,
+      "source": "https://vsdc.vn/vi/ad/194997"
+    },
+    {
+      "date": "2026-09-17",
+      "added": 498164263,
+      "shares": 7778229473,
+      "source": "https://vsdc.vn/vi/ad/200382"
+    }
+  ],
+  "registration_index": "https://vsdc.vn/vi/s-detail/2015",
+  "exception": "2026Q1 placement completed 24 March before registration in April; verify issuer note for ordinary issued/outstanding and paid capital on 31 March, distinguish proceeds in other equity, do not assume registered count is actual outstanding. Bank capital is not charter capital; never derive shares from bank capital. No P/B publication before direct ownership and raw price gates. No ACB price re-fetch.",
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "group_equity_million_vnd": 155906310,
+      "nci_million_vnd": 5356591,
+      "parent_equity_million_vnd": 150549719,
+      "existing_source_audit": "reports/source-audits/BID-2025Q1-signed-original-consolidated-million-vnd.json",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/BID_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "registered_shares_at_period_end": 7021361917,
+      "ordinary_shares_status": "pending_direct_issuer_note",
+      "price_status": "pending"
+    },
+    {
+      "period": "2025-Q2",
+      "group_equity_million_vnd": 162738354,
+      "nci_million_vnd": 5376739,
+      "parent_equity_million_vnd": 157361615,
+      "existing_source_audit": "reports/source-audits/BID-2025Q2-first-issued-vs-reviewed-H1-million-vnd.json",
+      "source": "https://static2.vietstock.vn/vietstock/2025/8/4/2_bid122005_2025_8_4_ba6b664_vi_baocaotaichinhhopnhat_q2_2025.pdf",
+      "registered_shares_at_period_end": 7021361917,
+      "ordinary_shares_status": "pending_direct_issuer_note",
+      "price_status": "pending"
+    },
+    {
+      "period": "2025-Q3",
+      "group_equity_million_vnd": 167986701,
+      "nci_million_vnd": 5436604,
+      "parent_equity_million_vnd": 162550097,
+      "existing_source_audit": "reports/source-audits/BID-2025Q3-signed-9M-reviewedH1-exact-million-VND.json",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/BID_Baocaotaichinh_Q3_2025_Hopnhat_1.pdf",
+      "registered_shares_at_period_end": 7021361917,
+      "ordinary_shares_status": "pending_direct_issuer_note",
+      "price_status": "pending"
+    },
+    {
+      "period": "2025-Q4",
+      "group_equity_million_vnd": 173611305,
+      "nci_million_vnd": 5565938,
+      "parent_equity_million_vnd": 168045367,
+      "existing_source_audit": "reports/source-audits/BID-2025Q4-signed-original-vs-audited-FY-million-vnd.json",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/BID_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
+      "registered_shares_at_period_end": 7021361917,
+      "ordinary_shares_status": "pending_direct_issuer_note",
+      "price_status": "pending"
+    },
+    {
+      "period": "2026-Q1",
+      "group_equity_million_vnd": 190623160,
+      "nci_million_vnd": 5634211,
+      "parent_equity_million_vnd": 184988949,
+      "existing_source_audit": "reports/source-audits/BID-2026Q1-signed-consolidated-exact-million-vnd.json",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/BID_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+      "registered_shares_at_period_end": 7021361917,
+      "ordinary_shares_status": "pending_direct_issuer_note",
+      "price_status": "pending"
+    },
+    {
+      "period": "2026-Q2",
+      "group_equity_million_vnd": 198778010,
+      "nci_million_vnd": 5728181,
+      "parent_equity_million_vnd": 193049829,
+      "existing_source_audit": "reports/source-audits/BID-2026Q2-original-vs-reviewedH1-quarter-million-vnd.json",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/BID_Baocaotaichinh_Q2_2026_Hopnhat.pdf?ver=1cd27481",
+      "registered_shares_at_period_end": 7280065210,
+      "ordinary_shares_status": "pending_direct_issuer_note",
+      "price_status": "pending"
+    },
+    {
+      "period": "2026-Q3",
+      "group_equity_million_vnd": 203019891,
+      "nci_million_vnd": 5856569,
+      "parent_equity_million_vnd": 197163322,
+      "existing_source_audit": "reports/source-audits/BID-2026Q3-official-web-excerpt-preliminary-million-vnd.json",
+      "source": "https://cafefnew.mediacdn.vn/download/031126/bid122005-bao-cao-tai-chinh-quy-3-2026-1-640833.pdf?v=1793696065790",
+      "registered_shares_at_period_end": 7778229473,
+      "ordinary_shares_status": "pending_direct_issuer_note",
+      "price_status": "pending"
+    }
+  ]
+}
