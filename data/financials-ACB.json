@@ -348,6 +348,32 @@
           "closing_components": 0
         },
         "notes": "Signed 21/04/2025. All figures million VND except EPS (VND/share). FX effect separate; Q1 direct. 2024 opening comparator only, not a 2024 period."
+      },
+      "price": 26000,
+      "shares_outstanding": 4466657912,
+      "bvps": 19494.346492501216,
+      "pb": 1.33,
+      "market_cap": 116133105.712,
+      "parent_equity": 87074577,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0,
+      "source_validation": {
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-03-31",
+          "price_unadjusted_vnd": 26000,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AACB~date%3A2025-03-31&size=10",
+          "shares_source": "https://acb.com.vn/acbwebsite/files/BCTN%202025.pdf#page=121",
+          "ordinary_shares_outstanding": 4466657912,
+          "parent_equity_million_vnd": 87074577,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 87074577,
+          "audit": "reports/source-audits/ACB-2025Q1-2026Q3-pb-parent-equity.json",
+          "method": "Complete equity components, no NCI line in consolidated issuer statement; Q3/Q4 2025 ownership and omission policy explicitly verified.",
+          "volume_crosscheck_status": "matched",
+          "equity_verification": "equity_components_verified_nci_zero_pb_ready"
+        }
       }
     },
     {
@@ -682,7 +708,33 @@
         },
         "notes": "B02 agrees; B03 current-quarter taken directly from first-issued Q2, agrees with reviewed H1 less signed Q1. B04 uses reviewed H1 less signed Q1. CFO +1 and CFI -1 million versus first-issued H1, net and closing unchanged. EPS H1 only."
       },
-      "cashflow_quarter_basis": "Reviewed H1 minus signed Q1"
+      "cashflow_quarter_basis": "Reviewed H1 minus signed Q1",
+      "price": 21300,
+      "shares_outstanding": 5136656599,
+      "bvps": 16978.09213428402,
+      "pb": 1.25,
+      "market_cap": 109410785.5587,
+      "parent_equity": 87210629,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0,
+      "source_validation": {
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-06-30",
+          "price_unadjusted_vnd": 21300,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AACB~date%3A2025-06-30&size=10",
+          "shares_source": "https://vsdc.vn/vi/ad/184108",
+          "ordinary_shares_outstanding": 5136656599,
+          "parent_equity_million_vnd": 87210629,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 87210629,
+          "audit": "reports/source-audits/ACB-2025Q1-2026Q3-pb-parent-equity.json",
+          "method": "Complete equity components, no NCI line in consolidated issuer statement; Q3/Q4 2025 ownership and omission policy explicitly verified.",
+          "volume_crosscheck_status": "matched",
+          "equity_verification": "equity_components_verified_nci_zero_pb_ready"
+        }
+      }
     },
     {
       "symbol": "ACB",
@@ -996,7 +1048,33 @@
       "operating_cash_flow_calculation": "signed 9M YTD less reviewed H1 YTD",
       "investing_cash_flow_calculation": "signed 9M YTD less reviewed H1 YTD",
       "financing_cash_flow_calculation": "signed 9M YTD less reviewed H1 YTD",
-      "net_cash_change_calculation": "signed 9M YTD less reviewed H1 YTD"
+      "net_cash_change_calculation": "signed 9M YTD less reviewed H1 YTD",
+      "price": 25500,
+      "shares_outstanding": 5136656599,
+      "bvps": 17796.69289510159,
+      "pb": 1.43,
+      "market_cap": 130984743.2745,
+      "parent_equity": 91415500,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0,
+      "source_validation": {
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-09-30",
+          "price_unadjusted_vnd": 25500,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AACB~date%3A2025-09-30&size=10",
+          "shares_source": "https://vsdc.vn/vi/ad/184108",
+          "ordinary_shares_outstanding": 5136656599,
+          "parent_equity_million_vnd": 91415500,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 91415500,
+          "audit": "reports/source-audits/ACB-2025Q1-2026Q3-pb-parent-equity.json",
+          "method": "Complete equity components, no NCI line in consolidated issuer statement; Q3/Q4 2025 ownership and omission policy explicitly verified.",
+          "volume_crosscheck_status": "matched",
+          "equity_verification": "equity_components_verified_nci_zero_pb_ready"
+        }
+      }
     },
     {
       "symbol": "ACB",
@@ -1350,7 +1428,33 @@
       "cashflow_quarter_basis": "audited FY less signed 9M",
       "investing_cash_flow_calculation": "audited FY less signed 9M",
       "financing_cash_flow_calculation": "audited FY less signed 9M",
-      "net_cash_change_calculation": "audited FY less signed 9M"
+      "net_cash_change_calculation": "audited FY less signed 9M",
+      "price": 24000,
+      "shares_outstanding": 5136656599,
+      "bvps": 18401.019647371602,
+      "pb": 1.3,
+      "market_cap": 123279758.376,
+      "parent_equity": 94519719,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0,
+      "source_validation": {
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-12-31",
+          "price_unadjusted_vnd": 24000,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AACB~date%3A2025-12-31&size=10",
+          "shares_source": "https://vsdc.vn/vi/ad/184108",
+          "ordinary_shares_outstanding": 5136656599,
+          "parent_equity_million_vnd": 94519719,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 94519719,
+          "audit": "reports/source-audits/ACB-2025Q1-2026Q3-pb-parent-equity.json",
+          "method": "Complete equity components, no NCI line in consolidated issuer statement; Q3/Q4 2025 ownership and omission policy explicitly verified.",
+          "volume_crosscheck_status": "matched",
+          "equity_verification": "equity_components_verified_nci_zero_pb_ready"
+        }
+      }
     },
     {
       "symbol": "ACB",
@@ -1579,7 +1683,33 @@
       "revenue_calculation": "Lợi nhuận trước dự phòng + chi phí hoạt động; đối chiếu theo tổng phụ BCTC ngân hàng.",
       "bank_pre_provision_operating_profit_calculation": "Tổng thu nhập hoạt động - |chi phí hoạt động| theo BCTC ngân hàng.",
       "bank_trading_securities_net": 185563,
-      "bank_other_operating_net": 229684
+      "bank_other_operating_net": 229684,
+      "price": 23550,
+      "shares_outstanding": 5136656599,
+      "bvps": 19224.772008162814,
+      "pb": 1.22,
+      "market_cap": 120968262.90645,
+      "parent_equity": 98751052,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0,
+      "source_validation": {
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-03-31",
+          "price_unadjusted_vnd": 23550,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AACB~date%3A2026-03-31&size=10",
+          "shares_source": "https://vsdc.vn/vi/ad/184108",
+          "ordinary_shares_outstanding": 5136656599,
+          "parent_equity_million_vnd": 98751052,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 98751052,
+          "audit": "reports/source-audits/ACB-2025Q1-2026Q3-pb-parent-equity.json",
+          "method": "Two tables omit NCI, exact components and assets less liabilities; original visual pending",
+          "volume_crosscheck_status": "matched",
+          "equity_verification": "cross_source_exact_accepted_for_pb_original_visual_pending"
+        }
+      }
     },
     {
       "symbol": "ACB",
@@ -1802,7 +1932,23 @@
           "basis": "signed Q2 and KPMG reviewed H1 agree; Q1 standalone unresolved"
         },
         "quarter_cashflow_status": "pending_comparable_basis_and_reviewed_h1",
-        "quarter_cashflow_note": "H1 reviewed verified; signed Q1 B04 still missing. Do not derive Q2 until Q1 verified."
+        "quarter_cashflow_note": "H1 reviewed verified; signed Q1 B04 still missing. Do not derive Q2 until Q1 verified.",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-06-30",
+          "price_unadjusted_vnd": 22650,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AACB~date%3A2026-06-30&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/ACB_Baocaotaichinh_Q2_2026_Hopnhat.pdf#page=23",
+          "ordinary_shares_outstanding": 5804421957,
+          "parent_equity_million_vnd": 99314518,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 99314518,
+          "audit": "reports/source-audits/ACB-2025Q1-2026Q3-pb-parent-equity.json",
+          "method": "Complete equity components, no NCI line in consolidated issuer statement; Q3/Q4 2025 ownership and omission policy explicitly verified.",
+          "volume_crosscheck_status": "matched",
+          "equity_verification": "equity_components_verified_nci_zero_pb_ready"
+        }
       },
       "investing_cash_flow_ytd": -587848,
       "foreign_exchange_effect_ytd": -122407,
@@ -1815,7 +1961,15 @@
       "cash_beginning": null,
       "foreign_exchange_effect": null,
       "capital_expenditure": null,
-      "dividends_paid": null
+      "dividends_paid": null,
+      "price": 22650,
+      "shares_outstanding": 5804421957,
+      "bvps": 17110.147872731577,
+      "pb": 1.32,
+      "market_cap": 131470157.32605,
+      "parent_equity": 99314518,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0
     },
     {
       "symbol": "ACB",
@@ -2041,7 +2195,33 @@
         "roe",
         "eps_ytd"
       ],
-      "eps_ytd": 2276
+      "eps_ytd": 2276,
+      "price": 21100,
+      "shares_outstanding": 5804421957,
+      "bvps": 17919.63657544961,
+      "pb": 1.18,
+      "market_cap": 122473303.2927,
+      "parent_equity": 104013132,
+      "non_controlling_interest_equity": 0,
+      "bank_non_controlling_equity": 0,
+      "source_validation": {
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 21100,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AACB~date%3A2026-09-30&size=10",
+          "shares_source": "https://acb.com.vn/acbwebsite/files/ACB%20BCTC%20HOP%20NHAT%20Q3-2026_ban%20tra%20cuu.pdf#page=24",
+          "ordinary_shares_outstanding": 5804421957,
+          "parent_equity_million_vnd": 104013132,
+          "nci_million_vnd": 0,
+          "group_equity_million_vnd": 104013132,
+          "audit": "reports/source-audits/ACB-2025Q1-2026Q3-pb-parent-equity.json",
+          "method": "Complete equity components, no NCI line in consolidated issuer statement; Q3/Q4 2025 ownership and omission policy explicitly verified.",
+          "volume_crosscheck_status": "matched",
+          "equity_verification": "equity_components_verified_nci_zero_pb_ready"
+        }
+      }
     }
   ],
   "note": "Đã đối soát thủ công các kỳ hợp nhất Q1/2024–Q4/2025 và Q1/2026–Q2/2026 trực tiếp từ tài liệu trong danh mục VietstockFinance. Đơn vị tiền: triệu VND. Lợi nhuận lấy theo phát sinh trong quý; ROA/ROE được thường niên hóa từ LNST quý và bình quân số dư đầu/cuối quý. Ngày công bố lấy từ metadata LastUpdate Vietstock; ngày ký báo cáo lưu riêng.",
