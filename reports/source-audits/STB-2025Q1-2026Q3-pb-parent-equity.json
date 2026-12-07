@@ -1,14 +1,14 @@
 {
   "ticker": "STB",
   "scope": "consolidated",
-  "status": "seven_equity_nci_from_existing_signed_audits_share_endpoints_verified_prices_pending",
+  "status": "seven_equity_nci_and_raw_prices_verified_four_direct_share_notes_three_pending",
   "base_commit": "70a74e65ca09034b5de9a21a00c9592a9d41233c",
   "previous_shb": {
     "pr": 286,
     "production_run": 47849114351,
     "pages_run": 47849112129,
     "postmerge_ci": 47849114409,
-    "postmerge_ci_last_status": "in_progress"
+    "postmerge_ci_last_status": "completed_success"
   },
   "share_evidence": {
     "annual_2025": {
@@ -42,7 +42,29 @@
       "capital_million_vnd": 18852157,
       "share_premium_million_vnd": 1747651
     },
-    "intermediate_quarter_ownership_notes": "pending confirmation; do not assume bank capital and funds is charter capital"
+    "intermediate_quarter_ownership_notes": "Q1/Q2 2025 and Q2 2026 original URLs inaccessible in web viewer; three remaining direct notes pending, endpoints match.",
+    "q3_2025": {
+      "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/STB_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=34",
+      "pdf_page": 34,
+      "printed_page": 33,
+      "note": "13.4/13.5",
+      "outstanding": 1885215716,
+      "issued": 1885215716,
+      "treasury": 0,
+      "preferred": 0,
+      "visual_verified": true
+    },
+    "q1_2026": {
+      "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/STB_Baocaotaichinh_Q1_2026_Hopnhat.pdf#page=32",
+      "pdf_page": 32,
+      "printed_page": 30,
+      "note": "13.3/13.4",
+      "outstanding": 1885215716,
+      "issued": 1885215716,
+      "treasury": 0,
+      "preferred": 0,
+      "visual_verified": true
+    }
   },
   "periods": [
     {
@@ -54,7 +76,73 @@
       "existing_source_audit": "reports/source-audits/STB-2025Q1-original-signed-bank-million-vnd.json",
       "ordinary_shares_candidate": 1885215716,
       "share_status": "endpoint_bridge_pending_intermediate_note",
-      "price_status": "pending"
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "price_evidence": {
+        "period": "2025-Q1",
+        "date": "2025-03-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASTB~date%3A2025-03-31&size=10",
+            "sha256": "5826e650e04b589e97e7526a7a747bf19b7fd7fdd795e6917894f58f9736f807",
+            "raw_thousand_vnd": 38.3,
+            "adjusted_thousand_vnd": 38.3,
+            "volume": 7858700,
+            "row": {
+              "code": "STB",
+              "date": "2025-03-31",
+              "time": "15:03:25",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 38.25,
+              "ceilingPrice": 40.9,
+              "floorPrice": 35.6,
+              "open": 38,
+              "high": 38.75,
+              "low": 37.95,
+              "close": 38.3,
+              "average": 38.315,
+              "adOpen": 38,
+              "adHigh": 38.75,
+              "adLow": 37.95,
+              "adClose": 38.3,
+              "adAverage": 38.315,
+              "nmVolume": 7858700,
+              "nmValue": 301109280000,
+              "ptVolume": 2325100,
+              "ptValue": 88635075000,
+              "change": 0.05,
+              "adChange": 0.05,
+              "pctChange": 0.1307
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=STB&StartDate=03%2F31%2F2025&EndDate=03%2F31%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "9726e9d20c885d3570c0ed906f406e9bc31dabd902d54624347e09325e249a31",
+            "raw_thousand_vnd": 38.3,
+            "adjusted_thousand_vnd": 38.3,
+            "volume": 7858700,
+            "row": {
+              "Symbol": "STB",
+              "Ngay": "31/03/2025",
+              "GiaThamChieu": 38.25,
+              "GiaDieuChinh": 38.3,
+              "GiaDongCua": 38.3,
+              "ThayDoi": "+0,05 (+0,13%)",
+              "KhoiLuongKhopLenh": 7858700,
+              "GiaTriKhopLenh": 301.11,
+              "KLThoaThuan": 2325100,
+              "GtThoaThuan": 88.64,
+              "GiaMoCua": 38,
+              "GiaCaoNhat": 38.75,
+              "GiaThapNhat": 37.95
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 38300
+      },
+      "price_vnd": 38300,
+      "pb_candidate": 1.25
     },
     {
       "period": "2025-Q2",
@@ -65,7 +153,73 @@
       "existing_source_audit": "reports/source-audits/STB-2025Q2-original-KPMG-reviewed-H1-million-vnd.json",
       "ordinary_shares_candidate": 1885215716,
       "share_status": "endpoint_bridge_pending_intermediate_note",
-      "price_status": "pending"
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "price_evidence": {
+        "period": "2025-Q2",
+        "date": "2025-06-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASTB~date%3A2025-06-30&size=10",
+            "sha256": "ac6cbdfc868d181452416e94be3f1f6056aa467d979391e88eaf80627a677530",
+            "raw_thousand_vnd": 46.7,
+            "adjusted_thousand_vnd": 46.7,
+            "volume": 6019100,
+            "row": {
+              "code": "STB",
+              "date": "2025-06-30",
+              "time": "15:06:02",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 46.35,
+              "ceilingPrice": 49.55,
+              "floorPrice": 43.15,
+              "open": 46.6,
+              "high": 47.05,
+              "low": 46.35,
+              "close": 46.7,
+              "average": 46.628,
+              "adOpen": 46.6,
+              "adHigh": 47.05,
+              "adLow": 46.35,
+              "adClose": 46.7,
+              "adAverage": 46.628,
+              "nmVolume": 6019100,
+              "nmValue": 280660880000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": 0.35,
+              "adChange": 0.35,
+              "pctChange": 0.7551
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=STB&StartDate=06%2F30%2F2025&EndDate=06%2F30%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "a8f4f77baa7bdb808c79ac78a6270734139f3dc096a0f7b2bdcb1e458b70fff3",
+            "raw_thousand_vnd": 46.7,
+            "adjusted_thousand_vnd": 46.7,
+            "volume": 6019100,
+            "row": {
+              "Symbol": "STB",
+              "Ngay": "30/06/2025",
+              "GiaThamChieu": 46.35,
+              "GiaDieuChinh": 46.7,
+              "GiaDongCua": 46.7,
+              "ThayDoi": "+0,35 (+0,76%)",
+              "KhoiLuongKhopLenh": 6019100,
+              "GiaTriKhopLenh": 280.66,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 46.6,
+              "GiaCaoNhat": 47.05,
+              "GiaThapNhat": 46.35
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 46700
+      },
+      "price_vnd": 46700,
+      "pb_candidate": 1.47
     },
     {
       "period": "2025-Q3",
@@ -75,8 +229,74 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/STB_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
       "existing_source_audit": "reports/source-audits/STB-2025Q3-original-9M-KPMG-reviewed-H1-million-vnd.json",
       "ordinary_shares_candidate": 1885215716,
-      "share_status": "endpoint_bridge_pending_intermediate_note",
-      "price_status": "pending"
+      "share_status": "direct_visual_verified",
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "price_evidence": {
+        "period": "2025-Q3",
+        "date": "2025-09-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASTB~date%3A2025-09-30&size=10",
+            "sha256": "fc52834feabdb45b209253e6814af37c247a841f6b1ae353fdfdb1c6edbba060",
+            "raw_thousand_vnd": 56.9,
+            "adjusted_thousand_vnd": 56.9,
+            "volume": 8892800,
+            "row": {
+              "code": "STB",
+              "date": "2025-09-30",
+              "time": "15:09:02",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 56.6,
+              "ceilingPrice": 60.5,
+              "floorPrice": 52.7,
+              "open": 56.6,
+              "high": 57.1,
+              "low": 56,
+              "close": 56.9,
+              "average": 56.519,
+              "adOpen": 56.6,
+              "adHigh": 57.1,
+              "adLow": 56,
+              "adClose": 56.9,
+              "adAverage": 56.519,
+              "nmVolume": 8892800,
+              "nmValue": 502614990000,
+              "ptVolume": 3747300,
+              "ptValue": 214477385000,
+              "change": 0.3,
+              "adChange": 0.3,
+              "pctChange": 0.53
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=STB&StartDate=09%2F30%2F2025&EndDate=09%2F30%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "7495cb8f210de604a36be49284ac54dddd9085781a13241c61fb6b6db98c6b64",
+            "raw_thousand_vnd": 56.9,
+            "adjusted_thousand_vnd": 56.9,
+            "volume": 8892800,
+            "row": {
+              "Symbol": "STB",
+              "Ngay": "30/09/2025",
+              "GiaThamChieu": 56.6,
+              "GiaDieuChinh": 56.9,
+              "GiaDongCua": 56.9,
+              "ThayDoi": "+0,30 (+0,53%)",
+              "KhoiLuongKhopLenh": 8892800,
+              "GiaTriKhopLenh": 502.61,
+              "KLThoaThuan": 3747300,
+              "GtThoaThuan": 214.48,
+              "GiaMoCua": 56.6,
+              "GiaCaoNhat": 57.1,
+              "GiaThapNhat": 56
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 56900
+      },
+      "price_vnd": 56900,
+      "pb_candidate": 1.71
     },
     {
       "period": "2025-Q4",
@@ -87,7 +307,73 @@
       "existing_source_audit": "reports/source-audits/STB-2025Q4-original-KPMG-FY-bank-million-vnd.json",
       "ordinary_shares_candidate": 1885215716,
       "share_status": "direct_visual_verified",
-      "price_status": "pending"
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "price_evidence": {
+        "period": "2025-Q4",
+        "date": "2025-12-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASTB~date%3A2025-12-31&size=10",
+            "sha256": "6cea7261be48be6049a6e1327ed629d2178095d2fffab8b03085f65adcfd32bf",
+            "raw_thousand_vnd": 58,
+            "adjusted_thousand_vnd": 58,
+            "volume": 14589500,
+            "row": {
+              "code": "STB",
+              "date": "2025-12-31",
+              "time": "15:12:12",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 60,
+              "ceilingPrice": 64.2,
+              "floorPrice": 55.8,
+              "open": 59.6,
+              "high": 60.2,
+              "low": 58,
+              "close": 58,
+              "average": 58.903,
+              "adOpen": 59.6,
+              "adHigh": 60.2,
+              "adLow": 58,
+              "adClose": 58,
+              "adAverage": 58.903,
+              "nmVolume": 14589500,
+              "nmValue": 859369840000,
+              "ptVolume": 4249000,
+              "ptValue": 270236400000,
+              "change": -2,
+              "adChange": -2,
+              "pctChange": -3.3333
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=STB&StartDate=12%2F31%2F2025&EndDate=12%2F31%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "6612062c41fe594fea8b9343a1aba0097807ad2098a392a171153118221a9b46",
+            "raw_thousand_vnd": 58,
+            "adjusted_thousand_vnd": 58,
+            "volume": 14589500,
+            "row": {
+              "Symbol": "STB",
+              "Ngay": "31/12/2025",
+              "GiaThamChieu": 60,
+              "GiaDieuChinh": 58,
+              "GiaDongCua": 58,
+              "ThayDoi": "-2,00 (-3,33%)",
+              "KhoiLuongKhopLenh": 14589500,
+              "GiaTriKhopLenh": 859.37,
+              "KLThoaThuan": 4249000,
+              "GtThoaThuan": 270.24,
+              "GiaMoCua": 59.6,
+              "GiaCaoNhat": 60.2,
+              "GiaThapNhat": 58
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 58000
+      },
+      "price_vnd": 58000,
+      "pb_candidate": 1.83
     },
     {
       "period": "2026-Q1",
@@ -97,8 +383,74 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/STB_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
       "existing_source_audit": "reports/source-audits/STB-2026Q1-original-signed-bank-million-vnd.json",
       "ordinary_shares_candidate": 1885215716,
-      "share_status": "endpoint_bridge_pending_intermediate_note",
-      "price_status": "pending"
+      "share_status": "direct_visual_verified",
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "price_evidence": {
+        "period": "2026-Q1",
+        "date": "2026-03-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASTB~date%3A2026-03-31&size=10",
+            "sha256": "0d1e1fad5b201a14d3eea33f32f47f27842cf20630affd6b50698e13de2d05ef",
+            "raw_thousand_vnd": 62.2,
+            "adjusted_thousand_vnd": 62.2,
+            "volume": 5233600,
+            "row": {
+              "code": "STB",
+              "date": "2026-03-31",
+              "time": "15:03:02",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 61.2,
+              "ceilingPrice": 65.4,
+              "floorPrice": 57,
+              "open": 61.2,
+              "high": 62.7,
+              "low": 61.2,
+              "close": 62.2,
+              "average": 62.395,
+              "adOpen": 61.2,
+              "adHigh": 62.7,
+              "adLow": 61.2,
+              "adClose": 62.2,
+              "adAverage": 62.395,
+              "nmVolume": 5233600,
+              "nmValue": 326551260000,
+              "ptVolume": 9560000,
+              "ptValue": 549700000000,
+              "change": 1,
+              "adChange": 1,
+              "pctChange": 1.634
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=STB&StartDate=03%2F31%2F2026&EndDate=03%2F31%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "e8ba628668b333fed9a072b14c2012a85a74c82a712193b9c0054548001504ad",
+            "raw_thousand_vnd": 62.2,
+            "adjusted_thousand_vnd": 62.2,
+            "volume": 5233600,
+            "row": {
+              "Symbol": "STB",
+              "Ngay": "31/03/2026",
+              "GiaThamChieu": 61.2,
+              "GiaDieuChinh": 62.2,
+              "GiaDongCua": 62.2,
+              "ThayDoi": "+1,00 (+1,63%)",
+              "KhoiLuongKhopLenh": 5233600,
+              "GiaTriKhopLenh": 326.55,
+              "KLThoaThuan": 9560000,
+              "GtThoaThuan": 549.7,
+              "GiaMoCua": 61.2,
+              "GiaCaoNhat": 62.7,
+              "GiaThapNhat": 61.2
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 62200
+      },
+      "price_vnd": 62200,
+      "pb_candidate": 1.91
     },
     {
       "period": "2026-Q2",
@@ -109,7 +461,73 @@
       "existing_source_audit": "reports/source-audits/STB-2026Q2-original-EY-reviewed-H1-million-vnd.json",
       "ordinary_shares_candidate": 1885215716,
       "share_status": "endpoint_bridge_pending_intermediate_note",
-      "price_status": "pending"
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "price_evidence": {
+        "period": "2026-Q2",
+        "date": "2026-06-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASTB~date%3A2026-06-30&size=10",
+            "sha256": "3299c1413e5796d939e530b04c6a749df2fe674f386e201dce83ee74095497d3",
+            "raw_thousand_vnd": 73.8,
+            "adjusted_thousand_vnd": 73.8,
+            "volume": 2833300,
+            "row": {
+              "code": "STB",
+              "date": "2026-06-30",
+              "time": "15:06:03",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 74.9,
+              "ceilingPrice": 80.1,
+              "floorPrice": 69.7,
+              "open": 74.9,
+              "high": 75.6,
+              "low": 73.7,
+              "close": 73.8,
+              "average": 74.341,
+              "adOpen": 74.9,
+              "adHigh": 75.6,
+              "adLow": 73.7,
+              "adClose": 73.8,
+              "adAverage": 74.341,
+              "nmVolume": 2833300,
+              "nmValue": 210631500000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -1.1,
+              "adChange": -1.1,
+              "pctChange": -1.4686
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=STB&StartDate=06%2F30%2F2026&EndDate=06%2F30%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "38daf55774aab579a946ae78cbc84a30306cd036f875913913fa4587b5a980a3",
+            "raw_thousand_vnd": 73.8,
+            "adjusted_thousand_vnd": 73.8,
+            "volume": 2833300,
+            "row": {
+              "Symbol": "STB",
+              "Ngay": "30/06/2026",
+              "GiaThamChieu": 74.9,
+              "GiaDieuChinh": 73.8,
+              "GiaDongCua": 73.8,
+              "ThayDoi": "-1,10 (-1,47%)",
+              "KhoiLuongKhopLenh": 2833300,
+              "GiaTriKhopLenh": 210.63,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 74.9,
+              "GiaCaoNhat": 75.6,
+              "GiaThapNhat": 73.7
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 73800
+      },
+      "price_vnd": 73800,
+      "pb_candidate": 2.22
     },
     {
       "period": "2026-Q3",
@@ -120,7 +538,85 @@
       "existing_source_audit": "reports/source-audits/STB-2026Q3-original-9M-EY-reviewed-H1-million-vnd.json",
       "ordinary_shares_candidate": 1885215716,
       "share_status": "direct_visual_verified",
-      "price_status": "pending"
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "price_evidence": {
+        "period": "2026-Q3",
+        "date": "2026-09-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASTB~date%3A2026-09-30&size=10",
+            "sha256": "bf078006837aea7b6752acb6452ae1b2557724b1bb47bf6600acde0ca1fa1c3d",
+            "raw_thousand_vnd": 74,
+            "adjusted_thousand_vnd": 74,
+            "volume": 2742800,
+            "row": {
+              "code": "STB",
+              "date": "2026-09-30",
+              "time": "15:09:04",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 75.8,
+              "ceilingPrice": 81.1,
+              "floorPrice": 70.5,
+              "open": 75.9,
+              "high": 76.3,
+              "low": 73.9,
+              "close": 74,
+              "average": 74.724,
+              "adOpen": 75.9,
+              "adHigh": 76.3,
+              "adLow": 73.9,
+              "adClose": 74,
+              "adAverage": 74.724,
+              "nmVolume": 2742800,
+              "nmValue": 204951780000,
+              "ptVolume": 1622000,
+              "ptValue": 117326000000,
+              "change": -1.8,
+              "adChange": -1.8,
+              "pctChange": -2.3747
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=STB&StartDate=09%2F30%2F2026&EndDate=09%2F30%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "beded721fff3e8406e468f8eac9cf834bcb0adffcc79b8103ec2fd8c4d640825",
+            "raw_thousand_vnd": 74,
+            "adjusted_thousand_vnd": 74,
+            "volume": 2742800,
+            "row": {
+              "Symbol": "STB",
+              "Ngay": "30/09/2026",
+              "GiaThamChieu": 75.8,
+              "GiaDieuChinh": 74,
+              "GiaDongCua": 74,
+              "ThayDoi": "-1,80 (-2,37%)",
+              "KhoiLuongKhopLenh": 2742800,
+              "GiaTriKhopLenh": 204.95,
+              "KLThoaThuan": 1622000,
+              "GtThoaThuan": 117.33,
+              "GiaMoCua": 75.9,
+              "GiaCaoNhat": 76.3,
+              "GiaThapNhat": 73.9
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 74000
+      },
+      "price_vnd": 74000,
+      "pb_candidate": 2.18
     }
-  ]
+  ],
+  "price_recovery": {
+    "run": 47849493782,
+    "job": 146734101867,
+    "conclusion": "success",
+    "matched_price_and_volume_periods": 7,
+    "artifact": {
+      "id": 16072387775,
+      "name": "stb-raw-prices",
+      "digest": "sha256:bd81705882d4fa732c996dddac9279808de3650dbd14e2563efb4655fbdb2aab"
+    },
+    "no_redownload_after_checkpoint": true
+  }
 }
