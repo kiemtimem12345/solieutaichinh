@@ -1,0 +1,123 @@
+{
+  "ticker": "CTG",
+  "scope": "consolidated",
+  "status": "seven_equity_nci_reused_issuer_share_notice_verified_prices_pending",
+  "base_commit": "a8f136757a53684002d38adc6b389d00614088ed",
+  "previous_completion": {
+    "ticker": "BID",
+    "pr": 284,
+    "financial_run": 47765157860,
+    "production_run": 47765157695
+  },
+  "corporate_action": {
+    "issuer_notice": "https://investor.vietinbank.vn/vi/w/thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-1",
+    "notice_date": "2025-12-25",
+    "ex_date": "2025-12-17",
+    "record_date": "2025-12-18",
+    "before": 5369991748,
+    "added": 2396952889,
+    "after": 7766944637,
+    "treasury": 0,
+    "other_shares": 0,
+    "vsdc_notice": "https://vsdc.vn/vi/ad/190934",
+    "vsdc_notice_date": "2026-01-10",
+    "listing_effective_date": "2026-01-20",
+    "annual_report_source": "https://cafef1.mediacdn.vn/download/240426/ctg121031-bao-cao-thuong-nien-2025-1-611339.pdf#page=67",
+    "annual_report_2025_reference_raw_close": 35750,
+    "annual_report_pb_basis_note": "Annual report uses total equity for BVPS/PB; project deducts NCI. Annual report shareholding list as of Dec31 excludes stock dividend shares because VSDC registration occurred Jan9; issuer Dec25 voting share notice explicitly includes actual issued shares. Q4 quote after ex date use confirmed new shares. No double count equity.",
+    "annual_report_pdf_visual_pending": true
+  },
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "group_equity_million_vnd": 153982172,
+      "nci_million_vnd": 1051241,
+      "parent_equity_million_vnd": 152930931,
+      "existing_source_audit": "reports/source-audits/CTG-2025Q1-original-signed-bank-million-vnd.json",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/CTG_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "ordinary_shares_candidate": 5369991748,
+      "share_source": "https://investor.vietinbank.vn/vi/w/thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-1",
+      "share_status": "issuer_notice_verified",
+      "price_status": "pending",
+      "equity_basis": "existing verified consolidated B02a"
+    },
+    {
+      "period": "2025-Q2",
+      "group_equity_million_vnd": 163826196,
+      "nci_million_vnd": 1102280,
+      "parent_equity_million_vnd": 162723916,
+      "existing_source_audit": "reports/source-audits/CTG-2025Q2-original-PwC-H1-bank-million-vnd.json",
+      "source": "https://investor.vietinbank.vn/documents/20126/169610/BCTC%2Bhop%2Bnhat%2BQuy%2BII.2025.pdf.pdf/35e4e2fa-04ef-fb04-3104-2b6aae0a7d3e",
+      "ordinary_shares_candidate": 5369991748,
+      "share_source": "https://investor.vietinbank.vn/vi/w/thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-1",
+      "share_status": "issuer_notice_verified",
+      "price_status": "pending",
+      "equity_basis": "existing verified consolidated B02a"
+    },
+    {
+      "period": "2025-Q3",
+      "group_equity_million_vnd": 169881000,
+      "nci_million_vnd": 1165959,
+      "parent_equity_million_vnd": 168715041,
+      "existing_source_audit": "reports/source-audits/CTG-2025Q3-original-9M-PwC-H1-million-vnd.json",
+      "source": "https://investor.vietinbank.vn/documents/20126/168545/BCTC%20hop%20nhat%203Q2025..pdf.pdf/7cebff86-0a61-f4d6-ca68-b41a07a7b556?download=true",
+      "ordinary_shares_candidate": 5369991748,
+      "share_source": "https://investor.vietinbank.vn/vi/w/thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-1",
+      "share_status": "issuer_notice_verified",
+      "price_status": "pending",
+      "equity_basis": "existing verified consolidated B02a"
+    },
+    {
+      "period": "2025-Q4",
+      "group_equity_million_vnd": 179655005,
+      "nci_million_vnd": 1206433,
+      "parent_equity_million_vnd": 178448572,
+      "existing_source_audit": "reports/source-audits/CTG-2025Q4-original-PwC-audited-FY-million-vnd.json",
+      "source": "https://investor.vietinbank.vn/documents/20126/0/BCTC%2Bhop%2Bnhat%2BQuy%2BIV.2025.pdf/5fdb5ab3-7e02-e17d-93b8-b71382cc4426?t=1769777524946",
+      "ordinary_shares_candidate": 7766944637,
+      "share_source": "https://investor.vietinbank.vn/vi/w/thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-1",
+      "share_status": "issuer_notice_verified",
+      "price_status": "pending",
+      "equity_basis": "PwC audited FY, not first-issued Q4"
+    },
+    {
+      "period": "2026-Q1",
+      "group_equity_million_vnd": 188692158,
+      "nci_million_vnd": 1249495,
+      "parent_equity_million_vnd": 187442663,
+      "existing_source_audit": "reports/source-audits/CTG-2026Q1Q2-original-signed-bank-million-vnd.json",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/CTG_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+      "ordinary_shares_candidate": 7766944637,
+      "share_source": "https://investor.vietinbank.vn/vi/w/thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-1",
+      "share_status": "issuer_notice_and_vsdc_verified_current_quarter_note_pending",
+      "price_status": "pending",
+      "equity_basis": "existing verified consolidated B02a"
+    },
+    {
+      "period": "2026-Q2",
+      "group_equity_million_vnd": 200214302,
+      "nci_million_vnd": 1257755,
+      "parent_equity_million_vnd": 198956547,
+      "existing_source_audit": "reports/source-audits/CTG-2026Q1Q2-original-signed-bank-million-vnd.json",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/CTG_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
+      "ordinary_shares_candidate": 7766944637,
+      "share_source": "https://investor.vietinbank.vn/vi/w/thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-1",
+      "share_status": "issuer_notice_and_vsdc_verified_current_quarter_note_pending",
+      "price_status": "pending",
+      "equity_basis": "existing verified consolidated B02a"
+    },
+    {
+      "period": "2026-Q3",
+      "group_equity_million_vnd": 207465557,
+      "nci_million_vnd": 1294233,
+      "parent_equity_million_vnd": 206171324,
+      "existing_source_audit": "reports/source-audits/CTG-2026Q3-consolidated-original-9M-minus-H1-million-vnd.json",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/CTG_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+      "ordinary_shares_candidate": 7766944637,
+      "share_source": "https://investor.vietinbank.vn/vi/w/thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-1",
+      "share_status": "issuer_notice_and_vsdc_verified_current_quarter_note_pending",
+      "price_status": "pending",
+      "equity_basis": "existing verified consolidated B02a"
+    }
+  ]
+}
