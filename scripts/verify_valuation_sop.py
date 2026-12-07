@@ -3,7 +3,7 @@ from decimal import Decimal as D, ROUND_HALF_UP
 from pathlib import Path
 import json
 
-EXPECTED = {"VCI": (7, 7), "VCK": (7, 4), "VIX": (7, 7), "VDS": (7, 7), "GAS": (7, 7), "PLX": (7, 7), "GEG": (7, 7), "IDC": (7, 7), "ACB": (7, 7), "BID": (7, 7), "CTG": (7, 7)}
+EXPECTED = {"VCI": (7, 7), "VCK": (7, 4), "VIX": (7, 7), "VDS": (7, 7), "GAS": (7, 7), "PLX": (7, 7), "GEG": (7, 7), "IDC": (7, 7), "ACB": (7, 7), "BID": (7, 7), "CTG": (7, 7), "SHB": (7, 7)}
 ROOT = Path(__file__).resolve().parents[1]
 
 def check(ticker, row):
@@ -36,6 +36,15 @@ def check(ticker, row):
         assert row.get("market_cap") is None and row.get("bvps") is None
         bvps = row["bvps_post_right_vnd"]
         cap = row["market_cap_post_right_million_vnd"]
+    elif m.get("basis_type") == "reported_accounting_shares_capital_recognition_pending":
+        assert ticker == "SHB" and row["period"] in {"2026-Q2", "2026-Q3"}
+        assert reported == m["reported_ordinary_shares_outstanding"] == 4593703838
+        assert m["issuer_notice_outstanding_shares"] == row["issuer_notice_outstanding_shares"] == 5343703838
+        assert m["pending_capital_recognition"] is True
+        assert row.get("market_cap") is None and row.get("bvps") is None
+        shares = reported
+        bvps = row["bvps_accounting_capital_vnd"]
+        cap = row["market_value_accounting_proxy_million_vnd"]
     elif m.get("basis_type") == "ordinary_book_capital_less_reported_preferred_contribution":
         assert ticker=="GEG" and m["contractual_priority_claim_fully_quantified"] is False
         shares=reported
@@ -68,4 +77,4 @@ for ticker, (period_count, pb_count) in EXPECTED.items():
     for row in historical:
         assert row.get("roa") is not None and row.get("roe") is not None
         check(ticker, row)
-print("PASS valuation SOP regression: 77 historical periods, 74 applicable P/B (including seven labeled accounting-capital proxies), three prelisting blanks")
+print("PASS valuation SOP regression: 84 historical periods, 81 applicable P/B including two SHB recognized-capital proxies, three prelisting blanks")
