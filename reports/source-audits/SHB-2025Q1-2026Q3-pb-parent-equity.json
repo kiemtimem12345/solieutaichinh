@@ -1,0 +1,232 @@
+{
+  "ticker": "SHB",
+  "scope": "consolidated",
+  "status": "seven_visual_equity_and_nci_verified_issuer_share_events_verified_price_pending_capital_timing_review",
+  "base_commit": "53bcdc4011531f75dbdcdac3398965700f7b33d5",
+  "previous_completion": {
+    "ticker": "CTG",
+    "pr": 285,
+    "financial_run": 47773079989,
+    "production_run": 47773079902,
+    "pages_run": 47773078160
+  },
+  "treasury_shares": 496186,
+  "preferred_shares": 0,
+  "ownership_sources": [
+    "https://www.shb.com.vn/wp-content/uploads/2026/02/20250829-SHB-Thong-bao-thay-doi-so-luong-co-phieu-luu-hanh.pdf#page=2",
+    "https://www.shb.com.vn/wp-content/uploads/2026/03/20260331-SHB-Bao-cao-tai-chinh-nam-2025-Hop-nhat.pdf#page=48",
+    "https://www.shb.com.vn/wp-content/uploads/2026/04/20260425-SHB-Thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet.pdf#page=2",
+    "https://www.shb.com.vn/wp-content/uploads/2026/05/20260529-SHB-Thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet.pdf#page=1",
+    "https://www.shb.com.vn/wp-content/uploads/2026/06/20260602-SHB-Thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet.pdf#page=1"
+  ],
+  "corporate_actions": [
+    {
+      "date": "2025-03-25",
+      "added": 402838460,
+      "issued": 4065747002,
+      "source": "https://vsdc.vn/vi/ad/181121"
+    },
+    {
+      "date": "2025-08-29",
+      "added": 528453022,
+      "issued": 4594200024,
+      "source": "https://www.shb.com.vn/wp-content/uploads/2026/02/20250829-SHB-Thong-bao-thay-doi-so-luong-co-phieu-luu-hanh.pdf",
+      "vsdc": "https://vsdc.vn/vi/ad/187486"
+    },
+    {
+      "date": "2026-04-25",
+      "added": 200000000,
+      "issued": 4794200024,
+      "source": "https://www.shb.com.vn/wp-content/uploads/2026/04/20260425-SHB-Thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet.pdf",
+      "vsdc": "https://vsdc.vn/vi/ad/196050"
+    },
+    {
+      "date": "2026-05-29",
+      "added": 90629616,
+      "issued": 4884829640,
+      "source": "https://www.shb.com.vn/wp-content/uploads/2026/05/20260529-SHB-Thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet.pdf"
+    },
+    {
+      "date": "2026-06-02",
+      "added": 459370384,
+      "issued": 5344200024,
+      "source": "https://www.shb.com.vn/wp-content/uploads/2026/06/20260602-SHB-Thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet.pdf",
+      "vsdc": "https://vsdc.vn/vi/ad/198297"
+    }
+  ],
+  "fy2025_vintage": {
+    "source": "https://www.shb.com.vn/wp-content/uploads/2026/03/20260331-SHB-Bao-cao-tai-chinh-nam-2025-Hop-nhat.pdf#page=8",
+    "first_issued_equity": 67995709,
+    "audited_equity": 68130938,
+    "delta": 135229,
+    "first_issued_assets": 892570602,
+    "audited_assets": 892008709,
+    "first_issued_liabilities": 824574893,
+    "audited_liabilities": 823877771,
+    "review": "Above 0.1%; retain original and audited separately; do not overwrite until downstream checks and consistent ROA/ROE/cash basis assessed."
+  },
+  "capital_timing_exception": "SHB June 2 issuer voting share notice confirms 5,343,703,838 outstanding, but June and September B02 still show charter capital 45,942,000 million. Verify accounting classification of proceeds in notes and avoid mixing expanded share count with pre-issue equity without disclosure. Do not publish P/B before resolution.",
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "group_equity_million_vnd": 61473136,
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 61473136,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/SHB_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/SHB_Baocaotaichinh_Q1_2025_Hopnhat.pdf#page=5",
+      "pdf_page": 5,
+      "printed_page": 4,
+      "equity_components": {
+        "charter_capital": 40657470,
+        "share_premium": 1449603,
+        "treasury_cost": -5260,
+        "funds": 7158400,
+        "fx": -508863,
+        "retained": 12721786
+      },
+      "issued": 4065747002,
+      "treasury": 496186,
+      "ordinary_outstanding_candidate": 4065250816,
+      "price_status": "pending",
+      "share_status": "issuer_notice_and_capital_verified"
+    },
+    {
+      "period": "2025-Q2",
+      "group_equity_million_vnd": 63114159,
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 63114159,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/SHB_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/SHB_Baocaotaichinh_Q2_2025_Hopnhat.pdf#page=5",
+      "pdf_page": 5,
+      "printed_page": 4,
+      "equity_components": {
+        "charter_capital": 40657470,
+        "share_premium": 1449603,
+        "treasury_cost": -5260,
+        "funds": 7182424,
+        "fx": -460465,
+        "retained": 14290387
+      },
+      "issued": 4065747002,
+      "treasury": 496186,
+      "ordinary_outstanding_candidate": 4065250816,
+      "price_status": "pending",
+      "share_status": "issuer_notice_and_capital_verified"
+    },
+    {
+      "period": "2025-Q3",
+      "group_equity_million_vnd": 65761257,
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 65761257,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/SHB_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/SHB_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=5",
+      "pdf_page": 5,
+      "printed_page": 4,
+      "equity_components": {
+        "charter_capital": 45942000,
+        "share_premium": 1449603,
+        "treasury_cost": -5260,
+        "funds": 7180538,
+        "fx": -429736,
+        "retained": 11624112
+      },
+      "issued": 4594200024,
+      "treasury": 496186,
+      "ordinary_outstanding_candidate": 4593703838,
+      "price_status": "pending",
+      "share_status": "issuer_notice_and_capital_verified"
+    },
+    {
+      "period": "2025-Q4",
+      "group_equity_million_vnd": 67995709,
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 67995709,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/SHB_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/SHB_Baocaotaichinh_Q4_2025_Hopnhat.pdf#page=5",
+      "pdf_page": 5,
+      "printed_page": 4,
+      "equity_components": {
+        "charter_capital": 45942000,
+        "share_premium": 1449603,
+        "treasury_cost": -5260,
+        "funds": 7178140,
+        "fx": -446340,
+        "retained": 13877566
+      },
+      "issued": 4594200024,
+      "treasury": 496186,
+      "ordinary_outstanding_candidate": 4593703838,
+      "price_status": "pending",
+      "share_status": "issuer_notice_and_capital_verified"
+    },
+    {
+      "period": "2026-Q1",
+      "group_equity_million_vnd": 71723200,
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 71723200,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/SHB_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/SHB_Baocaotaichinh_Q1_2026_Hopnhat.pdf#page=5",
+      "pdf_page": 5,
+      "printed_page": 4,
+      "equity_components": {
+        "charter_capital": 45942000,
+        "share_premium": 1449603,
+        "treasury_cost": -5260,
+        "funds": 9531873,
+        "fx": -449790,
+        "retained": 15254774
+      },
+      "issued": 4594200024,
+      "treasury": 496186,
+      "ordinary_outstanding_candidate": 4593703838,
+      "price_status": "pending",
+      "share_status": "issuer_notice_and_capital_verified"
+    },
+    {
+      "period": "2026-Q2",
+      "group_equity_million_vnd": 75154038,
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 75154038,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/SHB_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/SHB_Baocaotaichinh_Q2_2026_Hopnhat.pdf#page=5",
+      "pdf_page": 5,
+      "printed_page": 4,
+      "equity_components": {
+        "charter_capital": 45942000,
+        "share_premium": 1449603,
+        "treasury_cost": -5260,
+        "funds": 9635787,
+        "fx": -462965,
+        "retained": 18594873
+      },
+      "issued": 5344200024,
+      "treasury": 496186,
+      "ordinary_outstanding_candidate": 5343703838,
+      "price_status": "pending",
+      "share_status": "issuer_notice_verified_capital_recognition_pending"
+    },
+    {
+      "period": "2026-Q3",
+      "group_equity_million_vnd": 79200472,
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 79200472,
+      "source": "https://www.shb.com.vn/wp-content/uploads/2026/10/HOP-NHAT-4.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/SHB_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=5",
+      "pdf_page": 5,
+      "printed_page": 4,
+      "equity_components": {
+        "charter_capital": 45942000,
+        "share_premium": 1449603,
+        "treasury_cost": -5260,
+        "funds": 9647785,
+        "fx": -495815,
+        "retained": 22662159
+      },
+      "issued": 5344200024,
+      "treasury": 496186,
+      "ordinary_outstanding_candidate": 5343703838,
+      "price_status": "pending",
+      "share_status": "issuer_notice_verified_capital_recognition_pending"
+    }
+  ]
+}
