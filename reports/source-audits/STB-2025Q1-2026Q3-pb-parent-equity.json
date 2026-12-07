@@ -1,0 +1,126 @@
+{
+  "ticker": "STB",
+  "scope": "consolidated",
+  "status": "seven_equity_nci_from_existing_signed_audits_share_endpoints_verified_prices_pending",
+  "base_commit": "70a74e65ca09034b5de9a21a00c9592a9d41233c",
+  "previous_shb": {
+    "pr": 286,
+    "production_run": 47849114351,
+    "pages_run": 47849112129,
+    "postmerge_ci": 47849114409,
+    "postmerge_ci_last_status": "in_progress"
+  },
+  "share_evidence": {
+    "annual_2025": {
+      "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/STB_Baocaothuongnien_2025.pdf#page=121",
+      "pdf_page": 121,
+      "note": "22(b)",
+      "dates": [
+        "2024-12-31",
+        "2025-12-31"
+      ],
+      "issued": 1885215716,
+      "outstanding": 1885215716,
+      "treasury": 0,
+      "preferred": 0,
+      "visual_verified": true,
+      "capital_million_vnd": 18852157
+    },
+    "q3_2026": {
+      "url": "https://static2.vietstock.vn/vietstock/2026/10/27/20261027___stb___bctc_hop_nhat_q3_2026.pdf#page=33",
+      "pdf_page": 33,
+      "note": "13.3/13.4",
+      "dates": [
+        "2025-12-31",
+        "2026-09-30"
+      ],
+      "issued": 1885215716,
+      "outstanding": 1885215716,
+      "treasury": 0,
+      "preferred": 0,
+      "visual_verified": true,
+      "capital_million_vnd": 18852157,
+      "share_premium_million_vnd": 1747651
+    },
+    "intermediate_quarter_ownership_notes": "pending confirmation; do not assume bank capital and funds is charter capital"
+  },
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "group_equity_million_vnd": 57862377,
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 57862377,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/STB_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "existing_source_audit": "reports/source-audits/STB-2025Q1-original-signed-bank-million-vnd.json",
+      "ordinary_shares_candidate": 1885215716,
+      "share_status": "endpoint_bridge_pending_intermediate_note",
+      "price_status": "pending"
+    },
+    {
+      "period": "2025-Q2",
+      "group_equity_million_vnd": 59821207,
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 59821207,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/STB_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+      "existing_source_audit": "reports/source-audits/STB-2025Q2-original-KPMG-reviewed-H1-million-vnd.json",
+      "ordinary_shares_candidate": 1885215716,
+      "share_status": "endpoint_bridge_pending_intermediate_note",
+      "price_status": "pending"
+    },
+    {
+      "period": "2025-Q3",
+      "group_equity_million_vnd": 62704792,
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 62704792,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/STB_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
+      "existing_source_audit": "reports/source-audits/STB-2025Q3-original-9M-KPMG-reviewed-H1-million-vnd.json",
+      "ordinary_shares_candidate": 1885215716,
+      "share_status": "endpoint_bridge_pending_intermediate_note",
+      "price_status": "pending"
+    },
+    {
+      "period": "2025-Q4",
+      "group_equity_million_vnd": 59866744,
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 59866744,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/STB_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
+      "existing_source_audit": "reports/source-audits/STB-2025Q4-original-KPMG-FY-bank-million-vnd.json",
+      "ordinary_shares_candidate": 1885215716,
+      "share_status": "direct_visual_verified",
+      "price_status": "pending"
+    },
+    {
+      "period": "2026-Q1",
+      "group_equity_million_vnd": 61476611,
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 61476611,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/STB_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+      "existing_source_audit": "reports/source-audits/STB-2026Q1-original-signed-bank-million-vnd.json",
+      "ordinary_shares_candidate": 1885215716,
+      "share_status": "endpoint_bridge_pending_intermediate_note",
+      "price_status": "pending"
+    },
+    {
+      "period": "2026-Q2",
+      "group_equity_million_vnd": 62807249,
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 62807249,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/STB_Baocaotaichinh_Q2_2026_Hopnhat.pdf?ver=5b3df9bf",
+      "existing_source_audit": "reports/source-audits/STB-2026Q2-original-EY-reviewed-H1-million-vnd.json",
+      "ordinary_shares_candidate": 1885215716,
+      "share_status": "endpoint_bridge_pending_intermediate_note",
+      "price_status": "pending"
+    },
+    {
+      "period": "2026-Q3",
+      "group_equity_million_vnd": 64136639,
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 64136639,
+      "source": "https://static2.vietstock.vn/vietstock/2026/10/27/20261027___stb___bctc_hop_nhat_q3_2026.pdf",
+      "existing_source_audit": "reports/source-audits/STB-2026Q3-original-9M-EY-reviewed-H1-million-vnd.json",
+      "ordinary_shares_candidate": 1885215716,
+      "share_status": "direct_visual_verified",
+      "price_status": "pending"
+    }
+  ]
+}
