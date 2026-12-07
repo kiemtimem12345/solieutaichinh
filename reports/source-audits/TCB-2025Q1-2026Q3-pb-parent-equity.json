@@ -1,0 +1,218 @@
+{
+  "ticker": "TCB",
+  "scope": "consolidated",
+  "status": "seven_visual_equity_nci_verified_ESOP_Q3_2025_accounting_timing_pending_prices_pending",
+  "base_commit": "8bb4b8299be38eb708ee7218165887eea9d7bb29",
+  "previous_stb": {
+    "pr": 287,
+    "premerge_ci": 47892097142,
+    "merge": "8bb4b8299be38eb708ee7218165887eea9d7bb29",
+    "pages_run": 47900124141,
+    "production_pending": true
+  },
+  "share_evidence": {
+    "annual_2024": "https://techcombank.com/nha-dau-tu/bao-cao-thuong-nien/2024/cau-chuyen-cua-tech",
+    "annual_2025": "https://techcombank.com/nha-dau-tu/bao-cao-thuong-nien/2025/cau-chuyen-cua-tech",
+    "esop_2025": {
+      "url": "https://techcombank.com/content/dam/techcombank/public-site/documents/20250806-bao-cao-0524-ket-qua-phat-hanh.pdf#page=2",
+      "visual_verified": true,
+      "notice_date": "2025-08-06",
+      "completion": "2025-08-04",
+      "before": 7064851739,
+      "added": 21388675,
+      "after": 7086240414,
+      "treasury_before": 0,
+      "treasury_after": 0,
+      "price_vnd": 10000,
+      "gross_vnd": 213886750000,
+      "vsdc_date": "2025-08-26",
+      "vsdc_url": "https://vsdc.vn/vi/ad/186632"
+    },
+    "q3_2025": {
+      "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=61",
+      "visual_verified": true,
+      "note": "23.2",
+      "reported_issued": 7064851739,
+      "reported_ordinary": 7064851739,
+      "reported_capital_million": 70648517,
+      "notice_outstanding": 7086240414,
+      "recognition_reason": "pending; no equity increase in note 23.1, verify proceeds and license timing",
+      "note_23_1": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=60"
+    },
+    "q3_2026": {
+      "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=65",
+      "note": "23.2",
+      "visual_verified": true,
+      "reported_issued": 7086240414,
+      "ordinary": 7086240414,
+      "prior_year_end": 7086240414
+    },
+    "later_dividend": {
+      "url": "https://vsdc.vn/vi/ad1/201641",
+      "status": "after Q3 2026, do not apply retrospectively"
+    }
+  },
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "group_equity_million_vnd": 153952665,
+      "nci_million_vnd": 2586017,
+      "parent_equity_million_vnd": 151366648,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/TCB_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/TCB_Baocaotaichinh_Q1_2025_Hopnhat.pdf#page=7",
+      "pdf_page": 7,
+      "printed_page": 4,
+      "visual_verified": true,
+      "equity_components": {
+        "charter_capital": 70648517,
+        "share_premium": -59,
+        "other_capital": 7764086,
+        "funds": 24786838,
+        "retained": 48167266,
+        "nci": 2586017
+      },
+      "reported_shares_candidate": 7064851739,
+      "issuer_outstanding_candidate": 7064851739,
+      "share_status": "issuer_notice_annual_endpoint_and_capital_bridge",
+      "price_status": "pending"
+    },
+    {
+      "period": "2025-Q2",
+      "group_equity_million_vnd": 161827229,
+      "nci_million_vnd": 4213219,
+      "parent_equity_million_vnd": 157614010,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/TCB_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/TCB_Baocaotaichinh_Q2_2025_Hopnhat.pdf#page=7",
+      "pdf_page": 7,
+      "printed_page": 4,
+      "visual_verified": true,
+      "equity_components": {
+        "charter_capital": 70648517,
+        "share_premium": -59,
+        "other_capital": 7764086,
+        "funds": 24786836,
+        "retained": 54414630,
+        "nci": 4213219
+      },
+      "reported_shares_candidate": 7064851739,
+      "issuer_outstanding_candidate": 7064851739,
+      "share_status": "issuer_notice_annual_endpoint_and_capital_bridge",
+      "price_status": "pending"
+    },
+    {
+      "period": "2025-Q3",
+      "group_equity_million_vnd": 179430593,
+      "nci_million_vnd": 15397526,
+      "parent_equity_million_vnd": 164033067,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=7",
+      "pdf_page": 7,
+      "printed_page": 4,
+      "visual_verified": true,
+      "equity_components": {
+        "charter_capital": 70648517,
+        "share_premium": -59,
+        "other_capital": 7764086,
+        "funds": 24786549,
+        "retained": 60833974,
+        "nci": 15397526
+      },
+      "reported_shares_candidate": 7064851739,
+      "issuer_outstanding_candidate": 7086240414,
+      "share_status": "issuer_notice_and_accounting_note_differ_recognition_pending",
+      "price_status": "pending"
+    },
+    {
+      "period": "2025-Q4",
+      "group_equity_million_vnd": 179501442,
+      "nci_million_vnd": 9456938,
+      "parent_equity_million_vnd": 170044504,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/TCB_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/TCB_Baocaotaichinh_Q4_2025_Hopnhat.pdf#page=6",
+      "pdf_page": 6,
+      "printed_page": 4,
+      "visual_verified": true,
+      "equity_components": {
+        "charter_capital": 70862404,
+        "share_premium": -124,
+        "other_capital": 7764086,
+        "funds": 28644562,
+        "retained": 62773576,
+        "nci": 9456938
+      },
+      "reported_shares_candidate": 7086240414,
+      "issuer_outstanding_candidate": 7086240414,
+      "share_status": "issuer_notice_annual_endpoint_and_capital_bridge",
+      "price_status": "pending"
+    },
+    {
+      "period": "2026-Q1",
+      "group_equity_million_vnd": 186682773,
+      "nci_million_vnd": 9787107,
+      "parent_equity_million_vnd": 176895666,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/TCB_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/TCB_Baocaotaichinh_Q1_2026_Hopnhat.pdf#page=6",
+      "pdf_page": 6,
+      "printed_page": 4,
+      "visual_verified": true,
+      "equity_components": {
+        "charter_capital": 70862404,
+        "share_premium": -124,
+        "other_capital": 7946512,
+        "funds": 28651733,
+        "retained": 69435141,
+        "nci": 9787107
+      },
+      "reported_shares_candidate": 7086240414,
+      "issuer_outstanding_candidate": 7086240414,
+      "share_status": "issuer_notice_annual_endpoint_and_capital_bridge",
+      "price_status": "pending"
+    },
+    {
+      "period": "2026-Q2",
+      "group_equity_million_vnd": 188997150,
+      "nci_million_vnd": 9834883,
+      "parent_equity_million_vnd": 179162267,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/TCB_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/TCB_Baocaotaichinh_Q2_2026_Hopnhat.pdf#page=6",
+      "pdf_page": 6,
+      "printed_page": 4,
+      "visual_verified": true,
+      "equity_components": {
+        "charter_capital": 70862404,
+        "share_premium": -124,
+        "other_capital": 11462015,
+        "funds": 28659714,
+        "retained": 68178258,
+        "nci": 9834883
+      },
+      "reported_shares_candidate": 7086240414,
+      "issuer_outstanding_candidate": 7086240414,
+      "share_status": "issuer_notice_annual_endpoint_and_capital_bridge",
+      "price_status": "pending"
+    },
+    {
+      "period": "2026-Q3",
+      "group_equity_million_vnd": 197324622,
+      "nci_million_vnd": 10237651,
+      "parent_equity_million_vnd": 187086971,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=8",
+      "pdf_page": 8,
+      "printed_page": 4,
+      "visual_verified": true,
+      "equity_components": {
+        "charter_capital": 70862404,
+        "share_premium": -124,
+        "other_capital": 15890014,
+        "funds": 28653223,
+        "retained": 71681454,
+        "nci": 10237651
+      },
+      "reported_shares_candidate": 7086240414,
+      "issuer_outstanding_candidate": 7086240414,
+      "share_status": "issuer_notice_annual_endpoint_and_capital_bridge",
+      "price_status": "pending"
+    }
+  ]
+}
