@@ -1,7 +1,7 @@
 {
   "ticker": "ACB",
   "scope": "consolidated",
-  "status": "seven_raw_quotes_verified_four_equity_pages_verified_q2_2026_other_capital_resolved",
+  "status": "seven_pb_calculated_six_visual_equity_one_exact_cross_source_accepted",
   "base_commit": "d148995501026959e0953388266f2c756d65d673",
   "completed_previous": {
     "ticker": "IDC",
@@ -47,7 +47,7 @@
       "equity_million_vnd": 87074577,
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/ACB_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
       "expected_registered_shares": 4466657912,
-      "status": "price_equity_verified_pending_final_ownership_gate",
+      "status": "equity_components_verified_nci_zero_pb_ready",
       "price_evidence": {
         "period": "2025-Q1",
         "date": "2025-03-31",
@@ -126,14 +126,21 @@
         "scope": "consolidated",
         "visual_reviewed": true,
         "nci_line_absent": true
-      }
+      },
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 87074577,
+      "ordinary_shares": 4466657912,
+      "pb": 1.33,
+      "bvps": 19494.346492501216,
+      "market_cap_million_vnd": 116133105.712,
+      "nci_basis": "Complete equity components, no NCI line in consolidated issuer statement; Q3/Q4 2025 ownership and omission policy explicitly verified."
     },
     {
       "period": "2025-Q2",
       "equity_million_vnd": 87210629,
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/ACB_Baocaotaichinh_6T_2025_Soatxet_Hopnhat.pdf",
       "expected_registered_shares": 5136656599,
-      "status": "price_equity_verified_pending_final_ownership_gate",
+      "status": "equity_components_verified_nci_zero_pb_ready",
       "price_evidence": {
         "period": "2025-Q2",
         "date": "2025-06-30",
@@ -212,14 +219,21 @@
         "scope": "consolidated reviewed H1",
         "visual_reviewed": true,
         "nci_line_absent": true
-      }
+      },
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 87210629,
+      "ordinary_shares": 5136656599,
+      "pb": 1.25,
+      "bvps": 16978.09213428402,
+      "market_cap_million_vnd": 109410785.5587,
+      "nci_basis": "Complete equity components, no NCI line in consolidated issuer statement; Q3/Q4 2025 ownership and omission policy explicitly verified."
     },
     {
       "period": "2025-Q3",
       "equity_million_vnd": 91415500,
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/ACB_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
       "expected_registered_shares": 5136656599,
-      "status": "price_and_volume_verified_pending_ownership",
+      "status": "equity_components_verified_nci_zero_pb_ready",
       "price_evidence": {
         "period": "2025-Q3",
         "date": "2025-09-30",
@@ -284,14 +298,43 @@
         "exact_match": true,
         "price_vnd": 25500
       },
-      "price_vnd": 25500
+      "price_vnd": 25500,
+      "equity_visual": {
+        "pdf_page": 4,
+        "printed_page": 2,
+        "equity": 91415500,
+        "capital": 51366566,
+        "premium": 271779,
+        "other_capital": 0,
+        "funds": 14789568,
+        "fx": -319534,
+        "retained": 25307121,
+        "scope": "consolidated",
+        "visual_reviewed": true,
+        "nci_line_absent": true,
+        "subsidiaries_pdf_page": 10,
+        "subsidiaries_ownership_percent": [
+          100,
+          100,
+          100,
+          100
+        ],
+        "omitted_items_zero_policy": true
+      },
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 91415500,
+      "ordinary_shares": 5136656599,
+      "pb": 1.43,
+      "bvps": 17796.69289510159,
+      "market_cap_million_vnd": 130984743.2745,
+      "nci_basis": "Complete equity components, no NCI line in consolidated issuer statement; Q3/Q4 2025 ownership and omission policy explicitly verified."
     },
     {
       "period": "2025-Q4",
       "equity_million_vnd": 94519719,
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/ACB_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
       "expected_registered_shares": 5136656599,
-      "status": "price_and_volume_verified_pending_ownership",
+      "status": "equity_components_verified_nci_zero_pb_ready",
       "price_evidence": {
         "period": "2025-Q4",
         "date": "2025-12-31",
@@ -356,14 +399,43 @@
         "exact_match": true,
         "price_vnd": 24000
       },
-      "price_vnd": 24000
+      "price_vnd": 24000,
+      "equity_visual": {
+        "pdf_page": 4,
+        "printed_page": 2,
+        "equity": 94519719,
+        "capital": 51366566,
+        "premium": 271779,
+        "other_capital": 0,
+        "funds": 17583061,
+        "fx": 0,
+        "retained": 25298313,
+        "scope": "consolidated",
+        "visual_reviewed": true,
+        "nci_line_absent": true,
+        "subsidiaries_pdf_page": 10,
+        "subsidiaries_ownership_percent": [
+          100,
+          100,
+          100,
+          100
+        ],
+        "omitted_items_zero_policy": true
+      },
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 94519719,
+      "ordinary_shares": 5136656599,
+      "pb": 1.3,
+      "bvps": 18401.019647371602,
+      "market_cap_million_vnd": 123279758.376,
+      "nci_basis": "Complete equity components, no NCI line in consolidated issuer statement; Q3/Q4 2025 ownership and omission policy explicitly verified."
     },
     {
       "period": "2026-Q1",
       "equity_million_vnd": 98751052,
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/ACB_Baocaotaichinh_Q1_2026_Hopnhat.zip",
       "expected_registered_shares": 5136656599,
-      "status": "price_and_volume_verified_pending_ownership",
+      "status": "cross_source_exact_accepted_for_pb_original_visual_pending",
       "price_evidence": {
         "period": "2026-Q1",
         "date": "2026-03-31",
@@ -428,14 +500,42 @@
         "exact_match": true,
         "price_vnd": 23550
       },
-      "price_vnd": 23550
+      "price_vnd": 23550,
+      "equity_cross_source": {
+        "equity": 98751052,
+        "capital": 51366566,
+        "premium": 271779,
+        "other_capital": 0,
+        "funds": 17583061,
+        "fx": -89055,
+        "retained": 29618701,
+        "nci_line_blank": true,
+        "preferred_line_blank": true,
+        "treasury_line_blank": true,
+        "scope": "consolidated",
+        "visual_reviewed": false,
+        "sources": [
+          "https://web.stockbiz.vn/Stocks/ACB/FinancialStatements.aspx",
+          "https://crm.bsc.com.vn/cong-ty/bao-cao-tai-chinh/ACB/balance/4/1000000"
+        ],
+        "original_archive": "reports/raw/ACB/vietstock-acb-2026-priority-20261019/0e27e2eb7262b4c8.zip",
+        "original_hose_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2456107/20260422%20-%20ACB%20-%20BCTC%20Hop%20nhat%20Quy%201%20nam%202026.pdf",
+        "limitation": "Original ZIP/PDF inaccessible in current session; exact balance and component sum with two published tables and existing extracted equity. Accepted for P/B under cross-source tolerance rule, not a visual BCTC completion; check signed original when available."
+      },
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 98751052,
+      "ordinary_shares": 5136656599,
+      "pb": 1.22,
+      "bvps": 19224.772008162814,
+      "market_cap_million_vnd": 120968262.90645,
+      "nci_basis": "Two tables omit NCI, exact components and assets less liabilities; original visual pending"
     },
     {
       "period": "2026-Q2",
       "equity_million_vnd": 99314518,
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/ACB_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
       "expected_registered_shares": 5804421957,
-      "status": "price_equity_verified_pending_final_ownership_gate",
+      "status": "equity_components_verified_nci_zero_pb_ready",
       "price_evidence": {
         "period": "2026-Q2",
         "date": "2026-06-30",
@@ -519,14 +619,21 @@
         "ordinary_outstanding": 5804421957,
         "preferred": 0,
         "issued_equals_outstanding": true
-      }
+      },
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 99314518,
+      "ordinary_shares": 5804421957,
+      "pb": 1.32,
+      "bvps": 17110.147872731577,
+      "market_cap_million_vnd": 131470157.32605,
+      "nci_basis": "Complete equity components, no NCI line in consolidated issuer statement; Q3/Q4 2025 ownership and omission policy explicitly verified."
     },
     {
       "period": "2026-Q3",
       "equity_million_vnd": 104013132,
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/ACB_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
       "expected_registered_shares": 5804421957,
-      "status": "price_equity_verified_pending_final_ownership_gate",
+      "status": "equity_components_verified_nci_zero_pb_ready",
       "price_evidence": {
         "period": "2026-Q3",
         "date": "2026-09-30",
@@ -610,7 +717,14 @@
         "preferred": 0,
         "issued_equals_outstanding": true,
         "source": "https://acb.com.vn/acbwebsite/files/ACB%20BCTC%20HOP%20NHAT%20Q3-2026_ban%20tra%20cuu.pdf#page=24"
-      }
+      },
+      "nci_million_vnd": 0,
+      "parent_equity_million_vnd": 104013132,
+      "ordinary_shares": 5804421957,
+      "pb": 1.18,
+      "bvps": 17919.63657544961,
+      "market_cap_million_vnd": 122473303.2927,
+      "nci_basis": "Complete equity components, no NCI line in consolidated issuer statement; Q3/Q4 2025 ownership and omission policy explicitly verified."
     }
   ],
   "note": "Bank statement unit is million VND; round only statement-level amounts as reported; share count from direct note and registration, not rounded capital. Verify NCI zero for every quarter, including H1 reviewed reporting vintage. Prior ROA/ROE unchanged. Quote recovery independent; if volume differs apply IDC three-source gate.",
@@ -645,5 +759,12 @@
     "treasury_source": "https://acb.com.vn/acbwebsite/files/BCTN%202025.pdf#page=43",
     "treasury_zero_since": "2020-04-01",
     "new_visual_review": false
+  },
+  "checkpoint_2026_12_07": {
+    "price_recovery_reused": true,
+    "price_downloads": 0,
+    "original_visual_pending_period": "2026-Q1",
+    "scope": "valuation only; do not mark unrelated cash flow as complete",
+    "prior_roa_roe_unchanged": true
   }
 }
