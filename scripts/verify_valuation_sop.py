@@ -3,7 +3,7 @@ from decimal import Decimal as D, ROUND_HALF_UP
 from pathlib import Path
 import json
 
-EXPECTED = {"VCI": (7, 7), "VCK": (7, 4), "VIX": (7, 7), "VDS": (7, 7), "GAS": (7, 7), "PLX": (7, 7), "GEG": (7, 7), "IDC": (7, 7)}
+EXPECTED = {"VCI": (7, 7), "VCK": (7, 4), "VIX": (7, 7), "VDS": (7, 7), "GAS": (7, 7), "PLX": (7, 7), "GEG": (7, 7), "IDC": (7, 7), "ACB": (7, 7), "BID": (7, 7)}
 ROOT = Path(__file__).resolve().parents[1]
 
 def check(ticker, row):
@@ -50,7 +50,7 @@ def check(ticker, row):
         shares = reported
         assert m["ordinary_shares_outstanding"] == shares
         bvps, cap = row["bvps"], row["market_cap"]
-    assert abs(bvps - equity * 1000000 / shares) < D("0.000001")
+    assert abs(bvps - D(equity) * 1000000 / shares) < D("0.000001")
     assert cap == D(price * shares) / 1000000
     assert pb == (D(price * shares) / (equity * 1000000)).quantize(D(".01"), rounding=ROUND_HALF_UP)
     if (ticker, row["period"]) == ("VIX", "2026-Q1"):
@@ -68,4 +68,4 @@ for ticker, (period_count, pb_count) in EXPECTED.items():
     for row in historical:
         assert row.get("roa") is not None and row.get("roe") is not None
         check(ticker, row)
-print("PASS valuation SOP regression: 56 historical periods, 53 applicable P/B (including seven labeled accounting-capital proxies), three prelisting blanks")
+print("PASS valuation SOP regression: 70 historical periods, 67 applicable P/B (including seven labeled accounting-capital proxies), three prelisting blanks")

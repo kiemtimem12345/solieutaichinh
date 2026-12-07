@@ -107,7 +107,22 @@
           "roa": "Lợi nhuận sau thuế 5,955,262 / bình quân tổng tài sản (2,856,110,951 tại 31/03/2025; 2,760,791,854 so sánh 31/12/2024 trong chính BCTC Q1/2025) × 4 × 100.",
           "roe": "Lợi nhuận còn lại của ngân hàng 5,840,373 / bình quân vốn chủ sở hữu (155,906,310 tại 31/03/2025; 144,911,113 so sánh 31/12/2024 trong chính BCTC Q1/2025) × 4 × 100."
         },
-        "legacy_status": "auto_extracted_pending_visual_review"
+        "legacy_status": "auto_extracted_pending_visual_review",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-03-31",
+          "price_unadjusted_vnd": 38750,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ABID~date%3A2025-03-31&size=10",
+          "shares_source": "https://bidv.com.vn/wps/wcm/connect/a8d511f6-3b0b-4ac9-b7f1-8e17ac08bf7e/BIDV_BCTN_2025_%282%29_VIE_15mb.pdf?MOD=AJPERES#page=37",
+          "ordinary_shares_outstanding": 7021361917,
+          "parent_equity_million_vnd": 150549719,
+          "nci_million_vnd": 5356591,
+          "group_equity_million_vnd": 155906310,
+          "audit": "reports/source-audits/BID-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Existing signed B01 equity/NCI and issuer ordinary shares disclosure with registration history."
+        }
       },
       "published_at": "2025-04-28",
       "source_archive_file": "reports/raw/BID/auto-bid-20261021/52b8a37dc84ef8d8.pdf",
@@ -414,7 +429,15 @@
       "signed_source_b04_financing_cash_flow": 3673654,
       "signed_source_b04_net_cash_change": 39112875,
       "signed_source_b04_opening_cash": 324724464,
-      "signed_source_b04_ending_cash": 363837339
+      "signed_source_b04_ending_cash": 363837339,
+      "price": 38750,
+      "shares_outstanding": 7021361917,
+      "bvps": 21441.669120557883,
+      "pb": 1.81,
+      "market_cap": 272077774.28375,
+      "parent_equity": 150549719,
+      "non_controlling_interest_equity": 5356591,
+      "bank_non_controlling_equity": 5356591
     },
     {
       "symbol": "BID",
@@ -539,7 +562,22 @@
           "operating_cash_flow_ytd"
         ],
         "no_other_BID_period_edited": true,
-        "no_2024_dashboard_records": true
+        "no_2024_dashboard_records": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-06-30",
+          "price_unadjusted_vnd": 36300,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ABID~date%3A2025-06-30&size=10",
+          "shares_source": "https://bidv.com.vn/wps/wcm/connect/a8d511f6-3b0b-4ac9-b7f1-8e17ac08bf7e/BIDV_BCTN_2025_%282%29_VIE_15mb.pdf?MOD=AJPERES#page=37",
+          "ordinary_shares_outstanding": 7021361917,
+          "parent_equity_million_vnd": 157361615,
+          "nci_million_vnd": 5376739,
+          "group_equity_million_vnd": 162738354,
+          "audit": "reports/source-audits/BID-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Existing signed B01 equity/NCI and issuer ordinary shares disclosure with registration history."
+        }
       },
       "published_at": "2025-07-31",
       "source_archive_file": "reports/raw/BID/auto-bid-20261021/2a8b37a8a21df04f.pdf",
@@ -846,7 +884,15 @@
       "signed_source_b04_Q2_original_6m_investment_dividends": 119561,
       "signed_source_b04_Q2_original_6m_new_equity_cash": 4753174,
       "signed_source_b04_Q2_original_6m_long_term_finance_issuance": 17835000,
-      "signed_source_b04_Q2_original_6m_long_term_finance_repayments": -9391520
+      "signed_source_b04_Q2_original_6m_long_term_finance_repayments": -9391520,
+      "price": 36300,
+      "shares_outstanding": 7021361917,
+      "bvps": 22411.836458536454,
+      "pb": 1.62,
+      "market_cap": 254875437.5871,
+      "parent_equity": 157361615,
+      "non_controlling_interest_equity": 5376739,
+      "bank_non_controlling_equity": 5376739
     },
     {
       "symbol": "BID",
@@ -906,7 +952,22 @@
         "historic_automatic_source_status": "auto_extracted_pending_visual_review",
         "old_parser_values_not_promoted": {},
         "prior_completed_BID_periods_unchanged": true,
-        "no_2024_dashboard_rows": true
+        "no_2024_dashboard_rows": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-09-30",
+          "price_unadjusted_vnd": 40000,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ABID~date%3A2025-09-30&size=10",
+          "shares_source": "https://bidv.com.vn/wps/wcm/connect/a8d511f6-3b0b-4ac9-b7f1-8e17ac08bf7e/BIDV_BCTN_2025_%282%29_VIE_15mb.pdf?MOD=AJPERES#page=37",
+          "ordinary_shares_outstanding": 7021361917,
+          "parent_equity_million_vnd": 162550097,
+          "nci_million_vnd": 5436604,
+          "group_equity_million_vnd": 167986701,
+          "audit": "reports/source-audits/BID-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Existing signed B01 equity/NCI and issuer ordinary shares disclosure with registration history."
+        }
       },
       "published_at": "2025-10-31",
       "source_archive_file": "reports/raw/BID/auto-bid-20261021/5283ee384a660d7b.pdf",
@@ -1238,7 +1299,15 @@
       "signed_source_b04_q3_investment_dividends": 4974,
       "signed_source_b04_q3_financing_new_equity": 1,
       "signed_source_b04_q3_financing_new_debt": 4205000,
-      "signed_source_b04_q3_financing_repaid_debt": -3095000
+      "signed_source_b04_q3_financing_repaid_debt": -3095000,
+      "price": 40000,
+      "shares_outstanding": 7021361917,
+      "bvps": 23150.793097053796,
+      "pb": 1.73,
+      "market_cap": 280854476.68,
+      "parent_equity": 162550097,
+      "non_controlling_interest_equity": 5436604,
+      "bank_non_controlling_equity": 5436604
     },
     {
       "symbol": "BID",
@@ -1315,7 +1384,22 @@
           "net_cash_change": 80710752
         },
         "no_other_BID_period_changed": true,
-        "no_2024_dashboard_periods": true
+        "no_2024_dashboard_periods": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-12-31",
+          "price_unadjusted_vnd": 38900,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ABID~date%3A2025-12-31&size=10",
+          "shares_source": "https://bidv.com.vn/wps/wcm/connect/a8d511f6-3b0b-4ac9-b7f1-8e17ac08bf7e/BIDV_BCTN_2025_%282%29_VIE_15mb.pdf?MOD=AJPERES#page=37",
+          "ordinary_shares_outstanding": 7021361917,
+          "parent_equity_million_vnd": 168045367,
+          "nci_million_vnd": 5565938,
+          "group_equity_million_vnd": 173611305,
+          "audit": "reports/source-audits/BID-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Existing signed B01 equity/NCI and issuer ordinary shares disclosure with registration history."
+        }
       },
       "published_at": "2026-01-31",
       "source_archive_file": "reports/raw/BID/auto-bid-20261021/b7accd1729cac489.pdf",
@@ -1646,7 +1730,15 @@
       "signed_source_b04_Q4_CFF": -55221,
       "signed_source_b04_Q4_net_cash_change": 80692444,
       "signed_source_b04_Q4_opening_cash": 449585246,
-      "signed_source_b04_Q4_closing_cash": 530277690
+      "signed_source_b04_Q4_closing_cash": 530277690,
+      "price": 38900,
+      "shares_outstanding": 7021361917,
+      "bvps": 23933.44325310044,
+      "pb": 1.63,
+      "market_cap": 273130978.5713,
+      "parent_equity": 168045367,
+      "non_controlling_interest_equity": 5565938,
+      "bank_non_controlling_equity": 5565938
     },
     {
       "symbol": "BID",
@@ -1749,7 +1841,22 @@
         ],
         "legacy_status": "auto_extracted_pending_visual_review",
         "no_other_BID_period_edited": true,
-        "no_2024_dashboard_quarter": true
+        "no_2024_dashboard_quarter": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-03-31",
+          "price_unadjusted_vnd": 39400,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ABID~date%3A2026-03-31&size=10",
+          "shares_source": "https://bidv.com.vn/wps/wcm/connect/d50818e7-174f-4198-81bc-b6acd6fdab46/20260325%2B-%2BBID%2B-%2BCBTT%2BKet%2Bqua%2Bdot%2Bchao%2Bban%2Bco%2Bphieu%2Brieng%2Ble%2Bva%2BThong%2Bbao%2Bthay%2Bdoi%2Bso%2Bluong%2Bco%2Bphieu%2Bco%2Bquyen%2Bbieu%2Bquyet.pdf?CACHEID=ROOTWORKSPACE-d50818e7-174f-4198-81bc-b6acd6fdab46-pQAngY5&MOD=AJPERES#page=19",
+          "ordinary_shares_outstanding": 7280065210,
+          "parent_equity_million_vnd": 184988949,
+          "nci_million_vnd": 5634211,
+          "group_equity_million_vnd": 190623160,
+          "audit": "reports/source-audits/BID-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Issuer voting-share notice 25 March confirms 258703293 new shares, registration in April; net proceeds already in B04 and equity, not added again."
+        }
       },
       "published_at": "2026-04-25",
       "source_archive_file": "reports/raw/BID/auto-bid-20261021/187ace9c81d22437.pdf",
@@ -2059,7 +2166,15 @@
       "signed_source_b04_CFF": 13321988,
       "signed_source_b04_net_cash_change": 14251302,
       "signed_source_b04_opening_cash": 530277690,
-      "signed_source_b04_closing_cash": 544528992
+      "signed_source_b04_closing_cash": 544528992,
+      "price": 39400,
+      "shares_outstanding": 7280065210,
+      "bvps": 25410.342306535465,
+      "pb": 1.55,
+      "market_cap": 286834569.274,
+      "parent_equity": 184988949,
+      "non_controlling_interest_equity": 5634211,
+      "bank_non_controlling_equity": 5634211
     },
     {
       "symbol": "BID",
@@ -2146,7 +2261,22 @@
           "net_cash_change_ytd": -8127461
         },
         "all_other_BID_periods_unchanged": true,
-        "no_2024_dashboard_periods": true
+        "no_2024_dashboard_periods": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-06-30",
+          "price_unadjusted_vnd": 42400,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ABID~date%3A2026-06-30&size=10",
+          "shares_source": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/BID_202607302020BID2020CBTT20BCTC20HN20giua20nien20do20Q2_01082026081919.pdf?v=1785547161580#page=28",
+          "ordinary_shares_outstanding": 7280065210,
+          "parent_equity_million_vnd": 193049829,
+          "nci_million_vnd": 5728181,
+          "group_equity_million_vnd": 198778010,
+          "audit": "reports/source-audits/BID-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Existing signed B01 equity/NCI and issuer ordinary shares disclosure with registration history."
+        }
       },
       "published_at": "2026-07-31",
       "source_archive_file": "reports/raw/BID/auto-bid-20261021/73d9ead38e4e60b2.pdf",
@@ -2502,7 +2632,15 @@
       "signed_source_b04_6m_reviewed_financing_repaid_longterm": -2900100,
       "signed_source_b01_6m_reviewed_total_assets": 3440840854,
       "signed_source_b01_6m_reviewed_total_liabilities": 3242057568,
-      "signed_source_b01_6m_reviewed_equity": 198783286
+      "signed_source_b01_6m_reviewed_equity": 198783286,
+      "price": 42400,
+      "shares_outstanding": 7280065210,
+      "bvps": 26517.596124664382,
+      "pb": 1.6,
+      "market_cap": 308674764.904,
+      "parent_equity": 193049829,
+      "non_controlling_interest_equity": 5728181,
+      "bank_non_controlling_equity": 5728181
     },
     {
       "symbol": "BID",
@@ -2570,7 +2708,22 @@
         "Q2_first_issued_financial_row_unchanged": true,
         "historical_provisional_BID_rows_not_reprocessed": true,
         "no_2024_dashboard_records": true,
-        "source_signed_pdf_via_exchange_disclosure_mirror": true
+        "source_signed_pdf_via_exchange_disclosure_mirror": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 35950,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ABID~date%3A2026-09-30&size=10",
+          "shares_source": "https://bidv.com.vn/wps/wcm/connect/69a3b6bf-9fb3-4ef3-bb61-156cd541bc7d/20261030%2B-%2BBID%2B-%2BCBTT%2BBCTC%2BHN%2Bgiua%2Bnien%2Bdo%2BQ3.pdf?MOD=AJPERES#page=28",
+          "ordinary_shares_outstanding": 7778229473,
+          "parent_equity_million_vnd": 197163322,
+          "nci_million_vnd": 5856569,
+          "group_equity_million_vnd": 203019891,
+          "audit": "reports/source-audits/BID-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Existing signed B01 equity/NCI and issuer ordinary shares disclosure with registration history."
+        }
       },
       "total_assets": 3493270820,
       "total_liabilities": 3290250929,
@@ -2796,7 +2949,15 @@
       "signed_source_b04_q3_quarter_new_equity": -1,
       "signed_source_b04_q3_quarter_long_term_financing_received": 7955516,
       "signed_source_b04_q3_quarter_long_term_financing_repaid": -4459000,
-      "signed_source_b04_q3_quarter_dividends_paid": -3276029
+      "signed_source_b04_q3_quarter_dividends_paid": -3276029,
+      "price": 35950,
+      "shares_outstanding": 7778229473,
+      "bvps": 25348.09787810949,
+      "pb": 1.42,
+      "market_cap": 279627349.55435,
+      "parent_equity": 197163322,
+      "non_controlling_interest_equity": 5856569,
+      "bank_non_controlling_equity": 5856569
     }
   ],
   "sync_status": "records_found",
