@@ -62,6 +62,22 @@
           "pdf_page": 11,
           "old_field": "broker_provision_expense",
           "aggregate_unchanged": true
+        },
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-03-31",
+          "price_unadjusted_vnd": 26000,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASSI~date%3A2025-03-31&size=10",
+          "ordinary_shares_outstanding": 1961872450,
+          "parent_equity_million_vnd": 27552735.231538,
+          "nci_million_vnd": 150617.872897,
+          "group_equity_million_vnd": 27703353.104435,
+          "audit": "reports/source-audits/SSI-2025Q1-2026Q3-pb-raw-prices.json",
+          "share_source_ledger": "reports/source-audits/SSI-2025Q1-consolidated-exact-vnd.json",
+          "share_visual_verified": true,
+          "volume_crosscheck_status": "matched",
+          "method": "Period-end unadjusted close times issuer ordinary outstanding divided by consolidated equity less NCI."
         }
       },
       "total_assets": 84043901.711559,
@@ -182,7 +198,7 @@
       "roe": 12.38,
       "average_total_assets": 78775602.1356405,
       "average_equity": 27265001.8581015,
-      "pb": null,
+      "pb": 1.85,
       "financial_line_items_manually_verified_fields": [
         "total_assets",
         "current_assets",
@@ -302,14 +318,21 @@
         "roe",
         "average_total_assets",
         "average_equity",
-        "broker_afs_loss"
+        "broker_afs_loss",
+        "price",
+        "pb",
+        "bvps",
+        "market_cap"
       ],
       "financial_line_items_rejected_fields": [
         "foreign_exchange_effect",
         "foreign_exchange_effect_ytd",
         "broker_customer_deposits"
       ],
-      "broker_afs_loss": 4741.29139
+      "broker_afs_loss": 4741.29139,
+      "price": 26000,
+      "bvps": 14044.101201144855,
+      "market_cap": 51008683.7
     },
     {
       "symbol": "SSI",
@@ -381,7 +404,23 @@
         "client_cash_off_balance_sheet": true,
         "legacy_values_quarantined": true,
         "reviewed_h1_source": "https://static2.vietstock.vn/vietstock/2025/8/15/20250814___ssi___bao_cao_tai_chinh_hop_nhat_soat_xet_ban_nien_2025_signed.pdf",
-        "gross_debt_vintage_delta_vnd": 382950000000
+        "gross_debt_vintage_delta_vnd": 382950000000,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-06-30",
+          "price_unadjusted_vnd": 24700,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASSI~date%3A2025-06-30&size=10",
+          "ordinary_shares_outstanding": 1971872450,
+          "parent_equity_million_vnd": 28472604.733069,
+          "nci_million_vnd": 133012.606474,
+          "group_equity_million_vnd": 28605617.339543,
+          "audit": "reports/source-audits/SSI-2025Q1-2026Q3-pb-raw-prices.json",
+          "share_source_ledger": "reports/source-audits/SSI-2025Q2-original-reviewed-H1-exact-vnd.json",
+          "share_visual_verified": false,
+          "volume_crosscheck_status": "matched",
+          "method": "Period-end unadjusted close times issuer ordinary outstanding divided by consolidated equity less NCI."
+        }
       },
       "total_assets": 91983513.31685,
       "current_assets": 89550336.667018,
@@ -501,7 +540,7 @@
       "roe": 13.75,
       "average_total_assets": 88013707.5142045,
       "average_equity": 28154485.221989,
-      "pb": null,
+      "pb": 1.71,
       "financial_line_items_manually_verified_fields": [
         "total_assets",
         "current_assets",
@@ -620,13 +659,20 @@
         "roa",
         "roe",
         "average_total_assets",
-        "average_equity"
+        "average_equity",
+        "price",
+        "pb",
+        "bvps",
+        "market_cap"
       ],
       "financial_line_items_rejected_fields": [
         "foreign_exchange_effect",
         "foreign_exchange_effect_ytd",
         "broker_customer_deposits"
-      ]
+      ],
+      "price": 24700,
+      "bvps": 14439.374480367125,
+      "market_cap": 48705249.515
     },
     {
       "symbol": "SSI",
@@ -699,7 +745,23 @@
         "reviewed_h1_source": "https://static2.vietstock.vn/vietstock/2025/8/15/20250814___ssi___bao_cao_tai_chinh_hop_nhat_soat_xet_ban_nien_2025_signed.pdf",
         "quarter_cashflow_basis": "9M original minus latest reviewed H1; all 11 income bridges and annual opening cash match; no claim specific reason for gross debt difference",
         "gross_debt_vintage_delta_vnd": 382950000000,
-        "correction_note_43_source": "https://www.ssi.com.vn/upload/files/IR/20251028_SSI_Correction_to_the_Note_No_%2043_of_the_3rd_Quarter_of_2025_Consolidated_Financial_Statements.pdf"
+        "correction_note_43_source": "https://www.ssi.com.vn/upload/files/IR/20251028_SSI_Correction_to_the_Note_No_%2043_of_the_3rd_Quarter_of_2025_Consolidated_Financial_Statements.pdf",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-09-30",
+          "price_unadjusted_vnd": 38550,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASSI~date%3A2025-09-30&size=10",
+          "ordinary_shares_outstanding": 2075914794,
+          "parent_equity_million_vnd": 31121982.440738,
+          "nci_million_vnd": 133483.392179,
+          "group_equity_million_vnd": 31255465.832917,
+          "audit": "reports/source-audits/SSI-2025Q1-2026Q3-pb-raw-prices.json",
+          "share_source_ledger": "reports/source-audits/SSI-2025Q3-original-reviewed-H1-exact-vnd.json",
+          "share_visual_verified": false,
+          "volume_crosscheck_status": "matched",
+          "method": "Period-end unadjusted close times issuer ordinary outstanding divided by consolidated equity less NCI."
+        }
       },
       "total_assets": 100711847.158732,
       "current_assets": 98345421.485296,
@@ -819,7 +881,7 @@
       "roe": 19.72,
       "average_total_assets": 96347680.237791,
       "average_equity": 29930541.58623,
-      "pb": null,
+      "pb": 2.57,
       "financial_line_items_manually_verified_fields": [
         "total_assets",
         "current_assets",
@@ -938,13 +1000,20 @@
         "roa",
         "roe",
         "average_total_assets",
-        "average_equity"
+        "average_equity",
+        "price",
+        "pb",
+        "bvps",
+        "market_cap"
       ],
       "financial_line_items_rejected_fields": [
         "foreign_exchange_effect",
         "foreign_exchange_effect_ytd",
         "broker_customer_deposits"
-      ]
+      ],
+      "price": 38550,
+      "bvps": 14991.936340879509,
+      "market_cap": 80026515.3087
     },
     {
       "symbol": "SSI",
@@ -1014,7 +1083,23 @@
         "client_cash_off_balance_sheet": true,
         "legacy_values_quarantined": true,
         "audited_fy_source": "https://www.ssi.com.vn/upload/files/IR/20260327_SSI_Bao_cao_tai_chinh_hop_nhat_nam_2025_da_kiem_toan.pdf",
-        "quarter_cashflow_basis": "Original FY B03 minus original 9M B03; annual B03 selected totals/components also match audited FY."
+        "quarter_cashflow_basis": "Original FY B03 minus original 9M B03; annual B03 selected totals/components also match audited FY.",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-12-31",
+          "price_unadjusted_vnd": 30250,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASSI~date%3A2025-12-31&size=10",
+          "ordinary_shares_outstanding": 2075914794,
+          "parent_equity_million_vnd": 31936133.616052,
+          "nci_million_vnd": 130184.84471,
+          "group_equity_million_vnd": 32066318.460762,
+          "audit": "reports/source-audits/SSI-2025Q1-2026Q3-pb-raw-prices.json",
+          "share_source_ledger": "reports/source-audits/SSI-2025Q4-original-EY-FY-exact-vnd.json",
+          "share_visual_verified": false,
+          "volume_crosscheck_status": "matched",
+          "method": "Period-end unadjusted close times issuer ordinary outstanding divided by consolidated equity less NCI."
+        }
       },
       "total_assets": 94049979.396183,
       "current_assets": 89322786.682359,
@@ -1135,7 +1220,7 @@
       "roe": 10.36,
       "average_total_assets": 97380913.2774575,
       "average_equity": 31660892.1468395,
-      "pb": null,
+      "pb": 1.97,
       "financial_line_items_manually_verified_fields": [
         "total_assets",
         "current_assets",
@@ -1255,13 +1340,20 @@
         "roa",
         "roe",
         "average_total_assets",
-        "average_equity"
+        "average_equity",
+        "price",
+        "pb",
+        "bvps",
+        "market_cap"
       ],
       "financial_line_items_rejected_fields": [
         "foreign_exchange_effect",
         "foreign_exchange_effect_ytd",
         "broker_customer_deposits"
-      ]
+      ],
+      "price": 30250,
+      "bvps": 15384.125450792466,
+      "market_cap": 62796422.5185
     },
     {
       "symbol": "SSI",
@@ -1559,7 +1651,23 @@
         "detail_mapping_pending": true,
         "reviewed_h1_source": "https://cdn.24hmoney.vn/upload/file/2026-3/2026-08-20/no-name-1787166361.pdf",
         "quarter_cashflow_basis": "Original H1 B03 matches EY H1 for selected fields, minus original Q1 B03",
-        "client_cash_off_balance_sheet": true
+        "client_cash_off_balance_sheet": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-06-30",
+          "price_unadjusted_vnd": 26750,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASSI~date%3A2026-06-30&size=10",
+          "ordinary_shares_outstanding": 2501097752,
+          "parent_equity_million_vnd": 40593330.123216,
+          "nci_million_vnd": 130628.588298,
+          "group_equity_million_vnd": 40723958.711514,
+          "audit": "reports/source-audits/SSI-2025Q1-2026Q3-pb-raw-prices.json",
+          "share_source_ledger": "reports/source-audits/SSI-2026Q1-recovery-checkpoint.json",
+          "share_visual_verified": false,
+          "volume_crosscheck_status": "matched",
+          "method": "Period-end unadjusted close times issuer ordinary outstanding divided by consolidated equity less NCI."
+        }
       },
       "total_assets": 96460587.873471,
       "current_assets": 91591874.29017,
@@ -1661,7 +1769,7 @@
       "roa": 5.2,
       "roe": 12.26,
       "shares_outstanding": 2501097752,
-      "pb": null,
+      "pb": 1.65,
       "financial_line_items_rejected_fields": [
         "foreign_exchange_effect",
         "foreign_exchange_effect_ytd",
@@ -1767,8 +1875,15 @@
         "average_equity",
         "roa",
         "roe",
-        "shares_outstanding"
-      ]
+        "shares_outstanding",
+        "price",
+        "pb",
+        "bvps",
+        "market_cap"
+      ],
+      "price": 26750,
+      "bvps": 16230.205353131676,
+      "market_cap": 66904364.866
     },
     {
       "symbol": "SSI",
@@ -1879,7 +1994,23 @@
           "dividends_paid": -229259000
         },
         "quarter_cashflow_basis": "9M signed original minus EY reviewed H1, same annual opening cash",
-        "client_cash_off_balance_sheet": true
+        "client_cash_off_balance_sheet": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 20100,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASSI~date%3A2026-09-30&size=10",
+          "ordinary_shares_outstanding": 3001302333,
+          "parent_equity_million_vnd": 39121793.779416,
+          "nci_million_vnd": 230696.002989,
+          "group_equity_million_vnd": 39352489.782405,
+          "audit": "reports/source-audits/SSI-2025Q1-2026Q3-pb-raw-prices.json",
+          "share_source_ledger": "reports/source-audits/SSI-2026Q3-consolidated-visual-vnd-pending-H1.json",
+          "share_visual_verified": true,
+          "volume_crosscheck_status": "matched",
+          "method": "Period-end unadjusted close times issuer ordinary outstanding divided by consolidated equity less NCI."
+        }
       },
       "total_assets": 93827114.618661,
       "current_assets": 88646396.007449,
@@ -1991,7 +2122,7 @@
       "roe": 11.24,
       "average_total_assets": 95143851.246066,
       "average_equity": 40038224.2469595,
-      "pb": null,
+      "pb": 1.54,
       "financial_line_items_extracted_fields": [
         "total_assets",
         "current_assets",
@@ -2214,9 +2345,20 @@
         "roa",
         "roe",
         "average_total_assets",
-        "average_equity"
+        "average_equity",
+        "price",
+        "pb",
+        "bvps",
+        "market_cap",
+        "parent_equity",
+        "non_controlling_interest_equity"
       ],
-      "financial_line_items_rejected_fields": []
+      "financial_line_items_rejected_fields": [],
+      "price": 20100,
+      "bvps": 13034.939315930622,
+      "market_cap": 60326176.8933,
+      "parent_equity": 39121793.779416,
+      "non_controlling_interest_equity": 230696.002989
     }
   ],
   "sync_status": "records_found",
