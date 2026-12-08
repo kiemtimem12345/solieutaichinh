@@ -1,0 +1,234 @@
+{
+  "ticker": "VND",
+  "status": "historical_evidence_recovery_queued",
+  "base_commit": "24ec97760a64adafce4c51177a20a2767d05f5fc",
+  "previous_HCM": {
+    "validation": 48080072205,
+    "production": 48080072182,
+    "status": "success",
+    "CFO_Q3_2026": "manual_review_pending_new_comparable_source"
+  },
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "scope_report_type": "BCTC riêng lẻ VNDIRECT 2025-Q1, cột lợi nhuận phát sinh riêng trong quý",
+      "equity_existing_million_vnd": 20097599,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VND_Baocaotaichinh_Q1_2025.pdf",
+      "pb": null,
+      "existing_status": "verified_ocr_reconciled",
+      "missing": [
+        "investing_cash_flow",
+        "financing_cash_flow",
+        "pb"
+      ],
+      "legacy_cash": {
+        "operating_cash_flow_ytd": -5202620,
+        "cash_ending": 977372,
+        "cashflow_period_basis": "quarterly_reported",
+        "operating_cash_flow": 478115,
+        "operating_cash_flow_calculation": "reported as standalone quarter"
+      }
+    },
+    {
+      "period": "2025-Q2",
+      "scope_report_type": "BCTC riêng lẻ VNDIRECT 2025-Q2, cột lợi nhuận phát sinh riêng trong quý",
+      "equity_existing_million_vnd": 19631863,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/VND_Baocaotaichinh_Q2_2025_1.zip",
+      "pb": null,
+      "existing_status": "verified_ocr_reconciled_with_report_text_crosschecks",
+      "missing": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "pb"
+      ],
+      "legacy_cash": {
+        "financing_cash_flow_ytd": 3302975,
+        "cash_beginning": 881176,
+        "cashflow_period_basis": "quarterly_reported",
+        "financing_cash_flow": 3302975,
+        "financing_cash_flow_calculation": "reported as standalone quarter"
+      }
+    },
+    {
+      "period": "2025-Q3",
+      "scope_report_type": "BCTC riêng lẻ VNDIRECT 2025-Q3, cột lợi nhuận phát sinh riêng trong quý",
+      "equity_existing_million_vnd": 20560912,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/VND_Baocaotaichinh_Q3_2025.zip",
+      "pb": null,
+      "existing_status": "verified_ocr_reconciled",
+      "missing": [
+        "financing_cash_flow",
+        "pb"
+      ],
+      "legacy_cash": {
+        "operating_cash_flow_ytd": 2131522,
+        "cashflow_period_basis": "quarterly_reported",
+        "operating_cash_flow": 2131522,
+        "operating_cash_flow_calculation": "reported as standalone quarter",
+        "cash_beginning": 5412854,
+        "cash_ending": 601963,
+        "investing_cash_flow_ytd": 69134,
+        "investing_cash_flow": 69134,
+        "investing_cash_flow_calculation": "reported as standalone quarter"
+      }
+    },
+    {
+      "period": "2025-Q4",
+      "scope_report_type": "BCTC riêng lẻ VNDIRECT 2025-Q4, cột lợi nhuận phát sinh riêng trong quý",
+      "equity_existing_million_vnd": 20902908,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/VND_Baocaotaichinh_Q4_2025.zip",
+      "pb": null,
+      "existing_status": "verified_ocr_reconciled",
+      "missing": [
+        "investing_cash_flow",
+        "financing_cash_flow",
+        "pb"
+      ],
+      "legacy_cash": {
+        "operating_cash_flow_ytd": 2508129,
+        "cashflow_period_basis": "year_to_date",
+        "operating_cash_flow": 2508129,
+        "operating_cash_flow_calculation": "reported as standalone quarter",
+        "cash_beginning": 601963,
+        "cash_ending": 1622127,
+        "cash_beginning_calculation": "previous quarter closing cash",
+        "cash_beginning_reported_ytd": 601963
+      }
+    },
+    {
+      "period": "2026-Q1",
+      "scope_report_type": "BCTC riêng lẻ VNDIRECT 2026-Q1, cột lợi nhuận phát sinh riêng trong quý",
+      "equity_existing_million_vnd": 21448244,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/VND_Baocaotaichinh_Q1_2026.zip",
+      "pb": null,
+      "existing_status": "ocr_reconciled_pending_visual_review",
+      "missing": [
+        "investing_cash_flow",
+        "pb"
+      ],
+      "legacy_cash": {
+        "financing_cash_flow_ytd": -4273866,
+        "cashflow_period_basis": "year_to_date",
+        "financing_cash_flow": -4273866,
+        "financing_cash_flow_calculation": "Q1 equals YTD Q1",
+        "cash_beginning": 7446273,
+        "operating_cash_flow_ytd": 4085586,
+        "operating_cash_flow": 4085586,
+        "operating_cash_flow_calculation": "Q1 equals YTD Q1",
+        "cash_beginning_reported_ytd": 7446273
+      }
+    },
+    {
+      "period": "2026-Q2",
+      "scope_report_type": "BCTC riêng lẻ VNDIRECT 2026-Q2, cột lợi nhuận phát sinh riêng trong quý",
+      "equity_existing_million_vnd": 21432125,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/VND_Baocaotaichinh_Q2_2026.zip",
+      "pb": null,
+      "existing_status": "ocr_reconciled_pending_visual_review",
+      "missing": [
+        "investing_cash_flow",
+        "financing_cash_flow",
+        "pb"
+      ],
+      "legacy_cash": {
+        "operating_cash_flow_ytd": 3302559,
+        "cashflow_period_basis": "year_to_date",
+        "cash_beginning": 7446273,
+        "cash_ending": 4950504,
+        "operating_cash_flow": -783027,
+        "operating_cash_flow_calculation": "current YTD minus previous quarter YTD",
+        "cash_beginning_reported_ytd": 7446273
+      }
+    },
+    {
+      "period": "2026-Q3",
+      "scope_report_type": "BCTC riêng VND Q3/2026 — B01a/B02a/B03b-CTCK",
+      "equity_existing_million_vnd": 21761582.798518,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/VND_Baocaotaichinh_Q3_2026.zip?ver=aba7938b",
+      "pb": null,
+      "existing_status": "issuer_signed_original_and_reviewed_h1_verified",
+      "missing": [
+        "pb"
+      ],
+      "legacy_cash": {
+        "cashflow_period_basis": "quarter",
+        "operating_cash_flow_ytd": 7058437.311621,
+        "investing_cash_flow_ytd": -30232.163138,
+        "financing_cash_flow_ytd": -7455683.394937,
+        "net_cash_change_ytd": -427478.246454,
+        "cash_beginning_reported_ytd": 1622127.447102,
+        "cash_ending_ytd": 1194649.200648,
+        "operating_cash_flow": 3756508.365596,
+        "investing_cash_flow": -10556.1375,
+        "financing_cash_flow": -3877021.808453,
+        "net_cash_change": -131069.580357,
+        "cash_beginning": 1325718.781005,
+        "cash_ending": 1194649.200648
+      }
+    }
+  ],
+  "reviewed_h1_reuse": {
+    "audit": "reports/source-audits/VND-2026Q3-structured-vnd-pending-visual.json",
+    "pdf_sha256": "3adc6a98a543d809154029c81d5c66cd26a19aac2be78dcadfcbfb192a642569",
+    "source": "https://www.vndirect.com.vn/cmsupload/beta/20260814-VND-Bao-cao-tai-chinh-soat-xet-ban-nien-2026.HSX-2.pdf",
+    "exact_vnd": {
+      "total_assets": 49866116931034,
+      "total_liabilities": 28433992252836,
+      "equity": 21432124678198,
+      "revenue": 3676178879412,
+      "broker_total_operating_expenses": 1013037721270,
+      "financial_income": 4066385750,
+      "financial_expense": 700994338935,
+      "admin_expense": 179365478334,
+      "operating_profit": 1786847726623,
+      "other_profit": 25405904,
+      "pretax_profit": 1786873132527,
+      "income_tax": 358985781872,
+      "net_profit": 1427887350655,
+      "operating_cash_flow": 3301928946025,
+      "investing_cash_flow": -19676025638,
+      "financing_cash_flow": -3578661586484,
+      "net_cash_change": -296408666097,
+      "cash_beginning_reported_ytd": 1622127447102,
+      "cash_ending": 1325718781005,
+      "capital_expenditure": -20306526560,
+      "asset_disposal_proceeds": 0,
+      "investment_disbursements": 0,
+      "investment_recoveries": 0,
+      "dividends_received": 630500922,
+      "new_borrowings": 11954584801743,
+      "borrowing_repayments": -14772096434227,
+      "dividends_paid": -761149954000
+    },
+    "checks": {
+      "cash_sections": 0,
+      "cash": 0,
+      "cfi": 0,
+      "cff": 0,
+      "balance": 0
+    },
+    "legacy_differences_vnd": {
+      "cfo_ytd": 630053975,
+      "cash_opening": 5824145552898,
+      "cash_ending": 3624785218995
+    },
+    "status": "verified_reviewed_H1_basis_reuse_no_redownload",
+    "policy": "Use exact reviewed H1 B03; standalone Q2 requires matched original Q1 basis; no inferred missing components. Preserve Q3 existing source and numbers."
+  },
+  "recovery": {
+    "six_old_extraction_sidecars_github_404": true,
+    "target_periods": [
+      "2025-Q1",
+      "2025-Q2",
+      "2025-Q3",
+      "2025-Q4",
+      "2026-Q1",
+      "2026-Q2"
+    ],
+    "excluded_periods": [
+      "2026-Q3"
+    ],
+    "price_gate": "exact date/code/raw close match across VNDIRECT/CafeF; volume exception independent"
+  },
+  "next": "Check recovery artifacts, cache matched prices, inspect B01/B03 original pages and ownership notes, first complete Q1/Q2 2026 on compatible basis; then historical 2025."
+}
