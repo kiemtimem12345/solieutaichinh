@@ -36,7 +36,7 @@ assert D(r["market_cap"])*1000000==cap
 assert r["pb"]==(D(cap)/q["parent_equity"]).quantize(D(".01"),rounding=ROUND_HALF_UP)
 assert abs(r["bvps"]-D(q["parent_equity"])/r["shares_outstanding"])<D(".000001")
 assert r["source_validation"]["share_visual_verified"] is False
-assert r["source_validation"]["detail_mapping_pending"] is True
+assert r["source_validation"]["detail_mapping_pending"] is False
 old=next(x for x in rows if x["period"]=="2025-Q1")
 assert old["broker_afs_loss"]==D("4741.29139") and old["broker_provision_expense"]==0
 assert all(v==0 for v in a["q2_reviewed_bridge_candidate"]["checks"].values())
@@ -73,3 +73,16 @@ for item, record, price in zip(valuation,rows,prices):
     assert record["pb"]==item["pb"]==(D(cap)/parent).quantize(D(".01"),rounding=ROUND_HALF_UP)
     assert abs(record["bvps"]-D(parent)/record["shares_outstanding"])<D(".000001")
 print("PASS SSI Q2 2026 original/EY bridge and all seven historical P/B")
+
+detail=a["q1_detail_visual"]
+assert len(detail["checks"])==7 and all(v==0 for v in detail["checks"].values())
+for k,v in detail["exact_vnd"].items():
+    assert D(r[k])*1000000==v,k
+for k,v in detail["q2_investing_derived_vnd"].items():
+    assert D(r2[k])*1000000==v,k
+    assert D(r[k])*1000000+v==q2["original_h1_cash_exact_vnd"][k],k
+    assert r[k]==r[k+"_ytd"],k
+assert sum(r[k] for k in ("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","dividends_received"))==r["investing_cash_flow"]
+assert sum(r2[k] for k in ("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","dividends_received"))==r2["investing_cash_flow"]
+assert r["broker_afs_loss"]==0 and r["broker_provision_expense"]==D("-41430.209228")
+print("PASS SSI Q1 detailed source and Q2 investing components")
