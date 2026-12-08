@@ -1469,6 +1469,22 @@
         "source_pdf_bytes": {
           "q3": 8501709,
           "h1": 8365053
+        },
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 21750,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ANLG~date%3A2026-09-30&size=10",
+          "ordinary_shares_outstanding": 485097383,
+          "total_equity_million_vnd": 15495081.825291,
+          "nci_million_vnd": 2794218.903749,
+          "parent_equity_million_vnd": 12700862.921542,
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/NLG_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=49",
+          "share_visual_verified": true,
+          "source_audit_ledger": "reports/source-audits/NLG-2026Q3-visual-vnd-reviewed-H1.json",
+          "audit": "reports/source-audits/NLG-2025Q1-2026Q3-recovery-checkpoint.json",
+          "volume_crosscheck_status": "matched"
         }
       },
       "total_assets": 26472353.732121,
@@ -1585,7 +1601,7 @@
       "roe": 0.14,
       "average_total_assets": 25973950.8756405,
       "average_equity": 15019686.457306,
-      "pb": null,
+      "pb": 0.83,
       "new_borrowings": null,
       "borrowing_repayments": null,
       "financial_line_items_extracted_fields": [
@@ -1824,7 +1840,12 @@
         "new_borrowings",
         "borrowing_repayments"
       ],
-      "financial_line_items_note": "B03 Q3 tổng luồng tiền khớp tuyệt đối, riêng thu vay 9T-H1 âm 22.595.489.762 VND, không công bố thu/trả vay gộp quý riêng. Giữ 9T nguyên gốc và số vay thuần giữa hai kỳ, chưa kết luận nguyên nhân. Thu nhập và chi phí khác lệch cùng 1.523.366.756 VND giữa phiên bản, giữ cột quý gốc."
+      "financial_line_items_note": "B03 Q3 tổng luồng tiền khớp tuyệt đối, riêng thu vay 9T-H1 âm 22.595.489.762 VND, không công bố thu/trả vay gộp quý riêng. Giữ 9T nguyên gốc và số vay thuần giữa hai kỳ, chưa kết luận nguyên nhân. Thu nhập và chi phí khác lệch cùng 1.523.366.756 VND giữa phiên bản, giữ cột quý gốc.",
+      "price": 21750,
+      "bvps": 26182.08913640336,
+      "market_cap": 10550868.08025,
+      "parent_equity": 12700862.921542,
+      "shares_outstanding": 485097383
     }
   ],
   "note": "NLG: 10 kỳ BCTC hợp nhất từ Q1/2024 đến Q2/2026, chỉ lấy tài liệu từ VietstockFinance. LNST hợp nhất được dùng cho ROA và lưu riêng với LNST thuộc cổ đông công ty mẹ. Các số quý được đối chiếu với lũy kế trong cùng báo cáo khi có; trạng thái xác minh là OCR/văn bản trích xuất, không phải kiểm tra bằng mắt toàn bộ 10 PDF.",
