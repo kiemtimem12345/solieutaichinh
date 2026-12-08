@@ -20,7 +20,7 @@
       "source_index_url": "https://finance.vietstock.vn/HCM/tai-tai-lieu.htm?doctype=1",
       "source_archive_file": "reports/raw/HCM/vietstock-hcm-2024-2026-20261019/56f37be192a52077.pdf",
       "published_at": "2025-04-18",
-      "report_type": "BCTC định kỳ HCM 2025-Q1 (mẫu báo cáo công ty chứng khoán; Vietstock không ghi nhãn hợp nhất)",
+      "report_type": "BCTC riêng HCM 2025-Q1 — báo cáo của công ty chứng khoán",
       "source_pages": "Bảng cân đối: PDF trang 3–4; KQHĐ (lãi/lỗ trước thuế và sau thuế): PDF trang 8–9; đối chiếu LNTT lũy kế tại PDF trang 10 nếu cần.",
       "quarter_profit_basis": "Lấy cột phát sinh riêng của quý trên báo cáo; không lấy cột lũy kế từ đầu năm.",
       "roa_formula": "Lợi nhuận sau thuế quý / bình quân tổng tài sản đầu và cuối quý × 4 × 100",
@@ -123,7 +123,13 @@
           "share_visual_verified": true,
           "volume_crosscheck_status": "matched",
           "method": "Exact source B01 equity for valuation; preserve previously rounded B01 fields within approved 0.1% tolerance."
-        }
+        },
+        "prior_report_type": "BCTC định kỳ HCM 2025-Q1 (mẫu báo cáo công ty chứng khoán; Vietstock không ghi nhãn hợp nhất)",
+        "source_scope": "issuer_standalone",
+        "source_scope_verified": true,
+        "scope_validation_required": false,
+        "scope_evidence_audit": "reports/source-audits/HCM-2025Q1-2026Q3-pb-checkpoint.json",
+        "scope_review_method": "issuer B01 and two prospectus text disclosures, AGM proposal crosscheck; no new visual claim"
       },
       "current_assets": 30298490,
       "cash_and_equivalents": 1591074,
@@ -247,7 +253,7 @@
       "source_index_url": "https://finance.vietstock.vn/HCM/tai-tai-lieu.htm?doctype=1",
       "source_archive_file": "reports/raw/HCM/vietstock-hcm-2024-2026-20261019/bf7d67884be0022a.pdf",
       "published_at": "2025-07-18",
-      "report_type": "BCTC định kỳ HCM 2025-Q2 (mẫu báo cáo công ty chứng khoán; Vietstock không ghi nhãn hợp nhất)",
+      "report_type": "BCTC riêng HCM 2025-Q2 — báo cáo của công ty chứng khoán",
       "source_pages": "Bảng cân đối: PDF trang 3–4; KQHĐ (lãi/lỗ trước thuế và sau thuế): PDF trang 8–9; đối chiếu LNTT lũy kế tại PDF trang 10 nếu cần.",
       "quarter_profit_basis": "Lấy cột phát sinh riêng của quý trên báo cáo; không lấy cột lũy kế từ đầu năm.",
       "roa_formula": "Lợi nhuận sau thuế quý / bình quân tổng tài sản đầu và cuối quý × 4 × 100",
@@ -372,7 +378,13 @@
           "share_visual_verified": false,
           "volume_crosscheck_status": "matched",
           "method": "Exact source B01 equity for valuation; preserve previously rounded B01 fields within approved 0.1% tolerance."
-        }
+        },
+        "prior_report_type": "BCTC định kỳ HCM 2025-Q2 (mẫu báo cáo công ty chứng khoán; Vietstock không ghi nhãn hợp nhất)",
+        "source_scope": "issuer_standalone",
+        "source_scope_verified": true,
+        "scope_validation_required": false,
+        "scope_evidence_audit": "reports/source-audits/HCM-2025Q1-2026Q3-pb-checkpoint.json",
+        "scope_review_method": "issuer B01 and two prospectus text disclosures, AGM proposal crosscheck; no new visual claim"
       },
       "current_assets": 34776640,
       "cash_and_equivalents": 1309541,
@@ -518,7 +530,7 @@
       "source_index_url": "https://finance.vietstock.vn/HCM/tai-tai-lieu.htm?doctype=1",
       "source_archive_file": "reports/raw/HCM/vietstock-hcm-2024-2026-20261019/7391f720f289cfa8.pdf",
       "published_at": "2025-10-20",
-      "report_type": "BCTC định kỳ HCM 2025-Q3 (mẫu báo cáo công ty chứng khoán; Vietstock không ghi nhãn hợp nhất)",
+      "report_type": "BCTC riêng HCM 2025-Q3 — báo cáo của công ty chứng khoán",
       "source_pages": "Bảng cân đối: PDF trang 3–4; KQHĐ (lãi/lỗ trước thuế và sau thuế): PDF trang 8–9; đối chiếu LNTT lũy kế tại PDF trang 10 nếu cần.",
       "quarter_profit_basis": "Lấy cột phát sinh riêng của quý trên báo cáo; không lấy cột lũy kế từ đầu năm.",
       "roa_formula": "Lợi nhuận sau thuế quý / bình quân tổng tài sản đầu và cuối quý × 4 × 100",
@@ -642,7 +654,13 @@
           "share_visual_verified": false,
           "volume_crosscheck_status": "matched",
           "method": "Issuer B09 notes 3.13/3.14 explicitly confirm increase incomplete on 30 September; audited FY chronology corroborates"
-        }
+        },
+        "prior_report_type": "BCTC định kỳ HCM 2025-Q3 (mẫu báo cáo công ty chứng khoán; Vietstock không ghi nhãn hợp nhất)",
+        "source_scope": "issuer_standalone",
+        "source_scope_verified": true,
+        "scope_validation_required": false,
+        "scope_evidence_audit": "reports/source-audits/HCM-2025Q1-2026Q3-pb-checkpoint.json",
+        "scope_review_method": "issuer B01 and two prospectus text disclosures, AGM proposal crosscheck; no new visual claim"
       },
       "current_assets": 44591029,
       "cash_and_equivalents": 6709100,
@@ -788,7 +806,7 @@
       "source_index_url": "https://finance.vietstock.vn/HCM/tai-tai-lieu.htm?doctype=1",
       "source_archive_file": "reports/raw/HCM/vietstock-hcm-2024-2026-20261019/8604922c974baa07.pdf",
       "published_at": "2026-01-20",
-      "report_type": "BCTC định kỳ HCM 2025-Q4 (mẫu báo cáo công ty chứng khoán; Vietstock không ghi nhãn hợp nhất)",
+      "report_type": "BCTC riêng HCM 2025-Q4 — báo cáo của công ty chứng khoán",
       "source_pages": "Bảng cân đối: PDF trang 3–4; KQHĐ (lãi/lỗ trước thuế và sau thuế): PDF trang 8–9; đối chiếu LNTT lũy kế tại PDF trang 10 nếu cần.",
       "quarter_profit_basis": "Lấy cột phát sinh riêng của quý trên báo cáo; không lấy cột lũy kế từ đầu năm.",
       "roa_formula": "Lợi nhuận sau thuế quý / bình quân tổng tài sản đầu và cuối quý × 4 × 100",
@@ -918,7 +936,13 @@
           "share_visual_verified": false,
           "volume_crosscheck_status": "matched",
           "method": "Exact source B01 equity for valuation; preserve previously rounded B01 fields within approved 0.1% tolerance."
-        }
+        },
+        "prior_report_type": "BCTC định kỳ HCM 2025-Q4 (mẫu báo cáo công ty chứng khoán; Vietstock không ghi nhãn hợp nhất)",
+        "source_scope": "issuer_standalone",
+        "source_scope_verified": true,
+        "scope_validation_required": false,
+        "scope_evidence_audit": "reports/source-audits/HCM-2025Q1-2026Q3-pb-checkpoint.json",
+        "scope_review_method": "issuer B01 and two prospectus text disclosures, AGM proposal crosscheck; no new visual claim"
       },
       "current_assets": 46331258,
       "cash_and_equivalents": 3701563,
@@ -1064,7 +1088,7 @@
       "source_index_url": "https://finance.vietstock.vn/HCM/tai-tai-lieu.htm?doctype=1",
       "source_archive_file": "reports/raw/HCM/vietstock-hcm-2024-2026-20261019/f90a4832329d9e4d.zip",
       "published_at": "2026-04-20",
-      "report_type": "BCTC định kỳ HCM 2026-Q1 (mẫu báo cáo công ty chứng khoán; Vietstock không ghi nhãn hợp nhất)",
+      "report_type": "BCTC riêng HCM 2026-Q1 — báo cáo của công ty chứng khoán",
       "source_pages": "Bảng cân đối: PDF trang 3–4; KQHĐ (lãi/lỗ trước thuế và sau thuế): PDF trang 8–9; đối chiếu LNTT lũy kế tại PDF trang 10 nếu cần.",
       "quarter_profit_basis": "Lấy cột phát sinh riêng của quý trên báo cáo; không lấy cột lũy kế từ đầu năm.",
       "roa_formula": "Lợi nhuận sau thuế quý / bình quân tổng tài sản đầu và cuối quý × 4 × 100",
@@ -1175,7 +1199,13 @@
           "share_visual_verified": false,
           "volume_crosscheck_status": "matched",
           "method": "Exact source B01 equity for valuation; preserve previously rounded B01 fields within approved 0.1% tolerance."
-        }
+        },
+        "prior_report_type": "BCTC định kỳ HCM 2026-Q1 (mẫu báo cáo công ty chứng khoán; Vietstock không ghi nhãn hợp nhất)",
+        "source_scope": "issuer_standalone",
+        "source_scope_verified": true,
+        "scope_validation_required": false,
+        "scope_evidence_audit": "reports/source-audits/HCM-2025Q1-2026Q3-pb-checkpoint.json",
+        "scope_review_method": "issuer B01 and two prospectus text disclosures, AGM proposal crosscheck; no new visual claim"
       },
       "current_assets": 40295278,
       "cash_and_equivalents": 1208989,
@@ -1312,7 +1342,7 @@
       "source_index_url": "https://finance.vietstock.vn/HCM/tai-tai-lieu.htm?doctype=1",
       "source_archive_file": "reports/raw/HCM/vietstock-hcm-2024-2026-20261019/6948ea8ee558ef92.pdf",
       "published_at": "2026-07-20",
-      "report_type": "BCTC định kỳ HCM 2026-Q2 (mẫu báo cáo công ty chứng khoán; Vietstock không ghi nhãn hợp nhất)",
+      "report_type": "BCTC riêng HCM 2026-Q2 — báo cáo của công ty chứng khoán",
       "source_pages": "Bảng cân đối: PDF trang 3–4; KQHĐ (lãi/lỗ trước thuế và sau thuế): PDF trang 8–9; đối chiếu LNTT lũy kế tại PDF trang 10 nếu cần.",
       "quarter_profit_basis": "Lấy cột phát sinh riêng của quý trên báo cáo; không lấy cột lũy kế từ đầu năm.",
       "roa_formula": "Lợi nhuận sau thuế quý / bình quân tổng tài sản đầu và cuối quý × 4 × 100",
@@ -1437,7 +1467,13 @@
           "share_visual_verified": true,
           "volume_crosscheck_status": "matched",
           "method": "Exact source B01 equity for valuation; preserve previously rounded B01 fields within approved 0.1% tolerance."
-        }
+        },
+        "prior_report_type": "BCTC định kỳ HCM 2026-Q2 (mẫu báo cáo công ty chứng khoán; Vietstock không ghi nhãn hợp nhất)",
+        "source_scope": "issuer_standalone",
+        "source_scope_verified": true,
+        "scope_validation_required": false,
+        "scope_evidence_audit": "reports/source-audits/HCM-2025Q1-2026Q3-pb-checkpoint.json",
+        "scope_review_method": "issuer B01 and two prospectus text disclosures, AGM proposal crosscheck; no new visual claim"
       },
       "current_assets": 41094101,
       "cash_and_equivalents": 2202389,
