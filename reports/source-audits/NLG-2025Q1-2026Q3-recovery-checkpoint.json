@@ -1,0 +1,221 @@
+{
+  "ticker": "NLG",
+  "status": "historical_recovery_prepared",
+  "base_commit": "176b618cfd11373f51c518bddb7103128aaaad92",
+  "prior_BSR": {
+    "status": "complete_core_with_queued_exceptions",
+    "main_ci": 48190756393,
+    "production": 48190756429
+  },
+  "policy": "docs/financial-normalization-sop.md",
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/NLG_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "source_sha256": "75a9899c4d9c5d701b5f9787b1a31747b0fdf14cb509978a7f497f997271be98",
+      "scope": "BCTC hợp nhất Quý I/2025",
+      "missing": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow",
+        "pb",
+        "noncontrolling_equity",
+        "share_capital"
+      ],
+      "cash_status": "pending_original_vintage_comparison",
+      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "prior_core": {
+        "total_assets": 28762948,
+        "total_liabilities": 14243568,
+        "equity": 14519380,
+        "revenue": 1291160,
+        "net_profit": 109855,
+        "roa": 1.49,
+        "roe": 3.02,
+        "operating_cash_flow": null,
+        "investing_cash_flow": null,
+        "financing_cash_flow": null,
+        "cash_ending": null
+      }
+    },
+    {
+      "period": "2025-Q2",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/NLG_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+      "source_sha256": "09bb4436f02d2097954f37bfa2930b7567e1db6b993eca008d4ba99ab2a9da88",
+      "scope": "BCTC hợp nhất Quý II/2025",
+      "missing": [
+        "revenue",
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow",
+        "pb",
+        "noncontrolling_equity",
+        "share_capital"
+      ],
+      "cash_status": "pending_original_vintage_comparison",
+      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "prior_core": {
+        "total_assets": 28214084,
+        "total_liabilities": 13995267,
+        "equity": 14218817,
+        "revenue": null,
+        "net_profit": 97538,
+        "roa": 1.37,
+        "roe": 2.72,
+        "operating_cash_flow": null,
+        "investing_cash_flow": null,
+        "financing_cash_flow": null,
+        "cash_ending": null
+      }
+    },
+    {
+      "period": "2025-Q3",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/NLG_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
+      "source_sha256": "0e237922dc4e8bc18620c7cc94572ac5050fcbbd7849a220457793bcf4defb88",
+      "scope": "BCTC hợp nhất Quý III/2025",
+      "missing": [
+        "operating_cash_flow",
+        "pb",
+        "noncontrolling_equity",
+        "share_capital"
+      ],
+      "cash_status": "pending_original_vintage_comparison",
+      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "prior_core": {
+        "total_assets": 28386979,
+        "total_liabilities": 14019914,
+        "equity": 14367065,
+        "revenue": 1877219,
+        "net_profit": 234048,
+        "roa": 3.31,
+        "roe": 6.55,
+        "operating_cash_flow": null,
+        "investing_cash_flow": 174815,
+        "financing_cash_flow": 45000,
+        "cash_ending": null
+      }
+    },
+    {
+      "period": "2025-Q4",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/NLG_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
+      "source_sha256": "3790a3b29f6b8af500a5fa149013bb7b1689e2cf0f55bd214304ed54c64a3512",
+      "scope": "BCTC hợp nhất Quý IV/2025; cột phát sinh Q4 trong báo cáo năm",
+      "missing": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "pb",
+        "noncontrolling_equity",
+        "share_capital"
+      ],
+      "cash_status": "pending_original_vintage_comparison",
+      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "prior_core": {
+        "total_assets": 26564514,
+        "total_liabilities": 11740270,
+        "equity": 14824244,
+        "revenue": 1704152,
+        "net_profit": 504868,
+        "roa": 7.35,
+        "roe": 13.84,
+        "operating_cash_flow": null,
+        "investing_cash_flow": null,
+        "financing_cash_flow": 1228304,
+        "cash_ending": null
+      }
+    },
+    {
+      "period": "2026-Q1",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/NLG_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+      "source_sha256": "ac806c78e728dea6690177d940ce51e58f28352f2aa224bd22c0ab9a4611497c",
+      "scope": "BCTC hợp nhất Quý I/2026",
+      "missing": [
+        "operating_cash_flow",
+        "pb",
+        "noncontrolling_equity",
+        "share_capital"
+      ],
+      "cash_status": "pending_original_vintage_comparison",
+      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "prior_core": {
+        "total_assets": 25894097,
+        "total_liabilities": 10983802,
+        "equity": 14910295,
+        "revenue": 1279401,
+        "net_profit": 109517,
+        "roa": 1.67,
+        "roe": 2.95,
+        "operating_cash_flow": null,
+        "investing_cash_flow": -546,
+        "financing_cash_flow": 806,
+        "cash_ending": 511
+      }
+    },
+    {
+      "period": "2026-Q2",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/NLG_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
+      "source_sha256": "1f72d36c748400b6c9a208cdd78b5a4854ea42d74074982e138f7342b97d2812",
+      "scope": "BCTC hợp nhất Quý II/2026",
+      "missing": [
+        "operating_cash_flow",
+        "pb",
+        "noncontrolling_equity",
+        "share_capital"
+      ],
+      "cash_status": "pending_original_vintage_comparison",
+      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "prior_core": {
+        "total_assets": 25475548,
+        "total_liabilities": 10931257,
+        "equity": 14544291,
+        "revenue": 415143,
+        "net_profit": 66265,
+        "roa": 1.03,
+        "roe": 1.8,
+        "operating_cash_flow": null,
+        "investing_cash_flow": 160428,
+        "financing_cash_flow": 63000,
+        "cash_ending": 3767719
+      }
+    },
+    {
+      "period": "2026-Q3",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/NLG_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+      "scope": "consolidated",
+      "missing": [
+        "pb"
+      ],
+      "cash_status": "verified_preserve",
+      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "prior_core": {
+        "total_assets": 26472353.732121,
+        "total_liabilities": 10977271.90683,
+        "equity": 15495081.825291,
+        "revenue": 327684.860843,
+        "net_profit": 5354.259744,
+        "roa": 0.08,
+        "roe": 0.14,
+        "operating_cash_flow": -365093.596918,
+        "investing_cash_flow": -374667.101747,
+        "financing_cash_flow": 807788.609853,
+        "cash_ending": 3835746.734012
+      }
+    }
+  ],
+  "reuse": {
+    "q3_reviewed_H1_audit": "reports/source-audits/NLG-2026Q3-visual-vnd-reviewed-H1.json",
+    "source_artifact_id": 15913158245,
+    "source_hashes": {
+      "q3_vietstock": "5c7bd5742886747575824de8a7e124a10e7cbffaaf72c8dad2be6fe99d2c1f63",
+      "h1_vietstock": "a97844569ffb3727f23d2adcb5ac121684c021a057e5ecab85db617679857274"
+    },
+    "q3_equity_vnd": 15495081825291,
+    "q3_nci_vnd": 2794218903749,
+    "q3_share_capital_vnd": 4850973830000,
+    "exception": {
+      "other_income": -1523366756,
+      "other_expense": -1523366756
+    },
+    "policy": "Preserve verified Q3 core and reviewed H1 comparator; only missing ownership note if required. No assumption of actual outstanding from share capital alone."
+  },
+  "next": "Recover six originals and seven independent unadjusted prices; verify exact B01/B02/B03 and adjacent-quarter returns; preserve existing Q3; ownership note only for Q3."
+}
