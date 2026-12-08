@@ -1,6 +1,6 @@
 {
   "ticker": "BSR",
-  "status": "four_pb_six_cash_periods_pending_ci",
+  "status": "five_pb_seven_cash_section_totals_pending_ci_and_audited_comparison",
   "base_commit": "6589c36c3adfd4582867b0401cf8284c9b6c13f3",
   "previous_TCX": {
     "ci": 48172593260,
@@ -103,8 +103,8 @@
         "financing_cash_flow",
         "pb"
       ],
-      "pb_status": "pending_raw_close_and_same_date_ordinary_shares_parent_equity",
-      "cash_status": "pending_2025_original_visual",
+      "pb_status": "source_visual_verified_pending_ci",
+      "cash_status": "first_issued_fy_minus_9m_sections_exact_cfi_components_withheld",
       "prior_values": {
         "operating_cash_flow_calculation": "current YTD minus previous quarter YTD",
         "investing_cash_flow_calculation": "current YTD minus previous quarter YTD",
@@ -115,7 +115,16 @@
         "cash_beginning": 50,
         "cash_ending": 7625816,
         "cash_beginning_reported_ytd": 28994991
-      }
+      },
+      "equity_exact_vnd": 60485413748581,
+      "nci_exact_vnd": 32108872907,
+      "parent_equity_exact_vnd": 60453304875674,
+      "shares_outstanding": 5007299686,
+      "price_vnd": 16100,
+      "market_cap_vnd": 80617524944600,
+      "bvps_vnd": 12073.03510207238,
+      "pb": 1.33,
+      "b01_b02_b03_audit": "reports/source-audits/BSR-2025Q4-original-B01-B02-B03-visual.json"
     },
     {
       "period": "2026-Q1",
@@ -258,9 +267,23 @@
       "delta_vnd": 10343802356,
       "audit": "reports/source-audits/BSR-2025Q2-original-B01-B02-B03-visual.json",
       "policy": "Withhold component but retain signed totals."
+    },
+    {
+      "period": "2025-Q4",
+      "type": "next_year_opening_cash_vintage",
+      "delta_vnd": 7110201,
+      "audit": "reports/source-audits/BSR-2025Q4-original-B01-B02-B03-visual.json",
+      "policy": "Keep both original source values, confirm audited FY 2025 before any reclassification."
+    },
+    {
+      "period": "2025-Q4",
+      "type": "printed_CFI_component_residual",
+      "delta_vnd": 126000000,
+      "audit": "reports/source-audits/BSR-2025Q4-original-B01-B02-B03-visual.json",
+      "policy": "Printed investment components exceed CFI total by 126m VND. No inferred plug; retain printed CFI and total cash reconciliation, withhold affected component group pending audited FY."
     }
   ],
-  "next": "Confirm CI; inspect Q4 original and audited FY, resolve Q1 detailed B02 using documented vintage and 2026 missing P/B. Keep original Q2 and reviewed H1 separate.",
+  "next": "Compare audited FY 2025 to first issued FY to resolve 126m CFI component and 7.110201m opening differences; verify Q1 detailed B02 vintage and two remaining 2026 P/B using cached artifacts; preserve prices.",
   "price_evidence": {
     "run": 48173207103,
     "job": 147856318055,
