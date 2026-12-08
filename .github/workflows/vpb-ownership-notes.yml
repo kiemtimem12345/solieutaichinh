@@ -1,10 +1,7 @@
 name: VPB targeted ownership notes
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'scripts/recover_vpb_ownership_notes.py'
-      - '.github/workflows/vpb-ownership-notes.yml'
+
 permissions:
   contents: read
 jobs:

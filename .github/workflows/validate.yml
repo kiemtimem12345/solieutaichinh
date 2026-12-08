@@ -157,6 +157,8 @@ jobs:
         run: python scripts/verify_bid_2025q1_signed_original.py
       - name: Verify BID 2026Q3 signed source 17 exact accounting checks, visual sign repair and 5 corruption guards
         run: python scripts/verify_bid_2026q3_public_excerpt.py
+      - name: Verify VPB seven historical P/B and stock dividend internal equity transfer
+        run: python scripts/verify_vpb_historical_pb.py
       - name: Verify TPB seven historical P/B and dividend timing
         run: python scripts/verify_tpb_historical_pb.py
       - name: Verify TCB seven historical P/B and ESOP accounting timing

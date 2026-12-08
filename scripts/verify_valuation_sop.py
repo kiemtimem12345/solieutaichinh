@@ -3,7 +3,7 @@ from decimal import Decimal as D, ROUND_HALF_UP
 from pathlib import Path
 import json
 
-EXPECTED = {"VCI": (7, 7), "VCK": (7, 4), "VIX": (7, 7), "VDS": (7, 7), "GAS": (7, 7), "PLX": (7, 7), "GEG": (7, 7), "IDC": (7, 7), "ACB": (7, 7), "BID": (7, 7), "CTG": (7, 7), "SHB": (7, 7), "STB": (7, 7), "TCB": (7, 7), "TPB": (7, 7)}
+EXPECTED = {"VCI": (7, 7), "VCK": (7, 4), "VIX": (7, 7), "VDS": (7, 7), "GAS": (7, 7), "PLX": (7, 7), "GEG": (7, 7), "IDC": (7, 7), "ACB": (7, 7), "BID": (7, 7), "CTG": (7, 7), "SHB": (7, 7), "STB": (7, 7), "TCB": (7, 7), "TPB": (7, 7), "VPB": (7, 7)}
 ROOT = Path(__file__).resolve().parents[1]
 
 def check(ticker, row):
@@ -78,4 +78,4 @@ for ticker, (period_count, pb_count) in EXPECTED.items():
     for row in historical:
         assert row.get("roa") is not None and row.get("roe") is not None
         check(ticker, row)
-print("PASS valuation SOP regression: 105 historical periods, 102 applicable P/B including three recognized-capital proxies, three prelisting blanks")
+print("PASS valuation SOP regression: 112 historical periods, 109 applicable P/B including three recognized-capital proxies, three prelisting blanks")

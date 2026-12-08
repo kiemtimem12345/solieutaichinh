@@ -1,7 +1,7 @@
 {
   "ticker": "VPB",
   "scope": "consolidated",
-  "status": "seven_equity_nci_and_raw_prices_verified_original_ownership_notes_pending",
+  "status": "seven_pb_calculated_original_stock_dividend_note_verified",
   "base_commit": "ff9c3b6949fbff7fcdaf1b958d2b3017ca8045ab",
   "previous_tpb": {
     "pr": 289,
@@ -55,7 +55,7 @@
       "total_equity_effect": 0,
       "charter_capital_million_vnd": 79339236,
       "visual_verified": false,
-      "original_pdf_pending": true,
+      "original_pdf_pending": false,
       "transcript_warning": "Prior comparative ordinary line appears as 7933923501 in mirror versus 7933923601 total; validate signed original; do not use erroneous digit or EPS weighted average.",
       "corroboration": {
         "source": "reports/source-audits/VPB-2026Q3-original-9M-reviewedH1-bank-million-vnd.json",
@@ -67,7 +67,88 @@
         "capital_q2": 103331782,
         "delta": 20660764,
         "reason": "Prior signed B02 audit confirms same capital increase; note25.1/25.2 original still required."
-      }
+      },
+      "resolved_by": "original lookup PDF note 25.2 has correct 7,933,923,601 comparative. Signed PDF hash verified, image not visually reviewed."
+    },
+    "q2_2025": {
+      "source": "https://www.vpbank.com.vn/-/media/vpbank-latest/5nha-dau-tu/bao-cao-tai-chinh/vas/nam-2025/q2/4-BCTC-rieng-le-ban-tra-cuu-v1.pdf#page=52",
+      "note": "24.2",
+      "pdf_page": 52,
+      "visual_verified": true,
+      "issued": 7933923601,
+      "outstanding": 7933923601,
+      "treasury": 0,
+      "preferred": 0,
+      "scope": "parent issuer shares only"
+    },
+    "q3_2025": {
+      "source": "https://www.vpbank.com.vn/-/media/vpbank-latest/5nha-dau-tu/bao-cao-tai-chinh/vas/nam-2025/q3/1-bctc-hop-nhat.pdf#page=63",
+      "note": "25.2",
+      "pdf_page": 63,
+      "visual_verified": true,
+      "issued": 7933923601,
+      "outstanding": 7933923601,
+      "treasury": 0,
+      "preferred": 0,
+      "scope": "consolidated"
+    },
+    "q1_2026": {
+      "source": "https://www.vpbank.com.vn/-/media/vpbank-latest/5nha-dau-tu/bao-cao-tai-chinh/vas/2026/4-bctc-rieng-le-ban-tra-cuu.pdf#page=53",
+      "note": "23.2",
+      "pdf_page": 53,
+      "visual_verified": true,
+      "issued": 7933923601,
+      "outstanding": 7933923601,
+      "prior_year_end": 7933923601,
+      "treasury": 0,
+      "preferred": 0,
+      "scope": "parent issuer shares only"
+    },
+    "q2_2026": {
+      "source": "https://static2.vietstock.vn/vietstock/2026/6/25/20260625___thong_bao_thay_doi_hmcb_cw_cbtt.pdf#page=2",
+      "date": "2026-06-25",
+      "source_type": "HOSE covered warrant limit notice",
+      "pdf_page": 2,
+      "visual_verified": true,
+      "outstanding": 7933923601,
+      "corroboration": "Q1 2026 issuer share note, September VSDC dividend event and unchanged charter capital; not direct June30 ownership note"
+    },
+    "q3_2026_original": {
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/VPB_Baocaotaichinh_Q3_2026_Hopnhat.zip",
+      "note": "25.1/25.2",
+      "pdf_pages": [
+        59,
+        60
+      ],
+      "printed_pages": [
+        57,
+        58
+      ],
+      "archive_sha256": "99a59d7b4f87ab28292eedd9797a31a83f9caab324c5a3bd0cb0544f72e5cdd5",
+      "lookup_sha256": "6e3d63a04332123a26310e24884a24244accc45c6b2f146917e67b2673e9eeff",
+      "signed_sha256": "026ad3ab3f672bd44ec3af074ce080795199f1e506720feabefb8cb1af290fda",
+      "lookup_text_verified": true,
+      "signed_images_rendered": true,
+      "signed_images_visually_reviewed": false,
+      "issued": 10000000000,
+      "outstanding": 10000000000,
+      "prior_year_end": 7933923601,
+      "treasury": 0,
+      "preferred": 0,
+      "distribution_date": "2026-09-30",
+      "distributed": 2066076399,
+      "other_capital_increase_million_vnd": 20660764,
+      "retained_earnings_decrease_million_vnd": 20660764,
+      "total_equity_effect": 0,
+      "reported_charter_capital_million_vnd": 79339236,
+      "run": 47992437372,
+      "job": 147227644296,
+      "artifact": {
+        "id": 16137468464,
+        "digest": "sha256:c05c1116599e0a7b5679cc8bb5f07f6627a121b04df0d799d5f435e42f7408a4"
+      },
+      "mirror_transcript_digit_error_resolved": true,
+      "official_result_pdf_still_unavailable": true
     }
   },
   "periods": [
@@ -146,7 +227,12 @@
         "price_vnd": 19000
       },
       "price_vnd": 19000,
-      "pb_candidate": 1.03
+      "pb_candidate": 1.03,
+      "ordinary_shares": 7933923601,
+      "shares_source": "https://www.vpbank.com.vn/-/media/vpbank-latest/5nha-dau-tu/bao-cao-tai-chinh/vas/nam-2025/q1/4-bctc-rieng-le-ban-tra-cuu.pdf#page=51",
+      "bvps": 18377.110031866563,
+      "pb": 1.03,
+      "market_cap_million_vnd": 150744548.419
     },
     {
       "period": "2025-Q2",
@@ -156,7 +242,7 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/VPB_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
       "existing_source_audit": "reports/source-audits/VPB-2025Q2-original-reviewedH1-B02a-B03a-B04a-million-vnd.json",
       "ordinary_shares_candidate": 7933923601,
-      "share_status": "annual_endpoint_bridge_direct_notes_pending",
+      "share_status": "direct_visual_verified",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2025-Q2",
@@ -223,7 +309,12 @@
         "price_vnd": 18500
       },
       "price_vnd": 18500,
-      "pb_candidate": 1
+      "pb_candidate": 1,
+      "ordinary_shares": 7933923601,
+      "shares_source": "https://www.vpbank.com.vn/-/media/vpbank-latest/5nha-dau-tu/bao-cao-tai-chinh/vas/nam-2025/q2/4-BCTC-rieng-le-ban-tra-cuu-v1.pdf#page=52",
+      "bvps": 18489.819461018025,
+      "pb": 1,
+      "market_cap_million_vnd": 146777586.6185
     },
     {
       "period": "2025-Q3",
@@ -233,7 +324,7 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/VPB_Baocaotaichinh_Q3_2025_Hopnhat.zip",
       "existing_source_audit": "reports/source-audits/VPB-2025Q3-original-9M-reviewedH1-bank-B02a-B03a-B04a-million-vnd.json",
       "ordinary_shares_candidate": 7933923601,
-      "share_status": "annual_endpoint_bridge_direct_notes_pending",
+      "share_status": "direct_visual_verified",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2025-Q3",
@@ -300,7 +391,12 @@
         "price_vnd": 31100
       },
       "price_vnd": 31100,
-      "pb_candidate": 1.6
+      "pb_candidate": 1.6,
+      "ordinary_shares": 7933923601,
+      "shares_source": "https://www.vpbank.com.vn/-/media/vpbank-latest/5nha-dau-tu/bao-cao-tai-chinh/vas/nam-2025/q3/1-bctc-hop-nhat.pdf#page=63",
+      "bvps": 19406.68536064468,
+      "pb": 1.6,
+      "market_cap_million_vnd": 246745023.9911
     },
     {
       "period": "2025-Q4",
@@ -310,7 +406,7 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/VPB_Baocaotaichinh_Q4_2025_Hopnhat.zip",
       "existing_source_audit": "reports/source-audits/VPB-2025Q4-original-vs-EY-audited-FY-million-vnd.json",
       "ordinary_shares_candidate": 7933923601,
-      "share_status": "annual_endpoint_bridge_direct_notes_pending",
+      "share_status": "issuer_year_end_comparative_visual_verified",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2025-Q4",
@@ -377,7 +473,12 @@
         "price_vnd": 28650
       },
       "price_vnd": 28650,
-      "pb_candidate": 1.35
+      "pb_candidate": 1.35,
+      "ordinary_shares": 7933923601,
+      "shares_source": "https://www.vpbank.com.vn/-/media/vpbank-latest/5nha-dau-tu/bao-cao-tai-chinh/vas/2026/4-bctc-rieng-le-ban-tra-cuu.pdf#page=53",
+      "bvps": 21162.712353171297,
+      "pb": 1.35,
+      "market_cap_million_vnd": 227306911.16865
     },
     {
       "period": "2026-Q1",
@@ -387,7 +488,7 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/VPB_Baocaotaichinh_Q1_2026_Hopnhat.zip",
       "existing_source_audit": "reports/source-audits/VPB-2026Q1-issuer-original-B02a-B03a-B04a-million-vnd.json",
       "ordinary_shares_candidate": 7933923601,
-      "share_status": "annual_endpoint_bridge_direct_notes_pending",
+      "share_status": "direct_visual_verified",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2026-Q1",
@@ -454,7 +555,12 @@
         "price_vnd": 26700
       },
       "price_vnd": 26700,
-      "pb_candidate": 1.22
+      "pb_candidate": 1.22,
+      "ordinary_shares": 7933923601,
+      "shares_source": "https://www.vpbank.com.vn/-/media/vpbank-latest/5nha-dau-tu/bao-cao-tai-chinh/vas/2026/4-bctc-rieng-le-ban-tra-cuu.pdf#page=53",
+      "bvps": 21943.961620459268,
+      "pb": 1.22,
+      "market_cap_million_vnd": 211835760.1467
     },
     {
       "period": "2026-Q2",
@@ -464,7 +570,7 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/VPB_Baocaotaichinh_Q2_2026_Hopnhat.zip",
       "existing_source_audit": "reports/source-audits/VPB-2026Q2-original-and-H1-bank-million-vnd.json",
       "ordinary_shares_candidate": 7933923601,
-      "share_status": "annual_endpoint_bridge_direct_notes_pending",
+      "share_status": "visual_HOSE_notice_and_issuer_event_bridge",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2026-Q2",
@@ -531,7 +637,12 @@
         "price_vnd": 27000
       },
       "price_vnd": 27000,
-      "pb_candidate": 1.2
+      "pb_candidate": 1.2,
+      "ordinary_shares": 7933923601,
+      "shares_source": "https://static2.vietstock.vn/vietstock/2026/6/25/20260625___thong_bao_thay_doi_hmcb_cw_cbtt.pdf#page=2",
+      "bvps": 22475.561017190088,
+      "pb": 1.2,
+      "market_cap_million_vnd": 214215937.227
     },
     {
       "period": "2026-Q3",
@@ -541,7 +652,7 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/VPB_Baocaotaichinh_Q3_2026_Hopnhat.zip",
       "existing_source_audit": "reports/source-audits/VPB-2026Q3-original-9M-reviewedH1-bank-million-vnd.json",
       "ordinary_shares_candidate": 10000000000,
-      "share_status": "distribution_text_and_vsdc_verified_original_pdf_pending",
+      "share_status": "original_lookup_note_verified_signed_hash_verified",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2026-Q3",
@@ -608,7 +719,12 @@
         "price_vnd": 23400
       },
       "price_vnd": 23400,
-      "pb_candidate": 1.25
+      "pb_candidate": 1.25,
+      "ordinary_shares": 10000000000,
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/VPB_Baocaotaichinh_Q3_2026_Hopnhat.zip",
+      "bvps": 18696.301,
+      "pb": 1.25,
+      "market_cap_million_vnd": 234000000
     }
   ],
   "price_recovery": {
@@ -622,5 +738,16 @@
       "digest": "sha256:4650e47928de97e94207326009ce48f8890cf112ec34964bd73598b9ae2c8d27"
     },
     "no_redownload_after_checkpoint": true
+  },
+  "checkpoint": {
+    "price_downloads_after_recovery": 0,
+    "prior_fields_unchanged": true,
+    "normal_pb_periods": 7,
+    "share_note_direct_pending": [
+      "2026-Q2"
+    ],
+    "signed_q3_image_review_pending": true,
+    "issuer_result_pdf_pending": true,
+    "share_gate": "issuer ownership notes and HOSE/VSDC bridge; Q3 lookup PDF exact original hash plus confirmed signed hash and VSDC; no repeated price retrieval"
   }
 }
