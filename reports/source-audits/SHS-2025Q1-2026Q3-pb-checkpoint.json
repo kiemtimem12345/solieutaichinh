@@ -1,6 +1,6 @@
 {
   "ticker": "SHS",
-  "status": "seven_raw_closes_verified_volume_exception_ownership_pending",
+  "status": "seven_share_counts_and_raw_closes_verified_pb_candidates",
   "base_commit": "832e029f9e34b525926bc79aac3a225228976539",
   "previous_SSI": {
     "production_run": 48050703795,
@@ -15,8 +15,21 @@
       "source": "https://static2.vietstock.vn/data/HNX/2025/BCTC/VN/QUY%201/SHS_Baocaotaichinh_Q1_2025.pdf",
       "source_scope": "issuer_scope_to_verify_from_note",
       "existing_verification_status": "issuer_signed_SHS_2025Q1_B01_B02_B03b_exact_vnd",
-      "shares_outstanding": null,
-      "pb": null
+      "shares_outstanding": 813156748,
+      "pb": 1.01,
+      "share_evidence": {
+        "source": "https://static2.vietstock.vn/data/HNX/2025/BCTC/VN/QUY%201/SHS_Baocaotaichinh_Q1_2025.pdf#page=7",
+        "crosscheck": "https://owa.hnx.vn/ftp/cims/2025/4_W3/000000014814406_EN_SHS_BCQuy_FinancialReport_Q1_2025_HNX.pdf#page=36",
+        "field": "off-statement code 006",
+        "visual_verified": true,
+        "method": "original PDF image",
+        "date": "2025-03-31"
+      },
+      "price_vnd": 14400,
+      "parent_equity_vnd": 11637181681673,
+      "market_cap_vnd": 11709457171200,
+      "bvps_vnd": 14311.117395625424,
+      "status": "calculated_pending_regression_and_canonical_update"
     },
     {
       "period": "2025-Q2",
@@ -24,8 +37,21 @@
       "source": "https://static2.vietstock.vn/data/HNX/2025/BCTC/VN/QUY%202/SHS_Baocaotaichinh_Q2_2025.pdf",
       "source_scope": "issuer_scope_to_verify_from_note",
       "existing_verification_status": "issuer_SHS_2025Q2_signed_original_and_reviewed_H1_text_crosschecked_exact_vnd",
-      "shares_outstanding": null,
-      "pb": null
+      "shares_outstanding": 894462220,
+      "pb": 1.03,
+      "share_evidence": {
+        "source": "https://www.shs.com.vn/Sites/QuoteVN/SiteRoot/documents/VI_SHS_BCQuy_BaoCaoTaiChinh_Q2_2025_UB.pdf#page=8",
+        "crosscheck": "https://vsdc.vn/en/ad/183051",
+        "field": "off-statement code 006",
+        "visual_verified": true,
+        "method": "original PDF image",
+        "date": "2025-06-30"
+      },
+      "price_vnd": 12900,
+      "parent_equity_vnd": 11184786228867,
+      "market_cap_vnd": 11538562638000,
+      "bvps_vnd": 12504.481440107107,
+      "status": "calculated_pending_regression_and_canonical_update"
     },
     {
       "period": "2025-Q3",
@@ -33,8 +59,21 @@
       "source": "https://s3-storage.shs.com.vn/shs-website/Sites/QuoteVN/SiteRoot/reportattach/EN_SHS_BCQuy_FinancialReport_Q3_2025_UB.pdf",
       "source_scope": "issuer_scope_to_verify_from_note",
       "existing_verification_status": "issuer_SHS_2025Q3_signed_original_and_reviewed_H1_text_crosschecked_exact_vnd",
-      "shares_outstanding": null,
-      "pb": null
+      "shares_outstanding": 894462220,
+      "pb": 1.91,
+      "share_evidence": {
+        "source": "https://s3-storage.shs.com.vn/shs-website/Sites/QuoteVN/SiteRoot/reportattach/EN_SHS_BCQuy_FinancialReport_Q3_2025_UB.pdf#page=8",
+        "crosscheck": "https://financialfilings.com/filings/shs/interim-quarterly-report/2025/66424465/",
+        "field": "off-statement code 006",
+        "visual_verified": true,
+        "method": "original PDF image",
+        "date": "2025-09-30"
+      },
+      "price_vnd": 25700,
+      "parent_equity_vnd": 12037480897563,
+      "market_cap_vnd": 22987679054000,
+      "bvps_vnd": 13457.785726895207,
+      "status": "calculated_pending_regression_and_canonical_update"
     },
     {
       "period": "2025-Q4",
@@ -42,8 +81,21 @@
       "source": "https://financialfilings.com/filings/shs/interim-quarterly-report/2026/66493483/",
       "source_scope": "issuer_scope_to_verify_from_note",
       "existing_verification_status": "issuer_SHS_2025Q4_original_text_and_audited_FY_crosschecked_exact_vnd",
-      "shares_outstanding": null,
-      "pb": null
+      "shares_outstanding": 899462220,
+      "pb": 1.47,
+      "share_evidence": {
+        "source": "https://financialfilings.com/filings/shs/interim-quarterly-report/2026/66493483/",
+        "crosscheck": "https://s3-storage.shs.com.vn/shs-website/VI_SHS_Bao_cao_thuong_nien_2025_a81ee70886.pdf#page=39",
+        "field": "off-statement code 006",
+        "visual_verified": false,
+        "method": "source report text",
+        "date": "2025-12-31"
+      },
+      "price_vnd": 20600,
+      "parent_equity_vnd": 12603859000168,
+      "market_cap_vnd": 18528921732000,
+      "bvps_vnd": 14012.660809887046,
+      "status": "calculated_pending_regression_and_canonical_update"
     },
     {
       "period": "2026-Q1",
@@ -51,8 +103,21 @@
       "source": "https://static2.vietstock.vn/vietstock/2026/4/22/3_shs_2026_4_22_e9f3f84_en_shs_financialreport_q1_2026_hnx.pdf",
       "source_scope": "issuer_scope_to_verify_from_note",
       "existing_verification_status": "issuer_SHS_2026Q1_original_and_text_crosschecked_exact_vnd",
-      "shares_outstanding": null,
-      "pb": null
+      "shares_outstanding": 899462220,
+      "pb": 1.18,
+      "share_evidence": {
+        "source": "https://static2.vietstock.vn/vietstock/2026/4/20/m88_20260420_vi_shs_bcquy_baocaotaichinh_q1_2026_ub1776692672575uvhcq2c1.pdf#page=33",
+        "crosscheck": "https://www.shs.com.vn/ve-shs/chang-duong-phat-trien",
+        "field": "off-statement note 6",
+        "visual_verified": false,
+        "method": "source report text",
+        "date": "2026-03-31"
+      },
+      "price_vnd": 16700,
+      "parent_equity_vnd": 12735923176620,
+      "market_cap_vnd": 15021019074000,
+      "bvps_vnd": 14159.486516976778,
+      "status": "calculated_pending_regression_and_canonical_update"
     },
     {
       "period": "2026-Q2",
@@ -60,8 +125,21 @@
       "source": "https://financialfilings.com/filings/shs/interim-quarterly-report/2026/64292781/",
       "source_scope": "issuer_scope_to_verify_from_note",
       "existing_verification_status": "issuer_SHS_2026Q2_original_and_text_crosschecked_exact_vnd",
-      "shares_outstanding": null,
-      "pb": null
+      "shares_outstanding": 899462220,
+      "pb": 1.33,
+      "share_evidence": {
+        "source": "https://financialfilings.com/filings/shs/interim-quarterly-report/2026/64249350/",
+        "crosscheck": "https://financialfilings.com/filings/shs/interim-quarterly-report/2026/64292781/",
+        "field": "off-statement code 006",
+        "visual_verified": false,
+        "method": "source report text",
+        "date": "2026-06-30"
+      },
+      "price_vnd": 18500,
+      "parent_equity_vnd": 12544246462810,
+      "market_cap_vnd": 16640051070000,
+      "bvps_vnd": 13946.385055294484,
+      "status": "calculated_pending_regression_and_canonical_update"
     },
     {
       "period": "2026-Q3",
@@ -69,12 +147,25 @@
       "source": "https://s3-storage.shs.com.vn/shs-website/VI_SHS_Bao_Cao_Tai_Chinh_Q3_2026_UB_94d6052636.pdf",
       "source_scope": "SHS issuer own company, reporting form CTCK; no asserted consolidated report",
       "existing_verification_status": "issuer_signed_SHS_2026Q3_B01a_B02a_B03b_AASC_reviewed_H1_exact_vnd",
-      "shares_outstanding": null,
-      "pb": null
+      "shares_outstanding": 899462220,
+      "pb": 0.93,
+      "share_evidence": {
+        "source": "https://static2.vietstock.vn/vietstock/2026/10/20/m88_20261020_vi_shs_baocaotaichinh_q3_2026_ub1792498360761kc8lbg3g.pdf#page=8",
+        "crosscheck": "https://financialfilings.com/filings/shs/interim-quarterly-report/2026/74685620/",
+        "field": "off-statement code 006",
+        "visual_verified": false,
+        "method": "source report text",
+        "date": "2026-09-30"
+      },
+      "price_vnd": 13000,
+      "parent_equity_vnd": 12521428878740,
+      "market_cap_vnd": 11693008860000,
+      "bvps_vnd": 13921.01702586241,
+      "status": "calculated_pending_regression_and_canonical_update"
     }
   ],
   "policy": "Keep verified B01/B02/B03 unchanged; recover raw close and volume exact dates from two sources, prove actual outstanding ordinary shares and scope/NCI at each date from signed issuer notes, do not infer solely from capital. No repeat download after checkpoint.",
-  "next": "Verify actual ordinary outstanding shares and standalone scope/NCI for each period. Do not redownload seven confirmed closes.",
+  "next": "Check exact equity against existing source ledgers (preserve original FY vintage), update canonical SHS P/B, add regression guard and disable repeated price download. Volume exceptions not published as verified volume.",
   "price_evidence": {
     "run": 48052352723,
     "job": 147429022830,
@@ -567,5 +658,17 @@
     "price_match_count": 7,
     "volume_match_count": 1,
     "policy": "Exact raw close/date/ticker match is required. Volume difference is independently flagged and never treated as verified volume, even within tolerance. Volume not an input to P/B; no price redownload. Preserve original joint gate result."
+  },
+  "scope_evidence": {
+    "scope": "separate_no_subsidiaries",
+    "nci_applicable": false,
+    "sources": [
+      "https://cmsv5.fiingroup.vn/medialib/FG/2025/2025-08/2025-08-18/SHS/000000015301927_SHS_CVBaoCaoTaiChinh_Bannien_2025..pdf#page=1",
+      "https://cafef1.mediacdn.vn/download/260326/shs-bao-cao-tai-chinh-nam-2025-0-603966.pdf#page=1",
+      "https://owa.hnx.vn/ftp/cims/2026/8_W4/000000016783219_VI_BaoCaoTaiChinh_6Th_2026_Giaitrinh.pdf#page=1",
+      "https://static2.vietstock.vn/vietstock/2026/3/26/m88_20260326_vi_shs_tailieudhdcdbathuong17745406876864vetz50c.pdf#page=31"
+    ],
+    "H1_2026_visual_verified": true,
+    "policy": "Separate issuer equity is the denominator, no fictional NCI deduction. Retain existing source vintages; Q4 2025 audited vs original differences recorded previously, do not silently change the denominator."
   }
 }
