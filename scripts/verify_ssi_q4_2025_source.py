@@ -33,5 +33,5 @@ assert r["roa"]==(D(q["net_profit"])*800/(p["exact_vnd"]["total_assets"]+q["tota
 assert r["roe"]==(D(q["net_profit"])*800/(p["exact_vnd"]["equity"]+q["equity"])).quantize(D(".01"),rounding=ROUND_HALF_UP)
 assert q["noncontrolling_equity"]==130184844710 and y["dividends_received"]==71476841520
 assert q["broker_afs_loss"]==0 and a["afs_loss"]["fy_code23"]==4741291390
-assert r["source_validation"]["manually_visual_reviewed"] is False and r["pb"] is None
+assert r["source_validation"]["manually_visual_reviewed"] is False and r["pb"] is not None
 print("PASS SSI Q4 2025 official original text, EY FY corroboration, exact cash and income bridges")
