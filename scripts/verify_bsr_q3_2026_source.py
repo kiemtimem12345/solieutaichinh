@@ -268,5 +268,12 @@ for t2 in (i2,y2):
 assert {key:y2[key]-i2[key]-i1[key] for key in y2 if y2[key]-i2[key]-i1[key]}==q2d["attribution_vintage_exception"]["residuals_vnd"]=={"net_profit_attributable":-79674907,"net_profit_noncontrolling":79674907}
 assert r2["roa"]==quarter_average_return(i2["net_profit"],b1["total_assets"],b2["total_assets"])==Decimal("28.13")
 assert r2["roe"]==quarter_average_return(i2["net_profit"],b1["equity"],b2["equity"])==Decimal("41.70")
-assert r2.get("pb") is None
-print("PASS BSR Q2 2026 exact original B01/B02, corrected adjacent-quarter ROA/ROE, attribution offset; P/B awaits note")
+from source_evidence_policy import check_ownership
+assert q2d["ownership"]["visual_verified"] and q2d["ownership"]["source_page_1_based"]==31
+assert q2d["ownership"]["source_sha256"]==q2d["pdf_sha256"]==r2["source_archive_sha256"]
+assert r2["shares_outstanding"]==q2d["ownership"]["shares_outstanding"]==5007299686
+assert r2["parent_equity"]*1000000==b2["equity"]-b2["noncontrolling_equity"]
+assert r2["price"]==a["price_evidence"]["rows"][5]["price_vnd"]==24150
+assert r2["pb"]==check_ownership(b2["equity"],b2["noncontrolling_equity"],r2["shares_outstanding"],r2["price"])==Decimal("1.63")
+assert all(row.get("pb") is not None for row in rows)
+print("PASS BSR Q2 2026 original B01/B02, adjacent-quarter ROA/ROE, attribution offset and directly verified ownership; seven P/B")
