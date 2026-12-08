@@ -1,0 +1,42 @@
+{
+  "ticker": "SSI",
+  "period": "2026-Q1",
+  "scope": "consolidated",
+  "status": "source_recovery_started_not_verified",
+  "previous_q4": {
+    "commit": "735d2be387ae759b3bd48a712e275922db1ccdf2",
+    "validate_run": 48038980257,
+    "browser_run": 48038980295,
+    "conclusion": "success"
+  },
+  "sources": {
+    "vietstock": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/SSI_Baocaotaichinh_Q1_2026_Hopnhat.zip",
+    "issuer_vi": "https://www.ssi.com.vn/upload/files/IR/20260423_SSI_Bao_cao_tai_chinh_hop_nhat_Quy_1_nam_2026.pdf",
+    "issuer_en": "https://www.ssi.com.vn/upload/files/IR/20260423_SSI_The_1st_Quarter_of_2026_Consolidated_Financial_Statements.pdf",
+    "hose": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2456108/20260423%20-%20SSI%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Quy%201%20nam%202026_signed.pdf"
+  },
+  "source_disclosure": "https://www.ssi.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin/chi-tiet/cong-bo-bao-cao-tai-chinh-hop-nhat-quy-1-nam-2026",
+  "source_failures": {
+    "issuer_pdf_web": "unavailable",
+    "hose_pdf_web": "unavailable",
+    "alternate_issuer_web": "unavailable"
+  },
+  "official_rounded_crosscheck": {
+    "source": "https://www.ssi.com.vn/upload/files/KHCN/Phat-trien-san-pham/Covered%20Warrant/2026/03.06.2026/HPG3M-3/20260602%20-%20Chung%20quyen%20HPG_3M-3_SSI_2026-01%20-%20CBTT%20Ban%20cao%20bach%20%28Song%20ngu%29.pdf#page=51",
+    "unit": "triệu VND",
+    "total_assets": 93113743,
+    "combined_operating_and_financial_revenue": 3295106,
+    "operating_profit": 1595723,
+    "other_profit": -2291,
+    "pretax_profit": 1593432,
+    "net_profit": 1277595,
+    "not_for_exact_canonical_values": true
+  },
+  "opening_verified_vnd": {
+    "assets": 94049979396183,
+    "liabilities": 61983660935421,
+    "equity": 32066318460762,
+    "cash": 3646492763118
+  },
+  "next": "Recover exact Q1 B01/B02/B03 and share note. Verify opening FY, then Q2 original/EY H1. Do not use rounded prospectus figures as exact source. Price evidence cached. Q4 CI complete."
+}
