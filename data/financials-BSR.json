@@ -2794,14 +2794,20 @@
           },
           "policy": "Direct Q2 and H1 independently reconcile to total net profit; H1 parent and NCI differ from sum of original Q1 and Q2 by equal opposite 79,674,907 VND. Preserve printed values, no unsupported adjustment to either quarter."
         },
-        "pb_basis_pending": {
-          "issued_ordinary_share_capital_vnd": 50072996860000,
-          "ordinary_shares_implied": 5007299686,
-          "parent_equity_vnd": 74326795633368,
-          "price_vnd": 24150,
-          "pb_candidate": 1.63,
-          "status": "pending_direct_outstanding_share_note_visual",
-          "reason": "Scan text contains watermark only; B01 proves capital not outstanding count. Require note image."
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "price_date": "2026-06-30",
+          "price_unadjusted_vnd": 24150,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ABSR~date%3A2026-06-30&size=10",
+          "ordinary_shares_outstanding": 5007299686,
+          "total_equity_million_vnd": 74359830.656848,
+          "nci_million_vnd": 33035.02348,
+          "parent_equity_million_vnd": 74326795.633368,
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/BSR_Baocaotaichinh_Q2_2026_Hopnhat.pdf#page=31",
+          "share_visual_verified": true,
+          "audit": "reports/source-audits/BSR-2026Q2-original-B01-B02-visual.json",
+          "volume_crosscheck_status": "matched"
         }
       },
       "cash_and_equivalents": 6659656.664364,
@@ -2915,7 +2921,7 @@
       "financial_line_items_status": "auto_extracted_pending_visual_review",
       "financial_line_items_source": "reports/raw/BSR/vietstock-bsr-2024-2026-20261019/539ad3ec85853f92.pdf",
       "financial_line_items_updated_at": "2026-10-21T08:33:52+00:00",
-      "financial_line_items_note": "B01/B02 and B03 signed source verified. Net-basis borrowing and investment flows remain separately identified. Ownership note visual pending P/B.",
+      "financial_line_items_note": "Signed original B01/B02/B03 verified; Q2 ownership note verified visually via scan fallback. Net-basis borrowing/investment and attribution exceptions separately recorded.",
       "operating_cash_flow_calculation": "current YTD minus previous quarter YTD",
       "investing_cash_flow_calculation": "current YTD minus previous quarter YTD",
       "financing_cash_flow_calculation": "current YTD minus previous quarter YTD",
@@ -3111,7 +3117,13 @@
       "net_profit_ytd": 15726547.006519,
       "net_profit_attributable_ytd": 15724711.824386,
       "net_profit_noncontrolling_ytd": 1835.182133,
-      "eps_ytd": 3140
+      "eps_ytd": 3140,
+      "price": 24150,
+      "pb": 1.63,
+      "bvps": 14843.688273977217,
+      "market_cap": 120926287.4169,
+      "parent_equity": 74326795.633368,
+      "shares_outstanding": 5007299686
     },
     {
       "symbol": "BSR",
