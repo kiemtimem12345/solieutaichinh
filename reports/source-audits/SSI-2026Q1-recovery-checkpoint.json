@@ -2,7 +2,7 @@
   "ticker": "SSI",
   "period": "2026-Q1",
   "scope": "consolidated",
-  "status": "source_recovery_started_not_verified",
+  "status": "original_signed_scan_statement_totals_visually_verified_ownership_pending",
   "previous_q4": {
     "commit": "735d2be387ae759b3bd48a712e275922db1ccdf2",
     "validate_run": 48038980257,
@@ -38,7 +38,7 @@
     "equity": 32066318460762,
     "cash": 3646492763118
   },
-  "next": "Recover exact Q1 B01/B02/B03 and share note. Verify opening FY, then Q2 original/EY H1. Do not use rounded prospectus figures as exact source. Price evidence cached. Q4 CI complete.",
+  "next": "Use already recovered scan; complete share note and remaining detailed mapping. Correct Q1/2025 AFS only after original Q1 review. No repeated price downloads. No main merge before source gates.",
   "q2_original_income_bridge": {
     "source": "https://tuyendung.ssi.com.vn/upload/files/IR/20260730%20-%20SSI%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Quy%202%20nam%202026_signed.pdf",
     "printed_pages": [
@@ -143,7 +143,127 @@
     "field": "broker_provision_expense",
     "status": "new_mapping_discrepancy_for_targeted_review",
     "amount_vnd": 4741291390,
-    "evidence": "Q2/2026 comparative B02 printed p8 shows H1/2025 code23 AFS loss 4,741,291,390 and code24 zero, Q2/2025 both zero. Existing Q1/2025 ledger maps amount to provision expense. Recheck original Q1 code23/24 only; do not rerun entire quarter or alter aggregates."
+    "evidence": "Q2/2026 comparative B02 printed p8 shows H1/2025 code23 AFS loss 4,741,291,390 and code24 zero, Q2/2025 both zero. Existing Q1/2025 ledger maps amount to provision expense. Recheck original Q1 code23/24 only; do not rerun entire quarter or alter aggregates.",
+    "additional_evidence": "Signed Q1/2026 comparative B02 PDF p11 visually confirms Q1/2025 code23 AFS loss 4741291390 and code24 zero; comparative B03 p15 code14 independently confirms. First-issued Q1/2025 code23/24 targeted review remains pending."
   },
-  "recovery_run": 48041168792
+  "recovery_run": 48041168792,
+  "original_visual_evidence": {
+    "run": 48041428497,
+    "artifact_id": 16159470717,
+    "artifact_sha256": "0b719c730c6f8507dfa3f2ca265f9b55166af585ddac09a80b618c5607a0a958",
+    "archive_sha256": "db31c1b217302841e6c2b37935afbe0dce1bf1ccc824cd5b1d97252ac4d8f454",
+    "english_pdf_sha256": "05bee2978a03603109278c5ef5af4923ec558188fc86642e9e7064553c491e0a",
+    "visual_pages": {
+      "B01": [
+        4,
+        5,
+        6
+      ],
+      "B02": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "B03": [
+        15,
+        16,
+        17
+      ]
+    },
+    "page_numbers": "1-based PDF page, English signed original scan",
+    "unit": "VND",
+    "balance": {
+      "assets": 93113743341650,
+      "current_assets": 88250126248028,
+      "noncurrent_assets": 4863617093622,
+      "liabilities": 53445549677868,
+      "current_liabilities": 53335771681509,
+      "noncurrent_liabilities": 109777996359,
+      "equity": 39668193663782,
+      "nci": 129869801698,
+      "cash": 918819193257,
+      "paid_in_ordinary_capital": 24930892200000,
+      "treasury_share_carrying_amount": -19115006409,
+      "short_term_borrowings": 51965687273649,
+      "fvtpl": 42429158672736,
+      "htm_current": 3732227578514,
+      "loans": 36928298611202,
+      "afs": 752741100419,
+      "parent_equity": 39538323862084
+    },
+    "income": {
+      "revenue": 3178135157313,
+      "broker_total_operating_expenses": 897883040254,
+      "financial_income": 116970585046,
+      "financial_expense": 753862801205,
+      "interest_expense": 707403814318,
+      "admin_expense": 47637187798,
+      "operating_profit": 1595722713102,
+      "other_income": 412089580,
+      "other_expense": 2702888178,
+      "other_profit": -2290798598,
+      "pretax_profit": 1593431914504,
+      "income_tax": 315837116603,
+      "income_tax_current": 300862943049,
+      "income_tax_deferred": 14974173554,
+      "net_profit": 1277594797901,
+      "net_profit_attributable": 1277909840913,
+      "net_profit_noncontrolling": -315043012
+    },
+    "cash_flow": {
+      "cfo": -1058707466231,
+      "cfi": 298249934305,
+      "cff": -1967216037935,
+      "net_cash_change": -2727673569861,
+      "opening_cash": 3646492763118,
+      "closing_cash": 918819193257,
+      "opening_fx_component": -364696569,
+      "closing_fx_component": 550475657,
+      "share_issue_proceeds": 6227744370000,
+      "borrowings_received": 87961857892268,
+      "borrowings_repaid": -96156672483203,
+      "dividends_paid": -145817000
+    },
+    "checks": {
+      "assets": 0,
+      "balance": 0,
+      "liabilities": 0,
+      "cash_flow": 0,
+      "cash_bridge": 0,
+      "cash_balance": 0,
+      "opening_assets": 0,
+      "opening_liabilities": 0,
+      "opening_equity": 0,
+      "opening_cash": 0,
+      "operating": 0,
+      "pbt": 0,
+      "pat": 0,
+      "attribution": 0,
+      "financing": 0
+    },
+    "original_vs_H1_minus_Q2_differences": {
+      "revenue": 0,
+      "broker_total_operating_expenses": 0,
+      "financial_income": 0,
+      "financial_expense": 0,
+      "interest_expense": 0,
+      "admin_expense": 0,
+      "operating_profit": 0,
+      "other_income": 0,
+      "other_expense": 0,
+      "other_profit": 0,
+      "pretax_profit": 0,
+      "income_tax": 0,
+      "income_tax_current": 0,
+      "income_tax_deferred": 0,
+      "net_profit": 0,
+      "net_profit_attributable": 0,
+      "net_profit_noncontrolling": 0
+    },
+    "fx_policy": "Opening and closing FX components embedded within cash balances; do not add FX movement again.",
+    "ownership_note_pending": true,
+    "issued_shares_derived_from_capital_only": 2493089220,
+    "canonical_update": false
+  }
 }
