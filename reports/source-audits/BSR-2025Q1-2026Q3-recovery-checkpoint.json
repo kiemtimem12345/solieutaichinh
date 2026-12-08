@@ -1,6 +1,6 @@
 {
   "ticker": "BSR",
-  "status": "seven_raw_closes_four_2025_originals_cached_q3_pb_pending_ci",
+  "status": "two_pb_and_four_cash_periods_pending_ci",
   "base_commit": "6589c36c3adfd4582867b0401cf8284c9b6c13f3",
   "previous_TCX": {
     "ci": 48172593260,
@@ -20,9 +20,18 @@
         "financing_cash_flow",
         "pb"
       ],
-      "pb_status": "pending_raw_close_and_same_date_ordinary_shares_parent_equity",
-      "cash_status": "pending_2025_original_visual",
-      "prior_values": {}
+      "pb_status": "source_text_ownership_and_visual_b01_pending_note_image_ci",
+      "cash_status": "signed_original_visual_exact_pending_ci",
+      "prior_values": {},
+      "equity_exact_vnd": 55937459091384,
+      "nci_exact_vnd": 33022915411,
+      "parent_equity_exact_vnd": 55904436175973,
+      "shares_outstanding": 3100499616,
+      "price_vnd": 18950,
+      "market_cap_vnd": 58754467723200,
+      "bvps_vnd": 18030.783131686414,
+      "pb": 1.05,
+      "b01_b03_audit": "reports/source-audits/BSR-2025Q1-original-B01-B03-visual.json"
     },
     {
       "period": "2025-Q2",
@@ -226,7 +235,7 @@
       "policy": "Maintain original and reviewed B01/B02/B03 separately, do not combine opening cash or profit bases."
     }
   ],
-  "next": "Confirm CI. Open existing 2025 artifact, inspect consolidated B01/B02/B03 and ownership; reuse 2026 evidence artifacts for Q1/Q2 detail and NCI. Do not re-fetch prices.",
+  "next": "Confirm CI; verify Q1 share note image if available; reconcile B02 original vs later -224873694 VND comparative vintage; continue 2025 Q2-Q4 from existing artifact; no repeat 2026 cash or prices.",
   "price_evidence": {
     "run": 48173207103,
     "job": 147856318055,
@@ -855,6 +864,7 @@
         "status": "evidence_recovered"
       }
     ],
-    "status": "four_originals_recovered_pending_visual"
+    "status": "four_originals_recovered_pending_visual",
+    "local_read_status": "artifact_extracted_and_visual_pages_accessible"
   }
 }
