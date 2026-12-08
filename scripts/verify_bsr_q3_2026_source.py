@@ -277,3 +277,20 @@ assert r2["price"]==a["price_evidence"]["rows"][5]["price_vnd"]==24150
 assert r2["pb"]==check_ownership(b2["equity"],b2["noncontrolling_equity"],r2["shares_outstanding"],r2["price"])==Decimal("1.63")
 assert all(row.get("pb") is not None for row in rows)
 print("PASS BSR Q2 2026 original B01/B02, adjacent-quarter ROA/ROE, attribution offset and directly verified ownership; seven P/B")
+
+# Narrow printed CFI quarantine by independent audited comparator, without mixing totals.
+cfi_check=u["cfi_exception"]["audited_component_crosscheck"]
+assert cfi_check["ledger"]=="reports/source-audits/BSR-2026Q1-B01-B02-and-FY2025-audited-comparator.json"
+assert cfi_check["source_text_verified"] and not cfi_check["source_visual_verified"]
+assert set(cfi_check["matched_vnd"])=={"asset_disposal_proceeds","investment_disbursements","investment_recoveries"}
+assert set(cfi_check["changed_vnd"])=={"capital_expenditure","dividends_received"}
+assert withheld=={"capital_expenditure","capital_expenditure_ytd","dividends_received","dividends_received_ytd"}
+for key,value in cfi_check["matched_vnd"].items():
+    assert y4[key]==cf[key]==value
+    assert rows[3][key+"_ytd"]*1000000==value
+    assert rows[3][key]*1000000==c4[key]
+for key,value in cfi_check["changed_vnd"].items():
+    assert y4[key]==value["original"] and cf[key]==value["audited"]
+    assert value["audited"]-value["original"]==value["delta"]!=0
+    assert rows[3][key] is None and rows[3][key+"_ytd"] is None
+print("PASS BSR narrow CFI quarantine: 3 corroborated fields restored; two disputed groups withheld, printed total unchanged")
