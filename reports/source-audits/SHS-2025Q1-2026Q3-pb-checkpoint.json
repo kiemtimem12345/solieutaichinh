@@ -1,6 +1,6 @@
 {
   "ticker": "SHS",
-  "status": "seven_share_counts_and_raw_closes_verified_pb_candidates",
+  "status": "seven_pb_on_branch_pending_ci",
   "base_commit": "832e029f9e34b525926bc79aac3a225228976539",
   "previous_SSI": {
     "production_run": 48050703795,
@@ -29,7 +29,7 @@
       "parent_equity_vnd": 11637181681673,
       "market_cap_vnd": 11709457171200,
       "bvps_vnd": 14311.117395625424,
-      "status": "calculated_pending_regression_and_canonical_update"
+      "status": "canonical_branch_updated_pending_ci"
     },
     {
       "period": "2025-Q2",
@@ -51,7 +51,7 @@
       "parent_equity_vnd": 11184786228867,
       "market_cap_vnd": 11538562638000,
       "bvps_vnd": 12504.481440107107,
-      "status": "calculated_pending_regression_and_canonical_update"
+      "status": "canonical_branch_updated_pending_ci"
     },
     {
       "period": "2025-Q3",
@@ -73,7 +73,7 @@
       "parent_equity_vnd": 12037480897563,
       "market_cap_vnd": 22987679054000,
       "bvps_vnd": 13457.785726895207,
-      "status": "calculated_pending_regression_and_canonical_update"
+      "status": "canonical_branch_updated_pending_ci"
     },
     {
       "period": "2025-Q4",
@@ -95,7 +95,7 @@
       "parent_equity_vnd": 12603859000168,
       "market_cap_vnd": 18528921732000,
       "bvps_vnd": 14012.660809887046,
-      "status": "calculated_pending_regression_and_canonical_update"
+      "status": "canonical_branch_updated_pending_ci"
     },
     {
       "period": "2026-Q1",
@@ -117,7 +117,7 @@
       "parent_equity_vnd": 12735923176620,
       "market_cap_vnd": 15021019074000,
       "bvps_vnd": 14159.486516976778,
-      "status": "calculated_pending_regression_and_canonical_update"
+      "status": "canonical_branch_updated_pending_ci"
     },
     {
       "period": "2026-Q2",
@@ -139,7 +139,7 @@
       "parent_equity_vnd": 12544246462810,
       "market_cap_vnd": 16640051070000,
       "bvps_vnd": 13946.385055294484,
-      "status": "calculated_pending_regression_and_canonical_update"
+      "status": "canonical_branch_updated_pending_ci"
     },
     {
       "period": "2026-Q3",
@@ -161,11 +161,11 @@
       "parent_equity_vnd": 12521428878740,
       "market_cap_vnd": 11693008860000,
       "bvps_vnd": 13921.01702586241,
-      "status": "calculated_pending_regression_and_canonical_update"
+      "status": "canonical_branch_updated_pending_ci"
     }
   ],
   "policy": "Keep verified B01/B02/B03 unchanged; recover raw close and volume exact dates from two sources, prove actual outstanding ordinary shares and scope/NCI at each date from signed issuer notes, do not infer solely from capital. No repeat download after checkpoint.",
-  "next": "Check exact equity against existing source ledgers (preserve original FY vintage), update canonical SHS P/B, add regression guard and disable repeated price download. Volume exceptions not published as verified volume.",
+  "next": "Confirm valuation regression CI, then merge with image and volume exceptions documented. Do not redownload historical prices.",
   "price_evidence": {
     "run": 48052352723,
     "job": 147429022830,
