@@ -90,3 +90,40 @@ assert q["pb"]==z["pb"]==(D(cap)/B["equity"]).quantize(D(".01"),rounding=ROUND_H
 assert abs(q["bvps"]-D(B["equity"])/q["shares_outstanding"])<D(".000001")
 assert q["source_validation"]["pb_basis"]["scope"]=="issuer_standalone"
 print("PASS TCX Q3 2026 P/B 2.05, four raw closes, three prelisting exclusions")
+
+# Historical H1 bridge and actual shares after listing.
+hist=json.loads((root/"reports/source-audits/TCX-2026H1-quarter-bridge-and-historical-pb.json").read_text(),parse_float=D)
+assert hist["scope"]=="issuer_standalone" and hist["unit"]=="VND"
+assert len(hist["checks"])==2 and all(len(o)==17 and all(v==0 for v in o.values()) for o in hist["checks"])
+u,w=hist["q1_cash"],hist["q2_cash_arithmetic"]
+assert u["cash_beginning"]==J["cash_beginning"] and w["cash_beginning"]==u["cash_ending"]
+assert w["cash_ending"]==J["cash_ending"]
+for k in u:
+    if k not in ("cash_beginning","cash_ending"): assert u[k]+w[k]==J[k],k
+for n,cf in ((4,u),(5,w)):
+    r=rows[n]
+    b=hist["q"+str(n-3)+"_b01"]; p=hist["q"+str(n-3)+"_b02"]
+    assert r["cashflow_period_basis"]=="quarter" and r["source_validation"]["source_scope"]=="issuer_standalone"
+    assert b["total_assets"]==b["total_liabilities"]+b["equity"]
+    assert b["equity"]==sum(b[k] for k in ("share_capital","share_premium","convertible_equity_component","fair_value_reserve","retained_earnings"))
+    assert p["revenue"]+p["financial_income"]-p["broker_total_operating_expenses"]-p["financial_expense"]-p["admin_expense"]==p["operating_profit"]
+    assert p["pretax_profit"]-p["income_tax"]==p["net_profit"]
+    assert cf["operating_cash_flow"]+cf["investing_cash_flow"]+cf["financing_cash_flow"]==cf["net_cash_change"]
+    assert cf["cash_beginning"]+cf["net_cash_change"]==cf["cash_ending"]
+    assert r["broker_customer_deposits"] is None
+    for k,v in {**b,**p,**cf}.items():
+        if n==5 and k=="share_issue_proceeds":
+            assert r[k] is None and k in r["financial_line_items_rejected_fields"]
+            assert v==-218596904893
+        else: assert r[k]*1000000==v,k
+    for k,v in (u if n==4 else J).items():
+        assert r["cash_beginning_reported_ytd" if k=="cash_beginning" else k+"_ytd"]*1000000==v,k
+for n,expected in ((3,"2.46"),(4,"2.60"),(5,"2.69"),(6,"2.05")):
+    r=rows[n]; p=a["price_evidence"]["rows"][n-3]; z=a["periods"][n]
+    assert r["period"]==p["period"]==z["period"]
+    eq=z["equity_exact_vnd"]; sh=z["shares_outstanding"]; cap=p["price_vnd"]*sh
+    assert r["shares_outstanding"]==sh and r["parent_equity"]*1000000==eq
+    assert r["market_cap"]*1000000==cap and r["price"]==p["price_vnd"]
+    assert r["pb"]==(D(cap)/eq).quantize(D(".01"),rounding=ROUND_HALF_UP)==D(expected)
+    if n<6: assert hist["ownership"][n-3]["shares"]==sh
+print("PASS TCX 2026 H1 34 exact checks and four postlisting valuations; Q2 negative gross issuance quarantined")
