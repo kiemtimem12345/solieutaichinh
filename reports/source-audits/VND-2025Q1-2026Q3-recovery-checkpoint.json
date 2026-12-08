@@ -1,6 +1,6 @@
 {
   "ticker": "VND",
-  "status": "four_pb_and_2026_q1_q2_cash_corrected_pending_ci",
+  "status": "seven_pb_and_seven_core_cash_periods_pending_ci",
   "base_commit": "24ec97760a64adafce4c51177a20a2767d05f5fc",
   "previous_HCM": {
     "validation": 48080072205,
@@ -14,7 +14,7 @@
       "scope_report_type": "BCTC riêng lẻ VNDIRECT 2025-Q1, cột lợi nhuận phát sinh riêng trong quý",
       "equity_existing_million_vnd": 20097599,
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VND_Baocaotaichinh_Q1_2025.pdf",
-      "pb": null,
+      "pb": 1.16,
       "existing_status": "verified_ocr_reconciled",
       "missing": [
         "investing_cash_flow",
@@ -27,14 +27,21 @@
         "cashflow_period_basis": "quarterly_reported",
         "operating_cash_flow": 478115,
         "operating_cash_flow_calculation": "reported as standalone quarter"
-      }
+      },
+      "equity_exact_vnd": 20097598677846,
+      "shares_outstanding": 1522299908,
+      "price_vnd": 15300,
+      "market_cap_vnd": 23291188592400,
+      "bvps_vnd": 13202.128287749985,
+      "valuation_status": "original_visual_or_verified_comparative_pending_ci",
+      "cash_status": "original_2025_cumulative_bridge_verified_pending_ci"
     },
     {
       "period": "2025-Q2",
       "scope_report_type": "BCTC riêng lẻ VNDIRECT 2025-Q2, cột lợi nhuận phát sinh riêng trong quý",
       "equity_existing_million_vnd": 19631863,
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/VND_Baocaotaichinh_Q2_2025_1.zip",
-      "pb": null,
+      "pb": 1.33,
       "existing_status": "verified_ocr_reconciled_with_report_text_crosschecks",
       "missing": [
         "operating_cash_flow",
@@ -47,14 +54,21 @@
         "cashflow_period_basis": "quarterly_reported",
         "financing_cash_flow": 3302975,
         "financing_cash_flow_calculation": "reported as standalone quarter"
-      }
+      },
+      "equity_exact_vnd": 19631863066934,
+      "shares_outstanding": 1522299908,
+      "price_vnd": 17200,
+      "market_cap_vnd": 26183558417600,
+      "bvps_vnd": 12896.186200737786,
+      "valuation_status": "original_visual_or_verified_comparative_pending_ci",
+      "cash_status": "original_2025_cumulative_bridge_verified_pending_ci"
     },
     {
       "period": "2025-Q3",
       "scope_report_type": "BCTC riêng lẻ VNDIRECT 2025-Q3, cột lợi nhuận phát sinh riêng trong quý",
       "equity_existing_million_vnd": 20560912,
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/VND_Baocaotaichinh_Q3_2025.zip",
-      "pb": null,
+      "pb": 1.66,
       "existing_status": "verified_ocr_reconciled",
       "missing": [
         "financing_cash_flow",
@@ -70,7 +84,14 @@
         "investing_cash_flow_ytd": 69134,
         "investing_cash_flow": 69134,
         "investing_cash_flow_calculation": "reported as standalone quarter"
-      }
+      },
+      "equity_exact_vnd": 20560912132981,
+      "shares_outstanding": 1522299908,
+      "price_vnd": 22450,
+      "market_cap_vnd": 34175632934600,
+      "bvps_vnd": 13506.479258738154,
+      "valuation_status": "original_visual_or_verified_comparative_pending_ci",
+      "cash_status": "original_2025_cumulative_bridge_verified_pending_ci"
     },
     {
       "period": "2025-Q4",
@@ -99,7 +120,8 @@
       "price_vnd": 19450,
       "market_cap_vnd": 29608733210600,
       "bvps_vnd": 13731.136964874599,
-      "valuation_status": "visual_code006_and_equity_pending_ci"
+      "valuation_status": "original_visual_or_verified_comparative_pending_ci",
+      "cash_status": "original_2025_cumulative_bridge_verified_pending_ci"
     },
     {
       "period": "2026-Q1",
@@ -330,7 +352,7 @@
     ],
     "price_gate": "exact date/code/raw close match across VNDIRECT/CafeF; volume exception independent"
   },
-  "next": "Confirm source regression CI. Inspect historical artifacts or original 2025 reports; Q1 2025 comparative verified but original confirmation pending, other historical B03 unresolved. No redownload cached prices or verified Q3.",
+  "next": "Verify CI and browser; check reviewed 2025 H1/FY comparison and any remaining B01/B02 legacy OCR contradictions before release. No repeat prices or originals.",
   "price_evidence": {
     "run": 48081591525,
     "job": 147530805263,
@@ -922,7 +944,7 @@
       "borrowing_repayments": -2004000056552
     },
     "prior_2025Q1_equity_comparative": 20097598677846,
-    "prior_2025Q1_status": "comparative_verified_original_pending",
+    "prior_2025Q1_status": "original_visual_confirmed",
     "prior_2025Q4_equity_and_shares": {
       "equity": 20902908538364,
       "shares_outstanding": 1522299908
@@ -988,5 +1010,6 @@
       "q2_pat": 0
     },
     "method": "Q2 = KPMG-reviewed H1 less original signed Q1, identical annual opening company cash. Do not use customer-custody B03."
-  }
+  },
+  "historical_2025_cash_audit": "reports/source-audits/VND-2025-original-B03-visual-bridge.json"
 }
