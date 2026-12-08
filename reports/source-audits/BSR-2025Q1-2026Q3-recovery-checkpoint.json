@@ -1,6 +1,6 @@
 {
   "ticker": "BSR",
-  "status": "six_pb_seven_cash_sections_seven_income_totals_pending_ci_q2_2026_detail",
+  "status": "seven_b01_b02_core_seven_cash_sections_six_pb_one_pending_note",
   "base_commit": "6589c36c3adfd4582867b0401cf8284c9b6c13f3",
   "previous_TCX": {
     "ci": 48172593260,
@@ -175,7 +175,7 @@
       "missing": [
         "pb"
       ],
-      "pb_status": "pending_raw_close_and_same_date_ordinary_shares_parent_equity",
+      "pb_status": "pending_visual_note_only",
       "cash_status": "verified_preserve",
       "prior_values": {
         "operating_cash_flow_calculation": "current YTD minus previous quarter YTD",
@@ -198,7 +198,12 @@
         "foreign_exchange_effect_ytd": -67377.006235,
         "cash_beginning_reported_ytd": 7625822.768599,
         "cash_ending_ytd": 6659656.664364
-      }
+      },
+      "equity_exact_vnd": 74359830656848,
+      "nci_exact_vnd": 33035023480,
+      "parent_equity_exact_vnd": 74326795633368,
+      "b01_b02_audit": "reports/source-audits/BSR-2026Q2-original-B01-B02-visual.json",
+      "pb_candidate": 1.63
     },
     {
       "period": "2026-Q3",
@@ -290,9 +295,16 @@
       "delta_vnd": 126000000,
       "audit": "reports/source-audits/BSR-2025Q4-original-B01-B02-B03-visual.json",
       "policy": "Printed investment components exceed CFI total by 126m VND. No inferred plug; retain printed CFI and total cash reconciliation, withhold affected component group pending audited FY."
+    },
+    {
+      "period": "2026-Q2",
+      "type": "parent_NCI_income_attribution_offset",
+      "delta_vnd": -79674907,
+      "audit": "reports/source-audits/BSR-2026Q2-original-B01-B02-visual.json",
+      "policy": "Direct Q2 and H1 independently reconcile to total net profit; H1 parent and NCI differ from sum of original Q1 and Q2 by equal opposite 79,674,907 VND. Preserve printed values, no unsupported adjustment to either quarter."
     }
   ],
-  "next": "Verify CI; Q2 2026 original B01/B02 and NCI missing, recover only necessary pages if prior artifact expired. Audited FY comparator retained, determine whether Q4 CFI component group can be released on separately labeled audited basis.",
+  "next": "Render ownership-note page range on same hash (scan fallback); retain existing seven prices and verified B03. Reconcile Q4 CFI audited vintage separately.",
   "price_evidence": {
     "run": 48173207103,
     "job": 147856318055,
@@ -927,5 +939,15 @@
   "q1_2025_income_original_audit": "reports/source-audits/BSR-2025Q2-original-B01-B02-B03-visual.json",
   "reviewed_H1_2025_audit": "reports/source-audits/BSR-2025Q3-original-reviewed-H1-visual.json",
   "audited_FY2025_comparator": "reports/source-audits/BSR-2026Q1-B01-B02-and-FY2025-audited-comparator.json",
-  "q1_2025_b02_vintage_audit": "reports/source-audits/BSR-2025Q1-original-B02-vintage-reconciliation.json"
+  "q1_2025_b02_vintage_audit": "reports/source-audits/BSR-2025Q1-original-B02-vintage-reconciliation.json",
+  "q2_2026_detail_artifact": {
+    "id": 16224628957,
+    "sha256": "539ad3ec85853f923ea4cd50b280fb78c13c849dc3249f7a6c04856eec1a9c45",
+    "rendered_pages": [
+      4,
+      5,
+      6
+    ],
+    "status": "visual_B01_B02_complete_scan_watermark_only_ownership_note_missing"
+  }
 }
