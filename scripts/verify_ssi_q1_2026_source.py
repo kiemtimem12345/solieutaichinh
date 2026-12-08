@@ -52,7 +52,7 @@ for k,v in q2["exact_vnd"].items():
 for k,v in q2["original_h1_cash_exact_vnd"].items():
     assert D(r2[k if k=="cash_beginning_reported_ytd" else k+"_ytd"])*1000000==v,k
 assert r2["source_validation"]["manually_visual_reviewed"] is False
-assert r2["source_validation"]["detail_mapping_pending"] is True
+assert r2["source_validation"]["detail_mapping_pending"] is False
 assert r2["net_profit"]==D("1231884.874326")
 assert r2["roa"]==(D(q2["exact_vnd"]["net_profit"])*800/(q["total_assets"]+q2["exact_vnd"]["total_assets"])).quantize(D(".01"),rounding=ROUND_HALF_UP)
 assert r2["roe"]==(D(q2["exact_vnd"]["net_profit"])*800/(q["equity"]+q2["exact_vnd"]["equity"])).quantize(D(".01"),rounding=ROUND_HALF_UP)
@@ -86,3 +86,13 @@ assert sum(r[k] for k in ("capital_expenditure","asset_disposal_proceeds","inves
 assert sum(r2[k] for k in ("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","dividends_received"))==r2["investing_cash_flow"]
 assert r["broker_afs_loss"]==0 and r["broker_provision_expense"]==D("-41430.209228")
 print("PASS SSI Q1 detailed source and Q2 investing components")
+
+detail2=a["q2_detail_text"]
+assert len(detail2["checks"])==22 and all(v==0 for v in detail2["checks"].values())
+for k,v in detail2["exact_vnd"].items():
+    assert D(r2[k])*1000000==v,k
+    assert D(r[k])*1000000+v==detail2["h1_exact_vnd"][k],k
+for rec in (r,r2):
+    assert sum(rec[k] for k in ("broker_fvtpl_gain","broker_held_to_maturity_income","broker_lending_income","broker_afs_income","broker_brokerage_revenue","broker_underwriting_revenue","broker_advisory_revenue","broker_custody_revenue","broker_financial_advisory_revenue","broker_other_operating_revenue"))==rec["revenue"]
+    assert sum(rec[k] for k in ("broker_fvtpl_loss","broker_afs_loss","broker_provision_expense","broker_trading_expense","broker_brokerage_expense","broker_underwriting_expense","broker_advisory_expense","broker_custody_expense","broker_financial_advisory_expense","broker_other_operating_expense"))==rec["broker_total_operating_expenses"]
+print("PASS SSI Q2 selected B02 details and original H1 bridge")
