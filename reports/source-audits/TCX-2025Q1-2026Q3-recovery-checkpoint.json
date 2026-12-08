@@ -1,6 +1,6 @@
 {
   "ticker": "TCX",
-  "status": "five_detailed_periods_seven_cash_totals_four_pb_pending_ci",
+  "status": "seven_detailed_periods_seven_cash_totals_four_pb_pending_ci",
   "base_commit": "a331e7fb0e2e9cd7c2ff5a827f51c9c3a6b81a15",
   "previous_VND": {
     "validation": 48096711572,
@@ -89,7 +89,8 @@
         "cash_beginning_reported_ytd": 2864601
       },
       "cash_status": "original_visual_H1_FY_crosschecked_pending_ci",
-      "income_status": "original_visual_totals_pending_ci"
+      "income_status": "original_visual_totals_pending_ci",
+      "b01_b02_detail_status": "original_visual_exact_pending_ci"
     },
     {
       "period": "2025-Q4",
@@ -119,7 +120,8 @@
       "market_cap_vnd": 108631476987000,
       "bvps_vnd": 19079.923481724032,
       "cash_status": "original_visual_H1_FY_crosschecked_pending_ci",
-      "income_status": "original_visual_totals_pending_ci"
+      "income_status": "original_visual_totals_pending_ci",
+      "b01_b02_detail_status": "original_visual_exact_pending_ci"
     },
     {
       "period": "2026-Q1",
@@ -312,7 +314,7 @@
     },
     "policy": "No reprocessing source-approved Q3 values; keep negative gross proceeds quarantined. P/B requires matching exact date raw close and source share-count basis."
   },
-  "next": "Verify CI; remaining Q3/Q4 2025 original B01/B02 detail from artifact 16185558649; queue receipt vintage exception.",
+  "next": "Confirm latest data and browser CI; assess convertible equity P/B basis and gross receipt exception; keep explicit original-source discrepancies; deploy after gate.",
   "price_evidence": {
     "run": 48102424109,
     "job": 147605034044,
@@ -941,5 +943,6 @@
   },
   "h1_2026_bridge_audit": "reports/source-audits/TCX-2026H1-quarter-bridge-and-historical-pb.json",
   "historical_2025_b02_b03_audit": "reports/source-audits/TCX-2025-original-B02-B03-visual-bridge.json",
-  "b01_b02_2025_h1_detail_audit": "reports/source-audits/TCX-2025H1-B01-B02-detail-visual.json"
+  "b01_b02_2025_h1_detail_audit": "reports/source-audits/TCX-2025H1-B01-B02-detail-visual.json",
+  "b01_b02_2025_h2_detail_audit": "reports/source-audits/TCX-2025H2-B01-B02-detail-visual.json"
 }
