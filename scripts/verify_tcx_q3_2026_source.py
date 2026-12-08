@@ -127,3 +127,42 @@ for n,expected in ((3,"2.46"),(4,"2.60"),(5,"2.69"),(6,"2.05")):
     assert r["pb"]==(D(cap)/eq).quantize(D(".01"),rounding=ROUND_HALF_UP)==D(expected)
     if n<6: assert hist["ownership"][n-3]["shares"]==sh
 print("PASS TCX 2026 H1 34 exact checks and four postlisting valuations; Q2 negative gross issuance quarantined")
+
+# Historical 2025 issuer originals, reviewed half-year and audited full-year bridges.
+past=json.loads((root/"reports/source-audits/TCX-2025-original-B02-B03-visual-bridge.json").read_text(),parse_float=D)
+assert past["scope"]=="issuer_standalone" and len(past["periods"])==4
+prior=None
+for n,s in enumerate(past["periods"]):
+    r=rows[n]; y,c,p=s["cash_ytd"],s["cash_quarter"],s["exact_income"]
+    assert r["period"]==s["period"] and r["cashflow_period_basis"]=="quarter"
+    assert r["source_validation"]["cashflow_visual_verified"] and r["source_validation"]["b02_totals_visual_verified"]
+    assert y["cash_beginning"]==2864601041636
+    assert c["cash_beginning"]==(prior["cash_ending"] if prior else y["cash_beginning"])
+    assert c["cash_ending"]==y["cash_ending"]
+    for o in (y,c):
+        assert sum(o[k] for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))==o["net_cash_change"]
+        assert o["cash_beginning"]+o["net_cash_change"]==o["cash_ending"]
+        assert sum(o[k] for k in ("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries"))==o["investing_cash_flow"]
+        assert sum(o[k] for k in ("share_issue_proceeds","new_borrowings","borrowing_repayments","dividends_paid"))==o["financing_cash_flow"]
+    for k,x in c.items():
+        assert r[k]*1000000==x,k
+        if k not in ("cash_beginning","cash_ending"): assert x==y[k]-(prior[k] if prior else 0),k
+        assert r["cash_beginning_reported_ytd" if k=="cash_beginning" else k+"_ytd"]*1000000==y[k],k
+    assert r["cash_and_equivalents"]*1000000==y["cash_ending"]
+    assert p["revenue"]+p["financial_income"]-p["broker_total_operating_expenses"]-p["financial_expense"]-p["admin_expense"]==p["operating_profit"]
+    assert p["other_income"]-p["other_expense"]==p["other_profit"]
+    assert p["operating_profit"]+p["other_profit"]==p["pretax_profit"]
+    assert p["income_tax_current"]+p["income_tax_deferred"]==p["income_tax"]
+    assert p["pretax_profit"]-p["income_tax"]==p["net_profit"]
+    for k,v in p.items(): assert r[k]*1000000==v,k
+    assert sum(len(v) for v in s["checks"].values())==13
+    assert all(x==0 for v in s["checks"].values() for x in v.values())
+    prior=y
+for name,index in (("reviewed_H1",1),("audited_FY",3)):
+    z=past[name]
+    assert z["exact_cash"]==past["periods"][index]["cash_ytd"]
+    assert len(z["comparison_residuals"])==14 and all(v==0 for v in z["comparison_residuals"].values())
+assert prior["cash_ending"]==hist["q1_cash"]["cash_beginning"]
+assert sum(s["exact_income"]["pretax_profit"] for s in past["periods"])==7108703741609
+assert sum(s["exact_income"]["net_profit"] for s in past["periods"])==5683331855108
+print("PASS TCX four 2025 original B02 totals and B03 quarterly bridges, 52 exact checks, 28 reviewed/audited cash comparisons")
