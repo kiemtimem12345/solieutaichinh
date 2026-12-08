@@ -1,6 +1,6 @@
 {
   "ticker": "BSR",
-  "status": "seven_b01_b02_core_seven_cash_sections_six_pb_one_pending_note",
+  "status": "seven_pb_seven_core_statements_policy_ci_pending",
   "base_commit": "6589c36c3adfd4582867b0401cf8284c9b6c13f3",
   "previous_TCX": {
     "ci": 48172593260,
@@ -175,7 +175,7 @@
       "missing": [
         "pb"
       ],
-      "pb_status": "pending_visual_note_only",
+      "pb_status": "source_visual_verified_pending_ci",
       "cash_status": "verified_preserve",
       "prior_values": {
         "operating_cash_flow_calculation": "current YTD minus previous quarter YTD",
@@ -203,7 +203,13 @@
       "nci_exact_vnd": 33035023480,
       "parent_equity_exact_vnd": 74326795633368,
       "b01_b02_audit": "reports/source-audits/BSR-2026Q2-original-B01-B02-visual.json",
-      "pb_candidate": 1.63
+      "pb_candidate": 1.63,
+      "shares_outstanding": 5007299686,
+      "price_vnd": 24150,
+      "market_cap_vnd": 120926287416900,
+      "bvps_vnd": 14843.688273977217,
+      "pb": 1.63,
+      "share_source_page_1_based": 31
     },
     {
       "period": "2026-Q3",
@@ -304,7 +310,7 @@
       "policy": "Direct Q2 and H1 independently reconcile to total net profit; H1 parent and NCI differ from sum of original Q1 and Q2 by equal opposite 79,674,907 VND. Preserve printed values, no unsupported adjustment to either quarter."
     }
   ],
-  "next": "Render ownership-note page range on same hash (scan fallback); retain existing seven prices and verified B03. Reconcile Q4 CFI audited vintage separately.",
+  "next": "Evaluate FY2025 CFI original-vs-audited residual and reviewed H1 dividend exception, run final CI/browser and deploy; no further price or ownership recovery.",
   "price_evidence": {
     "run": 48173207103,
     "job": 147856318055,
@@ -949,5 +955,31 @@
       6
     ],
     "status": "visual_B01_B02_complete_scan_watermark_only_ownership_note_missing"
+  },
+  "q2_2026_ownership_artifact": {
+    "id": 16226244537,
+    "run": 48180107769,
+    "source_sha256": "539ad3ec85853f923ea4cd50b280fb78c13c849dc3249f7a6c04856eec1a9c45",
+    "selected_pages": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "verified_page": 31,
+    "status": "visual_verified"
+  },
+  "normalization_policy": {
+    "sop": "docs/financial-normalization-sop.md",
+    "module": "scripts/source_evidence_policy.py",
+    "tests": "scripts/test_source_evidence_policy.py",
+    "status": "implemented_on_branch_pending_main",
+    "scan_case": "BSR 2026Q2 page31 found through bounded visual fallback"
   }
 }
