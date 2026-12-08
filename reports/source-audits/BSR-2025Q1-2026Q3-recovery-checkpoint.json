@@ -1,0 +1,219 @@
+{
+  "ticker": "BSR",
+  "status": "historical_recovery_prepared",
+  "base_commit": "6589c36c3adfd4582867b0401cf8284c9b6c13f3",
+  "previous_TCX": {
+    "ci": 48172593260,
+    "production": 48172593008,
+    "status": "success"
+  },
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/BSR_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "equity": 55937459,
+      "scope": "BCTC hợp nhất Quý I/2025",
+      "missing": [
+        "revenue",
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow",
+        "pb"
+      ],
+      "pb_status": "pending_raw_close_and_same_date_ordinary_shares_parent_equity",
+      "cash_status": "pending_2025_original_visual",
+      "prior_values": {}
+    },
+    {
+      "period": "2025-Q2",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/BSR_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+      "equity": 56547373,
+      "scope": "BCTC hợp nhất Quý II/2025",
+      "missing": [
+        "revenue",
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow",
+        "pb"
+      ],
+      "pb_status": "pending_raw_close_and_same_date_ordinary_shares_parent_equity",
+      "cash_status": "pending_2025_original_visual",
+      "prior_values": {}
+    },
+    {
+      "period": "2025-Q3",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/BSR_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
+      "equity": 57453743,
+      "scope": "BCTC hợp nhất Quý III/2025",
+      "missing": [
+        "revenue",
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow",
+        "pb"
+      ],
+      "pb_status": "pending_raw_close_and_same_date_ordinary_shares_parent_equity",
+      "cash_status": "pending_2025_original_visual",
+      "prior_values": {
+        "operating_cash_flow_ytd": 266797,
+        "investing_cash_flow_ytd": -715062,
+        "financing_cash_flow_ytd": 95810652,
+        "net_cash_change_ytd": 20,
+        "cash_beginning": 28994991,
+        "cash_ending": 50,
+        "foreign_exchange_effect_ytd": 354813,
+        "cash_beginning_reported_ytd": 28994991
+      }
+    },
+    {
+      "period": "2025-Q4",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/BSR_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
+      "equity": 60485414,
+      "scope": "BCTC hợp nhất Quý IV/2025",
+      "missing": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow",
+        "pb"
+      ],
+      "pb_status": "pending_raw_close_and_same_date_ordinary_shares_parent_equity",
+      "cash_status": "pending_2025_original_visual",
+      "prior_values": {
+        "operating_cash_flow_calculation": "current YTD minus previous quarter YTD",
+        "investing_cash_flow_calculation": "current YTD minus previous quarter YTD",
+        "financing_cash_flow_calculation": "current YTD minus previous quarter YTD",
+        "net_cash_change_calculation": "current YTD minus previous quarter YTD",
+        "cash_beginning_calculation": "previous quarter closing cash",
+        "foreign_exchange_effect_calculation": "current YTD minus previous quarter YTD",
+        "cash_beginning": 50,
+        "cash_ending": 7625816,
+        "cash_beginning_reported_ytd": 28994991
+      }
+    },
+    {
+      "period": "2026-Q1",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/BSR_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+      "equity": 68778606,
+      "scope": "BCTC hợp nhất Quý I/2026",
+      "missing": [
+        "pb"
+      ],
+      "pb_status": "pending_raw_close_and_same_date_ordinary_shares_parent_equity",
+      "cash_status": "verified_preserve",
+      "prior_values": {
+        "operating_cash_flow_calculation": "Q1 equals YTD Q1",
+        "investing_cash_flow_calculation": "Q1 equals YTD Q1",
+        "financing_cash_flow_calculation": "Q1 equals YTD Q1",
+        "net_cash_change_calculation": "Q1 equals YTD Q1",
+        "foreign_exchange_effect_calculation": "Q1 equals YTD Q1",
+        "operating_cash_flow": -597729.675727,
+        "investing_cash_flow": -3262905.004551,
+        "financing_cash_flow": 2893539.191471,
+        "net_cash_change": -967095.488807,
+        "cash_beginning": 7625822.768599,
+        "foreign_exchange_effect": -23809.104811,
+        "cash_ending": 6634918.174981,
+        "operating_cash_flow_ytd": -597729.675727,
+        "investing_cash_flow_ytd": -3262905.004551,
+        "financing_cash_flow_ytd": 2893539.191471,
+        "net_cash_change_ytd": -967095.488807,
+        "foreign_exchange_effect_ytd": -23809.104811,
+        "cash_beginning_reported_ytd": 7625822.768599,
+        "cash_ending_ytd": 6634918.174981
+      }
+    },
+    {
+      "period": "2026-Q2",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/BSR_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
+      "equity": 74359831,
+      "scope": "BCTC hợp nhất Quý II/2026, chưa soát xét",
+      "missing": [
+        "pb"
+      ],
+      "pb_status": "pending_raw_close_and_same_date_ordinary_shares_parent_equity",
+      "cash_status": "verified_preserve",
+      "prior_values": {
+        "operating_cash_flow_calculation": "current YTD minus previous quarter YTD",
+        "investing_cash_flow_calculation": "current YTD minus previous quarter YTD",
+        "financing_cash_flow_calculation": "current YTD minus previous quarter YTD",
+        "net_cash_change_calculation": "current YTD minus previous quarter YTD",
+        "cash_beginning_calculation": "previous quarter closing cash",
+        "foreign_exchange_effect_calculation": "current YTD minus previous quarter YTD",
+        "operating_cash_flow": 7428806.015087,
+        "investing_cash_flow": -6729096.14146,
+        "financing_cash_flow": -631403.48282,
+        "net_cash_change": 68306.390807,
+        "foreign_exchange_effect": -43567.901424,
+        "cash_beginning": 6634918.174981,
+        "cash_ending": 6659656.664364,
+        "operating_cash_flow_ytd": 6831076.33936,
+        "investing_cash_flow_ytd": -9992001.146011,
+        "financing_cash_flow_ytd": 2262135.708651,
+        "net_cash_change_ytd": -898789.098,
+        "foreign_exchange_effect_ytd": -67377.006235,
+        "cash_beginning_reported_ytd": 7625822.768599,
+        "cash_ending_ytd": 6659656.664364
+      }
+    },
+    {
+      "period": "2026-Q3",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/BSR_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+      "equity": 83524554.058453,
+      "scope": "consolidated",
+      "missing": [
+        "pb"
+      ],
+      "pb_status": "pending_raw_close_and_same_date_ordinary_shares_parent_equity",
+      "cash_status": "verified_preserve",
+      "prior_values": {
+        "operating_cash_flow_ytd": 14483236.20186,
+        "investing_cash_flow_ytd": -21844847.497191,
+        "financing_cash_flow_ytd": 1516553.70467,
+        "net_cash_change_ytd": -5845057.590661,
+        "cash_beginning_reported_ytd": 7663008.773244,
+        "foreign_exchange_effect_ytd": -59559.561675,
+        "cash_ending_ytd": 1758391.620908,
+        "operating_cash_flow": 7689621.149975,
+        "investing_cash_flow": -11853118.15119,
+        "financing_cash_flow": -745585.486801,
+        "net_cash_change": -4909082.488016,
+        "foreign_exchange_effect": 7817.44456,
+        "cash_beginning": 6659656.664364,
+        "cash_ending": 1758391.620908
+      }
+    }
+  ],
+  "reuse": {
+    "q3_audit": "reports/source-audits/BSR-2026Q3-visual-vnd-pending-H1.json",
+    "q1_q2_audit": "reports/source-audits/BSR-2026Q1-Q2-original-cash.json",
+    "q3_h1_artifact": 15858923674,
+    "q1_q2_artifact": 15864888481,
+    "scope": "consolidated",
+    "q3_exact_equity_vnd": 83524554058453,
+    "q3_exact_nci_vnd": 31960724870,
+    "q3_exact_share_capital_vnd": 50072996860000,
+    "reviewed_H1_vs_original": {
+      "original_pbt_vnd": 17732691952891,
+      "original_pat_vnd": 15726547006519,
+      "pbt_delta_vnd": 192983952861,
+      "pat_delta_vnd": 206165797750,
+      "cause_status": "reviewed_vintage_delta_confirmed_specific_cause_pending_issuer_explanation"
+    },
+    "cash_opening_vintage_delta_vnd": 37186004645,
+    "policy": "Preserve 2026 signed source B03 and Q3 reviewed-H1 bridge. No redownload these sources; use prior artifacts for missing ownership and income details. Original-vintage quarterly P/B uses total equity minus NCI, actual ordinary shares, raw close; do not infer shares from later capital increase."
+  },
+  "exceptions": [
+    {
+      "period": "2025-Q1",
+      "type": "profit_vintage",
+      "delta_vnd": -224873694,
+      "policy": "Keep original vs comparative profit versions separate; inspect source and later signed comparatives, no silent overwrite."
+    },
+    {
+      "period": "2026-Q2",
+      "type": "reviewed_H1_vintage",
+      "policy": "Maintain original and reviewed B01/B02/B03 separately, do not combine opening cash or profit bases."
+    }
+  ],
+  "next": "Recover four 2025 originals and seven prices; save prices once; inspect existing 2026 artifacts for equity NCI and share capital/ownership; correct historical B01/B02/B03 with FX separate."
+}
