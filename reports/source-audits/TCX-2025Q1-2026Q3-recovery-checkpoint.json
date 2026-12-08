@@ -1,6 +1,6 @@
 {
   "ticker": "TCX",
-  "status": "seven_detailed_periods_seven_cash_totals_four_pb_pending_ci",
+  "status": "seven_detailed_periods_four_pb_code71_explained_release_gate",
   "base_commit": "a331e7fb0e2e9cd7c2ff5a827f51c9c3a6b81a15",
   "previous_VND": {
     "validation": 48096711572,
@@ -314,7 +314,7 @@
     },
     "policy": "No reprocessing source-approved Q3 values; keep negative gross proceeds quarantined. P/B requires matching exact date raw close and source share-count basis."
   },
-  "next": "Confirm latest data and browser CI; assess convertible equity P/B basis and gross receipt exception; keep explicit original-source discrepancies; deploy after gate.",
+  "next": "Confirm newest CI and browser; release with documented quarantined gross receipt fields; production parity, then next incomplete ticker.",
   "price_evidence": {
     "run": 48102424109,
     "job": 147605034044,
@@ -944,5 +944,6 @@
   "h1_2026_bridge_audit": "reports/source-audits/TCX-2026H1-quarter-bridge-and-historical-pb.json",
   "historical_2025_b02_b03_audit": "reports/source-audits/TCX-2025-original-B02-B03-visual-bridge.json",
   "b01_b02_2025_h1_detail_audit": "reports/source-audits/TCX-2025H1-B01-B02-detail-visual.json",
-  "b01_b02_2025_h2_detail_audit": "reports/source-audits/TCX-2025H2-B01-B02-detail-visual.json"
+  "b01_b02_2025_h2_detail_audit": "reports/source-audits/TCX-2025H2-B01-B02-detail-visual.json",
+  "convertible_option_reconciliation": "reports/source-audits/TCX-2026-convertible-option-code71-reconciliation.json"
 }
