@@ -195,3 +195,26 @@ z=e["broker_fvtpl_loss"]
 assert z["printed_vnd"]+z["warrant_loss_vnd"]==z["derived_vnd"]==z["q2_ytd_vnd"]-z["q2_quarter_vnd"]
 assert rows[0]["broker_fvtpl_loss"]*1000000==z["derived_vnd"]
 print("PASS TCX all four 2025 detailed visual statements, 40 identities and explicit source subtotal exceptions")
+
+# Convertible-loan equity note reconciliation. Do not publish negative gross receipts.
+e=json.loads((root/"reports/source-audits/TCX-2026-convertible-option-code71-reconciliation.json").read_text(),parse_float=D)
+assert e["all_listed_pages_visual_reviewed"] and len(e["checks"])==5
+assert all(v==0 for v in e["checks"].values())
+v1,v2,v3=e["cumulative"]
+for v in (v1,v2,v3): assert v["code71"]==v["esop"]+v["option"]
+assert v1["code71"]==hist["q1_cash"]["share_issue_proceeds"]
+assert v2["code71"]==J["share_issue_proceeds"]
+assert v3["code71"]==C["share_issue_proceeds"]
+assert v2["code71"]-v1["code71"]==v2["option"]-v1["option"]==-218596904893
+assert v3["code71"]-v2["code71"]==v3["esop"]-v2["esop"]-v2["option"]==-4397443607
+for n,s in zip((4,5),e["pb_basis"]["sensitivity"]):
+    r=rows[n]
+    assert s["total_reported_equity_vnd"]==r["parent_equity"]*1000000
+    assert s["convertible_option_vnd"]==r["convertible_equity_component"]*1000000
+    assert s["book_equity_excluding_option_vnd"]==s["total_reported_equity_vnd"]-s["convertible_option_vnd"]
+    assert r["pb"]==s["reported_rounded"]==(D(s["market_cap_vnd"])/s["total_reported_equity_vnd"]).quantize(D(".01"),rounding=ROUND_HALF_UP)
+    assert s["excluding_rounded"]==(D(s["market_cap_vnd"])/s["book_equity_excluding_option_vnd"]).quantize(D(".01"),rounding=ROUND_HALF_UP)
+assert rows[5]["share_issue_proceeds"] is None and rows[6]["share_issue_proceeds"] is None
+assert rows[6]["asset_disposal_proceeds"] is None
+assert len(e["queue"])==3 and all(x["release_value"] is None for x in e["queue"])
+print("PASS TCX note25 code71 numeric explanation, P/B reported-equity basis and 3 quarantined gross components")
