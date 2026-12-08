@@ -33,19 +33,28 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  await page.locator('[data-statement="cashflow"]').click();
  await page.locator('#stockCashflowBasis').selectOption('quarter');
  const labels=[/^Lưu chuyển tiền thuần từ hoạt động kinh doanh$/,/^Lưu chuyển tiền thuần từ hoạt động đầu tư$/,/^Lưu chuyển tiền thuần từ hoạt động tài chính$/];
- for(const label of labels) assert.equal(await cell(label,'Q3/2026'),'—',String(label));
+ assert.equal(await cell(labels[0],'Q3/2026'),'—','CFO must remain withheld');
+ await check(labels[1],-11488.661688);
+ await check(labels[2],-4069644.995473);
  await page.locator('#stockCashflowBasis').selectOption('ytd');
  for(const [i,n] of [10118897.707838,-16803.923776,-9297518.581534].entries())await check(labels[i],n);
  await page.locator('[data-statement="ratios"]').click();
+ assert.match(await cell(/^P\/B/i,'Q3/2026'),/^1\.77 lần \(theo vốn đã ghi nhận\)$/);
  for(const [label,n] of [[/^ROA \(%\)$/i,2.82],[/^ROE \(%\)$/i,8.16]]){
   const raw=await cell(label,'Q3/2026');assert.match(raw,/^-?[\d,]+(?:\.\d+)?%$/);assert.ok(Math.abs(number(raw.slice(0,-1))-n)<=0.0500001,raw);
  }
 }
-assert.ok(!(await page.locator('#stockStatementHead').innerText()).includes('Q1/2025'),'historical scope not source verified');
+const expectedPB=[['Q1/2025','2.14'],['Q2/2025','1.51'],['Q3/2025','1.81'],['Q4/2025','1.66'],['Q1/2026','1.70'],['Q2/2026','2.01'],['Q3/2026','1.77']];
+for(const [period,pb] of expectedPB){
+ assert.ok((await page.locator('#stockStatementHead').innerText()).includes(period),period+' missing from standalone scope');
+ const raw=await cell(/^P\/B/i,period);
+ assert.equal(raw,pb+' lần'+(period==='Q3/2026'?' (theo vốn đã ghi nhận)':''),period);
+}
 await page.locator('#stockReportBasis').selectOption('consolidated');
-await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q1/2025')&&!document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
+await page.waitForFunction(()=>!document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
+assert.ok(!(await page.locator('#stockStatementHead').innerText()).includes('Q1/2025'),'historical standalone reports must not be labelled consolidated');
 await page.locator('#stockReportBasis').selectOption('separate');
-await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
+await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q1/2025')&&document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
 await page.screenshot({path:'hcm-quarter-browser.png',fullPage:true});
 assert.deepEqual(errors,[]);
 console.log('HCM browser acceptance checks passed');
