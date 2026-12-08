@@ -65,7 +65,7 @@
     "broker_other_operating_revenue": 61438323627,
     "broker_total_operating_expenses": 625287099412,
     "broker_fvtpl_loss": 298842936378,
-    "broker_provision_expense": 4741291390,
+    "broker_provision_expense": 0,
     "broker_trading_expense": 17153262923,
     "broker_brokerage_expense": 248107220080,
     "broker_underwriting_expense": 202982864,
@@ -102,7 +102,8 @@
     "share_issue_proceeds": 0,
     "new_borrowings": 66737013304857,
     "borrowing_repayments": -56982985552641,
-    "dividends_paid": -23042000
+    "dividends_paid": -23042000,
+    "broker_afs_loss": 4741291390
   },
   "opening_exact_vnd": {
     "total_assets": 73507302559722,
@@ -326,5 +327,17 @@
     "foreign_exchange_effect_calculation": "reported as standalone quarter"
   },
   "source_note": "Source B01 codes 270/300/400/418, B02 code20 (revenue), 90,100,200,201,203; B03 code60/70/80/90/101/103, FX codes102/104 embedded. Verify exact VND; legacy revenue 6677 was FX income code41, not revenue; quarantine all remaining unsupported legacy fields. No period 2024 added.",
-  "next": "Q2/2025 first-issued and reviewed H1, then Q3/Q4/2025, Q1/Q2/2026; Q3/2026 already verified, do not extract again."
+  "next": "Q2/2025 first-issued and reviewed H1, then Q3/Q4/2025, Q1/Q2/2026; Q3/2026 already verified, do not extract again.",
+  "afs_mapping_correction": {
+    "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/SSI_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+    "pdf_page": 11,
+    "printed_page": 8,
+    "code23_afs_reclassification_loss_vnd": 4741291390,
+    "code24_provision_expense_vnd": 0,
+    "code24_note": "Not presented in first-issued Q1 table; expenses sum exactly without separate provision. Later Q1/2026 comparative explicitly reports zero.",
+    "old_broker_provision_expense_vnd": 4741291390,
+    "visual_verified": true,
+    "expense_residual_vnd": 0,
+    "aggregates_unchanged": true
+  }
 }
