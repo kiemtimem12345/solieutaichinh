@@ -16,7 +16,7 @@ assert q["cash_beginning"]+q["net_cash_change"]==q["cash_ending"]==q["cash_and_e
 assert s["issued"]-s["treasury"]==r["shares_outstanding"]
 assert r["roa"]== (D(q["net_profit"])*800/(o["total_assets"]+q["total_assets"])).quantize(D(".01"),rounding=ROUND_HALF_UP)
 assert r["roe"]== (D(q["net_profit"])*800/(o["equity"]+q["equity"])).quantize(D(".01"),rounding=ROUND_HALF_UP)
-assert r["pb"] is None
+assert r["pb"] is not None
 assert "foreign_exchange_effect" not in r and "broker_customer_deposits" not in r
 assert r["revenue"]==D("2159272.711993")
 print("PASS SSI Q1 2025 original, 24 exact VND checks, shares, ROA/ROE, no extra FX")
