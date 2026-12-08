@@ -38,7 +38,7 @@
     "equity": 32066318460762,
     "cash": 3646492763118
   },
-  "next": "Complete Q1/2026 detailed mapping and canonical update; Q1 issuer share count established by text; consolidated share note visual pending. Then Q2/2026 source gates and remaining P/B publication. Do not redownload prices or reopen AFS without new evidence.",
+  "next": "Q1 core and P/B on branch; verify CI and fill remaining Q1 detail only if evidence available. Q2 reviewed H1 minus original Q1 cash bridge computed; compare Q2 original before selecting source vintage and adding remaining fields. Do not repeat cached prices.",
   "q2_original_income_bridge": {
     "source": "https://tuyendung.ssi.com.vn/upload/files/IR/20260730%20-%20SSI%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Quy%202%20nam%202026_signed.pdf",
     "printed_pages": [
@@ -141,11 +141,12 @@
   "new_exception_queue": {
     "period": "2025-Q1",
     "field": "broker_provision_expense",
-    "status": "corrected_original_visual_verified_pending_ci",
+    "status": "corrected_original_visual_verified_ci_pass",
     "amount_vnd": 4741291390,
     "evidence": "Q2/2026 comparative B02 printed p8 shows H1/2025 code23 AFS loss 4,741,291,390 and code24 zero, Q2/2025 both zero. Existing Q1/2025 ledger maps amount to provision expense. Recheck original Q1 code23/24 only; do not rerun entire quarter or alter aggregates.",
     "additional_evidence": "Signed Q1/2026 comparative B02 PDF p11 visually confirms Q1/2025 code23 AFS loss 4741291390 and code24 zero; comparative B03 p15 code14 independently confirms. First-issued Q1/2025 code23/24 targeted review remains pending.",
-    "correction_commit": "74b123709431919e0d8ea8a0fd19e86a5f4b05b0"
+    "correction_commit": "74b123709431919e0d8ea8a0fd19e86a5f4b05b0",
+    "ci_run": 48043841786
   },
   "recovery_run": 48041168792,
   "original_visual_evidence": {
@@ -265,7 +266,7 @@
     "fx_policy": "Opening and closing FX components embedded within cash balances; do not add FX movement again.",
     "ownership_note_pending": true,
     "issued_shares_derived_from_capital_only": 2493089220,
-    "canonical_update": false
+    "canonical_update": true
   },
   "q1_ownership_evidence": {
     "scope": "issuer_only_for_share_count",
@@ -285,7 +286,7 @@
     "share_residual": 0
   },
   "pb_candidate": {
-    "status": "calculated_not_published",
+    "status": "branch_updated_not_production",
     "price_vnd": 26950,
     "price_date": "2026-03-31",
     "price_audit": "reports/source-audits/SSI-2025Q1-2026Q3-pb-raw-prices.json",
@@ -295,5 +296,194 @@
     "market_cap_vnd": 67135084416400,
     "pb_unrounded": 1.6979749736123846,
     "pb": 1.7
+  },
+  "legacy_snapshot": {
+    "symbol": "SSI",
+    "period": "2026-Q1",
+    "total_assets": null,
+    "total_liabilities": null,
+    "equity": null,
+    "pretax_profit": null,
+    "net_profit": null,
+    "net_profit_attributable": 1277910,
+    "revenue": null,
+    "roa": null,
+    "roe": null,
+    "unit": "triệu VND",
+    "ratio_unit": "%/năm (tính từ lợi nhuận quý khi đủ dữ liệu bình quân đầu/cuối kỳ)",
+    "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/SSI_Baocaotaichinh_Q1_2026_Hopnhat.zip",
+    "source_index_url": "https://finance.vietstock.vn/SSI/tai-tai-lieu.htm?doctype=1",
+    "report_type": "BCTC hợp nhất SSI 2026-Q1 (phát hiện tự động qua VietstockFinance; chờ trích xuất)",
+    "source_pages": "Chưa trích xuất được đủ chỉ tiêu; xem PDF/ZIP trong đường dẫn VietstockFinance.",
+    "quarter_profit_basis": "Chỉ lưu số liệu khi cột phát sinh riêng của quý được trích xuất và cân đối hợp lệ.",
+    "verification_status": "manual_review_required_pending_extraction",
+    "source_validation": {
+      "reviewed_at": "2026-10-23T10:18:13+00:00",
+      "single_source_policy": "Chỉ danh mục VietstockFinance và tệp do danh mục đó liên kết.",
+      "source_catalog_url": "https://finance.vietstock.vn/SSI/tai-tai-lieu.htm?doctype=1",
+      "source_document_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/SSI_Baocaotaichinh_Q1_2026_Hopnhat.zip",
+      "listing_title": "Báo cáo tài chính Hợp nhất quý 1 năm 2026  | BCTC Hợp nhất quý 1 năm 2026  | https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY 1/SSI_Baocaotaichinh_Q1_2026_Hopnhat.zip",
+      "document_id": "543252",
+      "manually_visual_reviewed": false,
+      "extraction_deferred_for_short_batch": true,
+      "ocr_deferred_to_archive_workflow": true,
+      "ocr_deferred_at": "2026-10-23T10:45:55+00:00",
+      "ocr_deferred_reason": "Không có binary Poppler/Tesseract trong lô đồng bộ ngắn; giữ báo cáo chờ workflow OCR kho tài liệu.",
+      "last_extraction_attempt_at": "2026-10-23T10:45:55+00:00"
+    },
+    "published_at": "2026-04-23",
+    "source_archive_file": "reports/raw/SSI/auto-ssi-20261021/db31c1b217302841.zip",
+    "source_archive_source": "VietstockFinance document index",
+    "source_archive_title": "Báo cáo tài chính Hợp nhất quý 1 năm 2026 Báo cáo tài chính Hợp nhất quý 1 năm 2026  ",
+    "source_archive_linked_at": "2026-10-23T10:41:00.298084+00:00",
+    "core_financial_extracted_fields": [
+      "net_profit",
+      "pretax_profit"
+    ],
+    "core_financial_extraction_source": "reports/raw/SSI/auto-ssi-20261021/db31c1b217302841.zip",
+    "core_financial_extraction_pages": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "core_financial_extraction_status": "manual_review_required_pending_extraction",
+    "core_financial_extraction_updated_at": "2026-10-25T21:21:13+00:00",
+    "core_financial_extraction_note": "Đã có đủ trang nguồn mục tiêu nhưng hai lượt phân tích trên cùng văn bản vẫn không tạo được bộ chỉ tiêu lõi cân đối. Các số OCR chưa cân đối được lưu riêng để đối chiếu; chỉ tiêu chính chưa xác minh được để trống.",
+    "cash_and_equivalents": 918819,
+    "financial_line_items_extracted_fields": [
+      "cash_and_equivalents",
+      "cashflow_period_basis",
+      "income_tax"
+    ],
+    "financial_line_items_status": "auto_extracted_pending_visual_review",
+    "financial_line_items_schema_version": "2026-10-26-bank-reconciliation-cashflow-v5",
+    "financial_line_items_schema_updated_at": "2026-10-25T21:21:12+00:00",
+    "financial_line_items_source": "reports/raw/SSI/auto-ssi-20261021/db31c1b217302841.zip",
+    "financial_line_items_updated_at": "2026-10-25T09:06:22+00:00",
+    "financial_line_items_note": "Trích xuất từ văn bản PDF/ZIP đã lưu; cần đối chiếu trực quan với báo cáo gốc. Tổng thuế được đối chiếu từ lợi nhuận trước thuế trừ lợi nhuận sau thuế.",
+    "financial_line_items_prior_values": {},
+    "financial_line_items_rejected_values": {},
+    "income_tax": 315837,
+    "income_tax_calculation": "Lợi nhuận trước thuế - lợi nhuận sau thuế; chỉ dùng khi hai tổng lợi nhuận của cùng kỳ đã có.",
+    "ratio_source_pages": [
+      4,
+      5,
+      6,
+      13
+    ],
+    "ratio_calculations": {
+      "roa": "Lợi nhuận sau thuế quý riêng 2026-Q1 1277595 triệu đồng / bình quân tổng tài sản đầu và cuối quý (94049979; 93113743) × 4 × 100.",
+      "roe": "Lợi nhuận sau thuế phân bổ cho chủ sở hữu quý riêng 2026-Q1 1277910 triệu đồng / bình quân vốn chủ sở hữu đầu và cuối quý (32066318; 39668194) × 4 × 100."
+    },
+    "ratio_verification_status": "derived_from_vietstock_ocr_pending_visual_review",
+    "ratio_note": "Trích xuất từ BCTC hợp nhất VietstockFinance; lợi nhuận phân bổ cho chủ sở hữu lấy dòng 201, bảng cân đối lấy tổng cuối kỳ. Tổng tài sản, nợ và vốn trong báo cáo gốc có phần thập phân triệu đồng; do lưu dữ liệu ở đơn vị triệu VND làm tròn, vốn chủ sở hữu được chuẩn hóa 1 triệu để phương trình tổng tài sản = nợ phải trả + vốn chủ sở hữu khớp. Chưa xác minh trực quan PDF.",
+    "core_financial_extraction_unverified_values": {
+      "total_assets": 93113743,
+      "total_liabilities": 53445550,
+      "equity": 39668193,
+      "pretax_profit": 1593432,
+      "net_profit": 1277595,
+      "roa": 5.46,
+      "roe": 14.25
+    },
+    "core_financial_extraction_unverified_values_parser_version": "legacy-parser-before-ngan-vnd-unit-fix",
+    "verification_status_note": "Cần đối chiếu trực quan với PDF VietstockFinance trước khi công bố các chỉ tiêu lõi.",
+    "core_financial_extraction_parser_version": "2026-10-23-ngan-vnd-unit-v2-statement-rows",
+    "core_financial_extraction_evidence_fingerprint": "127b8afea693e4e44e0151e4e3b3037a02fa06e8d7e9fcebccadedc6c64b99df",
+    "core_financial_extraction_evidence_attempt_count": 1,
+    "core_financial_extraction_calculations": {
+      "balance_totals_withheld": "asset/liability/equity totals did not fully reconcile"
+    },
+    "core_financial_extraction_attempt_count": 1,
+    "cashflow_period_basis": "quarterly_reported",
+    "core_financial_extraction_stable_evidence_count": 4,
+    "core_financial_extraction_stable_evidence_updated_at": "2026-10-25T21:21:13+00:00",
+    "core_financial_extraction_manual_terminal": true
+  },
+  "canonical_exact_vnd": {
+    "total_assets": 93113743341650,
+    "current_assets": 88250126248028,
+    "non_current_assets": 4863617093622,
+    "total_liabilities": 53445549677868,
+    "current_liabilities": 53335771681509,
+    "long_term_liabilities": 109777996359,
+    "equity": 39668193663782,
+    "noncontrolling_equity": 129869801698,
+    "cash_and_equivalents": 918819193257,
+    "share_capital": 24930892200000,
+    "treasury_stock_value": -19115006409,
+    "broker_short_term_borrowings": 51965687273649,
+    "broker_fvtpl_assets": 42429158672736,
+    "broker_held_to_maturity_assets": 3732227578514,
+    "broker_lending_assets": 36928298611202,
+    "broker_afs_assets": 752741100419,
+    "revenue": 3178135157313,
+    "broker_total_operating_expenses": 897883040254,
+    "financial_income": 116970585046,
+    "financial_expense": 753862801205,
+    "interest_expense": 707403814318,
+    "admin_expense": 47637187798,
+    "operating_profit": 1595722713102,
+    "other_income": 412089580,
+    "other_expense": 2702888178,
+    "other_profit": -2290798598,
+    "pretax_profit": 1593431914504,
+    "income_tax": 315837116603,
+    "income_tax_current": 300862943049,
+    "income_tax_deferred": 14974173554,
+    "net_profit": 1277594797901,
+    "net_profit_attributable": 1277909840913,
+    "net_profit_noncontrolling": -315043012,
+    "operating_cash_flow": -1058707466231,
+    "investing_cash_flow": 298249934305,
+    "financing_cash_flow": -1967216037935,
+    "net_cash_change": -2727673569861,
+    "cash_beginning": 3646492763118,
+    "cash_ending": 918819193257,
+    "share_issue_proceeds": 6227744370000,
+    "new_borrowings": 87961857892268,
+    "borrowing_repayments": -96156672483203,
+    "dividends_paid": -145817000,
+    "parent_equity": 39538323862084,
+    "non_controlling_interest_equity": 129869801698
+  },
+  "canonical_status": "branch_updated_pending_ci_detail_pending",
+  "q2_reviewed_bridge_candidate": {
+    "status": "reviewed_H1_minus_original_Q1_not_first_issued_Q2",
+    "source_ledger": "reports/source-audits/SSI-2026Q3-consolidated-visual-vnd-pending-H1.json",
+    "cash_exact_vnd": {
+      "operating_cash_flow": -2791898509237,
+      "investing_cash_flow": 238779368608,
+      "financing_cash_flow": 2165821570238,
+      "net_cash_change": -387297570391,
+      "share_issue_proceeds": 100000000000,
+      "new_borrowings": 70406731279418,
+      "borrowing_repayments": -68340826267180,
+      "dividends_paid": -83442000,
+      "cash_beginning": 918819193257,
+      "cash_ending": 531521622866
+    },
+    "balance_exact_vnd": {
+      "total_assets": 96460587873471,
+      "total_liabilities": 55736629161957,
+      "equity": 40723958711514,
+      "noncontrolling_equity": 130628588298,
+      "cash_ending": 531521622866
+    },
+    "checks": {
+      "cash_sections": 0,
+      "cash_bridge": 0,
+      "cff": 0,
+      "balance": 0
+    },
+    "original_q2_income_already_text_verified": true
   }
 }
