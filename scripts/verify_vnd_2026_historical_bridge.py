@@ -49,3 +49,24 @@ for i,expected in ((3,"1.42"),(4,"1.12"),(5,"1.26"),(6,".97")):
     assert r["pb"]==v["pb"]==round(D(cap)/eq,2)==D(expected)
     assert abs(r["bvps"]-D(eq)/r["shares_outstanding"])<D(".000001")
 print("PASS VND signed Q1 B01/B02/B03, KPMG H1-minus-Q1 quarter cash and profit, 24 exact residuals and four P/B")
+
+detail=load("reports/source-audits/VND-2026Q2-B01-B02-visual.json")
+v=detail["exact_vnd"]; r=rows[5]
+assert detail["reviewed_h1_bridge_match"] and detail["artifact_id"]==16175704890
+assert len(detail["checks"])==14 and all(x==0 for x in detail["checks"].values())
+for k,x in v.items(): assert r[k]*1000000==x,k
+assert v["total_assets"]==v["current_assets"]+v["non_current_assets"]
+assert v["current_assets"]==v["current_financial_assets"]+v["current_other_assets"]
+assert v["non_current_assets"]==sum(v[k] for k in ("long_term_financial_assets","fixed_assets","long_term_construction_in_progress","other_non_current_assets"))
+assert v["total_liabilities"]==v["current_liabilities"]+v["long_term_liabilities"]
+assert v["equity"]==v["share_capital"]+v["share_premium"]+v["retained_earnings"]
+assert v["revenue"]==sum(v[k] for k in ("broker_fvtpl_gain","broker_held_to_maturity_income","broker_lending_income","broker_brokerage_revenue","broker_underwriting_revenue","broker_custody_revenue","broker_financial_advisory_revenue","broker_other_operating_revenue"))
+assert v["broker_total_operating_expenses"]==sum(v[k] for k in ("broker_fvtpl_loss","broker_lending_cost","broker_trading_expense","broker_brokerage_expense","broker_underwriting_expense","broker_advisory_expense","broker_custody_expense","broker_financial_advisory_expense","broker_other_operating_expense"))
+assert v["income_tax"]==v["income_tax_current"]+v["income_tax_deferred"]
+assert r["eps"]==detail["eps_vnd"] and r["broker_customer_deposits"] is None
+assert r["client_brokerage_cash_off_balance"]*1000000==4950504157060
+e=a["income_2025_vintage_exception"]["component_evidence"]
+for k in ("fvtpl_gain","fvtpl_dividend_interest","provision_and_loan_expense","revenue","operating_expenses"):
+    assert e["comparative_H1_"+k]-e["original_H1_"+k]==e["delta_vnd"]==42042172496
+assert a["income_2025_vintage_exception"]["status"]=="unresolved_presentation_vintage_do_not_reallocate"
+print("PASS VND original Q2 2026 detail and 42.042bn H1 comparative component reconciliation; preserve source vintages")
