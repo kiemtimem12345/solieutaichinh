@@ -175,3 +175,39 @@ assert r3["parent_equity"]*1000000==b3["equity"]-b3["noncontrolling_equity"]
 assert r3["price"]==a["price_evidence"]["rows"][2]["price_vnd"]==26200
 assert r3["pb"]==round(Decimal(r3["price"]*r3["shares_outstanding"])/(b3["equity"]-b3["noncontrolling_equity"]),2)==Decimal("1.41")
 print("PASS BSR 2025 Q3: original B01/B02, 9M minus reviewed H1 exact cash, 17 income bridges and P/B")
+
+# Q4 2025: exact source section totals, documented printed CFI discrepancy.
+u=load("reports/source-audits/BSR-2025Q4-original-B01-B02-B03-visual.json")
+r4=rows[3]; b4=u["exact_b01"]; p4=u["exact_b02"]; y4=u["exact_fy_b03"]; c4=u["exact_q4_b03"]
+assert u["scope"]=="consolidated" and u["ownership"]["visual_verified"]
+assert len(u["checks"])==43 and all(v==0 for v in u["checks"].values())
+assert b4["total_assets"]==b4["total_liabilities"]+b4["equity"]==b4["current_assets"]+b4["non_current_assets"]
+assert b4["equity"]==sum(b4[x] for x in ("share_capital","development_fund","other_equity_funds","retained_earnings","noncontrolling_equity"))
+assert y4["cash_beginning"]==y3["cash_beginning"] and c4["cash_beginning"]==y3["cash_ending"]
+assert c4["cash_ending"]==y4["cash_ending"]==b4["cash_and_equivalents"]
+withheld=set(u["cfi_exception"]["withheld_fields"])
+for key,val in {**b4,**p4,**c4}.items():
+    if key in withheld: assert r4[key] is None
+    else: assert r4[key]*1000000==val,key
+for key,val in y4.items():
+    field="cash_beginning_reported_ytd" if key=="cash_beginning" else key+"_ytd"
+    if field in withheld: assert r4[field] is None
+    else: assert r4[field]*1000000==val,key
+    if key not in ("cash_beginning","cash_ending"): assert c4[key]==val-y3[key],key
+for cf in (y4,c4):
+    assert cf["operating_cash_flow"]+cf["investing_cash_flow"]+cf["financing_cash_flow"]==cf["net_cash_change"]
+    assert cf["cash_beginning"]+cf["net_cash_change"]+cf["foreign_exchange_effect"]==cf["cash_ending"]
+    assert sum(cf[x] for x in ("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","dividends_received"))-cf["investing_cash_flow"]==126000000
+    assert cf["new_borrowings"]+cf["borrowing_repayments"]+cf["dividends_paid"]==cf["financing_cash_flow"]
+assert u["cfi_exception"]["residual_vnd"]=={"fy":126000000,"q4":126000000}
+assert withheld<=set(r4["financial_line_items_rejected_fields"])
+assert not withheld.intersection(r4["financial_line_items_manually_verified_fields"])
+for key,val in u["exact_fy_b02"].items():
+    assert r4[key+"_ytd"]*1000000==val,key
+    assert val-t["exact_9m_b02"][key]==p4[key],key
+assert rows[4]["cash_beginning"]*1000000-y4["cash_ending"]==u["next_year_opening_exception"]["delta_vnd"]==7110201
+assert r4["shares_outstanding"]==5007299686 and b4["share_capital"]==r4["shares_outstanding"]*10000
+assert r4["parent_equity"]*1000000==b4["equity"]-b4["noncontrolling_equity"]
+assert r4["price"]==a["price_evidence"]["rows"][3]["price_vnd"]==16100
+assert r4["pb"]==round(Decimal(r4["price"]*r4["shares_outstanding"])/(b4["equity"]-b4["noncontrolling_equity"]),2)==Decimal("1.33")
+print("PASS BSR Q4 2025: signed statements, 43 exact checks, 126m CFI details withheld and capital increase P/B")
