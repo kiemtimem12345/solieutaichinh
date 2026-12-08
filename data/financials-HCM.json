@@ -106,7 +106,24 @@
           "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/HCM_Baocaotaichinh_Q1_2025.pdf#page=4",
           "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/HCM_Baocaotaichinh_Q1_2025.pdf#page=8",
           "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/HCM_Baocaotaichinh_Q1_2025.pdf#page=9"
-        ]
+        ],
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-03-31",
+          "price_unadjusted_vnd": 30600,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHCM~date%3A2025-03-31&size=10",
+          "ordinary_shares_outstanding": 719971114,
+          "parent_equity_million_vnd": 10310678.213284,
+          "existing_balance_equity_million_vnd": 10310679,
+          "existing_balance_equity_difference_vnd": 786716,
+          "nci_applicable": false,
+          "audit": "reports/source-audits/HCM-2025Q1-2026Q3-pb-checkpoint.json",
+          "shares_source": "https://storage.googleapis.com/hsc-cweb/auction/cong-ty-co-phan-chung-khoan-tphcm-qm/20250723-qmua-hsc-bao-cao-tai-chinh-q12025.pdf",
+          "share_visual_verified": true,
+          "volume_crosscheck_status": "matched",
+          "method": "Exact source B01 equity for valuation; preserve previously rounded B01 fields within approved 0.1% tolerance."
+        }
       },
       "current_assets": 30298490,
       "cash_and_equivalents": 1591074,
@@ -205,7 +222,13 @@
       "core_financial_extraction_parser_version": "2026-10-23-ngan-vnd-unit-v2-statement-rows",
       "core_financial_extraction_evidence_fingerprint": "83e6256f205e49da71abc30ece9763421b11cbe6c16364813b5773599197e84e",
       "core_financial_extraction_evidence_attempt_count": 0,
-      "cash_beginning_reported_ytd": 2023945
+      "cash_beginning_reported_ytd": 2023945,
+      "price": 30600,
+      "pb": 2.14,
+      "bvps": 14320.960956336368,
+      "market_cap": 22031116.0884,
+      "shares_outstanding": 719971114,
+      "parent_equity": 10310678.213284
     },
     {
       "symbol": "HCM",
@@ -332,7 +355,24 @@
         },
         "review_method": "source_OCR_text_and_arithmetic_checks",
         "manually_visual_reviewed": false,
-        "status_note": "Rechecked PBT minus reported tax equals net profit exactly. Previous minor-variance label was not reproduced in the checked core values; source rounding adjustments in millions remain logged."
+        "status_note": "Rechecked PBT minus reported tax equals net profit exactly. Previous minor-variance label was not reproduced in the checked core values; source rounding adjustments in millions remain logged.",
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-06-30",
+          "price_unadjusted_vnd": 21400,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHCM~date%3A2025-06-30&size=10",
+          "ordinary_shares_outstanding": 719971114,
+          "parent_equity_million_vnd": 10183915.862513,
+          "existing_balance_equity_million_vnd": 10183915,
+          "existing_balance_equity_difference_vnd": -862513,
+          "nci_applicable": false,
+          "audit": "reports/source-audits/HCM-2025Q1-2026Q3-pb-checkpoint.json",
+          "shares_source": "https://storage.googleapis.com/hsc-cweb/bao-cao-tai-chinh/q22025/hsc-bctc-q2-2025.pdf",
+          "share_visual_verified": false,
+          "volume_crosscheck_status": "matched",
+          "method": "Exact source B01 equity for valuation; preserve previously rounded B01 fields within approved 0.1% tolerance."
+        }
       },
       "current_assets": 34776640,
       "cash_and_equivalents": 1309541,
@@ -453,7 +493,13 @@
           "new_value": 2023945,
           "reason": "Re-extracted previously stored OCR field from the archived VietstockFinance report using corrected note-reference and first-period-dash handling."
         }
-      }
+      },
+      "price": 21400,
+      "pb": 1.51,
+      "bvps": 14144.89507215563,
+      "market_cap": 15407381.8396,
+      "shares_outstanding": 719971114,
+      "parent_equity": 10183915.862513
     },
     {
       "symbol": "HCM",
@@ -832,7 +878,24 @@
           "result": "matched after rounding"
         },
         "review_method": "source_OCR_text_and_arithmetic_checks",
-        "manually_visual_reviewed": false
+        "manually_visual_reviewed": false,
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-12-31",
+          "price_unadjusted_vnd": 22400,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHCM~date%3A2025-12-31&size=10",
+          "ordinary_shares_outstanding": 1079956671,
+          "parent_equity_million_vnd": 14543143.996022,
+          "existing_balance_equity_million_vnd": 14543144,
+          "existing_balance_equity_difference_vnd": 3978,
+          "nci_applicable": false,
+          "audit": "reports/source-audits/HCM-2025Q1-2026Q3-pb-checkpoint.json",
+          "shares_source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/HSC_FY_25_VAS_Signed_VN_4627c391d7/HSC_FY_25_VAS_Signed_VN_4627c391d7.pdf",
+          "share_visual_verified": false,
+          "volume_crosscheck_status": "matched",
+          "method": "Exact source B01 equity for valuation; preserve previously rounded B01 fields within approved 0.1% tolerance."
+        }
       },
       "current_assets": 46331258,
       "cash_and_equivalents": 3701563,
@@ -953,7 +1016,13 @@
           "reason": "Re-extracted previously stored OCR field from the archived VietstockFinance report using corrected note-reference and first-period-dash handling."
         }
       },
-      "cash_beginning_reported_ytd": 6709100
+      "cash_beginning_reported_ytd": 6709100,
+      "price": 22400,
+      "pb": 1.66,
+      "bvps": 13466.414335452539,
+      "market_cap": 24191029.4304,
+      "shares_outstanding": 1079956671,
+      "parent_equity": 14543143.996022
     },
     {
       "symbol": "HCM",
@@ -1066,7 +1135,24 @@
           "result": "matched after rounding"
         },
         "review_method": "source_OCR_text_and_arithmetic_checks",
-        "manually_visual_reviewed": false
+        "manually_visual_reviewed": false,
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-03-31",
+          "price_unadjusted_vnd": 22700,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHCM~date%3A2026-03-31&size=10",
+          "ordinary_shares_outstanding": 1079956671,
+          "parent_equity_million_vnd": 14401977.535416,
+          "existing_balance_equity_million_vnd": 14401978,
+          "existing_balance_equity_difference_vnd": 464584,
+          "nci_applicable": false,
+          "audit": "reports/source-audits/HCM-2025Q1-2026Q3-pb-checkpoint.json",
+          "shares_source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/2026/04/HSC_BCTC_Q1.2026_VIE.pdf",
+          "share_visual_verified": false,
+          "volume_crosscheck_status": "matched",
+          "method": "Exact source B01 equity for valuation; preserve previously rounded B01 fields within approved 0.1% tolerance."
+        }
       },
       "current_assets": 40295278,
       "cash_and_equivalents": 1208989,
@@ -1178,7 +1264,13 @@
           "reason": "Re-extracted previously stored OCR field from the archived VietstockFinance report using corrected note-reference and first-period-dash handling."
         }
       },
-      "cash_beginning_reported_ytd": 3701563
+      "cash_beginning_reported_ytd": 3701563,
+      "price": 22700,
+      "pb": 1.7,
+      "bvps": 13335.69940549587,
+      "market_cap": 24515016.4317,
+      "shares_outstanding": 1079956671,
+      "parent_equity": 14401977.535416
     },
     {
       "symbol": "HCM",
@@ -1305,7 +1397,24 @@
         },
         "review_method": "source_OCR_text_and_arithmetic_checks",
         "manually_visual_reviewed": false,
-        "status_note": "OCR extracted tax line differs by 10,000 VND from pretax profit minus net profit. Keep the quarterly PBT/LNST values and flag tax row for visual confirmation."
+        "status_note": "OCR extracted tax line differs by 10,000 VND from pretax profit minus net profit. Keep the quarterly PBT/LNST values and flag tax row for visual confirmation.",
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-06-30",
+          "price_unadjusted_vnd": 27200,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHCM~date%3A2026-06-30&size=10",
+          "ordinary_shares_outstanding": 1079956671,
+          "parent_equity_million_vnd": 14639794.947893,
+          "existing_balance_equity_million_vnd": 14639795,
+          "existing_balance_equity_difference_vnd": 52107,
+          "nci_applicable": false,
+          "audit": "reports/source-audits/HCM-2025Q1-2026Q3-pb-checkpoint.json",
+          "shares_source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/BCTC_HSC_Q2_2026_VIE_compressed_a78d5c6219/BCTC_HSC_Q2_2026_VIE_compressed_a78d5c6219.pdf",
+          "share_visual_verified": true,
+          "volume_crosscheck_status": "matched",
+          "method": "Exact source B01 equity for valuation; preserve previously rounded B01 fields within approved 0.1% tolerance."
+        }
       },
       "current_assets": 41094101,
       "cash_and_equivalents": 2202389,
@@ -1432,7 +1541,13 @@
           "new_value": 0,
           "reason": "Re-extracted previously stored OCR field from the archived VietstockFinance report using corrected note-reference and first-period-dash handling."
         }
-      }
+      },
+      "price": 27200,
+      "pb": 2.01,
+      "bvps": 13555.909548053525,
+      "market_cap": 29374821.4512,
+      "shares_outstanding": 1079956671,
+      "parent_equity": 14639794.947893
     },
     {
       "symbol": "HCM",
