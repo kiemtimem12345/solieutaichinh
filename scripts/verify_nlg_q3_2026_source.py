@@ -45,6 +45,24 @@ for k,v in {**q,**c}.items():
     assert k in row["financial_line_items_manually_verified_fields"],k
 for k,den in (("roa","total_assets"),("roe","equity")):
     assert row[k]==round(Decimal(q["net_profit"])*800/(h[den]+q[den]),2)
-assert row["pb"] is None
+from source_evidence_policy import check_ownership
+a=load("reports/source-audits/NLG-2025Q1-2026Q3-recovery-checkpoint.json")
+assert len(a["price_evidence"]["rows"])==7
+for x in a["price_evidence"]["rows"]:
+    assert x["price_match"] and x["volume_match"]
+    v,w=x["sources"]["vndirect"],x["sources"]["cafef"]
+    assert v["row"]["code"]==w["row"]["Symbol"]=="NLG"
+    assert v["raw_thousand_vnd"]==w["raw_thousand_vnd"]
+    assert x["price_vnd"]==v["raw_thousand_vnd"]*1000
+z=a["periods"][-1]; p=a["price_evidence"]["rows"][-1]
+assert p["period"]==z["period"]==row["period"] and p["date"]=="2026-09-30"
+assert z["ownership"]["visual_verified"] and z["ownership"]["source_page_1_based"]==49
+assert row["shares_outstanding"]==z["ownership"]["outstanding"]==485097383
+assert q["share_capital"]==row["shares_outstanding"]*10000
+assert q["equity"]-q["noncontrolling_equity"]==row["parent_equity"]*1000000==z["parent_equity_exact_vnd"]
+assert row["market_cap"]*1000000==row["price"]*row["shares_outstanding"]
+assert row["price"]==p["price_vnd"]==21750
+assert row["pb"]==check_ownership(q["equity"],q["noncontrolling_equity"],row["shares_outstanding"],row["price"])==Decimal("0.83")
+print("PASS NLG Q3 2026 P/B 0.83 and seven matched historical raw prices")
 assert len(l["checks"])==66 and all(v==0 for v in l["checks"].values())
 print("PASS NLG Q3 and EY H1: 66 exact VND checks, two offsetting vintage differences, quarter cash bridge and gross borrowing quarantine")
