@@ -625,7 +625,24 @@
           "result": "matched after rounding"
         },
         "review_method": "source_OCR_text_and_arithmetic_checks",
-        "manually_visual_reviewed": false
+        "manually_visual_reviewed": false,
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-09-30",
+          "price_unadjusted_vnd": 26700,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHCM~date%3A2025-09-30&size=10",
+          "ordinary_shares_outstanding": 719971114,
+          "parent_equity_million_vnd": 10624451.988975,
+          "existing_balance_equity_million_vnd": 10624452,
+          "existing_balance_equity_difference_vnd": 11025,
+          "nci_applicable": false,
+          "audit": "reports/source-audits/HCM-2025Q1-2026Q3-pb-checkpoint.json",
+          "shares_source": "https://storage.googleapis.com/hsc-cweb/bao-cao-tai-chinh/q32025/hsc-bctc-q32025.pdf",
+          "share_visual_verified": false,
+          "volume_crosscheck_status": "matched",
+          "method": "Issuer B09 notes 3.13/3.14 explicitly confirm increase incomplete on 30 September; audited FY chronology corroborates"
+        }
       },
       "current_assets": 44591029,
       "cash_and_equivalents": 6709100,
@@ -746,7 +763,13 @@
           "new_value": 2023945,
           "reason": "Re-extracted previously stored OCR field from the archived VietstockFinance report using corrected note-reference and first-period-dash handling."
         }
-      }
+      },
+      "price": 26700,
+      "pb": 1.81,
+      "bvps": 14756.775351649732,
+      "market_cap": 19223228.7438,
+      "shares_outstanding": 719971114,
+      "parent_equity": 10624451.988975
     },
     {
       "symbol": "HCM",
