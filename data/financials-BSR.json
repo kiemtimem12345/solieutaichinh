@@ -1935,7 +1935,24 @@
           "cause_status": "reviewed_vintage_delta_confirmed_specific_cause_pending_issuer_explanation"
         },
         "quarter_cashflow_basis": "9M signed original minus Deloitte reviewed H1, same annual opening cash; FX separately",
-        "borrowing_basis": "B03 codes 33/34 reported net basis for borrowings <=3 months; H1 footnote shows gross amounts separately; Q3 actual gross receipts/repayments not inferred. Quarterly net movement derived from comparable reported totals."
+        "borrowing_basis": "B03 codes 33/34 reported net basis for borrowings <=3 months; H1 footnote shows gross amounts separately; Q3 actual gross receipts/repayments not inferred. Quarterly net movement derived from comparable reported totals.",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 31400,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ABSR~date%3A2026-09-30&size=10",
+          "ordinary_shares_outstanding": 5007299686,
+          "total_equity_million_vnd": 83524554.058453,
+          "nci_million_vnd": 31960.72487,
+          "parent_equity_million_vnd": 83492593.333583,
+          "shares_source": "https://bsr.com.vn/c/document_library/get_file?groupId=37629&uuid=07bb42a5-f6cc-a19a-1781-0cea1949971b#page=32",
+          "share_visual_verified": true,
+          "source_audit_ledger": "reports/source-audits/BSR-2026Q3-visual-vnd-pending-H1.json",
+          "audit": "reports/source-audits/BSR-2025Q1-2026Q3-recovery-checkpoint.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Market cap at raw close divided by same-period consolidated equity less noncontrolling interest. Ordinary outstanding count explicitly confirmed in issuer note; no preference shares."
+        }
       },
       "total_assets": 120134552.198919,
       "current_assets": 106594168.982448,
@@ -2030,7 +2047,7 @@
       "roe": 45.39,
       "average_total_assets": 112862585.261324,
       "average_equity": 79044207.644558,
-      "pb": null,
+      "pb": 1.88,
       "new_borrowings": null,
       "borrowing_repayments": null,
       "new_borrowings_ytd": null,
@@ -2231,7 +2248,12 @@
         "new_borrowings_ytd",
         "borrowing_repayments_ytd"
       ],
-      "financial_line_items_note": "Vay và trả vay <=3 tháng được trình bày thuần trên B03. Lưu số thuần công bố; không suy diễn dòng thu/trả gộp. Giữ riêng H1 trước và sau soát xét."
+      "financial_line_items_note": "Vay và trả vay <=3 tháng được trình bày thuần trên B03. Lưu số thuần công bố; không suy diễn dòng thu/trả gộp. Giữ riêng H1 trước và sau soát xét.",
+      "price": 31400,
+      "bvps": 16674.175417744907,
+      "market_cap": 157229210.1404,
+      "parent_equity": 83492593.333583,
+      "shares_outstanding": 5007299686
     }
   ],
   "note": "BSR: 10 kỳ BCTC hợp nhất Q1/2024–Q2/2026, danh mục nguồn duy nhất VietstockFinance. Q2/2024 được hòa giải theo số so sánh trong BCTC về sau; Q1/2025 được hài hòa theo lũy kế H1/2025 điều chỉnh trong Q3/2025, Q4/2025 và Q2/2026. Các số ban đầu đã lưu trong profit_reconciliation_original_report. Dữ liệu Q3/2025 và Q4/2025 cho thấy phép cộng quý sau điều chỉnh khớp số lũy kế. Một số báo cáo gốc và báo cáo sau không hoàn toàn trùng nhau nên giữ dấu vết thay đổi.",
