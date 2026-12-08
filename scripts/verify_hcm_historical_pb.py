@@ -1,4 +1,4 @@
-"""Exact HCM P/B for five comparable quarters; fail closed at September offerings."""
+"""Exact HCM P/B for six comparable quarters; fail closed at unresolved 2026 offering."""
 from pathlib import Path
 from decimal import Decimal as D, ROUND_HALF_UP
 import json
@@ -7,7 +7,7 @@ def load(p):return json.loads((ROOT/p).read_text(),parse_float=D)
 a=load("reports/source-audits/HCM-2025Q1-2026Q3-pb-checkpoint.json")
 rows=load("data/financials-HCM.json")["items"]
 assert len(rows)==len(a["periods"])==len(a["price_evidence"]["rows"])==7
-holds={"2025-Q3","2026-Q3"}
+holds={"2026-Q3"}
 count=0
 for r,x,p in zip(rows,a["periods"],a["price_evidence"]["rows"]):
     assert r["period"]==x["period"]==p["period"]
@@ -36,8 +36,20 @@ for r,x,p in zip(rows,a["periods"],a["price_evidence"]["rows"]):
     b=r["source_validation"]["pb_basis"]
     assert b["scope"]=="separate" and b["nci_applicable"] is False and b["volume_crosscheck_status"]=="matched"
     count+=1
-assert count==5
+assert count==6
 assert a["ownership"]["q3_2025"]["notice_outstanding"]-a["ownership"]["q3_2025"]["book_outstanding"]==359985557
 assert a["ownership"]["q3_2026"]["recognition_evidence"]["month"]=="2026-10"
 assert all(rows[-1].get(k) is None for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))
-print("PASS HCM 5 comparable P/B, 7 exact closes/volumes, 2 capital vintage holds and Q3 cash quarantine")
+assert a["ownership"]["q3_2025"]["source_declares_increase_incomplete_at_2025_09_30"] is True
+assert a["ownership"]["q3_2025"]["ssc_receipt_date"]=="2025-10-08"
+assert rows[2]["pb"]==D("1.81") and rows[2]["shares_outstanding"]==719971114
+assert a["ownership"]["q3_2026"]["recognition_evidence"]["book_recognition_date"]=="2026-10-09"
+assert a["ownership"]["q3_2026"]["diagnostic_only"]["publish"] is False
+c=a["cash_q3"]["additional_review"]
+assert all(v==0 for v in c["checks"].values())
+h,q,z=(c[k] for k in ("h1_components_vnd","q3_ytd_components_vnd","quarter_components_vnd"))
+assert all(q[k]-h[k]==z[k] for k in h)
+assert z["capex"]+z["disposal"]==c["quarter_cfi_candidate_vnd"]
+assert z["borrowings"]+z["repayments"]+z["dividends"]==c["quarter_cff_candidate_vnd"]
+assert c["june_term_deposit_reclassification_vnd"] is None
+print("PASS HCM 6 comparable P/B, 7 exact closes/volumes, Q3 2026 capital hold and cash candidates quarantined")
