@@ -1662,7 +1662,21 @@
         },
         "h1_pdf_sha256": "3adc6a98a543d809154029c81d5c66cd26a19aac2be78dcadfcbfb192a642569",
         "h1_pdf_pages": 79,
-        "h1_pdf_bytes": 4709965
+        "h1_pdf_bytes": 4709965,
+        "pb_basis": {
+          "scope": "issuer_standalone",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 13850,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVND~date%3A2026-09-30&size=10",
+          "ordinary_shares_outstanding": 1522299908,
+          "parent_equity_million_vnd": 21761582.798518,
+          "nci_applicable": false,
+          "shares_source_audit": "reports/source-audits/VND-2026Q3-structured-vnd-pending-visual.json",
+          "audit": "reports/source-audits/VND-2025Q1-2026Q3-recovery-checkpoint.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Use verified issuer own-company source ledger share count and same-period equity; raw closing price independently matched. No source redownload."
+        }
       },
       "total_assets": 45635930.816558,
       "current_assets": 44584372.590647,
@@ -1778,7 +1792,7 @@
       "roe": 6.1,
       "average_total_assets": 47751023.873796,
       "average_equity": 21596853.738358,
-      "pb": null,
+      "pb": 0.97,
       "broker_customer_deposits": null,
       "financial_line_items_extracted_fields": [
         "total_assets",
@@ -2015,7 +2029,11 @@
       "financial_line_items_rejected_fields": [
         "broker_customer_deposits"
       ],
-      "financial_line_items_note": "Tiền gửi khách hàng mã 026 ngoài B01; không cộng vào tài sản/nợ công ty. B03 riêng quý = 9 tháng trừ H1 soát xét. Không giữ số OCR sai."
+      "financial_line_items_note": "Tiền gửi khách hàng mã 026 ngoài B01; không cộng vào tài sản/nợ công ty. B03 riêng quý = 9 tháng trừ H1 soát xét. Không giữ số OCR sai.",
+      "price": 13850,
+      "bvps": 14295.20075785093,
+      "market_cap": 21083853.7258,
+      "parent_equity": 21761582.798518
     }
   ],
   "note": "10 kỳ BCTC riêng lẻ từ Q1/2024 đến Q2/2026. Nguồn tài liệu tập trung: VietstockFinance. Đơn vị chuẩn hóa triệu VND; lợi nhuận dùng cột phát sinh riêng của quý, không dùng số lũy kế. Các kỳ 2024 được đối chiếu lại với báo cáo cùng quý năm 2025 khi cần; các chữ số OCR ở tổng tài sản Q1/2024, Q1/2026 và Q2/2026 được điều chỉnh theo tổng nợ phải trả + vốn chủ sở hữu và ghi trong reconciliation. ROA/ROE thường niên hóa từ lợi nhuận sau thuế quý và số dư bình quân đầu-cuối quý.",
