@@ -248,3 +248,25 @@ assert rows[0]["net_profit"]*1000000==z1["q1_2025_comparative"]["net_profit"]
 assert rows[0]["roa"]==v1["ratios"]["roa"]==Decimal("1.93")
 assert rows[0]["roe"]==v1["ratios"]["roe"]==Decimal("2.87")
 print("PASS BSR direct Q1 2025 original income repeated in 2026 Q1; mixed-vintage estimate retained separately")
+
+# Q2 original signed B01/B02. Same-quarter denominator, independent attribution columns.
+from source_evidence_policy import quarter_average_return
+q2d=load("reports/source-audits/BSR-2026Q2-original-B01-B02-visual.json")
+r2=rows[5]; b2=q2d["exact_b01"]; i2=q2d["exact_b02"]; y2=q2d["exact_h1_b02"]
+assert len(q2d["checks"])==35 and all(v==0 for v in q2d["checks"].values())
+assert q2d["pdf_sha256"]==r2["source_archive_sha256"]
+for key,val in {**b2,**i2}.items(): assert r2[key]*1000000==val,key
+for key,val in y2.items(): assert r2[key+"_ytd"]*1000000==val,key
+assert b2["total_assets"]==b2["total_liabilities"]+b2["equity"]==b2["current_assets"]+b2["non_current_assets"]
+assert b2["equity"]==sum(b2[x] for x in ("share_capital","development_fund","other_equity_funds","retained_earnings","noncontrolling_equity"))
+for t2 in (i2,y2):
+    assert t2["revenue"]-t2["cost_of_goods_sold"]==t2["gross_profit"]
+    assert t2["gross_profit"]+t2["financial_income"]-t2["financial_expense"]-t2["selling_expense"]-t2["admin_expense"]==t2["operating_profit"]
+    assert t2["other_income"]-t2["other_expense"]==t2["other_profit"]
+    assert t2["operating_profit"]+t2["other_profit"]==t2["pretax_profit"]
+    assert t2["pretax_profit"]-t2["income_tax"]==t2["net_profit"]==t2["net_profit_attributable"]+t2["net_profit_noncontrolling"]
+assert {key:y2[key]-i2[key]-i1[key] for key in y2 if y2[key]-i2[key]-i1[key]}==q2d["attribution_vintage_exception"]["residuals_vnd"]=={"net_profit_attributable":-79674907,"net_profit_noncontrolling":79674907}
+assert r2["roa"]==quarter_average_return(i2["net_profit"],b1["total_assets"],b2["total_assets"])==Decimal("28.13")
+assert r2["roe"]==quarter_average_return(i2["net_profit"],b1["equity"],b2["equity"])==Decimal("41.70")
+assert r2.get("pb") is None
+print("PASS BSR Q2 2026 exact original B01/B02, corrected adjacent-quarter ROA/ROE, attribution offset; P/B awaits note")
