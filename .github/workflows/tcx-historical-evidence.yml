@@ -1,11 +1,7 @@
 name: TCX historical evidence recovery
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'scripts/recover_tcx_historical_pb.py'
-      - 'scripts/recover_tcx_historical_sources.py'
-      - '.github/workflows/tcx-historical-evidence.yml'
+  # Initial recovery run 48102424109. Manual dispatch only; do not rerun cached prices.
 permissions:
   contents: read
 jobs:
