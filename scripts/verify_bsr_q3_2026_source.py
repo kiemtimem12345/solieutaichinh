@@ -211,3 +211,26 @@ assert r4["parent_equity"]*1000000==b4["equity"]-b4["noncontrolling_equity"]
 assert r4["price"]==a["price_evidence"]["rows"][3]["price_vnd"]==16100
 assert r4["pb"]==round(Decimal(r4["price"]*r4["shares_outstanding"])/(b4["equity"]-b4["noncontrolling_equity"]),2)==Decimal("1.33")
 print("PASS BSR Q4 2025: signed statements, 43 exact checks, 126m CFI details withheld and capital increase P/B")
+
+# Q1 2026 ownership and exact first-issued B01/B02; audited FY 2025 comparator.
+z1=load("reports/source-audits/BSR-2026Q1-B01-B02-and-FY2025-audited-comparator.json")
+r1=rows[4]; b1=z1["exact_b01"]; i1=z1["exact_b02"]; af=z1["audited_FY2025"]; cf=af["exact_cash"]
+assert z1["scope"]=="consolidated" and z1["ownership"]["visual_verified"]
+assert len(z1["checks"])==13 and all(v==0 for v in z1["checks"].values())
+for key,val in {**b1,**i1}.items(): assert r1[key]*1000000==val,key
+for key,val in i1.items(): assert r1[key+"_ytd"]*1000000==val,key
+assert b1["total_assets"]==b1["total_liabilities"]+b1["equity"]==b1["current_assets"]+b1["non_current_assets"]
+assert b1["equity"]==sum(b1[x] for x in ("share_capital","development_fund","other_equity_funds","retained_earnings","noncontrolling_equity"))
+assert i1["revenue"]-i1["cost_of_goods_sold"]==i1["gross_profit"]
+assert i1["pretax_profit"]-i1["income_tax"]==i1["net_profit"]==i1["net_profit_attributable"]+i1["net_profit_noncontrolling"]
+assert r1["shares_outstanding"]==z1["ownership"]["shares_outstanding"]==5007299686
+assert r1["parent_equity"]*1000000==b1["equity"]-b1["noncontrolling_equity"]
+assert r1["price"]==a["price_evidence"]["rows"][4]["price_vnd"]==27650
+assert r1["pb"]==round(Decimal(r1["price"]*r1["shares_outstanding"])/(b1["equity"]-b1["noncontrolling_equity"]),2)==Decimal("2.01")
+assert af["text_verified"] and len(af["checks"])==6 and all(v==0 for v in af["checks"].values())
+assert cf["cash_beginning"]+cf["net_cash_change"]+cf["foreign_exchange_effect"]==cf["cash_ending"]==r1["cash_beginning"]*1000000
+assert cf["operating_cash_flow"]+cf["investing_cash_flow"]+cf["financing_cash_flow"]==cf["net_cash_change"]
+assert sum(cf[x] for x in ("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","dividends_received"))==cf["investing_cash_flow"]
+assert cf["net_basis_borrowing_receipts"]+cf["net_basis_borrowing_repayments"]+cf["dividends_paid"]==cf["financing_cash_flow"]
+assert z1["q1_2025_comparative"]["net_profit"]==s["exact_q1_original_b02"]["net_profit"]
+print("PASS BSR Q1 2026 exact B01/B02 and P/B 2.01, audited FY cash continuity and distinct vintage")
