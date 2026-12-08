@@ -33,8 +33,19 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  await page.locator('#stockCashflowBasis').selectOption('ytd');
  for(const [i,n] of [-10529105.661173,141487.840021,11531579.346989].entries())await check(labels[i],n);
  await page.locator('[data-statement="ratios"]').click();
+ assert.equal(await cell(/^P\/B/i,'Q3/2026'),'2.05 lần');
+ for(const [period,pb] of [['Q4/2025','2.46'],['Q1/2026','2.60'],['Q2/2026','2.69']]) assert.equal(await cell(/^P\/B/i,period),pb+' lần',period);
+ for(const period of ['Q1/2025','Q2/2025','Q3/2025']) assert.equal(await cell(/^P\/B/i,period),'—',period+' prelisting');
  for(const [label,n] of [[/^ROA \(%\)$/i,7.08],[/^ROE \(%\)$/i,15.01]]){
   const raw=await cell(label,'Q3/2026');assert.match(raw,/^-?[\d,]+(?:\.\d+)?%$/);assert.ok(Math.abs(number(raw.slice(0,-1))-n)<=0.0500001,raw);
+ }
+}
+await page.locator('#stockUnit').selectOption('million');
+await page.locator('[data-statement="cashflow"]').click();
+await page.locator('#stockCashflowBasis').selectOption('quarter');
+for(const [period,cfo,cfi,cff] of [['Q1/2025',-3193452.873535,-12545.511663,2651425.111808],['Q2/2025',-6410656.780636,-32221.662845,7130452.858297],['Q3/2025',-10648082.781302,-24116.980395,12966115.515433],['Q4/2025',-312193.512218,-224560.699074,-1646685.503789],['Q1/2026',-5364921.379297,-19737.070706,7769753.162448],['Q2/2026',-8932269.367587,198621.964327,9394979.715062]]){
+ for(const [label,v] of [[/^Lưu chuyển tiền thuần từ hoạt động kinh doanh$/,cfo],[/^Lưu chuyển tiền thuần từ hoạt động đầu tư$/,cfi],[/^Lưu chuyển tiền thuần từ hoạt động tài chính$/,cff]]){
+  const raw=await cell(label,period);assert.notEqual(raw,'—');assert.ok(Math.abs(number(raw)-v)<=0.501,period+' '+raw);
  }
 }
 await page.screenshot({path:'tcx-quarter-browser.png',fullPage:true});

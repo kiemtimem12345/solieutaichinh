@@ -1,0 +1,949 @@
+{
+  "ticker": "TCX",
+  "status": "seven_detailed_periods_four_pb_code71_explained_release_gate",
+  "base_commit": "a331e7fb0e2e9cd7c2ff5a827f51c9c3a6b81a15",
+  "previous_VND": {
+    "validation": 48096711572,
+    "production": 48096711407,
+    "status": "success",
+    "exception": "2025 gross-up presentation differences retained without reallocation"
+  },
+  "listing": {
+    "first_trading_date": "2025-10-21",
+    "market": "HOSE",
+    "sources": [
+      "https://baochinhphu.vn/hon-231-ty-co-phieu-tcx-chinh-thuc-giao-dich-tcbs-mo-chuong-moi-tang-truong-102251021170846442.htm",
+      "https://cafef.vn/du-lieu/tcx/thong-tin-chung.chn"
+    ],
+    "policy": "P/B at listed exchange raw close only. No prelisting IPO or OTC substitute; Q1-Q3 2025 N/A, four postlisting quarters required."
+  },
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "source": "https://static2.vietstock.vn/data/KHAC/2025/BCTC/VN/QUY 1/TCBS_Baocaotaichinh_Q1_2025.pdf",
+      "existing_equity_million_vnd": 27294698,
+      "existing_status": "source_text_reconciled_pending_visual_review",
+      "pb": null,
+      "pb_status": "not_applicable_prelisting",
+      "missing": [
+        "operating_cash_flow"
+      ],
+      "legacy_cash": {
+        "investing_cash_flow_ytd": -12546,
+        "financing_cash_flow_ytd": 2651425,
+        "cash_beginning": 2864601,
+        "cash_ending": 2310028,
+        "cashflow_period_basis": "year_to_date",
+        "investing_cash_flow": -12546,
+        "investing_cash_flow_calculation": "Q1 equals YTD Q1",
+        "financing_cash_flow": 2651425,
+        "financing_cash_flow_calculation": "Q1 equals YTD Q1",
+        "cash_beginning_reported_ytd": 2864601
+      },
+      "cash_status": "original_visual_H1_FY_crosschecked_pending_ci",
+      "income_status": "original_visual_totals_pending_ci",
+      "b01_b02_detail_status": "original_visual_reconciled_pending_ci"
+    },
+    {
+      "period": "2025-Q2",
+      "source": "https://static2.vietstock.vn/data/KHAC/2025/BCTC/VN/QUY 2/TCBS_Baocaotaichinh_Q2_2025.zip",
+      "existing_equity_million_vnd": 30063235,
+      "existing_status": "verified_ocr_reconciled",
+      "pb": null,
+      "pb_status": "not_applicable_prelisting",
+      "missing": [
+        "revenue",
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow"
+      ],
+      "legacy_cash": {
+        "cashflow_period_basis": "year_to_date",
+        "cash_beginning": 2310028,
+        "cash_beginning_calculation": "previous quarter closing cash",
+        "cash_beginning_reported_ytd": 2310028
+      },
+      "cash_status": "original_visual_H1_FY_crosschecked_pending_ci",
+      "income_status": "original_visual_totals_pending_ci",
+      "b01_b02_detail_status": "original_visual_reconciled_pending_ci"
+    },
+    {
+      "period": "2025-Q3",
+      "source": "https://static2.vietstock.vn/data/KHAC/2025/BCTC/VN/QUY 3/TCX_Baocaotaichinh_Q3_2025.zip",
+      "existing_equity_million_vnd": 42478315,
+      "existing_status": "verified_ocr_reconciled",
+      "pb": null,
+      "pb_status": "not_applicable_prelisting",
+      "missing": [
+        "revenue",
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow"
+      ],
+      "legacy_cash": {
+        "investing_cash_flow_ytd": -58635,
+        "financing_cash_flow_ytd": 22747993,
+        "cash_beginning": 2864601,
+        "cash_ending": 5291518,
+        "cashflow_period_basis": "year_to_date",
+        "cash_beginning_reported_ytd": 2864601
+      },
+      "cash_status": "original_visual_H1_FY_crosschecked_pending_ci",
+      "income_status": "original_visual_totals_pending_ci",
+      "b01_b02_detail_status": "original_visual_exact_pending_ci"
+    },
+    {
+      "period": "2025-Q4",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 4/TCX_Baocaotaichinh_Q4_2025.zip",
+      "existing_equity_million_vnd": 44099580,
+      "existing_status": "verified_ocr_reconciled",
+      "pb": 2.46,
+      "pb_status": "source_code006_verified_pending_ci",
+      "missing": [
+        "revenue",
+        "operating_cash_flow",
+        "investing_cash_flow"
+      ],
+      "legacy_cash": {
+        "operating_cash_flow_ytd": 7108704,
+        "financing_cash_flow_ytd": 21101308,
+        "cashflow_period_basis": "year_to_date",
+        "financing_cash_flow": -1646685,
+        "financing_cash_flow_calculation": "current YTD minus previous quarter YTD",
+        "cash_beginning": 5291518,
+        "cash_beginning_calculation": "previous quarter closing cash",
+        "cash_beginning_reported_ytd": 5291518
+      },
+      "equity_exact_vnd": 44099580183375,
+      "shares_outstanding": 2311308021,
+      "price_vnd": 47000,
+      "market_cap_vnd": 108631476987000,
+      "bvps_vnd": 19079.923481724032,
+      "cash_status": "original_visual_H1_FY_crosschecked_pending_ci",
+      "income_status": "original_visual_totals_pending_ci",
+      "b01_b02_detail_status": "original_visual_exact_pending_ci"
+    },
+    {
+      "period": "2026-Q1",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY 1/TCX_Baocaotaichinh_Q1_2026.pdf",
+      "existing_equity_million_vnd": 45466434,
+      "existing_status": "verified_manual_visual_reconciliation",
+      "pb": 2.6,
+      "pb_status": "source_code006_verified_pending_ci",
+      "missing": [
+        "revenue",
+        "operating_cash_flow",
+        "investing_cash_flow"
+      ],
+      "legacy_cash": {
+        "financing_cash_flow_ytd": 7169753,
+        "cash_beginning": 3108078,
+        "cash_ending": 5493173,
+        "cashflow_period_basis": "year_to_date",
+        "financing_cash_flow": 7169753,
+        "financing_cash_flow_calculation": "Q1 equals YTD Q1",
+        "cash_beginning_reported_ytd": 3108078
+      },
+      "equity_exact_vnd": 45466434095056,
+      "shares_outstanding": 2311583496,
+      "price_vnd": 51200,
+      "market_cap_vnd": 118353074995200,
+      "bvps_vnd": 19668.956009476544,
+      "cash_status": "source_exact_sections_verified_pending_ci"
+    },
+    {
+      "period": "2026-Q2",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY 2/TCX_Baocaotaichinh_Q2_2026.zip",
+      "existing_equity_million_vnd": 45782449.90602,
+      "existing_status": "verified_ocr_reconciled",
+      "pb": 2.69,
+      "pb_status": "source_code006_verified_pending_ci",
+      "missing": [
+        "revenue",
+        "operating_cash_flow",
+        "investing_cash_flow"
+      ],
+      "legacy_cash": {
+        "operating_cash_flow_ytd": 3555381,
+        "investing_cash_flow_ytd": -35786,
+        "financing_cash_flow_ytd": 17164733,
+        "cash_beginning": 5493173,
+        "cash_ending": 6154505,
+        "cashflow_period_basis": "year_to_date",
+        "financing_cash_flow": 9994980,
+        "financing_cash_flow_calculation": "current YTD minus previous quarter YTD",
+        "cash_beginning_calculation": "previous quarter closing cash",
+        "cash_beginning_reported_ytd": 5493173
+      },
+      "equity_exact_vnd": 45782449906020,
+      "shares_outstanding": 2773896803,
+      "price_vnd": 44400,
+      "market_cap_vnd": 123161018053200,
+      "bvps_vnd": 16504.741581051527,
+      "cash_status": "source_exact_sections_verified_pending_ci"
+    },
+    {
+      "period": "2026-Q3",
+      "source": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/Bao-cao-tai-chinh-Quy-III.2026.pdf",
+      "existing_equity_million_vnd": 47405951.798399,
+      "existing_status": "issuer_original_signed_visual_verified",
+      "pb": 2.05,
+      "pb_status": "source_ledger_verified_pending_ci",
+      "missing": [],
+      "legacy_cash": {
+        "cashflow_period_basis": "quarter",
+        "operating_cash_flow": 3768085.085711,
+        "investing_cash_flow": -37397.0536,
+        "financing_cash_flow": -5633153.530521,
+        "net_cash_change": -1902465.49841,
+        "cash_beginning": 6154505.245964,
+        "cash_ending": 4252039.747554,
+        "operating_cash_flow_ytd": -10529105.661173,
+        "investing_cash_flow_ytd": 141487.840021,
+        "financing_cash_flow_ytd": 11531579.346989,
+        "net_cash_change_ytd": 1143961.525837,
+        "cash_beginning_reported_ytd": 3108078.221717,
+        "cash_ending_ytd": 4252039.747554
+      },
+      "equity_exact_vnd": 47405951798399,
+      "shares_outstanding": 3329339823,
+      "price_vnd": 29150,
+      "market_cap_vnd": 97050255840450,
+      "bvps_vnd": 14238.844431230955,
+      "share_source_audit": "reports/source-audits/TCX-2026Q3-original-reviewed-H1-exact-vnd.json"
+    }
+  ],
+  "cached_2026_H1": {
+    "audit": "reports/source-audits/TCX-2026Q3-original-reviewed-H1-exact-vnd.json",
+    "source": {
+      "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/09/Bao-cao-tai-chinh-ban-nien-2026-da-duoc-soat-xet.pdf",
+      "signed_date": "2026-08-07",
+      "pages": 74,
+      "reviewed_zero_based_pages": [
+        7,
+        8,
+        11,
+        12,
+        13,
+        14
+      ],
+      "total_assets": 100592059821282,
+      "total_liabilities": 54809609915262,
+      "equity": 45782449906020
+    },
+    "exact_b02": {
+      "revenue": 6527822116103,
+      "broker_total_operating_expenses": 927268869554,
+      "financial_income": 20968704032,
+      "financial_expense": 1764936669486,
+      "interest_expense": 1577692329679,
+      "admin_expense": 301284080192,
+      "operating_profit": 3555301200903,
+      "other_income": 49746462429,
+      "other_expense": 49666973006,
+      "other_profit": 79489423,
+      "pretax_profit": 3555380690326,
+      "income_tax": 715853656366,
+      "income_tax_current": 721236397181,
+      "income_tax_deferred": -5382740815,
+      "net_profit": 2839527033960
+    },
+    "exact_b03": {
+      "operating_cash_flow": -14297190746884,
+      "investing_cash_flow": 178884893621,
+      "financing_cash_flow": 17164732877510,
+      "net_cash_change": 3046427024247,
+      "cash_beginning": 3108078221717,
+      "cash_ending": 6154505245964,
+      "capital_expenditure": -35785929930,
+      "dividends_paid": -1155791748000,
+      "share_issue_proceeds": 12717413607,
+      "new_borrowings": 70284591013341,
+      "borrowing_repayments": -51976783801438,
+      "investment_disbursements": 0,
+      "investment_recoveries": 165000000000,
+      "asset_disposal_proceeds": 49670823551
+    },
+    "checks": {
+      "cash_sections": 0,
+      "cash": 0,
+      "cfi": 0,
+      "cff": 0,
+      "operating": 0,
+      "pbt": 0,
+      "pat": 0
+    },
+    "original_q2_b03_crosscheck": {
+      "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/07/TCBS-Bao-cao-tai-chinh-QII.2026.pdf",
+      "reviewed_zero_based_pages": [
+        11,
+        12
+      ],
+      "same_as_reviewed_h1": true,
+      "asset_disposal_proceeds": 49670823551,
+      "share_issue_proceeds": 12717413607,
+      "operating_cash_flow": -14297190746884,
+      "investing_cash_flow": 178884893621,
+      "financing_cash_flow": 17164732877510,
+      "net_cash_change": 3046427024247,
+      "cash_beginning": 3108078221717,
+      "cash_ending": 6154505245964
+    },
+    "legacy_cfo_ytd_vnd": 3555381000000,
+    "legacy_cfo_matches_rounded_pbt": true
+  },
+  "q3_2026_reuse": {
+    "audit": "reports/source-audits/TCX-2026Q3-original-reviewed-H1-exact-vnd.json",
+    "shares_outstanding": 3329339823,
+    "equity_exact_vnd": 47405951798399,
+    "existing_quarter_component_exceptions": {
+      "asset_disposal_proceeds": {
+        "code": 62,
+        "q3_ytd_vnd": 49325892632,
+        "h1_original_and_reviewed_vnd": 49670823551,
+        "arithmetic_delta_vnd": -344930919,
+        "production_eligible": false
+      },
+      "share_issue_proceeds": {
+        "code": 71,
+        "q3_ytd_vnd": 8319970000,
+        "h1_original_and_reviewed_vnd": 12717413607,
+        "arithmetic_delta_vnd": -4397443607,
+        "production_eligible": false
+      }
+    },
+    "policy": "No reprocessing source-approved Q3 values; keep negative gross proceeds quarantined. P/B requires matching exact date raw close and source share-count basis."
+  },
+  "next": "Confirm newest CI and browser; release with documented quarantined gross receipt fields; production parity, then next incomplete ticker.",
+  "price_evidence": {
+    "run": 48102424109,
+    "job": 147605034044,
+    "rows": [
+      {
+        "period": "2025-Q4",
+        "date": "2025-12-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCX~date%3A2025-12-31&size=10",
+            "sha256": "225918e9a7210a41a8decaa81d119f92cd0212138bcaa41f9c11498db513bdfd",
+            "raw_thousand_vnd": 47,
+            "adjusted_thousand_vnd": 32.303,
+            "volume": 1472200,
+            "row": {
+              "code": "TCX",
+              "date": "2025-12-31",
+              "time": "15:12:12",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 46.45,
+              "ceilingPrice": 49.7,
+              "floorPrice": 43.2,
+              "open": 46.4,
+              "high": 47,
+              "low": 45.75,
+              "close": 47,
+              "average": 46.59,
+              "adOpen": 31.891,
+              "adHigh": 32.303,
+              "adLow": 31.444,
+              "adClose": 32.303,
+              "adAverage": 32.022,
+              "nmVolume": 1472200,
+              "nmValue": 68590480000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": 0.55,
+              "adChange": 0.378,
+              "pctChange": 1.1841
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCX&StartDate=12%2F31%2F2025&EndDate=12%2F31%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "e996c033be47cc9777d6a474bcaf9a4378f43d96c361f257806435f1d1acfc81",
+            "raw_thousand_vnd": 47,
+            "adjusted_thousand_vnd": 32.3,
+            "volume": 1472200,
+            "row": {
+              "Symbol": "TCX",
+              "Ngay": "31/12/2025",
+              "GiaThamChieu": 46.45,
+              "GiaDieuChinh": 32.3,
+              "GiaDongCua": 47,
+              "ThayDoi": "+0,55 (+1,18%)",
+              "KhoiLuongKhopLenh": 1472200,
+              "GiaTriKhopLenh": 68.59,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 46.4,
+              "GiaCaoNhat": 47,
+              "GiaThapNhat": 45.75
+            }
+          }
+        },
+        "price_match": true,
+        "volume_match": true,
+        "volume_difference": 0,
+        "volume_status": "matched",
+        "price_vnd": 47000
+      },
+      {
+        "period": "2026-Q1",
+        "date": "2026-03-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCX~date%3A2026-03-31&size=10",
+            "sha256": "aaa44d074acdfed2130ff2ab8c63e4c034552684c469217b28e4a730253105f2",
+            "raw_thousand_vnd": 51.2,
+            "adjusted_thousand_vnd": 35.19,
+            "volume": 2251900,
+            "row": {
+              "code": "TCX",
+              "date": "2026-03-31",
+              "time": "15:03:02",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 52.4,
+              "ceilingPrice": 56,
+              "floorPrice": 48.75,
+              "open": 52,
+              "high": 52,
+              "low": 50.7,
+              "close": 51.2,
+              "average": 51.235,
+              "adOpen": 35.74,
+              "adHigh": 35.74,
+              "adLow": 34.846,
+              "adClose": 35.19,
+              "adAverage": 35.214,
+              "nmVolume": 2251900,
+              "nmValue": 115375430000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -1.2,
+              "adChange": -0.8248,
+              "pctChange": -2.2901
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCX&StartDate=03%2F31%2F2026&EndDate=03%2F31%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "6e7e611eb05d73bc52ef05036e6e1a973165c2efc8eeebfbb36626c7502795fe",
+            "raw_thousand_vnd": 51.2,
+            "adjusted_thousand_vnd": 35.19,
+            "volume": 2251900,
+            "row": {
+              "Symbol": "TCX",
+              "Ngay": "31/03/2026",
+              "GiaThamChieu": 52.375,
+              "GiaDieuChinh": 35.19,
+              "GiaDongCua": 51.2,
+              "ThayDoi": "-1,17 (-2,23%)",
+              "KhoiLuongKhopLenh": 2251900,
+              "GiaTriKhopLenh": 115.38,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 52,
+              "GiaCaoNhat": 52,
+              "GiaThapNhat": 50.7
+            }
+          }
+        },
+        "price_match": true,
+        "volume_match": true,
+        "volume_difference": 0,
+        "volume_status": "matched",
+        "price_vnd": 51200
+      },
+      {
+        "period": "2026-Q2",
+        "date": "2026-06-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCX~date%3A2026-06-30&size=10",
+            "sha256": "a33b9879405c3016b60df582b30426f3b4f314c1f3de775274df3e0ae5d09ac1",
+            "raw_thousand_vnd": 44.4,
+            "adjusted_thousand_vnd": 36.999,
+            "volume": 1556900,
+            "row": {
+              "code": "TCX",
+              "date": "2026-06-30",
+              "time": "15:06:03",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 44.4,
+              "ceilingPrice": 47.5,
+              "floorPrice": 41.3,
+              "open": 44.15,
+              "high": 45.5,
+              "low": 44.1,
+              "close": 44.4,
+              "average": 44.85,
+              "adOpen": 36.79,
+              "adHigh": 37.915,
+              "adLow": 36.749,
+              "adClose": 36.999,
+              "adAverage": 37.374,
+              "nmVolume": 1556900,
+              "nmValue": 69827230000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": 0,
+              "adChange": 0,
+              "pctChange": 0
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCX&StartDate=06%2F30%2F2026&EndDate=06%2F30%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "96b6af658762a3378e3a26b70cedb8a3a2a54baa02b5cfc9a3daa5997ef625a7",
+            "raw_thousand_vnd": 44.4,
+            "adjusted_thousand_vnd": 37,
+            "volume": 1556900,
+            "row": {
+              "Symbol": "TCX",
+              "Ngay": "30/06/2026",
+              "GiaThamChieu": 44.4,
+              "GiaDieuChinh": 37,
+              "GiaDongCua": 44.4,
+              "ThayDoi": "0 (0,00%)",
+              "KhoiLuongKhopLenh": 1556900,
+              "GiaTriKhopLenh": 69.83,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 44.15,
+              "GiaCaoNhat": 45.5,
+              "GiaThapNhat": 44.1
+            }
+          }
+        },
+        "price_match": true,
+        "volume_match": true,
+        "volume_difference": 0,
+        "volume_status": "matched",
+        "price_vnd": 44400
+      },
+      {
+        "period": "2026-Q3",
+        "date": "2026-09-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCX~date%3A2026-09-30&size=10",
+            "sha256": "eb445a583c0ae811fa5550afbf9317d502cd90e6ae262f278154b5b36fd0930f",
+            "raw_thousand_vnd": 29.15,
+            "adjusted_thousand_vnd": 29.15,
+            "volume": 1336700,
+            "row": {
+              "code": "TCX",
+              "date": "2026-09-30",
+              "time": "15:09:04",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 29.2,
+              "ceilingPrice": 31.2,
+              "floorPrice": 27.2,
+              "open": 29.5,
+              "high": 29.7,
+              "low": 29.15,
+              "close": 29.15,
+              "average": 29.356,
+              "adOpen": 29.5,
+              "adHigh": 29.7,
+              "adLow": 29.15,
+              "adClose": 29.15,
+              "adAverage": 29.356,
+              "nmVolume": 1336700,
+              "nmValue": 39240710000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.05,
+              "adChange": -0.05,
+              "pctChange": -0.1712
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCX&StartDate=09%2F30%2F2026&EndDate=09%2F30%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "20169ab9fdede7cd7a607b0dd59f647bb577478a1491c932790885c2522e4fa8",
+            "raw_thousand_vnd": 29.15,
+            "adjusted_thousand_vnd": 29.15,
+            "volume": 1336700,
+            "row": {
+              "Symbol": "TCX",
+              "Ngay": "30/09/2026",
+              "GiaThamChieu": 29.2,
+              "GiaDieuChinh": 29.15,
+              "GiaDongCua": 29.15,
+              "ThayDoi": "-0,05 (-0,17%)",
+              "KhoiLuongKhopLenh": 1336700,
+              "GiaTriKhopLenh": 39.24,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 29.5,
+              "GiaCaoNhat": 29.7,
+              "GiaThapNhat": 29.15
+            }
+          }
+        },
+        "price_match": true,
+        "volume_match": true,
+        "volume_difference": 0,
+        "volume_status": "matched",
+        "price_vnd": 29150
+      }
+    ],
+    "price_match_count": 4,
+    "volume_match_count": 4
+  },
+  "source_recovery": {
+    "status": "six_original_archives_recovered_not_yet_reviewed",
+    "run": 48102424109,
+    "job": 147605033504,
+    "artifact_id": 16185558649,
+    "artifact_bytes": 58362562,
+    "artifact_downloaded": true,
+    "manifest": [
+      {
+        "period": "2025-Q1",
+        "source": "https://static2.vietstock.vn/data/KHAC/2025/BCTC/VN/QUY 1/TCBS_Baocaotaichinh_Q1_2025.pdf",
+        "archived_path": "reports/raw/TCX/vietstock-tcx-2024-2026-20261019/2441da308c9e6c38.pdf",
+        "members": [
+          {
+            "member": "original.pdf",
+            "sha256": "2441da308c9e6c38dfb024b8bef69fd470647b0893ab78a38bc69bf339e5f7be",
+            "bytes": 3268059,
+            "pages": 51,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ],
+        "retrieval": "official_vietstock_link",
+        "archive_sha256": "2441da308c9e6c38dfb024b8bef69fd470647b0893ab78a38bc69bf339e5f7be",
+        "status": "evidence_recovered"
+      },
+      {
+        "period": "2025-Q2",
+        "source": "https://static2.vietstock.vn/data/KHAC/2025/BCTC/VN/QUY 2/TCBS_Baocaotaichinh_Q2_2025.zip",
+        "archived_path": "reports/raw/TCX/vietstock-tcx-2024-2026-20261019/9d460382e27f59cf.zip",
+        "members": [
+          {
+            "member": "TCBS - BCTC QII.2025 (Eng).pdf",
+            "sha256": "ba8f1add7ed9b7c0ddd8ca087794fabd5e8fbfe768016bf217766957def9ed27",
+            "bytes": 2864028,
+            "pages": 51,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "member": "TCBS - BCTC QII.2025 (VN).pdf",
+            "sha256": "e909cfd7b187194d19d88b63f3e3219ee743c2a232f1bdfd7ad6b9baad0b1748",
+            "bytes": 3051881,
+            "pages": 51,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ],
+        "retrieval": "official_vietstock_link",
+        "archive_sha256": "9d460382e27f59cf32d0ffec2fd540c4e3835c083a6c1bdebd7de71e3c74beab",
+        "status": "evidence_recovered"
+      },
+      {
+        "period": "2025-Q3",
+        "source": "https://static2.vietstock.vn/data/KHAC/2025/BCTC/VN/QUY 3/TCX_Baocaotaichinh_Q3_2025.zip",
+        "archived_path": "reports/raw/TCX/vietstock-tcx-2024-2026-20261019/5e23aaf39ecfaf53.zip",
+        "members": [
+          {
+            "member": "TCBS - BCTC QIII.2025 (VN)-T13xpogX.pdf",
+            "sha256": "8a31a37db21f3559dbf283365a7f60eb9a44a0be84d10864f8b961537a003cff",
+            "bytes": 3475378,
+            "pages": 60,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "member": "TCBS - BCTC QIII.2025 (EN)-LLyNm20Z.pdf",
+            "sha256": "b5663b27b198fe7df8d665f6ad0b71316c08f754a88b2aa85a1e1bcc75d22a56",
+            "bytes": 3365262,
+            "pages": 60,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ],
+        "retrieval": "official_vietstock_link",
+        "archive_sha256": "5e23aaf39ecfaf53a48ed5983afdf15a3b7a53863a1d4341f8a5e9ecd8ecf860",
+        "status": "evidence_recovered"
+      },
+      {
+        "period": "2025-Q4",
+        "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 4/TCX_Baocaotaichinh_Q4_2025.zip",
+        "archived_path": "reports/raw/TCX/vietstock-tcx-2024-2026-20261019/bf55007bcb7a7a7c.zip",
+        "members": [
+          {
+            "member": "TCBS-BCTC-QIV.2025-VN.pdf",
+            "sha256": "34feff6ea4de1dce79755dd321289520f0ec4670427b6fd0c17916ab24dae51a",
+            "bytes": 3588838,
+            "pages": 61,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "member": "TCBS-BCTC-QIV.2025-EN.pdf",
+            "sha256": "3aa798cb7a471c54be9333b061af5625c0bbcf9e979de723aca10f14fe42c231",
+            "bytes": 3310008,
+            "pages": 61,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ],
+        "retrieval": "official_vietstock_link",
+        "archive_sha256": "bf55007bcb7a7a7c367f6acbaf70d29c18de36609c000f0e25b6476aa1dbbba4",
+        "status": "evidence_recovered"
+      },
+      {
+        "period": "2026-Q1",
+        "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY 1/TCX_Baocaotaichinh_Q1_2026.pdf",
+        "archived_path": "reports/raw/TCX/vietstock-tcx-2024-2026-20261019/2d9437c470319d10.pdf",
+        "members": [
+          {
+            "member": "original.pdf",
+            "sha256": "2d9437c470319d1084b96480c60c2ed686c0cde3e6478a95fde35bf5cae9053e",
+            "bytes": 3698258,
+            "pages": 63,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ],
+        "retrieval": "official_vietstock_link",
+        "archive_sha256": "2d9437c470319d1084b96480c60c2ed686c0cde3e6478a95fde35bf5cae9053e",
+        "status": "evidence_recovered"
+      },
+      {
+        "period": "2026-Q2",
+        "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY 2/TCX_Baocaotaichinh_Q2_2026.zip",
+        "archived_path": "reports/raw/TCX/vietstock-tcx-2024-2026-20261019/93d70696bb5eb626.zip",
+        "members": [
+          {
+            "member": "m88_20260715_tcbs___bctc_qii1784101884466iw9dxltw.pdf",
+            "sha256": "3b15aefef7a0331d27c2424d30447fbe7a044bb33d4d88b500190bff3dd24563",
+            "bytes": 4120541,
+            "pages": 63,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "member": "m88_20260715_cong_van_cbtt__en_ver_1784101866418vtyn1hqm.pdf",
+            "sha256": "d6007537f7caa1edd70d0ef80621da9af9fda655aaabfc014ebfc161b5a18da4",
+            "bytes": 116722,
+            "pages": 1,
+            "rendered": [
+              1
+            ]
+          },
+          {
+            "member": "m88_20260715_cong_van_cbtt__vn_ver_1784101867236ommxnhun.pdf",
+            "sha256": "a56e4402be3c9161589f04db2c2730ddd334bed2f110f02d9272a7fbb42e2959",
+            "bytes": 119147,
+            "pages": 1,
+            "rendered": [
+              1
+            ]
+          },
+          {
+            "member": "m88_20260715_tcbs___bctc_qii1784101881798oc4hkbbi.pdf",
+            "sha256": "efa4cfbbe3aa676c3824d7529d6813d79d194a3c594619fe548c75024ce20ebf",
+            "bytes": 3604763,
+            "pages": 63,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ],
+        "retrieval": "official_vietstock_link",
+        "archive_sha256": "93d70696bb5eb626c426d8cc7fb67edbab522a930864bcede25efab5e13b765c",
+        "status": "evidence_recovered"
+      }
+    ],
+    "local_read_status": "artifact_opened_and_rendered_pages_accessible",
+    "policy": "Use existing source artifact; do not redownload six originals or four cached prices. Select Vietnamese signed PDF member and exact VND pages."
+  },
+  "h1_2026_bridge_audit": "reports/source-audits/TCX-2026H1-quarter-bridge-and-historical-pb.json",
+  "historical_2025_b02_b03_audit": "reports/source-audits/TCX-2025-original-B02-B03-visual-bridge.json",
+  "b01_b02_2025_h1_detail_audit": "reports/source-audits/TCX-2025H1-B01-B02-detail-visual.json",
+  "b01_b02_2025_h2_detail_audit": "reports/source-audits/TCX-2025H2-B01-B02-detail-visual.json",
+  "convertible_option_reconciliation": "reports/source-audits/TCX-2026-convertible-option-code71-reconciliation.json"
+}
