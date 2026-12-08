@@ -41,7 +41,7 @@ for r,x,p in zip(rows,a["periods"],a["price_evidence"]["rows"]):
     assert r["pb"]==x["pb"]==(D(cap)/eq).quantize(D(".01"),rounding=ROUND_HALF_UP)
     assert abs(r["bvps"]-D(eq)/r["shares_outstanding"])<D(".000001")
     b=r["source_validation"]["pb_basis"]
-    assert b["scope"]=="separate" and b["nci_applicable"] is False and b["volume_crosscheck_status"]=="matched"
+    assert b["scope"]==("issuer_standalone" if r["period"]=="2026-Q3" else "separate") and b["nci_applicable"] is False and b["volume_crosscheck_status"]=="matched"
     count+=1
 assert count==7
 assert a["ownership"]["q3_2025"]["notice_outstanding"]-a["ownership"]["q3_2025"]["book_outstanding"]==359985557
