@@ -1,11 +1,7 @@
 name: VND historical evidence recovery
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'scripts/recover_vnd_historical_pb.py'
-      - 'scripts/recover_vnd_historical_sources.py'
-      - '.github/workflows/vnd-historical-evidence.yml'
+  # Cached price evidence and source run 48081591525: manual dispatch only for unresolved periods.
 permissions:
   contents: read
 jobs:
