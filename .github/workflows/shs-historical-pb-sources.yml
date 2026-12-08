@@ -1,10 +1,7 @@
 name: SHS historical raw close recovery
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'scripts/recover_shs_historical_pb.py'
-      - '.github/workflows/shs-historical-pb-sources.yml'
+  # Seven raw closes already cached: manual dispatch only for new evidence.
 permissions:
   contents: read
 jobs:
