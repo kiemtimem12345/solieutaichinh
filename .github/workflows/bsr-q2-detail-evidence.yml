@@ -1,0 +1,26 @@
+name: BSR Q2 2026 missing detail recovery
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/recover_bsr_q2_2026_detail.py'
+      - '.github/workflows/bsr-q2-detail-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  missing-detail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf==1.26.6
+      - run: python -u scripts/recover_bsr_q2_2026_detail.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bsr-q2-2026-missing-detail
+          path: /tmp/bsr-q2-detail-evidence/
+          retention-days: 7
