@@ -150,6 +150,15 @@
           "new_value": null,
           "reason": "Withheld during parser migration because the corrected extraction could not confidently re-identify this line in the archived VietstockFinance report."
         }
+      },
+      "pb": null,
+      "source_validation": {
+        "pb_applicability": {
+          "status": "not_applicable_prelisting",
+          "first_trading_date": "2025-10-21",
+          "market": "HOSE",
+          "audit": "reports/source-audits/TCX-2025Q1-2026Q3-recovery-checkpoint.json"
+        }
       }
     },
     {
@@ -250,6 +259,15 @@
           "previous_value": 313028,
           "new_value": null,
           "reason": "Withheld during parser migration because the corrected extraction could not confidently re-identify this line in the archived VietstockFinance report."
+        }
+      },
+      "pb": null,
+      "source_validation": {
+        "pb_applicability": {
+          "status": "not_applicable_prelisting",
+          "first_trading_date": "2025-10-21",
+          "market": "HOSE",
+          "audit": "reports/source-audits/TCX-2025Q1-2026Q3-recovery-checkpoint.json"
         }
       }
     },
@@ -400,6 +418,15 @@
           "previous_value": 404882,
           "new_value": null,
           "reason": "Withheld during parser migration because the corrected extraction could not confidently re-identify this line in the archived VietstockFinance report."
+        }
+      },
+      "pb": null,
+      "source_validation": {
+        "pb_applicability": {
+          "status": "not_applicable_prelisting",
+          "first_trading_date": "2025-10-21",
+          "market": "HOSE",
+          "audit": "reports/source-audits/TCX-2025Q1-2026Q3-recovery-checkpoint.json"
         }
       }
     },
@@ -1041,7 +1068,21 @@
             "production_eligible": false
           }
         },
-        "cashflow_component_exception_note": "Q3 riêng: mã 62 và 71 không công bố phát sinh quý vì lũy kế 9M thấp hơn H1 gốc và soát xét. Giữ lũy kế gốc và tổng CFO/CFI/CFF đã đối chiếu; không suy diễn nguyên nhân."
+        "cashflow_component_exception_note": "Q3 riêng: mã 62 và 71 không công bố phát sinh quý vì lũy kế 9M thấp hơn H1 gốc và soát xét. Giữ lũy kế gốc và tổng CFO/CFI/CFF đã đối chiếu; không suy diễn nguyên nhân.",
+        "pb_basis": {
+          "scope": "issuer_standalone",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 29150,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCX~date%3A2026-09-30&size=10",
+          "ordinary_shares_outstanding": 3329339823,
+          "parent_equity_million_vnd": 47405951.798399,
+          "nci_applicable": false,
+          "shares_source_audit": "reports/source-audits/TCX-2026Q3-original-reviewed-H1-exact-vnd.json",
+          "audit": "reports/source-audits/TCX-2025Q1-2026Q3-recovery-checkpoint.json",
+          "volume_crosscheck_status": "matched",
+          "method": "Use already verified issuer own-company B01 share count and same-date equity; exact-date raw close independently matched; no source redownload."
+        }
       },
       "total_assets": 96974062.769232,
       "current_assets": 93291524.374447,
@@ -1394,7 +1435,12 @@
           "value": -4397.443607,
           "reason": "Negative cumulative-vintage difference for gross receipt; quarter attribution unverified"
         }
-      }
+      },
+      "price": 29150,
+      "pb": 2.05,
+      "bvps": 14238.844431230955,
+      "market_cap": 97050255.84045,
+      "parent_equity": 47405951.798399
     }
   ],
   "note": "Số liệu lấy từ danh mục VietstockFinance và bản lưu báo cáo. Đơn vị: triệu VND. LNST TCX Q3/Q4 2025 đã được khôi phục từ B02a-CTCK và đối chiếu với số lũy kế; ROA/ROE tính theo công thức thống nhất. Các giá trị cân đối có kiểm tra tài sản = nợ phải trả + vốn chủ sở hữu. Còn bước soát hình ảnh gốc trước khi đánh dấu verified.",
