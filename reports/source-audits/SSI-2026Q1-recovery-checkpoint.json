@@ -2,7 +2,7 @@
   "ticker": "SSI",
   "period": "2026-Q1",
   "scope": "consolidated",
-  "status": "original_signed_scan_statement_totals_visually_verified_ownership_pending",
+  "status": "signed_consolidated_totals_and_issuer_share_count_verified_text_detail_mapping_pending",
   "previous_q4": {
     "commit": "735d2be387ae759b3bd48a712e275922db1ccdf2",
     "validate_run": 48038980257,
@@ -38,7 +38,7 @@
     "equity": 32066318460762,
     "cash": 3646492763118
   },
-  "next": "Use already recovered scan; complete share note and remaining detailed mapping. Correct Q1/2025 AFS only after original Q1 review. No repeated price downloads. No main merge before source gates.",
+  "next": "Complete Q1/2026 detailed mapping and canonical update; Q1 issuer share count established by text; consolidated share note visual pending. Then Q2/2026 source gates and remaining P/B publication. Do not redownload prices or reopen AFS without new evidence.",
   "q2_original_income_bridge": {
     "source": "https://tuyendung.ssi.com.vn/upload/files/IR/20260730%20-%20SSI%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Quy%202%20nam%202026_signed.pdf",
     "printed_pages": [
@@ -141,10 +141,11 @@
   "new_exception_queue": {
     "period": "2025-Q1",
     "field": "broker_provision_expense",
-    "status": "new_mapping_discrepancy_for_targeted_review",
+    "status": "corrected_original_visual_verified_pending_ci",
     "amount_vnd": 4741291390,
     "evidence": "Q2/2026 comparative B02 printed p8 shows H1/2025 code23 AFS loss 4,741,291,390 and code24 zero, Q2/2025 both zero. Existing Q1/2025 ledger maps amount to provision expense. Recheck original Q1 code23/24 only; do not rerun entire quarter or alter aggregates.",
-    "additional_evidence": "Signed Q1/2026 comparative B02 PDF p11 visually confirms Q1/2025 code23 AFS loss 4741291390 and code24 zero; comparative B03 p15 code14 independently confirms. First-issued Q1/2025 code23/24 targeted review remains pending."
+    "additional_evidence": "Signed Q1/2026 comparative B02 PDF p11 visually confirms Q1/2025 code23 AFS loss 4741291390 and code24 zero; comparative B03 p15 code14 independently confirms. First-issued Q1/2025 code23/24 targeted review remains pending.",
+    "correction_commit": "74b123709431919e0d8ea8a0fd19e86a5f4b05b0"
   },
   "recovery_run": 48041168792,
   "original_visual_evidence": {
@@ -265,5 +266,34 @@
     "ownership_note_pending": true,
     "issued_shares_derived_from_capital_only": 2493089220,
     "canonical_update": false
+  },
+  "q1_ownership_evidence": {
+    "scope": "issuer_only_for_share_count",
+    "date": "2026-03-31",
+    "source": "https://www.ssi.com.vn/upload/files/IR/20260420_SSI_Bao_cao_tai_chinh_rieng_Quy_1_nam_2026%282%29.pdf#page=56",
+    "note": "27.3",
+    "vietstock_crosscheck": "https://static2.vietstock.vn/vietstock/2026/4/20/20260420___ssi___bao_cao_tai_chinh_rieng_quy_1_nam_2026___signed.pdf#page=7",
+    "vsdc_issued_crosscheck": "https://vsdc.vn/vi/ad/191580",
+    "issued": 2493089220,
+    "treasury": 1991468,
+    "outstanding": 2491097752,
+    "preferred": 0,
+    "text_verified": true,
+    "visual_verified": false,
+    "screenshot_error": true,
+    "capital_residual_vnd": 0,
+    "share_residual": 0
+  },
+  "pb_candidate": {
+    "status": "calculated_not_published",
+    "price_vnd": 26950,
+    "price_date": "2026-03-31",
+    "price_audit": "reports/source-audits/SSI-2025Q1-2026Q3-pb-raw-prices.json",
+    "parent_equity_vnd": 39538323862084,
+    "shares_outstanding": 2491097752,
+    "bvps_vnd": 15871.847594234432,
+    "market_cap_vnd": 67135084416400,
+    "pb_unrounded": 1.6979749736123846,
+    "pb": 1.7
   }
 }
