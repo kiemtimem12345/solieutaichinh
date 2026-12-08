@@ -1,0 +1,147 @@
+{
+  "ticker": "TPB",
+  "scope": "consolidated",
+  "status": "seven_existing_signed_equity_nci_ledgers_reused_price_pending_intermediate_ownership_notes_pending",
+  "base_commit": "c33fe29855f890ee0dc32c297d0b3998c8f9f42f",
+  "previous_tcb": {
+    "pr": 288,
+    "merge": "c33fe29855f890ee0dc32c297d0b3998c8f9f42f",
+    "premerge_ci": "24/24 success",
+    "postmerge_ci": 47989633369,
+    "production": 47989633328,
+    "pages": 47989631145
+  },
+  "ownership_evidence": {
+    "pre_2025_dividend": {
+      "ordinary_candidate": 2641956196,
+      "issuer_voting_record_date": "2025-08-21",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/NGHI%20QUYET%20DHCD/VN/TPB_Nghiquyet_DHDCD%20thuong%20nien_2025_1.pdf#page=3",
+      "text_verified": true,
+      "visual_pending": true
+    },
+    "stock_dividend_2025": {
+      "ex_date": "2025-10-30",
+      "ratio": 0.05,
+      "source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2413343/20251024%20-%20TPB%20-%20TB%20so%201972%20ve%20NDKCC%20tra%20co%20tuc%20bang%20CP.pdf",
+      "registered_notice": "2025-11-19",
+      "registration_source": "https://vsdc.vn/vi/ad/189233",
+      "added": 132090677,
+      "after": 2774046873
+    },
+    "q3_2026_parent_share_note": {
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TPB_Baocaotaichinh_Q3_2026_Congtyme.pdf?ver=ba378873#page=43",
+      "issued": 2774046873,
+      "outstanding": 2774046873,
+      "prior_year_end": 2774046873,
+      "treasury": 0,
+      "preferred": 0,
+      "text_verified": true,
+      "visual_verified": false,
+      "screenshot_error": true,
+      "scope": "parent issuer share count only, not equity"
+    },
+    "stock_dividend_2026": {
+      "ex_date": "2026-10-02",
+      "record_date": "2026-10-05",
+      "ratio": 0.15,
+      "source": "https://www.bsc.com.vn/lich-su-kien/TPB_20261005_STOCK_DIV/",
+      "registration_source": "https://vsdc.vn/vi/ad1/201731",
+      "after_scope": true
+    }
+  },
+  "vintage_policy": {
+    "q4_2025": {
+      "canonical_equity": 46018759,
+      "canonical_nci": 3735052,
+      "audited_equity": 46048761,
+      "audited_nci": 3742751,
+      "represented_2026_opening_equity": 45958116,
+      "policy": "Preserve first-issued equity/NCI pair; audit alternative separately, no mixed vintage."
+    },
+    "q2_2026": {
+      "canonical_equity": 49565825,
+      "canonical_nci": 3751422,
+      "reviewed_equity": 49565884,
+      "reviewed_nci": 3751450
+    }
+  },
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "group_equity_million_vnd": 39491596,
+      "nci_million_vnd": 98,
+      "parent_equity_million_vnd": 39491498,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/TPB_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "existing_source_audit": "reports/source-audits/TPB-2025Q1-signed-original-B02a-B03a-B04a-FX-million-vnd.json",
+      "ordinary_shares_candidate": 2641956196,
+      "share_status": "issuer_and_registration_bridge_direct_period_note_pending",
+      "price_status": "pending"
+    },
+    {
+      "period": "2025-Q2",
+      "group_equity_million_vnd": 38229908,
+      "nci_million_vnd": 98,
+      "parent_equity_million_vnd": 38229810,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/TPB_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+      "existing_source_audit": "reports/source-audits/TPB-2025Q2-signed-original-KPMG-H1-reviewed-FX-quarter-million-vnd.json",
+      "ordinary_shares_candidate": 2641956196,
+      "share_status": "issuer_and_registration_bridge_direct_period_note_pending",
+      "price_status": "pending"
+    },
+    {
+      "period": "2025-Q3",
+      "group_equity_million_vnd": 39993240,
+      "nci_million_vnd": 98,
+      "parent_equity_million_vnd": 39993142,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/TPB_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
+      "existing_source_audit": "reports/source-audits/TPB-2025Q3-signed-9M-KPMG-H1-bank-FX-million-vnd.json",
+      "ordinary_shares_candidate": 2641956196,
+      "share_status": "issuer_and_registration_bridge_direct_period_note_pending",
+      "price_status": "pending"
+    },
+    {
+      "period": "2025-Q4",
+      "group_equity_million_vnd": 46018759,
+      "nci_million_vnd": 3735052,
+      "parent_equity_million_vnd": 42283707,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/TPB_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
+      "existing_source_audit": "reports/source-audits/TPB-2025Q4-first-issued-vs-KPMG-FY-audited-bank-million-vnd.json",
+      "ordinary_shares_candidate": 2774046873,
+      "share_status": "issuer_and_registration_bridge_direct_period_note_pending",
+      "price_status": "pending"
+    },
+    {
+      "period": "2026-Q1",
+      "group_equity_million_vnd": 48034318,
+      "nci_million_vnd": 3678856,
+      "parent_equity_million_vnd": 44355462,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/TPB_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+      "existing_source_audit": "reports/source-audits/TPB-2026Q1-signed-B02a-B03a-B04a-three-FY-vintages-million-vnd.json",
+      "ordinary_shares_candidate": 2774046873,
+      "share_status": "issuer_and_registration_bridge_direct_period_note_pending",
+      "price_status": "pending"
+    },
+    {
+      "period": "2026-Q2",
+      "group_equity_million_vnd": 49565825,
+      "nci_million_vnd": 3751422,
+      "parent_equity_million_vnd": 45814403,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/TPB_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
+      "existing_source_audit": "reports/source-audits/TPB-2026Q2-original-vs-KPMG-H1-bank-FX-million-vnd.json",
+      "ordinary_shares_candidate": 2774046873,
+      "share_status": "issuer_and_registration_bridge_direct_period_note_pending",
+      "price_status": "pending"
+    },
+    {
+      "period": "2026-Q3",
+      "group_equity_million_vnd": 52133054,
+      "nci_million_vnd": 3820587,
+      "parent_equity_million_vnd": 48312467,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TPB_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+      "existing_source_audit": "reports/source-audits/TPB-2026Q3-signed-9M-KPMG-H1-FX-B03-vintage-million-vnd.json",
+      "ordinary_shares_candidate": 2774046873,
+      "share_status": "issuer_and_registration_bridge_direct_period_note_pending",
+      "price_status": "pending"
+    }
+  ]
+}
