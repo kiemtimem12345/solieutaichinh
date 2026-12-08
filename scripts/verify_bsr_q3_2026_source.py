@@ -143,3 +143,35 @@ assert r2["parent_equity"]*1000000==b2["equity"]-b2["noncontrolling_equity"]
 assert r2["price"]==a["price_evidence"]["rows"][1]["price_vnd"]==17850
 assert r2["pb"]==round(Decimal(r2["price"]*r2["shares_outstanding"])/(b2["equity"]-b2["noncontrolling_equity"]),2)==Decimal("0.98")
 print("PASS BSR Q2 2025 original consolidated B01/B02/B03, 36 exact checks, positive paid-dividend quarantine and P/B")
+
+# Q3 2025: direct signed income and comparable reviewed H1 cash bridge.
+t=load("reports/source-audits/BSR-2025Q3-original-reviewed-H1-visual.json")
+r3=rows[2]; b3=t["exact_b01"]; p3=t["exact_b02"]; y3=t["exact_9m_b03"]; h3=t["reviewed_H1"]["exact_b03"]; c3=t["exact_q3_b03"]
+assert t["scope"]=="consolidated" and t["ownership"]["visual_verified"]
+assert len(t["checks"])==55 and all(v==0 for v in t["checks"].values())
+assert b3["total_assets"]==b3["total_liabilities"]+b3["equity"]==b3["current_assets"]+b3["non_current_assets"]
+assert b3["equity"]==sum(b3[x] for x in ("share_capital","development_fund","other_equity_funds","retained_earnings","noncontrolling_equity"))
+assert y3["cash_beginning"]==h3["cash_beginning"] and c3["cash_beginning"]==h3["cash_ending"]
+assert c3["cash_ending"]==y3["cash_ending"]==b3["cash_and_equivalents"]
+for key,val in {**b3,**p3,**c3}.items(): assert r3[key]*1000000==val,key
+for key,val in y3.items():
+    assert r3["cash_beginning_reported_ytd" if key=="cash_beginning" else key+"_ytd"]*1000000==val,key
+    if key not in ("cash_beginning","cash_ending"): assert c3[key]==val-h3[key],key
+    assert h3[key]-s["exact_h1_b03"][key]==t["reviewed_minus_original_H1_cash_vnd"][key]
+for cf in (y3,h3,c3):
+    assert cf["operating_cash_flow"]+cf["investing_cash_flow"]+cf["financing_cash_flow"]==cf["net_cash_change"]
+    assert cf["cash_beginning"]+cf["net_cash_change"]+cf["foreign_exchange_effect"]==cf["cash_ending"]
+    assert sum(cf[x] for x in ("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","dividends_received"))==cf["investing_cash_flow"]
+    assert cf["new_borrowings"]+cf["borrowing_repayments"]+cf["dividends_paid"]==cf["financing_cash_flow"]
+for key,val in t["exact_9m_b02"].items():
+    assert r3[key+"_ytd"]*1000000==val,key
+    assert val-t["reviewed_H1"]["exact_b02"][key]==p3[key],key
+    assert t["reviewed_H1"]["exact_b02"][key]-s["exact_h1_b02"][key]==t["reviewed_minus_original_H1_income_vnd"][key]
+assert t["reviewed_minus_original_H1_income_vnd"]["pretax_profit"]==t["reviewed_minus_original_H1_income_vnd"]["net_profit"]==-224873694
+assert h3["dividends_paid"]==-10117500
+assert h3["dividends_received"]-s["exact_h1_b03"]["dividends_received"]==s["exact_h1_b03"]["dividends_paid"]-h3["dividends_paid"]==10343802356
+assert r3["shares_outstanding"]==3100499616 and b3["share_capital"]==r3["shares_outstanding"]*10000
+assert r3["parent_equity"]*1000000==b3["equity"]-b3["noncontrolling_equity"]
+assert r3["price"]==a["price_evidence"]["rows"][2]["price_vnd"]==26200
+assert r3["pb"]==round(Decimal(r3["price"]*r3["shares_outstanding"])/(b3["equity"]-b3["noncontrolling_equity"]),2)==Decimal("1.41")
+print("PASS BSR 2025 Q3: original B01/B02, 9M minus reviewed H1 exact cash, 17 income bridges and P/B")
