@@ -1,0 +1,120 @@
+{
+  "ticker": "TCX",
+  "unit": "VND",
+  "status": "numeric_cause_reconciled_component_publication_withheld",
+  "sources": [
+    {
+      "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/04/TCBS-BCTC-QI.2026-VN.pdf",
+      "note25_pdf_page_1_based": 44,
+      "b03_pdf_page_1_based": 13
+    },
+    {
+      "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/09/Bao-cao-tai-chinh-ban-nien-2026-da-duoc-soat-xet.pdf",
+      "note25_pdf_page_1_based": 52,
+      "note4_25_pdf_page_1_based": 31,
+      "note18_pdf_page_1_based": 45,
+      "b03_pdf_page_1_based": 15
+    },
+    {
+      "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/Bao-cao-tai-chinh-Quy-III.2026.pdf",
+      "note25_pdf_page_1_based": 44,
+      "b03_pdf_page_1_based": 13
+    }
+  ],
+  "all_listed_pages_visual_reviewed": true,
+  "loan": {
+    "lender": "DEG",
+    "principal_usd": 50000000,
+    "term_years": 5,
+    "coupon_percent": 2.25,
+    "nonconversion_rate_percent": 6.5,
+    "accounting_policy": "H1 note 4.25 recognizes equity component of convertible loan initially; it is transferred to share premium regardless of eventual exercise. This is not a separate increase in issued ordinary shares."
+  },
+  "cumulative": [
+    {
+      "period": "2026-Q1",
+      "option": 228559568500,
+      "esop": 2754750000,
+      "code71": 231314318500
+    },
+    {
+      "period": "2026-Q2",
+      "option": 9962663607,
+      "esop": 2754750000,
+      "code71": 12717413607
+    },
+    {
+      "period": "2026-Q3",
+      "option": 0,
+      "esop": 8319970000,
+      "code71": 8319970000
+    }
+  ],
+  "checks": {
+    "2026-Q1_code71_equals_esop_plus_option": 0,
+    "2026-Q2_code71_equals_esop_plus_option": 0,
+    "2026-Q3_code71_equals_esop_plus_option": 0,
+    "q2_delta_explained": 0,
+    "q3_delta_explained": 0
+  },
+  "quarter_deltas": {
+    "q2_code71_vnd": -218596904893,
+    "q2_option_delta_vnd": -218596904893,
+    "q2_esop_increment_vnd": 0,
+    "q3_code71_vnd": -4397443607,
+    "q3_option_delta_vnd": -9962663607,
+    "q3_esop_increment_vnd": 5565220000
+  },
+  "pb_basis": {
+    "decision": "Retain project P/B definition using total reported issuer equity and actual ordinary shares at same balance date, not hypothetical conversion; label as P/B on reported book equity, not pure ordinary-equity P/B. No NCI, no unissued shares included. Excluding option is sensitivity only.",
+    "sensitivity": [
+      {
+        "period": "2026-Q1",
+        "market_cap_vnd": 118353074995200,
+        "total_reported_equity_vnd": 45466434095056,
+        "convertible_option_vnd": 228559568500,
+        "book_equity_excluding_option_vnd": 45237874526556,
+        "pb_reported_total_equity": 2.6030868123011577,
+        "pb_excluding_option": 2.616238632646703,
+        "reported_rounded": 2.6,
+        "excluding_rounded": 2.62
+      },
+      {
+        "period": "2026-Q2",
+        "market_cap_vnd": 123161018053200,
+        "total_reported_equity_vnd": 45782449906020,
+        "convertible_option_vnd": 9962663607,
+        "book_equity_excluding_option_vnd": 45772487242413,
+        "pb_reported_total_equity": 2.6901360304225523,
+        "pb_excluding_option": 2.690721555089067,
+        "reported_rounded": 2.69,
+        "excluding_rounded": 2.69
+      }
+    ]
+  },
+  "queue": [
+    {
+      "period": "2026-Q2",
+      "code": 71,
+      "status": "numeric_explanation_verified_actual_cash_component_unconfirmed",
+      "release_value": null,
+      "reason": "Option allocation is included in source code71. No matching B03 reclassification bridge across financing rows disclosed; do not infer zero actual receipt or alter borrowing rows."
+    },
+    {
+      "period": "2026-Q3",
+      "code": 71,
+      "status": "numeric_explanation_verified_actual_cash_component_unconfirmed",
+      "release_value": null,
+      "reason": "Q3 ESOP increment minus removal of H1 option equals negative delta exactly. Keep source YTD and verified financing total; do not substitute ESOP increment alone."
+    },
+    {
+      "period": "2026-Q3",
+      "code": 62,
+      "status": "unresolved_source_vintage",
+      "delta_vnd": -344930919,
+      "release_value": null,
+      "reason": "No signed comparable component explanation; retain CFI total."
+    }
+  ],
+  "reopen": "FY2026 audited statement or issuer clarification reconciles gross cash receipts; no automatic repeated recovery."
+}
