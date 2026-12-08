@@ -25,5 +25,5 @@ assert v["borrowing_repayments"]-y["borrowing_repayments"]==-382950000000
 assert r["shares_outstanding"]==a["shares"]["issued"]-a["shares"]["treasury"]
 assert r["roa"]==(D(q["net_profit"])*800/(p["total_assets"]+q["total_assets"])).quantize(D(".01"),rounding=ROUND_HALF_UP)
 assert r["roe"]==(D(q["net_profit"])*800/(p["equity"]+q["equity"])).quantize(D(".01"),rounding=ROUND_HALF_UP)
-assert r["source_validation"]["manually_visual_reviewed"] is False and r["pb"] is None
+assert r["source_validation"]["manually_visual_reviewed"] is False and r["pb"] is not None
 print("PASS SSI Q2 2025 original and EY reviewed text, exact VND bridges and gross borrowing vintage")
