@@ -1,10 +1,7 @@
 name: SSI Q1 2026 targeted original source recovery
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'scripts/recover_ssi_q1_2026_source.py'
-      - '.github/workflows/ssi-q1-2026-source-recovery.yml'
+  # Source recovered and checkpointed; use manual dispatch only for a new evidence need.
 permissions:
   contents: read
 jobs:
