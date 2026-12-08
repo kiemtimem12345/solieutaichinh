@@ -170,7 +170,9 @@ print("PASS TCX four 2025 original B02 totals and B03 quarterly bridges, 52 exac
 # Original Vietnamese 2025 H1 detailed B01/B02; source subtotal exceptions explicitly reconciled.
 detail=json.loads((root/"reports/source-audits/TCX-2025H1-B01-B02-detail-visual.json").read_text(),parse_float=D)
 assert detail["artifact_id"]==16185558649 and detail["scope"]=="issuer_standalone"
-for n,s in enumerate(detail["periods"]):
+detail_h2=json.loads((root/"reports/source-audits/TCX-2025H2-B01-B02-detail-visual.json").read_text(),parse_float=D)
+assert detail_h2["artifact_id"]==16185558649 and detail_h2["scope"]=="issuer_standalone"
+for n,s in enumerate(detail["periods"]+detail_h2["periods"]):
     r=rows[n]; v=s["exact_normalized_vnd"]
     assert r["period"]==s["period"] and r["source_validation"]["b01_b02_visual_verified"]
     assert r["broker_customer_deposits"] is None and r["source_validation"]["client_cash_off_balance_sheet"]
@@ -192,4 +194,4 @@ assert rows[0]["non_current_assets"]*1000000==x["derived_vnd"]
 z=e["broker_fvtpl_loss"]
 assert z["printed_vnd"]+z["warrant_loss_vnd"]==z["derived_vnd"]==z["q2_ytd_vnd"]-z["q2_quarter_vnd"]
 assert rows[0]["broker_fvtpl_loss"]*1000000==z["derived_vnd"]
-print("PASS TCX 2025 H1 detailed visual statements, 20 identities and explicit source subtotal exceptions")
+print("PASS TCX all four 2025 detailed visual statements, 40 identities and explicit source subtotal exceptions")
