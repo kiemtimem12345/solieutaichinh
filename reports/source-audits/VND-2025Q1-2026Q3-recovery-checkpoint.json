@@ -1,6 +1,6 @@
 {
   "ticker": "VND",
-  "status": "seven_pb_and_seven_core_cash_periods_pending_ci",
+  "status": "seven_pb_cash_and_two_2025_b01_b02_exact_pending_ci",
   "base_commit": "24ec97760a64adafce4c51177a20a2767d05f5fc",
   "previous_HCM": {
     "validation": 48080072205,
@@ -352,7 +352,7 @@
     ],
     "price_gate": "exact date/code/raw close match across VNDIRECT/CafeF; volume exception independent"
   },
-  "next": "Verify CI and browser; check reviewed 2025 H1/FY comparison and any remaining B01/B02 legacy OCR contradictions before release. No repeat prices or originals.",
+  "next": "Verify latest CI. Continue B01/B02 2025 Q3/Q4 and remaining 2026 Q2 details from existing artifact 16175704890. Compare H1 reviewed/FY audited 2025 without silently mixing vintages. Release only after CI and browser pass.",
   "price_evidence": {
     "run": 48081591525,
     "job": 147530805263,
@@ -1011,5 +1011,30 @@
     },
     "method": "Q2 = KPMG-reviewed H1 less original signed Q1, identical annual opening company cash. Do not use customer-custody B03."
   },
-  "historical_2025_cash_audit": "reports/source-audits/VND-2025-original-B03-visual-bridge.json"
+  "historical_2025_cash_audit": "reports/source-audits/VND-2025-original-B03-visual-bridge.json",
+  "b01_b02_visual_h1_2025": {
+    "status": "two_periods_exact_source_corrected_pending_ci",
+    "periods": [
+      "2025-Q1",
+      "2025-Q2"
+    ],
+    "audits": [
+      "reports/source-audits/VND-2025Q1-B01-B02-visual.json",
+      "reports/source-audits/VND-2025Q2-B01-B02-visual.json"
+    ],
+    "checks_count": 26,
+    "artifact_id": 16175704890,
+    "prior_ci": {
+      "data": 48086291296,
+      "browser": 48086291274,
+      "status": "success"
+    },
+    "remaining": [
+      "2025-Q3",
+      "2025-Q4",
+      "2026-Q2 selected detail lines",
+      "2025 H1 reviewed/FY audited cash vintage check"
+    ],
+    "note": "Q1/Q2 B01/B02 source values exact. Preserve all seven P/B and B03; no re-fetch of artifact or prices."
+  }
 }
