@@ -1,0 +1,479 @@
+{
+  "ticker": "TCX",
+  "unit": "VND",
+  "scope": "issuer_standalone",
+  "method": "Visually read issuer signed original B02 and B03 pages; compare original Q2/H1 and Q4/FY B03 to reviewed and audited company statements. Source artifact retained; issuer direct views used due local container access error. Do not claim same PDF binary.",
+  "reviewed_H1": {
+    "url": "https://www.tcbs.com.vn/documents/10181/0/BaoCaoTaiChinhSoatXet_30.06.2025.pdf",
+    "pages_zero_based": [
+      13,
+      14
+    ],
+    "exact_cash": {
+      "operating_cash_flow": -9604109654171,
+      "investing_cash_flow": -44767174508,
+      "financing_cash_flow": 9781877970105,
+      "net_cash_change": 133001141426,
+      "cash_beginning": 2864601041636,
+      "cash_ending": 2997602183062,
+      "capital_expenditure": -34517693618,
+      "asset_disposal_proceeds": 0,
+      "investment_disbursements": -10249480890,
+      "investment_recoveries": 0,
+      "share_issue_proceeds": 1376713913085,
+      "new_borrowings": 39197088457949,
+      "borrowing_repayments": -30791924400929,
+      "dividends_paid": 0
+    },
+    "comparison_residuals": {
+      "operating_cash_flow": 0,
+      "investing_cash_flow": 0,
+      "financing_cash_flow": 0,
+      "net_cash_change": 0,
+      "cash_beginning": 0,
+      "cash_ending": 0,
+      "capital_expenditure": 0,
+      "asset_disposal_proceeds": 0,
+      "investment_disbursements": 0,
+      "investment_recoveries": 0,
+      "share_issue_proceeds": 0,
+      "new_borrowings": 0,
+      "borrowing_repayments": 0,
+      "dividends_paid": 0
+    }
+  },
+  "audited_FY": {
+    "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/03/TCX-Bao-cao-tai-chinh-2025-da-duoc-kiem-toan.pdf",
+    "pages_zero_based": [
+      14,
+      15
+    ],
+    "exact_cash": {
+      "operating_cash_flow": -20564385947691,
+      "investing_cash_flow": -293444853977,
+      "financing_cash_flow": 21101307981749,
+      "net_cash_change": 243477180081,
+      "cash_beginning": 2864601041636,
+      "cash_ending": 3108078221717,
+      "capital_expenditure": -126608197153,
+      "asset_disposal_proceeds": 0,
+      "investment_disbursements": -175249480890,
+      "investment_recoveries": 8412824066,
+      "share_issue_proceeds": 12106839428518,
+      "new_borrowings": 95576293979754,
+      "borrowing_repayments": -86581825426523,
+      "dividends_paid": 0
+    },
+    "comparison_residuals": {
+      "operating_cash_flow": 0,
+      "investing_cash_flow": 0,
+      "financing_cash_flow": 0,
+      "net_cash_change": 0,
+      "cash_beginning": 0,
+      "cash_ending": 0,
+      "capital_expenditure": 0,
+      "asset_disposal_proceeds": 0,
+      "investment_disbursements": 0,
+      "investment_recoveries": 0,
+      "share_issue_proceeds": 0,
+      "new_borrowings": 0,
+      "borrowing_repayments": 0,
+      "dividends_paid": 0
+    }
+  },
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "source": "https://www.tcbs.com.vn/documents/10181/0/TCBS%2B-%2BBCTC%2BQI.2025%2B(VN)%2Bfinal.pdf",
+      "vietstock_source": "https://static2.vietstock.vn/data/KHAC/2025/BCTC/VN/QUY 1/TCBS_Baocaotaichinh_Q1_2025.pdf",
+      "visual_pages_zero_based": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "exact_income": {
+        "revenue": 2028164685825,
+        "broker_total_operating_expenses": 127056494784,
+        "financial_income": 7221162086,
+        "financial_expense": 459917550730,
+        "interest_expense": 402089293017,
+        "admin_expense": 137726487123,
+        "operating_profit": 1310685315274,
+        "other_income": 10733957,
+        "other_expense": 851832933,
+        "other_profit": -841098976,
+        "pretax_profit": 1309844216298,
+        "income_tax": 299193322777,
+        "income_tax_current": 298212624523,
+        "income_tax_deferred": 980698254,
+        "net_profit": 1010650893521
+      },
+      "cash_ytd": {
+        "operating_cash_flow": -3193452873535,
+        "investing_cash_flow": -12545511663,
+        "financing_cash_flow": 2651425111808,
+        "net_cash_change": -554573273390,
+        "cash_beginning": 2864601041636,
+        "cash_ending": 2310027768246,
+        "capital_expenditure": -12545511663,
+        "asset_disposal_proceeds": 0,
+        "investment_disbursements": 0,
+        "investment_recoveries": 0,
+        "share_issue_proceeds": 0,
+        "new_borrowings": 18154937808278,
+        "borrowing_repayments": -15503512696470,
+        "dividends_paid": 0
+      },
+      "cash_quarter": {
+        "operating_cash_flow": -3193452873535,
+        "investing_cash_flow": -12545511663,
+        "financing_cash_flow": 2651425111808,
+        "net_cash_change": -554573273390,
+        "cash_beginning": 2864601041636,
+        "cash_ending": 2310027768246,
+        "capital_expenditure": -12545511663,
+        "asset_disposal_proceeds": 0,
+        "investment_disbursements": 0,
+        "investment_recoveries": 0,
+        "share_issue_proceeds": 0,
+        "new_borrowings": 18154937808278,
+        "borrowing_repayments": -15503512696470,
+        "dividends_paid": 0
+      },
+      "checks": {
+        "ytd": {
+          "sections": 0,
+          "bridge": 0,
+          "cfi": 0,
+          "cff": 0
+        },
+        "quarter": {
+          "sections": 0,
+          "bridge": 0,
+          "cfi": 0,
+          "cff": 0
+        },
+        "income": {
+          "operating": 0,
+          "other": 0,
+          "pbt": 0,
+          "tax": 0,
+          "pat": 0
+        }
+      },
+      "prior": {
+        "investing_cash_flow": -12546,
+        "financing_cash_flow": 2651425,
+        "cash_beginning": 2864601,
+        "cash_ending": 2310028,
+        "revenue": 62590,
+        "broker_total_operating_expenses": 127056,
+        "financial_expense": 57828,
+        "admin_expense": 116669,
+        "pretax_profit": 1309844,
+        "income_tax": 299193,
+        "net_profit": 1010650.893521,
+        "cash_and_equivalents": 2310028,
+        "broker_operating_expenses": 7,
+        "broker_financial_expense": 57828,
+        "net_profit_attributable": 1010650.893521,
+        "investing_cash_flow_ytd": -12546,
+        "financing_cash_flow_ytd": 2651425,
+        "cash_beginning_reported_ytd": 2864601
+      }
+    },
+    {
+      "period": "2025-Q2",
+      "source": "https://www.tcbs.com.vn/documents/10181/0/TCBS%2B-%2BBCTC%2BQII.2025%2B(VN).pdf",
+      "vietstock_source": "https://static2.vietstock.vn/data/KHAC/2025/BCTC/VN/QUY 2/TCBS_Baocaotaichinh_Q2_2025.zip",
+      "visual_pages_zero_based": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "exact_income": {
+        "revenue": 2659998744458,
+        "broker_total_operating_expenses": 219102604818,
+        "financial_income": 9610461095,
+        "financial_expense": 569420566564,
+        "interest_expense": 497334006930,
+        "admin_expense": 147960661005,
+        "operating_profit": 1733125373166,
+        "other_income": 31574082,
+        "other_expense": 55447015,
+        "other_profit": -23872933,
+        "pretax_profit": 1733101500233,
+        "income_tax": 313027670349,
+        "income_tax_current": 311831947363,
+        "income_tax_deferred": 1195722986,
+        "net_profit": 1420073829884
+      },
+      "cash_ytd": {
+        "operating_cash_flow": -9604109654171,
+        "investing_cash_flow": -44767174508,
+        "financing_cash_flow": 9781877970105,
+        "net_cash_change": 133001141426,
+        "cash_beginning": 2864601041636,
+        "cash_ending": 2997602183062,
+        "capital_expenditure": -34517693618,
+        "asset_disposal_proceeds": 0,
+        "investment_disbursements": -10249480890,
+        "investment_recoveries": 0,
+        "share_issue_proceeds": 1376713913085,
+        "new_borrowings": 39197088457949,
+        "borrowing_repayments": -30791924400929,
+        "dividends_paid": 0
+      },
+      "cash_quarter": {
+        "operating_cash_flow": -6410656780636,
+        "investing_cash_flow": -32221662845,
+        "financing_cash_flow": 7130452858297,
+        "net_cash_change": 687574414816,
+        "cash_beginning": 2310027768246,
+        "cash_ending": 2997602183062,
+        "capital_expenditure": -21972181955,
+        "asset_disposal_proceeds": 0,
+        "investment_disbursements": -10249480890,
+        "investment_recoveries": 0,
+        "share_issue_proceeds": 1376713913085,
+        "new_borrowings": 21042150649671,
+        "borrowing_repayments": -15288411704459,
+        "dividends_paid": 0
+      },
+      "checks": {
+        "ytd": {
+          "sections": 0,
+          "bridge": 0,
+          "cfi": 0,
+          "cff": 0
+        },
+        "quarter": {
+          "sections": 0,
+          "bridge": 0,
+          "cfi": 0,
+          "cff": 0
+        },
+        "income": {
+          "operating": 0,
+          "other": 0,
+          "pbt": 0,
+          "tax": 0,
+          "pat": 0
+        }
+      },
+      "prior": {
+        "cash_beginning": 2310028,
+        "pretax_profit": 1733102,
+        "income_tax": 313028,
+        "net_profit": 1420073.8298839997,
+        "cash_and_equivalents": 2997602,
+        "net_profit_attributable": 1420073.8298839997,
+        "cash_beginning_reported_ytd": 2310028
+      }
+    },
+    {
+      "period": "2025-Q3",
+      "source": "https://www.tcbs.com.vn/documents/10181/0/TCBS%2B-%2BBCTC%2BQIII.2025%2B(VN)-T13xpogX.pdf",
+      "vietstock_source": "https://static2.vietstock.vn/data/KHAC/2025/BCTC/VN/QUY 3/TCX_Baocaotaichinh_Q3_2025.zip",
+      "visual_pages_zero_based": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "exact_income": {
+        "revenue": 3164274146538,
+        "broker_total_operating_expenses": 403418061247,
+        "financial_income": 17491774068,
+        "financial_expense": 583770068264,
+        "interest_expense": 536214064771,
+        "admin_expense": 170652269576,
+        "operating_profit": 2023925521519,
+        "other_income": 486252000,
+        "other_expense": 4934833,
+        "other_profit": 481317167,
+        "pretax_profit": 2024406838686,
+        "income_tax": 404881436097,
+        "income_tax_current": 404977243039,
+        "income_tax_deferred": -95806942,
+        "net_profit": 1619525402589
+      },
+      "cash_ytd": {
+        "operating_cash_flow": -20252192435473,
+        "investing_cash_flow": -68884154903,
+        "financing_cash_flow": 22747993485538,
+        "net_cash_change": 2426916895162,
+        "cash_beginning": 2864601041636,
+        "cash_ending": 5291517936798,
+        "capital_expenditure": -58634674013,
+        "asset_disposal_proceeds": 0,
+        "investment_disbursements": -10249480890,
+        "investment_recoveries": 0,
+        "share_issue_proceeds": 12106839428518,
+        "new_borrowings": 60656930988203,
+        "borrowing_repayments": -50015776931183,
+        "dividends_paid": 0
+      },
+      "cash_quarter": {
+        "operating_cash_flow": -10648082781302,
+        "investing_cash_flow": -24116980395,
+        "financing_cash_flow": 12966115515433,
+        "net_cash_change": 2293915753736,
+        "cash_beginning": 2997602183062,
+        "cash_ending": 5291517936798,
+        "capital_expenditure": -24116980395,
+        "asset_disposal_proceeds": 0,
+        "investment_disbursements": 0,
+        "investment_recoveries": 0,
+        "share_issue_proceeds": 10730125515433,
+        "new_borrowings": 21459842530254,
+        "borrowing_repayments": -19223852530254,
+        "dividends_paid": 0
+      },
+      "checks": {
+        "ytd": {
+          "sections": 0,
+          "bridge": 0,
+          "cfi": 0,
+          "cff": 0
+        },
+        "quarter": {
+          "sections": 0,
+          "bridge": 0,
+          "cfi": 0,
+          "cff": 0
+        },
+        "income": {
+          "operating": 0,
+          "other": 0,
+          "pbt": 0,
+          "tax": 0,
+          "pat": 0
+        }
+      },
+      "prior": {
+        "cash_beginning": 2864601,
+        "cash_ending": 5291518,
+        "broker_total_operating_expenses": 403418,
+        "financial_expense": 47556,
+        "interest_expense": 536214,
+        "pretax_profit": 2024407,
+        "income_tax": 404882,
+        "net_profit": 1619525.402589,
+        "cash_and_equivalents": 5291518,
+        "broker_operating_expenses": 403418,
+        "broker_financial_expense": 47556,
+        "broker_interest_expense": 536214,
+        "net_profit_attributable": 1619525.402589,
+        "investing_cash_flow_ytd": -58635,
+        "financing_cash_flow_ytd": 22747993,
+        "cash_beginning_reported_ytd": 2864601
+      }
+    },
+    {
+      "period": "2025-Q4",
+      "source": "https://www.tcbs.com.vn/wp-content/uploads/2026/01/TCBS-BCTC-QIV.2025-VN.pdf",
+      "vietstock_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 4/TCX_Baocaotaichinh_Q4_2025.zip",
+      "visual_pages_zero_based": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "exact_income": {
+        "revenue": 3364988937829,
+        "broker_total_operating_expenses": 463974528886,
+        "financial_income": 11771387986,
+        "financial_expense": 668759010948,
+        "interest_expense": 619374013780,
+        "admin_expense": 202636046006,
+        "operating_profit": 2041390739975,
+        "other_income": 27290805,
+        "other_expense": 66844388,
+        "other_profit": -39553583,
+        "pretax_profit": 2041351186392,
+        "income_tax": 408269457278,
+        "income_tax_current": 407835810486,
+        "income_tax_deferred": 433646792,
+        "net_profit": 1633081729114
+      },
+      "cash_ytd": {
+        "operating_cash_flow": -20564385947691,
+        "investing_cash_flow": -293444853977,
+        "financing_cash_flow": 21101307981749,
+        "net_cash_change": 243477180081,
+        "cash_beginning": 2864601041636,
+        "cash_ending": 3108078221717,
+        "capital_expenditure": -126608197153,
+        "asset_disposal_proceeds": 0,
+        "investment_disbursements": -175249480890,
+        "investment_recoveries": 8412824066,
+        "share_issue_proceeds": 12106839428518,
+        "new_borrowings": 95576293979754,
+        "borrowing_repayments": -86581825426523,
+        "dividends_paid": 0
+      },
+      "cash_quarter": {
+        "operating_cash_flow": -312193512218,
+        "investing_cash_flow": -224560699074,
+        "financing_cash_flow": -1646685503789,
+        "net_cash_change": -2183439715081,
+        "cash_beginning": 5291517936798,
+        "cash_ending": 3108078221717,
+        "capital_expenditure": -67973523140,
+        "asset_disposal_proceeds": 0,
+        "investment_disbursements": -165000000000,
+        "investment_recoveries": 8412824066,
+        "share_issue_proceeds": 0,
+        "new_borrowings": 34919362991551,
+        "borrowing_repayments": -36566048495340,
+        "dividends_paid": 0
+      },
+      "checks": {
+        "ytd": {
+          "sections": 0,
+          "bridge": 0,
+          "cfi": 0,
+          "cff": 0
+        },
+        "quarter": {
+          "sections": 0,
+          "bridge": 0,
+          "cfi": 0,
+          "cff": 0
+        },
+        "income": {
+          "operating": 0,
+          "other": 0,
+          "pbt": 0,
+          "tax": 0,
+          "pat": 0
+        }
+      },
+      "prior": {
+        "financing_cash_flow": -1646685,
+        "cash_beginning": 5291518,
+        "broker_total_operating_expenses": 463975,
+        "financial_expense": 49385,
+        "interest_expense": 619374,
+        "pretax_profit": 2041351,
+        "income_tax": 408269,
+        "net_profit": 1633081.729114,
+        "cash_and_equivalents": 3108078,
+        "broker_operating_expenses": 463975,
+        "broker_financial_expense": 49385,
+        "broker_interest_expense": 619374,
+        "net_profit_attributable": 1633081.729114,
+        "operating_cash_flow_ytd": 7108704,
+        "financing_cash_flow_ytd": 21101308,
+        "cash_beginning_reported_ytd": 5291518
+      }
+    }
+  ]
+}
