@@ -1,12 +1,13 @@
 """Recover only missing Q2 2026 B01/B02 and ownership pages after prior artifact expiry.
 Prefer existing archive, then original Vietstock link. Extract per-page layout
-and render first 18 pages plus matching ownership notes. No canonical writes."""
+and render only the unresolved ownership-note range. No canonical writes."""
 import concurrent.futures as cf
 import hashlib, io, json, re, urllib.request, zipfile
 from pathlib import Path
 import fitz
+from source_evidence_policy import select_pages
 ROOT=Path(__file__).resolve().parents[1]
-OUT=Path("/tmp/bsr-q2-detail-evidence"); OUT.mkdir(exist_ok=True)
+OUT=Path("/tmp/bsr-q2-ownership-evidence"); OUT.mkdir(exist_ok=True)
 ROWS=json.loads((ROOT/"data/financials-BSR.json").read_text())["items"]
 def sha(b): return hashlib.sha256(b).hexdigest()
 def recover(row):
@@ -24,6 +25,7 @@ def recover(row):
             if len(b)>90_000_000: raise ValueError("archive exceeds cap")
             result["retrieval"]="official_vietstock_link"
         result["archive_sha256"]=sha(b)
+        if result["archive_sha256"] != row["source_archive_sha256"]: raise ValueError("source hash changed; review new source separately")
         if b.startswith(b"%PDF"): members=[("original.pdf",b)]
         elif zipfile.is_zipfile(io.BytesIO(b)):
             with zipfile.ZipFile(io.BytesIO(b)) as z:
@@ -35,12 +37,11 @@ def recover(row):
             info={"member":name,"sha256":sha(data),"bytes":len(data),"pages":len(doc),"rendered":[]}
             texts=[page.get_text(sort=True) for page in doc]
             (folder/"pages.json").write_text(json.dumps([{"page":i+1,"text":t} for i,t in enumerate(texts)],ensure_ascii=False,indent=2))
-            selected=set(range(min(len(doc),6)))
-            for i,t in enumerate(texts):
-                if re.search(r'cổ phiếu đang lưu hành|cổ phiếu phổ thông đang lưu hành|ordinary shares outstanding|shares in circulation|cổ phiếu quỹ|treasury shares',t,re.I): selected.add(i)
-            for i in sorted(selected)[:36]:
-                doc[i].get_pixmap(matrix=fitz.Matrix(1.7,1.7),alpha=False).save(folder/f"page-{i+1:02}.png")
-                info["rendered"].append(i+1)
+            selection=select_pages(texts,fallback_pages=range(26,min(len(doc),35)+1),cap=16)
+            info["selection"]=selection
+            for page in selection["pages"]:
+                doc[page-1].get_pixmap(matrix=fitz.Matrix(1.7,1.7),alpha=False).save(folder/f"page-{page:02}.png")
+                info["rendered"].append(page)
             result["members"].append(info);doc.close()
         result["status"]="evidence_recovered"
     except Exception as e: result["status"]="needs_source_fallback";result["error"]=str(e)
