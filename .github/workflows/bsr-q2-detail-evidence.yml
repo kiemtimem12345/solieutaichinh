@@ -1,10 +1,7 @@
 name: BSR Q2 2026 ownership note recovery
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'scripts/recover_bsr_q2_2026_detail.py'
-      - '.github/workflows/bsr-q2-detail-evidence.yml'
+  # Evidence completed: artifact 16226244537; manual dispatch only for new evidence.
 permissions:
   contents: read
 jobs:
