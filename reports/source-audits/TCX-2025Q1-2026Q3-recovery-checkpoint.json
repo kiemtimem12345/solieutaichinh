@@ -1,6 +1,6 @@
 {
   "ticker": "TCX",
-  "status": "four_raw_closes_cached_q3_pb_calculated_historical_sources_running",
+  "status": "four_raw_closes_and_six_original_archives_cached_q3_pb_pending_ci",
   "base_commit": "a331e7fb0e2e9cd7c2ff5a827f51c9c3a6b81a15",
   "previous_VND": {
     "validation": 48096711572,
@@ -285,7 +285,7 @@
     },
     "policy": "No reprocessing source-approved Q3 values; keep negative gross proceeds quarantined. P/B requires matching exact date raw close and source share-count basis."
   },
-  "next": "Check recovery jobs, save four matched price rows once, read six historical originals; start Q1/Q2 2026 bridge using cached H1, then 2025; distinguish raw closing prices from adjusted prices and corporate actions.",
+  "next": "Confirm latest CI for Q3 P/B and prelisting exclusions. Open existing artifact 16185558649, inspect 2026-Q1 B01/B02/B03 first then Q2, derive H1-minus-Q1 on matching basis. Verify other 3 postlisting share counts and corporate actions. Then 2025 historical B01/B02/B03.",
   "price_evidence": {
     "run": 48102424109,
     "job": 147605034044,
@@ -561,5 +561,355 @@
     ],
     "price_match_count": 4,
     "volume_match_count": 4
+  },
+  "source_recovery": {
+    "status": "six_original_archives_recovered_not_yet_reviewed",
+    "run": 48102424109,
+    "job": 147605033504,
+    "artifact_id": 16185558649,
+    "artifact_bytes": 58362562,
+    "artifact_downloaded": true,
+    "manifest": [
+      {
+        "period": "2025-Q1",
+        "source": "https://static2.vietstock.vn/data/KHAC/2025/BCTC/VN/QUY 1/TCBS_Baocaotaichinh_Q1_2025.pdf",
+        "archived_path": "reports/raw/TCX/vietstock-tcx-2024-2026-20261019/2441da308c9e6c38.pdf",
+        "members": [
+          {
+            "member": "original.pdf",
+            "sha256": "2441da308c9e6c38dfb024b8bef69fd470647b0893ab78a38bc69bf339e5f7be",
+            "bytes": 3268059,
+            "pages": 51,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ],
+        "retrieval": "official_vietstock_link",
+        "archive_sha256": "2441da308c9e6c38dfb024b8bef69fd470647b0893ab78a38bc69bf339e5f7be",
+        "status": "evidence_recovered"
+      },
+      {
+        "period": "2025-Q2",
+        "source": "https://static2.vietstock.vn/data/KHAC/2025/BCTC/VN/QUY 2/TCBS_Baocaotaichinh_Q2_2025.zip",
+        "archived_path": "reports/raw/TCX/vietstock-tcx-2024-2026-20261019/9d460382e27f59cf.zip",
+        "members": [
+          {
+            "member": "TCBS - BCTC QII.2025 (Eng).pdf",
+            "sha256": "ba8f1add7ed9b7c0ddd8ca087794fabd5e8fbfe768016bf217766957def9ed27",
+            "bytes": 2864028,
+            "pages": 51,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "member": "TCBS - BCTC QII.2025 (VN).pdf",
+            "sha256": "e909cfd7b187194d19d88b63f3e3219ee743c2a232f1bdfd7ad6b9baad0b1748",
+            "bytes": 3051881,
+            "pages": 51,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ],
+        "retrieval": "official_vietstock_link",
+        "archive_sha256": "9d460382e27f59cf32d0ffec2fd540c4e3835c083a6c1bdebd7de71e3c74beab",
+        "status": "evidence_recovered"
+      },
+      {
+        "period": "2025-Q3",
+        "source": "https://static2.vietstock.vn/data/KHAC/2025/BCTC/VN/QUY 3/TCX_Baocaotaichinh_Q3_2025.zip",
+        "archived_path": "reports/raw/TCX/vietstock-tcx-2024-2026-20261019/5e23aaf39ecfaf53.zip",
+        "members": [
+          {
+            "member": "TCBS - BCTC QIII.2025 (VN)-T13xpogX.pdf",
+            "sha256": "8a31a37db21f3559dbf283365a7f60eb9a44a0be84d10864f8b961537a003cff",
+            "bytes": 3475378,
+            "pages": 60,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "member": "TCBS - BCTC QIII.2025 (EN)-LLyNm20Z.pdf",
+            "sha256": "b5663b27b198fe7df8d665f6ad0b71316c08f754a88b2aa85a1e1bcc75d22a56",
+            "bytes": 3365262,
+            "pages": 60,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ],
+        "retrieval": "official_vietstock_link",
+        "archive_sha256": "5e23aaf39ecfaf53a48ed5983afdf15a3b7a53863a1d4341f8a5e9ecd8ecf860",
+        "status": "evidence_recovered"
+      },
+      {
+        "period": "2025-Q4",
+        "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 4/TCX_Baocaotaichinh_Q4_2025.zip",
+        "archived_path": "reports/raw/TCX/vietstock-tcx-2024-2026-20261019/bf55007bcb7a7a7c.zip",
+        "members": [
+          {
+            "member": "TCBS-BCTC-QIV.2025-VN.pdf",
+            "sha256": "34feff6ea4de1dce79755dd321289520f0ec4670427b6fd0c17916ab24dae51a",
+            "bytes": 3588838,
+            "pages": 61,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "member": "TCBS-BCTC-QIV.2025-EN.pdf",
+            "sha256": "3aa798cb7a471c54be9333b061af5625c0bbcf9e979de723aca10f14fe42c231",
+            "bytes": 3310008,
+            "pages": 61,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ],
+        "retrieval": "official_vietstock_link",
+        "archive_sha256": "bf55007bcb7a7a7c367f6acbaf70d29c18de36609c000f0e25b6476aa1dbbba4",
+        "status": "evidence_recovered"
+      },
+      {
+        "period": "2026-Q1",
+        "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY 1/TCX_Baocaotaichinh_Q1_2026.pdf",
+        "archived_path": "reports/raw/TCX/vietstock-tcx-2024-2026-20261019/2d9437c470319d10.pdf",
+        "members": [
+          {
+            "member": "original.pdf",
+            "sha256": "2d9437c470319d1084b96480c60c2ed686c0cde3e6478a95fde35bf5cae9053e",
+            "bytes": 3698258,
+            "pages": 63,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ],
+        "retrieval": "official_vietstock_link",
+        "archive_sha256": "2d9437c470319d1084b96480c60c2ed686c0cde3e6478a95fde35bf5cae9053e",
+        "status": "evidence_recovered"
+      },
+      {
+        "period": "2026-Q2",
+        "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY 2/TCX_Baocaotaichinh_Q2_2026.zip",
+        "archived_path": "reports/raw/TCX/vietstock-tcx-2024-2026-20261019/93d70696bb5eb626.zip",
+        "members": [
+          {
+            "member": "m88_20260715_tcbs___bctc_qii1784101884466iw9dxltw.pdf",
+            "sha256": "3b15aefef7a0331d27c2424d30447fbe7a044bb33d4d88b500190bff3dd24563",
+            "bytes": 4120541,
+            "pages": 63,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "member": "m88_20260715_cong_van_cbtt__en_ver_1784101866418vtyn1hqm.pdf",
+            "sha256": "d6007537f7caa1edd70d0ef80621da9af9fda655aaabfc014ebfc161b5a18da4",
+            "bytes": 116722,
+            "pages": 1,
+            "rendered": [
+              1
+            ]
+          },
+          {
+            "member": "m88_20260715_cong_van_cbtt__vn_ver_1784101867236ommxnhun.pdf",
+            "sha256": "a56e4402be3c9161589f04db2c2730ddd334bed2f110f02d9272a7fbb42e2959",
+            "bytes": 119147,
+            "pages": 1,
+            "rendered": [
+              1
+            ]
+          },
+          {
+            "member": "m88_20260715_tcbs___bctc_qii1784101881798oc4hkbbi.pdf",
+            "sha256": "efa4cfbbe3aa676c3824d7529d6813d79d194a3c594619fe548c75024ce20ebf",
+            "bytes": 3604763,
+            "pages": 63,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ],
+        "retrieval": "official_vietstock_link",
+        "archive_sha256": "93d70696bb5eb626c426d8cc7fb67edbab522a930864bcede25efab5e13b765c",
+        "status": "evidence_recovered"
+      }
+    ],
+    "local_read_status": "container_transport_error_retry_existing_artifact",
+    "policy": "Use existing source artifact; do not redownload six originals or four cached prices. Select Vietnamese signed PDF member and exact VND pages."
   }
 }
