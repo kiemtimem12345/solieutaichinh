@@ -1,6 +1,6 @@
 {
   "ticker": "TCX",
-  "status": "four_pb_and_three_2026_core_cash_periods_pending_ci",
+  "status": "seven_cash_and_income_totals_four_pb_pending_ci",
   "base_commit": "a331e7fb0e2e9cd7c2ff5a827f51c9c3a6b81a15",
   "previous_VND": {
     "validation": 48096711572,
@@ -39,7 +39,9 @@
         "financing_cash_flow": 2651425,
         "financing_cash_flow_calculation": "Q1 equals YTD Q1",
         "cash_beginning_reported_ytd": 2864601
-      }
+      },
+      "cash_status": "original_visual_H1_FY_crosschecked_pending_ci",
+      "income_status": "original_visual_totals_pending_ci"
     },
     {
       "period": "2025-Q2",
@@ -59,7 +61,9 @@
         "cash_beginning": 2310028,
         "cash_beginning_calculation": "previous quarter closing cash",
         "cash_beginning_reported_ytd": 2310028
-      }
+      },
+      "cash_status": "original_visual_H1_FY_crosschecked_pending_ci",
+      "income_status": "original_visual_totals_pending_ci"
     },
     {
       "period": "2025-Q3",
@@ -81,7 +85,9 @@
         "cash_ending": 5291518,
         "cashflow_period_basis": "year_to_date",
         "cash_beginning_reported_ytd": 2864601
-      }
+      },
+      "cash_status": "original_visual_H1_FY_crosschecked_pending_ci",
+      "income_status": "original_visual_totals_pending_ci"
     },
     {
       "period": "2025-Q4",
@@ -109,7 +115,9 @@
       "shares_outstanding": 2311308021,
       "price_vnd": 47000,
       "market_cap_vnd": 108631476987000,
-      "bvps_vnd": 19079.923481724032
+      "bvps_vnd": 19079.923481724032,
+      "cash_status": "original_visual_H1_FY_crosschecked_pending_ci",
+      "income_status": "original_visual_totals_pending_ci"
     },
     {
       "period": "2026-Q1",
@@ -302,7 +310,7 @@
     },
     "policy": "No reprocessing source-approved Q3 values; keep negative gross proceeds quarantined. P/B requires matching exact date raw close and source share-count basis."
   },
-  "next": "Check CI, isolate Q2 issuance vintage with note 25 and reviewed H1; continue 2025 originals via issuer PDF if local artifact unavailable. Preserve all four prices and Q3.",
+  "next": "Verify source and browser CI; verify historical B01 details and B02 components from existing sources; preserve 2026 gross receipt exceptions and no repeat prices.",
   "price_evidence": {
     "run": 48102424109,
     "job": 147605034044,
@@ -929,5 +937,6 @@
     "local_read_status": "container_transport_error_retry_existing_artifact",
     "policy": "Use existing source artifact; do not redownload six originals or four cached prices. Select Vietnamese signed PDF member and exact VND pages."
   },
-  "h1_2026_bridge_audit": "reports/source-audits/TCX-2026H1-quarter-bridge-and-historical-pb.json"
+  "h1_2026_bridge_audit": "reports/source-audits/TCX-2026H1-quarter-bridge-and-historical-pb.json",
+  "historical_2025_b02_b03_audit": "reports/source-audits/TCX-2025-original-B02-B03-visual-bridge.json"
 }
