@@ -65,3 +65,28 @@ assert len(l["exact_identity_residuals_vnd"])==51 and set(l["exact_identity_resi
 assert q.get("foreign_exchange_effect") is None
 assert l["prior_unverified_snapshot"]["verification_status"]=="manual_review_required_pending_extraction"
 print("PASS TCX Q3 company-only signed B01/B02/B03; 51 zero VND checks and reviewed H1 cash bridge")
+
+# Source-backed valuation, without altering previously verified financial statements.
+a=json.loads((root/"reports/source-audits/TCX-2025Q1-2026Q3-recovery-checkpoint.json").read_text(),parse_float=D)
+assert a["listing"]["first_trading_date"]=="2025-10-21"
+for row in rows[:3]:
+    assert row["pb"] is None
+    assert row["source_validation"]["pb_applicability"]["status"]=="not_applicable_prelisting"
+assert len(a["price_evidence"]["rows"])==4
+for p in a["price_evidence"]["rows"]:
+    s,t=p["sources"]["vndirect"],p["sources"]["cafef"]
+    assert p["price_match"] and p["volume_match"] and p["date"]>a["listing"]["first_trading_date"]
+    assert s["row"]["code"]==t["row"]["Symbol"]=="TCX"
+    assert s["raw_thousand_vnd"]==t["raw_thousand_vnd"]
+    assert p["price_vnd"]==s["raw_thousand_vnd"]*1000
+p=a["price_evidence"]["rows"][-1]; z=a["periods"][-1]
+assert p["date"]=="2026-09-30" and p["period"]==q["period"]==z["period"]
+assert q["price"]==p["price_vnd"]==29150
+assert B["share_capital"]==q["shares_outstanding"]*10000
+assert q["parent_equity"]*1000000==B["equity"]==z["equity_exact_vnd"]
+cap=q["price"]*q["shares_outstanding"]
+assert q["market_cap"]*1000000==cap==z["market_cap_vnd"]
+assert q["pb"]==z["pb"]==(D(cap)/B["equity"]).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("2.05")
+assert abs(q["bvps"]-D(B["equity"])/q["shares_outstanding"])<D(".000001")
+assert q["source_validation"]["pb_basis"]["scope"]=="issuer_standalone"
+print("PASS TCX Q3 2026 P/B 2.05, four raw closes, three prelisting exclusions")
