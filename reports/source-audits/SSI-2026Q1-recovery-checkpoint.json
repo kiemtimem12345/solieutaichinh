@@ -38,7 +38,7 @@
     "equity": 32066318460762,
     "cash": 3646492763118
   },
-  "next": "Q1 detail and Q2 CFI completed. Q2 B02 components only remaining in current field comparison. Q2 direct PDF unavailable in web open, use approved issuer alternative or targeted recovery. Preserve all seven P/B.",
+  "next": "All selected Q1/Q2 detail mapped. Confirm CI, assess visual exceptions (Q2 original and selected share notes), merge only with documented release gate; do not redownload prices.",
   "q2_original_income_bridge": {
     "source": "https://tuyendung.ssi.com.vn/upload/files/IR/20260730%20-%20SSI%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Quy%202%20nam%202026_signed.pdf",
     "printed_pages": [
@@ -597,7 +597,27 @@
       "asset_disposal_proceeds": 0,
       "investment_disbursements": -275000000000,
       "investment_recoveries": 500000000000,
-      "dividends_received": 58788184932
+      "dividends_received": 58788184932,
+      "broker_fvtpl_gain": 1421971810141,
+      "broker_held_to_maturity_income": 129043630648,
+      "broker_lending_income": 1091489466366,
+      "broker_afs_income": 15953153261,
+      "broker_brokerage_revenue": 462230372727,
+      "broker_underwriting_revenue": 3570000000,
+      "broker_advisory_revenue": 13747810693,
+      "broker_custody_revenue": 16057357848,
+      "broker_financial_advisory_revenue": 32399631936,
+      "broker_other_operating_revenue": 132154531801,
+      "broker_fvtpl_loss": 448481031223,
+      "broker_afs_loss": 0,
+      "broker_provision_expense": 0,
+      "broker_trading_expense": 24065435128,
+      "broker_brokerage_expense": 341047534978,
+      "broker_underwriting_expense": 563138301,
+      "broker_advisory_expense": 3765513134,
+      "broker_custody_expense": 17102073560,
+      "broker_financial_advisory_expense": 5272277809,
+      "broker_other_operating_expense": 51910578403
     },
     "original_h1_cash_exact_vnd": {
       "operating_cash_flow": -3850605975468,
@@ -754,7 +774,7 @@
       "core_financial_extraction_evidence_attempt_count": 0,
       "cashflow_period_basis": "quarterly_reported"
     },
-    "detail_pending": "Q2 original individual B02 revenue/expense components pending source access; quarter investing components now verified by H1-Q1 bridge.",
+    "detail_pending": "None for selected dashboard field set; visual source exception remains.",
     "canonical_status": "branch_updated_pending_ci"
   },
   "q1_detail_visual": {
@@ -824,5 +844,87 @@
       "q2_cfi": 0
     },
     "source_note": "Read only missing fields from previously recovered signed English scan; Q2 investing components = original H1 (matched EY) minus original Q1."
+  },
+  "q2_detail_text": {
+    "source": "https://tuyendung.ssi.com.vn/upload/files/IR/20260730%20-%20SSI%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Quy%202%20nam%202026_signed.pdf",
+    "pdf_pages": [
+      10,
+      11
+    ],
+    "printed_pages": [
+      7,
+      8
+    ],
+    "exact_vnd": {
+      "broker_fvtpl_gain": 1421971810141,
+      "broker_held_to_maturity_income": 129043630648,
+      "broker_lending_income": 1091489466366,
+      "broker_afs_income": 15953153261,
+      "broker_brokerage_revenue": 462230372727,
+      "broker_underwriting_revenue": 3570000000,
+      "broker_advisory_revenue": 13747810693,
+      "broker_custody_revenue": 16057357848,
+      "broker_financial_advisory_revenue": 32399631936,
+      "broker_other_operating_revenue": 132154531801,
+      "broker_fvtpl_loss": 448481031223,
+      "broker_afs_loss": 0,
+      "broker_provision_expense": 0,
+      "broker_trading_expense": 24065435128,
+      "broker_brokerage_expense": 341047534978,
+      "broker_underwriting_expense": 563138301,
+      "broker_advisory_expense": 3765513134,
+      "broker_custody_expense": 17102073560,
+      "broker_financial_advisory_expense": 5272277809,
+      "broker_other_operating_expense": 51910578403
+    },
+    "h1_exact_vnd": {
+      "broker_fvtpl_gain": 2700100429601,
+      "broker_held_to_maturity_income": 257563405634,
+      "broker_lending_income": 2141429470979,
+      "broker_afs_income": 16694681962,
+      "broker_brokerage_revenue": 1068452333320,
+      "broker_underwriting_revenue": 18970000000,
+      "broker_advisory_revenue": 17195620774,
+      "broker_custody_revenue": 31958307366,
+      "broker_financial_advisory_revenue": 37087099578,
+      "broker_other_operating_revenue": 207301573520,
+      "broker_fvtpl_loss": 952750603482,
+      "broker_afs_loss": 0,
+      "broker_provision_expense": -41430209228,
+      "broker_trading_expense": 35231952816,
+      "broker_brokerage_expense": 706220169498,
+      "broker_underwriting_expense": 1810220011,
+      "broker_advisory_expense": 7336173650,
+      "broker_custody_expense": 34375052411,
+      "broker_financial_advisory_expense": 5647933532,
+      "broker_other_operating_expense": 88148726618
+    },
+    "checks": {
+      "revenue": 0,
+      "expenses": 0,
+      "h1_broker_fvtpl_gain": 0,
+      "h1_broker_held_to_maturity_income": 0,
+      "h1_broker_lending_income": 0,
+      "h1_broker_afs_income": 0,
+      "h1_broker_brokerage_revenue": 0,
+      "h1_broker_underwriting_revenue": 0,
+      "h1_broker_advisory_revenue": 0,
+      "h1_broker_custody_revenue": 0,
+      "h1_broker_financial_advisory_revenue": 0,
+      "h1_broker_other_operating_revenue": 0,
+      "h1_broker_fvtpl_loss": 0,
+      "h1_broker_afs_loss": 0,
+      "h1_broker_provision_expense": 0,
+      "h1_broker_trading_expense": 0,
+      "h1_broker_brokerage_expense": 0,
+      "h1_broker_underwriting_expense": 0,
+      "h1_broker_advisory_expense": 0,
+      "h1_broker_custody_expense": 0,
+      "h1_broker_financial_advisory_expense": 0,
+      "h1_broker_other_operating_expense": 0
+    },
+    "source_text_verified": true,
+    "source_visual_verified": false,
+    "screenshot_error": true
   }
 }
