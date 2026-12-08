@@ -139,7 +139,7 @@
     "parent_equity_vnd": 74326795633368,
     "price_vnd": 24150,
     "pb_candidate": 1.63,
-    "status": "pending_direct_outstanding_share_note_visual",
+    "status": "resolved_visual",
     "reason": "Scan text contains watermark only; B01 proves capital not outstanding count. Require note image."
   },
   "prior": {
@@ -166,5 +166,19 @@
     "income_tax": 1023040,
     "net_profit": 7461026,
     "net_profit_attributable": 7460078
+  },
+  "ownership": {
+    "shares_outstanding": 5007299686,
+    "issued_ordinary_shares": 5007299686,
+    "preferred_shares": 0,
+    "opening_ordinary_shares": 5007299686,
+    "share_capital_vnd": 50072996860000,
+    "par_vnd": 10000,
+    "visual_verified": true,
+    "source_page_1_based": 31,
+    "printed_page": 28,
+    "artifact_id": 16226244537,
+    "source_sha256": "539ad3ec85853f923ea4cd50b280fb78c13c849dc3249f7a6c04856eec1a9c45",
+    "method": "Bounded visual fallback pages 26–35, source hash identical; note 20(c) read on PDF page 31."
   }
 }
