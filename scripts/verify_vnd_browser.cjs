@@ -37,6 +37,7 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  await page.locator('#stockCashflowBasis').selectOption('ytd');
  for(const [i,n] of [7058437.311621,-30232.163138,-7455683.394937].entries())await check(labels[i],n);
  await page.locator('[data-statement="ratios"]').click();
+ assert.equal(await cell(/^P\/B/i,'Q3/2026'),'0.97 lần');
  for(const [label,n] of [[/^ROA \(%\)$/i,2.76],[/^ROE \(%\)$/i,6.10]]){
   const raw=await cell(label,'Q3/2026');assert.match(raw,/^-?[\d,]+(?:\.\d+)?%$/);assert.ok(Math.abs(number(raw.slice(0,-1))-n)<=0.0500001,raw);
  }
