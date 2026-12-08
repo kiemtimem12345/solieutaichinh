@@ -114,7 +114,21 @@
       "reported_shares_candidate": 7064851739,
       "issuer_outstanding_candidate": 7064851739,
       "share_status": "issuer_notice_annual_endpoint_and_capital_bridge",
-      "price_status": "pending"
+      "price_status": "pending",
+      "fallback_price_observation": {
+        "date": "2025-03-31",
+        "source": "Stockbiz",
+        "url": "https://web.stockbiz.vn/Stocks/TCB/LookupQuote.aspx?Date=31%2F03%2F2025",
+        "raw_price_vnd": 27500,
+        "volume": 20298500,
+        "status": "one_source_only_not_promoted"
+      },
+      "fallback_pb_candidate": {
+        "reported_share_basis": 1.28,
+        "issuer_share_basis_without_equity_adjustment": 1.28,
+        "bvps_reported_basis_vnd": 21425.3113288157,
+        "not_for_publication": true
+      }
     },
     {
       "period": "2025-Q2",
@@ -137,7 +151,21 @@
       "reported_shares_candidate": 7064851739,
       "issuer_outstanding_candidate": 7064851739,
       "share_status": "issuer_notice_annual_endpoint_and_capital_bridge",
-      "price_status": "pending"
+      "price_status": "pending",
+      "fallback_price_observation": {
+        "date": "2025-06-30",
+        "source": "Stockbiz",
+        "url": "https://web.stockbiz.vn/Stocks/TCB/LookupQuote.aspx?Date=30%2F06%2F2025",
+        "raw_price_vnd": 34200,
+        "volume": 17429500,
+        "status": "one_source_only_not_promoted"
+      },
+      "fallback_pb_candidate": {
+        "reported_share_basis": 1.53,
+        "issuer_share_basis_without_equity_adjustment": 1.53,
+        "bvps_reported_basis_vnd": 22309.599100279152,
+        "not_for_publication": true
+      }
     },
     {
       "period": "2025-Q3",
@@ -160,7 +188,21 @@
       "reported_shares_candidate": 7064851739,
       "issuer_outstanding_candidate": 7086240414,
       "share_status": "issuer_notice_and_accounting_note_differ_recognition_pending",
-      "price_status": "pending"
+      "price_status": "pending",
+      "fallback_price_observation": {
+        "date": "2025-09-30",
+        "source": "Stockbiz",
+        "url": "https://web.stockbiz.vn/Stocks/TCB/LookupQuote.aspx?Date=04%2F11%2F2025",
+        "raw_price_vnd": 37850,
+        "volume": 12782500,
+        "status": "one_source_only_not_promoted"
+      },
+      "fallback_pb_candidate": {
+        "reported_share_basis": 1.63,
+        "issuer_share_basis_without_equity_adjustment": 1.64,
+        "bvps_reported_basis_vnd": 23218.1895756553,
+        "not_for_publication": true
+      }
     },
     {
       "period": "2025-Q4",
@@ -183,7 +225,21 @@
       "reported_shares_candidate": 7086240414,
       "issuer_outstanding_candidate": 7086240414,
       "share_status": "issuer_notice_annual_endpoint_and_capital_bridge",
-      "price_status": "pending"
+      "price_status": "pending",
+      "fallback_price_observation": {
+        "date": "2025-12-31",
+        "source": "issuer_annual_report",
+        "url": "https://techcombank.com/nha-dau-tu/bao-cao-thuong-nien/2025/cau-chuyen-cua-tech",
+        "raw_price_vnd": 34900,
+        "volume": null,
+        "status": "one_source_only_not_promoted"
+      },
+      "fallback_pb_candidate": {
+        "reported_share_basis": 1.45,
+        "issuer_share_basis_without_equity_adjustment": 1.45,
+        "bvps_reported_basis_vnd": 23996.43450764808,
+        "not_for_publication": true
+      }
     },
     {
       "period": "2026-Q1",
@@ -206,7 +262,21 @@
       "reported_shares_candidate": 7086240414,
       "issuer_outstanding_candidate": 7086240414,
       "share_status": "issuer_notice_annual_endpoint_and_capital_bridge",
-      "price_status": "pending"
+      "price_status": "pending",
+      "fallback_price_observation": {
+        "date": "2026-03-31",
+        "source": "Stockbiz",
+        "url": "https://web.stockbiz.vn/Stocks/TCB/LookupQuote.aspx?Date=31%2F03%2F2026",
+        "raw_price_vnd": 30700,
+        "volume": 15489437,
+        "status": "one_source_only_not_promoted"
+      },
+      "fallback_pb_candidate": {
+        "reported_share_basis": 1.23,
+        "issuer_share_basis_without_equity_adjustment": 1.23,
+        "bvps_reported_basis_vnd": 24963.260581805036,
+        "not_for_publication": true
+      }
     },
     {
       "period": "2026-Q2",
@@ -229,7 +299,21 @@
       "reported_shares_candidate": 7086240414,
       "issuer_outstanding_candidate": 7086240414,
       "share_status": "issuer_notice_annual_endpoint_and_capital_bridge",
-      "price_status": "pending"
+      "price_status": "pending",
+      "fallback_price_observation": {
+        "date": "2026-06-30",
+        "source": "Stockbiz",
+        "url": "https://web.stockbiz.vn/Stocks/TCB/LookupQuote.aspx?Date=30%2F06%2F2026",
+        "raw_price_vnd": 33500,
+        "volume": 17608001,
+        "status": "one_source_only_not_promoted"
+      },
+      "fallback_pb_candidate": {
+        "reported_share_basis": 1.32,
+        "issuer_share_basis_without_equity_adjustment": 1.32,
+        "bvps_reported_basis_vnd": 25283.12003725365,
+        "not_for_publication": true
+      }
     },
     {
       "period": "2026-Q3",
@@ -252,11 +336,34 @@
       "reported_shares_candidate": 7086240414,
       "issuer_outstanding_candidate": 7086240414,
       "share_status": "issuer_notice_annual_endpoint_and_capital_bridge",
-      "price_status": "pending"
+      "price_status": "pending",
+      "fallback_price_observation": {
+        "date": "2026-09-30",
+        "source": "Stockbiz",
+        "url": "https://web.stockbiz.vn/Stocks/TCB/LookupQuote.aspx?Date=30%2F09%2F2026",
+        "raw_price_vnd": 32550,
+        "volume": 33945700,
+        "status": "one_source_only_not_promoted"
+      },
+      "fallback_pb_candidate": {
+        "reported_share_basis": 1.23,
+        "issuer_share_basis_without_equity_adjustment": 1.23,
+        "bvps_reported_basis_vnd": 26401.442806030092,
+        "not_for_publication": true
+      }
     }
   ],
   "price_recovery_attempt": {
     "reason": "No price workflow run created on initial PR during GitHub disruption. Re-trigger via workflow change; previous price passes: 0; no repeated successful retrieval.",
     "previous_validate_run": 47900435689
+  },
+  "fallback_price_checkpoint": {
+    "count": 7,
+    "confirmed_dual_source_count": 0,
+    "reason": "Primary price workflow delayed by GitHub service incident. All observations are raw closing price, not retrospectively adjusted price. Do not publish pending independent cross-check and ownership gate.",
+    "q3_2025_cash_ex_date": "2025-09-30",
+    "q3_2025_cash_dividend_vnd": 1000,
+    "q3_2025_cash_ex_date_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2405971/20250923%20-%20TCB%20-%20TB%201727%20NDKCC%20chi%20tra%20co%20tuc%20bang%20tien%20nam%202024.pdf",
+    "q3_2025_note": "Use actual ex-cash-dividend closing price, never the theoretical reference. Do not confuse cash dividend with ESOP. Two different bases must not be combined silently."
   }
 }
