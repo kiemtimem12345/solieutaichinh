@@ -1,6 +1,6 @@
 {
   "ticker": "BSR",
-  "status": "seven_raw_closes_cached_q3_pb_calculated_historical_sources_running",
+  "status": "seven_raw_closes_four_2025_originals_cached_q3_pb_pending_ci",
   "base_commit": "6589c36c3adfd4582867b0401cf8284c9b6c13f3",
   "previous_TCX": {
     "ci": 48172593260,
@@ -226,7 +226,7 @@
       "policy": "Maintain original and reviewed B01/B02/B03 separately, do not combine opening cash or profit bases."
     }
   ],
-  "next": "Verify Q3 P/B CI, inspect remaining ownership on prior 2026 artifacts and four recovered 2025 originals; preserve raw price cache.",
+  "next": "Confirm CI. Open existing 2025 artifact, inspect consolidated B01/B02/B03 and ownership; reuse 2026 evidence artifacts for Q1/Q2 detail and NCI. Do not re-fetch prices.",
   "price_evidence": {
     "run": 48173207103,
     "job": 147856318055,
@@ -703,5 +703,158 @@
     ],
     "price_match_count": 7,
     "volume_match_count": 7
+  },
+  "source_recovery": {
+    "run": 48173207103,
+    "job": 147856317391,
+    "artifact_id": 16223905694,
+    "artifact_bytes": 21389024,
+    "manifest": [
+      {
+        "period": "2025-Q1",
+        "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/BSR_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+        "archived_path": "reports/raw/BSR/vietstock-bsr-2024-2026-20261019/2cb4c5df03423501.pdf",
+        "members": [
+          {
+            "member": "original.pdf",
+            "sha256": "2cb4c5df0342350115a0ce5d8071d733655bb2aa849705bb62097283893251a1",
+            "bytes": 6763353,
+            "pages": 31,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ],
+        "retrieval": "official_vietstock_link",
+        "archive_sha256": "2cb4c5df0342350115a0ce5d8071d733655bb2aa849705bb62097283893251a1",
+        "status": "evidence_recovered"
+      },
+      {
+        "period": "2025-Q2",
+        "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/BSR_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+        "archived_path": "reports/raw/BSR/vietstock-bsr-2024-2026-20261019/340663f567309e9f.pdf",
+        "members": [
+          {
+            "member": "original.pdf",
+            "sha256": "340663f567309e9f12539c60cb5537efd136101d03439174f853b5902018dc20",
+            "bytes": 9972478,
+            "pages": 31,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ],
+        "retrieval": "official_vietstock_link",
+        "archive_sha256": "340663f567309e9f12539c60cb5537efd136101d03439174f853b5902018dc20",
+        "status": "evidence_recovered"
+      },
+      {
+        "period": "2025-Q3",
+        "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/BSR_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
+        "archived_path": "reports/raw/BSR/vietstock-bsr-2024-2026-20261019/f138450bbaab1c4c.pdf",
+        "members": [
+          {
+            "member": "original.pdf",
+            "sha256": "f138450bbaab1c4cf041e5dc9ee58c7ac2b29ddd2ffc06863f152bed0d62ad04",
+            "bytes": 2405348,
+            "pages": 30,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ],
+        "retrieval": "official_vietstock_link",
+        "archive_sha256": "f138450bbaab1c4cf041e5dc9ee58c7ac2b29ddd2ffc06863f152bed0d62ad04",
+        "status": "evidence_recovered"
+      },
+      {
+        "period": "2025-Q4",
+        "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/BSR_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
+        "archived_path": "reports/raw/BSR/vietstock-bsr-2024-2026-20261019/ae853ca90d8df884.pdf",
+        "members": [
+          {
+            "member": "original.pdf",
+            "sha256": "ae853ca90d8df8847f59dabbfe87e407f0c8b5a6330de3602abf781e3bc8810a",
+            "bytes": 6914297,
+            "pages": 32,
+            "rendered": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ],
+        "retrieval": "official_vietstock_link",
+        "archive_sha256": "ae853ca90d8df8847f59dabbfe87e407f0c8b5a6330de3602abf781e3bc8810a",
+        "status": "evidence_recovered"
+      }
+    ],
+    "status": "four_originals_recovered_pending_visual"
   }
 }
