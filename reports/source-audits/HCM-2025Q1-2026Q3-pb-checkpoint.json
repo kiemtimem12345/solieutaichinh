@@ -1,6 +1,6 @@
 {
   "ticker": "HCM",
-  "status": "five_pb_branch_updated_two_capital_timing_exceptions",
+  "status": "six_pb_branch_updated_one_capital_timing_hold_cash_candidates_saved",
   "base_commit": "6da21a7ad02bd0e3a0fa0a15a518a4b0000c9c9e",
   "previous_SHS": {
     "validate": 48055327399,
@@ -70,7 +70,7 @@
       "equity_existing_million_vnd": 10624452,
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/HCM_Baocaotaichinh_Q3_2025.pdf",
       "existing_status": "verified_ocr_reconciled",
-      "pb": null,
+      "pb": 1.81,
       "equity_exact_vnd": 10624451988975,
       "existing_equity_difference_vnd": 11025,
       "existing_equity_difference_pct": 1.037700580833783e-7,
@@ -85,10 +85,13 @@
           3,
           47
         ],
-        "method": "original B01 and note 3.14; offering completed on cutoff, hold"
+        "method": "Issuer B09 notes 3.13/3.14 explicitly confirm increase incomplete on 30 September; audited FY chronology corroborates"
       },
       "price_vnd": 26700,
-      "status": "capital_timing_exception_pb_withheld"
+      "status": "canonical_branch_updated_pending_ci",
+      "shares_outstanding": 719971114,
+      "market_cap_vnd": 19223228743800,
+      "bvps_vnd": 14756.775351649732
     },
     {
       "period": "2025-Q4",
@@ -207,7 +210,54 @@
     "diagnostic_net_subtraction_vnd": 1983249138607,
     "actual_cash_delta_vnd": -68579659023,
     "reason": "H1 cash definition differs from Q3; June comparable term deposits unknown. Never subtract mismatched vintages for publication.",
-    "next": "Find official June term deposit breakdown and revised-basis six-month B03 or equivalent documentary bridge. No automatic repeat of verified 9M."
+    "next": "Find official June term deposit breakdown and revised-basis six-month B03 or equivalent documentary bridge. No automatic repeat of verified 9M.",
+    "additional_review": {
+      "q3_note8": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/2026/11/HSC-BCTC_Q3.2026_VIE_V2.pdf#page=60",
+      "h1_reviewed": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/20260814_HCM_Bao_cao_tai_chinh_ban_nien_2026_da_soat_xet_f1c3bc87ad/20260814_HCM_Bao_cao_tai_chinh_ban_nien_2026_da_soat_xet_f1c3bc87ad.pdf",
+      "h1_pages": [
+        15,
+        16,
+        43,
+        48
+      ],
+      "q3_pages": [
+        10,
+        60
+      ],
+      "h1_components_vnd": {
+        "capex": -5336762088,
+        "disposal": 21500000,
+        "borrowings": 109318639382924,
+        "repayments": -114114556235205,
+        "dividends": -431956733780
+      },
+      "q3_ytd_components_vnd": {
+        "capex": -16825423776,
+        "disposal": 21500000,
+        "borrowings": 173033252722354,
+        "repayments": -181466857836328,
+        "dividends": -863913467560
+      },
+      "quarter_components_vnd": {
+        "capex": -11488661688,
+        "disposal": 0,
+        "borrowings": 63714613339430,
+        "repayments": -67352301601123,
+        "dividends": -431956733780
+      },
+      "quarter_cfi_candidate_vnd": -11488661688,
+      "quarter_cff_candidate_vnd": -4069644995473,
+      "checks": {
+        "h1_cfi": 0,
+        "h1_cff": 0,
+        "q3_cfi": 0,
+        "q3_cff": 0
+      },
+      "reason": "Q3 Note 8 identifies HTM reclassification in working capital/CFO, not CFI/CFF. H1 reviewed B03 line items subtract exactly; retain candidates in ledger until partial-quarter schema and UI support them. June note 3.1 only identifies overdraft collateral, note 3.3 identifies 381.5bn warrant collateral; neither proves June term deposit subset. Do not calculate comparable CFO from guessed amount.",
+      "june_term_deposit_reclassification_vnd": null,
+      "source_text_verified": true,
+      "screenshot_error": true
+    }
   },
   "ownership": {
     "q3_2026": {
@@ -222,12 +272,26 @@
       "notice_source": "https://cafef.vn/du-lieu/hcm-2984474/hcm-thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-dang-luu-hanh.chn",
       "difference": 291989167,
       "subscription_receipts_in_payables_vnd": 2919545453973,
-      "status": "capital_recognition_timing_conflict_pb_withheld",
+      "status": "recognition_date_resolved_market_basis_exception_queued",
       "next": "Verify first recognition date of capital/registration and reconcile equity basis against share count. Do not mix 1.372bn post-offer shares with unrevised B01 without documented basis.",
       "recognition_evidence": {
         "source": "https://www.hsc.com.vn/vi/khach-hang/hsc-cong-bo-loi-nhuan-truoc-thue-quy-3-2026-dat-371-ty-dong-luy-ke-9-thang-tuong-duong-cung-ky",
         "month": "2026-10",
-        "description": "Issuer states new capital officially recognized in October 2026. September voting-right notice predates book recognition."
+        "description": "Issuer states new capital officially recognized in October 2026. September voting-right notice predates book recognition.",
+        "source_note10": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/2026/11/HSC-BCTC_Q3.2026_VIE_V2.pdf#page=61",
+        "license_date": "2026-10-02",
+        "registration_date": "2026-10-09",
+        "book_recognition_date": "2026-10-09",
+        "registered_capital_increase_vnd": 2919891670000,
+        "source_text_verified": true,
+        "screenshot_error": true
+      },
+      "diagnostic_only": {
+        "book_basis_pb": 1.77,
+        "voting_rights_count_over_reported_equity_pb": 2.25,
+        "receipts_vs_capital_delta_vnd": 346216027,
+        "publish": false,
+        "reason": "September voting-right notice precedes October accounting registration; standard market cap basis and book basis differ. Do not silently use book count as legal outstanding or adjust equity by receipts."
       }
     },
     "q2_2026": {
@@ -244,7 +308,7 @@
       "visual_verified": false
     },
     "q3_2025": {
-      "status": "capital_timing_exception_pb_withheld",
+      "status": "resolved_reported_pre_recognition_basis",
       "offering_completion_date": "2025-09-30",
       "new_share_notice_date": "2025-10-03",
       "notice_outstanding": 1079956671,
@@ -252,10 +316,18 @@
       "offer_shares": 359985557,
       "exchange_notice": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2411295/20251016%20-%20HCM%20-%20Thong%20bao%20GD%20CK%20thay%20doi%20DK%20NY.pdf#page=1",
       "issuer_notice": "https://static2.vietstock.vn/vietstock/2025/10/3/20251003___hcm___tb_thay_doi_so_luong_cp_co_quyen_bieu_quyet_dang_luu_hanh.pdf#page=2",
-      "reason": "Offer completion on period end; signed B01 still old capital. Do not mix vintages."
+      "reason": "Signed 30 September report explicitly states capital increase incomplete and subscriptions in payables. Share count 719971114 valid per issuer at cutoff, results notice 3 October and SSC receipt 8 October. Use reported same-period equity and shares, not subsequent shares.",
+      "original_note": "3.13 and 3.14; printed page 45 (PDF page 46)",
+      "original_note_url": "https://storage.googleapis.com/hsc-cweb/bao-cao-tai-chinh/q32025/hsc-bctc-q32025.pdf#page=46",
+      "original_note_text_verified": true,
+      "screenshot_error": true,
+      "subscription_receipts_vnd": 3599855570000,
+      "source_declares_increase_incomplete_at_2025_09_30": true,
+      "ssc_receipt_date": "2025-10-08",
+      "audited_source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/HSC_FY_25_VAS_Signed_VN_4627c391d7/HSC_FY_25_VAS_Signed_VN_4627c391d7.pdf#page=75"
     }
   },
-  "next": "Verify five exact valuation regression CI; resolve Q3 2025/2026 capital timing (do not mix legal shares and old book equity); Q3 2026 cash comparable basis remains pending. Do not redownload prices.",
+  "next": "CI confirm six P/B. Release validated six; queue Q3 2026 P/B legal/book conflict and CFO comparable cash; separately evaluate CFI/CFF partial rendering. No redownload prices.",
   "price_evidence": {
     "run": 48065319035,
     "job": 147473744889,
