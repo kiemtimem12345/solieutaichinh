@@ -1,5 +1,6 @@
 name: TCB historical raw close recovery
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - 'scripts/recover_tcb_historical_pb.py'

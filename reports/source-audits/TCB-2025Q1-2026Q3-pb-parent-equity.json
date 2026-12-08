@@ -1,7 +1,7 @@
 {
   "ticker": "TCB",
   "scope": "consolidated",
-  "status": "seven_visual_equity_nci_verified_ESOP_recognition_vintage_documented_prices_workflow_pending",
+  "status": "seven_visual_equity_nci_verified_ESOP_recognition_vintage_documented_price_workflow_retriggered_after_actions_incident",
   "base_commit": "8bb4b8299be38eb708ee7218165887eea9d7bb29",
   "previous_stb": {
     "pr": 287,
@@ -10,8 +10,21 @@
     "pages_run": 47900124141,
     "production_pending": true,
     "production_run": 47900231186,
-    "pages_last_status": "queued",
-    "production_last_status": "queued"
+    "pages_last_status": "startup_failure",
+    "production_last_status": "startup_failure",
+    "recovery_2026_12_08": {
+      "failed_runs": [
+        47900231186,
+        47900124141
+      ],
+      "jobs_created": 0,
+      "retry_http_status": 403,
+      "retry_message": "This workflow run cannot be retried",
+      "github_incident_url": "https://www.githubstatus.com/",
+      "incident_window_utc": "2026-12-07 19:29–20:09",
+      "direct_production_json": "web access unavailable; not verified",
+      "next": "new deployment run from normal validated commit; do not re-extract STB or override CI"
+    }
   },
   "share_evidence": {
     "annual_2024": "https://techcombank.com/nha-dau-tu/bao-cao-thuong-nien/2024/cau-chuyen-cua-tech",
@@ -241,5 +254,9 @@
       "share_status": "issuer_notice_annual_endpoint_and_capital_bridge",
       "price_status": "pending"
     }
-  ]
+  ],
+  "price_recovery_attempt": {
+    "reason": "No price workflow run created on initial PR during GitHub disruption. Re-trigger via workflow change; previous price passes: 0; no repeated successful retrieval.",
+    "previous_validate_run": 47900435689
+  }
 }
