@@ -1,10 +1,7 @@
 name: HCM historical raw close recovery
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'scripts/recover_hcm_historical_pb.py'
-      - '.github/workflows/hcm-historical-pb-sources.yml'
+  # Price evidence cached; manual dispatch only if new evidence is needed.
 permissions:
   contents: read
 jobs:
