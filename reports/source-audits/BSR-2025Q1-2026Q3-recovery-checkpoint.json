@@ -1,6 +1,6 @@
 {
   "ticker": "BSR",
-  "status": "seven_raw_closes_cached_historical_recovery",
+  "status": "seven_raw_closes_cached_q3_pb_calculated_historical_sources_running",
   "base_commit": "6589c36c3adfd4582867b0401cf8284c9b6c13f3",
   "previous_TCX": {
     "ci": 48172593260,
@@ -163,7 +163,7 @@
       "missing": [
         "pb"
       ],
-      "pb_status": "pending_raw_close_and_same_date_ordinary_shares_parent_equity",
+      "pb_status": "source_ledger_and_issuer_note_visual_verified_pending_ci",
       "cash_status": "verified_preserve",
       "prior_values": {
         "operating_cash_flow_ytd": 14483236.20186,
@@ -180,7 +180,18 @@
         "foreign_exchange_effect": 7817.44456,
         "cash_beginning": 6659656.664364,
         "cash_ending": 1758391.620908
-      }
+      },
+      "equity_exact_vnd": 83524554058453,
+      "nci_exact_vnd": 31960724870,
+      "parent_equity_exact_vnd": 83492593333583,
+      "shares_outstanding": 5007299686,
+      "price_vnd": 31400,
+      "market_cap_vnd": 157229210140400,
+      "bvps_vnd": 16674.175417744907,
+      "pb": 1.88,
+      "share_source": "https://bsr.com.vn/c/document_library/get_file?groupId=37629&uuid=07bb42a5-f6cc-a19a-1781-0cea1949971b#page=32",
+      "share_source_page_1_based": 32,
+      "share_source_note": "20(c) Cổ phiếu: ordinary outstanding 5,007,299,686, preference shares 0; visual page printed 29, PDF 32. Same beginning and end count; no assumed capital increase."
     }
   ],
   "reuse": {
@@ -215,7 +226,7 @@
       "policy": "Maintain original and reviewed B01/B02/B03 separately, do not combine opening cash or profit bases."
     }
   ],
-  "next": "Recover four 2025 originals and seven prices; save prices once; inspect existing 2026 artifacts for equity NCI and share capital/ownership; correct historical B01/B02/B03 with FX separate.",
+  "next": "Verify Q3 P/B CI, inspect remaining ownership on prior 2026 artifacts and four recovered 2025 originals; preserve raw price cache.",
   "price_evidence": {
     "run": 48173207103,
     "job": 147856318055,
