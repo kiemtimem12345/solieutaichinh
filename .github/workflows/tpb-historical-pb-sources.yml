@@ -1,0 +1,21 @@
+name: TPB historical raw close recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/recover_tpb_historical_pb.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tpb-raw-prices
+          path: /tmp/tpb-pb-evidence/
+          retention-days: 7
