@@ -1,11 +1,7 @@
 name: BSR historical evidence recovery
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'scripts/recover_bsr_historical_pb.py'
-      - 'scripts/recover_bsr_historical_sources.py'
-      - '.github/workflows/bsr-historical-evidence.yml'
+  # Initial recovery run 48173207103; manual dispatch only. Do not rerun cached prices.
 permissions:
   contents: read
 jobs:
