@@ -40,7 +40,25 @@ for k,v in {**q,**c}.items():
     assert k in row["financial_line_items_manually_verified_fields"],k
 for k,den in (("roa","total_assets"),("roe","equity")):
     assert row[k]==round(Decimal(q["net_profit"])*800/(h[den]+q[den]),2)
-assert row["pb"] is None
+valuation=load("reports/source-audits/VND-2025Q1-2026Q3-recovery-checkpoint.json")
+p=valuation["price_evidence"]["rows"][-1]
+v=valuation["periods"][-1]
+assert p["period"]==v["period"]==row["period"] and p["date"]=="2026-09-30"
+assert p["price_match"] and p["volume_match"]
+a,b=p["sources"]["vndirect"],p["sources"]["cafef"]
+assert a["row"]["code"]==b["row"]["Symbol"]=="VND"
+assert a["row"]["date"]=="2026-09-30" and b["row"]["Ngay"]=="30/09/2026"
+assert a["raw_thousand_vnd"]==b["raw_thousand_vnd"] and a["volume"]==b["volume"]
+assert row["price"]==p["price_vnd"]==v["price_vnd"]==a["raw_thousand_vnd"]*1000==13850
+assert row["shares_outstanding"]==q["shares_outstanding"]==v["shares_outstanding"]
+assert q["share_capital"]==q["shares_outstanding"]*10000
+assert row["parent_equity"]*1000000==q["equity"]==v["equity_exact_vnd"]
+cap=row["price"]*row["shares_outstanding"]
+assert cap==v["market_cap_vnd"]==row["market_cap"]*1000000
+assert abs(row["bvps"]-Decimal(q["equity"])/q["shares_outstanding"])<Decimal(".000001")
+assert row["pb"]==v["pb"]==round(Decimal(cap)/q["equity"],2)==Decimal(".97")
+assert row["source_validation"]["pb_basis"]["scope"]=="issuer_standalone"
+print("PASS VND Q3 2026 source-backed P/B 0.97")
 assert len(l["checks"])+len(l["h1_checks"])==44
 assert all(v==0 for v in (*l["checks"].values(),*l["h1_checks"].values()))
 print("PASS VND signed Q3 and KPMG H1, 44 exact VND checks, quarter/YTD B03, off-balance customer cash, ROA 2.76 ROE 6.10")

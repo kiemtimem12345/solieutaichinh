@@ -1,0 +1,38 @@
+name: VND historical evidence recovery
+on:
+  workflow_dispatch:
+  # Cached price evidence and source run 48081591525: manual dispatch only for unresolved periods.
+permissions:
+  contents: read
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/recover_vnd_historical_pb.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vnd-raw-prices
+          path: /tmp/vnd-pb-evidence/
+          retention-days: 7
+  historical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf==1.26.6
+      - run: python -u scripts/recover_vnd_historical_sources.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vnd-historical-source-evidence
+          path: /tmp/vnd-historical-evidence/
+          retention-days: 7

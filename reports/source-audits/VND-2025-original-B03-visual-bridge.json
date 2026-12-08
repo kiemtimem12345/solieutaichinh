@@ -1,0 +1,277 @@
+{
+  "ticker": "VND",
+  "scope": "issuer_standalone",
+  "unit": "VND",
+  "artifact_id": 16175704890,
+  "workflow_run": 48081591525,
+  "policy": "Original signed issuer quarterly B03b first-issued cumulative basis; quarterly flow = successive cumulative difference. Annual opening identical; FY audited 2025 and H1 reviewed 2025 comparison still pending. B01 code 006 for Q1-Q3; Q4 share and equity confirmed from Q1 2026 comparative. No repeated price download.",
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VND_Baocaotaichinh_Q1_2025.pdf",
+      "pdf_member": "original.pdf",
+      "pdf_sha256": "2ff8561a83425703843c710ca3c4f1cc1f1913cb2f82f6fd8a0fd86fc33353ce",
+      "visual_pages": [
+        7,
+        8,
+        13,
+        14
+      ],
+      "cash_ytd": {
+        "operating_cash_flow": -5202619650000,
+        "investing_cash_flow": -3574920980,
+        "financing_cash_flow": 5302391340212,
+        "net_cash_change": 96196769232,
+        "cash_beginning": 881175660472,
+        "cash_ending": 977372429704,
+        "capital_expenditure": -16059170980,
+        "asset_disposal_proceeds": 0,
+        "investment_disbursements": -10500000000,
+        "investment_recoveries": 22984250000,
+        "new_borrowings": 7306391396764,
+        "borrowing_repayments": -2004000056552,
+        "dividends_paid": 0
+      },
+      "cash_quarter": {
+        "operating_cash_flow": -5202619650000,
+        "investing_cash_flow": -3574920980,
+        "financing_cash_flow": 5302391340212,
+        "net_cash_change": 96196769232,
+        "cash_beginning": 881175660472,
+        "cash_ending": 977372429704,
+        "capital_expenditure": -16059170980,
+        "asset_disposal_proceeds": 0,
+        "investment_disbursements": -10500000000,
+        "investment_recoveries": 22984250000,
+        "new_borrowings": 7306391396764,
+        "borrowing_repayments": -2004000056552,
+        "dividends_paid": 0
+      },
+      "checks": {
+        "period": "2025-Q1",
+        "ytd": {
+          "sections": 0,
+          "bridge": 0,
+          "cfi": 0,
+          "cff": 0
+        },
+        "quarter": {
+          "sections": 0,
+          "bridge": 0,
+          "cfi": 0,
+          "cff": 0
+        }
+      },
+      "equity_exact_vnd": 20097598677846,
+      "shares_outstanding": 1522299908,
+      "shares_source": "original B01 code 006 page 8",
+      "prior_values": {
+        "operating_cash_flow": 478115,
+        "cash_ending": 977372,
+        "cash_and_equivalents": 977372,
+        "operating_cash_flow_ytd": -5202620
+      }
+    },
+    {
+      "period": "2025-Q2",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/VND_Baocaotaichinh_Q2_2025_1.zip",
+      "pdf_member": "VND_Bao cao tai chinh Quy 2 nam 20251752938809102IiKuTaid.pdf",
+      "pdf_sha256": "b4fe53c0ac1d0a1dd4bf799a85cf4db7b3c6f27b342b9cd58600f3584f9a00c4",
+      "visual_pages": [
+        7,
+        8,
+        13,
+        14
+      ],
+      "cash_ytd": {
+        "operating_cash_flow": -2625505806740,
+        "investing_cash_flow": 28290070920,
+        "financing_cash_flow": 3302975343166,
+        "net_cash_change": 705759607346,
+        "cash_beginning": 881175660472,
+        "cash_ending": 1586935267818,
+        "capital_expenditure": -31215959080,
+        "asset_disposal_proceeds": 8260000,
+        "investment_disbursements": -10500000000,
+        "investment_recoveries": 69997770000,
+        "new_borrowings": 45309595538321,
+        "borrowing_repayments": -42006620195155,
+        "dividends_paid": 0
+      },
+      "cash_quarter": {
+        "operating_cash_flow": 2577113843260,
+        "investing_cash_flow": 31864991900,
+        "financing_cash_flow": -1999415997046,
+        "net_cash_change": 609562838114,
+        "cash_beginning": 977372429704,
+        "cash_ending": 1586935267818,
+        "capital_expenditure": -15156788100,
+        "asset_disposal_proceeds": 8260000,
+        "investment_disbursements": 0,
+        "investment_recoveries": 47013520000,
+        "new_borrowings": 38003204141557,
+        "borrowing_repayments": -40002620138603,
+        "dividends_paid": 0
+      },
+      "checks": {
+        "period": "2025-Q2",
+        "ytd": {
+          "sections": 0,
+          "bridge": 0,
+          "cfi": 0,
+          "cff": 0
+        },
+        "quarter": {
+          "sections": 0,
+          "bridge": 0,
+          "cfi": 0,
+          "cff": 0
+        }
+      },
+      "equity_exact_vnd": 19631863066934,
+      "shares_outstanding": 1522299908,
+      "shares_source": "original B01 code 006 page 8",
+      "prior_values": {
+        "financing_cash_flow": 3302975,
+        "cash_beginning": 881176,
+        "cash_and_equivalents": 1886935,
+        "financing_cash_flow_ytd": 3302975
+      }
+    },
+    {
+      "period": "2025-Q3",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/VND_Baocaotaichinh_Q3_2025.zip",
+      "pdf_member": "VND_Bao cao tai chinh Quy 3 nam 2025176095924580507FP02ed.pdf",
+      "pdf_sha256": "1e9eeca9955799d8a108fccd48a0ebc5ecef9047e202111f8140dc6d6f2986ef",
+      "visual_pages": [
+        7,
+        8,
+        14,
+        15
+      ],
+      "cash_ytd": {
+        "operating_cash_flow": -8800853435384,
+        "investing_cash_flow": 69134478319,
+        "financing_cash_flow": 8452506786081,
+        "net_cash_change": -279212170984,
+        "cash_beginning": 881175660472,
+        "cash_ending": 601963489488,
+        "capital_expenditure": -40946591681,
+        "asset_disposal_proceeds": 55300000,
+        "investment_disbursements": -10500000000,
+        "investment_recoveries": 120525770000,
+        "new_borrowings": 84906384912741,
+        "borrowing_repayments": -75692728172660,
+        "dividends_paid": -761149954000
+      },
+      "cash_quarter": {
+        "operating_cash_flow": -6175347628644,
+        "investing_cash_flow": 40844407399,
+        "financing_cash_flow": 5149531442915,
+        "net_cash_change": -984971778330,
+        "cash_beginning": 1586935267818,
+        "cash_ending": 601963489488,
+        "capital_expenditure": -9730632601,
+        "asset_disposal_proceeds": 47040000,
+        "investment_disbursements": 0,
+        "investment_recoveries": 50528000000,
+        "new_borrowings": 39596789374420,
+        "borrowing_repayments": -33686107977505,
+        "dividends_paid": -761149954000
+      },
+      "checks": {
+        "period": "2025-Q3",
+        "ytd": {
+          "sections": 0,
+          "bridge": 0,
+          "cfi": 0,
+          "cff": 0
+        },
+        "quarter": {
+          "sections": 0,
+          "bridge": 0,
+          "cfi": 0,
+          "cff": 0
+        }
+      },
+      "equity_exact_vnd": 20560912132981,
+      "shares_outstanding": 1522299908,
+      "shares_source": "original B01 code 006 page 8",
+      "prior_values": {
+        "operating_cash_flow": 2131522,
+        "investing_cash_flow": 69134,
+        "cash_beginning": 5412854,
+        "cash_ending": 601963,
+        "cash_and_equivalents": 601963,
+        "operating_cash_flow_ytd": 2131522,
+        "investing_cash_flow_ytd": 69134
+      }
+    },
+    {
+      "period": "2025-Q4",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/VND_Baocaotaichinh_Q4_2025.zip",
+      "pdf_member": "m88_20260120_vnd_bao_cao_tai_chinh_quy_4_nam_202517689061379825a6sscpq.pdf",
+      "pdf_sha256": "d681a4dff1e4c22e8aacd0e4cee5785c5ec09951daa344c0752ae18ea4c76e7b",
+      "visual_pages": [
+        14,
+        15
+      ],
+      "cash_ytd": {
+        "operating_cash_flow": -4435192060534,
+        "investing_cash_flow": 63026817584,
+        "financing_cash_flow": 5113117029580,
+        "net_cash_change": 740951786630,
+        "cash_beginning": 881175660472,
+        "cash_ending": 1622127447102,
+        "capital_expenditure": -45669222931,
+        "asset_disposal_proceeds": 75070515,
+        "investment_disbursements": -11904800000,
+        "investment_recoveries": 120525770000,
+        "new_borrowings": 93177500149799,
+        "borrowing_repayments": -87303233166219,
+        "dividends_paid": -761149954000
+      },
+      "cash_quarter": {
+        "operating_cash_flow": 4365661374850,
+        "investing_cash_flow": -6107660735,
+        "financing_cash_flow": -3339389756501,
+        "net_cash_change": 1020163957614,
+        "cash_beginning": 601963489488,
+        "cash_ending": 1622127447102,
+        "capital_expenditure": -4722631250,
+        "asset_disposal_proceeds": 19770515,
+        "investment_disbursements": -1404800000,
+        "investment_recoveries": 0,
+        "new_borrowings": 8271115237058,
+        "borrowing_repayments": -11610504993559,
+        "dividends_paid": 0
+      },
+      "checks": {
+        "period": "2025-Q4",
+        "ytd": {
+          "sections": 0,
+          "bridge": 0,
+          "cfi": 0,
+          "cff": 0
+        },
+        "quarter": {
+          "sections": 0,
+          "bridge": 0,
+          "cfi": 0,
+          "cff": 0
+        }
+      },
+      "equity_exact_vnd": 20902908538364,
+      "shares_outstanding": 1522299908,
+      "shares_source": "2026-Q1 signed B01 comparative (prior checkpoint)",
+      "prior_values": {
+        "operating_cash_flow": 2508129,
+        "cash_beginning": 601963,
+        "cash_ending": 1622127,
+        "cash_and_equivalents": 1622127,
+        "cash_beginning_reported_ytd": 601963,
+        "operating_cash_flow_ytd": 2508129
+      }
+    }
+  ]
+}
