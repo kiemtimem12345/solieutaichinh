@@ -1,6 +1,6 @@
 {
   "ticker": "BSR",
-  "status": "six_pb_seven_cash_sections_q1_2026_detail_pending_ci",
+  "status": "six_pb_seven_cash_sections_seven_income_totals_pending_ci_q2_2026_detail",
   "base_commit": "6589c36c3adfd4582867b0401cf8284c9b6c13f3",
   "previous_TCX": {
     "ci": 48172593260,
@@ -292,7 +292,7 @@
       "policy": "Printed investment components exceed CFI total by 126m VND. No inferred plug; retain printed CFI and total cash reconciliation, withhold affected component group pending audited FY."
     }
   ],
-  "next": "Q2 2026 original PDF access failed and prior artifact expired; targeted recovery only missing B01/B02/share note, not B03 or prices. Resolve Q1 2025 original vs derived comparative, and audited FY 2025 comparable quarter bridge.",
+  "next": "Verify CI; Q2 2026 original B01/B02 and NCI missing, recover only necessary pages if prior artifact expired. Audited FY comparator retained, determine whether Q4 CFI component group can be released on separately labeled audited basis.",
   "price_evidence": {
     "run": 48173207103,
     "job": 147856318055,
@@ -926,5 +926,6 @@
   },
   "q1_2025_income_original_audit": "reports/source-audits/BSR-2025Q2-original-B01-B02-B03-visual.json",
   "reviewed_H1_2025_audit": "reports/source-audits/BSR-2025Q3-original-reviewed-H1-visual.json",
-  "audited_FY2025_comparator": "reports/source-audits/BSR-2026Q1-B01-B02-and-FY2025-audited-comparator.json"
+  "audited_FY2025_comparator": "reports/source-audits/BSR-2026Q1-B01-B02-and-FY2025-audited-comparator.json",
+  "q1_2025_b02_vintage_audit": "reports/source-audits/BSR-2025Q1-original-B02-vintage-reconciliation.json"
 }
