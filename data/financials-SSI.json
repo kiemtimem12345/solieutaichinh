@@ -55,7 +55,14 @@
           "capital": 0
         },
         "client_cash_off_balance_sheet": true,
-        "legacy_values_quarantined": true
+        "legacy_values_quarantined": true,
+        "afs_mapping_correction": {
+          "ledger": "reports/source-audits/SSI-2025Q1-consolidated-exact-vnd.json",
+          "code": 23,
+          "pdf_page": 11,
+          "old_field": "broker_provision_expense",
+          "aggregate_unchanged": true
+        }
       },
       "total_assets": 84043901.711559,
       "current_assets": 81293962.685663,
@@ -97,7 +104,7 @@
       "broker_other_operating_revenue": 61438.323627,
       "broker_total_operating_expenses": 625287.099412,
       "broker_fvtpl_loss": 298842.936378,
-      "broker_provision_expense": 4741.29139,
+      "broker_provision_expense": 0,
       "broker_trading_expense": 17153.262923,
       "broker_brokerage_expense": 248107.22008,
       "broker_underwriting_expense": 202.982864,
@@ -294,13 +301,15 @@
         "roa",
         "roe",
         "average_total_assets",
-        "average_equity"
+        "average_equity",
+        "broker_afs_loss"
       ],
       "financial_line_items_rejected_fields": [
         "foreign_exchange_effect",
         "foreign_exchange_effect_ytd",
         "broker_customer_deposits"
-      ]
+      ],
+      "broker_afs_loss": 4741.29139
     },
     {
       "symbol": "SSI",
