@@ -1,6 +1,6 @@
 {
   "ticker": "VND",
-  "status": "seven_raw_closes_cached_historical_source_recovery",
+  "status": "seven_raw_closes_cached_q3_pb_calculated_historical_sources_running",
   "base_commit": "24ec97760a64adafce4c51177a20a2767d05f5fc",
   "previous_HCM": {
     "validation": 48080072205,
@@ -145,7 +145,7 @@
       "scope_report_type": "BCTC riêng VND Q3/2026 — B01a/B02a/B03b-CTCK",
       "equity_existing_million_vnd": 21761582.798518,
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/VND_Baocaotaichinh_Q3_2026.zip?ver=aba7938b",
-      "pb": null,
+      "pb": 0.97,
       "existing_status": "issuer_signed_original_and_reviewed_h1_verified",
       "missing": [
         "pb"
@@ -164,7 +164,14 @@
         "net_cash_change": -131069.580357,
         "cash_beginning": 1325718.781005,
         "cash_ending": 1194649.200648
-      }
+      },
+      "equity_exact_vnd": 21761582798518,
+      "shares_outstanding": 1522299908,
+      "price_vnd": 13850,
+      "market_cap_vnd": 21083853725800,
+      "bvps_vnd": 14295.20075785093,
+      "valuation_status": "source_ledger_verified_pending_ci",
+      "share_source_audit": "reports/source-audits/VND-2026Q3-structured-vnd-pending-visual.json"
     }
   ],
   "reviewed_h1_reuse": {
