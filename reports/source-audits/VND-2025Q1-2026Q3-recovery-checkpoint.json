@@ -1,6 +1,6 @@
 {
   "ticker": "VND",
-  "status": "seven_core_periods_and_Q2_2026_detail_visual_pending_ci",
+  "status": "seven_core_periods_detail_completed_annual_cash_text_crosschecked_pending_ci",
   "base_commit": "24ec97760a64adafce4c51177a20a2767d05f5fc",
   "previous_HCM": {
     "validation": 48080072205,
@@ -352,7 +352,7 @@
     ],
     "price_gate": "exact date/code/raw close match across VNDIRECT/CafeF; volume exception independent"
   },
-  "next": "Verify CI; seek audited FY2025 and reviewed H1 2025 note for equal gross-up. Preserve original periods and all price evidence.",
+  "next": "Check CI for Q2 detail and EY cash crosscheck. Retain first-issued quarter income with vintage note; resolve reviewed H1 explanatory note only if accessible, otherwise queue. No redownload of seven prices or originals.",
   "price_evidence": {
     "run": 48081591525,
     "job": 147530805263,
@@ -1121,5 +1121,67 @@
     ],
     "checks_count": 52,
     "artifact_id": 16175704890
+  },
+  "audited_FY2025_crosscheck": {
+    "source": "https://www.vndirect.com.vn/2026.03.30-VNDS.-BC-tai-chinh-2025-kiem-toan-1.pdf",
+    "catalog": "https://www.vndirect.com.vn/quan_he_co_dong/vndirect-cong-bo-bao-cao-tai-chinh-va-bao-cao-ty-le-an-toan-tai-chinh-nam-2025-da-kiem-toan/",
+    "auditor": "EY",
+    "date": "2026-03-30",
+    "pages_printed": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "source_text_verified": true,
+    "visual_verified": false,
+    "screenshot_error": true,
+    "cash_exact_vnd": {
+      "operating_cash_flow": -4435192060534,
+      "investing_cash_flow": 63026817584,
+      "financing_cash_flow": 5113117029580,
+      "net_cash_change": 740951786630,
+      "cash_beginning": 881175660472,
+      "cash_ending": 1622127447102,
+      "capital_expenditure": -45669222931,
+      "asset_disposal_proceeds": 75070515,
+      "investment_disbursements": -11904800000,
+      "investment_recoveries": 120525770000,
+      "new_borrowings": 93177500149799,
+      "borrowing_repayments": -87303233166219,
+      "dividends_paid": -761149954000
+    },
+    "cash_delta_vs_original_vnd": {
+      "operating_cash_flow": 0,
+      "investing_cash_flow": 0,
+      "financing_cash_flow": 0,
+      "net_cash_change": 0,
+      "cash_beginning": 0,
+      "cash_ending": 0,
+      "capital_expenditure": 0,
+      "asset_disposal_proceeds": 0,
+      "investment_disbursements": 0,
+      "investment_recoveries": 0,
+      "new_borrowings": 0,
+      "borrowing_repayments": 0,
+      "dividends_paid": 0
+    },
+    "income_selected_vnd": {
+      "revenue": 6640220901429,
+      "broker_total_operating_expenses": 2551733936402,
+      "net_profit": 2022085027284,
+      "pretax_profit": 2508128947106,
+      "financial_income": 18794800163
+    },
+    "income_delta_vs_original_FY_vnd": {
+      "revenue": 26576668,
+      "broker_total_operating_expenses": 26576668,
+      "net_profit": 0,
+      "pretax_profit": 0,
+      "financial_income": 0
+    },
+    "reviewed_H1_2025_url": "https://www.vndirect.com.vn/cmsupload/beta/20250814-VND-CBTT-Bao-cao-tai-chinh-ban-nien-2025-soat-xet.pdf",
+    "reviewed_H1_access": "web_fetch_failed",
+    "decision": "EY text corroborates all 13 original annual B03 values exactly; revenue and expenses each +26,576,668 VND relative to original annual column, no effect on profit. Do not allocate annual changes to quarter. Note 4.1 says accounting policies consistent; no explicit cause of 42.042bn H1 gross-up established."
   }
 }
