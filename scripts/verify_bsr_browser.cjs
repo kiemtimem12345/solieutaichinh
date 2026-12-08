@@ -61,6 +61,13 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  }
 }
 console.log('BSR original Q1/Q2 cash and FX in both units passed; Q3 reviewed H1 basis retained');
+await page.locator('[data-statement="ratios"]').click();
+for(const [period,pb] of [['Q1/2025','1.05'],['Q2/2025','0.98'],['Q3/2025','1.41'],['Q4/2025','1.33'],['Q1/2026','2.01'],['Q2/2026','1.63'],['Q3/2026','1.88']]) assert.equal(await cell(/^P\/B/i,period),pb+' lần',period);
+for(const [label,n] of [[/^ROA \(%\)$/i,28.13],[/^ROE \(%\)$/i,41.70]]){
+ const raw=await cell(label,'Q2/2026');assert.match(raw,/^-?[\d,]+(?:\.\d+)?%$/);assert.ok(Math.abs(number(raw.slice(0,-1))-n)<=0.0500001,raw);
+}
+console.log('PASS all seven BSR valuations and corrected Q2 adjacent-quarter ROA/ROE');
+
 await page.locator('#stockReportBasis').selectOption('separate');
 await page.waitForFunction(()=>!document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
 await page.locator('#stockReportBasis').selectOption('consolidated');
