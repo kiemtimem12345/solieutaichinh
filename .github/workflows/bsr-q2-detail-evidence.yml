@@ -1,0 +1,24 @@
+name: BSR Q2 2026 ownership note recovery
+on:
+  workflow_dispatch:
+  # Evidence completed: artifact 16226244537; manual dispatch only for new evidence.
+permissions:
+  contents: read
+jobs:
+  missing-detail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf==1.26.6
+      - run: python scripts/test_source_evidence_policy.py
+      - run: python -u scripts/recover_bsr_q2_2026_detail.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bsr-q2-2026-ownership
+          path: /tmp/bsr-q2-ownership-evidence/
+          retention-days: 30

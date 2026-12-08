@@ -1,0 +1,38 @@
+name: BSR historical evidence recovery
+on:
+  workflow_dispatch:
+  # Initial recovery run 48173207103; manual dispatch only. Do not rerun cached prices.
+permissions:
+  contents: read
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/recover_bsr_historical_pb.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bsr-raw-prices
+          path: /tmp/bsr-pb-evidence/
+          retention-days: 7
+  historical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf==1.26.6
+      - run: python -u scripts/recover_bsr_historical_sources.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bsr-historical-source-evidence
+          path: /tmp/bsr-historical-evidence/
+          retention-days: 7
