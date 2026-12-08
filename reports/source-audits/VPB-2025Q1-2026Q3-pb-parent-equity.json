@@ -1,7 +1,7 @@
 {
   "ticker": "VPB",
   "scope": "consolidated",
-  "status": "seven_existing_signed_equity_nci_reused_price_pending_issuer_share_note_gate",
+  "status": "seven_equity_nci_and_raw_prices_verified_original_ownership_notes_pending",
   "base_commit": "ff9c3b6949fbff7fcdaf1b958d2b3017ca8045ab",
   "previous_tpb": {
     "pr": 289,
@@ -9,7 +9,8 @@
     "premerge_ci": 47990082445,
     "postmerge_ci": 47991949929,
     "production": 47991950094,
-    "pages": 47991948088
+    "pages": 47991948088,
+    "postmerge_verified": "completed_success_all_three"
   },
   "ownership_evidence": {
     "q1_2025": {
@@ -55,7 +56,18 @@
       "charter_capital_million_vnd": 79339236,
       "visual_verified": false,
       "original_pdf_pending": true,
-      "transcript_warning": "Prior comparative ordinary line appears as 7933923501 in mirror versus 7933923601 total; validate signed original; do not use erroneous digit or EPS weighted average."
+      "transcript_warning": "Prior comparative ordinary line appears as 7933923501 in mirror versus 7933923601 total; validate signed original; do not use erroneous digit or EPS weighted average.",
+      "corroboration": {
+        "source": "reports/source-audits/VPB-2026Q3-original-9M-reviewedH1-bank-million-vnd.json",
+        "original_signed_pdf_sha256": "026ad3ab3f672bd44ec3af074ce080795199f1e506720feabefb8cb1af290fda",
+        "lookup_pdf_sha256": "6e3d63a04332123a26310e24884a24244accc45c6b2f146917e67b2673e9eeff",
+        "archive_sha256": "99a59d7b4f87ab28292eedd9797a31a83f9caab324c5a3bd0cb0544f72e5cdd5",
+        "old_source_run": 45255183223,
+        "capital_q3": 123992546,
+        "capital_q2": 103331782,
+        "delta": 20660764,
+        "reason": "Prior signed B02 audit confirms same capital increase; note25.1/25.2 original still required."
+      }
     }
   },
   "periods": [
@@ -68,7 +80,73 @@
       "existing_source_audit": "reports/source-audits/VPB-2025Q1-original-signed-B02a-B03a-B04a-million-vnd.json",
       "ordinary_shares_candidate": 7933923601,
       "share_status": "direct_visual_verified",
-      "price_status": "pending"
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "price_evidence": {
+        "period": "2025-Q1",
+        "date": "2025-03-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVPB~date%3A2025-03-31&size=10",
+            "sha256": "9e3267f430ce658b4b02f0bbb48491589b9b24a8d626d0e4cacc5b7327d45392",
+            "raw_thousand_vnd": 19,
+            "adjusted_thousand_vnd": 14.418,
+            "volume": 14764100,
+            "row": {
+              "code": "VPB",
+              "date": "2025-03-31",
+              "time": "15:03:25",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 19.25,
+              "ceilingPrice": 20.55,
+              "floorPrice": 17.95,
+              "open": 19.15,
+              "high": 19.25,
+              "low": 19,
+              "close": 19,
+              "average": 19.082,
+              "adOpen": 14.532,
+              "adHigh": 14.608,
+              "adLow": 14.418,
+              "adClose": 14.418,
+              "adAverage": 14.481,
+              "nmVolume": 14764100,
+              "nmValue": 281730035000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.25,
+              "adChange": -0.1897,
+              "pctChange": -1.2987
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VPB&StartDate=03%2F31%2F2025&EndDate=03%2F31%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "cd58663d20659799ee3b692becce456252079d961c9f4feae9b113829e16c853",
+            "raw_thousand_vnd": 19,
+            "adjusted_thousand_vnd": 14.42,
+            "volume": 14764100,
+            "row": {
+              "Symbol": "VPB",
+              "Ngay": "31/03/2025",
+              "GiaThamChieu": 19.25,
+              "GiaDieuChinh": 14.42,
+              "GiaDongCua": 19,
+              "ThayDoi": "-0,25 (-1,30%)",
+              "KhoiLuongKhopLenh": 14764100,
+              "GiaTriKhopLenh": 281.73,
+              "KLThoaThuan": 419711,
+              "GtThoaThuan": 8.08,
+              "GiaMoCua": 19.15,
+              "GiaCaoNhat": 19.25,
+              "GiaThapNhat": 19
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 19000
+      },
+      "price_vnd": 19000,
+      "pb_candidate": 1.03
     },
     {
       "period": "2025-Q2",
@@ -79,7 +157,73 @@
       "existing_source_audit": "reports/source-audits/VPB-2025Q2-original-reviewedH1-B02a-B03a-B04a-million-vnd.json",
       "ordinary_shares_candidate": 7933923601,
       "share_status": "annual_endpoint_bridge_direct_notes_pending",
-      "price_status": "pending"
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "price_evidence": {
+        "period": "2025-Q2",
+        "date": "2025-06-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVPB~date%3A2025-06-30&size=10",
+            "sha256": "bf8a65e8d8afc71705d19793fd3eff6eef310d59117ed940798485e62e63a4c5",
+            "raw_thousand_vnd": 18.5,
+            "adjusted_thousand_vnd": 14.421,
+            "volume": 11547500,
+            "row": {
+              "code": "VPB",
+              "date": "2025-06-30",
+              "time": "15:06:03",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 18.5,
+              "ceilingPrice": 19.75,
+              "floorPrice": 17.25,
+              "open": 18.55,
+              "high": 18.65,
+              "low": 18.5,
+              "close": 18.5,
+              "average": 18.54,
+              "adOpen": 14.46,
+              "adHigh": 14.538,
+              "adLow": 14.421,
+              "adClose": 14.421,
+              "adAverage": 14.452,
+              "nmVolume": 11547500,
+              "nmValue": 214087970000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": 0,
+              "adChange": 0,
+              "pctChange": 0
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VPB&StartDate=06%2F30%2F2025&EndDate=06%2F30%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "9739a53f16d27ca097d6f41240443c6e5f5fe156a7f1a755e77d7b258a8742be",
+            "raw_thousand_vnd": 18.5,
+            "adjusted_thousand_vnd": 14.42,
+            "volume": 11547500,
+            "row": {
+              "Symbol": "VPB",
+              "Ngay": "30/06/2025",
+              "GiaThamChieu": 18.5,
+              "GiaDieuChinh": 14.42,
+              "GiaDongCua": 18.5,
+              "ThayDoi": "0 (0,00%)",
+              "KhoiLuongKhopLenh": 11547500,
+              "GiaTriKhopLenh": 214.09,
+              "KLThoaThuan": 1282783,
+              "GtThoaThuan": 23.76,
+              "GiaMoCua": 18.55,
+              "GiaCaoNhat": 18.65,
+              "GiaThapNhat": 18.5
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 18500
+      },
+      "price_vnd": 18500,
+      "pb_candidate": 1
     },
     {
       "period": "2025-Q3",
@@ -90,7 +234,73 @@
       "existing_source_audit": "reports/source-audits/VPB-2025Q3-original-9M-reviewedH1-bank-B02a-B03a-B04a-million-vnd.json",
       "ordinary_shares_candidate": 7933923601,
       "share_status": "annual_endpoint_bridge_direct_notes_pending",
-      "price_status": "pending"
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "price_evidence": {
+        "period": "2025-Q3",
+        "date": "2025-09-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVPB~date%3A2025-09-30&size=10",
+            "sha256": "7e56662c989b39d51e89fe30650cf22b7ccc21a182056789525e164e8322a6e8",
+            "raw_thousand_vnd": 31.1,
+            "adjusted_thousand_vnd": 24.243,
+            "volume": 28902200,
+            "row": {
+              "code": "VPB",
+              "date": "2025-09-30",
+              "time": "15:09:02",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 31.1,
+              "ceilingPrice": 33.25,
+              "floorPrice": 28.95,
+              "open": 31.25,
+              "high": 31.25,
+              "low": 30.3,
+              "close": 31.1,
+              "average": 30.686,
+              "adOpen": 24.36,
+              "adHigh": 24.36,
+              "adLow": 23.619,
+              "adClose": 24.243,
+              "adAverage": 23.92,
+              "nmVolume": 28902200,
+              "nmValue": 886889185000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": 0,
+              "adChange": 0,
+              "pctChange": 0
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VPB&StartDate=09%2F30%2F2025&EndDate=09%2F30%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "b92824f2e8b2e4d583664bd09d8eeeb18cbb6f78bbbbe61822b6a27fd0a15f8e",
+            "raw_thousand_vnd": 31.1,
+            "adjusted_thousand_vnd": 24.24,
+            "volume": 28902200,
+            "row": {
+              "Symbol": "VPB",
+              "Ngay": "30/09/2025",
+              "GiaThamChieu": 31.1,
+              "GiaDieuChinh": 24.24,
+              "GiaDongCua": 31.1,
+              "ThayDoi": "0 (0,00%)",
+              "KhoiLuongKhopLenh": 28902200,
+              "GiaTriKhopLenh": 886.89,
+              "KLThoaThuan": 5492600,
+              "GtThoaThuan": 170.69,
+              "GiaMoCua": 31.25,
+              "GiaCaoNhat": 31.25,
+              "GiaThapNhat": 30.3
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 31100
+      },
+      "price_vnd": 31100,
+      "pb_candidate": 1.6
     },
     {
       "period": "2025-Q4",
@@ -101,7 +311,73 @@
       "existing_source_audit": "reports/source-audits/VPB-2025Q4-original-vs-EY-audited-FY-million-vnd.json",
       "ordinary_shares_candidate": 7933923601,
       "share_status": "annual_endpoint_bridge_direct_notes_pending",
-      "price_status": "pending"
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "price_evidence": {
+        "period": "2025-Q4",
+        "date": "2025-12-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVPB~date%3A2025-12-31&size=10",
+            "sha256": "60c0d07e248d50930a1cb320aab315f4b9534baf63186905c988d4a182b6d9cc",
+            "raw_thousand_vnd": 28.65,
+            "adjusted_thousand_vnd": 22.333,
+            "volume": 22530100,
+            "row": {
+              "code": "VPB",
+              "date": "2025-12-31",
+              "time": "15:12:12",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 28.7,
+              "ceilingPrice": 30.7,
+              "floorPrice": 26.7,
+              "open": 28.7,
+              "high": 29,
+              "low": 28.55,
+              "close": 28.65,
+              "average": 28.755,
+              "adOpen": 22.372,
+              "adHigh": 22.606,
+              "adLow": 22.255,
+              "adClose": 22.333,
+              "adAverage": 22.415,
+              "nmVolume": 22530100,
+              "nmValue": 647857845000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.05,
+              "adChange": -0.039,
+              "pctChange": -0.1742
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VPB&StartDate=12%2F31%2F2025&EndDate=12%2F31%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "705a93437f84c0abf9d4148e2d92e0505634ea8f2dc0cb8f328e1297c538b3b1",
+            "raw_thousand_vnd": 28.65,
+            "adjusted_thousand_vnd": 22.33,
+            "volume": 22530100,
+            "row": {
+              "Symbol": "VPB",
+              "Ngay": "31/12/2025",
+              "GiaThamChieu": 28.7,
+              "GiaDieuChinh": 22.33,
+              "GiaDongCua": 28.65,
+              "ThayDoi": "-0,05 (-0,17%)",
+              "KhoiLuongKhopLenh": 22530100,
+              "GiaTriKhopLenh": 647.86,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 28.7,
+              "GiaCaoNhat": 29,
+              "GiaThapNhat": 28.55
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 28650
+      },
+      "price_vnd": 28650,
+      "pb_candidate": 1.35
     },
     {
       "period": "2026-Q1",
@@ -112,7 +388,73 @@
       "existing_source_audit": "reports/source-audits/VPB-2026Q1-issuer-original-B02a-B03a-B04a-million-vnd.json",
       "ordinary_shares_candidate": 7933923601,
       "share_status": "annual_endpoint_bridge_direct_notes_pending",
-      "price_status": "pending"
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "price_evidence": {
+        "period": "2026-Q1",
+        "date": "2026-03-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVPB~date%3A2026-03-31&size=10",
+            "sha256": "eb0bbeb99f45b978831f632f59f41c6ad581d738ad7fa10f9c2a662ce7f6754d",
+            "raw_thousand_vnd": 26.7,
+            "adjusted_thousand_vnd": 20.813,
+            "volume": 19377200,
+            "row": {
+              "code": "VPB",
+              "date": "2026-03-31",
+              "time": "15:03:03",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 26.1,
+              "ceilingPrice": 27.9,
+              "floorPrice": 24.3,
+              "open": 26.4,
+              "high": 26.9,
+              "low": 26.25,
+              "close": 26.7,
+              "average": 26.649,
+              "adOpen": 20.579,
+              "adHigh": 20.969,
+              "adLow": 20.462,
+              "adClose": 20.813,
+              "adAverage": 20.773,
+              "nmVolume": 19377200,
+              "nmValue": 516378285000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": 0.6,
+              "adChange": 0.4677,
+              "pctChange": 2.2989
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VPB&StartDate=03%2F31%2F2026&EndDate=03%2F31%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "5a70ad464b98850c9cbba7d76bcc61be48e27ffe9a7bd5c50398761b8cc14c8d",
+            "raw_thousand_vnd": 26.7,
+            "adjusted_thousand_vnd": 20.81,
+            "volume": 19377200,
+            "row": {
+              "Symbol": "VPB",
+              "Ngay": "31/03/2026",
+              "GiaThamChieu": 26.1,
+              "GiaDieuChinh": 20.81,
+              "GiaDongCua": 26.7,
+              "ThayDoi": "+0,60 (+2,30%)",
+              "KhoiLuongKhopLenh": 19377200,
+              "GiaTriKhopLenh": 516.38,
+              "KLThoaThuan": 9821200,
+              "GtThoaThuan": 249.59,
+              "GiaMoCua": 26.4,
+              "GiaCaoNhat": 26.9,
+              "GiaThapNhat": 26.25
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 26700
+      },
+      "price_vnd": 26700,
+      "pb_candidate": 1.22
     },
     {
       "period": "2026-Q2",
@@ -123,7 +465,73 @@
       "existing_source_audit": "reports/source-audits/VPB-2026Q2-original-and-H1-bank-million-vnd.json",
       "ordinary_shares_candidate": 7933923601,
       "share_status": "annual_endpoint_bridge_direct_notes_pending",
-      "price_status": "pending"
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "price_evidence": {
+        "period": "2026-Q2",
+        "date": "2026-06-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVPB~date%3A2026-06-30&size=10",
+            "sha256": "a5d909a75c76add29d3bfa9e2382c6c361095e417eba0f24ed8571f07ed60be8",
+            "raw_thousand_vnd": 27,
+            "adjusted_thousand_vnd": 21.422,
+            "volume": 6681700,
+            "row": {
+              "code": "VPB",
+              "date": "2026-06-30",
+              "time": "15:06:03",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 27.05,
+              "ceilingPrice": 28.9,
+              "floorPrice": 25.2,
+              "open": 27.1,
+              "high": 27.15,
+              "low": 27,
+              "close": 27,
+              "average": 27.046,
+              "adOpen": 21.501,
+              "adHigh": 21.541,
+              "adLow": 21.422,
+              "adClose": 21.422,
+              "adAverage": 21.458,
+              "nmVolume": 6681700,
+              "nmValue": 180710815000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.05,
+              "adChange": -0.0397,
+              "pctChange": -0.1848
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VPB&StartDate=06%2F30%2F2026&EndDate=06%2F30%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "959ad84d91802bedfbae5c0257a30fa2e0be4aad8679b98655f0a2de798f6bd2",
+            "raw_thousand_vnd": 27,
+            "adjusted_thousand_vnd": 21.42,
+            "volume": 6681700,
+            "row": {
+              "Symbol": "VPB",
+              "Ngay": "30/06/2026",
+              "GiaThamChieu": 27.0499,
+              "GiaDieuChinh": 21.42,
+              "GiaDongCua": 27,
+              "ThayDoi": "-0,05 (-0,18%)",
+              "KhoiLuongKhopLenh": 6681700,
+              "GiaTriKhopLenh": 180.71,
+              "KLThoaThuan": 20200000,
+              "GtThoaThuan": 567.52,
+              "GiaMoCua": 27.1,
+              "GiaCaoNhat": 27.15,
+              "GiaThapNhat": 27
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 27000
+      },
+      "price_vnd": 27000,
+      "pb_candidate": 1.2
     },
     {
       "period": "2026-Q3",
@@ -134,7 +542,85 @@
       "existing_source_audit": "reports/source-audits/VPB-2026Q3-original-9M-reviewedH1-bank-million-vnd.json",
       "ordinary_shares_candidate": 10000000000,
       "share_status": "distribution_text_and_vsdc_verified_original_pdf_pending",
-      "price_status": "pending"
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "price_evidence": {
+        "period": "2026-Q3",
+        "date": "2026-09-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVPB~date%3A2026-09-30&size=10",
+            "sha256": "24d3aa20d8c0f89745154f8efb29e1523febc97bcd95a1e6622d851c00d53c87",
+            "raw_thousand_vnd": 23.4,
+            "adjusted_thousand_vnd": 23.4,
+            "volume": 16774900,
+            "row": {
+              "code": "VPB",
+              "date": "2026-09-30",
+              "time": "15:09:05",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 22.95,
+              "ceilingPrice": 24.55,
+              "floorPrice": 21.35,
+              "open": 22.95,
+              "high": 23.4,
+              "low": 22.9,
+              "close": 23.4,
+              "average": 23.198,
+              "adOpen": 22.95,
+              "adHigh": 23.4,
+              "adLow": 22.9,
+              "adClose": 23.4,
+              "adAverage": 23.198,
+              "nmVolume": 16774900,
+              "nmValue": 389136140000,
+              "ptVolume": 15056001,
+              "ptValue": 339482021350,
+              "change": 0.45,
+              "adChange": 0.45,
+              "pctChange": 1.9608
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VPB&StartDate=09%2F30%2F2026&EndDate=09%2F30%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "acfdd0d74459ef585d2def531c3611f3094d3a675770f2dfba56d3add15406e9",
+            "raw_thousand_vnd": 23.4,
+            "adjusted_thousand_vnd": 23.4,
+            "volume": 16774900,
+            "row": {
+              "Symbol": "VPB",
+              "Ngay": "30/09/2026",
+              "GiaThamChieu": 22.95,
+              "GiaDieuChinh": 23.4,
+              "GiaDongCua": 23.4,
+              "ThayDoi": "+0,45 (+1,96%)",
+              "KhoiLuongKhopLenh": 16774900,
+              "GiaTriKhopLenh": 389.14,
+              "KLThoaThuan": 15056000,
+              "GtThoaThuan": 339.48,
+              "GiaMoCua": 22.95,
+              "GiaCaoNhat": 23.4,
+              "GiaThapNhat": 22.9
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 23400
+      },
+      "price_vnd": 23400,
+      "pb_candidate": 1.25
     }
-  ]
+  ],
+  "price_recovery": {
+    "run": 47992232842,
+    "job": 147226969347,
+    "conclusion": "success",
+    "matched_price_and_volume_periods": 7,
+    "artifact": {
+      "id": 16137995184,
+      "name": "vpb-raw-prices",
+      "digest": "sha256:4650e47928de97e94207326009ce48f8890cf112ec34964bd73598b9ae2c8d27"
+    },
+    "no_redownload_after_checkpoint": true
+  }
 }
