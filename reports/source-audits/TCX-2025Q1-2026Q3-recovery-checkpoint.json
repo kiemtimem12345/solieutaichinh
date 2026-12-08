@@ -1,6 +1,6 @@
 {
   "ticker": "TCX",
-  "status": "four_raw_closes_and_six_original_archives_cached_q3_pb_pending_ci",
+  "status": "four_pb_and_three_2026_core_cash_periods_pending_ci",
   "base_commit": "a331e7fb0e2e9cd7c2ff5a827f51c9c3a6b81a15",
   "previous_VND": {
     "validation": 48096711572,
@@ -88,8 +88,8 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 4/TCX_Baocaotaichinh_Q4_2025.zip",
       "existing_equity_million_vnd": 44099580,
       "existing_status": "verified_ocr_reconciled",
-      "pb": null,
-      "pb_status": "pending_raw_close_and_book_shares",
+      "pb": 2.46,
+      "pb_status": "source_code006_verified_pending_ci",
       "missing": [
         "revenue",
         "operating_cash_flow",
@@ -104,15 +104,20 @@
         "cash_beginning": 5291518,
         "cash_beginning_calculation": "previous quarter closing cash",
         "cash_beginning_reported_ytd": 5291518
-      }
+      },
+      "equity_exact_vnd": 44099580183375,
+      "shares_outstanding": 2311308021,
+      "price_vnd": 47000,
+      "market_cap_vnd": 108631476987000,
+      "bvps_vnd": 19079.923481724032
     },
     {
       "period": "2026-Q1",
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY 1/TCX_Baocaotaichinh_Q1_2026.pdf",
       "existing_equity_million_vnd": 45466434,
       "existing_status": "verified_manual_visual_reconciliation",
-      "pb": null,
-      "pb_status": "pending_raw_close_and_book_shares",
+      "pb": 2.6,
+      "pb_status": "source_code006_verified_pending_ci",
       "missing": [
         "revenue",
         "operating_cash_flow",
@@ -126,15 +131,21 @@
         "financing_cash_flow": 7169753,
         "financing_cash_flow_calculation": "Q1 equals YTD Q1",
         "cash_beginning_reported_ytd": 3108078
-      }
+      },
+      "equity_exact_vnd": 45466434095056,
+      "shares_outstanding": 2311583496,
+      "price_vnd": 51200,
+      "market_cap_vnd": 118353074995200,
+      "bvps_vnd": 19668.956009476544,
+      "cash_status": "source_exact_sections_verified_pending_ci"
     },
     {
       "period": "2026-Q2",
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY 2/TCX_Baocaotaichinh_Q2_2026.zip",
       "existing_equity_million_vnd": 45782449.90602,
       "existing_status": "verified_ocr_reconciled",
-      "pb": null,
-      "pb_status": "pending_raw_close_and_book_shares",
+      "pb": 2.69,
+      "pb_status": "source_code006_verified_pending_ci",
       "missing": [
         "revenue",
         "operating_cash_flow",
@@ -151,7 +162,13 @@
         "financing_cash_flow_calculation": "current YTD minus previous quarter YTD",
         "cash_beginning_calculation": "previous quarter closing cash",
         "cash_beginning_reported_ytd": 5493173
-      }
+      },
+      "equity_exact_vnd": 45782449906020,
+      "shares_outstanding": 2773896803,
+      "price_vnd": 44400,
+      "market_cap_vnd": 123161018053200,
+      "bvps_vnd": 16504.741581051527,
+      "cash_status": "source_exact_sections_verified_pending_ci"
     },
     {
       "period": "2026-Q3",
@@ -285,7 +302,7 @@
     },
     "policy": "No reprocessing source-approved Q3 values; keep negative gross proceeds quarantined. P/B requires matching exact date raw close and source share-count basis."
   },
-  "next": "Confirm latest CI for Q3 P/B and prelisting exclusions. Open existing artifact 16185558649, inspect 2026-Q1 B01/B02/B03 first then Q2, derive H1-minus-Q1 on matching basis. Verify other 3 postlisting share counts and corporate actions. Then 2025 historical B01/B02/B03.",
+  "next": "Check CI, isolate Q2 issuance vintage with note 25 and reviewed H1; continue 2025 originals via issuer PDF if local artifact unavailable. Preserve all four prices and Q3.",
   "price_evidence": {
     "run": 48102424109,
     "job": 147605034044,
@@ -911,5 +928,6 @@
     ],
     "local_read_status": "container_transport_error_retry_existing_artifact",
     "policy": "Use existing source artifact; do not redownload six originals or four cached prices. Select Vietnamese signed PDF member and exact VND pages."
-  }
+  },
+  "h1_2026_bridge_audit": "reports/source-audits/TCX-2026H1-quarter-bridge-and-historical-pb.json"
 }
