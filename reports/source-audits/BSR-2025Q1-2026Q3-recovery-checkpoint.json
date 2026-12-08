@@ -1,6 +1,6 @@
 {
   "ticker": "BSR",
-  "status": "five_pb_seven_cash_section_totals_pending_ci_and_audited_comparison",
+  "status": "six_pb_seven_cash_sections_q1_2026_detail_pending_ci",
   "base_commit": "6589c36c3adfd4582867b0401cf8284c9b6c13f3",
   "previous_TCX": {
     "ci": 48172593260,
@@ -134,7 +134,7 @@
       "missing": [
         "pb"
       ],
-      "pb_status": "pending_raw_close_and_same_date_ordinary_shares_parent_equity",
+      "pb_status": "source_visual_verified_pending_ci",
       "cash_status": "verified_preserve",
       "prior_values": {
         "operating_cash_flow_calculation": "Q1 equals YTD Q1",
@@ -156,7 +156,16 @@
         "foreign_exchange_effect_ytd": -23809.104811,
         "cash_beginning_reported_ytd": 7625822.768599,
         "cash_ending_ytd": 6634918.174981
-      }
+      },
+      "equity_exact_vnd": 68778606335250,
+      "nci_exact_vnd": 32917676622,
+      "parent_equity_exact_vnd": 68745688658628,
+      "shares_outstanding": 5007299686,
+      "price_vnd": 27650,
+      "market_cap_vnd": 138451836317900,
+      "bvps_vnd": 13729.094116502616,
+      "pb": 2.01,
+      "b01_b02_audit": "reports/source-audits/BSR-2026Q1-B01-B02-and-FY2025-audited-comparator.json"
     },
     {
       "period": "2026-Q2",
@@ -283,7 +292,7 @@
       "policy": "Printed investment components exceed CFI total by 126m VND. No inferred plug; retain printed CFI and total cash reconciliation, withhold affected component group pending audited FY."
     }
   ],
-  "next": "Compare audited FY 2025 to first issued FY to resolve 126m CFI component and 7.110201m opening differences; verify Q1 detailed B02 vintage and two remaining 2026 P/B using cached artifacts; preserve prices.",
+  "next": "Q2 2026 original PDF access failed and prior artifact expired; targeted recovery only missing B01/B02/share note, not B03 or prices. Resolve Q1 2025 original vs derived comparative, and audited FY 2025 comparable quarter bridge.",
   "price_evidence": {
     "run": 48173207103,
     "job": 147856318055,
@@ -916,5 +925,6 @@
     "local_read_status": "artifact_extracted_and_visual_pages_accessible"
   },
   "q1_2025_income_original_audit": "reports/source-audits/BSR-2025Q2-original-B01-B02-B03-visual.json",
-  "reviewed_H1_2025_audit": "reports/source-audits/BSR-2025Q3-original-reviewed-H1-visual.json"
+  "reviewed_H1_2025_audit": "reports/source-audits/BSR-2025Q3-original-reviewed-H1-visual.json",
+  "audited_FY2025_comparator": "reports/source-audits/BSR-2026Q1-B01-B02-and-FY2025-audited-comparator.json"
 }
