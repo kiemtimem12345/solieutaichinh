@@ -1,6 +1,6 @@
 {
   "ticker": "VND",
-  "status": "four_2025_b01_b02_complete_original_vintage_pending_ci",
+  "status": "seven_core_periods_and_Q2_2026_detail_visual_pending_ci",
   "base_commit": "24ec97760a64adafce4c51177a20a2767d05f5fc",
   "previous_HCM": {
     "validation": 48080072205,
@@ -352,7 +352,7 @@
     ],
     "price_gate": "exact date/code/raw close match across VNDIRECT/CafeF; volume exception independent"
   },
-  "next": "Confirm latest CI, handle remaining 2026 Q2 B01/B02 source details and equal revenue/expense 42.042bn 2025 vintage exception with reviewed/audited sources; no repeat prices, B03 or validated original pages.",
+  "next": "Verify CI; seek audited FY2025 and reviewed H1 2025 note for equal gross-up. Preserve original periods and all price evidence.",
   "price_evidence": {
     "run": 48081591525,
     "job": 147530805263,
@@ -1009,7 +1009,9 @@
       "q2_pbt": 0,
       "q2_pat": 0
     },
-    "method": "Q2 = KPMG-reviewed H1 less original signed Q1, identical annual opening company cash. Do not use customer-custody B03."
+    "method": "Q2 = KPMG-reviewed H1 less original signed Q1, identical annual opening company cash. Do not use customer-custody B03.",
+    "original_b01_b02_audit": "reports/source-audits/VND-2026Q2-B01-B02-visual.json",
+    "original_b01_b02_visual_verified": true
   },
   "historical_2025_cash_audit": "reports/source-audits/VND-2025-original-B03-visual-bridge.json",
   "b01_b02_visual_h1_2025": {
@@ -1083,7 +1085,31 @@
       13
     ],
     "finding": "Equal revenue and operating expense difference, all eight other income aggregates including PBT and PAT exactly match. A presentation/reclassification is possible, not yet confirmed. Keep signed first-issued quarterly values; do not allocate difference or modify profits.",
-    "next": "Find 2025 reviewed H1 and audited FY issuer sources, compare component rows and explicit notes."
+    "next": "Find 2025 reviewed H1 and audited FY issuer sources, compare component rows and explicit notes.",
+    "component_evidence": {
+      "source_2025Q2_original": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/VND_Baocaotaichinh_Q2_2025_1.zip",
+      "source_2026Q2_comparative": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/VND_Baocaotaichinh_Q2_2026.zip",
+      "source_pages_2025Q2": [
+        10,
+        11
+      ],
+      "source_pages_2026Q2": [
+        9,
+        10
+      ],
+      "original_H1_fvtpl_gain": 1555606827787,
+      "comparative_H1_fvtpl_gain": 1597649000283,
+      "original_H1_fvtpl_dividend_interest": 189595565732,
+      "comparative_H1_fvtpl_dividend_interest": 231637738228,
+      "original_H1_provision_and_loan_expense": 228239579994,
+      "comparative_H1_provision_and_loan_expense": 270281752490,
+      "original_H1_revenue": 2956426545252,
+      "comparative_H1_revenue": 2998468717748,
+      "original_H1_operating_expenses": 1321373478980,
+      "comparative_H1_operating_expenses": 1363415651476,
+      "delta_vnd": 42042172496,
+      "interpretation": "H1 comparison identifies matching gross-up of FVTPL dividends/interest (01.3) and provision/loan expense (24). Q2 standalone comparative matches original; change is in H1 cumulative, no arbitrary quarter allocation. Accounting reason still needs explicit reviewed/audited note."
+    }
   },
   "b01_b02_visual_fy_2025": {
     "status": "four_periods_exact_original_signed_pending_ci",
