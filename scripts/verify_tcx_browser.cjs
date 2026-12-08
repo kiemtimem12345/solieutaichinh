@@ -34,6 +34,7 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  for(const [i,n] of [-10529105.661173,141487.840021,11531579.346989].entries())await check(labels[i],n);
  await page.locator('[data-statement="ratios"]').click();
  assert.equal(await cell(/^P\/B/i,'Q3/2026'),'2.05 lần');
+ for(const [period,pb] of [['Q4/2025','2.46'],['Q1/2026','2.60'],['Q2/2026','2.69']]) assert.equal(await cell(/^P\/B/i,period),pb+' lần',period);
  for(const period of ['Q1/2025','Q2/2025','Q3/2025']) assert.equal(await cell(/^P\/B/i,period),'—',period+' prelisting');
  for(const [label,n] of [[/^ROA \(%\)$/i,7.08],[/^ROE \(%\)$/i,15.01]]){
   const raw=await cell(label,'Q3/2026');assert.match(raw,/^-?[\d,]+(?:\.\d+)?%$/);assert.ok(Math.abs(number(raw.slice(0,-1))-n)<=0.0500001,raw);
