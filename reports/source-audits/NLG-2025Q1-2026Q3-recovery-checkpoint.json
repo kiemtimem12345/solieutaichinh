@@ -1,6 +1,6 @@
 {
   "ticker": "NLG",
-  "status": "seven_raw_closes_cached_historical_recovery",
+  "status": "seven_raw_closes_cached_q3_pb_verified_historical_recovery",
   "base_commit": "176b618cfd11373f51c518bddb7103128aaaad92",
   "prior_BSR": {
     "status": "complete_core_with_queued_exceptions",
@@ -185,7 +185,7 @@
         "pb"
       ],
       "cash_status": "verified_preserve",
-      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "pb_status": "source_visual_verified_pending_ci",
       "prior_core": {
         "total_assets": 26472353.732121,
         "total_liabilities": 10977271.90683,
@@ -198,6 +198,26 @@
         "investing_cash_flow": -374667.101747,
         "financing_cash_flow": 807788.609853,
         "cash_ending": 3835746.734012
+      },
+      "equity_exact_vnd": 15495081825291,
+      "nci_exact_vnd": 2794218903749,
+      "parent_equity_exact_vnd": 12700862921542,
+      "shares_outstanding": 485097383,
+      "price_vnd": 21750,
+      "market_cap_vnd": 10550868080250,
+      "bvps_vnd": 26182.08913640336,
+      "pb": 0.83,
+      "ownership": {
+        "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/NLG_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+        "source_page_1_based": 49,
+        "printed_page": 47,
+        "note": "27.2",
+        "issued": 485097383,
+        "outstanding": 485097383,
+        "beginning": 485097383,
+        "par_vnd": 10000,
+        "visual_verified": true,
+        "method": "Prior artifact unavailable 404; read only required ownership page on original Vietstock source. Existing financial ledger unchanged; no claim of newly recomputed PDF hash."
       }
     }
   ],
@@ -217,7 +237,7 @@
     },
     "policy": "Preserve verified Q3 core and reviewed H1 comparator; only missing ownership note if required. No assumption of actual outstanding from share capital alone."
   },
-  "next": "Recover six originals and seven independent unadjusted prices; verify exact B01/B02/B03 and adjacent-quarter returns; preserve existing Q3; ownership note only for Q3.",
+  "next": "Confirm CI, read recovered six originals; use exact source hashes and visual ownership note. Do not rerun prices or Q3 statements.",
   "price_evidence": {
     "run": 48191021625,
     "job": 147918543843,
