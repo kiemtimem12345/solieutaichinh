@@ -1,6 +1,6 @@
 {
   "ticker": "HCM",
-  "status": "seven_pb_accounting_basis_with_label_and_partial_cfi_cff_pending_ci",
+  "status": "seven_pb_partial_cfi_cff_and_scope_normalized_pending_ci",
   "base_commit": "6da21a7ad02bd0e3a0fa0a15a518a4b0000c9c9e",
   "previous_SHS": {
     "validate": 48055327399,
@@ -35,7 +35,8 @@
       "shares_outstanding": 719971114,
       "market_cap_vnd": 22031116088400,
       "bvps_vnd": 14320.960956336368,
-      "status": "canonical_branch_updated_pending_ci"
+      "status": "canonical_branch_updated_pending_ci",
+      "scope_evidence_status": "issuer_standalone_corroborated_text"
     },
     {
       "period": "2025-Q2",
@@ -63,7 +64,8 @@
       "shares_outstanding": 719971114,
       "market_cap_vnd": 15407381839600,
       "bvps_vnd": 14144.89507215563,
-      "status": "canonical_branch_updated_pending_ci"
+      "status": "canonical_branch_updated_pending_ci",
+      "scope_evidence_status": "issuer_standalone_corroborated_text"
     },
     {
       "period": "2025-Q3",
@@ -91,7 +93,8 @@
       "status": "canonical_branch_updated_pending_ci",
       "shares_outstanding": 719971114,
       "market_cap_vnd": 19223228743800,
-      "bvps_vnd": 14756.775351649732
+      "bvps_vnd": 14756.775351649732,
+      "scope_evidence_status": "issuer_standalone_corroborated_text"
     },
     {
       "period": "2025-Q4",
@@ -119,7 +122,8 @@
       "shares_outstanding": 1079956671,
       "market_cap_vnd": 24191029430400,
       "bvps_vnd": 13466.414335452539,
-      "status": "canonical_branch_updated_pending_ci"
+      "status": "canonical_branch_updated_pending_ci",
+      "scope_evidence_status": "issuer_standalone_corroborated_text"
     },
     {
       "period": "2026-Q1",
@@ -147,7 +151,8 @@
       "shares_outstanding": 1079956671,
       "market_cap_vnd": 24515016431700,
       "bvps_vnd": 13335.69940549587,
-      "status": "canonical_branch_updated_pending_ci"
+      "status": "canonical_branch_updated_pending_ci",
+      "scope_evidence_status": "issuer_standalone_corroborated_text"
     },
     {
       "period": "2026-Q2",
@@ -175,7 +180,8 @@
       "shares_outstanding": 1079956671,
       "market_cap_vnd": 29374821451200,
       "bvps_vnd": 13555.909548053525,
-      "status": "canonical_branch_updated_pending_ci"
+      "status": "canonical_branch_updated_pending_ci",
+      "scope_evidence_status": "issuer_standalone_corroborated_text"
     },
     {
       "period": "2026-Q3",
@@ -342,7 +348,7 @@
       "audited_source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/HSC_FY_25_VAS_Signed_VN_4627c391d7/HSC_FY_25_VAS_Signed_VN_4627c391d7.pdf#page=75"
     }
   },
-  "next": "Run source and browser CI; release 7 accounting-basis P/B with note and two Q3 cash sections. CFO, net cash and comparable June cash remain null, queue until FY2026 reviewed evidence. No retry matched prices.",
+  "next": "Verify CI at updated scope; ensure all seven periods in standalone view and no consolidated mislabel. CFO Q3 comparable June cash remains queued until new source; no repeat prices.",
   "price_evidence": {
     "run": 48065319035,
     "job": 147473744889,
@@ -819,5 +825,41 @@
     ],
     "price_match_count": 7,
     "volume_match_count": 7
+  },
+  "scope_evidence": {
+    "scope": "issuer_standalone",
+    "sources": [
+      {
+        "url": "https://storage.googleapis.com/hsc-cweb/cbtt/20250609-hcm-bcb-chao-ban-cp-ra-cong-chung-va-cac-pl-dinh-kem-ban-cong-bo.pdf#page=38",
+        "date": "2025-06-09",
+        "printed_page": 34,
+        "pdf_page": 38,
+        "text_verified": true,
+        "visual_verified": false,
+        "screenshot_error": true,
+        "finding": "Section 5 explicitly reports no parent or subsidiaries or controlling holdings."
+      },
+      {
+        "url": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/20260107_Chung_quyen_HPG_HSC_MET_18_Ban_cao_bach_1dd88ed53c/20260107_Chung_quyen_HPG_HSC_MET_18_Ban_cao_bach_1dd88ed53c.pdf#page=21",
+        "date": "2026-01-07",
+        "printed_page": 19,
+        "pdf_page": 21,
+        "text_verified": true,
+        "visual_verified": false,
+        "screenshot_error": true,
+        "finding": "Issuer warrant prospectus explicitly reports no parent or subsidiaries or controlling holdings."
+      },
+      {
+        "url": "https://www.hsc.com.vn/vi/hsc-to-chuc-thanh-cong-dai-hoi-co-dong-nam-2026",
+        "date": "2026-04-23",
+        "finding": "AGM approves proposal to create a new wholly owned subsidiary; proposal is not proof of its establishment."
+      },
+      {
+        "url": "https://www.hsc.com.vn/vi/tai-chinh/bao-cao-tai-chinh",
+        "finding": "Issuer financial statement catalog covers all seven periods; existing original issuer B01 evidence matched to each period."
+      }
+    ],
+    "decision": "Classify all seven issuer own-company reports as standalone (not consolidated). Existing Q3 2026 scope verification retained. Scope classification does not assert no subsidiaries forever, nor full visual verification of older statements.",
+    "recheck": "Check scope again when FY2026 report is available, especially new subsidiary formation."
   }
 }
