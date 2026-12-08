@@ -1,6 +1,6 @@
 {
   "ticker": "SSI",
-  "status": "seven_raw_price_and_volume_verified_pending_financials_ownership",
+  "status": "seven_pb_calculated_source_ledger_crosschecked_branch_pending_ci",
   "run": 48024610700,
   "job": 147334027643,
   "artifact": {
@@ -469,5 +469,112 @@
     "reports/source-audits/SSI-2025Q1-consolidated-exact-vnd.json",
     "reports/source-audits/SSI-2026Q3-consolidated-visual-vnd-pending-H1.json"
   ],
-  "next": "Q2 2025 original and H1 review; compare exact VND and share notes, then Q3/Q4 2025 and Q1/Q2 2026. Do not reuse legacy unverified fields or recalculate already verified Q3 2026. Q3 2026 source test currently asserts pb null; update narrowly when adding P/B with evidence."
+  "next": "CI validate all seven P/B and Q2 exact values; fill remaining detailed line items when source permits; do not redownload prices.",
+  "valuation": [
+    {
+      "period": "2025-Q1",
+      "price_vnd": 26000,
+      "price_date": "2025-03-31",
+      "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASSI~date%3A2025-03-31&size=10",
+      "shares_outstanding": 1961872450,
+      "group_equity_vnd": 27703353104435,
+      "nci_vnd": 150617872897,
+      "parent_equity_vnd": 27552735231538,
+      "market_cap_vnd": 51008683700000,
+      "bvps_vnd": 14044.101201144855,
+      "pb": 1.85,
+      "source_ledger": "reports/source-audits/SSI-2025Q1-consolidated-exact-vnd.json",
+      "share_visual_verified": true
+    },
+    {
+      "period": "2025-Q2",
+      "price_vnd": 24700,
+      "price_date": "2025-06-30",
+      "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASSI~date%3A2025-06-30&size=10",
+      "shares_outstanding": 1971872450,
+      "group_equity_vnd": 28605617339543,
+      "nci_vnd": 133012606474,
+      "parent_equity_vnd": 28472604733069,
+      "market_cap_vnd": 48705249515000,
+      "bvps_vnd": 14439.374480367125,
+      "pb": 1.71,
+      "source_ledger": "reports/source-audits/SSI-2025Q2-original-reviewed-H1-exact-vnd.json",
+      "share_visual_verified": false
+    },
+    {
+      "period": "2025-Q3",
+      "price_vnd": 38550,
+      "price_date": "2025-09-30",
+      "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASSI~date%3A2025-09-30&size=10",
+      "shares_outstanding": 2075914794,
+      "group_equity_vnd": 31255465832917,
+      "nci_vnd": 133483392179,
+      "parent_equity_vnd": 31121982440738,
+      "market_cap_vnd": 80026515308700,
+      "bvps_vnd": 14991.936340879509,
+      "pb": 2.57,
+      "source_ledger": "reports/source-audits/SSI-2025Q3-original-reviewed-H1-exact-vnd.json",
+      "share_visual_verified": false
+    },
+    {
+      "period": "2025-Q4",
+      "price_vnd": 30250,
+      "price_date": "2025-12-31",
+      "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASSI~date%3A2025-12-31&size=10",
+      "shares_outstanding": 2075914794,
+      "group_equity_vnd": 32066318460762,
+      "nci_vnd": 130184844710,
+      "parent_equity_vnd": 31936133616052,
+      "market_cap_vnd": 62796422518500,
+      "bvps_vnd": 15384.125450792466,
+      "pb": 1.97,
+      "source_ledger": "reports/source-audits/SSI-2025Q4-original-EY-FY-exact-vnd.json",
+      "share_visual_verified": false
+    },
+    {
+      "period": "2026-Q1",
+      "price_vnd": 26950,
+      "price_date": "2026-03-31",
+      "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASSI~date%3A2026-03-31&size=10",
+      "shares_outstanding": 2491097752,
+      "group_equity_vnd": 39668193663782,
+      "nci_vnd": 129869801698,
+      "parent_equity_vnd": 39538323862084,
+      "market_cap_vnd": 67135084416400,
+      "bvps_vnd": 15871.847594234432,
+      "pb": 1.7,
+      "source_ledger": "reports/source-audits/SSI-2026Q1-recovery-checkpoint.json",
+      "share_visual_verified": false
+    },
+    {
+      "period": "2026-Q2",
+      "price_vnd": 26750,
+      "price_date": "2026-06-30",
+      "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASSI~date%3A2026-06-30&size=10",
+      "shares_outstanding": 2501097752,
+      "group_equity_vnd": 40723958711514,
+      "nci_vnd": 130628588298,
+      "parent_equity_vnd": 40593330123216,
+      "market_cap_vnd": 66904364866000,
+      "bvps_vnd": 16230.205353131676,
+      "pb": 1.65,
+      "source_ledger": "reports/source-audits/SSI-2026Q1-recovery-checkpoint.json",
+      "share_visual_verified": false
+    },
+    {
+      "period": "2026-Q3",
+      "price_vnd": 20100,
+      "price_date": "2026-09-30",
+      "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASSI~date%3A2026-09-30&size=10",
+      "shares_outstanding": 3001302333,
+      "group_equity_vnd": 39352489782405,
+      "nci_vnd": 230696002989,
+      "parent_equity_vnd": 39121793779416,
+      "market_cap_vnd": 60326176893300,
+      "bvps_vnd": 13034.939315930622,
+      "pb": 1.54,
+      "source_ledger": "reports/source-audits/SSI-2026Q3-consolidated-visual-vnd-pending-H1.json",
+      "share_visual_verified": true
+    }
+  ]
 }
