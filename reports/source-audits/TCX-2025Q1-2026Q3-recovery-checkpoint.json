@@ -1,6 +1,6 @@
 {
   "ticker": "TCX",
-  "status": "four_raw_closes_cached_historical_source_recovery",
+  "status": "four_raw_closes_cached_q3_pb_calculated_historical_sources_running",
   "base_commit": "a331e7fb0e2e9cd7c2ff5a827f51c9c3a6b81a15",
   "previous_VND": {
     "validation": 48096711572,
@@ -158,8 +158,8 @@
       "source": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/Bao-cao-tai-chinh-Quy-III.2026.pdf",
       "existing_equity_million_vnd": 47405951.798399,
       "existing_status": "issuer_original_signed_visual_verified",
-      "pb": null,
-      "pb_status": "pending_raw_close_and_book_shares",
+      "pb": 2.05,
+      "pb_status": "source_ledger_verified_pending_ci",
       "missing": [],
       "legacy_cash": {
         "cashflow_period_basis": "quarter",
@@ -175,7 +175,13 @@
         "net_cash_change_ytd": 1143961.525837,
         "cash_beginning_reported_ytd": 3108078.221717,
         "cash_ending_ytd": 4252039.747554
-      }
+      },
+      "equity_exact_vnd": 47405951798399,
+      "shares_outstanding": 3329339823,
+      "price_vnd": 29150,
+      "market_cap_vnd": 97050255840450,
+      "bvps_vnd": 14238.844431230955,
+      "share_source_audit": "reports/source-audits/TCX-2026Q3-original-reviewed-H1-exact-vnd.json"
     }
   ],
   "cached_2026_H1": {
