@@ -1,6 +1,6 @@
 {
   "ticker": "BSR",
-  "status": "two_pb_and_four_cash_periods_pending_ci",
+  "status": "three_pb_and_five_cash_periods_pending_ci",
   "base_commit": "6589c36c3adfd4582867b0401cf8284c9b6c13f3",
   "previous_TCX": {
     "ci": 48172593260,
@@ -45,9 +45,18 @@
         "financing_cash_flow",
         "pb"
       ],
-      "pb_status": "pending_raw_close_and_same_date_ordinary_shares_parent_equity",
-      "cash_status": "pending_2025_original_visual",
-      "prior_values": {}
+      "pb_status": "source_text_ownership_and_visual_b01_pending_note_image_ci",
+      "cash_status": "signed_original_h1_minus_q1_exact_pending_ci",
+      "prior_values": {},
+      "equity_exact_vnd": 56547373066021,
+      "nci_exact_vnd": 31340993241,
+      "parent_equity_exact_vnd": 56516032072780,
+      "shares_outstanding": 3100499616,
+      "price_vnd": 17850,
+      "market_cap_vnd": 55343918145600,
+      "bvps_vnd": 18228.04033941219,
+      "pb": 0.98,
+      "b01_b02_b03_audit": "reports/source-audits/BSR-2025Q2-original-B01-B02-B03-visual.json"
     },
     {
       "period": "2025-Q3",
@@ -233,9 +242,16 @@
       "period": "2026-Q2",
       "type": "reviewed_H1_vintage",
       "policy": "Maintain original and reviewed B01/B02/B03 separately, do not combine opening cash or profit bases."
+    },
+    {
+      "period": "2025-Q2",
+      "type": "positive_dividends_paid_source",
+      "delta_vnd": 10343802356,
+      "audit": "reports/source-audits/BSR-2025Q2-original-B01-B02-B03-visual.json",
+      "policy": "Withhold component but retain signed totals."
     }
   ],
-  "next": "Confirm CI; verify Q1 share note image if available; reconcile B02 original vs later -224873694 VND comparative vintage; continue 2025 Q2-Q4 from existing artifact; no repeat 2026 cash or prices.",
+  "next": "Confirm CI; inspect Q3/Q4 source; compare Q3 later H1 and audited FY, resolve Q1 B02 presentation vintage; retain original Q2 totals and positive dividend source anomaly. No repeat prices.",
   "price_evidence": {
     "run": 48173207103,
     "job": 147856318055,
@@ -866,5 +882,6 @@
     ],
     "status": "four_originals_recovered_pending_visual",
     "local_read_status": "artifact_extracted_and_visual_pages_accessible"
-  }
+  },
+  "q1_2025_income_original_audit": "reports/source-audits/BSR-2025Q2-original-B01-B02-B03-visual.json"
 }
