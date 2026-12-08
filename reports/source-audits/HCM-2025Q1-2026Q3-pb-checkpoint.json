@@ -1,6 +1,6 @@
 {
   "ticker": "HCM",
-  "status": "six_pb_branch_updated_one_capital_timing_hold_cash_candidates_saved",
+  "status": "seven_pb_accounting_basis_with_label_and_partial_cfi_cff_pending_ci",
   "base_commit": "6da21a7ad02bd0e3a0fa0a15a518a4b0000c9c9e",
   "previous_SHS": {
     "validate": 48055327399,
@@ -182,7 +182,7 @@
       "equity_existing_million_vnd": 14505170.759009,
       "source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/2026/11/HSC-BCTC_Q3.2026_VIE_V2.pdf",
       "existing_status": "issuer_signed_visual_verified_partial_quarter_cash_pending",
-      "pb": null,
+      "pb": 1.77,
       "equity_exact_vnd": 14505170759009,
       "existing_equity_difference_vnd": 0,
       "existing_equity_difference_pct": 0,
@@ -200,12 +200,16 @@
         "method": "original B01 already visually verified; ownership text only; hold"
       },
       "price_vnd": 23800,
-      "status": "capital_timing_exception_pb_withheld"
+      "status": "reported_accounting_basis_pending_ci",
+      "shares_outstanding": 1079956671,
+      "accounting_market_cap_vnd": 25702968769800,
+      "bvps_vnd": 13431.252520138374,
+      "basis_type": "reported_accounting_shares_capital_recognition_pending"
     }
   ],
   "cash_q3": {
     "source_audit": "reports/source-audits/HCM-2026Q3-visual-exact-vnd-cash-vintage.json",
-    "status": "quarter_cash_quarantined",
+    "status": "cfi_cff_partial_release_pending_ci_cfo_quarantined",
     "opening_reclassified_vnd": 2051828797630,
     "diagnostic_net_subtraction_vnd": 1983249138607,
     "actual_cash_delta_vnd": -68579659023,
@@ -257,6 +261,10 @@
       "june_term_deposit_reclassification_vnd": null,
       "source_text_verified": true,
       "screenshot_error": true
+    },
+    "partial_release_vnd": {
+      "investing_cash_flow": -11488661688,
+      "financing_cash_flow": -4069644995473
     }
   },
   "ownership": {
@@ -272,7 +280,7 @@
       "notice_source": "https://cafef.vn/du-lieu/hcm-2984474/hcm-thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-dang-luu-hanh.chn",
       "difference": 291989167,
       "subscription_receipts_in_payables_vnd": 2919545453973,
-      "status": "recognition_date_resolved_market_basis_exception_queued",
+      "status": "accounting_basis_resolved_legal_count_disclosed",
       "next": "Verify first recognition date of capital/registration and reconcile equity basis against share count. Do not mix 1.372bn post-offer shares with unrevised B01 without documented basis.",
       "recognition_evidence": {
         "source": "https://www.hsc.com.vn/vi/khach-hang/hsc-cong-bo-loi-nhuan-truoc-thue-quy-3-2026-dat-371-ty-dong-luy-ke-9-thang-tuong-duong-cung-ky",
@@ -292,6 +300,13 @@
         "receipts_vs_capital_delta_vnd": 346216027,
         "publish": false,
         "reason": "September voting-right notice precedes October accounting registration; standard market cap basis and book basis differ. Do not silently use book count as legal outstanding or adjust equity by receipts."
+      },
+      "published_basis": {
+        "method": "Existing TCB precedent 2025-Q3: reported accounting shares and recorded equity, explicit label; legal/market-cap alternative remains diagnostic only.",
+        "pb": 1.77,
+        "shares": 1079956671,
+        "accounting_market_cap_vnd": 25702968769800,
+        "market_cap_not_legal": true
       }
     },
     "q2_2026": {
@@ -327,7 +342,7 @@
       "audited_source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/HSC_FY_25_VAS_Signed_VN_4627c391d7/HSC_FY_25_VAS_Signed_VN_4627c391d7.pdf#page=75"
     }
   },
-  "next": "CI confirm six P/B. Release validated six; queue Q3 2026 P/B legal/book conflict and CFO comparable cash; separately evaluate CFI/CFF partial rendering. No redownload prices.",
+  "next": "Run source and browser CI; release 7 accounting-basis P/B with note and two Q3 cash sections. CFO, net cash and comparable June cash remain null, queue until FY2026 reviewed evidence. No retry matched prices.",
   "price_evidence": {
     "run": 48065319035,
     "job": 147473744889,
