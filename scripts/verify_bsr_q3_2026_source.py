@@ -104,3 +104,42 @@ assert r["market_cap"]*1000000==r["price"]*r["shares_outstanding"]
 assert r["pb"]==round(Decimal(r["price"]*r["shares_outstanding"])/z["parent_equity_exact_vnd"],2)==Decimal("1.05")
 assert r["source_validation"]["pb_basis"]["share_text_verified"]
 print("PASS BSR 2025 Q1 original B01/B03, FX bridge and P/B; separate comparative profit vintage")
+
+# 2025 Q2 signed consolidated B01/B02, original H1 minus Q1 cash and sign guard.
+s=load("reports/source-audits/BSR-2025Q2-original-B01-B02-B03-visual.json")
+r2=rows[1]; b2=s["exact_b01"]; p2=s["exact_b02"]; y=s["exact_h1_b03"]; c2=s["exact_q2_b03_arithmetic"]
+assert s["scope"]=="consolidated" and s["artifact_id"]==16223905694
+assert len(s["checks"])==36 and all(v==0 for v in s["checks"].values())
+assert b2["total_assets"]==b2["total_liabilities"]+b2["equity"]==b2["current_assets"]+b2["non_current_assets"]
+assert b2["equity"]==sum(b2[x] for x in ("share_capital","development_fund","other_equity_funds","retained_earnings","noncontrolling_equity"))
+assert y["cash_beginning"]==k["cash_beginning"] and c2["cash_beginning"]==k["cash_ending"]
+assert c2["cash_ending"]==y["cash_ending"]==b2["cash_and_equivalents"]
+for key,val in {**b2,**p2,**c2}.items():
+    if key=="dividends_paid": assert r2[key] is None and val>0
+    else: assert r2[key]*1000000==val,key
+for key,val in y.items():
+    field="cash_beginning_reported_ytd" if key=="cash_beginning" else key+"_ytd"
+    if key=="dividends_paid": assert r2[field] is None and val>0
+    else: assert r2[field]*1000000==val,key
+    if key not in ("cash_beginning","cash_ending"): assert c2[key]==val-k[key]
+for cf in (y,c2):
+    assert cf["operating_cash_flow"]+cf["investing_cash_flow"]+cf["financing_cash_flow"]==cf["net_cash_change"]
+    assert cf["cash_beginning"]+cf["net_cash_change"]+cf["foreign_exchange_effect"]==cf["cash_ending"]
+    assert sum(cf[x] for x in ("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","dividends_received"))==cf["investing_cash_flow"]
+    assert cf["new_borrowings"]+cf["borrowing_repayments"]+cf["dividends_paid"]==cf["financing_cash_flow"]
+for t in (p2,s["exact_q1_original_b02"],s["exact_h1_b02"]):
+    assert t["revenue"]-t["cost_of_goods_sold"]==t["gross_profit"]
+    assert t["gross_profit"]+t["financial_income"]-t["financial_expense"]-t["selling_expense"]-t["admin_expense"]==t["operating_profit"]
+    assert t["other_income"]-t["other_expense"]==t["other_profit"]
+    assert t["operating_profit"]+t["other_profit"]==t["pretax_profit"]
+    assert t["pretax_profit"]-t["income_tax"]==t["net_profit"]==t["net_profit_attributable"]+t["net_profit_noncontrolling"]
+for key,val in s["exact_h1_b02"].items():
+    assert r2[key+"_ytd"]*1000000==val,key
+    assert val-p2[key]-s["exact_q1_original_b02"][key]==s["q1_plus_q2_vs_h1_delta_vnd"][key]
+assert {key:val for key,val in s["q1_plus_q2_vs_h1_delta_vnd"].items() if val}=={"cost_of_goods_sold":1466043416,"gross_profit":-1466043416,"selling_expense":-1466043416}
+assert set(("dividends_paid","dividends_paid_ytd"))<=set(r2["financial_line_items_rejected_fields"])
+assert r2["shares_outstanding"]==s["ownership"]["shares_outstanding"]==3100499616
+assert r2["parent_equity"]*1000000==b2["equity"]-b2["noncontrolling_equity"]
+assert r2["price"]==a["price_evidence"]["rows"][1]["price_vnd"]==17850
+assert r2["pb"]==round(Decimal(r2["price"]*r2["shares_outstanding"])/(b2["equity"]-b2["noncontrolling_equity"]),2)==Decimal("0.98")
+print("PASS BSR Q2 2025 original consolidated B01/B02/B03, 36 exact checks, positive paid-dividend quarantine and P/B")
