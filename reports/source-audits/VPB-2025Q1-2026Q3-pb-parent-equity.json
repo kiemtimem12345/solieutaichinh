@@ -1,0 +1,140 @@
+{
+  "ticker": "VPB",
+  "scope": "consolidated",
+  "status": "seven_existing_signed_equity_nci_reused_price_pending_issuer_share_note_gate",
+  "base_commit": "ff9c3b6949fbff7fcdaf1b958d2b3017ca8045ab",
+  "previous_tpb": {
+    "pr": 289,
+    "merge": "ff9c3b6949fbff7fcdaf1b958d2b3017ca8045ab",
+    "premerge_ci": 47990082445,
+    "postmerge_ci": 47991949929,
+    "production": 47991950094,
+    "pages": 47991948088
+  },
+  "ownership_evidence": {
+    "q1_2025": {
+      "source": "https://www.vpbank.com.vn/-/media/vpbank-latest/5nha-dau-tu/bao-cao-tai-chinh/vas/nam-2025/q1/4-bctc-rieng-le-ban-tra-cuu.pdf#page=51",
+      "note": "24.2",
+      "visual_verified": true,
+      "issued": 7933923601,
+      "outstanding": 7933923601,
+      "prior_year_end": 7933923601,
+      "treasury": 0,
+      "preferred": 0,
+      "scope": "parent issuer shares only"
+    },
+    "annual_2025": {
+      "source": "https://static2.vietstock.vn/vietstock/2026/3/30/20260330___vpb___bao_cao_thuong_nien_2025.pdf#page=56",
+      "text_verified": true,
+      "visual_verified": false,
+      "outstanding": 7933923601,
+      "no_treasury_transactions_2025": true
+    },
+    "dividend_2026": {
+      "record_date": "2026-09-25",
+      "ratio_percent": 26.04104,
+      "source": "https://vsdc.vn/vi/ad/200270",
+      "before": 7933923601,
+      "added": 2066076399,
+      "after": 10000000000,
+      "registration_date": "2026-10-26",
+      "registration_source": "https://vsdc.vn/vi/ad/201785",
+      "issuer_result_document": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2501373/20260930%20-%20VPB%20-%20NQ%20HDQT%2C%20%20Thong%20bao%20thay%20doi%20so%20luong%20co%20phieu%20co%20quyen%20bieu%20quyet%20va%20Bao%20cao%20ket%20qua%20phat%20hanh.pdf",
+      "issuer_document_index": "https://nmquan.vn/data/ma/VPB/cong-bo/135946287-thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-bao-cao-ket-qua-phat-ha",
+      "issuer_pdf_inaccessible": true
+    },
+    "q3_2026_text_mirror": {
+      "source": "https://financialfilings.com/filings/ngan-hang-thuong-mai-co-phan-viet-nam-thinh-vuong/interim-quarterly-report/2026/76010054/",
+      "note": "25.1 and 25.2, printed p58",
+      "reported_distribution_date": "2026-09-30",
+      "outstanding": 10000000000,
+      "prior_outstanding": 7933923601,
+      "other_capital_increase_million_vnd": 20660764,
+      "retained_earnings_decrease_million_vnd": 20660764,
+      "total_equity_effect": 0,
+      "charter_capital_million_vnd": 79339236,
+      "visual_verified": false,
+      "original_pdf_pending": true,
+      "transcript_warning": "Prior comparative ordinary line appears as 7933923501 in mirror versus 7933923601 total; validate signed original; do not use erroneous digit or EPS weighted average."
+    }
+  },
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "group_equity_million_vnd": 151213362,
+      "nci_million_vnd": 5410775,
+      "parent_equity_million_vnd": 145802587,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VPB_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "existing_source_audit": "reports/source-audits/VPB-2025Q1-original-signed-B02a-B03a-B04a-million-vnd.json",
+      "ordinary_shares_candidate": 7933923601,
+      "share_status": "direct_visual_verified",
+      "price_status": "pending"
+    },
+    {
+      "period": "2025-Q2",
+      "group_equity_million_vnd": 152182685,
+      "nci_million_vnd": 5485870,
+      "parent_equity_million_vnd": 146696815,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/VPB_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+      "existing_source_audit": "reports/source-audits/VPB-2025Q2-original-reviewedH1-B02a-B03a-B04a-million-vnd.json",
+      "ordinary_shares_candidate": 7933923601,
+      "share_status": "annual_endpoint_bridge_direct_notes_pending",
+      "price_status": "pending"
+    },
+    {
+      "period": "2025-Q3",
+      "group_equity_million_vnd": 159545287,
+      "nci_million_vnd": 5574128,
+      "parent_equity_million_vnd": 153971159,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/VPB_Baocaotaichinh_Q3_2025_Hopnhat.zip",
+      "existing_source_audit": "reports/source-audits/VPB-2025Q3-original-9M-reviewedH1-bank-B02a-B03a-B04a-million-vnd.json",
+      "ordinary_shares_candidate": 7933923601,
+      "share_status": "annual_endpoint_bridge_direct_notes_pending",
+      "price_status": "pending"
+    },
+    {
+      "period": "2025-Q4",
+      "group_equity_million_vnd": 180275629,
+      "nci_million_vnd": 12372286,
+      "parent_equity_million_vnd": 167903343,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/VPB_Baocaotaichinh_Q4_2025_Hopnhat.zip",
+      "existing_source_audit": "reports/source-audits/VPB-2025Q4-original-vs-EY-audited-FY-million-vnd.json",
+      "ordinary_shares_candidate": 7933923601,
+      "share_status": "annual_endpoint_bridge_direct_notes_pending",
+      "price_status": "pending"
+    },
+    {
+      "period": "2026-Q1",
+      "group_equity_million_vnd": 186604801,
+      "nci_million_vnd": 12503086,
+      "parent_equity_million_vnd": 174101715,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/VPB_Baocaotaichinh_Q1_2026_Hopnhat.zip",
+      "existing_source_audit": "reports/source-audits/VPB-2026Q1-issuer-original-B02a-B03a-B04a-million-vnd.json",
+      "ordinary_shares_candidate": 7933923601,
+      "share_status": "annual_endpoint_bridge_direct_notes_pending",
+      "price_status": "pending"
+    },
+    {
+      "period": "2026-Q2",
+      "group_equity_million_vnd": 191215344,
+      "nci_million_vnd": 12895960,
+      "parent_equity_million_vnd": 178319384,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/VPB_Baocaotaichinh_Q2_2026_Hopnhat.zip",
+      "existing_source_audit": "reports/source-audits/VPB-2026Q2-original-and-H1-bank-million-vnd.json",
+      "ordinary_shares_candidate": 7933923601,
+      "share_status": "annual_endpoint_bridge_direct_notes_pending",
+      "price_status": "pending"
+    },
+    {
+      "period": "2026-Q3",
+      "group_equity_million_vnd": 200078254,
+      "nci_million_vnd": 13115244,
+      "parent_equity_million_vnd": 186963010,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/VPB_Baocaotaichinh_Q3_2026_Hopnhat.zip",
+      "existing_source_audit": "reports/source-audits/VPB-2026Q3-original-9M-reviewedH1-bank-million-vnd.json",
+      "ordinary_shares_candidate": 10000000000,
+      "share_status": "distribution_text_and_vsdc_verified_original_pdf_pending",
+      "price_status": "pending"
+    }
+  ]
+}
