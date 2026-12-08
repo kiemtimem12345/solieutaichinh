@@ -63,3 +63,8 @@ assert rows[-1]["investing_cash_flow"]*1000000==c["quarter_cfi_candidate_vnd"]
 assert rows[-1]["financing_cash_flow"]*1000000==c["quarter_cff_candidate_vnd"]
 assert a["ownership"]["q3_2026"]["published_basis"]["market_cap_not_legal"] is True
 print("PASS HCM seven accounting-basis P/B with Q3 label, exact CFI/CFF; CFO and legal market cap quarantined")
+
+assert a["scope_evidence"]["scope"]=="issuer_standalone"
+assert all(r["source_validation"]["source_scope"]=="issuer_standalone" and r["source_validation"]["source_scope_verified"] is True for r in rows)
+assert all(r["source_validation"].get("scope_evidence_audit")=="reports/source-audits/HCM-2025Q1-2026Q3-pb-checkpoint.json" for r in rows[:-1])
+print("PASS HCM all seven issuer standalone reporting scopes")
