@@ -1639,7 +1639,11 @@
       if (rejectedDetailFields.has(key)) return { value: null, formula: '' };
       if (key === 'pb' && validNumber(item.pb) && item.source_validation?.pb_basis) {
         if (item.source_validation.pb_basis.basis_type === 'reported_accounting_shares_capital_recognition_pending') {
-          return { value: Number(item.pb), formula: 'P/B theo vốn đã ghi nhận: dùng VCSH BCTC công bố lần đầu và 4.593.703.838 CP ghi nhận; 750 triệu CP phát hành thêm đang chờ sửa giấy phép. Không phải P/B sau tăng vốn hoặc vốn hóa thực tế; không cộng tiền chờ tăng vốn vào VCSH.' };
+          const basis = item.source_validation.pb_basis;
+          const reported = Number(basis.reported_ordinary_shares_outstanding);
+          const issued = Number(basis.issuer_notice_outstanding_shares);
+          const fmt = n => Number.isSafeInteger(n) && n > 0 ? n.toLocaleString('vi-VN') : 'chưa xác minh';
+          return { value: Number(item.pb), formula: 'P/B theo vốn đã ghi nhận: dùng VCSH thuộc cổ đông công ty mẹ theo BCTC và ' + fmt(reported) + ' CP ghi nhận; số CP theo công bố phát hành là ' + fmt(issued) + '. Hai cơ sở khác nhau về thời điểm ghi nhận. Không phải P/B sau tăng vốn hoặc vốn hóa thực tế; không tự cộng tiền phát hành vào VCSH.' };
         }
         if (item.source_validation.pb_basis.basis_type === 'ordinary_book_capital_less_reported_preferred_contribution') {
           return { value: Number(item.pb), formula: 'P/B theo vốn góp ưu đãi: giá đóng cửa gốc × CP phổ thông lưu hành / (VCSH hợp nhất − NCI − vốn cổ phần ưu đãi mã 411b). Cổ tức và mua lại đã ghi sổ không trừ lần nữa. Không phải giá trị thanh lý, quyền ưu tiên theo hợp đồng hoặc sau pha loãng.' };

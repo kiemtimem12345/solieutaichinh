@@ -1,0 +1,887 @@
+{
+  "ticker": "TCB",
+  "scope": "consolidated",
+  "status": "seven_pb_calculated_six_standard_one_labeled_accounting_capital_proxy",
+  "base_commit": "8bb4b8299be38eb708ee7218165887eea9d7bb29",
+  "previous_stb": {
+    "pr": 287,
+    "premerge_ci": 47892097142,
+    "merge": "8bb4b8299be38eb708ee7218165887eea9d7bb29",
+    "pages_run": 47900124141,
+    "production_pending": true,
+    "production_run": 47900231186,
+    "pages_last_status": "startup_failure",
+    "production_last_status": "startup_failure",
+    "recovery_2026_12_08": {
+      "failed_runs": [
+        47900231186,
+        47900124141
+      ],
+      "jobs_created": 0,
+      "retry_http_status": 403,
+      "retry_message": "This workflow run cannot be retried",
+      "github_incident_url": "https://www.githubstatus.com/",
+      "incident_window_utc": "2026-12-07 19:29–20:09",
+      "direct_production_json": "web access unavailable; not verified",
+      "next": "new deployment run from normal validated commit; do not re-extract STB or override CI"
+    }
+  },
+  "share_evidence": {
+    "annual_2024": "https://techcombank.com/nha-dau-tu/bao-cao-thuong-nien/2024/cau-chuyen-cua-tech",
+    "annual_2025": "https://techcombank.com/nha-dau-tu/bao-cao-thuong-nien/2025/cau-chuyen-cua-tech",
+    "esop_2025": {
+      "url": "https://techcombank.com/content/dam/techcombank/public-site/documents/20250806-bao-cao-0524-ket-qua-phat-hanh.pdf#page=2",
+      "visual_verified": true,
+      "notice_date": "2025-08-06",
+      "completion": "2025-08-04",
+      "before": 7064851739,
+      "added": 21388675,
+      "after": 7086240414,
+      "treasury_before": 0,
+      "treasury_after": 0,
+      "price_vnd": 10000,
+      "gross_vnd": 213886750000,
+      "vsdc_date": "2025-08-26",
+      "vsdc_url": "https://vsdc.vn/vi/ad/186632"
+    },
+    "q3_2025": {
+      "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=61",
+      "visual_verified": true,
+      "note": "23.2",
+      "reported_issued": 7064851739,
+      "reported_ordinary": 7064851739,
+      "reported_capital_million": 70648517,
+      "notice_outstanding": 7086240414,
+      "recognition_reason": "Q3 note23.1 and 23.2 retain prior charter capital, premium and ordinary issued count; 9M B04 does not separately show parent issuance. FY B04 recognizes 213822m. Do not claim a license delay or specific payable classification without source.",
+      "note_23_1": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=60",
+      "cashflow_visual": {
+        "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=11",
+        "pdf_page": 11,
+        "printed_page": 8,
+        "financing_noncontrolling_contributions": 12106839,
+        "financing_total": 12106839,
+        "share_issue_financing_line": "not presented",
+        "conclusion": "No parent share issue receipt separately reported in financing; do not infer the ESOP proceeds location from aggregate liability changes."
+      }
+    },
+    "q3_2026": {
+      "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=65",
+      "note": "23.2",
+      "visual_verified": true,
+      "reported_issued": 7086240414,
+      "ordinary": 7086240414,
+      "prior_year_end": 7086240414
+    },
+    "later_dividend": {
+      "url": "https://vsdc.vn/vi/ad1/201641",
+      "status": "after Q3 2026, do not apply retrospectively"
+    },
+    "fy_2025_cashflow_visual": {
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/TCB_Baocaotaichinh_Q4_2025_Hopnhat.pdf#page=10",
+      "pdf_page": 10,
+      "printed_page": 8,
+      "share_issue_net_proceeds_million_vnd": 213822,
+      "noncontrolling_contributions_million_vnd": 12106839,
+      "dividends_million_vnd": -7084911,
+      "financing_total_million_vnd": 5235750,
+      "conclusion": "FY reports parent share issue receipt; charter capital increase 213887m, premium decreases 65m, net change 213822m. Recognition timing is documented, but cause and balance sheet classification of proceeds at Sep30 remain unconfirmed."
+    },
+    "fy_2025_annual_price_crosscheck": {
+      "source": "https://techcombank.com/nha-dau-tu/bao-cao-thuong-nien/2025/cau-chuyen-cua-tech",
+      "close_vnd": 34900,
+      "date": "2025-12-31"
+    }
+  },
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "group_equity_million_vnd": 153952665,
+      "nci_million_vnd": 2586017,
+      "parent_equity_million_vnd": 151366648,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/TCB_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/TCB_Baocaotaichinh_Q1_2025_Hopnhat.pdf#page=7",
+      "pdf_page": 7,
+      "printed_page": 4,
+      "visual_verified": true,
+      "equity_components": {
+        "charter_capital": 70648517,
+        "share_premium": -59,
+        "other_capital": 7764086,
+        "funds": 24786838,
+        "retained": 48167266,
+        "nci": 2586017
+      },
+      "reported_shares_candidate": 7064851739,
+      "issuer_outstanding_candidate": 7064851739,
+      "share_status": "verified_issuer_disclosure_endpoints_and_quarter_charter_capital",
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "fallback_price_observation": {
+        "date": "2025-03-31",
+        "source": "Stockbiz",
+        "url": "https://web.stockbiz.vn/Stocks/TCB/LookupQuote.aspx?Date=31%2F03%2F2025",
+        "raw_price_vnd": 27500,
+        "volume": 20298500,
+        "status": "one_source_only_not_promoted"
+      },
+      "fallback_pb_candidate": {
+        "reported_share_basis": 1.28,
+        "issuer_share_basis_without_equity_adjustment": 1.28,
+        "bvps_reported_basis_vnd": 21425.3113288157,
+        "not_for_publication": true
+      },
+      "price_evidence": {
+        "period": "2025-Q1",
+        "date": "2025-03-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCB~date%3A2025-03-31&size=10",
+            "sha256": "fd1400e4ee6c3938c1bbe73426ad0cd8f14aa00f1dba4bcd828dc6376b005268",
+            "raw_thousand_vnd": 27.5,
+            "adjusted_thousand_vnd": 17.493,
+            "volume": 12983300,
+            "row": {
+              "code": "TCB",
+              "date": "2025-03-31",
+              "time": "15:03:25",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 27.55,
+              "ceilingPrice": 29.45,
+              "floorPrice": 25.65,
+              "open": 27.4,
+              "high": 27.5,
+              "low": 27.2,
+              "close": 27.5,
+              "average": 27.337,
+              "adOpen": 17.43,
+              "adHigh": 17.493,
+              "adLow": 17.302,
+              "adClose": 17.493,
+              "adAverage": 17.39,
+              "nmVolume": 12983300,
+              "nmValue": 354920270000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.05,
+              "adChange": -0.0318,
+              "pctChange": -0.1815
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCB&StartDate=03%2F31%2F2025&EndDate=03%2F31%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "e850138d0ab4b6a9735727e4dbe6b66625150630898283f2d3908b4a17f664de",
+            "raw_thousand_vnd": 27.5,
+            "adjusted_thousand_vnd": 17.49,
+            "volume": 12983300,
+            "row": {
+              "Symbol": "TCB",
+              "Ngay": "31/03/2025",
+              "GiaThamChieu": 27.55,
+              "GiaDieuChinh": 17.49,
+              "GiaDongCua": 27.5,
+              "ThayDoi": "-0,05 (-0,18%)",
+              "KhoiLuongKhopLenh": 12983300,
+              "GiaTriKhopLenh": 354.92,
+              "KLThoaThuan": 7315200,
+              "GtThoaThuan": 204.97,
+              "GiaMoCua": 27.4,
+              "GiaCaoNhat": 27.5,
+              "GiaThapNhat": 27.2
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 27500
+      },
+      "price_vnd": 27500,
+      "ordinary_shares": 7064851739,
+      "shares_source": "https://techcombank.com/content/dam/techcombank/public-site/documents/20250806-bao-cao-0524-ket-qua-phat-hanh.pdf#page=2",
+      "valuation_basis": "issuer_reported_ordinary_outstanding",
+      "bvps_vnd": 21425.3113288157,
+      "pb": 1.28,
+      "market_value_million_vnd": 194283422.8225
+    },
+    {
+      "period": "2025-Q2",
+      "group_equity_million_vnd": 161827229,
+      "nci_million_vnd": 4213219,
+      "parent_equity_million_vnd": 157614010,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/TCB_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/TCB_Baocaotaichinh_Q2_2025_Hopnhat.pdf#page=7",
+      "pdf_page": 7,
+      "printed_page": 4,
+      "visual_verified": true,
+      "equity_components": {
+        "charter_capital": 70648517,
+        "share_premium": -59,
+        "other_capital": 7764086,
+        "funds": 24786836,
+        "retained": 54414630,
+        "nci": 4213219
+      },
+      "reported_shares_candidate": 7064851739,
+      "issuer_outstanding_candidate": 7064851739,
+      "share_status": "verified_issuer_disclosure_endpoints_and_quarter_charter_capital",
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "fallback_price_observation": {
+        "date": "2025-06-30",
+        "source": "Stockbiz",
+        "url": "https://web.stockbiz.vn/Stocks/TCB/LookupQuote.aspx?Date=30%2F06%2F2025",
+        "raw_price_vnd": 34200,
+        "volume": 17429500,
+        "status": "one_source_only_not_promoted"
+      },
+      "fallback_pb_candidate": {
+        "reported_share_basis": 1.53,
+        "issuer_share_basis_without_equity_adjustment": 1.53,
+        "bvps_reported_basis_vnd": 22309.599100279152,
+        "not_for_publication": true
+      },
+      "price_evidence": {
+        "period": "2025-Q2",
+        "date": "2025-06-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCB~date%3A2025-06-30&size=10",
+            "sha256": "405a410268d8e50399d4abacabbb8551e34950029ce2eacb996cf3e51f0bcf84",
+            "raw_thousand_vnd": 34.2,
+            "adjusted_thousand_vnd": 21.755,
+            "volume": 13910000,
+            "row": {
+              "code": "TCB",
+              "date": "2025-06-30",
+              "time": "15:06:02",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 33.95,
+              "ceilingPrice": 36.3,
+              "floorPrice": 31.6,
+              "open": 34.1,
+              "high": 34.7,
+              "low": 34,
+              "close": 34.2,
+              "average": 34.301,
+              "adOpen": 21.692,
+              "adHigh": 22.073,
+              "adLow": 21.628,
+              "adClose": 21.755,
+              "adAverage": 21.82,
+              "nmVolume": 13910000,
+              "nmValue": 477129235000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": 0.25,
+              "adChange": 0.159,
+              "pctChange": 0.7364
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCB&StartDate=06%2F30%2F2025&EndDate=06%2F30%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "06cd3d33444a8b69c1b0537f86a0582ef3390c7d8ff084869fa022da509b9a16",
+            "raw_thousand_vnd": 34.2,
+            "adjusted_thousand_vnd": 21.76,
+            "volume": 13910000,
+            "row": {
+              "Symbol": "TCB",
+              "Ngay": "30/06/2025",
+              "GiaThamChieu": 33.95,
+              "GiaDieuChinh": 21.76,
+              "GiaDongCua": 34.2,
+              "ThayDoi": "+0,25 (+0,74%)",
+              "KhoiLuongKhopLenh": 13910000,
+              "GiaTriKhopLenh": 477.13,
+              "KLThoaThuan": 3519500,
+              "GtThoaThuan": 122.73,
+              "GiaMoCua": 34.1,
+              "GiaCaoNhat": 34.7,
+              "GiaThapNhat": 34
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 34200
+      },
+      "price_vnd": 34200,
+      "ordinary_shares": 7064851739,
+      "shares_source": "https://techcombank.com/content/dam/techcombank/public-site/documents/20250806-bao-cao-0524-ket-qua-phat-hanh.pdf#page=2",
+      "valuation_basis": "issuer_reported_ordinary_outstanding",
+      "bvps_vnd": 22309.599100279152,
+      "pb": 1.53,
+      "market_value_million_vnd": 241617929.4738
+    },
+    {
+      "period": "2025-Q3",
+      "group_equity_million_vnd": 179430593,
+      "nci_million_vnd": 15397526,
+      "parent_equity_million_vnd": 164033067,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=7",
+      "pdf_page": 7,
+      "printed_page": 4,
+      "visual_verified": true,
+      "equity_components": {
+        "charter_capital": 70648517,
+        "share_premium": -59,
+        "other_capital": 7764086,
+        "funds": 24786549,
+        "retained": 60833974,
+        "nci": 15397526
+      },
+      "reported_shares_candidate": 7064851739,
+      "issuer_outstanding_candidate": 7086240414,
+      "share_status": "reported_share_note_verified_issuer_count_differs",
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "fallback_price_observation": {
+        "date": "2025-09-30",
+        "source": "Stockbiz",
+        "url": "https://web.stockbiz.vn/Stocks/TCB/LookupQuote.aspx?Date=04%2F11%2F2025",
+        "raw_price_vnd": 37850,
+        "volume": 12782500,
+        "status": "one_source_only_not_promoted"
+      },
+      "fallback_pb_candidate": {
+        "reported_share_basis": 1.63,
+        "issuer_share_basis_without_equity_adjustment": 1.64,
+        "bvps_reported_basis_vnd": 23218.1895756553,
+        "not_for_publication": true
+      },
+      "price_evidence": {
+        "period": "2025-Q3",
+        "date": "2025-09-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCB~date%3A2025-09-30&size=10",
+            "sha256": "90fe52f7660637678dcabe7cf61befaf509432794a3dc0d137487516bf7d842b",
+            "raw_thousand_vnd": 37.85,
+            "adjusted_thousand_vnd": 24.715,
+            "volume": 11108100,
+            "row": {
+              "code": "TCB",
+              "date": "2025-09-30",
+              "time": "15:09:02",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 37.75,
+              "ceilingPrice": 40.35,
+              "floorPrice": 35.15,
+              "open": 38.05,
+              "high": 38.05,
+              "low": 37.5,
+              "close": 37.85,
+              "average": 37.731,
+              "adOpen": 24.845,
+              "adHigh": 24.845,
+              "adLow": 24.486,
+              "adClose": 24.715,
+              "adAverage": 24.637,
+              "nmVolume": 11108100,
+              "nmValue": 419121890000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": 0.1,
+              "adChange": 0.0653,
+              "pctChange": 0.2649
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCB&StartDate=09%2F30%2F2025&EndDate=09%2F30%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "97f1a27c60c98cf2605773941b82f5ebe6e0f0946145ccb9395db44d69bde93c",
+            "raw_thousand_vnd": 37.85,
+            "adjusted_thousand_vnd": 24.71,
+            "volume": 11108100,
+            "row": {
+              "Symbol": "TCB",
+              "Ngay": "30/09/2025",
+              "GiaThamChieu": 37.75,
+              "GiaDieuChinh": 24.71,
+              "GiaDongCua": 37.85,
+              "ThayDoi": "+0,10 (+0,26%)",
+              "KhoiLuongKhopLenh": 11108100,
+              "GiaTriKhopLenh": 419.12,
+              "KLThoaThuan": 1674400,
+              "GtThoaThuan": 61.56,
+              "GiaMoCua": 38.05,
+              "GiaCaoNhat": 38.05,
+              "GiaThapNhat": 37.5
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 37850
+      },
+      "price_vnd": 37850,
+      "ordinary_shares": 7064851739,
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=61",
+      "valuation_basis": "reported_accounting_shares_capital_recognition_pending",
+      "bvps_vnd": 23218.1895756553,
+      "pb": 1.63,
+      "market_value_million_vnd": 267404638.32115
+    },
+    {
+      "period": "2025-Q4",
+      "group_equity_million_vnd": 179501442,
+      "nci_million_vnd": 9456938,
+      "parent_equity_million_vnd": 170044504,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/TCB_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/TCB_Baocaotaichinh_Q4_2025_Hopnhat.pdf#page=6",
+      "pdf_page": 6,
+      "printed_page": 4,
+      "visual_verified": true,
+      "equity_components": {
+        "charter_capital": 70862404,
+        "share_premium": -124,
+        "other_capital": 7764086,
+        "funds": 28644562,
+        "retained": 62773576,
+        "nci": 9456938
+      },
+      "reported_shares_candidate": 7086240414,
+      "issuer_outstanding_candidate": 7086240414,
+      "share_status": "verified_issuer_disclosure_endpoints_and_quarter_charter_capital",
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "fallback_price_observation": {
+        "date": "2025-12-31",
+        "source": "issuer_annual_report",
+        "url": "https://techcombank.com/nha-dau-tu/bao-cao-thuong-nien/2025/cau-chuyen-cua-tech",
+        "raw_price_vnd": 34900,
+        "volume": null,
+        "status": "one_source_only_not_promoted"
+      },
+      "fallback_pb_candidate": {
+        "reported_share_basis": 1.45,
+        "issuer_share_basis_without_equity_adjustment": 1.45,
+        "bvps_reported_basis_vnd": 23996.43450764808,
+        "not_for_publication": true
+      },
+      "price_evidence": {
+        "period": "2025-Q4",
+        "date": "2025-12-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCB~date%3A2025-12-31&size=10",
+            "sha256": "287ff098153afef682078e85fa74b4587906334d89ad8d3c987ed8929989b403",
+            "raw_thousand_vnd": 34.9,
+            "adjusted_thousand_vnd": 22.789,
+            "volume": 9454000,
+            "row": {
+              "code": "TCB",
+              "date": "2025-12-31",
+              "time": "15:12:12",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 34.35,
+              "ceilingPrice": 36.75,
+              "floorPrice": 31.95,
+              "open": 34.8,
+              "high": 34.9,
+              "low": 34.25,
+              "close": 34.9,
+              "average": 34.65,
+              "adOpen": 22.723,
+              "adHigh": 22.789,
+              "adLow": 22.364,
+              "adClose": 22.789,
+              "adAverage": 22.625,
+              "nmVolume": 9454000,
+              "nmValue": 327584825000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": 0.55,
+              "adChange": 0.3591,
+              "pctChange": 1.6012
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCB&StartDate=12%2F31%2F2025&EndDate=12%2F31%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "a9f7350d7e5435cb840cec9633396ad13cef27a79735fc4140c65c10a2235032",
+            "raw_thousand_vnd": 34.9,
+            "adjusted_thousand_vnd": 22.79,
+            "volume": 9454000,
+            "row": {
+              "Symbol": "TCB",
+              "Ngay": "31/12/2025",
+              "GiaThamChieu": 34.35,
+              "GiaDieuChinh": 22.79,
+              "GiaDongCua": 34.9,
+              "ThayDoi": "+0,55 (+1,60%)",
+              "KhoiLuongKhopLenh": 9454000,
+              "GiaTriKhopLenh": 327.58,
+              "KLThoaThuan": 137000,
+              "GtThoaThuan": 4.38,
+              "GiaMoCua": 34.8,
+              "GiaCaoNhat": 34.9,
+              "GiaThapNhat": 34.25
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 34900
+      },
+      "price_vnd": 34900,
+      "ordinary_shares": 7086240414,
+      "shares_source": "https://techcombank.com/nha-dau-tu/bao-cao-thuong-nien/2025/cau-chuyen-cua-tech",
+      "valuation_basis": "issuer_reported_ordinary_outstanding",
+      "bvps_vnd": 23996.43450764808,
+      "pb": 1.45,
+      "market_value_million_vnd": 247309790.4486
+    },
+    {
+      "period": "2026-Q1",
+      "group_equity_million_vnd": 186682773,
+      "nci_million_vnd": 9787107,
+      "parent_equity_million_vnd": 176895666,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/TCB_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/TCB_Baocaotaichinh_Q1_2026_Hopnhat.pdf#page=6",
+      "pdf_page": 6,
+      "printed_page": 4,
+      "visual_verified": true,
+      "equity_components": {
+        "charter_capital": 70862404,
+        "share_premium": -124,
+        "other_capital": 7946512,
+        "funds": 28651733,
+        "retained": 69435141,
+        "nci": 9787107
+      },
+      "reported_shares_candidate": 7086240414,
+      "issuer_outstanding_candidate": 7086240414,
+      "share_status": "verified_issuer_disclosure_endpoints_and_quarter_charter_capital",
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "fallback_price_observation": {
+        "date": "2026-03-31",
+        "source": "Stockbiz",
+        "url": "https://web.stockbiz.vn/Stocks/TCB/LookupQuote.aspx?Date=31%2F03%2F2026",
+        "raw_price_vnd": 30700,
+        "volume": 15489437,
+        "status": "one_source_only_not_promoted"
+      },
+      "fallback_pb_candidate": {
+        "reported_share_basis": 1.23,
+        "issuer_share_basis_without_equity_adjustment": 1.23,
+        "bvps_reported_basis_vnd": 24963.260581805036,
+        "not_for_publication": true
+      },
+      "price_evidence": {
+        "period": "2026-Q1",
+        "date": "2026-03-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCB~date%3A2026-03-31&size=10",
+            "sha256": "275c101c9237b46a3dc734e8a72103dbe1b5389ecb85c1490f10df0e44b80d21",
+            "raw_thousand_vnd": 30.7,
+            "adjusted_thousand_vnd": 20.046,
+            "volume": 8861500,
+            "row": {
+              "code": "TCB",
+              "date": "2026-03-31",
+              "time": "15:03:02",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 30.5,
+              "ceilingPrice": 32.6,
+              "floorPrice": 28.4,
+              "open": 30.5,
+              "high": 30.75,
+              "low": 30.4,
+              "close": 30.7,
+              "average": 30.599,
+              "adOpen": 19.915,
+              "adHigh": 20.079,
+              "adLow": 19.85,
+              "adClose": 20.046,
+              "adAverage": 19.98,
+              "nmVolume": 8861500,
+              "nmValue": 271156235000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": 0.2,
+              "adChange": 0.1306,
+              "pctChange": 0.6557
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCB&StartDate=03%2F31%2F2026&EndDate=03%2F31%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "7ee78e91795f6949470fa27727c6b71c4d6527049e59397d82418e929593a62e",
+            "raw_thousand_vnd": 30.7,
+            "adjusted_thousand_vnd": 20.05,
+            "volume": 8861500,
+            "row": {
+              "Symbol": "TCB",
+              "Ngay": "31/03/2026",
+              "GiaThamChieu": 30.5,
+              "GiaDieuChinh": 20.05,
+              "GiaDongCua": 30.7,
+              "ThayDoi": "+0,20 (+0,66%)",
+              "KhoiLuongKhopLenh": 8861500,
+              "GiaTriKhopLenh": 271.16,
+              "KLThoaThuan": 3264900,
+              "GtThoaThuan": 100.94,
+              "GiaMoCua": 30.5,
+              "GiaCaoNhat": 30.75,
+              "GiaThapNhat": 30.4
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 30700
+      },
+      "price_vnd": 30700,
+      "ordinary_shares": 7086240414,
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=65",
+      "valuation_basis": "issuer_reported_ordinary_outstanding",
+      "bvps_vnd": 24963.260581805036,
+      "pb": 1.23,
+      "market_value_million_vnd": 217547580.7098
+    },
+    {
+      "period": "2026-Q2",
+      "group_equity_million_vnd": 188997150,
+      "nci_million_vnd": 9834883,
+      "parent_equity_million_vnd": 179162267,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/TCB_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/TCB_Baocaotaichinh_Q2_2026_Hopnhat.pdf#page=6",
+      "pdf_page": 6,
+      "printed_page": 4,
+      "visual_verified": true,
+      "equity_components": {
+        "charter_capital": 70862404,
+        "share_premium": -124,
+        "other_capital": 11462015,
+        "funds": 28659714,
+        "retained": 68178258,
+        "nci": 9834883
+      },
+      "reported_shares_candidate": 7086240414,
+      "issuer_outstanding_candidate": 7086240414,
+      "share_status": "verified_issuer_disclosure_endpoints_and_quarter_charter_capital",
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "fallback_price_observation": {
+        "date": "2026-06-30",
+        "source": "Stockbiz",
+        "url": "https://web.stockbiz.vn/Stocks/TCB/LookupQuote.aspx?Date=30%2F06%2F2026",
+        "raw_price_vnd": 33500,
+        "volume": 17608001,
+        "status": "one_source_only_not_promoted"
+      },
+      "fallback_pb_candidate": {
+        "reported_share_basis": 1.32,
+        "issuer_share_basis_without_equity_adjustment": 1.32,
+        "bvps_reported_basis_vnd": 25283.12003725365,
+        "not_for_publication": true
+      },
+      "price_evidence": {
+        "period": "2026-Q2",
+        "date": "2026-06-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCB~date%3A2026-06-30&size=10",
+            "sha256": "ab2587ef0eb338aa9c4c01bc1ad9d001cacf37c6e8c96d048526bbd84276e699",
+            "raw_thousand_vnd": 33.5,
+            "adjusted_thousand_vnd": 22.334,
+            "volume": 9363600,
+            "row": {
+              "code": "TCB",
+              "date": "2026-06-30",
+              "time": "15:06:03",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 33.8,
+              "ceilingPrice": 36.15,
+              "floorPrice": 31.45,
+              "open": 33.85,
+              "high": 33.85,
+              "low": 33.45,
+              "close": 33.5,
+              "average": 33.592,
+              "adOpen": 22.568,
+              "adHigh": 22.568,
+              "adLow": 22.301,
+              "adClose": 22.334,
+              "adAverage": 22.396,
+              "nmVolume": 9363600,
+              "nmValue": 314542810000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.3,
+              "adChange": -0.2,
+              "pctChange": -0.8876
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCB&StartDate=06%2F30%2F2026&EndDate=06%2F30%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "d225998cef2dbcba17e8181eac7e864b4f0a5191a221ab7bfe250d95a69aeaf4",
+            "raw_thousand_vnd": 33.5,
+            "adjusted_thousand_vnd": 22.33,
+            "volume": 9363600,
+            "row": {
+              "Symbol": "TCB",
+              "Ngay": "30/06/2026",
+              "GiaThamChieu": 33.8,
+              "GiaDieuChinh": 22.33,
+              "GiaDongCua": 33.5,
+              "ThayDoi": "-0,30 (-0,89%)",
+              "KhoiLuongKhopLenh": 9363600,
+              "GiaTriKhopLenh": 314.54,
+              "KLThoaThuan": 8244400,
+              "GtThoaThuan": 287.29,
+              "GiaMoCua": 33.85,
+              "GiaCaoNhat": 33.85,
+              "GiaThapNhat": 33.45
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 33500
+      },
+      "price_vnd": 33500,
+      "ordinary_shares": 7086240414,
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=65",
+      "valuation_basis": "issuer_reported_ordinary_outstanding",
+      "bvps_vnd": 25283.12003725365,
+      "pb": 1.32,
+      "market_value_million_vnd": 237389053.869
+    },
+    {
+      "period": "2026-Q3",
+      "group_equity_million_vnd": 197324622,
+      "nci_million_vnd": 10237651,
+      "parent_equity_million_vnd": 187086971,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+      "visual_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=8",
+      "pdf_page": 8,
+      "printed_page": 4,
+      "visual_verified": true,
+      "equity_components": {
+        "charter_capital": 70862404,
+        "share_premium": -124,
+        "other_capital": 15890014,
+        "funds": 28653223,
+        "retained": 71681454,
+        "nci": 10237651
+      },
+      "reported_shares_candidate": 7086240414,
+      "issuer_outstanding_candidate": 7086240414,
+      "share_status": "verified_issuer_disclosure_endpoints_and_quarter_charter_capital",
+      "price_status": "verified_two_sources_raw_close_and_volume",
+      "fallback_price_observation": {
+        "date": "2026-09-30",
+        "source": "Stockbiz",
+        "url": "https://web.stockbiz.vn/Stocks/TCB/LookupQuote.aspx?Date=30%2F09%2F2026",
+        "raw_price_vnd": 32550,
+        "volume": 33945700,
+        "status": "one_source_only_not_promoted"
+      },
+      "fallback_pb_candidate": {
+        "reported_share_basis": 1.23,
+        "issuer_share_basis_without_equity_adjustment": 1.23,
+        "bvps_reported_basis_vnd": 26401.442806030092,
+        "not_for_publication": true
+      },
+      "price_evidence": {
+        "period": "2026-Q3",
+        "date": "2026-09-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCB~date%3A2026-09-30&size=10",
+            "sha256": "62b224f5ae1e49e0ad3a6892a2344a2742ed0dc769bf1d5d688376eebbc4f9cb",
+            "raw_thousand_vnd": 32.55,
+            "adjusted_thousand_vnd": 21.701,
+            "volume": 16570700,
+            "row": {
+              "code": "TCB",
+              "date": "2026-09-30",
+              "time": "15:09:04",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 32.6,
+              "ceilingPrice": 34.85,
+              "floorPrice": 30.35,
+              "open": 32.8,
+              "high": 32.85,
+              "low": 32.3,
+              "close": 32.55,
+              "average": 32.506,
+              "adOpen": 21.868,
+              "adHigh": 21.901,
+              "adLow": 21.534,
+              "adClose": 21.701,
+              "adAverage": 21.672,
+              "nmVolume": 16570700,
+              "nmValue": 538649255000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.05,
+              "adChange": -0.0333,
+              "pctChange": -0.1534
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCB&StartDate=09%2F30%2F2026&EndDate=09%2F30%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "fbfd6f2a89d89f6e9370511a12a5002029bf0928d7b9a4e5f3df0e5550833ca5",
+            "raw_thousand_vnd": 32.55,
+            "adjusted_thousand_vnd": 21.7,
+            "volume": 16570700,
+            "row": {
+              "Symbol": "TCB",
+              "Ngay": "30/09/2026",
+              "GiaThamChieu": 32.6,
+              "GiaDieuChinh": 21.7,
+              "GiaDongCua": 32.55,
+              "ThayDoi": "-0,05 (-0,15%)",
+              "KhoiLuongKhopLenh": 16570700,
+              "GiaTriKhopLenh": 538.65,
+              "KLThoaThuan": 17345000,
+              "GtThoaThuan": 566.64,
+              "GiaMoCua": 32.8,
+              "GiaCaoNhat": 32.85,
+              "GiaThapNhat": 32.3
+            }
+          }
+        },
+        "exact_match": true,
+        "price_vnd": 32550
+      },
+      "price_vnd": 32550,
+      "ordinary_shares": 7086240414,
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TCB_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=65",
+      "valuation_basis": "issuer_reported_ordinary_outstanding",
+      "bvps_vnd": 26401.442806030092,
+      "pb": 1.23,
+      "market_value_million_vnd": 230657125.4757
+    }
+  ],
+  "price_recovery_attempt": {
+    "reason": "No price workflow run created on initial PR during GitHub disruption. Re-trigger via workflow change; previous price passes: 0; no repeated successful retrieval.",
+    "previous_validate_run": 47900435689
+  },
+  "fallback_price_checkpoint": {
+    "count": 7,
+    "confirmed_dual_source_count": 0,
+    "reason": "Primary price workflow delayed by GitHub service incident. All observations are raw closing price, not retrospectively adjusted price. Do not publish pending independent cross-check and ownership gate.",
+    "q3_2025_cash_ex_date": "2025-09-30",
+    "q3_2025_cash_dividend_vnd": 1000,
+    "q3_2025_cash_ex_date_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2405971/20250923%20-%20TCB%20-%20TB%201727%20NDKCC%20chi%20tra%20co%20tuc%20bang%20tien%20nam%202024.pdf",
+    "q3_2025_note": "Use actual ex-cash-dividend closing price, never the theoretical reference. Do not confuse cash dividend with ESOP. Two different bases must not be combined silently."
+  },
+  "price_recovery": {
+    "run": 47988684374,
+    "job": 147215318957,
+    "conclusion": "success",
+    "matched_price_and_volume_periods": 7,
+    "artifact": {
+      "id": 16135397577,
+      "name": "tcb-raw-prices",
+      "digest": "sha256:96d07c505e7a25ed2a5317e0b137f0acbbdaf780c8a3b98105ed6884a21c7b06"
+    },
+    "no_redownload_after_checkpoint": true,
+    "stockbiz_volume_note": "Stockbiz historical volumes differ from the two matching primary quote sources for six observations; price matches all seven fallback observations (Q4 source issuer). No inference of volume definitions; Stockbiz volume not promoted."
+  },
+  "checkpoint": {
+    "price_downloads_after_recovery": 0,
+    "prior_fields_unchanged": true,
+    "normal_pb_periods": 6,
+    "labeled_proxy_periods": 1,
+    "esop_september_balance_sheet_classification_pending": true,
+    "share_gate_basis": "official ESOP notice, annual and Q3 ownership endpoints, seven quarterly charter capital/equity visuals; no claim all seven direct ownership notes visually verified"
+  }
+}

@@ -3,7 +3,7 @@ from decimal import Decimal as D, ROUND_HALF_UP
 from pathlib import Path
 import json
 
-EXPECTED = {"VCI": (7, 7), "VCK": (7, 4), "VIX": (7, 7), "VDS": (7, 7), "GAS": (7, 7), "PLX": (7, 7), "GEG": (7, 7), "IDC": (7, 7), "ACB": (7, 7), "BID": (7, 7), "CTG": (7, 7), "SHB": (7, 7), "STB": (7, 7)}
+EXPECTED = {"VCI": (7, 7), "VCK": (7, 4), "VIX": (7, 7), "VDS": (7, 7), "GAS": (7, 7), "PLX": (7, 7), "GEG": (7, 7), "IDC": (7, 7), "ACB": (7, 7), "BID": (7, 7), "CTG": (7, 7), "SHB": (7, 7), "STB": (7, 7), "TCB": (7, 7)}
 ROOT = Path(__file__).resolve().parents[1]
 
 def check(ticker, row):
@@ -37,9 +37,10 @@ def check(ticker, row):
         bvps = row["bvps_post_right_vnd"]
         cap = row["market_cap_post_right_million_vnd"]
     elif m.get("basis_type") == "reported_accounting_shares_capital_recognition_pending":
-        assert ticker == "SHB" and row["period"] in {"2026-Q2", "2026-Q3"}
-        assert reported == m["reported_ordinary_shares_outstanding"] == 4593703838
-        assert m["issuer_notice_outstanding_shares"] == row["issuer_notice_outstanding_shares"] == 5343703838
+        cases = {("SHB", "2026-Q2"): (4593703838, 5343703838), ("SHB", "2026-Q3"): (4593703838, 5343703838), ("TCB", "2025-Q3"): (7064851739, 7086240414)}
+        expected_reported, expected_issued = cases[(ticker, row["period"])]
+        assert reported == m["reported_ordinary_shares_outstanding"] == expected_reported
+        assert m["issuer_notice_outstanding_shares"] == row["issuer_notice_outstanding_shares"] == expected_issued
         assert m["pending_capital_recognition"] is True
         assert row.get("market_cap") is None and row.get("bvps") is None
         shares = reported
@@ -77,4 +78,4 @@ for ticker, (period_count, pb_count) in EXPECTED.items():
     for row in historical:
         assert row.get("roa") is not None and row.get("roe") is not None
         check(ticker, row)
-print("PASS valuation SOP regression: 91 historical periods, 88 applicable P/B including two SHB recognized-capital proxies, three prelisting blanks")
+print("PASS valuation SOP regression: 98 historical periods, 95 applicable P/B including three recognized-capital proxies, three prelisting blanks")
