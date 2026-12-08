@@ -190,6 +190,22 @@
           "client": 0,
           "client_components": 0,
           "opening_balance": 0
+        },
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-03-31",
+          "price_unadjusted_vnd": 14400,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHS~date%3A2025-03-31&size=10",
+          "ordinary_shares_outstanding": 813156748,
+          "parent_equity_million_vnd": 11637181.681673,
+          "nci_applicable": false,
+          "audit": "reports/source-audits/SHS-2025Q1-2026Q3-pb-checkpoint.json",
+          "shares_source": "https://static2.vietstock.vn/data/HNX/2025/BCTC/VN/QUY%201/SHS_Baocaotaichinh_Q1_2025.pdf#page=7",
+          "share_visual_verified": true,
+          "volume_crosscheck_status": "matched",
+          "volume_difference": 0,
+          "method": "Separate issuer without subsidiaries, original existing equity vintage; raw close matched independently; volume excluded from P/B."
         }
       },
       "cash_and_equivalents": 659996.992625,
@@ -460,7 +476,13 @@
       "core_financial_extraction_status": "source_original_visual_verified",
       "operating_cash_flow_calculation": "signed Q1 equals Q1 YTD",
       "financing_cash_flow_calculation": "signed Q1 equals Q1 YTD",
-      "net_cash_change_calculation": "signed Q1 equals Q1 YTD"
+      "net_cash_change_calculation": "signed Q1 equals Q1 YTD",
+      "pb": 1.01,
+      "price": 14400,
+      "bvps": 14311.117395625424,
+      "market_cap": 11709457.1712,
+      "shares_outstanding": 813156748,
+      "parent_equity": 11637181.681673
     },
     {
       "symbol": "SHS",
@@ -718,6 +740,22 @@
           "quarter_ytd": 0,
           "company_cash": 0,
           "financial_expense_alias": 0
+        },
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-06-30",
+          "price_unadjusted_vnd": 12900,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHS~date%3A2025-06-30&size=10",
+          "ordinary_shares_outstanding": 894462220,
+          "parent_equity_million_vnd": 11184786.228867,
+          "nci_applicable": false,
+          "audit": "reports/source-audits/SHS-2025Q1-2026Q3-pb-checkpoint.json",
+          "shares_source": "https://www.shs.com.vn/Sites/QuoteVN/SiteRoot/documents/VI_SHS_BCQuy_BaoCaoTaiChinh_Q2_2025_UB.pdf#page=8",
+          "share_visual_verified": true,
+          "volume_crosscheck_status": "unresolved_not_used_for_pb",
+          "volume_difference": 6127,
+          "method": "Separate issuer without subsidiaries, original existing equity vintage; raw close matched independently; volume excluded from P/B."
         }
       },
       "current_assets": 17236066.548875,
@@ -1244,7 +1282,13 @@
       ],
       "operating_cash_flow_calculation": "reviewed H1 minus signed Q1",
       "financing_cash_flow_calculation": "reviewed H1 minus signed Q1",
-      "net_cash_change_calculation": "reviewed H1 minus signed Q1"
+      "net_cash_change_calculation": "reviewed H1 minus signed Q1",
+      "pb": 1.03,
+      "price": 12900,
+      "bvps": 12504.481440107107,
+      "market_cap": 11538562.638,
+      "shares_outstanding": 894462220,
+      "parent_equity": 11184786.228867
     },
     {
       "symbol": "SHS",
@@ -1481,6 +1525,22 @@
           "quarter_ytd": 0,
           "company_cash": 0,
           "financial_expense_alias": 0
+        },
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-09-30",
+          "price_unadjusted_vnd": 25700,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHS~date%3A2025-09-30&size=10",
+          "ordinary_shares_outstanding": 894462220,
+          "parent_equity_million_vnd": 12037480.897563,
+          "nci_applicable": false,
+          "audit": "reports/source-audits/SHS-2025Q1-2026Q3-pb-checkpoint.json",
+          "shares_source": "https://s3-storage.shs.com.vn/shs-website/Sites/QuoteVN/SiteRoot/reportattach/EN_SHS_BCQuy_FinancialReport_Q3_2025_UB.pdf#page=8",
+          "share_visual_verified": true,
+          "volume_crosscheck_status": "unresolved_not_used_for_pb",
+          "volume_difference": 12895,
+          "method": "Separate issuer without subsidiaries, original existing equity vintage; raw close matched independently; volume excluded from P/B."
         }
       },
       "current_assets": 20194396.107785,
@@ -2009,7 +2069,13 @@
         "roa",
         "roe"
       ],
-      "net_cash_change_calculation": "signed 9M minus reviewed H1"
+      "net_cash_change_calculation": "signed 9M minus reviewed H1",
+      "pb": 1.91,
+      "price": 25700,
+      "bvps": 13457.785726895207,
+      "market_cap": 22987679.054,
+      "shares_outstanding": 894462220,
+      "parent_equity": 12037480.897563
     },
     {
       "symbol": "SHS",
@@ -2254,6 +2320,22 @@
           "orig_annual_np": 0,
           "orig_annual_revenue": 0,
           "eps": 0
+        },
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-12-31",
+          "price_unadjusted_vnd": 20600,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHS~date%3A2025-12-31&size=10",
+          "ordinary_shares_outstanding": 899462220,
+          "parent_equity_million_vnd": 12603859.000168,
+          "nci_applicable": false,
+          "audit": "reports/source-audits/SHS-2025Q1-2026Q3-pb-checkpoint.json",
+          "shares_source": "https://financialfilings.com/filings/shs/interim-quarterly-report/2026/66493483/",
+          "share_visual_verified": false,
+          "volume_crosscheck_status": "unresolved_not_used_for_pb",
+          "volume_difference": 24890,
+          "method": "Separate issuer without subsidiaries, original existing equity vintage; raw close matched independently; volume excluded from P/B."
         }
       },
       "cashflow_period_basis": "quarter",
@@ -2826,7 +2908,13 @@
       "operating_cash_flow_calculation": "audited FY minus original 9M",
       "investing_cash_flow_calculation": "audited FY minus original 9M",
       "financing_cash_flow_calculation": "audited FY minus original 9M",
-      "net_cash_change_calculation": "audited FY minus original 9M"
+      "net_cash_change_calculation": "audited FY minus original 9M",
+      "pb": 1.47,
+      "price": 20600,
+      "bvps": 14012.660809887046,
+      "market_cap": 18528921.732,
+      "shares_outstanding": 899462220,
+      "parent_equity": 12603859.000168
     },
     {
       "symbol": "SHS",
@@ -3052,6 +3140,22 @@
           "opening_assets": 0,
           "opening_equity": 0,
           "eps": 0
+        },
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-03-31",
+          "price_unadjusted_vnd": 16700,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHS~date%3A2026-03-31&size=10",
+          "ordinary_shares_outstanding": 899462220,
+          "parent_equity_million_vnd": 12735923.17662,
+          "nci_applicable": false,
+          "audit": "reports/source-audits/SHS-2025Q1-2026Q3-pb-checkpoint.json",
+          "shares_source": "https://static2.vietstock.vn/vietstock/2026/4/20/m88_20260420_vi_shs_bcquy_baocaotaichinh_q1_2026_ub1776692672575uvhcq2c1.pdf#page=33",
+          "share_visual_verified": false,
+          "volume_crosscheck_status": "unresolved_not_used_for_pb",
+          "volume_difference": 9447,
+          "method": "Separate issuer without subsidiaries, original existing equity vintage; raw close matched independently; volume excluded from P/B."
         }
       },
       "current_assets": 22268838.644076,
@@ -3562,7 +3666,13 @@
         "roa",
         "roe"
       ],
-      "net_cash_change_calculation": "Q1 equals Q1 YTD"
+      "net_cash_change_calculation": "Q1 equals Q1 YTD",
+      "pb": 1.18,
+      "price": 16700,
+      "bvps": 14159.486516976778,
+      "market_cap": 15021019.074,
+      "shares_outstanding": 899462220,
+      "parent_equity": 12735923.17662
     },
     {
       "symbol": "SHS",
@@ -3815,6 +3925,22 @@
           "next_cfi": 0,
           "next_cff": 0,
           "next_net": 0
+        },
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-06-30",
+          "price_unadjusted_vnd": 18500,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHS~date%3A2026-06-30&size=10",
+          "ordinary_shares_outstanding": 899462220,
+          "parent_equity_million_vnd": 12544246.46281,
+          "nci_applicable": false,
+          "audit": "reports/source-audits/SHS-2025Q1-2026Q3-pb-checkpoint.json",
+          "shares_source": "https://financialfilings.com/filings/shs/interim-quarterly-report/2026/64249350/",
+          "share_visual_verified": false,
+          "volume_crosscheck_status": "unresolved_not_used_for_pb",
+          "volume_difference": 4461,
+          "method": "Separate issuer without subsidiaries, original existing equity vintage; raw close matched independently; volume excluded from P/B."
         }
       },
       "cash_and_equivalents": 958360.05073,
@@ -4322,7 +4448,13 @@
       "operating_cash_flow_calculation": "reviewed H1 minus first-issued Q1",
       "investing_cash_flow_calculation": "reviewed H1 minus first-issued Q1",
       "financing_cash_flow_calculation": "reviewed H1 minus first-issued Q1",
-      "net_cash_change_calculation": "reviewed H1 minus first-issued Q1"
+      "net_cash_change_calculation": "reviewed H1 minus first-issued Q1",
+      "pb": 1.33,
+      "price": 18500,
+      "bvps": 13946.385055294484,
+      "market_cap": 16640051.07,
+      "shares_outstanding": 899462220,
+      "parent_equity": 12544246.46281
     },
     {
       "symbol": "SHS",
@@ -4387,7 +4519,23 @@
         "source_cashflow_zero_residual_vnd": "0",
         "quarter_cashflow_zero_residual_vnd": "0",
         "broker_client_cash_segregated": true,
-        "source_number_precision": "original VND integer; data normalized to million VND"
+        "source_number_precision": "original VND integer; data normalized to million VND",
+        "pb_basis": {
+          "scope": "separate",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 13000,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHS~date%3A2026-09-30&size=10",
+          "ordinary_shares_outstanding": 899462220,
+          "parent_equity_million_vnd": 12521428.87874,
+          "nci_applicable": false,
+          "audit": "reports/source-audits/SHS-2025Q1-2026Q3-pb-checkpoint.json",
+          "shares_source": "https://static2.vietstock.vn/vietstock/2026/10/20/m88_20261020_vi_shs_baocaotaichinh_q3_2026_ub1792498360761kc8lbg3g.pdf#page=8",
+          "share_visual_verified": false,
+          "volume_crosscheck_status": "unresolved_not_used_for_pb",
+          "volume_difference": 3031,
+          "method": "Separate issuer without subsidiaries, original existing equity vintage; raw close matched independently; volume excluded from P/B."
+        }
       },
       "cash_and_equivalents": 3392364.033103,
       "current_assets": 28883331.945178,
@@ -4473,7 +4621,13 @@
         "roa",
         "roe",
         "net_profit_attributable"
-      ]
+      ],
+      "pb": 0.93,
+      "price": 13000,
+      "bvps": 13921.01702586241,
+      "market_cap": 11693008.86,
+      "shares_outstanding": 899462220,
+      "parent_equity": 12521428.87874
     }
   ],
   "note": "Dữ liệu SHS 2025Q1–2026Q2 trước đây giữ nguyên; bổ sung 2026Q3 theo PDF gốc SHS ký và AASC H1 soát xét với 24 phép đối chiếu nguồn VND, tách tiền khách hàng; không lưu kỳ 2024.",
