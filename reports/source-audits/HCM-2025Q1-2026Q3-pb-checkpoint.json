@@ -1,0 +1,102 @@
+{
+  "ticker": "HCM",
+  "status": "targeted_price_recovery_and_ownership_vintage_review",
+  "base_commit": "6da21a7ad02bd0e3a0fa0a15a518a4b0000c9c9e",
+  "previous_SHS": {
+    "validate": 48055327399,
+    "production": 48055327286,
+    "status": "success",
+    "exceptions_retained": true
+  },
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "equity_existing_million_vnd": 10310679,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/HCM_Baocaotaichinh_Q1_2025.pdf",
+      "existing_status": "verified_manual_visual_reconciliation",
+      "pb": null
+    },
+    {
+      "period": "2025-Q2",
+      "equity_existing_million_vnd": 10183915,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/HCM_Baocaotaichinh_Q2_2025.pdf",
+      "existing_status": "verified_ocr_reconciled",
+      "pb": null
+    },
+    {
+      "period": "2025-Q3",
+      "equity_existing_million_vnd": 10624452,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/HCM_Baocaotaichinh_Q3_2025.pdf",
+      "existing_status": "verified_ocr_reconciled",
+      "pb": null
+    },
+    {
+      "period": "2025-Q4",
+      "equity_existing_million_vnd": 14543144,
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/HCM_Baocaotaichinh_Q4_2025.pdf",
+      "existing_status": "verified_ocr_reconciled",
+      "pb": null
+    },
+    {
+      "period": "2026-Q1",
+      "equity_existing_million_vnd": 14401978,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/HCM_Baocaotaichinh_Q1_2026.zip",
+      "existing_status": "verified_ocr_reconciled",
+      "pb": null
+    },
+    {
+      "period": "2026-Q2",
+      "equity_existing_million_vnd": 14639795,
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/HCM_Baocaotaichinh_Q2_2026.pdf",
+      "existing_status": "ocr_reconciled_pending_visual_review",
+      "pb": null
+    },
+    {
+      "period": "2026-Q3",
+      "equity_existing_million_vnd": 14505170.759009,
+      "source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/2026/11/HSC-BCTC_Q3.2026_VIE_V2.pdf",
+      "existing_status": "issuer_signed_visual_verified_partial_quarter_cash_pending",
+      "pb": null
+    }
+  ],
+  "cash_q3": {
+    "source_audit": "reports/source-audits/HCM-2026Q3-visual-exact-vnd-cash-vintage.json",
+    "status": "quarter_cash_quarantined",
+    "opening_reclassified_vnd": 2051828797630,
+    "diagnostic_net_subtraction_vnd": 1983249138607,
+    "actual_cash_delta_vnd": -68579659023,
+    "reason": "H1 cash definition differs from Q3; June comparable term deposits unknown. Never subtract mismatched vintages for publication.",
+    "next": "Find official June term deposit breakdown and revised-basis six-month B03 or equivalent documentary bridge. No automatic repeat of verified 9M."
+  },
+  "ownership": {
+    "q3_2026": {
+      "financial_statement_outstanding": 1079956671,
+      "financial_statement_issued": 1080797089,
+      "treasury": 840418,
+      "financial_statement_source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/2026/11/HSC-BCTC_Q3.2026_VIE_V2.pdf#page=44",
+      "financial_statement_text_verified": true,
+      "visual_verified": false,
+      "voting_rights_notice_outstanding": 1371945838,
+      "notice_date": "2026-09-24",
+      "notice_source": "https://cafef.vn/du-lieu/hcm-2984474/hcm-thong-bao-thay-doi-so-luong-co-phieu-co-quyen-bieu-quyet-dang-luu-hanh.chn",
+      "difference": 291989167,
+      "subscription_receipts_in_payables_vnd": 2919545453973,
+      "status": "capital_recognition_timing_conflict_pb_withheld",
+      "next": "Verify first recognition date of capital/registration and reconcile equity basis against share count. Do not mix 1.372bn post-offer shares with unrevised B01 without documented basis."
+    },
+    "q2_2026": {
+      "outstanding": 1079956671,
+      "treasury": 840418,
+      "source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/BCTC_HSC_Q2_2026_VIE_compressed_a78d5c6219/BCTC_HSC_Q2_2026_VIE_compressed_a78d5c6219.pdf#page=4",
+      "text_verified": true,
+      "visual_verified": false
+    },
+    "q4_2025": {
+      "outstanding": 1079956671,
+      "source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/HSC_AR_2025_VN_e96644447f/HSC_AR_2025_VN_e96644447f.pdf#page=10",
+      "text_verified": true,
+      "visual_verified": false
+    }
+  },
+  "next": "Confirm price run; preserve all matched prices. Verify other ownership dates and exact B01 equity (historical values currently rounded); resolve Q3 timing/cash exceptions before publication."
+}
