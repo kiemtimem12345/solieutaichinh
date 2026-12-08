@@ -1616,7 +1616,7 @@
         "b01_b02_b03_visual_audit": "reports/source-audits/BSR-2025Q4-original-B01-B02-B03-visual.json",
         "source_scope_verified": true,
         "scope_validation_required": false,
-        "quarter_cashflow_basis": "First-issued signed FY less signed original 9M; FX separate; CFI components withheld pending audited FY",
+        "quarter_cashflow_basis": "First-issued FY minus signed 9M; FX separate. Three original CFI components corroborated by audited FY text; two changed groups withheld; no mixing.",
         "pb_basis": {
           "scope": "consolidated",
           "basis_type": "parent_equity_ordinary_outstanding",
@@ -1631,6 +1631,42 @@
           "share_visual_verified": true,
           "audit": "reports/source-audits/BSR-2025Q4-original-B01-B02-B03-visual.json",
           "volume_crosscheck_status": "matched"
+        },
+        "cfi_component_corroboration": {
+          "ledger": "reports/source-audits/BSR-2026Q1-B01-B02-and-FY2025-audited-comparator.json",
+          "source_text_verified": true,
+          "source_visual_verified": false,
+          "matched_vnd": {
+            "asset_disposal_proceeds": 520790000,
+            "investment_disbursements": -60739729695509,
+            "investment_recoveries": 38626100000000
+          },
+          "changed_vnd": {
+            "capital_expenditure": {
+              "original": -854772573251,
+              "audited": -856513103015,
+              "delta": -1740529764
+            },
+            "dividends_received": {
+              "original": 1317720196084,
+              "audited": 1307376403885,
+              "delta": -10343792199
+            }
+          },
+          "released_fields": [
+            "asset_disposal_proceeds",
+            "asset_disposal_proceeds_ytd",
+            "investment_disbursements",
+            "investment_disbursements_ytd",
+            "investment_recoveries",
+            "investment_recoveries_ytd"
+          ],
+          "withheld_fields": [
+            "capital_expenditure",
+            "capital_expenditure_ytd",
+            "dividends_received",
+            "dividends_received_ytd"
+          ]
         }
       },
       "cash_and_equivalents": 7625815.658398,
@@ -1732,7 +1768,13 @@
         "income_tax_ytd",
         "net_profit_ytd",
         "net_profit_attributable_ytd",
-        "net_profit_noncontrolling_ytd"
+        "net_profit_noncontrolling_ytd",
+        "asset_disposal_proceeds",
+        "asset_disposal_proceeds_ytd",
+        "investment_disbursements",
+        "investment_disbursements_ytd",
+        "investment_recoveries",
+        "investment_recoveries_ytd"
       ],
       "financial_line_items_status": "auto_extracted_pending_visual_review",
       "financial_line_items_source": "reports/raw/BSR/vietstock-bsr-2024-2026-20261019/ae853ca90d8df884.pdf",
@@ -1753,43 +1795,19 @@
       "financial_line_items_rejected_values": {
         "capital_expenditure": {
           "value": -139710.447501,
-          "reason": "Printed investment components exceed CFI total by 126m VND. No inferred plug; retain printed CFI and total cash reconciliation, withhold affected component group pending audited FY."
+          "reason": "Original printed CFI retains 126m residual. Independently corroborated unchanged source components released only; changed capex and interest/dividend receipts withheld. No artificial plug or mixing FY vintage totals."
         },
         "capital_expenditure_ytd": {
           "value": -854772.573251,
-          "reason": "Printed investment components exceed CFI total by 126m VND. No inferred plug; retain printed CFI and total cash reconciliation, withhold affected component group pending audited FY."
-        },
-        "asset_disposal_proceeds": {
-          "value": 140,
-          "reason": "Printed investment components exceed CFI total by 126m VND. No inferred plug; retain printed CFI and total cash reconciliation, withhold affected component group pending audited FY."
-        },
-        "investment_disbursements": {
-          "value": -20827940.946703,
-          "reason": "Printed investment components exceed CFI total by 126m VND. No inferred plug; retain printed CFI and total cash reconciliation, withhold affected component group pending audited FY."
-        },
-        "investment_recoveries": {
-          "value": 15804000,
-          "reason": "Printed investment components exceed CFI total by 126m VND. No inferred plug; retain printed CFI and total cash reconciliation, withhold affected component group pending audited FY."
+          "reason": "Original printed CFI retains 126m residual. Independently corroborated unchanged source components released only; changed capex and interest/dividend receipts withheld. No artificial plug or mixing FY vintage totals."
         },
         "dividends_received": {
           "value": 388192.637495,
-          "reason": "Printed investment components exceed CFI total by 126m VND. No inferred plug; retain printed CFI and total cash reconciliation, withhold affected component group pending audited FY."
-        },
-        "asset_disposal_proceeds_ytd": {
-          "value": 520.79,
-          "reason": "Printed investment components exceed CFI total by 126m VND. No inferred plug; retain printed CFI and total cash reconciliation, withhold affected component group pending audited FY."
-        },
-        "investment_disbursements_ytd": {
-          "value": -60739729.695509,
-          "reason": "Printed investment components exceed CFI total by 126m VND. No inferred plug; retain printed CFI and total cash reconciliation, withhold affected component group pending audited FY."
-        },
-        "investment_recoveries_ytd": {
-          "value": 38626100,
-          "reason": "Printed investment components exceed CFI total by 126m VND. No inferred plug; retain printed CFI and total cash reconciliation, withhold affected component group pending audited FY."
+          "reason": "Original printed CFI retains 126m residual. Independently corroborated unchanged source components released only; changed capex and interest/dividend receipts withheld. No artificial plug or mixing FY vintage totals."
         },
         "dividends_received_ytd": {
           "value": 1317720.196084,
-          "reason": "Printed investment components exceed CFI total by 126m VND. No inferred plug; retain printed CFI and total cash reconciliation, withhold affected component group pending audited FY."
+          "reason": "Original printed CFI retains 126m residual. Independently corroborated unchanged source components released only; changed capex and interest/dividend receipts withheld. No artificial plug or mixing FY vintage totals."
         }
       },
       "income_tax": 408641.377345,
@@ -1800,12 +1818,6 @@
         "income_tax_tax_reconciliation_check",
         "capital_expenditure",
         "capital_expenditure_ytd",
-        "asset_disposal_proceeds",
-        "asset_disposal_proceeds_ytd",
-        "investment_disbursements",
-        "investment_disbursements_ytd",
-        "investment_recoveries",
-        "investment_recoveries_ytd",
         "dividends_received",
         "dividends_received_ytd"
       ],
@@ -1843,9 +1855,9 @@
       "net_cash_change": -3418517.804699,
       "foreign_exchange_effect": 34669.511702,
       "capital_expenditure": null,
-      "asset_disposal_proceeds": null,
-      "investment_disbursements": null,
-      "investment_recoveries": null,
+      "asset_disposal_proceeds": 140,
+      "investment_disbursements": -20827940.946703,
+      "investment_recoveries": 15804000,
       "dividends_received": null,
       "new_borrowings": 32073452.420703,
       "borrowing_repayments": -35706156.523213,
@@ -1857,9 +1869,9 @@
       "foreign_exchange_effect_ytd": 389483.00474,
       "cash_ending_ytd": 7625815.658398,
       "capital_expenditure_ytd": null,
-      "asset_disposal_proceeds_ytd": null,
-      "investment_disbursements_ytd": null,
-      "investment_recoveries_ytd": null,
+      "asset_disposal_proceeds_ytd": 520.79,
+      "investment_disbursements_ytd": -60739729.695509,
+      "investment_recoveries_ytd": 38626100,
       "dividends_received_ytd": null,
       "new_borrowings_ytd": 127884103.960387,
       "borrowing_repayments_ytd": -133236468.791732,
@@ -1967,7 +1979,13 @@
         "income_tax_ytd",
         "net_profit_ytd",
         "net_profit_attributable_ytd",
-        "net_profit_noncontrolling_ytd"
+        "net_profit_noncontrolling_ytd",
+        "asset_disposal_proceeds",
+        "asset_disposal_proceeds_ytd",
+        "investment_disbursements",
+        "investment_disbursements_ytd",
+        "investment_recoveries",
+        "investment_recoveries_ytd"
       ],
       "cash_ending_calculation": "First-issued signed FY less signed original 9M; FX separate; CFI components withheld pending audited FY"
     },
