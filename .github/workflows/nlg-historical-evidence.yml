@@ -1,11 +1,7 @@
 name: NLG historical evidence recovery
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'scripts/recover_nlg_historical_pb.py'
-      - 'scripts/recover_nlg_historical_sources.py'
-      - '.github/workflows/nlg-historical-evidence.yml'
+  # Initial recovery 48191021625; manual dispatch only. Do not rerun cached prices.
 permissions:
   contents: read
 jobs:
