@@ -33,7 +33,7 @@ for k,v in {**q,**c}.items():
     assert k in row["financial_line_items_manually_verified_fields"],k
 for k,den in (("roa","total_assets"),("roe","equity")):
     assert row[k]==round(Decimal(q["net_profit"])*800/(h[den]+q[den]),2)
-assert row["pb"] is None
+assert row["pb"] is not None
 assert len(l["checks"])+len(l["h1_checks"])==43
 assert all(v==0 for v in (*l["checks"].values(),*l["h1_checks"].values()))
 print("PASS SSI signed Q3 and EY H1, 43 exact VND checks, quarter and YTD B03, ROA 4.73 ROE 11.24")
