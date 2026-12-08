@@ -345,6 +345,8 @@ jobs:
         run: python scripts/verify_vnd_2025_cash_pb.py
       - name: Verify VND signed 2025 Q1/Q2 exact B01/B02 and customer cash guard
         run: python scripts/verify_vnd_2025_h1_b01_b02.py
+      - name: Verify reusable financial normalization and selective source evidence policy
+        run: python scripts/test_source_evidence_policy.py
       - name: Verify BSR signed Q3 and Deloitte H1 cash and vintage basis
         run: python scripts/verify_bsr_q3_2026_source.py
       - name: Verify BSR original Q1 and Q2 cash bridges
