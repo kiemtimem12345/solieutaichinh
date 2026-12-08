@@ -75,3 +75,32 @@ print("PASS BSR Q3 2026 P/B 1.88; seven independent matched price dates")
 assert len(l["checks"])+len(l["h1_checks"])==62
 assert all(v==0 for v in (*l["checks"].values(),*l["h1_checks"].values()))
 print("PASS BSR signed Q3 and Deloitte H1: 62 zero VND checks; four disclosed cross-vintage differences; exact cash and FX bridge, ROA 31.79 ROE 45.39, no invented gross borrowing")
+
+# Q1 2025 first-issued consolidated B01/B03; keep distinct B02 vintage.
+o=load("reports/source-audits/BSR-2025Q1-original-B01-B03-visual.json")
+r=rows[0]; b=o["exact_b01"]; k=o["exact_b03"]
+assert o["scope"]=="consolidated" and o["artifact_id"]==16223905694
+assert len(o["checks"])==13 and all(v==0 for v in o["checks"].values())
+assert b["total_assets"]==b["total_liabilities"]+b["equity"]==b["current_assets"]+b["non_current_assets"]
+assert b["current_assets"]==sum(b[x] for x in ("cash_and_equivalents","short_term_investments","short_term_receivables","inventory","other_current_assets"))
+assert b["non_current_assets"]==sum(b[x] for x in ("long_term_receivables","fixed_assets","long_term_construction_in_progress","long_term_investments","other_non_current_assets"))
+assert b["equity"]==sum(b[x] for x in ("share_capital","development_fund","other_equity_funds","retained_earnings","noncontrolling_equity"))
+assert k["operating_cash_flow"]+k["investing_cash_flow"]+k["financing_cash_flow"]==k["net_cash_change"]
+assert k["cash_beginning"]+k["net_cash_change"]+k["foreign_exchange_effect"]==k["cash_ending"]==b["cash_and_equivalents"]
+assert sum(k[x] for x in ("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","dividends_received"))==k["investing_cash_flow"]
+assert k["new_borrowings"]+k["borrowing_repayments"]+k["dividends_paid"]==k["financing_cash_flow"]
+for key,value in {**b,**k}.items(): assert Decimal(r[key])*1000000==value,key
+for key,value in k.items():
+    assert Decimal(r["cash_beginning_reported_ytd" if key=="cash_beginning" else key+"_ytd"])*1000000==value,key
+assert r["cashflow_period_basis"]=="quarter"
+assert o["original_profit_basis"]["pretax_profit"]-r["reconciliation"]["raw_values_vnd"]["pretax_profit"]==224873694
+assert o["original_profit_basis"]["net_profit"]-r["reconciliation"]["raw_values_vnd"]["net_profit"]==224873694
+z=a["periods"][0]; p=a["price_evidence"]["rows"][0]
+assert r["shares_outstanding"]==o["ownership"]["shares_outstanding"]==3100499616
+assert b["share_capital"]==r["shares_outstanding"]*10000
+assert r["parent_equity"]*1000000==b["equity"]-b["noncontrolling_equity"]==z["parent_equity_exact_vnd"]
+assert r["price"]==p["price_vnd"]==18950
+assert r["market_cap"]*1000000==r["price"]*r["shares_outstanding"]
+assert r["pb"]==round(Decimal(r["price"]*r["shares_outstanding"])/z["parent_equity_exact_vnd"],2)==Decimal("1.05")
+assert r["source_validation"]["pb_basis"]["share_text_verified"]
+print("PASS BSR 2025 Q1 original B01/B03, FX bridge and P/B; separate comparative profit vintage")
