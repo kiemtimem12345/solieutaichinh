@@ -1,0 +1,103 @@
+{
+  "ticker": "BSR",
+  "period": "2025-Q1",
+  "unit": "VND",
+  "scope": "consolidated",
+  "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/BSR_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+  "pdf_sha256": "2cb4c5df0342350115a0ce5d8071d733655bb2aa849705bb62097283893251a1",
+  "artifact_id": 16223905694,
+  "visual_pages_1_based": [
+    4,
+    5,
+    7,
+    8
+  ],
+  "signed_date": "2025-04-28",
+  "exact_b01": {
+    "total_assets": 76971872692172,
+    "total_liabilities": 21034413600788,
+    "equity": 55937459091384,
+    "current_assets": 60656836535345,
+    "non_current_assets": 16315036156827,
+    "cash_and_equivalents": 25744527233187,
+    "short_term_investments": 11522266010000,
+    "short_term_receivables": 10768859596719,
+    "inventory": 12479271419014,
+    "other_current_assets": 141912276425,
+    "long_term_receivables": 548157960657,
+    "fixed_assets": 12686319134226,
+    "long_term_construction_in_progress": 1507238559411,
+    "long_term_investments": 9536543303,
+    "other_non_current_assets": 1563783959230,
+    "current_liabilities": 20170814613553,
+    "long_term_liabilities": 863598987235,
+    "share_capital": 31004996160000,
+    "development_fund": 12674501930816,
+    "other_equity_funds": 106709914,
+    "retained_earnings": 12224831375243,
+    "noncontrolling_equity": 33022915411,
+    "short_term_borrowings": 10886310763411,
+    "trade_receivables": 10133507154565,
+    "trade_payables": 8098132296536
+  },
+  "exact_b03": {
+    "operating_cash_flow": -1160327163670,
+    "investing_cash_flow": 2756463204399,
+    "financing_cash_flow": -4970224993963,
+    "net_cash_change": -3374088953234,
+    "cash_beginning": 28994990599830,
+    "foreign_exchange_effect": 123625586591,
+    "cash_ending": 25744527233187,
+    "capital_expenditure": -141411871240,
+    "asset_disposal_proceeds": 0,
+    "investment_disbursements": -8852000000000,
+    "investment_recoveries": 11352000000000,
+    "dividends_received": 397875075639,
+    "new_borrowings": 25227045802202,
+    "borrowing_repayments": -30197260678665,
+    "dividends_paid": -10117500
+  },
+  "checks": {
+    "balance": 0,
+    "assets": 0,
+    "current": 0,
+    "noncurrent": 0,
+    "liabilities": 0,
+    "equity": 0,
+    "sections": 0,
+    "cash": 0,
+    "cfi": 0,
+    "cff": 0,
+    "b01_cash": 0,
+    "cfo_pre": 0,
+    "cfo": 0
+  },
+  "ownership": {
+    "shares_outstanding": 3100499616,
+    "share_capital_vnd": 31004996160000,
+    "source_page_1_based": 26,
+    "verification": "PDF text note gives 3,100,499,616 for both issued and outstanding ordinary shares, capital confirmed visually on page 5; note image not rendered due malformed Vietnamese font encoding."
+  },
+  "original_profit_basis": {
+    "pretax_profit": 471518871424,
+    "net_profit": 399450059245,
+    "net_profit_attributable": 398719235293,
+    "source_page": 6,
+    "visual_verified": false,
+    "source_text_verified": true,
+    "canonical_comparative_profit_vnd": {
+      "total_assets": 76971872692172,
+      "total_liabilities": 21034413600788,
+      "equity": 55937459091384,
+      "pretax_profit": 471293997730,
+      "net_profit": 399225185551,
+      "net_profit_attributable": 398494361599
+    },
+    "policy": "Preserve current adjusted B02 values until original and later comparative detailed reconciliation; no mix of B02 vintage fields. Cash B03 uses original PBT for its CFO bridge."
+  },
+  "prior": {
+    "total_assets": 76971873,
+    "total_liabilities": 21034414,
+    "equity": 55937459
+  }
+}
