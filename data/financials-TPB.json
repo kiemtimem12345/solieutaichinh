@@ -113,7 +113,23 @@
         ],
         "historical_ocr_beginning_equity_37596411_not_used": true,
         "previous_source_status": "auto_extracted_pending_visual_review",
-        "no_other_TPB_periods_modified": true
+        "no_other_TPB_periods_modified": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-03-31",
+          "price_unadjusted_vnd": 14300,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATPB~date%3A2025-03-31&size=10",
+          "shares_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2448786/20260331%20-%20TPB%20-%20BCTC%20hop%20nhat%202025%20da%20kiem%20toan%20kem%20giai%20trinh%20chenh%20lech%20LNST_signed.pdf#page=66",
+          "ordinary_shares_outstanding": 2641956196,
+          "parent_equity_million_vnd": 39491498,
+          "nci_million_vnd": 98,
+          "group_equity_million_vnd": 39491596,
+          "audit": "reports/source-audits/TPB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "share_visual_verified": false,
+          "method": "Existing signed consolidated equity/NCI pair; audited share endpoints 2024/2025, voting record, VSDC dividend register, 2026 issuer share notes and ex-date bridge. Parent-only note used solely for issuer share count; screenshot unavailable."
+        }
       },
       "published_at": "2025-04-29",
       "source_archive_file": "reports/raw/TPB/auto-tpb-20261021/f95e7cacd969ceb0.pdf",
@@ -442,7 +458,15 @@
       "signed_source_b04a_net_cash_change": -41578162,
       "signed_source_b04a_year_open_cash": 86148639,
       "signed_source_b04a_fx_cash_effect": 210436,
-      "signed_source_b04a_ending_cash": 44780913
+      "signed_source_b04a_ending_cash": 44780913,
+      "price": 14300,
+      "shares_outstanding": 2641956196,
+      "bvps": 14947.824668626716,
+      "pb": 0.96,
+      "market_cap": 37779973.6028,
+      "parent_equity": 39491498,
+      "non_controlling_interest_equity": 98,
+      "bank_non_controlling_equity": 98
     },
     {
       "symbol": "TPB",
@@ -566,7 +590,23 @@
           "operating_cash_flow_ytd"
         ],
         "no_other_TPB_period_edited": true,
-        "no_2024_dashboard_periods": true
+        "no_2024_dashboard_periods": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-06-30",
+          "price_unadjusted_vnd": 13450,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATPB~date%3A2025-06-30&size=10",
+          "shares_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2448786/20260331%20-%20TPB%20-%20BCTC%20hop%20nhat%202025%20da%20kiem%20toan%20kem%20giai%20trinh%20chenh%20lech%20LNST_signed.pdf#page=66",
+          "ordinary_shares_outstanding": 2641956196,
+          "parent_equity_million_vnd": 38229810,
+          "nci_million_vnd": 98,
+          "group_equity_million_vnd": 38229908,
+          "audit": "reports/source-audits/TPB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "share_visual_verified": false,
+          "method": "Existing signed consolidated equity/NCI pair; audited share endpoints 2024/2025, voting record, VSDC dividend register, 2026 issuer share notes and ex-date bridge. Parent-only note used solely for issuer share count; screenshot unavailable."
+        }
       },
       "published_at": "2025-07-30",
       "source_archive_file": "reports/raw/TPB/auto-tpb-20261021/b30bb9d09e613f27.pdf",
@@ -927,7 +967,15 @@
       "signed_source_b04a_q2_disposal_proceeds": 2,
       "signed_source_b04a_q2_financing_new_debt": 4737200,
       "signed_source_b04a_q2_financing_debt_repayment": -1080800,
-      "signed_source_b04a_q2_financing_dividends_paid": -2641956
+      "signed_source_b04a_q2_financing_dividends_paid": -2641956,
+      "price": 13450,
+      "shares_outstanding": 2641956196,
+      "bvps": 14470.266410124841,
+      "pb": 0.93,
+      "market_cap": 35534310.8362,
+      "parent_equity": 38229810,
+      "non_controlling_interest_equity": 98,
+      "bank_non_controlling_equity": 98
     },
     {
       "symbol": "TPB",
@@ -1025,7 +1073,23 @@
         ],
         "previous_manual_required_status": "manual_review_required_pending_extraction",
         "no_other_TPB_periods_changed": true,
-        "no_2024_dashboard_periods": true
+        "no_2024_dashboard_periods": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-09-30",
+          "price_unadjusted_vnd": 18850,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATPB~date%3A2025-09-30&size=10",
+          "shares_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2448786/20260331%20-%20TPB%20-%20BCTC%20hop%20nhat%202025%20da%20kiem%20toan%20kem%20giai%20trinh%20chenh%20lech%20LNST_signed.pdf#page=66",
+          "ordinary_shares_outstanding": 2641956196,
+          "parent_equity_million_vnd": 39993142,
+          "nci_million_vnd": 98,
+          "group_equity_million_vnd": 39993240,
+          "audit": "reports/source-audits/TPB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "share_visual_verified": false,
+          "method": "Existing signed consolidated equity/NCI pair; audited share endpoints 2024/2025, voting record, VSDC dividend register, 2026 issuer share notes and ex-date bridge. Parent-only note used solely for issuer share count; screenshot unavailable."
+        }
       },
       "published_at": "2025-10-29",
       "source_archive_file": "reports/raw/TPB/auto-tpb-20261021/3849167a56b8ea2a.pdf",
@@ -1375,7 +1439,15 @@
       "signed_source_b04a_Q3_dividends_investing": 372,
       "signed_source_b04a_Q3_financing_new_debt": 2936800,
       "signed_source_b04a_Q3_financing_debt_repayment": -1589600,
-      "signed_source_b04a_Q3_financing_dividends_paid": 0
+      "signed_source_b04a_Q3_financing_dividends_paid": 0,
+      "price": 18850,
+      "shares_outstanding": 2641956196,
+      "bvps": 15137.700640362926,
+      "pb": 1.25,
+      "market_cap": 49800874.2946,
+      "parent_equity": 39993142,
+      "non_controlling_interest_equity": 98,
+      "bank_non_controlling_equity": 98
     },
     {
       "symbol": "TPB",
@@ -1487,7 +1559,23 @@
           "net_cash_change_ytd": 29598685
         },
         "Q1_Q2_Q3_2025_TPB_completed_periods_unchanged": true,
-        "no_2024_dashboard_period": true
+        "no_2024_dashboard_period": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2025-12-31",
+          "price_unadjusted_vnd": 17100,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATPB~date%3A2025-12-31&size=10",
+          "shares_source": "https://tpb.vn/wps/wcm/connect/8fbfc371-316a-4c50-a3a4-48b69d9b5533/20260130%2B-%2BTPB%2B-%2BBCTC%2Bhop%2Bnhat%2BQ4.2025%2Bkem%2Bgiai%2Btrinh%2Bchenh%2Blech%2BLNST.pdf?CACHEID=ROOTWORKSPACE-8fbfc371-316a-4c50-a3a4-48b69d9b5533-pMesXRD&CONVERT_TO=url&MOD=AJPERES#page=48",
+          "ordinary_shares_outstanding": 2774046873,
+          "parent_equity_million_vnd": 42283707,
+          "nci_million_vnd": 3735052,
+          "group_equity_million_vnd": 46018759,
+          "audit": "reports/source-audits/TPB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "share_visual_verified": false,
+          "method": "Existing signed consolidated equity/NCI pair; audited share endpoints 2024/2025, voting record, VSDC dividend register, 2026 issuer share notes and ex-date bridge. Parent-only note used solely for issuer share count; screenshot unavailable."
+        }
       },
       "published_at": "2026-01-30",
       "source_archive_file": "reports/raw/TPB/auto-tpb-20261021/7035db49b3b4ca6b.pdf",
@@ -1952,7 +2040,15 @@
       "signed_source_b04a_Q4_investment_dividends": -251,
       "signed_source_b04a_Q4_financing_new_debt": 5567000,
       "signed_source_b04a_Q4_financing_repayment": -6525800,
-      "signed_source_b04a_Q4_financing_dividends_paid": 0
+      "signed_source_b04a_Q4_financing_dividends_paid": 0,
+      "price": 17100,
+      "shares_outstanding": 2774046873,
+      "bvps": 15242.607257847874,
+      "pb": 1.12,
+      "market_cap": 47436201.5283,
+      "parent_equity": 42283707,
+      "non_controlling_interest_equity": 3735052,
+      "bank_non_controlling_equity": 3735052
     },
     {
       "symbol": "TPB",
@@ -2099,7 +2195,23 @@
           "net_cash_change_ytd",
           "operating_cash_flow",
           "operating_cash_flow_ytd"
-        ]
+        ],
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-03-31",
+          "price_unadjusted_vnd": 16300,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATPB~date%3A2026-03-31&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TPB_Baocaotaichinh_Q3_2026_Congtyme.pdf?ver=ba378873#page=43",
+          "ordinary_shares_outstanding": 2774046873,
+          "parent_equity_million_vnd": 44355462,
+          "nci_million_vnd": 3678856,
+          "group_equity_million_vnd": 48034318,
+          "audit": "reports/source-audits/TPB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "share_visual_verified": false,
+          "method": "Existing signed consolidated equity/NCI pair; audited share endpoints 2024/2025, voting record, VSDC dividend register, 2026 issuer share notes and ex-date bridge. Parent-only note used solely for issuer share count; screenshot unavailable."
+        }
       },
       "published_at": "2026-05-04",
       "source_archive_file": "reports/raw/TPB/auto-tpb-20261021/d8f4e25a6a4b8054.pdf",
@@ -2449,7 +2561,15 @@
       "signed_source_b04a_net_cash_change": -7567017,
       "signed_source_b04a_opening_cash": 115747324,
       "signed_source_b04a_FX_effect": 373117,
-      "signed_source_b04a_closing_cash": 108553424
+      "signed_source_b04a_closing_cash": 108553424,
+      "price": 16300,
+      "shares_outstanding": 2774046873,
+      "bvps": 15989.442151001462,
+      "pb": 1.02,
+      "market_cap": 45216964.0299,
+      "parent_equity": 44355462,
+      "non_controlling_interest_equity": 3678856,
+      "bank_non_controlling_equity": 3678856
     },
     {
       "symbol": "TPB",
@@ -2547,7 +2667,23 @@
           "net_cash_change_ytd": -18723989
         },
         "prior_TPB_2025Q1_to_2026Q1_source_verified_unchanged": true,
-        "no_2024_dashboard_data": true
+        "no_2024_dashboard_data": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-06-30",
+          "price_unadjusted_vnd": 16600,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATPB~date%3A2026-06-30&size=10",
+          "shares_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2490130/20260818%20-%20TPB%20-%20Bao%20cao%20tai%20chinh%20rieng%20le%20soat%20xet%20ban%20nien%202026%20kem%20giai%20trinh%20chenh%20lech%20LNST_signed.pdf#page=56",
+          "ordinary_shares_outstanding": 2774046873,
+          "parent_equity_million_vnd": 45814403,
+          "nci_million_vnd": 3751422,
+          "group_equity_million_vnd": 49565825,
+          "audit": "reports/source-audits/TPB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "share_visual_verified": false,
+          "method": "Existing signed consolidated equity/NCI pair; audited share endpoints 2024/2025, voting record, VSDC dividend register, 2026 issuer share notes and ex-date bridge. Parent-only note used solely for issuer share count; screenshot unavailable."
+        }
       },
       "published_at": "2026-07-31",
       "source_archive_file": "reports/raw/TPB/auto-tpb-20261021/36160cdcecbd2382.pdf",
@@ -2961,7 +3097,15 @@
       "signed_source_b04a_Q2_opening_cash": 108553424,
       "signed_source_b04a_Q2_closing_cash": 97023335,
       "signed_source_b04a_Q2_FX_effect_implied": -373117,
-      "signed_source_b04a_Q2_capex": -33014
+      "signed_source_b04a_Q2_capex": -33014,
+      "price": 16600,
+      "shares_outstanding": 2774046873,
+      "bvps": 16515.36729458861,
+      "pb": 1.01,
+      "market_cap": 46049178.0918,
+      "parent_equity": 45814403,
+      "non_controlling_interest_equity": 3751422,
+      "bank_non_controlling_equity": 3751422
     },
     {
       "symbol": "TPB",
@@ -3056,7 +3200,23 @@
         "bank_before_WC_8875048_not_CFO": true,
         "previous_six_TPB_periods_unchanged": true,
         "no_2024_dashboard_periods": true,
-        "source_discrepancies_preserved_without_plugs": true
+        "source_discrepancies_preserved_without_plugs": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "issuer_reported_ordinary_outstanding",
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 14450,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATPB~date%3A2026-09-30&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TPB_Baocaotaichinh_Q3_2026_Congtyme.pdf?ver=ba378873#page=43",
+          "ordinary_shares_outstanding": 2774046873,
+          "parent_equity_million_vnd": 48312467,
+          "nci_million_vnd": 3820587,
+          "group_equity_million_vnd": 52133054,
+          "audit": "reports/source-audits/TPB-2025Q1-2026Q3-pb-parent-equity.json",
+          "volume_crosscheck_status": "matched",
+          "share_visual_verified": false,
+          "method": "Existing signed consolidated equity/NCI pair; audited share endpoints 2024/2025, voting record, VSDC dividend register, 2026 issuer share notes and ex-date bridge. Parent-only note used solely for issuer share count; screenshot unavailable."
+        }
       },
       "core_financial_extraction_status": "issuer_original_visual_verified_2026Q3",
       "financial_line_items_rejected_values": {},
@@ -3366,7 +3526,15 @@
       "signed_source_b04a_Q3_investment_outflows": 0,
       "signed_source_b04a_Q3_investing_dividends": 1048,
       "signed_source_b04a_Q3_financing_new_debt": 1650000,
-      "signed_source_b04a_Q3_financing_repayment": -2667000
+      "signed_source_b04a_Q3_financing_repayment": -2667000,
+      "price": 14450,
+      "shares_outstanding": 2774046873,
+      "bvps": 17415.879836144355,
+      "pb": 0.83,
+      "market_cap": 40084977.31485,
+      "parent_equity": 48312467,
+      "non_controlling_interest_equity": 3820587,
+      "bank_non_controlling_equity": 3820587
     }
   ],
   "sync_status": "records_found",

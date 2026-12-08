@@ -1,7 +1,7 @@
 {
   "ticker": "TPB",
   "scope": "consolidated",
-  "status": "seven_equity_nci_and_raw_prices_verified_ownership_direct_notes_pending",
+  "status": "seven_pb_calculated_official_text_and_dividend_bridge_verified_visual_notes_pending",
   "base_commit": "c33fe29855f890ee0dc32c297d0b3998c8f9f42f",
   "previous_tcb": {
     "pr": 288,
@@ -48,6 +48,43 @@
       "source": "https://www.bsc.com.vn/lich-su-kien/TPB_20261005_STOCK_DIV/",
       "registration_source": "https://vsdc.vn/vi/ad1/201731",
       "after_scope": true
+    },
+    "audited_fy2025": {
+      "source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2448786/20260331%20-%20TPB%20-%20BCTC%20hop%20nhat%202025%20da%20kiem%20toan%20kem%20giai%20trinh%20chenh%20lech%20LNST_signed.pdf#page=66",
+      "note": 26,
+      "issued": 2774046873,
+      "outstanding": 2774046873,
+      "prior_issued": 2641956196,
+      "prior_outstanding": 2641956196,
+      "scope": "consolidated",
+      "text_verified": true,
+      "visual_verified": false,
+      "screenshot_error": true
+    },
+    "annual2024": {
+      "source": "https://tpb.vn/wps/wcm/connect/3b271427-af6d-4927-85f5-b1f138cf2692/BCTN%202024%20VIEW%2017-4-2025%20WEB.pdf?MOD=AJPERES#page=17",
+      "outstanding": 2641956196,
+      "treasury": 0,
+      "scope": "issuer governance report",
+      "text_verified": true,
+      "visual_verified": false
+    },
+    "q4_original": {
+      "source": "https://tpb.vn/wps/wcm/connect/8fbfc371-316a-4c50-a3a4-48b69d9b5533/20260130%2B-%2BTPB%2B-%2BBCTC%2Bhop%2Bnhat%2BQ4.2025%2Bkem%2Bgiai%2Btrinh%2Bchenh%2Blech%2BLNST.pdf?CACHEID=ROOTWORKSPACE-8fbfc371-316a-4c50-a3a4-48b69d9b5533-pMesXRD&CONVERT_TO=url&MOD=AJPERES#page=48",
+      "outstanding": 2774046873,
+      "prior_outstanding": 2641956196,
+      "text_verified": true,
+      "visual_verified": false,
+      "screenshot_error": true
+    },
+    "h1_2026_parent": {
+      "source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2490130/20260818%20-%20TPB%20-%20Bao%20cao%20tai%20chinh%20rieng%20le%20soat%20xet%20ban%20nien%202026%20kem%20giai%20trinh%20chenh%20lech%20LNST_signed.pdf#page=56",
+      "outstanding": 2774046873,
+      "prior_year_end": 2774046873,
+      "scope": "parent issuer share count only",
+      "text_verified": true,
+      "visual_verified": false,
+      "screenshot_error": true
     }
   },
   "vintage_policy": {
@@ -75,7 +112,7 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/TPB_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
       "existing_source_audit": "reports/source-audits/TPB-2025Q1-signed-original-B02a-B03a-B04a-FX-million-vnd.json",
       "ordinary_shares_candidate": 2641956196,
-      "share_status": "issuer_and_registration_bridge_direct_period_note_pending",
+      "share_status": "official_text_endpoints_and_corporate_action_bridge_verified",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2025-Q1",
@@ -142,7 +179,12 @@
         "price_vnd": 14300
       },
       "price_vnd": 14300,
-      "pb_candidate": 0.96
+      "pb_candidate": 0.96,
+      "ordinary_shares": 2641956196,
+      "shares_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2448786/20260331%20-%20TPB%20-%20BCTC%20hop%20nhat%202025%20da%20kiem%20toan%20kem%20giai%20trinh%20chenh%20lech%20LNST_signed.pdf#page=66",
+      "bvps": 14947.824668626716,
+      "pb": 0.96,
+      "market_cap_million_vnd": 37779973.6028
     },
     {
       "period": "2025-Q2",
@@ -152,7 +194,7 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/TPB_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
       "existing_source_audit": "reports/source-audits/TPB-2025Q2-signed-original-KPMG-H1-reviewed-FX-quarter-million-vnd.json",
       "ordinary_shares_candidate": 2641956196,
-      "share_status": "issuer_and_registration_bridge_direct_period_note_pending",
+      "share_status": "official_text_endpoints_and_corporate_action_bridge_verified",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2025-Q2",
@@ -219,7 +261,12 @@
         "price_vnd": 13450
       },
       "price_vnd": 13450,
-      "pb_candidate": 0.93
+      "pb_candidate": 0.93,
+      "ordinary_shares": 2641956196,
+      "shares_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2448786/20260331%20-%20TPB%20-%20BCTC%20hop%20nhat%202025%20da%20kiem%20toan%20kem%20giai%20trinh%20chenh%20lech%20LNST_signed.pdf#page=66",
+      "bvps": 14470.266410124841,
+      "pb": 0.93,
+      "market_cap_million_vnd": 35534310.8362
     },
     {
       "period": "2025-Q3",
@@ -229,7 +276,7 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/TPB_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
       "existing_source_audit": "reports/source-audits/TPB-2025Q3-signed-9M-KPMG-H1-bank-FX-million-vnd.json",
       "ordinary_shares_candidate": 2641956196,
-      "share_status": "issuer_and_registration_bridge_direct_period_note_pending",
+      "share_status": "official_text_endpoints_and_corporate_action_bridge_verified",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2025-Q3",
@@ -296,7 +343,12 @@
         "price_vnd": 18850
       },
       "price_vnd": 18850,
-      "pb_candidate": 1.25
+      "pb_candidate": 1.25,
+      "ordinary_shares": 2641956196,
+      "shares_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2448786/20260331%20-%20TPB%20-%20BCTC%20hop%20nhat%202025%20da%20kiem%20toan%20kem%20giai%20trinh%20chenh%20lech%20LNST_signed.pdf#page=66",
+      "bvps": 15137.700640362926,
+      "pb": 1.25,
+      "market_cap_million_vnd": 49800874.2946
     },
     {
       "period": "2025-Q4",
@@ -306,7 +358,7 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/TPB_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
       "existing_source_audit": "reports/source-audits/TPB-2025Q4-first-issued-vs-KPMG-FY-audited-bank-million-vnd.json",
       "ordinary_shares_candidate": 2774046873,
-      "share_status": "issuer_and_registration_bridge_direct_period_note_pending",
+      "share_status": "official_text_endpoints_and_corporate_action_bridge_verified",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2025-Q4",
@@ -373,7 +425,12 @@
         "price_vnd": 17100
       },
       "price_vnd": 17100,
-      "pb_candidate": 1.12
+      "pb_candidate": 1.12,
+      "ordinary_shares": 2774046873,
+      "shares_source": "https://tpb.vn/wps/wcm/connect/8fbfc371-316a-4c50-a3a4-48b69d9b5533/20260130%2B-%2BTPB%2B-%2BBCTC%2Bhop%2Bnhat%2BQ4.2025%2Bkem%2Bgiai%2Btrinh%2Bchenh%2Blech%2BLNST.pdf?CACHEID=ROOTWORKSPACE-8fbfc371-316a-4c50-a3a4-48b69d9b5533-pMesXRD&CONVERT_TO=url&MOD=AJPERES#page=48",
+      "bvps": 15242.607257847874,
+      "pb": 1.12,
+      "market_cap_million_vnd": 47436201.5283
     },
     {
       "period": "2026-Q1",
@@ -383,7 +440,7 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/TPB_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
       "existing_source_audit": "reports/source-audits/TPB-2026Q1-signed-B02a-B03a-B04a-three-FY-vintages-million-vnd.json",
       "ordinary_shares_candidate": 2774046873,
-      "share_status": "issuer_and_registration_bridge_direct_period_note_pending",
+      "share_status": "official_text_endpoints_and_corporate_action_bridge_verified",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2026-Q1",
@@ -450,7 +507,12 @@
         "price_vnd": 16300
       },
       "price_vnd": 16300,
-      "pb_candidate": 1.02
+      "pb_candidate": 1.02,
+      "ordinary_shares": 2774046873,
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TPB_Baocaotaichinh_Q3_2026_Congtyme.pdf?ver=ba378873#page=43",
+      "bvps": 15989.442151001462,
+      "pb": 1.02,
+      "market_cap_million_vnd": 45216964.0299
     },
     {
       "period": "2026-Q2",
@@ -460,7 +522,7 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/TPB_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
       "existing_source_audit": "reports/source-audits/TPB-2026Q2-original-vs-KPMG-H1-bank-FX-million-vnd.json",
       "ordinary_shares_candidate": 2774046873,
-      "share_status": "issuer_and_registration_bridge_direct_period_note_pending",
+      "share_status": "official_text_endpoints_and_corporate_action_bridge_verified",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2026-Q2",
@@ -527,7 +589,12 @@
         "price_vnd": 16600
       },
       "price_vnd": 16600,
-      "pb_candidate": 1.01
+      "pb_candidate": 1.01,
+      "ordinary_shares": 2774046873,
+      "shares_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2490130/20260818%20-%20TPB%20-%20Bao%20cao%20tai%20chinh%20rieng%20le%20soat%20xet%20ban%20nien%202026%20kem%20giai%20trinh%20chenh%20lech%20LNST_signed.pdf#page=56",
+      "bvps": 16515.36729458861,
+      "pb": 1.01,
+      "market_cap_million_vnd": 46049178.0918
     },
     {
       "period": "2026-Q3",
@@ -537,7 +604,7 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TPB_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
       "existing_source_audit": "reports/source-audits/TPB-2026Q3-signed-9M-KPMG-H1-FX-B03-vintage-million-vnd.json",
       "ordinary_shares_candidate": 2774046873,
-      "share_status": "issuer_and_registration_bridge_direct_period_note_pending",
+      "share_status": "official_text_endpoints_and_corporate_action_bridge_verified",
       "price_status": "verified_two_sources_raw_close_and_volume",
       "price_evidence": {
         "period": "2026-Q3",
@@ -604,7 +671,12 @@
         "price_vnd": 14450
       },
       "price_vnd": 14450,
-      "pb_candidate": 0.83
+      "pb_candidate": 0.83,
+      "ordinary_shares": 2774046873,
+      "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/TPB_Baocaotaichinh_Q3_2026_Congtyme.pdf?ver=ba378873#page=43",
+      "bvps": 17415.879836144355,
+      "pb": 0.83,
+      "market_cap_million_vnd": 40084977.31485
     }
   ],
   "price_recovery": {
@@ -620,5 +692,17 @@
       }
     ],
     "no_redownload_after_checkpoint": true
+  },
+  "checkpoint": {
+    "price_downloads_after_recovery": 0,
+    "prior_fields_unchanged": true,
+    "ownership_screenshot_unavailable": true,
+    "intermediate_direct_share_notes_pending": [
+      "2025-Q1",
+      "2025-Q2",
+      "2025-Q3",
+      "2026-Q1"
+    ],
+    "share_evidence_basis": "Audited FY endpoints, August voting record, VSDC exact issue count and dates, issuer Q4/H1/Q3 ownership notes; no claim of new PDF visual review."
   }
 }
