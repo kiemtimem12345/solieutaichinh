@@ -93,8 +93,9 @@ for key,value in {**b,**k}.items(): assert Decimal(r[key])*1000000==value,key
 for key,value in k.items():
     assert Decimal(r["cash_beginning_reported_ytd" if key=="cash_beginning" else key+"_ytd"])*1000000==value,key
 assert r["cashflow_period_basis"]=="quarter"
-assert o["original_profit_basis"]["pretax_profit"]-r["reconciliation"]["raw_values_vnd"]["pretax_profit"]==224873694
-assert o["original_profit_basis"]["net_profit"]-r["reconciliation"]["raw_values_vnd"]["net_profit"]==224873694
+assert o["original_profit_basis"]["pretax_profit"]==r["reconciliation"]["raw_values_vnd"]["pretax_profit"]
+assert o["original_profit_basis"]["net_profit"]==r["reconciliation"]["raw_values_vnd"]["net_profit"]
+assert o["original_profit_basis"]["pretax_profit"]-o["original_profit_basis"]["canonical_comparative_profit_vnd"]["pretax_profit"]==224873694
 z=a["periods"][0]; p=a["price_evidence"]["rows"][0]
 assert r["shares_outstanding"]==o["ownership"]["shares_outstanding"]==3100499616
 assert b["share_capital"]==r["shares_outstanding"]*10000
@@ -234,3 +235,16 @@ assert sum(cf[x] for x in ("capital_expenditure","asset_disposal_proceeds","inve
 assert cf["net_basis_borrowing_receipts"]+cf["net_basis_borrowing_repayments"]+cf["dividends_paid"]==cf["financing_cash_flow"]
 assert z1["q1_2025_comparative"]["net_profit"]==s["exact_q1_original_b02"]["net_profit"]
 print("PASS BSR Q1 2026 exact B01/B02 and P/B 2.01, audited FY cash continuity and distinct vintage")
+
+# Independently repeated Q1 2025 direct B02 takes priority over inferred mixed-vintage quarter.
+v1=load("reports/source-audits/BSR-2025Q1-original-B02-vintage-reconciliation.json")
+assert v1["original_exact_b02"]==s["exact_q1_original_b02"]
+assert v1["reviewed_h1_minus_first_issued_q2_arithmetic"]==t["derived_q1_reviewed_H1_minus_original_Q2_b02"]
+for key,value in v1["original_exact_b02"].items():
+    assert rows[0][key]*1000000==rows[0][key+"_ytd"]*1000000==value,key
+    assert v1["reviewed_h1_minus_first_issued_q2_arithmetic"][key]-value==v1["derived_minus_original_vnd"][key]
+assert v1["derived_minus_original_vnd"]["net_profit"]==v1["derived_minus_original_vnd"]["pretax_profit"]==-224873694
+assert rows[0]["net_profit"]*1000000==z1["q1_2025_comparative"]["net_profit"]
+assert rows[0]["roa"]==v1["ratios"]["roa"]==Decimal("1.93")
+assert rows[0]["roe"]==v1["ratios"]["roe"]==Decimal("2.87")
+print("PASS BSR direct Q1 2025 original income repeated in 2026 Q1; mixed-vintage estimate retained separately")
