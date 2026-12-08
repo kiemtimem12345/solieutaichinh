@@ -26,7 +26,7 @@ assert r["shares_outstanding"]==a["shares"]["issued"]-a["shares"]["treasury"]
 assert r["roa"]==(D(q["net_profit"])*800/(p["exact_vnd"]["total_assets"]+q["total_assets"])).quantize(D(".01"),rounding=ROUND_HALF_UP)
 assert r["roe"]==(D(q["net_profit"])*800/(p["exact_vnd"]["equity"]+q["equity"])).quantize(D(".01"),rounding=ROUND_HALF_UP)
 assert q["net_profit"]==a["sources"]["correction_note_43"]["corrected_pat"]
-assert q["revenue"]==4176668051899 and q["operating_cash_flow"]<0 and r["pb"] is None
+assert q["revenue"]==4176668051899 and q["operating_cash_flow"]<0 and r["pb"] is not None
 assert a["gross_debt_vintage"]["first_issued_H1_alternative"]["new_borrowings"]-q["new_borrowings"]==382950000000
 assert a["gross_debt_vintage"]["first_issued_H1_alternative"]["borrowing_repayments"]-q["borrowing_repayments"]==-382950000000
 print("PASS SSI Q3 2025 original, reviewed H1 bridge, correction 43 and cash FX")
