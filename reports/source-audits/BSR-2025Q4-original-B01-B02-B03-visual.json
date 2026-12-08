@@ -178,6 +178,13 @@
     "withheld_fields": [
       "capital_expenditure",
       "capital_expenditure_ytd",
+      "dividends_received",
+      "dividends_received_ytd"
+    ],
+    "policy": "Original printed CFI retains 126m residual. Independently corroborated unchanged source components released only; changed capex and interest/dividend receipts withheld. No artificial plug or mixing FY vintage totals.",
+    "initial_withheld_fields": [
+      "capital_expenditure",
+      "capital_expenditure_ytd",
       "asset_disposal_proceeds",
       "asset_disposal_proceeds_ytd",
       "investment_disbursements",
@@ -187,7 +194,42 @@
       "dividends_received",
       "dividends_received_ytd"
     ],
-    "policy": "Printed investment components exceed CFI total by 126m VND. No inferred plug; retain printed CFI and total cash reconciliation, withhold affected component group pending audited FY."
+    "audited_component_crosscheck": {
+      "ledger": "reports/source-audits/BSR-2026Q1-B01-B02-and-FY2025-audited-comparator.json",
+      "source_text_verified": true,
+      "source_visual_verified": false,
+      "matched_vnd": {
+        "asset_disposal_proceeds": 520790000,
+        "investment_disbursements": -60739729695509,
+        "investment_recoveries": 38626100000000
+      },
+      "changed_vnd": {
+        "capital_expenditure": {
+          "original": -854772573251,
+          "audited": -856513103015,
+          "delta": -1740529764
+        },
+        "dividends_received": {
+          "original": 1317720196084,
+          "audited": 1307376403885,
+          "delta": -10343792199
+        }
+      },
+      "released_fields": [
+        "asset_disposal_proceeds",
+        "asset_disposal_proceeds_ytd",
+        "investment_disbursements",
+        "investment_disbursements_ytd",
+        "investment_recoveries",
+        "investment_recoveries_ytd"
+      ],
+      "withheld_fields": [
+        "capital_expenditure",
+        "capital_expenditure_ytd",
+        "dividends_received",
+        "dividends_received_ytd"
+      ]
+    }
   },
   "next_year_opening_exception": {
     "original_fy_closing_vnd": 7625815658398,
