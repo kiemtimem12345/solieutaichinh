@@ -1,6 +1,6 @@
 {
   "ticker": "BSR",
-  "status": "seven_pb_seven_core_statements_policy_ci_pending",
+  "status": "seven_core_statements_seven_pb_targeted_exceptions_final_ci",
   "base_commit": "6589c36c3adfd4582867b0401cf8284c9b6c13f3",
   "previous_TCX": {
     "ci": 48172593260,
@@ -104,7 +104,7 @@
         "pb"
       ],
       "pb_status": "source_visual_verified_pending_ci",
-      "cash_status": "first_issued_fy_minus_9m_sections_exact_cfi_components_withheld",
+      "cash_status": "verified_original_sections_three_corroborated_CFI_components_two_groups_withheld",
       "prior_values": {
         "operating_cash_flow_calculation": "current YTD minus previous quarter YTD",
         "investing_cash_flow_calculation": "current YTD minus previous quarter YTD",
@@ -293,14 +293,22 @@
       "type": "next_year_opening_cash_vintage",
       "delta_vnd": 7110201,
       "audit": "reports/source-audits/BSR-2025Q4-original-B01-B02-B03-visual.json",
-      "policy": "Keep both original source values, confirm audited FY 2025 before any reclassification."
+      "policy": "Original and audited closing values preserved separately; audited closing matches Q1 2026 opening.",
+      "status": "resolved_audited_FY_matches_2026_opening",
+      "audited_evidence": "reports/source-audits/BSR-2026Q1-B01-B02-and-FY2025-audited-comparator.json"
     },
     {
       "period": "2025-Q4",
       "type": "printed_CFI_component_residual",
       "delta_vnd": 126000000,
       "audit": "reports/source-audits/BSR-2025Q4-original-B01-B02-B03-visual.json",
-      "policy": "Printed investment components exceed CFI total by 126m VND. No inferred plug; retain printed CFI and total cash reconciliation, withhold affected component group pending audited FY."
+      "policy": "Original printed CFI retains 126m residual. Independently corroborated unchanged source components released only; changed capex and interest/dividend receipts withheld. No artificial plug or mixing FY vintage totals.",
+      "withheld_fields": [
+        "capital_expenditure",
+        "capital_expenditure_ytd",
+        "dividends_received",
+        "dividends_received_ytd"
+      ]
     },
     {
       "period": "2026-Q2",
@@ -310,7 +318,7 @@
       "policy": "Direct Q2 and H1 independently reconcile to total net profit; H1 parent and NCI differ from sum of original Q1 and Q2 by equal opposite 79,674,907 VND. Preserve printed values, no unsupported adjustment to either quarter."
     }
   ],
-  "next": "Evaluate FY2025 CFI original-vs-audited residual and reviewed H1 dividend exception, run final CI/browser and deploy; no further price or ownership recovery.",
+  "next": "Confirm final CI/browser, merge and verify production. Retain only justified exceptions; next NLG.",
   "price_evidence": {
     "run": 48173207103,
     "job": 147856318055,
