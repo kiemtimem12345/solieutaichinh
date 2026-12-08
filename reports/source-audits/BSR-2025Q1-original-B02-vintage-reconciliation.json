@@ -1,0 +1,134 @@
+{
+  "ticker": "BSR",
+  "period": "2025-Q1",
+  "scope": "consolidated",
+  "unit": "VND",
+  "original_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/BSR_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+  "original_source_page": 6,
+  "original_audit": "reports/source-audits/BSR-2025Q2-original-B01-B02-B03-visual.json",
+  "independent_later_comparison": "reports/source-audits/BSR-2026Q1-B01-B02-and-FY2025-audited-comparator.json",
+  "original_exact_b02": {
+    "revenue": 31894592097760,
+    "cost_of_goods_sold": 31512257003126,
+    "gross_profit": 382335094634,
+    "financial_income": 464519353041,
+    "financial_expense": 102819368758,
+    "interest_expense": 65276351184,
+    "selling_expense": 156767119055,
+    "admin_expense": 126044194829,
+    "operating_profit": 461223765033,
+    "other_income": 10295106391,
+    "other_expense": 0,
+    "other_profit": 10295106391,
+    "pretax_profit": 471518871424,
+    "income_tax": 72068812179,
+    "net_profit": 399450059245,
+    "net_profit_attributable": 398719235293,
+    "net_profit_noncontrolling": 730823952
+  },
+  "reviewed_h1_minus_first_issued_q2_arithmetic": {
+    "revenue": 31894304444536,
+    "cost_of_goods_sold": 31525974765970,
+    "gross_profit": 368329678566,
+    "financial_income": 464306546258,
+    "financial_expense": 102819368758,
+    "interest_expense": 65276351184,
+    "selling_expense": 155301075639,
+    "admin_expense": 126056261740,
+    "operating_profit": 448459518687,
+    "other_income": 22834479043,
+    "other_expense": 0,
+    "other_profit": 22834479043,
+    "pretax_profit": 471293997730,
+    "income_tax": 72068812179,
+    "net_profit": 399225185551,
+    "net_profit_attributable": 398494361599,
+    "net_profit_noncontrolling": 730823952
+  },
+  "derived_minus_original_vnd": {
+    "revenue": -287653224,
+    "cost_of_goods_sold": 13717762844,
+    "gross_profit": -14005416068,
+    "financial_income": -212806783,
+    "financial_expense": 0,
+    "interest_expense": 0,
+    "selling_expense": -1466043416,
+    "admin_expense": 12066911,
+    "operating_profit": -12764246346,
+    "other_income": 12539372652,
+    "other_expense": 0,
+    "other_profit": 12539372652,
+    "pretax_profit": -224873694,
+    "income_tax": 0,
+    "net_profit": -224873694,
+    "net_profit_attributable": -224873694,
+    "net_profit_noncontrolling": 0
+  },
+  "previous_snapshot": {
+    "pretax_profit": 471293997730,
+    "net_profit": 399225185551,
+    "net_profit_attributable": 398494361599,
+    "roa": 1.93,
+    "roe": 2.87,
+    "profit_reconciliation": {
+      "source": "BCTC do VietstockFinance liên kết",
+      "source_report_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/BSR_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "pretax_profit_vnd": {
+        "quarter": 471293997730,
+        "cumulative": 1452527977413,
+        "sourceOriginalQuarter": 471518871424,
+        "adjustmentFromInitialReport": -224873694
+      },
+      "consolidated_net_profit_vnd": {
+        "quarter": 399225185551,
+        "cumulative": 1246137424799,
+        "sourceOriginalQuarter": 399450059245,
+        "adjustmentFromInitialReport": -224873694
+      },
+      "parent_net_profit_vnd": {
+        "quarter": 398494361599,
+        "cumulative": 1244383372937,
+        "sourceOriginalQuarter": 398719235293,
+        "adjustmentFromInitialReport": -224873694
+      },
+      "noncontrolling_profit_vnd": 730823952,
+      "note": "Q1 số đã hài hòa với lũy kế H1/2025 được dùng trong các BCTC VietstockFinance phát hành sau. Số đầu tiên công bố ở báo cáo Q1/2025 được lưu tại profit_reconciliation_original_report."
+    },
+    "source_validation_profit_basis": {
+      "consolidated_net_profit_vnd": 399225185551,
+      "net_profit_attributable_to_parent_vnd": 398494361599,
+      "implied_non_controlling_profit_vnd": 730823952,
+      "quarter_profit_reconciliation": {
+        "source": "BCTC do VietstockFinance liên kết",
+        "source_report_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/BSR_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+        "pretax_profit_vnd": {
+          "quarter": 471293997730,
+          "cumulative": 1452527977413,
+          "sourceOriginalQuarter": 471518871424,
+          "adjustmentFromInitialReport": -224873694
+        },
+        "consolidated_net_profit_vnd": {
+          "quarter": 399225185551,
+          "cumulative": 1246137424799,
+          "sourceOriginalQuarter": 399450059245,
+          "adjustmentFromInitialReport": -224873694
+        },
+        "parent_net_profit_vnd": {
+          "quarter": 398494361599,
+          "cumulative": 1244383372937,
+          "sourceOriginalQuarter": 398719235293,
+          "adjustmentFromInitialReport": -224873694
+        },
+        "noncontrolling_profit_vnd": 730823952,
+        "note": "Q1 số đã hài hòa với lũy kế H1/2025 được dùng trong các BCTC VietstockFinance phát hành sau. Số đầu tiên công bố ở báo cáo Q1/2025 được lưu tại profit_reconciliation_original_report."
+      }
+    }
+  },
+  "policy": "Use signed Q1 direct column and confirmed Q1 2026 comparison. H1 reviewed minus Q2 first-issued is a mixed-vintage arithmetic value, not independently published Q1; store separately and explicitly show source vintage discontinuity. Preserve original Q2 and reviewed H1 and do not allocate differences to either quarter without issuer statement.",
+  "ratios": {
+    "roa": 1.93,
+    "roe": 2.87,
+    "average_assets_vnd": 82679370210485,
+    "average_equity_vnd": 55737734061761.5
+  }
+}
