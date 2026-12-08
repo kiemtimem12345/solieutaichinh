@@ -1,6 +1,6 @@
 {
   "ticker": "TCX",
-  "status": "targeted_historical_recovery_prepared",
+  "status": "four_raw_closes_cached_historical_source_recovery",
   "base_commit": "a331e7fb0e2e9cd7c2ff5a827f51c9c3a6b81a15",
   "previous_VND": {
     "validation": 48096711572,
@@ -279,5 +279,281 @@
     },
     "policy": "No reprocessing source-approved Q3 values; keep negative gross proceeds quarantined. P/B requires matching exact date raw close and source share-count basis."
   },
-  "next": "Check recovery jobs, save four matched price rows once, read six historical originals; start Q1/Q2 2026 bridge using cached H1, then 2025; distinguish raw closing prices from adjusted prices and corporate actions."
+  "next": "Check recovery jobs, save four matched price rows once, read six historical originals; start Q1/Q2 2026 bridge using cached H1, then 2025; distinguish raw closing prices from adjusted prices and corporate actions.",
+  "price_evidence": {
+    "run": 48102424109,
+    "job": 147605034044,
+    "rows": [
+      {
+        "period": "2025-Q4",
+        "date": "2025-12-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCX~date%3A2025-12-31&size=10",
+            "sha256": "225918e9a7210a41a8decaa81d119f92cd0212138bcaa41f9c11498db513bdfd",
+            "raw_thousand_vnd": 47,
+            "adjusted_thousand_vnd": 32.303,
+            "volume": 1472200,
+            "row": {
+              "code": "TCX",
+              "date": "2025-12-31",
+              "time": "15:12:12",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 46.45,
+              "ceilingPrice": 49.7,
+              "floorPrice": 43.2,
+              "open": 46.4,
+              "high": 47,
+              "low": 45.75,
+              "close": 47,
+              "average": 46.59,
+              "adOpen": 31.891,
+              "adHigh": 32.303,
+              "adLow": 31.444,
+              "adClose": 32.303,
+              "adAverage": 32.022,
+              "nmVolume": 1472200,
+              "nmValue": 68590480000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": 0.55,
+              "adChange": 0.378,
+              "pctChange": 1.1841
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCX&StartDate=12%2F31%2F2025&EndDate=12%2F31%2F2025&PageIndex=1&PageSize=20",
+            "sha256": "e996c033be47cc9777d6a474bcaf9a4378f43d96c361f257806435f1d1acfc81",
+            "raw_thousand_vnd": 47,
+            "adjusted_thousand_vnd": 32.3,
+            "volume": 1472200,
+            "row": {
+              "Symbol": "TCX",
+              "Ngay": "31/12/2025",
+              "GiaThamChieu": 46.45,
+              "GiaDieuChinh": 32.3,
+              "GiaDongCua": 47,
+              "ThayDoi": "+0,55 (+1,18%)",
+              "KhoiLuongKhopLenh": 1472200,
+              "GiaTriKhopLenh": 68.59,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 46.4,
+              "GiaCaoNhat": 47,
+              "GiaThapNhat": 45.75
+            }
+          }
+        },
+        "price_match": true,
+        "volume_match": true,
+        "volume_difference": 0,
+        "volume_status": "matched",
+        "price_vnd": 47000
+      },
+      {
+        "period": "2026-Q1",
+        "date": "2026-03-31",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCX~date%3A2026-03-31&size=10",
+            "sha256": "aaa44d074acdfed2130ff2ab8c63e4c034552684c469217b28e4a730253105f2",
+            "raw_thousand_vnd": 51.2,
+            "adjusted_thousand_vnd": 35.19,
+            "volume": 2251900,
+            "row": {
+              "code": "TCX",
+              "date": "2026-03-31",
+              "time": "15:03:02",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 52.4,
+              "ceilingPrice": 56,
+              "floorPrice": 48.75,
+              "open": 52,
+              "high": 52,
+              "low": 50.7,
+              "close": 51.2,
+              "average": 51.235,
+              "adOpen": 35.74,
+              "adHigh": 35.74,
+              "adLow": 34.846,
+              "adClose": 35.19,
+              "adAverage": 35.214,
+              "nmVolume": 2251900,
+              "nmValue": 115375430000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -1.2,
+              "adChange": -0.8248,
+              "pctChange": -2.2901
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCX&StartDate=03%2F31%2F2026&EndDate=03%2F31%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "6e7e611eb05d73bc52ef05036e6e1a973165c2efc8eeebfbb36626c7502795fe",
+            "raw_thousand_vnd": 51.2,
+            "adjusted_thousand_vnd": 35.19,
+            "volume": 2251900,
+            "row": {
+              "Symbol": "TCX",
+              "Ngay": "31/03/2026",
+              "GiaThamChieu": 52.375,
+              "GiaDieuChinh": 35.19,
+              "GiaDongCua": 51.2,
+              "ThayDoi": "-1,17 (-2,23%)",
+              "KhoiLuongKhopLenh": 2251900,
+              "GiaTriKhopLenh": 115.38,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 52,
+              "GiaCaoNhat": 52,
+              "GiaThapNhat": 50.7
+            }
+          }
+        },
+        "price_match": true,
+        "volume_match": true,
+        "volume_difference": 0,
+        "volume_status": "matched",
+        "price_vnd": 51200
+      },
+      {
+        "period": "2026-Q2",
+        "date": "2026-06-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCX~date%3A2026-06-30&size=10",
+            "sha256": "a33b9879405c3016b60df582b30426f3b4f314c1f3de775274df3e0ae5d09ac1",
+            "raw_thousand_vnd": 44.4,
+            "adjusted_thousand_vnd": 36.999,
+            "volume": 1556900,
+            "row": {
+              "code": "TCX",
+              "date": "2026-06-30",
+              "time": "15:06:03",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 44.4,
+              "ceilingPrice": 47.5,
+              "floorPrice": 41.3,
+              "open": 44.15,
+              "high": 45.5,
+              "low": 44.1,
+              "close": 44.4,
+              "average": 44.85,
+              "adOpen": 36.79,
+              "adHigh": 37.915,
+              "adLow": 36.749,
+              "adClose": 36.999,
+              "adAverage": 37.374,
+              "nmVolume": 1556900,
+              "nmValue": 69827230000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": 0,
+              "adChange": 0,
+              "pctChange": 0
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCX&StartDate=06%2F30%2F2026&EndDate=06%2F30%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "96b6af658762a3378e3a26b70cedb8a3a2a54baa02b5cfc9a3daa5997ef625a7",
+            "raw_thousand_vnd": 44.4,
+            "adjusted_thousand_vnd": 37,
+            "volume": 1556900,
+            "row": {
+              "Symbol": "TCX",
+              "Ngay": "30/06/2026",
+              "GiaThamChieu": 44.4,
+              "GiaDieuChinh": 37,
+              "GiaDongCua": 44.4,
+              "ThayDoi": "0 (0,00%)",
+              "KhoiLuongKhopLenh": 1556900,
+              "GiaTriKhopLenh": 69.83,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 44.15,
+              "GiaCaoNhat": 45.5,
+              "GiaThapNhat": 44.1
+            }
+          }
+        },
+        "price_match": true,
+        "volume_match": true,
+        "volume_difference": 0,
+        "volume_status": "matched",
+        "price_vnd": 44400
+      },
+      {
+        "period": "2026-Q3",
+        "date": "2026-09-30",
+        "sources": {
+          "vndirect": {
+            "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCX~date%3A2026-09-30&size=10",
+            "sha256": "eb445a583c0ae811fa5550afbf9317d502cd90e6ae262f278154b5b36fd0930f",
+            "raw_thousand_vnd": 29.15,
+            "adjusted_thousand_vnd": 29.15,
+            "volume": 1336700,
+            "row": {
+              "code": "TCX",
+              "date": "2026-09-30",
+              "time": "15:09:04",
+              "floor": "HOSE",
+              "type": "STOCK",
+              "basicPrice": 29.2,
+              "ceilingPrice": 31.2,
+              "floorPrice": 27.2,
+              "open": 29.5,
+              "high": 29.7,
+              "low": 29.15,
+              "close": 29.15,
+              "average": 29.356,
+              "adOpen": 29.5,
+              "adHigh": 29.7,
+              "adLow": 29.15,
+              "adClose": 29.15,
+              "adAverage": 29.356,
+              "nmVolume": 1336700,
+              "nmValue": 39240710000,
+              "ptVolume": 0,
+              "ptValue": 0,
+              "change": -0.05,
+              "adChange": -0.05,
+              "pctChange": -0.1712
+            }
+          },
+          "cafef": {
+            "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCX&StartDate=09%2F30%2F2026&EndDate=09%2F30%2F2026&PageIndex=1&PageSize=20",
+            "sha256": "20169ab9fdede7cd7a607b0dd59f647bb577478a1491c932790885c2522e4fa8",
+            "raw_thousand_vnd": 29.15,
+            "adjusted_thousand_vnd": 29.15,
+            "volume": 1336700,
+            "row": {
+              "Symbol": "TCX",
+              "Ngay": "30/09/2026",
+              "GiaThamChieu": 29.2,
+              "GiaDieuChinh": 29.15,
+              "GiaDongCua": 29.15,
+              "ThayDoi": "-0,05 (-0,17%)",
+              "KhoiLuongKhopLenh": 1336700,
+              "GiaTriKhopLenh": 39.24,
+              "KLThoaThuan": 0,
+              "GtThoaThuan": 0,
+              "GiaMoCua": 29.5,
+              "GiaCaoNhat": 29.7,
+              "GiaThapNhat": 29.15
+            }
+          }
+        },
+        "price_match": true,
+        "volume_match": true,
+        "volume_difference": 0,
+        "volume_status": "matched",
+        "price_vnd": 29150
+      }
+    ],
+    "price_match_count": 4,
+    "volume_match_count": 4
+  }
 }
