@@ -1,6 +1,6 @@
 {
   "ticker": "BSR",
-  "status": "three_pb_and_five_cash_periods_pending_ci",
+  "status": "four_pb_six_cash_periods_pending_ci",
   "base_commit": "6589c36c3adfd4582867b0401cf8284c9b6c13f3",
   "previous_TCX": {
     "ci": 48172593260,
@@ -70,8 +70,8 @@
         "financing_cash_flow",
         "pb"
       ],
-      "pb_status": "pending_raw_close_and_same_date_ordinary_shares_parent_equity",
-      "cash_status": "pending_2025_original_visual",
+      "pb_status": "source_visual_verified_pending_ci",
+      "cash_status": "signed_9m_minus_reviewed_h1_exact_pending_ci",
       "prior_values": {
         "operating_cash_flow_ytd": 266797,
         "investing_cash_flow_ytd": -715062,
@@ -81,7 +81,16 @@
         "cash_ending": 50,
         "foreign_exchange_effect_ytd": 354813,
         "cash_beginning_reported_ytd": 28994991
-      }
+      },
+      "equity_exact_vnd": 57453743171117,
+      "nci_exact_vnd": 32055579360,
+      "parent_equity_exact_vnd": 57421687591757,
+      "shares_outstanding": 3100499616,
+      "price_vnd": 26200,
+      "market_cap_vnd": 81233089939200,
+      "bvps_vnd": 18520.14020431893,
+      "pb": 1.41,
+      "b01_b02_b03_audit": "reports/source-audits/BSR-2025Q3-original-reviewed-H1-visual.json"
     },
     {
       "period": "2025-Q4",
@@ -251,7 +260,7 @@
       "policy": "Withhold component but retain signed totals."
     }
   ],
-  "next": "Confirm CI; inspect Q3/Q4 source; compare Q3 later H1 and audited FY, resolve Q1 B02 presentation vintage; retain original Q2 totals and positive dividend source anomaly. No repeat prices.",
+  "next": "Confirm CI; inspect Q4 original and audited FY, resolve Q1 detailed B02 using documented vintage and 2026 missing P/B. Keep original Q2 and reviewed H1 separate.",
   "price_evidence": {
     "run": 48173207103,
     "job": 147856318055,
@@ -883,5 +892,6 @@
     "status": "four_originals_recovered_pending_visual",
     "local_read_status": "artifact_extracted_and_visual_pages_accessible"
   },
-  "q1_2025_income_original_audit": "reports/source-audits/BSR-2025Q2-original-B01-B02-B03-visual.json"
+  "q1_2025_income_original_audit": "reports/source-audits/BSR-2025Q2-original-B01-B02-B03-visual.json",
+  "reviewed_H1_2025_audit": "reports/source-audits/BSR-2025Q3-original-reviewed-H1-visual.json"
 }
