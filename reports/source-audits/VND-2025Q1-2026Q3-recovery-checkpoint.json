@@ -1,6 +1,6 @@
 {
   "ticker": "VND",
-  "status": "seven_pb_cash_and_two_2025_b01_b02_exact_pending_ci",
+  "status": "four_2025_b01_b02_complete_original_vintage_pending_ci",
   "base_commit": "24ec97760a64adafce4c51177a20a2767d05f5fc",
   "previous_HCM": {
     "validation": 48080072205,
@@ -352,7 +352,7 @@
     ],
     "price_gate": "exact date/code/raw close match across VNDIRECT/CafeF; volume exception independent"
   },
-  "next": "Verify latest CI. Continue B01/B02 2025 Q3/Q4 and remaining 2026 Q2 details from existing artifact 16175704890. Compare H1 reviewed/FY audited 2025 without silently mixing vintages. Release only after CI and browser pass.",
+  "next": "Confirm latest CI, handle remaining 2026 Q2 B01/B02 source details and equal revenue/expense 42.042bn 2025 vintage exception with reviewed/audited sources; no repeat prices, B03 or validated original pages.",
   "price_evidence": {
     "run": 48081591525,
     "job": 147530805263,
@@ -1036,5 +1036,64 @@
       "2025 H1 reviewed/FY audited cash vintage check"
     ],
     "note": "Q1/Q2 B01/B02 source values exact. Preserve all seven P/B and B03; no re-fetch of artifact or prices."
+  },
+  "income_2025_vintage_exception": {
+    "status": "unresolved_presentation_vintage_do_not_reallocate",
+    "unit": "VND",
+    "original_FY_ytd_vnd": {
+      "revenue": 6640194324761,
+      "broker_total_operating_expenses": 2551707359734,
+      "financial_income": 18794800163,
+      "financial_expense": 1124833134807,
+      "admin_expense": 473249901976,
+      "operating_profit": 2509198728407,
+      "other_profit": -1069781301,
+      "pretax_profit": 2508128947106,
+      "income_tax": 486043919822,
+      "net_profit": 2022085027284
+    },
+    "quarter_sum_vnd": {
+      "revenue": 6598152152265,
+      "broker_total_operating_expenses": 2509665187238,
+      "financial_income": 18794800163,
+      "financial_expense": 1124833134807,
+      "admin_expense": 473249901976,
+      "operating_profit": 2509198728407,
+      "other_profit": -1069781301,
+      "pretax_profit": 2508128947106,
+      "income_tax": 486043919822,
+      "net_profit": 2022085027284
+    },
+    "delta_vnd": {
+      "revenue": 42042172496,
+      "broker_total_operating_expenses": 42042172496,
+      "financial_income": 0,
+      "financial_expense": 0,
+      "admin_expense": 0,
+      "operating_profit": 0,
+      "other_profit": 0,
+      "pretax_profit": 0,
+      "income_tax": 0,
+      "net_profit": 0
+    },
+    "original_FY_pages": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "finding": "Equal revenue and operating expense difference, all eight other income aggregates including PBT and PAT exactly match. A presentation/reclassification is possible, not yet confirmed. Keep signed first-issued quarterly values; do not allocate difference or modify profits.",
+    "next": "Find 2025 reviewed H1 and audited FY issuer sources, compare component rows and explicit notes."
+  },
+  "b01_b02_visual_fy_2025": {
+    "status": "four_periods_exact_original_signed_pending_ci",
+    "audits": [
+      "reports/source-audits/VND-2025Q1-B01-B02-visual.json",
+      "reports/source-audits/VND-2025Q2-B01-B02-visual.json",
+      "reports/source-audits/VND-2025Q3-B01-B02-visual.json",
+      "reports/source-audits/VND-2025Q4-B01-B02-visual.json"
+    ],
+    "checks_count": 52,
+    "artifact_id": 16175704890
   }
 }
