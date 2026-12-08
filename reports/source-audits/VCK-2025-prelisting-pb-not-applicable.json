@@ -1,0 +1,14 @@
+{
+  "ticker": "VCK",
+  "status": "not_applicable_pre_first_exchange_trading",
+  "first_trading_date": "2025-12-16",
+  "periods": [
+    "2025-Q1",
+    "2025-Q2",
+    "2025-Q3"
+  ],
+  "pb": null,
+  "source": "https://www.vps.com.vn/bai-viet/co-phieu-vck-cua-chung-khoan-vps-chinh-thuc-niem-yet-tren-hose",
+  "crosscheck": "https://ssc.gov.vn/webcenter/portal/ubck/pages_r/m/thngtinthtrng/thngkthtrng/thngtinhose/tintchose?docType=TinBai&mucHienThi=131&selectedPage=6",
+  "policy": "No exchange closing price before first listed trading date. Do not use IPO or OTC proxy as historical closing price. Keep four post-listing validated P/B unchanged."
+}
