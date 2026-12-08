@@ -166,3 +166,30 @@ assert prior["cash_ending"]==hist["q1_cash"]["cash_beginning"]
 assert sum(s["exact_income"]["pretax_profit"] for s in past["periods"])==7108703741609
 assert sum(s["exact_income"]["net_profit"] for s in past["periods"])==5683331855108
 print("PASS TCX four 2025 original B02 totals and B03 quarterly bridges, 52 exact checks, 28 reviewed/audited cash comparisons")
+
+# Original Vietnamese 2025 H1 detailed B01/B02; source subtotal exceptions explicitly reconciled.
+detail=json.loads((root/"reports/source-audits/TCX-2025H1-B01-B02-detail-visual.json").read_text(),parse_float=D)
+assert detail["artifact_id"]==16185558649 and detail["scope"]=="issuer_standalone"
+for n,s in enumerate(detail["periods"]):
+    r=rows[n]; v=s["exact_normalized_vnd"]
+    assert r["period"]==s["period"] and r["source_validation"]["b01_b02_visual_verified"]
+    assert r["broker_customer_deposits"] is None and r["source_validation"]["client_cash_off_balance_sheet"]
+    assert len(s["pdf_sha256"])==64 and len(s["checks"])==10 and all(x==0 for x in s["checks"].values())
+    for k,x in v.items(): assert r[k]*1000000==x,k
+    assert v["total_assets"]==v["total_liabilities"]+v["equity"]==v["current_assets"]+v["non_current_assets"]
+    assert v["current_assets"]==v["current_financial_assets"]+v["current_other_assets"]
+    assert v["non_current_assets"]==sum(v[k] for k in ("long_term_financial_assets","fixed_assets","long_term_construction_in_progress","other_non_current_assets"))
+    assert v["total_liabilities"]==v["current_liabilities"]+v["long_term_liabilities"]
+    assert v["equity"]==sum(v[k] for k in ("share_capital","share_premium","fair_value_reserve","retained_earnings"))
+    assert v["share_capital"]==r["shares_outstanding"]*10000==s["shares_outstanding"]*10000
+    assert r["revenue"]*1000000==sum(v[k] for k in ("broker_fvtpl_gain","broker_held_to_maturity_income","broker_lending_income","broker_afs_income","broker_brokerage_revenue","broker_underwriting_revenue","broker_custody_revenue","broker_financial_advisory_revenue","broker_other_operating_revenue"))
+    assert r["broker_total_operating_expenses"]*1000000==sum(v[k] for k in ("broker_fvtpl_loss","broker_provision_expense","broker_trading_expense","broker_brokerage_expense","broker_custody_expense","broker_other_operating_expense"))
+    assert r["cash_ending"]*1000000==v["cash_and_equivalents"]
+e=detail["exceptions"]
+x=e["non_current_assets"]
+assert x["printed_vnd"]-x["derived_vnd"]==x["delta_vnd"]==14000000000
+assert rows[0]["non_current_assets"]*1000000==x["derived_vnd"]
+z=e["broker_fvtpl_loss"]
+assert z["printed_vnd"]+z["warrant_loss_vnd"]==z["derived_vnd"]==z["q2_ytd_vnd"]-z["q2_quarter_vnd"]
+assert rows[0]["broker_fvtpl_loss"]*1000000==z["derived_vnd"]
+print("PASS TCX 2025 H1 detailed visual statements, 20 identities and explicit source subtotal exceptions")
