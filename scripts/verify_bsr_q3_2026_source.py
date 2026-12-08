@@ -52,7 +52,26 @@ for k,v in {**q,**c}.items():
     assert k in row["financial_line_items_manually_verified_fields"],k
 for k,den in (("roa","total_assets"),("roe","equity")):
     assert row[k]==round(Decimal(q["net_profit"])*800/(h[den]+q[den]),2)
-assert row["pb"] is None
+a=load("reports/source-audits/BSR-2025Q1-2026Q3-recovery-checkpoint.json")
+assert len(a["price_evidence"]["rows"])==7
+for x in a["price_evidence"]["rows"]:
+    assert x["price_match"] and x["volume_match"]
+    u,v=x["sources"]["vndirect"],x["sources"]["cafef"]
+    assert u["row"]["code"]==v["row"]["Symbol"]=="BSR"
+    assert u["raw_thousand_vnd"]==v["raw_thousand_vnd"]
+    assert x["price_vnd"]==u["raw_thousand_vnd"]*1000
+p=a["price_evidence"]["rows"][-1]; z=a["periods"][-1]
+assert p["period"]==z["period"]==row["period"] and p["date"]=="2026-09-30"
+assert row["shares_outstanding"]==z["shares_outstanding"]==5007299686
+assert q["share_capital"]==row["shares_outstanding"]*10000
+assert q["equity"]-q["noncontrolling_equity"]==z["parent_equity_exact_vnd"]==row["parent_equity"]*1000000
+cap=p["price_vnd"]*row["shares_outstanding"]
+assert row["price"]==p["price_vnd"]==31400 and row["market_cap"]*1000000==cap
+assert row["pb"]==z["pb"]==round(Decimal(cap)/z["parent_equity_exact_vnd"],2)==Decimal("1.88")
+assert abs(row["bvps"]-Decimal(z["parent_equity_exact_vnd"])/row["shares_outstanding"])<Decimal(".000001")
+assert row["source_validation"]["pb_basis"]["share_visual_verified"]
+assert z["share_source_page_1_based"]==32
+print("PASS BSR Q3 2026 P/B 1.88; seven independent matched price dates")
 assert len(l["checks"])+len(l["h1_checks"])==62
 assert all(v==0 for v in (*l["checks"].values(),*l["h1_checks"].values()))
 print("PASS BSR signed Q3 and Deloitte H1: 62 zero VND checks; four disclosed cross-vintage differences; exact cash and FX bridge, ROA 31.79 ROE 45.39, no invented gross borrowing")
