@@ -1,6 +1,6 @@
 {
   "ticker": "NLG",
-  "status": "seven_prices_six_originals_cached_q3_pb_pending_ci",
+  "status": "two_pb_two_core_periods_pending_ci",
   "base_commit": "176b618cfd11373f51c518bddb7103128aaaad92",
   "prior_BSR": {
     "status": "complete_core_with_queued_exceptions",
@@ -22,8 +22,8 @@
         "noncontrolling_equity",
         "share_capital"
       ],
-      "cash_status": "pending_original_vintage_comparison",
-      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "cash_status": "original_visual_exact_pending_ci",
+      "pb_status": "source_visual_verified_pending_ci",
       "prior_core": {
         "total_assets": 28762948,
         "total_liabilities": 14243568,
@@ -36,7 +36,16 @@
         "investing_cash_flow": null,
         "financing_cash_flow": null,
         "cash_ending": null
-      }
+      },
+      "equity_exact_vnd": 14519380213022,
+      "nci_exact_vnd": 4732881812698,
+      "parent_equity_exact_vnd": 9786498400324,
+      "shares_outstanding": 385075304,
+      "price_vnd": 34250,
+      "market_cap_vnd": 13188829162000,
+      "bvps_vnd": 25414.505419241323,
+      "pb": 1.35,
+      "b01_b02_b03_audit": "reports/source-audits/NLG-2025Q1-original-B01-B02-B03-visual.json"
     },
     {
       "period": "2025-Q2",
@@ -237,7 +246,7 @@
     },
     "policy": "Preserve verified Q3 core and reviewed H1 comparator; only missing ownership note if required. No assumption of actual outstanding from share capital alone."
   },
-  "next": "Verify CI and inspect saved source images Q1/2025 onwards; do not redownload originals or prices. Same scope and FX bridge, adjacent quarter return ratios; preserve verified Q3.",
+  "next": "Verify CI; read Q2 2025 original pages from same artifact. No repeat Q1 or price recovery.",
   "price_evidence": {
     "run": 48191021625,
     "job": 147918543843,
