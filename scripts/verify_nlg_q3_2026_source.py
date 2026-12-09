@@ -172,3 +172,49 @@ assert r3["parent_equity"]*1000000==b3["equity"]-b3["noncontrolling_equity"]
 assert r3["price"]==a["price_evidence"]["rows"][2]["price_vnd"]==40200
 assert r3["pb"]==check_ownership(b3["equity"],b3["noncontrolling_equity"],r3["shares_outstanding"],r3["price"])==Decimal("1.58")
 print("PASS NLG Q3 2025 signed statements, 52 checks, reviewed H1 corroboration, three quarantined gross sign inversions and P/B")
+
+# Q4 2025: first-issued full year, direct quarter, actual post-issue shares.
+s4=load("reports/source-audits/NLG-2025Q4-original-B01-B02-B03-visual.json")
+r4=rows[3]; b4=s4["exact_b01"]; i4=s4["exact_b02"]; y4=s4["exact_fy_b02"]; h4=s4["exact_fy_b03"]; c4=s4["exact_q4_b03_arithmetic"]
+assert s4["scope"]=="consolidated" and s4["pdf_sha256"]==r4["source_archive_sha256"]
+assert len(s4["checks"])==54 and all(v==0 for v in s4["checks"].values())
+withheld={"noncontrolling_capital_contributions","noncontrolling_capital_contributions_ytd","noncontrolling_capital_returns"}
+assert withheld<=set(r4["financial_line_items_rejected_fields"])
+assert not withheld.intersection(r4["financial_line_items_manually_verified_fields"])
+for key,val in {**b4,**i4,**c4}.items():
+    if key in withheld: assert r4[key] is None
+    else: assert r4[key]*1000000==val,key
+for key,val in y4.items():
+    assert r4[key+"_ytd"]*1000000==val==y3[key]+i4[key],key
+assert b4["total_assets"]==b4["total_liabilities"]+b4["equity"]==b4["current_assets"]+b4["non_current_assets"]
+assert b4["equity"]==sum(b4[x] for x in ("share_capital","share_premium","development_fund","other_equity_funds","retained_earnings","noncontrolling_equity"))
+for t4 in (i4,y4):
+    assert t4["revenue"]-t4["cost_of_goods_sold"]==t4["gross_profit"]
+    assert t4["gross_profit"]+t4["financial_income"]-t4["financial_expense"]+t4["associate_profit"]-t4["selling_expense"]-t4["admin_expense"]==t4["operating_profit"]
+    assert t4["other_income"]-t4["other_expense"]==t4["other_profit"]
+    assert t4["operating_profit"]+t4["other_profit"]==t4["pretax_profit"]
+    assert t4["income_tax_current"]+t4["income_tax_deferred"]==t4["income_tax"]
+    assert t4["pretax_profit"]-t4["income_tax"]==t4["net_profit"]==t4["net_profit_attributable"]+t4["net_profit_noncontrolling"]
+assert h4["cash_beginning"]==h3["cash_beginning"] and c4["cash_beginning"]==h3["cash_ending"]
+assert c4["cash_ending"]==h4["cash_ending"]==b4["cash_and_equivalents"]
+for key,val in h4.items():
+    field="cash_beginning_reported_ytd" if key=="cash_beginning" else key+"_ytd"
+    if field in withheld: assert r4[field] is None
+    else: assert r4[field]*1000000==val,key
+    if key not in ("cash_beginning","cash_ending"): assert c4[key]==val-h3.get(key,0),key
+for cf in (h4,c4):
+    assert cf["operating_cash_flow"]+cf["investing_cash_flow"]+cf["financing_cash_flow"]==cf["net_cash_change"]
+    assert cf["cash_beginning"]+cf["net_cash_change"]==cf["cash_ending"]
+    assert sum(cf[x] for x in ("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","equity_investment_disbursements","equity_investment_recoveries","investment_income_received"))==cf["investing_cash_flow"]
+    assert sum(cf[x] for x in ("noncontrolling_capital_contributions","noncontrolling_capital_returns","new_borrowings","borrowing_repayments","dividends_paid"))==cf["financing_cash_flow"]
+assert c4["noncontrolling_capital_contributions"]==2499587275000==1000220790000+1499366485000
+assert r4["capital_contributions_code31_reported"]*1000000==c4["noncontrolling_capital_contributions"]
+assert r4["capital_contributions_code31_reported_ytd"]*1000000==h4["noncontrolling_capital_contributions"]
+assert c4["noncontrolling_capital_returns"]==1357837500
+assert h4["dividends_paid"]==-188723550006-758817020683
+assert s4["ownership"]["visual_verified"] and s4["ownership"]["source_page_1_based"]==87
+assert r4["shares_outstanding"]==s4["ownership"]["shares_outstanding"]==485097383
+assert r4["parent_equity"]*1000000==b4["equity"]-b4["noncontrolling_equity"]
+assert r4["price"]==a["price_evidence"]["rows"][3]["price_vnd"]==30450
+assert r4["pb"]==check_ownership(b4["equity"],b4["noncontrolling_equity"],r4["shares_outstanding"],r4["price"])==Decimal("1.17")
+print("PASS NLG Q4 2025 signed original statements, 54 exact checks, actual share increase and code31/32 guards")
