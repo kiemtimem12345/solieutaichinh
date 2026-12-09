@@ -43,6 +43,20 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
   const raw=await cell(label,'Q3/2026');assert.match(raw,/^-?[\d,]+(?:\.\d+)?%$/);assert.ok(Math.abs(number(raw.slice(0,-1))-n)<=0.0500001,raw);
  }
 }
+await page.locator('[data-statement="ratios"]').click();
+for(const [period,pb] of [['Q1/2025','1.35'],['Q2/2025','1.56'],['Q3/2025','1.58'],['Q4/2025','1.17'],['Q1/2026','1.11'],['Q2/2026','1.01'],['Q3/2026','0.83']]) assert.equal(await cell(/^P\/B/i,period),pb+' lần',period);
+await page.locator('[data-statement="cashflow"]').click();
+await page.locator('#stockUnit').selectOption('million');
+await page.locator('#stockCashflowBasis').selectOption('quarter');
+const cfo=/^Lưu chuyển tiền thuần từ hoạt động kinh doanh$/;
+assert.equal(await cell(cfo,'Q2/2026'),'—','mixed-vintage Q2 CFO must not be inferred');
+for(const [label,val] of [[/^Lưu chuyển tiền thuần từ hoạt động đầu tư$/,-32836.025177],[/^Lưu chuyển tiền thuần từ hoạt động tài chính$/,-625861.955809]]){
+ const raw=await cell(label,'Q2/2026');assert.notEqual(raw,'—');assert.ok(Math.abs(number(raw)-val)<=0.501,raw);
+}
+await page.locator('#stockCashflowBasis').selectOption('ytd');
+assert.ok(Math.abs(number(await cell(cfo,'Q2/2026'))-(-1087390.948867))<=0.501);
+console.log('PASS seven P/B and Q2 original H1 CFO preserved, mixed-vintage quarter CFO withheld');
+
 await page.locator('#stockReportBasis').selectOption('separate');
 await page.waitForFunction(()=>!document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
 await page.locator('#stockReportBasis').selectOption('consolidated');
