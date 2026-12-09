@@ -1,0 +1,43 @@
+name: VHM historical evidence recovery
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/recover_vhm_historical_pb.py'
+      - 'scripts/recover_vhm_historical_sources.py'
+      - '.github/workflows/vhm-historical-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/recover_vhm_historical_pb.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vhm-raw-prices
+          path: /tmp/vhm-pb-evidence/
+          retention-days: 30
+  historical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf==1.26.6
+      - run: python scripts/test_source_evidence_policy.py
+      - run: python -u scripts/recover_vhm_historical_sources.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vhm-historical-source-evidence
+          path: /tmp/vhm-historical-evidence/
+          retention-days: 30
