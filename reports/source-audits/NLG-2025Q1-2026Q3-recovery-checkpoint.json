@@ -1,6 +1,6 @@
 {
   "ticker": "NLG",
-  "status": "two_pb_two_core_periods_pending_ci",
+  "status": "three_pb_three_core_periods_pending_ci",
   "base_commit": "176b618cfd11373f51c518bddb7103128aaaad92",
   "prior_BSR": {
     "status": "complete_core_with_queued_exceptions",
@@ -61,8 +61,8 @@
         "noncontrolling_equity",
         "share_capital"
       ],
-      "cash_status": "pending_original_vintage_comparison",
-      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "cash_status": "original_H1_minus_Q1_sections_exact_disposal_withheld",
+      "pb_status": "source_visual_verified_pending_ci",
       "prior_core": {
         "total_assets": 28214084,
         "total_liabilities": 13995267,
@@ -75,7 +75,16 @@
         "investing_cash_flow": null,
         "financing_cash_flow": null,
         "cash_ending": null
-      }
+      },
+      "equity_exact_vnd": 14218817076334,
+      "nci_exact_vnd": 4548992903078,
+      "parent_equity_exact_vnd": 9669824173256,
+      "shares_outstanding": 385075304,
+      "price_vnd": 39100,
+      "market_cap_vnd": 15056444386400,
+      "bvps_vnd": 25111.51474220741,
+      "pb": 1.56,
+      "b01_b02_b03_audit": "reports/source-audits/NLG-2025Q2-original-B01-B02-B03-visual.json"
     },
     {
       "period": "2025-Q3",
@@ -246,7 +255,7 @@
     },
     "policy": "Preserve verified Q3 core and reviewed H1 comparator; only missing ownership note if required. No assumption of actual outstanding from share capital alone."
   },
-  "next": "Verify CI; read Q2 2025 original pages from same artifact. No repeat Q1 or price recovery.",
+  "next": "Verify latest CI; inspect Q3 2025 signed original and reviewed H1 2025 comparator; preserve already verified Q1/Q2 direct source versions; no repeat prices.",
   "price_evidence": {
     "run": 48191021625,
     "job": 147918543843,
@@ -1278,5 +1287,21 @@
       }
     ],
     "status": "six_same_hash_originals_recovered_pending_visual"
-  }
+  },
+  "exceptions": [
+    {
+      "period": "2025-Q2",
+      "type": "negative_gross_disposal_delta",
+      "delta_vnd": -3054242572,
+      "audit": "reports/source-audits/NLG-2025Q2-original-B01-B02-B03-visual.json",
+      "policy": "Negative cumulative difference is not a verified gross receipt; preserve signed totals and source YTD, withhold only quarter field pending comparable reviewed H1 or explanation."
+    },
+    {
+      "period": "2025-Q2",
+      "type": "income_finance_gross_up",
+      "delta_vnd": 791671233,
+      "audit": "reports/source-audits/NLG-2025Q2-original-B01-B02-B03-visual.json",
+      "policy": "Equal gross-up in financial income and expense, and interest expense; no operating profit effect. Preserve direct original and cumulative values, do not allocate difference to quarter."
+    }
+  ]
 }
