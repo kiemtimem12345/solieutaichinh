@@ -129,3 +129,46 @@ assert r2["parent_equity"]*1000000==b2["equity"]-b2["noncontrolling_equity"]
 assert r2["price"]==a["price_evidence"]["rows"][1]["price_vnd"]==39100
 assert r2["pb"]==check_ownership(b2["equity"],b2["noncontrolling_equity"],r2["shares_outstanding"],r2["price"])==Decimal("1.56")
 print("PASS NLG Q2 2025 signed original statements, 51 exact checks, finance gross-up and withheld negative disposal receipt, P/B 1.56")
+
+# Q3 2025: direct signed income, reviewed H1 corroborates original cash, fail-closed gross signs.
+s3=load("reports/source-audits/NLG-2025Q3-original-B01-B02-B03-visual.json")
+r3=rows[2]; b3=s3["exact_b01"]; i3=s3["exact_b02"]; y3=s3["exact_9m_b02"]; h3=s3["exact_9m_b03"]; c3=s3["exact_q3_b03_arithmetic"]
+assert s3["scope"]=="consolidated" and s3["pdf_sha256"]==r3["source_archive_sha256"]
+assert len(s3["checks"])==52 and all(v==0 for v in s3["checks"].values())
+assert s3["reviewed_H1"]["b03_text_verified"]
+assert h2["asset_disposal_proceeds"]==283853220 and r2["asset_disposal_proceeds"] is None
+assert set(s3["exceptions"])=={"capital_expenditure","investment_recoveries","investment_disbursements"}
+for key,val in {**b3,**i3,**c3}.items():
+    if key in s3["exceptions"]:
+        assert r3[key] is None and key in r3["financial_line_items_rejected_fields"]
+        assert key not in r3["financial_line_items_manually_verified_fields"]
+        assert val==s3["exceptions"][key]["quarter_arithmetic_vnd"]
+    else: assert r3[key]*1000000==val,key
+assert c3["capital_expenditure"]>0 and c3["investment_disbursements"]>0 and c3["investment_recoveries"]<0
+for key,val in y3.items():
+    assert r3[key+"_ytd"]*1000000==val==y2[key]+i3[key],key
+assert b3["total_assets"]==b3["total_liabilities"]+b3["equity"]==b3["current_assets"]+b3["non_current_assets"]
+assert b3["equity"]==sum(b3[x] for x in ("share_capital","share_premium","development_fund","other_equity_funds","retained_earnings","noncontrolling_equity"))
+for t3 in (i3,y3):
+    assert t3["revenue"]-t3["cost_of_goods_sold"]==t3["gross_profit"]
+    assert t3["gross_profit"]+t3["financial_income"]-t3["financial_expense"]+t3["associate_profit"]-t3["selling_expense"]-t3["admin_expense"]==t3["operating_profit"]
+    assert t3["other_income"]-t3["other_expense"]==t3["other_profit"]
+    assert t3["operating_profit"]+t3["other_profit"]==t3["pretax_profit"]
+    assert t3["income_tax_current"]+t3["income_tax_deferred"]==t3["income_tax"]
+    assert t3["pretax_profit"]-t3["income_tax"]==t3["net_profit"]==t3["net_profit_attributable"]+t3["net_profit_noncontrolling"]
+assert h3["cash_beginning"]==h2["cash_beginning"] and c3["cash_beginning"]==h2["cash_ending"]
+assert c3["cash_ending"]==h3["cash_ending"]==b3["cash_and_equivalents"]
+for key,val in h3.items():
+    assert r3["cash_beginning_reported_ytd" if key=="cash_beginning" else key+"_ytd"]*1000000==val,key
+    if key not in ("cash_beginning","cash_ending"): assert c3[key]==val-h2[key],key
+for cf in (h3,c3):
+    assert cf["operating_cash_flow"]+cf["investing_cash_flow"]+cf["financing_cash_flow"]==cf["net_cash_change"]
+    assert cf["cash_beginning"]+cf["net_cash_change"]==cf["cash_ending"]
+    assert sum(cf[x] for x in ("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","equity_investment_disbursements","investment_income_received"))==cf["investing_cash_flow"]
+    assert sum(cf[x] for x in ("noncontrolling_capital_contributions","noncontrolling_capital_returns","new_borrowings","borrowing_repayments","dividends_paid"))==cf["financing_cash_flow"]
+assert s3["ownership"]["visual_verified"] and s3["ownership"]["source_page_1_based"]==85
+assert r3["shares_outstanding"]==s3["ownership"]["shares_outstanding"]==385075304
+assert r3["parent_equity"]*1000000==b3["equity"]-b3["noncontrolling_equity"]
+assert r3["price"]==a["price_evidence"]["rows"][2]["price_vnd"]==40200
+assert r3["pb"]==check_ownership(b3["equity"],b3["noncontrolling_equity"],r3["shares_outstanding"],r3["price"])==Decimal("1.58")
+print("PASS NLG Q3 2025 signed statements, 52 checks, reviewed H1 corroboration, three quarantined gross sign inversions and P/B")
