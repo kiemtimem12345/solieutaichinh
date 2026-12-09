@@ -291,7 +291,7 @@
     },
     "policy": "Preserve verified Q3 core and reviewed H1 comparator; only missing ownership note if required. No assumption of actual outstanding from share capital alone."
   },
-  "next": "Verify final source checks, audited FY2025 capital contribution labels, browser tests for seven P/B and Q2 blank CFO; release only verified fields.",
+  "next": "Verify final source and browser gates; check UI suppression of Q2 2026 mixed-vintage CFO/net and all seven P/B. Merge only after gates. Q4 2025 annual report repeats label; no fabricated reclassification.",
   "price_evidence": {
     "run": 48191021625,
     "job": 147918543843,
@@ -1369,7 +1369,9 @@
       "field": "noncontrolling_capital_contributions",
       "delta_vnd": 2499587275000,
       "audit": "reports/source-audits/NLG-2025Q4-original-B01-B02-B03-visual.json",
-      "policy": "Printed code31 labeled NCI contributions. Q4 increase exactly equals parent equity issue including premium. Do not publish as NCI or infer actual receipt reclassification without audited cash note. Retain original code31 separately."
+      "policy": "Printed code31 labeled NCI contributions. Q4 increase exactly equals parent equity issue including premium. Do not publish as NCI or infer actual receipt reclassification without audited cash note. Retain original code31 separately.",
+      "status": "annual_report_text_corroborated_no_semantic_resolution",
+      "reopen": "issuer cash breakdown or official clarification"
     },
     {
       "period": "2025-Q4",
@@ -1377,7 +1379,9 @@
       "field": "noncontrolling_capital_returns",
       "delta_vnd": 1357837500,
       "audit": "reports/source-audits/NLG-2025Q4-original-B01-B02-B03-visual.json",
-      "policy": "Positive quarterly difference of cumulative gross payment; withhold quarter only, retain signed FY."
+      "policy": "Positive quarterly difference of cumulative gross payment; withhold quarter only, retain signed FY.",
+      "status": "annual_report_text_corroborated_no_semantic_resolution",
+      "reopen": "issuer cash breakdown or official clarification"
     },
     {
       "period": "2026-Q2",
