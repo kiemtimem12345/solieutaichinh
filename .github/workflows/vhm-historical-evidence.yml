@@ -1,11 +1,7 @@
 name: VHM historical evidence recovery
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'scripts/recover_vhm_historical_pb.py'
-      - 'scripts/recover_vhm_historical_sources.py'
-      - '.github/workflows/vhm-historical-evidence.yml'
+  # Initial recovery 48228186049; manual dispatch only. Do not rerun cached prices.
 permissions:
   contents: read
 jobs:
