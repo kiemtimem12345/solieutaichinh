@@ -1,6 +1,6 @@
 {
   "ticker": "NLG",
-  "status": "four_pb_four_core_periods_pending_ci",
+  "status": "five_pb_five_core_periods_pending_ci",
   "base_commit": "176b618cfd11373f51c518bddb7103128aaaad92",
   "prior_BSR": {
     "status": "complete_core_with_queued_exceptions",
@@ -134,8 +134,8 @@
         "noncontrolling_equity",
         "share_capital"
       ],
-      "cash_status": "pending_original_vintage_comparison",
-      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "cash_status": "original_FY_minus_9m_exact_sections_two_component_groups_withheld",
+      "pb_status": "source_visual_verified_pending_ci",
       "prior_core": {
         "total_assets": 26564514,
         "total_liabilities": 11740270,
@@ -148,7 +148,16 @@
         "investing_cash_flow": null,
         "financing_cash_flow": 1228304,
         "cash_ending": null
-      }
+      },
+      "equity_exact_vnd": 14824244311089,
+      "nci_exact_vnd": 2162019015798,
+      "parent_equity_exact_vnd": 12662225295291,
+      "shares_outstanding": 485097383,
+      "price_vnd": 30450,
+      "market_cap_vnd": 14771215312350,
+      "bvps_vnd": 26102.439920379864,
+      "pb": 1.17,
+      "b01_b02_b03_audit": "reports/source-audits/NLG-2025Q4-original-B01-B02-B03-visual.json"
     },
     {
       "period": "2026-Q1",
@@ -264,7 +273,7 @@
     },
     "policy": "Preserve verified Q3 core and reviewed H1 comparator; only missing ownership note if required. No assumption of actual outstanding from share capital alone."
   },
-  "next": "Confirm CI; read Q4/2025 from existing artifact, compare audited FY if needed. Do not repeat Q1-Q3 or prices.",
+  "next": "Verify CI; compare audited FY 2025 capital contribution labels and cash basis; process Q1/Q2 2026 from existing artifact. Preserve prices and all verified original periods.",
   "price_evidence": {
     "run": 48191021625,
     "job": 147918543843,
@@ -1335,6 +1344,22 @@
       "delta_vnd": 439507597416,
       "audit": "reports/source-audits/NLG-2025Q3-original-B01-B02-B03-visual.json",
       "policy": "Positive delta of cumulative gross payment; withhold quarter only."
+    },
+    {
+      "period": "2025-Q4",
+      "type": "source_cash_component_ambiguity",
+      "field": "noncontrolling_capital_contributions",
+      "delta_vnd": 2499587275000,
+      "audit": "reports/source-audits/NLG-2025Q4-original-B01-B02-B03-visual.json",
+      "policy": "Printed code31 labeled NCI contributions. Q4 increase exactly equals parent equity issue including premium. Do not publish as NCI or infer actual receipt reclassification without audited cash note. Retain original code31 separately."
+    },
+    {
+      "period": "2025-Q4",
+      "type": "source_cash_component_ambiguity",
+      "field": "noncontrolling_capital_returns",
+      "delta_vnd": 1357837500,
+      "audit": "reports/source-audits/NLG-2025Q4-original-B01-B02-B03-visual.json",
+      "policy": "Positive quarterly difference of cumulative gross payment; withhold quarter only, retain signed FY."
     }
   ],
   "reviewed_H1_2025_audit": "reports/source-audits/NLG-2025Q3-original-B01-B02-B03-visual.json"
