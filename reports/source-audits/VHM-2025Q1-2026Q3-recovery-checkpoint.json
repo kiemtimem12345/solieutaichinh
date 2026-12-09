@@ -1,0 +1,215 @@
+{
+  "ticker": "VHM",
+  "status": "historical_recovery_prepared",
+  "base_commit": "a2ca6394c0bb0225dacfcd16a3e0b8dc8e215dcc",
+  "prior_NLG": {
+    "status": "released_verified_core_with_terminal_exceptions",
+    "main_ci": 48227996060,
+    "production": 48227996117
+  },
+  "policy": "docs/financial-normalization-sop.md",
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 1/VHM_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "source_sha256": "fcdd20d35144219e0c03e5b80382719665995cb065637b1ab87f729c95069a24",
+      "missing": [
+        "investing_cash_flow",
+        "pb",
+        "noncontrolling_equity",
+        "share_capital"
+      ],
+      "cash_status": "pending_original_vintage_comparison",
+      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "prior_core": {
+        "total_assets": 561503558,
+        "total_liabilities": 338107549,
+        "equity": 223396009,
+        "revenue": 15697817,
+        "net_profit": 2652034,
+        "roa": 1.8847,
+        "roe": 4.7769,
+        "operating_cash_flow": 10090,
+        "investing_cash_flow": null,
+        "financing_cash_flow": 6609241,
+        "cash_ending": 21492706
+      }
+    },
+    {
+      "period": "2025-Q2",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 2/VHM_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+      "source_sha256": "76ea6eb4368dcfd22f2495856a23b92080840294ea36dcef2c37d336767f4304",
+      "missing": [
+        "revenue",
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow",
+        "pb",
+        "noncontrolling_equity",
+        "share_capital"
+      ],
+      "cash_status": "pending_original_vintage_comparison",
+      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "prior_core": {
+        "total_assets": 658041377,
+        "total_liabilities": 427429957,
+        "equity": 230611420,
+        "revenue": null,
+        "net_profit": 8225998,
+        "roa": 5.3961,
+        "roe": 14.4949,
+        "operating_cash_flow": null,
+        "investing_cash_flow": null,
+        "financing_cash_flow": null,
+        "cash_ending": 48674124
+      }
+    },
+    {
+      "period": "2025-Q3",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 3/VHM_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
+      "source_sha256": "a3df7839246ff1ced802a7b1694a680958ff3a327b70e048fcbfade797a104db",
+      "missing": [
+        "revenue",
+        "pb",
+        "noncontrolling_equity",
+        "share_capital"
+      ],
+      "cash_status": "pending_original_vintage_comparison",
+      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "prior_core": {
+        "total_assets": 768264553,
+        "total_liabilities": 533334874,
+        "equity": 234929679,
+        "revenue": null,
+        "net_profit": 4435641,
+        "roa": 2.4879,
+        "roe": 7.6223,
+        "operating_cash_flow": 539639,
+        "investing_cash_flow": -82804418,
+        "financing_cash_flow": 166226,
+        "cash_ending": null
+      }
+    },
+    {
+      "period": "2025-Q4",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 4/VHM_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
+      "source_sha256": "767b0c6ded8f9c08b9168dcb92a23518859ebaf515eb5490bb7055683c6138ec",
+      "missing": [
+        "revenue",
+        "pb",
+        "noncontrolling_equity",
+        "share_capital"
+      ],
+      "cash_status": "pending_original_vintage_comparison",
+      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "prior_core": {
+        "total_assets": 786375247,
+        "total_liabilities": 538469649,
+        "equity": 247905598,
+        "revenue": null,
+        "net_profit": 26797395,
+        "roa": 13.7896,
+        "roe": 44.4001,
+        "operating_cash_flow": -7519138,
+        "investing_cash_flow": -82766983,
+        "financing_cash_flow": 847949,
+        "cash_ending": null
+      }
+    },
+    {
+      "period": "2026-Q1",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY 1/VHM_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+      "source_sha256": "58e9e928c9ce43da65835114f4c9dc3220c5433ad6cb8f18640f387164f3bb8f",
+      "missing": [
+        "revenue",
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow",
+        "pb",
+        "noncontrolling_equity",
+        "share_capital"
+      ],
+      "cash_status": "pending_original_vintage_comparison",
+      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "prior_core": {
+        "total_assets": 869974503,
+        "total_liabilities": 597132268,
+        "equity": 272842235,
+        "revenue": null,
+        "net_profit": 22509739,
+        "roa": 10.872,
+        "roe": 34.5806,
+        "operating_cash_flow": null,
+        "investing_cash_flow": null,
+        "financing_cash_flow": null,
+        "cash_ending": null
+      }
+    },
+    {
+      "period": "2026-Q2",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY 2/VHM_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
+      "source_sha256": "83a37704311f6c21c885e5585fd76eee5a5170b3d26ae5571502b1c93c45f98d",
+      "missing": [
+        "revenue",
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow",
+        "pb",
+        "noncontrolling_equity",
+        "share_capital"
+      ],
+      "cash_status": "pending_original_vintage_comparison",
+      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "prior_core": {
+        "total_assets": 1110736206,
+        "total_liabilities": 836731048,
+        "equity": 274005158,
+        "revenue": null,
+        "net_profit": 25625357,
+        "roa": 10.35,
+        "roe": 37.4881,
+        "operating_cash_flow": null,
+        "investing_cash_flow": null,
+        "financing_cash_flow": null,
+        "cash_ending": 53178983
+      }
+    },
+    {
+      "period": "2026-Q3",
+      "source": "https://cdn.financialreports.eu/financialreports/media/filings/67052/2026/RNS/67052_rns_2026-11-03_f41b27a5-cb39-4dee-8445-022fc446caff.pdf",
+      "scope": "consolidated",
+      "missing": [
+        "pb"
+      ],
+      "cash_status": "verified_preserve",
+      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "prior_core": {
+        "total_assets": 1339198759,
+        "total_liabilities": 1031406346,
+        "equity": 307792413,
+        "revenue": 85364008,
+        "net_profit": 23021010,
+        "roa": 7.51,
+        "roe": 31.08,
+        "operating_cash_flow": 92493627,
+        "investing_cash_flow": -105672777,
+        "financing_cash_flow": -470946,
+        "cash_ending": 39530384
+      }
+    }
+  ],
+  "reuse": {
+    "q3_reviewed_H1_audit": "reports/source-audits/VHM-2026Q3-visual-million-vnd-reviewed-H1.json",
+    "source_artifact_id": 15927332473,
+    "source_hashes": {
+      "q3_signed_mirror": "b381af0a4e15300fddff0d0833dae227b5a59c3c3bdbf2b555b610a5cacaaae7",
+      "h1_corrected_signed_mirror": "a64033fd35eb40b1f2fd3670e9e877ba479a3acb6d69d148589f8394f885c854"
+    },
+    "source_precision_policy": "Original statements rounded to million VND. Retain printed totals and components independently; six observed +/-1 million residuals in detailed B02 are compatible with source rounding but no unrounded figures available. Main B01 balance and cash bridge remain exact at published precision. Cross-vintage B02 deltas retained, no replacement with implied values.",
+    "q3_equity_reported_million_vnd": 307792413,
+    "q3_nci_reported_million_vnd": 21044426,
+    "q3_share_capital_reported_million_vnd": 82148240,
+    "policy": "Preserve verified Q3 core and corrected reviewed H1 comparator; use reported million VND precision and documented rounding, not fabricated exact VND. Only missing ownership note for Q3. Actual shares not inferred from rounded share capital."
+  },
+  "next": "Recover six originals and seven unadjusted closes; verify source unit, quarter and YTD, actual ordinary shares and NCI. Preserve existing Q3 core."
+}
