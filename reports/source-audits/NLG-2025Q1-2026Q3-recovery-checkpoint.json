@@ -1,6 +1,6 @@
 {
   "ticker": "NLG",
-  "status": "six_pb_six_core_periods_pending_ci",
+  "status": "seven_pb_seven_b01_b02_six_quarter_CFO_one_withheld_pending_ci",
   "base_commit": "176b618cfd11373f51c518bddb7103128aaaad92",
   "prior_BSR": {
     "status": "complete_core_with_queued_exceptions",
@@ -206,8 +206,8 @@
         "noncontrolling_equity",
         "share_capital"
       ],
-      "cash_status": "pending_original_vintage_comparison",
-      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "cash_status": "original_H1_verified_CFI_CFF_quarter_CFO_net_mixed_vintage_withheld",
+      "pb_status": "source_visual_verified_pending_ci",
       "prior_core": {
         "total_assets": 25475548,
         "total_liabilities": 10931257,
@@ -220,7 +220,16 @@
         "investing_cash_flow": 160428,
         "financing_cash_flow": 63000,
         "cash_ending": 3767719
-      }
+      },
+      "equity_exact_vnd": 14544291089321,
+      "nci_exact_vnd": 2046224924170,
+      "parent_equity_exact_vnd": 12498066165151,
+      "shares_outstanding": 485097383,
+      "price_vnd": 26150,
+      "market_cap_vnd": 12685296565450,
+      "bvps_vnd": 25764.035435233425,
+      "pb": 1.01,
+      "b01_b02_b03_audit": "reports/source-audits/NLG-2026Q2-original-and-reviewed-H1-cash-vintage.json"
     },
     {
       "period": "2026-Q3",
@@ -282,7 +291,7 @@
     },
     "policy": "Preserve verified Q3 core and reviewed H1 comparator; only missing ownership note if required. No assumption of actual outstanding from share capital alone."
   },
-  "next": "Verify Q1 CI; Q2 original vs reviewed H1; no repeat source or price recovery.",
+  "next": "Verify final source checks, audited FY2025 capital contribution labels, browser tests for seven P/B and Q2 blank CFO; release only verified fields.",
   "price_evidence": {
     "run": 48191021625,
     "job": 147918543843,
@@ -1369,6 +1378,13 @@
       "delta_vnd": 1357837500,
       "audit": "reports/source-audits/NLG-2025Q4-original-B01-B02-B03-visual.json",
       "policy": "Positive quarterly difference of cumulative gross payment; withhold quarter only, retain signed FY."
+    },
+    {
+      "period": "2026-Q2",
+      "type": "circular99_opening_cash_reclassification",
+      "delta_vnd": -35132056810,
+      "audit": "reports/source-audits/NLG-2026Q2-original-and-reviewed-H1-cash-vintage.json",
+      "policy": "Q1 closing and H1 source opening use different comparative classification. Exact mixed-vintage arithmetic retained, not published as actual standalone CFO or net movement. CFI/CFF and their arithmetic components corroborated by reviewed H1, publish with disclosed basis. No reclassification adjustment entered as FX or cash flow. Need comparable Q1 restated cash bridge to release CFO and net."
     }
   ],
   "reviewed_H1_2025_audit": "reports/source-audits/NLG-2025Q3-original-B01-B02-B03-visual.json"
