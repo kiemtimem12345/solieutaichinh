@@ -890,7 +890,24 @@
         },
         "quarter_cashflow_basis": "9M signed original minus corrected EY reviewed H1; identical annual opening and exact published cash bridge",
         "quarter_asset_disposal_status": "pending_comparable_gross_receipt_source",
-        "quarter_asset_disposal_delta_million_vnd": -464589
+        "quarter_asset_disposal_delta_million_vnd": -464589,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 68500,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVHM~date%3A2026-09-30&size=10",
+          "ordinary_shares_outstanding": 8214824008,
+          "total_equity_million_vnd": 307792413,
+          "nci_million_vnd": 21044426,
+          "parent_equity_million_vnd": 286747987,
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/VHM_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=62",
+          "share_visual_verified": true,
+          "source_audit_ledger": "reports/source-audits/VHM-2026Q3-visual-million-vnd-reviewed-H1.json",
+          "audit": "reports/source-audits/VHM-2025Q1-2026Q3-recovery-checkpoint.json",
+          "volume_crosscheck_status": "matched",
+          "precision": "Parent book equity reported in million VND; not unrounded VND. Parent ordinary shares verified directly, not inferred from nominal capital; subsidiary preference-share disclosures do not change the dashboard reported parent-equity definition."
+        }
       },
       "total_assets": 1339198759,
       "current_assets": 930807696,
@@ -1005,7 +1022,7 @@
       "roe": 31.08,
       "average_total_assets": 1226195972.5,
       "average_equity": 296282611.5,
-      "pb": null,
+      "pb": 1.96,
       "asset_disposal_proceeds": null,
       "financial_line_items_extracted_fields": [
         "total_assets",
@@ -1240,7 +1257,12 @@
       "financial_line_items_rejected_fields": [
         "asset_disposal_proceeds"
       ],
-      "financial_line_items_note": "Giữ số triệu đồng công bố; sáu chênh lệch +/-1 triệu trong B02 không điều chỉnh. B03 riêng quý = 9T trừ H1 soát xét đính chính. Mã22 thu thanh lý 9T thấp hơn H1 464589 triệu, riêng quý chưa xác minh, giữ null; 9T và CFI giữ số nguồn."
+      "financial_line_items_note": "Giữ số triệu đồng công bố; sáu chênh lệch +/-1 triệu trong B02 không điều chỉnh. B03 riêng quý = 9T trừ H1 soát xét đính chính. Mã22 thu thanh lý 9T thấp hơn H1 464589 triệu, riêng quý chưa xác minh, giữ null; 9T và CFI giữ số nguồn.",
+      "price": 68500,
+      "bvps": 34906.16314126154,
+      "market_cap": 562715444.548,
+      "parent_equity": 286747987,
+      "shares_outstanding": 8214824008
     }
   ],
   "note": "Đã nhập 10 kỳ liên tục Q1/2024–Q2/2026 từ BCTC hợp nhất trên chỉ mục VietstockFinance. Tổng tài sản = nợ phải trả + vốn chủ sở hữu và LNST = LNST cổ đông mẹ + lợi ích CĐ không kiểm soát được kiểm tra theo từng quý. Q2/2024 và Q2/2025 được tính/đối chiếu từ số liệu lũy kế và báo cáo năm; Q1/Q2 2026 đã đối chiếu lại cột lợi nhuận riêng quý với cột lũy kế 6 tháng để tránh nhầm số quý với số lũy kế. Kho báo cáo vẫn giữ needs_review cho bước rà soát trực quan cuối cùng.",
