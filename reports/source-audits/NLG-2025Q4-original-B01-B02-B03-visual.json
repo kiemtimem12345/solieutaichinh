@@ -242,5 +242,19 @@
     "financing_cash_flow_ytd": 1273304,
     "net_cash_change_ytd": 985,
     "cash_beginning_reported_ytd": 90
+  },
+  "annual_report_corroboration": {
+    "url": "https://mizukiparknamlong.vn/wp-content/uploads/2026/04/Tai-lieu-Dai-Hoi-Co-Dong-Nam-Long-Group-2026.pdf",
+    "source_type": "2025 annual report reproducing consolidated financial statements",
+    "text_verified": true,
+    "visual_verified": false,
+    "screenshot_attempt": "inaccessible",
+    "code31_label": "Nhận góp vốn của cổ đông không kiểm soát",
+    "code31_vnd": 2544587275000,
+    "code32_vnd": -258500000000,
+    "share_issue_capital_vnd": 1000220790000,
+    "share_issue_premium_vnd": 1499366485000,
+    "closing_cash_vnd": 6814304742347,
+    "policy": "Annual report text corroborates original label and amounts, no explicit breakdown of cash by owner type; keep quarantine and raw code31 separately, pending official clarification. Not a second visual audit."
   }
 }
