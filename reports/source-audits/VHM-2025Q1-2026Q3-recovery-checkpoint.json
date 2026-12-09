@@ -1,6 +1,6 @@
 {
   "ticker": "VHM",
-  "status": "seven_raw_closes_cached_historical_recovery",
+  "status": "seven_raw_closes_cached_q3_pb_verified_historical_recovery",
   "base_commit": "a2ca6394c0bb0225dacfcd16a3e0b8dc8e215dcc",
   "prior_NLG": {
     "status": "released_verified_core_with_terminal_exceptions",
@@ -182,7 +182,7 @@
         "pb"
       ],
       "cash_status": "verified_preserve",
-      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "pb_status": "source_visual_verified_pending_ci",
       "prior_core": {
         "total_assets": 1339198759,
         "total_liabilities": 1031406346,
@@ -195,6 +195,27 @@
         "investing_cash_flow": -105672777,
         "financing_cash_flow": -470946,
         "cash_ending": 39530384
+      },
+      "equity_reported_million_vnd": 307792413,
+      "nci_reported_million_vnd": 21044426,
+      "parent_equity_reported_million_vnd": 286747987,
+      "shares_outstanding": 8214824008,
+      "price_vnd": 68500,
+      "market_cap_vnd": 562715444548000,
+      "bvps_vnd": 34906.16314126154,
+      "pb": 1.96,
+      "ownership": {
+        "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/VHM_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+        "source_page_1_based": 62,
+        "printed_page": 57,
+        "note": "26.3",
+        "issued": 8214824008,
+        "outstanding": 8214824008,
+        "beginning": 4107412004,
+        "preferred_parent_shares": 0,
+        "par_vnd": 10000,
+        "visual_verified": true,
+        "method": "Vietstock original PDF screenshot; prior signed mirror artifact no longer available. No claim of identical file hash to prior mirror. B02 p13 visual confirms revenue_ytd 202585886 million VND (web text locator transcribed 202565886 incorrectly)."
       }
     }
   ],
@@ -211,7 +232,7 @@
     "q3_share_capital_reported_million_vnd": 82148240,
     "policy": "Preserve verified Q3 core and corrected reviewed H1 comparator; use reported million VND precision and documented rounding, not fabricated exact VND. Only missing ownership note for Q3. Actual shares not inferred from rounded share capital."
   },
-  "next": "Recover six originals and seven unadjusted closes; verify source unit, quarter and YTD, actual ordinary shares and NCI. Preserve existing Q3 core.",
+  "next": "Confirm CI; inspect six originals when recovered, preserve already verified Q3 statements and prices. Source-reported million precision, exact shares per date.",
   "price_evidence": {
     "run": 48228186049,
     "job": 148045059347,
