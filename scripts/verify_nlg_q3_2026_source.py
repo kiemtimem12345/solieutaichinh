@@ -66,3 +66,28 @@ assert row["pb"]==check_ownership(q["equity"],q["noncontrolling_equity"],row["sh
 print("PASS NLG Q3 2026 P/B 0.83 and seven matched historical raw prices")
 assert len(l["checks"])==66 and all(v==0 for v in l["checks"].values())
 print("PASS NLG Q3 and EY H1: 66 exact VND checks, two offsetting vintage differences, quarter cash bridge and gross borrowing quarantine")
+
+# Q1 2025 original exact B01/B02/B03 and ordinary shares note.
+o=load("reports/source-audits/NLG-2025Q1-original-B01-B02-B03-visual.json")
+r1=rows[0]; b1=o["exact_b01"]; i1=o["exact_b02"]; c1=o["exact_b03"]
+assert o["scope"]=="consolidated" and o["artifact_id"]==16231022981
+assert o["pdf_sha256"]==r1["source_archive_sha256"] and len(o["checks"])==20 and all(v==0 for v in o["checks"].values())
+for key,val in {**b1,**i1,**c1}.items(): assert r1[key]*1000000==val,key
+for key,val in i1.items(): assert r1[key+"_ytd"]*1000000==val,key
+for key,val in c1.items(): assert r1["cash_beginning_reported_ytd" if key=="cash_beginning" else key+"_ytd"]*1000000==val,key
+assert b1["total_assets"]==b1["total_liabilities"]+b1["equity"]==b1["current_assets"]+b1["non_current_assets"]
+assert b1["equity"]==sum(b1[x] for x in ("share_capital","share_premium","development_fund","other_equity_funds","retained_earnings","noncontrolling_equity"))
+assert i1["revenue"]-i1["cost_of_goods_sold"]==i1["gross_profit"]
+assert i1["gross_profit"]+i1["financial_income"]-i1["financial_expense"]+i1["associate_profit"]-i1["selling_expense"]-i1["admin_expense"]==i1["operating_profit"]
+assert i1["income_tax_current"]+i1["income_tax_deferred"]==i1["income_tax"]
+assert i1["pretax_profit"]-i1["income_tax"]==i1["net_profit"]==i1["net_profit_attributable"]+i1["net_profit_noncontrolling"]
+assert c1["operating_cash_flow"]+c1["investing_cash_flow"]+c1["financing_cash_flow"]==c1["net_cash_change"]
+assert c1["cash_beginning"]+c1["net_cash_change"]==c1["cash_ending"]==b1["cash_and_equivalents"]
+assert sum(c1[x] for x in ("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","equity_investment_disbursements","investment_income_received"))==c1["investing_cash_flow"]
+assert c1["new_borrowings"]+c1["borrowing_repayments"]+c1["dividends_paid"]==c1["financing_cash_flow"]
+assert o["ownership"]["visual_verified"] and o["ownership"]["source_page_1_based"]==87
+assert r1["shares_outstanding"]==o["ownership"]["shares_outstanding"]==385075304
+assert r1["parent_equity"]*1000000==b1["equity"]-b1["noncontrolling_equity"]
+assert r1["price"]==a["price_evidence"]["rows"][0]["price_vnd"]==34250
+assert r1["pb"]==check_ownership(b1["equity"],b1["noncontrolling_equity"],r1["shares_outstanding"],r1["price"])==Decimal("1.35")
+print("PASS NLG Q1 2025 original signed B01/B02/B03, 20 exact checks and actual ordinary share count")
