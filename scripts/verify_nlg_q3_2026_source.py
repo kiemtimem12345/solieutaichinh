@@ -218,3 +218,63 @@ assert r4["parent_equity"]*1000000==b4["equity"]-b4["noncontrolling_equity"]
 assert r4["price"]==a["price_evidence"]["rows"][3]["price_vnd"]==30450
 assert r4["pb"]==check_ownership(b4["equity"],b4["noncontrolling_equity"],r4["shares_outstanding"],r4["price"])==Decimal("1.17")
 print("PASS NLG Q4 2025 signed original statements, 54 exact checks, actual share increase and code31/32 guards")
+
+# 2026 Q1 original and Q2 original H1 with Circular 99 comparative reclassification.
+from source_evidence_policy import quarter_average_return
+v1=load("reports/source-audits/NLG-2026Q1-original-B01-B02-B03-visual.json")
+v2=load("reports/source-audits/NLG-2026Q2-original-and-reviewed-H1-cash-vintage.json")
+q1,q2=rows[4:6]
+b1n,i1n,c1n=(v1[k] for k in ("exact_b01","exact_b02","exact_b03"))
+b2n,i2n,y2n,h2n,c2n=(v2[k] for k in ("exact_b01","exact_b02","exact_h1_b02","exact_h1_b03","exact_q2_b03_mixed_vintage_arithmetic"))
+for r,v,b,i,yt in ((q1,v1,b1n,i1n,i1n),(q2,v2,b2n,i2n,y2n)):
+    assert v["pdf_sha256"]==r["source_archive_sha256"] and v["scope"]=="consolidated"
+    assert all(x==0 for x in v["checks"].values())
+    for key,val in {**b,**i}.items(): assert r[key]*1000000==val,key
+    for key,val in yt.items(): assert r[key+"_ytd"]*1000000==val,key
+    assert b["total_assets"]==b["total_liabilities"]+b["equity"]==b["current_assets"]+b["non_current_assets"]
+    assert b["non_current_assets"]==sum(b[k] for k in ("long_term_receivables","fixed_assets","biological_assets","investment_property","long_term_construction_in_progress","long_term_investments","other_non_current_assets"))
+    assert b["equity"]==sum(b[k] for k in ("share_capital","share_premium","other_owner_capital","development_fund","other_equity_funds","retained_earnings","noncontrolling_equity"))
+    assert v["ownership"]["visual_verified"] and r["shares_outstanding"]==v["ownership"]["shares_outstanding"]==485097383
+    assert r["parent_equity"]*1000000==b["equity"]-b["noncontrolling_equity"]
+    assert r["pb"]==check_ownership(b["equity"],b["noncontrolling_equity"],r["shares_outstanding"],r["price"])
+    assert r["price"]==next(x["price_vnd"] for x in a["price_evidence"]["rows"] if x["period"]==r["period"])
+    for t in (i,yt):
+        assert t["revenue"]-t["cost_of_goods_sold"]==t["gross_profit"]
+        assert t["gross_profit"]+t["investment_property_disposal_gain"]+t["financial_income"]-t["financial_expense"]+t["associate_profit"]-t["selling_expense"]-t["admin_expense"]==t["operating_profit"]
+        assert t["other_income"]-t["other_expense"]==t["other_profit"]
+        assert t["operating_profit"]+t["other_profit"]==t["pretax_profit"]
+        assert t["income_tax_current"]+t["income_tax_deferred"]==t["income_tax"]
+        assert t["pretax_profit"]-t["income_tax"]==t["net_profit"]==t["net_profit_attributable"]+t["net_profit_noncontrolling"]
+assert len(v1["checks"])==20 and len(v2["checks"])==57
+assert q1["pb"]==Decimal("1.11") and q2["pb"]==Decimal("1.01")
+assert q1["roa"]==quarter_average_return(i1n["net_profit"],v1["opening_comparator"]["total_assets"],b1n["total_assets"])==Decimal("1.67")
+assert q1["roe"]==quarter_average_return(i1n["net_profit"],v1["opening_comparator"]["equity"],b1n["equity"])==Decimal("2.95")
+assert q2["roa"]==quarter_average_return(i2n["net_profit"],b1n["total_assets"],b2n["total_assets"])==Decimal("1.03")
+assert q2["roe"]==quarter_average_return(i2n["net_profit"],b1n["equity"],b2n["equity"])==Decimal("1.80")
+for key,val in c1n.items():
+    assert q1[key]*1000000==val==q1["cash_beginning_reported_ytd" if key=="cash_beginning" else key+"_ytd"]*1000000,key
+for key,val in y2n.items(): assert val==i1n[key]+i2n[key]==h[key],key
+for key,val in h2n.items():
+    assert q2["cash_beginning_reported_ytd" if key=="cash_beginning" else key+"_ytd"]*1000000==val,key
+    if key not in ("cash_beginning","cash_ending"): assert c2n[key]==val-c1n[key],key
+for key,val in c2n.items():
+    if key in ("operating_cash_flow","net_cash_change"):
+        assert q2[key] is None and key in q2["financial_line_items_rejected_fields"]
+        assert key not in q2["financial_line_items_manually_verified_fields"]
+    else: assert q2[key]*1000000==val,key
+for t in (c1n,h2n,c2n):
+    assert t["operating_cash_flow"]+t["investing_cash_flow"]+t["financing_cash_flow"]==t["net_cash_change"]
+    assert sum(t[k] for k in ("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","equity_investment_disbursements","investment_income_received"))==t["investing_cash_flow"]
+    assert sum(t[k] for k in ("noncontrolling_capital_contributions","new_borrowings","borrowing_repayments","dividends_paid"))==t["financing_cash_flow"]
+for t,b in ((c1n,b1n),(h2n,b2n)):
+    assert t["cash_beginning"]+t["net_cash_change"]==t["cash_ending"]==b["cash_and_equivalents"]
+v=v2["cash_vintage"]; n=v["reviewed_note37"]
+assert n["visual_verified"] and n["pdf_page_1_based"]==65
+assert h2n["cash_beginning"]-c1n["cash_beginning"]==v["original_delta_vnd"]==-33084719822
+assert h["cash_beginning_reported_ytd"]-c1n["cash_beginning"]==v["reviewed_delta_vnd"]==n["cash_reclassification_vnd"]+n["cash_equivalents_reclassification_vnd"]==-35132056810
+assert c2n["cash_beginning"]==c1n["cash_ending"]
+assert c2n["cash_beginning"]+c2n["net_cash_change"]+v["original_delta_vnd"]==c2n["cash_ending"]==h["cash_ending"]
+assert h["operating_cash_flow"]-h2n["operating_cash_flow"]==-(h["cash_beginning_reported_ytd"]-h2n["cash_beginning"])
+assert h["investing_cash_flow"]==h2n["investing_cash_flow"] and h["financing_cash_flow"]==h2n["financing_cash_flow"]
+assert all(r["pb"] is not None for r in rows)
+print("PASS NLG Q1/Q2 2026 signed originals, seven P/B, Circular 99 opening reclassification and withheld mixed-vintage CFO/net")
