@@ -7,6 +7,10 @@ on:
       - 'assets/**'
       - 'data/**'
       - 'scripts/verify_live_site.py'
+      - 'reports/FINANCIAL-VALUATION-SOP.md'
+      - 'PROJECT_AUTOMATION_RULES.md'
+      - 'reports/financial-exception-queue.json'
+      - 'reports/source-audits/*-pb-checkpoint.json'
       - '.github/workflows/verify-live-site.yml'
   workflow_dispatch:
 permissions:
