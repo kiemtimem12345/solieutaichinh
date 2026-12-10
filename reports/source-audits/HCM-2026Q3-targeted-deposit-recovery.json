@@ -42,5 +42,31 @@
   },
   "production_eligible": false,
   "financial_changes": false,
-  "next": "Review H1 pages 22,31,40,50 and risk notes 66–91 with targeted visual evidence; do not repeat five English pages. Keep HCM open per latest user instruction; no switch."
+  "next": "Keep HCM open. Inspect remaining H1 notes 66–91 with bounded OCR only where useful; seek official restated H1 or deposit maturity confirmation. No financial release without comparable June basis.",
+  "h1_additional_text_review": {
+    "source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/20260814_HCM_Bao_cao_tai_chinh_ban_nien_2026_da_soat_xet_f1c3bc87ad/20260814_HCM_Bao_cao_tai_chinh_ban_nien_2026_da_soat_xet_f1c3bc87ad.pdf",
+    "pages": [
+      22,
+      86,
+      89,
+      90
+    ],
+    "web_text_verified": true,
+    "visual_verified": false,
+    "screenshot_failed_pages": [
+      22,
+      31,
+      40,
+      50,
+      86,
+      91
+    ],
+    "bank_deposits_vnd": 2201704507300,
+    "warrant_collateral_vnd": 381500000000,
+    "transferable_cd_vnd": 0,
+    "interest_receivable_opening_vnd": 102358284342,
+    "interest_receivable_closing_vnd": 128250650262,
+    "interest_receivable_delta_vnd": 25892365920,
+    "conclusion": "Credit risk disclosure confirms bank balances; liquidity table concerns liabilities, not original maturity of deposits. Interest rate note says fixed short-term rates but no deposit-specific principal/maturity. Do not infer principal from interest receivable."
+  }
 }
