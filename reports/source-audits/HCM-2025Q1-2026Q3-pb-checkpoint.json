@@ -1,6 +1,6 @@
 {
   "ticker": "HCM",
-  "status": "seven_pb_partial_cfi_cff_and_scope_normalized_pending_ci",
+  "status": "field_level_exception_closure_candidate_pending_ci",
   "base_commit": "6da21a7ad02bd0e3a0fa0a15a518a4b0000c9c9e",
   "previous_SHS": {
     "validate": 48055327399,
@@ -215,7 +215,7 @@
   ],
   "cash_q3": {
     "source_audit": "reports/source-audits/HCM-2026Q3-visual-exact-vnd-cash-vintage.json",
-    "status": "cfi_cff_partial_release_pending_ci_cfo_quarantined",
+    "status": "cfi_cff_verified_cfo_quarantined_bounded_recovery_exhausted",
     "opening_reclassified_vnd": 2051828797630,
     "diagnostic_net_subtraction_vnd": 1983249138607,
     "actual_cash_delta_vnd": -68579659023,
@@ -348,7 +348,7 @@
       "audited_source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/HSC_FY_25_VAS_Signed_VN_4627c391d7/HSC_FY_25_VAS_Signed_VN_4627c391d7.pdf#page=75"
     }
   },
-  "next": "Verify CI at updated scope; ensure all seven periods in standalone view and no consolidated mislabel. CFO Q3 comparable June cash remains queued until new source; no repeat prices.",
+  "next": "Verify exact-head CI and browser, merge then verify production; close processing with exception only after gates. Reopen CFO only with new comparable June evidence.",
   "price_evidence": {
     "run": 48065319035,
     "job": 147473744889,
@@ -861,5 +861,18 @@
     ],
     "decision": "Classify all seven issuer own-company reports as standalone (not consolidated). Existing Q3 2026 scope verification retained. Scope classification does not assert no subsidiaries forever, nor full visual verification of older statements.",
     "recheck": "Check scope again when FY2026 report is available, especially new subsidiary formation."
+  },
+  "closure_evidence": {
+    "previous_main": "a2ca6394c0bb0225dacfcd16a3e0b8dc8e215dcc",
+    "previous_validate_job": 148044412932,
+    "previous_production_job": 148044412563,
+    "source_recovery": "docs/MIGRATION-CHECKPOINT-2026-12-10.md",
+    "withheld_fields": [
+      "operating_cash_flow",
+      "net_cash_change",
+      "cash_beginning"
+    ],
+    "blocks_sequential_processing": false,
+    "final_closure_pending_ci_and_production": true
   }
 }
