@@ -8,6 +8,9 @@ on:
       - 'scripts/verify_hcm_browser.cjs'
       - 'scripts/verify_hcm_q3_partial_source.py'
       - 'reports/source-audits/HCM-2026Q3-visual-exact-vnd-cash-vintage.json'
+      - 'reports/source-audits/HCM-2025Q1-2026Q3-pb-checkpoint.json'
+      - 'reports/financial-exception-queue.json'
+      - 'reports/FINANCIAL-VALUATION-SOP.md'
       - '.github/workflows/hcm-browser.yml'
 permissions:
   contents: read
