@@ -42,7 +42,7 @@
   },
   "production_eligible": false,
   "financial_changes": false,
-  "next": "Check v6 install/interface CI. Authorized FHSC query requires configured source key, manual main workflow. No duplicate naive CFO; seek source-specific comparable June principal. HCM remains open.",
+  "next": "Keep HCM active; seek corrected H1 or original-maturity deposit detail at June 30. Do not use original Q3 erroneous Note 3.1 as June comparable cash; do not repeat Vietstock H1 mirror. Verify V2 source hash and use existing evidence ledger for B01/B03.",
   "h1_additional_text_review": {
     "source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/20260814_HCM_Bao_cao_tai_chinh_ban_nien_2026_da_soat_xet_f1c3bc87ad/20260814_HCM_Bao_cao_tai_chinh_ban_nien_2026_da_soat_xet_f1c3bc87ad.pdf",
     "pages": [
@@ -100,5 +100,55 @@
       "key_required": "FHSC_API_KEY",
       "public_artifact_financial_data": false
     }
+  },
+  "user_uploaded_q3_original": {
+    "filename": "HCM_Baocaotaichinh_Q3_2026.pdf",
+    "sha256": "24387885ae8a0946ca10ba4f8a8bc397c5712178224f5e4f0aa17a1e8ac7d302",
+    "pages": 62,
+    "bytes": 10931734,
+    "disclosure_date": "2026-10-20",
+    "visual_pdf_pages": [
+      3,
+      11,
+      36
+    ],
+    "b01_cash_vnd": 2133809024226,
+    "b03_closing_cash_vnd": 2133809024226,
+    "note3_1_original": {
+      "cash_on_hand_vnd": 703975949,
+      "bank_deposits_vnd": 2201684707300,
+      "total_vnd": 2202388683249
+    },
+    "note3_1_residual_vnd": 68579659023,
+    "issuer_v2": {
+      "url": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/2026/11/HSC-BCTC_Q3.2026_VIE_V2.pdf",
+      "pinned_ledger_sha256": "ab0f344908015b386619f96011399fe1550310768ae7a61f0db6007bcee175f1",
+      "note3_1": {
+        "cash_on_hand_vnd": 703975949,
+        "bank_deposits_vnd": 2133105048277,
+        "total_vnd": 2133809024226
+      },
+      "pdf_page": 35,
+      "text_reviewed_current_turn": true,
+      "screenshot_failed_current_turn": true,
+      "new_full_hash_verified": false
+    },
+    "checks": {
+      "original_note_components": 0,
+      "v2_note_components": 0,
+      "v2_note_vs_b01": 0,
+      "original_note_vs_b01": 68579659023,
+      "original_note_equals_reviewed_h1_closing": true
+    },
+    "conclusion": "Original uploaded Q3 Note 3.1 inconsistent with B01/B03; issuer V2 text corrects the bank balance by exact 68579659023 VND. Retain already verified B01/B03 and V2 basis. Original Note total matching H1 is not evidence of comparable June cash or term deposit principal. No financial data change; HCM remains open."
+  },
+  "vietstock_h1_mirror": {
+    "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/HCM_Baocaotaichinh_6T_2026_Soatxet.pdf?ver=76bd84ee",
+    "run": 48618266363,
+    "job": 149409141578,
+    "sha256": "b15b4a7c48009c332acc7806e3e5863e5164acc74c33a9514dd5a7c9566ac75f",
+    "bytes": 15145583,
+    "pages": 94,
+    "byte_identical": true
   }
 }
