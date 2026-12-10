@@ -1,0 +1,26 @@
+name: HCM provider cross-check
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_hcm_cashflow_providers.py'
+      - '.github/workflows/hcm-provider-crosscheck.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'vnstock==4.0.3'
+      - run: python scripts/probe_hcm_cashflow_providers.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hcm-provider-probe
+          path: evidence/hcm-provider-probe.json
+          retention-days: 3
