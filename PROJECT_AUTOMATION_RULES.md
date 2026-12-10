@@ -26,3 +26,7 @@ Phiên bản SOP-2026-12-04. Áp dụng cho mọi mã, kỳ và mọi phiên là
 
 ## 5. Tiếp tục tự động và hàng chờ
 - Hourly automation đọc SOP và journal mới nhất trước mọi thao tác. Nếu gặp ngoại lệ chưa giải quyết, ghi ledger, nguồn, delta, điều kiện mở lại, production_eligible=false cho trường/kỳ đó và blocks_sequential_processing=false nếu không ảnh hưởng phần khác. Không lặp lại phương pháp thất bại khi không có điều kiện mới. Chỉ hỏi người dùng khi rủi ro nghiêm trọng hoặc thiếu quyền thiết yếu. Mỗi bước nói sẽ làm phải thực thi trong lượt nếu khả thi; nếu CI đang chạy, làm việc độc lập. Không tuyên bố hoàn thành khi chưa xác minh. Lưu checkpoint sau mỗi mốc; không hiển thị danh sách hàng chờ trừ khi người dùng yêu cầu.
+
+## 6. Bắt buộc xử lý lỗi bằng hành động cụ thể (HCM)
+- Mỗi lỗi phải ghi nguyên nhân quan sát được, tệp/lệnh sửa cụ thể, kết quả thực thi, test dương và âm phù hợp, tiêu chí đạt, SHA và bước tiếp theo. Không kết thúc bằng đề xuất chung chung nếu còn thao tác khả thi trong lượt. Khi phương án thất bại, đọc log và thử phương án khác có căn cứ; không lặp lại vô ích. Không hứa hoàn thành khi thiếu chứng cứ.
+- Chỉ đóng khi nguồn, kiểm thử, merge và production đạt; nếu người dùng yêu cầu không đóng mã, override quy tắc hàng chờ không chặn tại mục 5 cho mã đó. HCM giữ mở và chặn chuyển mã tới khi CFO Q3/2026 được xác minh. Không giải phóng số liệu chỉ từ phép suy ngược hoặc trùng số giữa nhà cung cấp.
