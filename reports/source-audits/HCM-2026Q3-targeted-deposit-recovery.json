@@ -150,5 +150,27 @@
     "bytes": 15145583,
     "pages": 94,
     "byte_identical": true
+  },
+  "old_basis_analytical_bridge": {
+    "status": "exact_arithmetic_analytical_old_basis_only",
+    "source_ledger": "reports/source-audits/HCM-2026Q3-visual-exact-vnd-cash-vintage.json",
+    "assumption": "Reverse only Q3 term-deposit reclassification into cash on H1 presentation basis; keep warrant collateral in HTM and CFI/CFF unchanged. Not issuer-reported comparable Q3 CFO on new basis.",
+    "opening_2026_vnd": 3381062619328,
+    "opening_q3_vnd": 2202388683249,
+    "closing_q3_vnd": 3810329907575,
+    "term_deposit_adjustment_to_ytd_cfo_vnd": -375307914281,
+    "cfo_ytd_vnd": 9743589793557,
+    "cfo_q3_vnd": 5689074881487,
+    "cfi_q3_vnd": -11488661688,
+    "cff_q3_vnd": -4069644995473,
+    "net_q3_vnd": 1607941224326,
+    "checks": {
+      "opening_matches_h1": 0,
+      "ytd_bridge": 0,
+      "quarter_bridge": 0
+    },
+    "production_eligible": false,
+    "new_basis_cfo": null,
+    "decision": "Keep HCM open. Do not replace official cash/CFO. Potential separately labelled analytical series only after explicit approval and CI/browser validation."
   }
 }
