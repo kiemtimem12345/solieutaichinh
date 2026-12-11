@@ -75,3 +75,33 @@ print("PASS VHM Q3 2026: actual post-dividend ordinary shares, rounded source eq
 assert sum(v==0 for v in l["checks_residuals_million_vnd"].values())==58
 assert {k:v for k,v in l["checks_residuals_million_vnd"].items() if v}==residual
 print("PASS VHM Q3 and corrected EY H1: 58 zero checks at printed million VND, six explicit source residuals, exact B01/B03, code22 quarantine")
+
+# Historical Q1: only directly inspected signed fields, using source precision.
+z1=next(x for x in a["periods"] if x["period"]=="2025-Q1")
+r1=rows[0]
+q1=z1["original_statement_verified_million_vnd"]
+assert z1["ownership"]["visual_verified"] and z1["ownership"]["preferred_parent_shares"]==0
+assert r1["shares_outstanding"]==z1["ownership"]["outstanding"]==4107412004
+assert r1["price"]==51300 and a["price_evidence"]["rows"][0]["price_vnd"]==51300
+assert r1["parent_equity"]==q1["equity"]-q1["noncontrolling_equity"]==205324595
+assert r1["pb"]==check_ownership(q1["equity"]*1000000,q1["noncontrolling_equity"]*1000000,r1["shares_outstanding"],r1["price"])==Decimal("1.03")
+assert r1["market_cap"]*1000000==r1["shares_outstanding"]*r1["price"]
+assert round(Decimal(r1["shares_outstanding"])*10000/1000000)==q1["share_capital"]
+assert q1["total_assets"]==q1["equity"]+q1["total_liabilities"]==q1["current_assets"]+q1["non_current_assets"]
+assert q1["total_liabilities"]==q1["current_liabilities"]+q1["long_term_liabilities"]
+assert q1["revenue"]-q1["cost_of_goods_sold"]==q1["gross_profit"]
+assert q1["gross_profit"]+q1["financial_income"]-q1["financial_expense"]+q1["share_of_profit_in_associates"]-q1["selling_expense"]-q1["admin_expense"]==q1["operating_profit"]
+assert q1["other_income"]-q1["other_expense"]==q1["other_profit"]
+assert q1["operating_profit"]+q1["other_profit"]==q1["pretax_profit"]
+assert q1["income_tax_current"]+q1["income_tax_deferred"]==q1["income_tax"]
+assert q1["pretax_profit"]-q1["income_tax"]==q1["net_profit"]==q1["net_profit_attributable"]+q1["non_controlling_interest_profit"]
+assert sum(q1[k] for k in cfkeys)==q1["investing_cash_flow"]
+assert sum(q1[k] for k in ("share_issue_proceeds","new_borrowings","borrowing_repayments","dividends_paid"))==q1["financing_cash_flow"]
+assert sum(q1[k] for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))==q1["net_cash_change"]
+assert q1["cash_beginning"]+q1["net_cash_change"]==q1["cash_ending"]==q1["cash_and_equivalents"]
+for k,v in q1.items():
+    assert r1[k]==v and k in r1["financial_line_items_manually_verified_fields"],k
+for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","net_cash_change","capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","equity_investment_disbursements","equity_investment_recoveries","investment_income_received","share_issue_proceeds","new_borrowings","borrowing_repayments","dividends_paid","cash_ending"):
+    assert r1[k+"_ytd"]==q1[k],k
+assert r1["cash_beginning_reported_ytd"]==q1["cash_beginning"]
+print("PASS VHM Q1 2025 signed original B01 B02 B03 and ownership P/B 1.03; published precision cash bridge, five historical P/B remaining")
