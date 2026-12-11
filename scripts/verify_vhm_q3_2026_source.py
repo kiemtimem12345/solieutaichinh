@@ -106,7 +106,7 @@ for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","net
 assert r1["cash_beginning_reported_ytd"]==q1["cash_beginning"]
 print("PASS VHM Q1 2025 signed original B01 B02 B03 and ownership P/B 1.03; published precision cash bridge, five historical P/B remaining")
 
-# Q2: visually confirmed B01/B02 only; do not promote indexed B03/ownership.
+# Q2: signed visual B01/B02 and subsequently recovered B03/ownership; no promotion of text-only candidates.
 z2=next(x for x in a["periods"] if x["period"]=="2025-Q2")
 r2=rows[1]
 v2=z2["visual_verified_b01_b02"]
@@ -125,6 +125,37 @@ assert r2["roa"]==round(Decimal(i2["net_profit"])*800/(r1["total_assets"]+b2["to
 assert r2["roe"]==round(Decimal(i2["net_profit"])*800/(r1["equity"]+b2["equity"]),2)
 for k,v in {**b2,**i2,**{k+"_ytd":v for k,v in y2.items()}}.items():
     assert r2[k]==v and k in r2["financial_line_items_manually_verified_fields"],k
-assert all(r2.get(k) is None for k in ("pb","operating_cash_flow","investing_cash_flow","financing_cash_flow","cash_beginning","cash_ending"))
+# Q2 original B03 and ownership are now visually verified; historical text candidate remains audit-only.
 assert not z2["text_evidence_candidate"]["production_eligible"]
-print("PASS VHM Q2 visual B01/B02; deferred tax 299989 million VND, zero tax residual; unreviewed B03 and P/B withheld")
+v3=z2["visual_verified_b03"]
+h2,c2=v3["ytd"],v3["quarter"]
+assert v3["visual_pages"]==[14,15,16,61] and v3["image_hashes_verified"]==16
+assert v3["worker_pdf_sha256"]==z2["source_sha256"]
+assert v3["artifact_id"]==16564846421
+assert all(x==0 for x in v3["checks_million_vnd"].values())
+for x in (h2,c2):
+    assert sum(x[k] for k in cfkeys)==x["investing_cash_flow"]
+    assert sum(x[k] for k in ("share_issue_proceeds","new_borrowings","borrowing_repayments","dividends_paid"))==x["financing_cash_flow"]
+    assert sum(x[k] for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))==x["net_cash_change"]
+    assert x["cash_beginning"]+x["net_cash_change"]==x["cash_ending"]
+assert h2["cash_beginning"]==r1["cash_beginning"]
+assert c2["cash_beginning"]==r1["cash_ending"]
+assert c2["cash_ending"]==h2["cash_ending"]==b2["cash_and_equivalents"]==48672124
+for k,v in c2.items():
+    assert r2[k]==v and k in r2["financial_line_items_manually_verified_fields"],k
+    assert k not in r2["financial_line_items_rejected_fields"],k
+    if k not in ("cash_beginning","cash_ending"):
+        assert v==h2[k]-r1[k] and r2[k+"_ytd"]==h2[k],k
+assert r2["cash_ending_ytd"]==h2["cash_ending"]
+assert r2["cash_beginning_reported_ytd"]==h2["cash_beginning"]
+assert r2["eps"]==v3["eps"]==1839 and r2["eps_ytd"]==v3["eps_ytd"]==2494
+assert z2["ownership"]["visual_verified"] and z2["ownership"]["source_page_1_based"]==61
+assert z2["ownership"]["preferred_parent_shares"]==0
+assert r2["shares_outstanding"]==z2["ownership"]["outstanding"]==4107412004
+assert round(Decimal(r2["shares_outstanding"])*10000/1000000)==b2["share_capital"]
+assert r2["parent_equity"]==b2["equity"]-b2["noncontrolling_equity"]==212663117
+assert r2["price"]==a["price_evidence"]["rows"][1]["price_vnd"]==76700
+assert r2["market_cap"]*1000000==r2["price"]*r2["shares_outstanding"]
+assert r2["pb"]==check_ownership(b2["equity"]*1000000,b2["noncontrolling_equity"]*1000000,r2["shares_outstanding"],r2["price"])==Decimal("1.48")
+assert r2["fixed_assets"] is None
+print("PASS VHM Q2 signed B01/B02/B03 and note 25.3; zero tax and cash bridge residuals, P/B 1.48, original H1 vintage preserved")
