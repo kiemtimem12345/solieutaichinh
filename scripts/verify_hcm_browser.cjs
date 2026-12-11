@@ -36,7 +36,14 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  assert.equal(await cell(labels[0],'Q3/2026'),'—','CFO must remain withheld');
  await check(labels[1],-11488.661688);
  await check(labels[2],-4069644.995473);
+ assert.equal(await page.locator('#stockTableBody .statement-analytical-bridge').count(),6);
+ assert.ok((await page.locator('#stockTableBody').innerText()).includes('phân tích, không phải CFO theo BCTC Q3'));
+ await check(/^CFO quy đổi \(phân tích\)$/,5689074.881487);
+ await check(/^Biến động số dư quy đổi \(phân tích\)$/,1607941.224326);
+ await check(/^Số dư đầu quý quy đổi \(phân tích\)$/,2202388.683249);
+ await check(/^Số dư cuối quý quy đổi \(không phải tiền và tương đương tiền chính thức\)$/,3810329.907575);
  await page.locator('#stockCashflowBasis').selectOption('ytd');
+ assert.equal(await page.locator('#stockTableBody .statement-analytical-bridge').count(),0);
  for(const [i,n] of [10118897.707838,-16803.923776,-9297518.581534].entries())await check(labels[i],n);
  await page.locator('[data-statement="ratios"]').click();
  assert.match(await cell(/^P\/B/i,'Q3/2026'),/^1\.77 lần \(theo vốn đã ghi nhận\)$/);
@@ -55,6 +62,13 @@ await page.waitForFunction(()=>!document.querySelector('#stockStatementHead')?.t
 assert.ok(!(await page.locator('#stockStatementHead').innerText()).includes('Q1/2025'),'historical standalone reports must not be labelled consolidated');
 await page.locator('#stockReportBasis').selectOption('separate');
 await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q1/2025')&&document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
+await page.locator('[data-statement="cashflow"]').click();
+await page.locator('#stockCashflowBasis').selectOption('quarter');
+assert.equal(await page.locator('#stockTableBody .statement-analytical-bridge').count(),6);
+await page.locator('#stockReportBasis').selectOption('consolidated');
+assert.equal(await page.locator('#stockTableBody .statement-analytical-bridge').count(),0);
+await page.locator('#stockReportBasis').selectOption('separate');
+assert.equal(await page.locator('#stockTableBody .statement-analytical-bridge').count(),6);
 await page.screenshot({path:'hcm-quarter-browser.png',fullPage:true});
 assert.deepEqual(errors,[]);
 console.log('HCM browser acceptance checks passed');
