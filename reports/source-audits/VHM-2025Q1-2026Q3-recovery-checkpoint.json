@@ -230,11 +230,12 @@
           "other_profit": 363052,
           "pretax_profit": 9105623,
           "income_tax_current": 457464,
-          "income_tax_deferred": 299089,
+          "income_tax_deferred": 299989,
           "net_profit": 8348170,
           "net_profit_attributable": 7553449,
           "non_controlling_interest_profit": 794721,
-          "eps": 1839
+          "eps": 1839,
+          "income_tax": 757453
         },
         "b03_ytd": {
           "operating_cash_flow": 50458755,
@@ -283,7 +284,7 @@
           "op": 0,
           "other": 0,
           "pretax": 0,
-          "tax": 900,
+          "tax": 0,
           "attribution": 0,
           "ytd_sections": 0,
           "ytd_cash": 0,
@@ -307,8 +308,19 @@
           "liabilities": 500,
           "net_profit": 122172,
           "cash": -2000
+        },
+        "tax_transcription_correction": {
+          "previous_candidate_million_vnd": 299089,
+          "corrected_million_vnd": 299989,
+          "reported_total_tax_million_vnd": 757453,
+          "source": "https://storage.googleapis.com/vinhomes-data-02/BCTC%20h%E1%BB%A3p%20nh%E1%BA%A5t%20Q2.2025%20-%20Ti%E1%BA%BFng%20Vi%E1%BB%87t.pdf#page=11",
+          "crosscheck": "https://kisvn.vn/wp-content/uploads/2025/08/20250822-Chung-quyen.VHM_.KIS_.M.CA_.T.40-BCB-chao-ban-lan-dau.pdf#page=51",
+          "crosscheck_basis": "KIS prospectus explicitly identifies VHM BCTC/HOSE as source; confirms total tax 757453 and PBT/PAT, not independently tax split",
+          "method": "Issuer indexed report text code 52 and independent published aggregate; screenshots unavailable; no visual or hash claim",
+          "residual_million_vnd": 0
         }
-      }
+      },
+      "next": "Reuse existing artifact for visual confirmation; tax transcription error resolved in text evidence. Do not repeat prices."
     },
     {
       "period": "2025-Q3",
@@ -478,7 +490,7 @@
     "q3_share_capital_reported_million_vnd": 82148240,
     "policy": "Preserve verified Q3 core and corrected reviewed H1 comparator; use reported million VND precision and documented rounding, not fabricated exact VND. Only missing ownership note for Q3. Actual shares not inferred from rounded share capital."
   },
-  "next": "Q2 candidate saved: obtain existing artifact 16249090889 or bounded image evidence (B01/B02/B03 and note25.3); resolve discrepancies and only then publish. No price rerun. Q1/Q3 preserved.",
+  "next": "Reuse existing artifact for visual confirmation; tax transcription error resolved in text evidence. Do not repeat prices.",
   "price_evidence": {
     "run": 48228186049,
     "job": 148045059347,
