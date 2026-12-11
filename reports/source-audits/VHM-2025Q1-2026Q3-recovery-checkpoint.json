@@ -1,6 +1,6 @@
 {
   "ticker": "VHM",
-  "status": "seven_raw_closes_cached_q3_pb_verified_historical_recovery",
+  "status": "two_pb_periods_visual_verified_pending_ci",
   "base_commit": "a2ca6394c0bb0225dacfcd16a3e0b8dc8e215dcc",
   "prior_NLG": {
     "status": "released_verified_core_with_terminal_exceptions",
@@ -14,13 +14,10 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 1/VHM_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
       "source_sha256": "fcdd20d35144219e0c03e5b80382719665995cb065637b1ab87f729c95069a24",
       "missing": [
-        "investing_cash_flow",
-        "pb",
-        "noncontrolling_equity",
-        "share_capital"
+        "investing_cash_flow"
       ],
       "cash_status": "pending_original_vintage_comparison",
-      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "pb_status": "source_visual_verified_pending_ci",
       "prior_core": {
         "total_assets": 561503558,
         "total_liabilities": 338107549,
@@ -33,6 +30,29 @@
         "investing_cash_flow": null,
         "financing_cash_flow": 6609241,
         "cash_ending": 21492706
+      },
+      "equity_reported_million_vnd": 223396009,
+      "nci_reported_million_vnd": 18071414,
+      "parent_equity_reported_million_vnd": 205324595,
+      "share_capital_reported_million_vnd": 41074120,
+      "shares_outstanding": 4107412004,
+      "price_vnd": 51300,
+      "market_cap_vnd": 210710235805200,
+      "bvps_vnd": 49988.79946789969,
+      "pb": 1.03,
+      "ownership": {
+        "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VHM_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+        "source_page_1_based": 58,
+        "printed_page": 56,
+        "note": "25.3",
+        "issued": 4107412004,
+        "outstanding": 4107412004,
+        "preferred_parent_shares": 0,
+        "par_vnd": 10000,
+        "visual_verified": true,
+        "b01_pdf_page_1_based": 9,
+        "liabilities_pdf_page_1_based": 8,
+        "method": "Signed consolidated PDF mirror visual review via web screenshot; full current file hash not independently verified; direct HSX copy not yet located. No change to existing archive fingerprint."
       }
     },
     {
@@ -232,7 +252,7 @@
     "q3_share_capital_reported_million_vnd": 82148240,
     "policy": "Preserve verified Q3 core and corrected reviewed H1 comparator; use reported million VND precision and documented rounding, not fabricated exact VND. Only missing ownership note for Q3. Actual shares not inferred from rounded share capital."
   },
-  "next": "Confirm CI; inspect six originals when recovered, preserve already verified Q3 statements and prices. Source-reported million precision, exact shares per date.",
+  "next": "Verify remaining five P/B ownership periods, compare original B03 independently; preserve verified Q3 and cached price evidence.",
   "price_evidence": {
     "run": 48228186049,
     "job": 148045059347,
