@@ -25,6 +25,13 @@ def verify(q,h,n,b,row):
     assert b["production_eligible"] is False and b["new_basis_cfo"] is None
     assert all(row.get(k) is None for k in ("operating_cash_flow","cash_beginning","net_cash_change"))
     assert abs(row["cash_and_equivalents"]*1000000-q["cash"])<0.5
+    published=row["source_validation"]["analytical_cash_bridge"]
+    assert published["classification"]=="analytical_only_not_reported_cashflow"
+    assert published["basis"]=="prior_presentation_term_deposit_bridge"
+    assert published["official_cfo_resolved"] is False and published["unit"]=="VND"
+    for field in ("opening","closing","cfo","cfi","cff","net"):
+        assert published[field+"_vnd"]==b[field+"_q3_vnd"], "Analytical display metadata differs from ledger"
+
 def main():
     s=read("reports/source-audits/HCM-2026Q3-visual-exact-vnd-cash-vintage.json")
     b=read("reports/source-audits/HCM-2026Q3-targeted-deposit-recovery.json")["old_basis_analytical_bridge"]
