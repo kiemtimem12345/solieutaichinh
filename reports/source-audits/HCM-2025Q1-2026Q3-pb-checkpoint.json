@@ -1,6 +1,6 @@
 {
   "ticker": "HCM",
-  "status": "field_level_exception_closure_candidate_pending_ci",
+  "status": "closure_authorized_pending_final_ci_merge_live",
   "base_commit": "6da21a7ad02bd0e3a0fa0a15a518a4b0000c9c9e",
   "previous_SHS": {
     "validate": 48055327399,
@@ -215,12 +215,12 @@
   ],
   "cash_q3": {
     "source_audit": "reports/source-audits/HCM-2026Q3-visual-exact-vnd-cash-vintage.json",
-    "status": "cfi_cff_verified_cfo_quarantined_bounded_recovery_exhausted",
+    "status": "analytical_bridge_accepted_official_basis_waiting_new_source",
     "opening_reclassified_vnd": 2051828797630,
     "diagnostic_net_subtraction_vnd": 1983249138607,
     "actual_cash_delta_vnd": -68579659023,
     "reason": "H1 cash definition differs from Q3; June comparable term deposits unknown. Never subtract mismatched vintages for publication.",
-    "next": "Find official June term deposit breakdown and revised-basis six-month B03 or equivalent documentary bridge. No automatic repeat of verified 9M.",
+    "next": "Official CFO/new-basis opening and net remain null until new documentary evidence; separate analytical CFO 5689074881487 VND accepted for comparison.",
     "additional_review": {
       "q3_note8": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/2026/11/HSC-BCTC_Q3.2026_VIE_V2.pdf#page=60",
       "h1_reviewed": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/20260814_HCM_Bao_cao_tai_chinh_ban_nien_2026_da_soat_xet_f1c3bc87ad/20260814_HCM_Bao_cao_tai_chinh_ban_nien_2026_da_soat_xet_f1c3bc87ad.pdf",
@@ -348,7 +348,7 @@
       "audited_source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/HSC_FY_25_VAS_Signed_VN_4627c391d7/HSC_FY_25_VAS_Signed_VN_4627c391d7.pdf#page=75"
     }
   },
-  "next": "Verify exact-head CI and browser, merge then verify production; close processing with exception only after gates. Reopen CFO only with new comparable June evidence.",
+  "next": "Finish exact-head CI and browser, merge and verify HTTPS 45/45; then close HCM with official-basis exception and select next incomplete ticker from current main. No repeat of verified periods.",
   "price_evidence": {
     "run": 48065319035,
     "job": 147473744889,
@@ -873,6 +873,9 @@
       "cash_beginning"
     ],
     "blocks_sequential_processing": false,
-    "final_closure_pending_ci_and_production": true
+    "final_closure_pending_ci_and_production": true,
+    "authorization_date": "2026-12-11",
+    "source_priority": "official exchange filing",
+    "analytical_bridge_ledger": "reports/source-audits/HCM-2026Q3-targeted-deposit-recovery.json"
   }
 }

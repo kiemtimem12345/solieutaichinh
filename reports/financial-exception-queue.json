@@ -154,7 +154,7 @@
       "id": "HCM-2026Q3-quarter-cash-term-deposit-basis",
       "ticker": "HCM",
       "period": "2026-Q3",
-      "status": "bounded_recovery_exhausted_waiting_new_source",
+      "status": "awaiting_new_source_official_basis_analytical_alternative_accepted",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
@@ -162,7 +162,7 @@
       "evidence_ledger": "reports/source-audits/HCM-2026Q3-visual-exact-vnd-cash-vintage.json",
       "opening_cash_difference_vnd": -2051828797630,
       "reason": "H1 vs Q3 opening cash difference exactly matches Q3 opening HTM term deposits. H1 June pledged overdraft collateral is not confirmed to be comparable term deposits. Section quarterly derivation blocked; signed B01 B02 and 9M B03 and ROA/ROE separately eligible after CI.",
-      "next_evidence_step": "Reopen only with issuer corrected H1 B03, June comparable term-deposit principal and classification bridge, or audited FY2026 disclosure explicitly establishing June basis. Require exact VND cash identities; do not repeat risk-weight inversion, pledged collateral substitution or rounded investor aggregate.",
+      "next_evidence_step": "User authorized closure and ticker transition 2026-12-11. Close processing only after CI/browser/merge/live gates. Reopen official fields only for issuer restated H1 or documented June comparable deposits. Analytical bridge separately labeled; never replace official CFO.",
       "withheld_fields": [
         "operating_cash_flow",
         "net_cash_change",

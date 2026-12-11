@@ -3,43 +3,31 @@ on:
   pull_request:
     paths:
       - '.github/workflows/hcm-source-recovery.yml'
+      - 'scripts/recover_hcm_deposit_basis.py'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   recover:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
-      - name: Recover issuer original and reviewed H1 and render source pages
+      - name: Verify recovery selector without network
+        run: python3 scripts/recover_hcm_deposit_basis.py --self-test
+      - name: Install recovery dependencies only for an explicitly requested new source review
+        if: github.event_name == 'workflow_dispatch'
         run: |
-          mkdir -p evidence
-          python3 - <<'PY'
-          import json, subprocess, pathlib, hashlib
-          data=json.loads(pathlib.Path("reports/source-audits/HCM-2026Q3-source-recovery-pending.json").read_text())
-          outcomes={}
-          for key in ("q3_issuer_copy","q3_hose","h1_reviewed","q2_original"):
-              path=pathlib.Path("evidence")/(key+".pdf")
-              try:
-                  subprocess.run(["curl","--fail","--location","--connect-timeout","12","--max-time","75","--retry","1","--output",str(path),data["sources"][key]],check=True)
-                  if path.read_bytes()[:5]!=b"%PDF-": raise ValueError("not PDF")
-                  info=subprocess.check_output(["pdfinfo",str(path)],text=True)
-                  sha=hashlib.sha256(path.read_bytes()).hexdigest()
-                  subprocess.run(["pdftotext","-layout",str(path),str(path.with_suffix(".txt"))],check=True)
-                  subprocess.run(["pdftoppm","-f","1","-l","19","-r","135","-png",str(path),str(path.with_suffix(""))],check=True)
-                  outcomes[key]={"sha256":sha,"bytes":path.stat().st_size,"pdfinfo":info}
-              except Exception as e:
-                  outcomes[key]={"error":str(e)}
-          pathlib.Path("evidence/manifest.json").write_text(json.dumps(outcomes,indent=2))
-          print(json.dumps(outcomes,indent=2))
-          if not any("sha256" in outcomes[k] for k in ("q3_issuer_copy","q3_hose")) or "sha256" not in outcomes["h1_reviewed"]:
-              raise SystemExit("Required source recovery incomplete")
-          PY
+          # The hosted runner includes an unrelated Microsoft package feed.
+          # Use signed Ubuntu distribution feeds only for these Ubuntu packages.
+          sudo apt-get -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
+          sudo apt-get -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y poppler-utils tesseract-ocr tesseract-ocr-vie tesseract-ocr-eng
+      - name: Recover source on explicit request
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 scripts/recover_hcm_deposit_basis.py
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         with:
-          name: hcm-source-review-evidence
-          path: evidence/
+          name: hcm-targeted-deposit-evidence
+          path: evidence/manifest.json
           retention-days: 3

@@ -2460,6 +2460,32 @@
           return '<tr class="' + rowClass + '">' + label + cells + '</tr>';
         }).join('');
       }
+      // Separately labeled analytical bridge. Never feed these values into official
+      // statement resolution, coverage, ratio calculations or peer comparisons.
+      if (activeStatement === 'cashflow' && (cashflowBasisSelect?.value || 'quarter') === 'quarter') {
+        const bridgeFor = item => {
+          const b = item?.source_validation?.analytical_cash_bridge;
+          if (hasUnverifiedReportScope(item) || item?.source_validation?.source_scope_verified !== true ||
+              b?.basis !== 'prior_presentation_term_deposit_bridge' ||
+              b?.classification !== 'analytical_only_not_reported_cashflow' ||
+              b?.unit !== 'VND' || b?.official_cfo_resolved !== false) return null;
+          const fields = ['opening_vnd','closing_vnd','cfo_vnd','cfi_vnd','cff_vnd','net_vnd'];
+          if (!fields.every(k => Number.isSafeInteger(b[k])) ||
+              b.cfo_vnd + b.cfi_vnd + b.cff_vnd !== b.net_vnd ||
+              b.opening_vnd + b.net_vnd !== b.closing_vnd) return null;
+          return b;
+        };
+        const bridgeRows = periods.map(p => sourceRows.find(r => r.period === p)).map(bridgeFor);
+        if (bridgeRows.some(Boolean)) {
+          body += '<tr class="statement-section"><td class="statement-row-label" colspan="' + (periods.length + 1) + '">Dòng tiền quy đổi theo cơ sở trình bày H1/2026 — phân tích, không phải CFO theo BCTC Q3</td></tr>';
+          const defs = [['cfo_vnd','CFO quy đổi (phân tích)'],['cfi_vnd','CFI cùng cơ sở (phân tích)'],['cff_vnd','CFF cùng cơ sở (phân tích)'],['net_vnd','Biến động số dư quy đổi (phân tích)'],['opening_vnd','Số dư đầu quý quy đổi (phân tích)'],['closing_vnd','Số dư cuối quý quy đổi (không phải tiền và tương đương tiền chính thức)']];
+          for (const [key,label] of defs) {
+            body += '<tr class="statement-analytical-bridge"><td class="statement-row-label">' + escapeHtml(label) + '</td>' +
+              bridgeRows.map(b => '<td>' + (b ? statementNumber(b[key]/1000000, {unit:'triệu VND'}) : '—') + '</td>').join('') + '</tr>';
+          }
+          if (statementHint) statementHint.textContent += ' Phần quy đổi phân tích được trình bày riêng, không thay thế B03 chính thức, không sử dụng làm CFO mặc định. Số dư quy đổi bao gồm tiền gửi được phân loại sang HTM, không phải tiền và tương đương tiền theo VAS 24.';
+        }
+      }
       if (tableBody) tableBody.innerHTML = body;
       return { periods, rows: sourceRows };
     }

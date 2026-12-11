@@ -1694,7 +1694,20 @@
           "investing_cash_flow": -11488661688,
           "financing_cash_flow": -4069644995473
         },
-        "quarter_cashflow_partial_method": "CFI/CFF = 9M signed minus H1 reviewed, component bridges exact; CFO and cash opening remain unresolved; no inferred net cash."
+        "quarter_cashflow_partial_method": "CFI/CFF = 9M signed minus H1 reviewed, component bridges exact; CFO and cash opening remain unresolved; no inferred net cash.",
+        "analytical_cash_bridge": {
+          "basis": "prior_presentation_term_deposit_bridge",
+          "classification": "analytical_only_not_reported_cashflow",
+          "source_ledger": "reports/source-audits/HCM-2026Q3-targeted-deposit-recovery.json",
+          "unit": "VND",
+          "opening_vnd": 2202388683249,
+          "closing_vnd": 3810329907575,
+          "cfo_vnd": 5689074881487,
+          "cfi_vnd": -11488661688,
+          "cff_vnd": -4069644995473,
+          "net_vnd": 1607941224326,
+          "official_cfo_resolved": false
+        }
       },
       "total_assets": 43044446.170256,
       "current_assets": 42876307.557596,
