@@ -1,6 +1,6 @@
 {
   "ticker": "VHM",
-  "status": "two_pb_periods_visual_verified_pending_ci",
+  "status": "three_pb_periods_visual_verified_pending_ci",
   "base_commit": "a2ca6394c0bb0225dacfcd16a3e0b8dc8e215dcc",
   "prior_NLG": {
     "status": "released_verified_core_with_terminal_exceptions",
@@ -146,14 +146,9 @@
       "period": "2025-Q2",
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 2/VHM_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
       "source_sha256": "76ea6eb4368dcfd22f2495856a23b92080840294ea36dcef2c37d336767f4304",
-      "missing": [
-        "operating_cash_flow",
-        "investing_cash_flow",
-        "financing_cash_flow",
-        "pb"
-      ],
-      "cash_status": "pending_original_vintage_comparison",
-      "pb_status": "text_candidate_pending_visual_confirmation",
+      "missing": [],
+      "cash_status": "signed_original_sections_and_cash_bridge_verified_pending_ci",
+      "pb_status": "source_visual_verified_pending_ci",
       "prior_core": {
         "total_assets": 658041377,
         "total_liabilities": 427429957,
@@ -317,7 +312,7 @@
           "residual_million_vnd": 0
         }
       },
-      "next": "Inspect targeted evidence artifact once run completes, confirm B03 and ownership; compare with Q1 and candidate, publish verified fields only. No price rerun.",
+      "next": "Verify CI; preserve confirmed fields, fixed assets and other unverified details remain outside this recovery.",
       "visual_verified_b01_b02": {
         "artifact_id": 16249090889,
         "artifact_zip_sha256": "cfb7fe21cb69693afdfe5a3bde32b875408121899d22fde7b9ea31c11100c930",
@@ -414,7 +409,7 @@
         }
       },
       "targeted_missing_page_recovery": {
-        "status": "workflow_created_pending_result",
+        "status": "artifact_verified_visual_review_completed",
         "workflow": ".github/workflows/vhm-q2-missing-pages.yml",
         "workflow_commit": "8538e15eae82e6227816fbe331c513a30df2fbd1",
         "prior_ci": {
@@ -443,7 +438,94 @@
         "expected_pdf_sha256": "76ea6eb4368dcfd22f2495856a23b92080840294ea36dcef2c37d336767f4304",
         "official_HSX_pdf_unavailable": true,
         "local_download_error": "DNS resolution failure",
-        "production_eligible": false
+        "production_eligible": false,
+        "run": 48863960082,
+        "artifact_id": 16564846421
+      },
+      "equity_reported_million_vnd": 230611420,
+      "nci_reported_million_vnd": 17948303,
+      "parent_equity_reported_million_vnd": 212663117,
+      "shares_outstanding": 4107412004,
+      "price_vnd": 76700,
+      "market_cap_vnd": 315038500706800,
+      "bvps_vnd": 51775.45295989255,
+      "pb": 1.48,
+      "ownership": {
+        "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/VHM_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+        "source_page_1_based": 61,
+        "printed_page": 57,
+        "note": "25.3",
+        "issued": 4107412004,
+        "outstanding": 4107412004,
+        "preferred_parent_shares": 0,
+        "par_vnd": 10000,
+        "visual_verified": true
+      },
+      "visual_verified_b03": {
+        "ytd": {
+          "operating_cash_flow": 50458755,
+          "investing_cash_flow": -38320584,
+          "financing_cash_flow": 7753830,
+          "net_cash_change": 19892001,
+          "cash_beginning": 28780123,
+          "cash_ending": 48672124,
+          "capital_expenditure": -3806626,
+          "asset_disposal_proceeds": 2445812,
+          "investment_disbursements": -23385309,
+          "investment_recoveries": 8290448,
+          "equity_investment_disbursements": -45358257,
+          "equity_investment_recoveries": 7175878,
+          "investment_income_received": 16317470,
+          "share_issue_proceeds": 0,
+          "new_borrowings": 36510048,
+          "borrowing_repayments": -27662436,
+          "dividends_paid": -1093782
+        },
+        "quarter": {
+          "operating_cash_flow": 49823191,
+          "investing_cash_flow": -23788362,
+          "financing_cash_flow": 1144589,
+          "net_cash_change": 27179418,
+          "capital_expenditure": -1481767,
+          "asset_disposal_proceeds": 2324369,
+          "investment_disbursements": -16017587,
+          "investment_recoveries": 91705,
+          "equity_investment_disbursements": -29433138,
+          "equity_investment_recoveries": 5008098,
+          "investment_income_received": 15719958,
+          "share_issue_proceeds": 0,
+          "new_borrowings": 15373927,
+          "borrowing_repayments": -13135556,
+          "dividends_paid": -1093782,
+          "cash_beginning": 21492706,
+          "cash_ending": 48672124
+        },
+        "checks_million_vnd": {
+          "ytd_cfi": 0,
+          "ytd_cff": 0,
+          "ytd_sections": 0,
+          "ytd_cash": 0,
+          "opening": 0,
+          "quarter_cfi": 0,
+          "quarter_cff": 0,
+          "quarter_sections": 0,
+          "quarter_cash": 0,
+          "b01_b03": 0
+        },
+        "eps": 1839,
+        "eps_ytd": 2494,
+        "artifact_id": 16564846421,
+        "zip_sha256": "8aa66a62a3a84be2d5f832c335a62cbd6783b1a88579f4cd81c78c4eb4ca709e",
+        "worker_pdf_sha256": "76ea6eb4368dcfd22f2495856a23b92080840294ea36dcef2c37d336767f4304",
+        "visual_pages": [
+          14,
+          15,
+          16,
+          61
+        ],
+        "image_hashes_verified": 16,
+        "zip_integrity": "PASS",
+        "source_basis": "original H1 minus original Q1; no claim full PDF hash verified locally or direct HSX equivalence"
       }
     },
     {
@@ -614,7 +696,7 @@
     "q3_share_capital_reported_million_vnd": 82148240,
     "policy": "Preserve verified Q3 core and corrected reviewed H1 comparator; use reported million VND precision and documented rounding, not fabricated exact VND. Only missing ownership note for Q3. Actual shares not inferred from rounded share capital."
   },
-  "next": "Inspect targeted evidence artifact once run completes, confirm B03 and ownership; compare with Q1 and candidate, publish verified fields only. No price rerun.",
+  "next": "Confirm Q2 CI, then Q3/2025 original statements and ownership; reuse historical artifact and cached prices.",
   "price_evidence": {
     "run": 48228186049,
     "job": 148045059347,
