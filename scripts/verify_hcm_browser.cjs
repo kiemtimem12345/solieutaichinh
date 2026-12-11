@@ -37,7 +37,10 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  await check(labels[1],-11488.661688);
  await check(labels[2],-4069644.995473);
  assert.equal(await page.locator('#stockTableBody .statement-analytical-bridge').count(),6);
- assert.ok((await page.locator('#stockTableBody').innerText()).includes('phân tích, không phải CFO theo BCTC Q3'));
+ const section=page.locator('#stockTableBody tr.statement-section td').filter({hasText:/phân tích, không phải CFO theo BCTC Q3/i});
+ assert.equal(await section.count(),1);
+ assert.ok(await section.isVisible(),'analytical disclaimer must be visible');
+ assert.match((await section.innerText()).replace(/\s+/g,' '),/phân tích, không phải CFO theo BCTC Q3/i);
  await check(/^CFO quy đổi \(phân tích\)$/,5689074.881487);
  await check(/^Biến động số dư quy đổi \(phân tích\)$/,1607941.224326);
  await check(/^Số dư đầu quý quy đổi \(phân tích\)$/,2202388.683249);
