@@ -1,7 +1,7 @@
 {
   "ticker": "HCM",
   "period": "2026-Q3",
-  "status": "open_cfo_unresolved",
+  "status": "closure_authorized_pending_ci_and_live",
   "head_reviewed": "20225d56fcc61f04e64a490afc41f9ed0b3e0fa1",
   "runs": {
     "validate": 48610387584,
@@ -42,7 +42,7 @@
   },
   "production_eligible": false,
   "financial_changes": false,
-  "next": "Keep HCM active; seek corrected H1 or original-maturity deposit detail at June 30. Do not use original Q3 erroneous Note 3.1 as June comparable cash; do not repeat Vietstock H1 mirror. Verify V2 source hash and use existing evidence ledger for B01/B03.",
+  "next": "Finish CI, merge, verify live then close processing with documented exception. Do not repeat verified sources.",
   "h1_additional_text_review": {
     "source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/20260814_HCM_Bao_cao_tai_chinh_ban_nien_2026_da_soat_xet_f1c3bc87ad/20260814_HCM_Bao_cao_tai_chinh_ban_nien_2026_da_soat_xet_f1c3bc87ad.pdf",
     "pages": [
@@ -171,6 +171,6 @@
     },
     "production_eligible": false,
     "new_basis_cfo": null,
-    "decision": "Keep HCM open. Do not replace official cash/CFO. Potential separately labelled analytical series only after explicit approval and CI/browser validation."
+    "decision": "User approved closure and transition on 2026-12-11; separate analytical presentation pending CI and production. Official fields remain withheld until new source."
   }
 }
