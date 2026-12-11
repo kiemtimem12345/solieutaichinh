@@ -105,3 +105,26 @@ for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","net
     assert r1[k+"_ytd"]==q1[k],k
 assert r1["cash_beginning_reported_ytd"]==q1["cash_beginning"]
 print("PASS VHM Q1 2025 signed original B01 B02 B03 and ownership P/B 1.03; published precision cash bridge, five historical P/B remaining")
+
+# Q2: visually confirmed B01/B02 only; do not promote indexed B03/ownership.
+z2=next(x for x in a["periods"] if x["period"]=="2025-Q2")
+r2=rows[1]
+v2=z2["visual_verified_b01_b02"]
+b2,i2,y2=(v2[k] for k in ("b01","b02_quarter","b02_ytd"))
+assert v2["visual_pages"]==[8,9,10,11,12,13]
+assert b2["total_assets"]==b2["total_liabilities"]+b2["equity"]==b2["current_assets"]+b2["non_current_assets"]
+assert b2["total_liabilities"]==b2["current_liabilities"]+b2["long_term_liabilities"]
+assert b2["equity"]==sum(b2[k] for k in ("share_capital","share_premium","other_equity_funds","retained_earnings","noncontrolling_equity"))
+for x in (i2,y2):
+    assert x["revenue"]-x["cost_of_goods_sold"]==x["gross_profit"]
+    assert x["income_tax"]==x["income_tax_current"]+x["income_tax_deferred"]
+    assert x["pretax_profit"]-x["income_tax"]==x["net_profit"]==x["net_profit_attributable"]+x["non_controlling_interest_profit"]
+assert i2["income_tax_deferred"]==299989 and i2["income_tax"]==757453
+assert z2["text_evidence_candidate"]["tax_transcription_correction"]["previous_candidate_million_vnd"]==299089
+assert r2["roa"]==round(Decimal(i2["net_profit"])*800/(r1["total_assets"]+b2["total_assets"]),2)
+assert r2["roe"]==round(Decimal(i2["net_profit"])*800/(r1["equity"]+b2["equity"]),2)
+for k,v in {**b2,**i2,**{k+"_ytd":v for k,v in y2.items()}}.items():
+    assert r2[k]==v and k in r2["financial_line_items_manually_verified_fields"],k
+assert all(r2.get(k) is None for k in ("pb","operating_cash_flow","investing_cash_flow","financing_cash_flow","cash_beginning","cash_ending"))
+assert not z2["text_evidence_candidate"]["production_eligible"]
+print("PASS VHM Q2 visual B01/B02; deferred tax 299989 million VND, zero tax residual; unreviewed B03 and P/B withheld")
