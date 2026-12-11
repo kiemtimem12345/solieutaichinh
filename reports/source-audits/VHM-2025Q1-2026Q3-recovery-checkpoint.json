@@ -156,7 +156,7 @@
         "share_capital"
       ],
       "cash_status": "pending_original_vintage_comparison",
-      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "pb_status": "text_candidate_pending_visual_confirmation",
       "prior_core": {
         "total_assets": 658041377,
         "total_liabilities": 427429957,
@@ -169,6 +169,145 @@
         "investing_cash_flow": null,
         "financing_cash_flow": null,
         "cash_ending": 48674124
+      },
+      "text_evidence_candidate": {
+        "source_url": "https://gcp-cdn.vinhomes.vn/cms-data/BCTC%20h%E1%BB%A3p%20nh%E1%BA%A5t%20Q2.2025%20-%20Ti%E1%BA%BFng%20Vi%E1%BB%87t.pdf",
+        "second_issuer_mirror": "https://storage.googleapis.com/vinhomes-data-02/BCTC%20h%E1%BB%A3p%20nh%E1%BA%A5t%20Q2.2025%20-%20Ti%E1%BA%BFng%20Vi%E1%BB%87t.pdf",
+        "signed_date": "2025-07-30",
+        "scope": "consolidated",
+        "unit": "million VND printed",
+        "pages": {
+          "b01": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "b02": [
+            10,
+            11,
+            12
+          ],
+          "b03": [
+            13,
+            14
+          ],
+          "ownership": 59
+        },
+        "visual_verified": false,
+        "full_hash_verified": false,
+        "hsx_verified": false,
+        "production_eligible": false,
+        "reason": "Indexed text accessible; direct PDF and all requested screenshots failed. Two mirrors agree on core NCI and CFO/CFI; no independent visual proof. Text inconsistency: H1 NCI sign at note 25.1 vs B02; don't substitute. Compare reviewed H1 separately.",
+        "b01": {
+          "total_assets": 658041877,
+          "current_assets": 379834893,
+          "non_current_assets": 278206984,
+          "total_liabilities": 427430457,
+          "current_liabilities": 276535364,
+          "long_term_liabilities": 150895093,
+          "equity": 230611420,
+          "noncontrolling_equity": 17948303,
+          "share_capital": 41074120,
+          "share_premium": -6755610,
+          "other_equity_funds": 1116316,
+          "retained_earnings": 177228291,
+          "cash_and_equivalents": 48672124
+        },
+        "b02_quarter": {
+          "revenue": 19022223,
+          "cost_of_goods_sold": 14498383,
+          "gross_profit": 4523840,
+          "financial_income": 9151125,
+          "financial_expense": 3385789,
+          "interest_expense": 2808098,
+          "share_of_profit_in_associates": 581,
+          "selling_expense": 300983,
+          "admin_expense": 1246203,
+          "operating_profit": 8742571,
+          "other_income": 500854,
+          "other_expense": 137802,
+          "other_profit": 363052,
+          "pretax_profit": 9105623,
+          "income_tax_current": 457464,
+          "income_tax_deferred": 299089,
+          "net_profit": 8348170,
+          "net_profit_attributable": 7553449,
+          "non_controlling_interest_profit": 794721,
+          "eps": 1839
+        },
+        "b03_ytd": {
+          "operating_cash_flow": 50458755,
+          "investing_cash_flow": -38320584,
+          "financing_cash_flow": 7753830,
+          "net_cash_change": 19892001,
+          "cash_beginning": 28780123,
+          "cash_ending": 48672124,
+          "capital_expenditure": -3806626,
+          "asset_disposal_proceeds": 2445812,
+          "investment_disbursements": -23385309,
+          "investment_recoveries": 8290448,
+          "equity_investment_disbursements": -45358257,
+          "equity_investment_recoveries": 7175878,
+          "investment_income_received": 16317470,
+          "share_issue_proceeds": 0,
+          "new_borrowings": 36510048,
+          "borrowing_repayments": -27662436,
+          "dividends_paid": -1093782
+        },
+        "b03_quarter_candidate": {
+          "operating_cash_flow": 49823191,
+          "investing_cash_flow": -23788362,
+          "financing_cash_flow": 1144589,
+          "net_cash_change": 27179418,
+          "capital_expenditure": -1481767,
+          "asset_disposal_proceeds": 2324369,
+          "investment_disbursements": -16017587,
+          "investment_recoveries": 91705,
+          "equity_investment_disbursements": -29433138,
+          "equity_investment_recoveries": 5008098,
+          "investment_income_received": 15719958,
+          "share_issue_proceeds": 0,
+          "new_borrowings": 15373927,
+          "borrowing_repayments": -13135556,
+          "dividends_paid": -1093782,
+          "cash_beginning": 21492706,
+          "cash_ending": 48672124
+        },
+        "checks_million_vnd": {
+          "balance": 0,
+          "assets": 0,
+          "liabs": 0,
+          "equity": 0,
+          "gross": 0,
+          "op": 0,
+          "other": 0,
+          "pretax": 0,
+          "tax": 900,
+          "attribution": 0,
+          "ytd_sections": 0,
+          "ytd_cash": 0,
+          "b01_b03": 0,
+          "ytd_cfi": 0,
+          "ytd_cff": 0,
+          "q2_sections": 0,
+          "q2_cash": 0
+        },
+        "ownership": {
+          "outstanding": 4107412004,
+          "preferred": 0,
+          "price_vnd": 76700,
+          "parent_equity_million_vnd": 212663117,
+          "market_cap_vnd": 315038500706800,
+          "bvps_vnd": 51775.45295989255,
+          "pb": 1.48
+        },
+        "delta_prior": {
+          "assets": 500,
+          "liabilities": 500,
+          "net_profit": 122172,
+          "cash": -2000
+        }
       }
     },
     {
@@ -339,7 +478,7 @@
     "q3_share_capital_reported_million_vnd": 82148240,
     "policy": "Preserve verified Q3 core and corrected reviewed H1 comparator; use reported million VND precision and documented rounding, not fabricated exact VND. Only missing ownership note for Q3. Actual shares not inferred from rounded share capital."
   },
-  "next": "Verify remaining five P/B ownership periods, compare original B03 independently; preserve verified Q3 and cached price evidence.",
+  "next": "Q2 candidate saved: obtain existing artifact 16249090889 or bounded image evidence (B01/B02/B03 and note25.3); resolve discrepancies and only then publish. No price rerun. Q1/Q3 preserved.",
   "price_evidence": {
     "run": 48228186049,
     "job": 148045059347,
