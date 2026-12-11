@@ -317,7 +317,7 @@
           "residual_million_vnd": 0
         }
       },
-      "next": "Use existing archive only if original bytes available; recover missing B03 and ownership pages, no price rerun.",
+      "next": "Inspect targeted evidence artifact once run completes, confirm B03 and ownership; compare with Q1 and candidate, publish verified fields only. No price rerun.",
       "visual_verified_b01_b02": {
         "artifact_id": 16249090889,
         "artifact_zip_sha256": "cfb7fe21cb69693afdfe5a3bde32b875408121899d22fde7b9ea31c11100c930",
@@ -412,6 +412,38 @@
           "roa": 5.48,
           "roe": 14.71
         }
+      },
+      "targeted_missing_page_recovery": {
+        "status": "workflow_created_pending_result",
+        "workflow": ".github/workflows/vhm-q2-missing-pages.yml",
+        "workflow_commit": "8538e15eae82e6227816fbe331c513a30df2fbd1",
+        "prior_ci": {
+          "head": "99dd7e604b858cccc58b887a890b15302396727b",
+          "data": 48827261986,
+          "browser": 48827262001,
+          "result": "2/2 success"
+        },
+        "prior_artifact_id": 16249090889,
+        "observed_toc_pdf_page": 4,
+        "observed_pdf_pages": 139,
+        "observed_b03_printed_pages": [
+          11,
+          12
+        ],
+        "required_pdf_pages": [
+          14,
+          15,
+          16
+        ],
+        "ownership_candidate_pages": [
+          54,
+          66
+        ],
+        "reason": "Bilingual scanned report; original recovery capped required pages at 13 and used last 20 pages of entire document. TOC and Vietnamese segment must govern selection; candidate note window is not yet verified.",
+        "expected_pdf_sha256": "76ea6eb4368dcfd22f2495856a23b92080840294ea36dcef2c37d336767f4304",
+        "official_HSX_pdf_unavailable": true,
+        "local_download_error": "DNS resolution failure",
+        "production_eligible": false
       }
     },
     {
@@ -582,7 +614,7 @@
     "q3_share_capital_reported_million_vnd": 82148240,
     "policy": "Preserve verified Q3 core and corrected reviewed H1 comparator; use reported million VND precision and documented rounding, not fabricated exact VND. Only missing ownership note for Q3. Actual shares not inferred from rounded share capital."
   },
-  "next": "Use existing archive only if original bytes available; recover missing B03 and ownership pages, no price rerun.",
+  "next": "Inspect targeted evidence artifact once run completes, confirm B03 and ownership; compare with Q1 and candidate, publish verified fields only. No price rerun.",
   "price_evidence": {
     "run": 48228186049,
     "job": 148045059347,
