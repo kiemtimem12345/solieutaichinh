@@ -147,13 +147,10 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 2/VHM_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
       "source_sha256": "76ea6eb4368dcfd22f2495856a23b92080840294ea36dcef2c37d336767f4304",
       "missing": [
-        "revenue",
         "operating_cash_flow",
         "investing_cash_flow",
         "financing_cash_flow",
-        "pb",
-        "noncontrolling_equity",
-        "share_capital"
+        "pb"
       ],
       "cash_status": "pending_original_vintage_comparison",
       "pb_status": "text_candidate_pending_visual_confirmation",
@@ -320,7 +317,102 @@
           "residual_million_vnd": 0
         }
       },
-      "next": "Reuse existing artifact for visual confirmation; tax transcription error resolved in text evidence. Do not repeat prices."
+      "next": "Use existing archive only if original bytes available; recover missing B03 and ownership pages, no price rerun.",
+      "visual_verified_b01_b02": {
+        "artifact_id": 16249090889,
+        "artifact_zip_sha256": "cfb7fe21cb69693afdfe5a3bde32b875408121899d22fde7b9ea31c11100c930",
+        "zip_integrity": "PASS",
+        "worker_pdf_sha256": "76ea6eb4368dcfd22f2495856a23b92080840294ea36dcef2c37d336767f4304",
+        "worker_pdf_pages": 139,
+        "visual_pages": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "b01": {
+          "total_assets": 658041877,
+          "current_assets": 379834893,
+          "non_current_assets": 278206984,
+          "total_liabilities": 427430457,
+          "current_liabilities": 276535364,
+          "long_term_liabilities": 150895093,
+          "equity": 230611420,
+          "noncontrolling_equity": 17948303,
+          "share_capital": 41074120,
+          "share_premium": -6755610,
+          "other_equity_funds": 1116316,
+          "retained_earnings": 177228291,
+          "cash_and_equivalents": 48672124
+        },
+        "b02_quarter": {
+          "revenue": 19022223,
+          "cost_of_goods_sold": 14498383,
+          "gross_profit": 4523840,
+          "financial_income": 9151125,
+          "financial_expense": 3385789,
+          "interest_expense": 2808098,
+          "share_of_profit_in_associates": 581,
+          "selling_expense": 300983,
+          "admin_expense": 1246203,
+          "operating_profit": 8742571,
+          "other_income": 500854,
+          "other_expense": 137802,
+          "other_profit": 363052,
+          "pretax_profit": 9105623,
+          "income_tax_current": 457464,
+          "income_tax_deferred": 299989,
+          "net_profit": 8348170,
+          "net_profit_attributable": 7553449,
+          "non_controlling_interest_profit": 794721,
+          "income_tax": 757453
+        },
+        "b02_ytd": {
+          "revenue": 34720140,
+          "cost_of_goods_sold": 25038371,
+          "gross_profit": 9681769,
+          "financial_income": 13791518,
+          "financial_expense": 7245301,
+          "interest_expense": 6449617,
+          "share_of_profit_in_associates": 1545,
+          "selling_expense": 1033180,
+          "admin_expense": 2618725,
+          "operating_profit": 12577626,
+          "other_income": 772927,
+          "other_expense": 405451,
+          "other_profit": 367476,
+          "pretax_profit": 12945102,
+          "income_tax_current": 1538679,
+          "income_tax_deferred": 406219,
+          "income_tax": 1944898,
+          "net_profit": 11000204,
+          "net_profit_attributable": 10242403,
+          "non_controlling_interest_profit": 757801
+        },
+        "prior_values": {
+          "total_assets": 658041377,
+          "current_assets": 36900925,
+          "total_liabilities": 427429957,
+          "retained_earnings": 177228,
+          "pretax_profit": 9033598,
+          "net_profit": 8225998,
+          "net_profit_attributable": 7508038,
+          "income_tax": 807600,
+          "average_total_assets": 609772467.5,
+          "roa": 5.3961,
+          "roe": 14.4949,
+          "cash_beginning": 28780123,
+          "cash_ending": 48674124,
+          "fixed_assets": 743975
+        },
+        "unrendered_pages": "B03 and ownership note; EPS not inspected. No local full PDF hash claim.",
+        "ratio_basis": {
+          "roa": 5.48,
+          "roe": 14.71
+        }
+      }
     },
     {
       "period": "2025-Q3",
@@ -490,7 +582,7 @@
     "q3_share_capital_reported_million_vnd": 82148240,
     "policy": "Preserve verified Q3 core and corrected reviewed H1 comparator; use reported million VND precision and documented rounding, not fabricated exact VND. Only missing ownership note for Q3. Actual shares not inferred from rounded share capital."
   },
-  "next": "Reuse existing artifact for visual confirmation; tax transcription error resolved in text evidence. Do not repeat prices.",
+  "next": "Use existing archive only if original bytes available; recover missing B03 and ownership pages, no price rerun.",
   "price_evidence": {
     "run": 48228186049,
     "job": 148045059347,
