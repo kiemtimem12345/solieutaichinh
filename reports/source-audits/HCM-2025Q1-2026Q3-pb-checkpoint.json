@@ -1,6 +1,6 @@
 {
   "ticker": "HCM",
-  "status": "closure_authorized_pending_final_ci_merge_live",
+  "status": "completed_with_documented_official_basis_exception",
   "base_commit": "6da21a7ad02bd0e3a0fa0a15a518a4b0000c9c9e",
   "previous_SHS": {
     "validate": 48055327399,
@@ -348,7 +348,7 @@
       "audited_source": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/HSC_FY_25_VAS_Signed_VN_4627c391d7/HSC_FY_25_VAS_Signed_VN_4627c391d7.pdf#page=75"
     }
   },
-  "next": "Finish exact-head CI and browser, merge and verify HTTPS 45/45; then close HCM with official-basis exception and select next incomplete ticker from current main. No repeat of verified periods.",
+  "next": "HCM processing closed; next VHM PR #298. Reopen only on new evidence for official CFO, net cash and opening cash; retain seven verified prices and independent approved data.",
   "price_evidence": {
     "run": 48065319035,
     "job": 147473744889,
@@ -873,9 +873,22 @@
       "cash_beginning"
     ],
     "blocks_sequential_processing": false,
-    "final_closure_pending_ci_and_production": true,
+    "final_closure_pending_ci_and_production": false,
     "authorization_date": "2026-12-11",
     "source_priority": "official exchange filing",
-    "analytical_bridge_ledger": "reports/source-audits/HCM-2026Q3-targeted-deposit-recovery.json"
+    "analytical_bridge_ledger": "reports/source-audits/HCM-2026Q3-targeted-deposit-recovery.json",
+    "closure_date": "2026-12-11",
+    "pr": 301,
+    "merged_commit": "b41cebe4bb6a2e616a907898e51184d64e1dd5ef",
+    "pr_head": "55cc2e5e5599c4484a0e9ee39c65290124f4e709",
+    "pr_ci": "27/27 success",
+    "main_validation_run": 48773855919,
+    "live_run": 48773855862,
+    "live_run_attempt": 2,
+    "live_job": 150008421953,
+    "live_result": "45/45 SHA256 exact",
+    "analytical_cfo_vnd": 5689074881487,
+    "official_cfo_resolved": false,
+    "next_ticker": "VHM"
   }
 }
