@@ -1,6 +1,6 @@
 {
   "ticker": "FPT",
-  "status": "q3_2026_valuation_verified_pending_ci",
+  "status": "two_pb_periods_verified_q1_2025_pending_ci",
   "base_commit": "ef1a55fa3322c4022e9e5bdd517c68085801d126",
   "prior_ticker": {
     "ticker": "KBC",
@@ -13,7 +13,228 @@
     {
       "period": "2025-Q1",
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/FPT_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
-      "pb_status": "pending"
+      "pb_status": "visual_ownership_three_close_sources_pending_ci",
+      "equity_vnd": 37896654696942,
+      "shareholders_equity_vnd": 37893904696942,
+      "nonshareholder_funding_vnd": 2750000000,
+      "nci_vnd": 5822598933827,
+      "parent_equity_vnd": 32071305763115,
+      "shares_outstanding": 1471069183,
+      "price_vnd": 121000,
+      "market_cap_vnd": 177999371143000,
+      "bvps_vnd": 21801.357906030582,
+      "pb": 5.55,
+      "ownership": {
+        "pdf_page": 38,
+        "printed_page": 36,
+        "note": "24",
+        "parent_equity_note_pdf_page": 37,
+        "issued": 1471069183,
+        "treasury": 0,
+        "preferred": 0,
+        "restricted_ordinary_shares": 25860732,
+        "par_vnd": 10000,
+        "visual_verified": true
+      },
+      "price_evidence": {
+        "date": "2025-03-31",
+        "close_vnd": 121000,
+        "adjusted_close_not_used": 90510,
+        "sources": [
+          {
+            "url": "https://web.stockbiz.vn/Stocks/FPT/LookupQuote.aspx?Date=31%2F03%2F2025",
+            "close_vnd": 121000,
+            "volume": 5519302
+          },
+          {
+            "url": "https://www.shs.com.vn/Sites/QuoteVN/SiteRoot/reportattach/20250409_153025_B%C3%A1o%20c%C3%A1o%20chi%E1%BA%BFn%20l%C6%B0%E1%BB%A3c%2004.25.pdf#page=28",
+            "close_vnd": 121000
+          },
+          {
+            "url": "https://dantri.com.vn/kinh-doanh/chung-khoan-giam-hon-10-diem-co-phieu-nao-tac-dong-tieu-cuc-nhat-20250331164353436.htm",
+            "close_vnd": 121000
+          }
+        ],
+        "volume_status": "not independently matched"
+      },
+      "exact_vnd": {
+        "b01": {
+          "current_assets": 46075510989597,
+          "cash_and_equivalents": 6755645214252,
+          "cash_only": 5342746710936,
+          "cash_equivalents_only": 1412898503316,
+          "short_term_investments": 23768377985785,
+          "short_term_receivables": 11997831491115,
+          "trade_receivables": 10855474371546,
+          "inventory": 2107939084995,
+          "other_current_assets": 1445717213450,
+          "non_current_assets": 27922162132192,
+          "long_term_receivables": 433719282180,
+          "fixed_assets": 15548353983782,
+          "long_term_construction_in_progress": 2812693461694,
+          "long_term_financial_investments": 3526503466795,
+          "other_non_current_assets": 5600891937741,
+          "total_assets": 73997673121789,
+          "total_liabilities": 36101018424847,
+          "current_liabilities": 33917117422503,
+          "long_term_liabilities": 2183901002344,
+          "trade_payables": 3244393302947,
+          "customer_advances": 601277867861,
+          "short_term_borrowings": 18320209599285,
+          "long_term_borrowings": 987681080191,
+          "equity": 37896654696942,
+          "shareholders_equity_excluding_funding": 37893904696942,
+          "other_funding": 2750000000,
+          "share_capital": 14710691830000,
+          "share_premium": 49713213411,
+          "other_owner_capital": 1929012703454,
+          "foreign_exchange_difference": 13708111052,
+          "development_investment_fund": 2071074307101,
+          "other_equity_funds": 91579141774,
+          "retained_earnings": 13205526456323,
+          "non_controlling_interest_equity": 5822598933827
+        },
+        "b02": {
+          "gross_revenue": 16064980391264,
+          "revenue_deductions": 6839448804,
+          "revenue": 16058140942460,
+          "cost_of_goods_sold": 9756793038194,
+          "gross_profit": 6301347904266,
+          "financial_income": 573331893191,
+          "financial_expense": 311343769364,
+          "interest_expense": 152389538333,
+          "profit_from_associates": 136730336838,
+          "selling_expense": 1828785929282,
+          "admin_expense": 1877437056836,
+          "operating_profit": 2993843378813,
+          "other_income": 39212521539,
+          "other_expense": 8362389503,
+          "other_profit": 30850132036,
+          "pretax_profit": 3024693510849,
+          "income_tax_current": 377287599563,
+          "income_tax_deferred": 51848430977,
+          "income_tax": 429136030540,
+          "net_profit": 2595557480309,
+          "net_profit_attributable": 2174301386525,
+          "non_controlling_interest_profit": 421256093784,
+          "eps": 1478,
+          "diluted_eps": 1478
+        },
+        "b03": {
+          "operating_cash_flow": -2506903722401,
+          "investing_cash_flow": -4397389001760,
+          "financing_cash_flow": 4273045645176,
+          "net_cash_change": -2631247078985,
+          "cash_beginning": 9315440438884,
+          "foreign_exchange_effect": 71451854353,
+          "cash_ending": 6755645214252,
+          "capital_expenditure": -2607427905351,
+          "asset_disposal_proceeds": 3212123070,
+          "investment_disbursements": -10159337998571,
+          "investment_recoveries": 8175498984215,
+          "equity_investment_disbursements": -94356673179,
+          "equity_investment_recoveries": 5739731680,
+          "investment_income_received": 279282736376,
+          "new_borrowings": 12175546656648,
+          "borrowing_repayments": -7902260870560,
+          "finance_lease_principal_repayments": -230583912,
+          "dividends_paid": -9557000
+        },
+        "opening": {
+          "total_assets": 71999995678620,
+          "total_liabilities": 36272455573820,
+          "equity": 35727540104800,
+          "shareholders_equity_excluding_funding": 35724790104800,
+          "other_funding": 2750000000,
+          "cash_and_equivalents": 9315440438884,
+          "non_controlling_interest_equity": 5933309621004
+        }
+      },
+      "checks_vnd": {
+        "balance": 0,
+        "asset_split": 0,
+        "current": 0,
+        "noncurrent": 0,
+        "liab": 0,
+        "cash_split": 0,
+        "equity": 0,
+        "funding": 0,
+        "opening": 0,
+        "revenue": 0,
+        "gross": 0,
+        "op": 0,
+        "other": 0,
+        "pbt": 0,
+        "tax": 0,
+        "pat": 0,
+        "nci": 0,
+        "cfo_pre": 0,
+        "cfo": 0,
+        "cfi": 0,
+        "cff": 0,
+        "sections": 0,
+        "cash": 0,
+        "b01cash": 0,
+        "opening_cash": 0,
+        "note24_parent": 0
+      },
+      "recovery": {
+        "status": "visual_review_complete",
+        "method": "Vietstock original signed PDF screenshots",
+        "pdf_pages": 46,
+        "visual_pages": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11,
+          37,
+          38,
+          39,
+          41
+        ],
+        "full_pdf_hash_verified_locally": false,
+        "direct_hsx_pdf_not_verified": true
+      },
+      "prior_values_corrected": {
+        "cash_and_equivalents": 6755645,
+        "short_term_investments": 23768378,
+        "short_term_receivables": 11997831,
+        "inventory": 2107939,
+        "fixed_assets": 15548354,
+        "total_assets": 73997673,
+        "total_liabilities": 36101018,
+        "current_liabilities": 33917117,
+        "long_term_liabilities": 2183901,
+        "equity": 37896655,
+        "retained_earnings": 13205526,
+        "revenue": 16058141,
+        "cost_of_goods_sold": 9756793,
+        "gross_profit": 6301348,
+        "financial_income": 573332,
+        "financial_expense": 311344,
+        "interest_expense": 152390,
+        "selling_expense": 1828786,
+        "admin_expense": 1877437,
+        "operating_profit": 2993843,
+        "pretax_profit": 3024694,
+        "income_tax_current": 377288,
+        "income_tax_deferred": 51848,
+        "income_tax": 429136,
+        "net_profit": 2595557,
+        "net_profit_attributable": 2174301,
+        "cash_beginning": 9315440,
+        "cash_ending": 6341458,
+        "cash_beginning_reported_ytd": 9315440,
+        "average_total_assets": 72998834.4,
+        "average_equity": 36812097.4
+      },
+      "ratios": {
+        "roa": 14.22,
+        "roe": 28.2
+      }
     },
     {
       "period": "2025-Q2",
@@ -43,7 +264,7 @@
     {
       "period": "2026-Q3",
       "source": "https://static2.vietstock.vn/vietstock/2026/10/28/20261028___fpt___bctc_hop_nhat_quy_3_nam_2026.pdf",
-      "pb_status": "hsx_visual_ownership_two_close_sources_pending_ci"
+      "pb_status": "hsx_visual_ownership_two_close_sources_ci_pass"
     }
   ],
   "q3_2026": {
@@ -98,7 +319,13 @@
         "close_vnd": 63000
       },
       "corporate_action_note": "Cophieu68 indicates 10% bonus adjustment 2026-09-21; 30 Sep is after adjustment. Earlier history requires raw close rather than retrospective adjusted series."
+    },
+    "ci": {
+      "head": "080ca935f7681a077b8d1b393568d4b432584de8",
+      "data_run": 48986600387,
+      "browser_run": 48986600051,
+      "result": "2/2 success"
     }
   },
-  "next": "Confirm CI; verify Q1/2025 ownership and raw close, then remaining historical periods; preserve exact Q3 statements and reviewed H1 vintage."
+  "next": "Confirm Q1 CI then Q2/2025; preserve original full consolidation, use code410 less NCI when code430 funding exists. Do not repeat Q1/Q3."
 }
