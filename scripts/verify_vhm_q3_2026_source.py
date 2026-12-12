@@ -267,3 +267,37 @@ assert r4["pb"]==check_ownership(b4["equity"]*1000000,b4["noncontrolling_equity"
 assert r4["roa"]==round(Decimal(i4["net_profit"])*800/(r3["total_assets"]+b4["total_assets"]),2)
 assert r4["roe"]==round(Decimal(i4["net_profit"])*800/(r3["equity"]+b4["equity"]),2)
 print("PASS VHM Q4 2025 signed original B01 B02 B03, P/B 2.16; exact original annual cash bridge, negative gross disposal withheld")
+
+# Q1 2026: verified assets, equity note and restated opening, pending B02/B03 pages.
+z5=next(x for x in a["periods"] if x["period"]=="2026-Q1")
+r5=rows[4]
+v5=z5["partial_visual"]
+b5,i5,o5=(v5[k] for k in ("b01_partial","b02_partial","restated_opening"))
+assert v5["visual_pages"]==[3,8,12,13,131,132]
+assert v5["worker_pdf_sha256"]==z5["source_sha256"]
+assert b5["total_assets"]==b5["current_assets"]+b5["non_current_assets"]
+assert b5["current_assets"]==sum(b5[k] for k in ("cash_and_equivalents","short_term_investments","short_term_receivables","inventory","other_current_assets"))
+assert b5["non_current_assets"]==sum(b5[k] for k in ("long_term_receivables","fixed_assets","investment_property","long_term_construction_in_progress","long_term_investments","other_non_current_assets"))
+assert b5["equity"]==sum(b5[k] for k in ("share_capital","share_premium","other_equity_funds","retained_earnings","noncontrolling_equity"))
+assert i5["net_profit"]==i5["net_profit_attributable"]+i5["non_controlling_interest_profit"]==25625357
+assert o5["equity"]+i5["net_profit"]-1837607-162222==b5["equity"]
+assert o5["total_assets"]==o5["current_assets"]+o5["non_current_assets"]==787857267
+assert o5["equity"]==249216707
+assert o5["total_assets"]!=r4["total_assets"] and o5["equity"]!=r4["equity"]
+for k,val in {**b5,**i5}.items():
+    assert r5[k]==val and k in r5["financial_line_items_manually_verified_fields"],k
+assert r5["average_total_assets"]==(Decimal(o5["total_assets"])+b5["total_assets"])/2
+assert r5["average_equity"]==(Decimal(o5["equity"])+b5["equity"])/2
+assert r5["roa"]==round(Decimal(i5["net_profit"])*800/(o5["total_assets"]+b5["total_assets"]),2)==Decimal("12.37")
+assert r5["roe"]==round(Decimal(i5["net_profit"])*800/(o5["equity"]+b5["equity"]),2)==Decimal("39.27")
+assert z5["ownership"]["visual_verified"] and z5["ownership"]["source_page_1_based"]==132
+assert z5["ownership"]["preferred_parent_shares"]==0
+assert r5["shares_outstanding"]==z5["ownership"]["outstanding"]==4107412004
+assert round(Decimal(r5["shares_outstanding"])*10000/1000000)==b5["share_capital"]
+assert r5["parent_equity"]==b5["equity"]-b5["noncontrolling_equity"]==262259355
+assert r5["price"]==a["price_evidence"]["rows"][4]["price_vnd"]==103000
+assert r5["market_cap"]*1000000==r5["price"]*r5["shares_outstanding"]
+assert r5["pb"]==check_ownership(b5["equity"]*1000000,b5["noncontrolling_equity"]*1000000,r5["shares_outstanding"],r5["price"])==Decimal("1.61")
+for k in ("pretax_profit","income_tax","gross_profit","financial_expense","interest_expense","selling_expense","operating_cash_flow","investing_cash_flow","financing_cash_flow"):
+    assert r5.get(k) is None,k
+print("PASS VHM Q1 2026 source P/B 1.61, restated opening ROA 12.37 ROE 39.27; unverified statement detail withheld")
