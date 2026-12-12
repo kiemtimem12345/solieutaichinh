@@ -72,3 +72,47 @@ assert abs(q["bvps"]-D(a["parent_equity_vnd"])/q["shares_outstanding"])<D("0.000
 assert q["pb"]==a["pb"]==(D(a["market_cap_vnd"])/a["parent_equity_vnd"]).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("2.77")
 assert q["source_validation"]["pb_basis"]["share_visual_verified"]
 print("PASS FPT Q3 HSX ordinary shares, exact parent equity, P/B 2.77; price volume disagreement explicitly retained")
+
+# Q1/2025 original full-consolidation vintage; code430 is not shareholder equity.
+p1=json.loads((root/"reports/source-audits/FPT-2025Q1-2026Q3-pb-checkpoint.json").read_text(),parse_float=D)["periods"][0]
+r1=rows[0]
+b1,i1,c1,o1=(p1["exact_vnd"][k] for k in ("b01","b02","b03","opening"))
+assert p1["period"]==r1["period"]=="2025-Q1"
+assert len(p1["checks_vnd"])==26 and set(p1["checks_vnd"].values())=={0}
+assert b1["total_assets"]==b1["total_liabilities"]+b1["equity"]==b1["current_assets"]+b1["non_current_assets"]
+assert b1["current_assets"]==sum(b1[k] for k in ("cash_and_equivalents","short_term_investments","short_term_receivables","inventory","other_current_assets"))
+assert b1["non_current_assets"]==sum(b1[k] for k in ("long_term_receivables","fixed_assets","long_term_construction_in_progress","long_term_financial_investments","other_non_current_assets"))
+assert b1["cash_and_equivalents"]==b1["cash_only"]+b1["cash_equivalents_only"]
+assert b1["total_liabilities"]==b1["current_liabilities"]+b1["long_term_liabilities"]
+assert b1["shareholders_equity_excluding_funding"]==sum(b1[k] for k in ("share_capital","share_premium","other_owner_capital","foreign_exchange_difference","development_investment_fund","other_equity_funds","retained_earnings","non_controlling_interest_equity"))
+assert b1["equity"]==b1["shareholders_equity_excluding_funding"]+b1["other_funding"]
+assert i1["gross_revenue"]-i1["revenue_deductions"]==i1["revenue"]
+assert i1["revenue"]-i1["cost_of_goods_sold"]==i1["gross_profit"]
+assert i1["gross_profit"]+i1["financial_income"]+i1["profit_from_associates"]-i1["financial_expense"]-i1["selling_expense"]-i1["admin_expense"]==i1["operating_profit"]
+assert i1["other_income"]-i1["other_expense"]==i1["other_profit"]
+assert i1["operating_profit"]+i1["other_profit"]==i1["pretax_profit"]
+assert i1["income_tax_current"]+i1["income_tax_deferred"]==i1["income_tax"]
+assert i1["pretax_profit"]-i1["income_tax"]==i1["net_profit"]==i1["net_profit_attributable"]+i1["non_controlling_interest_profit"]
+assert sum(c1[k] for k in ("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","equity_investment_disbursements","equity_investment_recoveries","investment_income_received"))==c1["investing_cash_flow"]
+assert sum(c1[k] for k in ("new_borrowings","borrowing_repayments","finance_lease_principal_repayments","dividends_paid"))==c1["financing_cash_flow"]
+assert sum(c1[k] for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))==c1["net_cash_change"]
+assert c1["cash_beginning"]+c1["net_cash_change"]+c1["foreign_exchange_effect"]==c1["cash_ending"]==b1["cash_and_equivalents"]
+assert c1["cash_beginning"]==o1["cash_and_equivalents"]
+assert c1["dividends_paid"]==-9557000 and c1["finance_lease_principal_repayments"]==-230583912
+for k,v1 in {**b1,**i1,**c1,**{k+"_ytd":n for k,n in {**i1,**c1}.items()}}.items():
+    assert D(r1[k])*(1 if k in ("eps","eps_ytd","diluted_eps","diluted_eps_ytd") else 1000000)==v1,k
+    assert k in r1["financial_line_items_manually_verified_fields"],k
+    assert k not in r1["financial_line_items_rejected_fields"],k
+assert p1["ownership"]["visual_verified"] and p1["ownership"]["pdf_page"]==38
+assert p1["ownership"]["treasury"]==p1["ownership"]["preferred"]==0
+assert r1["shares_outstanding"]==p1["shares_outstanding"]==1471069183
+assert r1["shares_outstanding"]*10000==b1["share_capital"]
+assert r1["shares_outstanding"]!=q["shares_outstanding"]
+assert r1["parent_equity"]*1000000==b1["shareholders_equity_excluding_funding"]-b1["non_controlling_interest_equity"]==32071305763115
+assert r1["market_cap"]*1000000==r1["shares_outstanding"]*r1["price"]
+assert len(p1["price_evidence"]["sources"])==3 and all(s["close_vnd"]==r1["price"]==121000 for s in p1["price_evidence"]["sources"])
+assert p1["price_evidence"]["adjusted_close_not_used"]==90510
+assert r1["pb"]==p1["pb"]==(r1["market_cap"]/r1["parent_equity"]).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("5.55")
+assert r1["roa"]==(D(i1["net_profit"])*800/(o1["total_assets"]+b1["total_assets"])).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("14.22")
+assert r1["roe"]==(D(i1["net_profit"])*800/(o1["equity"]+b1["equity"])).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("28.20")
+print("PASS FPT Q1 2025: 26 exact VND checks, FX-inclusive cash, code410 less NCI, raw price, P/B 5.55")
