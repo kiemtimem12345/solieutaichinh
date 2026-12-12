@@ -1,8 +1,6 @@
 name: VHM Q3 2025 targeted missing pages
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/vhm-q3-missing-pages.yml'
+  # Verified run 48930709186, artifact 16596918911. No repeated download on PR updates.
   workflow_dispatch:
 permissions:
   contents: read
