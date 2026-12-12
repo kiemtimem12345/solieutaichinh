@@ -1220,6 +1220,22 @@
           "closing_equity_vnd": "44039381339841",
           "net_profit_vnd": "2729313537249",
           "annualization_factor": 4
+        },
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 63000,
+          "price_source": "https://web.stockbiz.vn/Stocks/FPT/LookupQuote.aspx?Date=30%2F09%2F2026",
+          "ordinary_shares_outstanding": 1885727648,
+          "total_equity_vnd": 44039381339841,
+          "nci_vnd": 1165791218519,
+          "parent_equity_vnd": 42873590121322,
+          "shares_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2508914/20261028%20-%20FPT%20-%20BCTC%20hop%20nhat%20Quy%203%20nam%202026.pdf#page=44",
+          "share_visual_verified": true,
+          "audit": "reports/source-audits/FPT-2025Q1-2026Q3-pb-checkpoint.json",
+          "volume_crosscheck_status": "not_matched; two matching closes and third corroboration, alternate quote documented",
+          "precision": "Exact VND"
         }
       },
       "current_assets": 45976740.86512,
@@ -1518,8 +1534,20 @@
         "income_tax_ytd",
         "eps",
         "diluted_eps",
-        "eps_ytd"
-      ]
+        "eps_ytd",
+        "pb",
+        "price",
+        "shares_outstanding",
+        "parent_equity",
+        "market_cap",
+        "bvps"
+      ],
+      "pb": 2.77,
+      "price": 63000,
+      "shares_outstanding": 1885727648,
+      "parent_equity": 42873590.121322,
+      "market_cap": 118800841.824,
+      "bvps": 22735.833653811922
     }
   ],
   "note": "Đã xác minh 10 kỳ hợp nhất từ Q1/2024 đến Q2/2026. Đơn vị triệu VND. Lợi nhuận là cột phát sinh riêng của quý; ROA/ROE thường niên hóa từ bình quân số dư đầu/cuối quý. Với số tiền làm tròn theo triệu đồng, equity được chuẩn hóa tối đa 1 triệu VND để tổng tài sản = nợ phải trả + vốn chủ; số tiền VND gốc lưu trong reconciliation.",
