@@ -106,7 +106,7 @@
       "capital_expenditure_calculation": "Direct signed Q1, exact VND normalized once.",
       "dividends_paid_calculation": "Direct signed Q1, exact VND normalized once.",
       "net_cash_change_calculation": "Direct signed Q1, exact VND normalized once.",
-      "financial_line_items_cash_check": "27 exact VND identities, FX-inclusive cash bridge.",
+      "financial_line_items_cash_check": "26 exact VND identities, FX-inclusive cash bridge.",
       "eps": 1478,
       "diluted_eps": 1478,
       "foreign_exchange_effect_calculation": "Direct signed Q1, exact VND normalized once.",
