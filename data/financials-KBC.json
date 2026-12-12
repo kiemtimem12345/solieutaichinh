@@ -1349,6 +1349,22 @@
         "source_pdf_bytes": {
           "q3": 3252691,
           "h1": 3443769
+        },
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 25400,
+          "price_source": "https://www.bsc.com.vn/du-lieu-lich-su/?mck=KBC",
+          "ordinary_shares_outstanding": 941754759,
+          "total_equity_vnd": 27922976586137,
+          "nci_vnd": 1977148814686,
+          "parent_equity_vnd": 25945827771451,
+          "shares_source": "https://kinhbaccity.vn/pic/FileLibrary/20261012-kbc-bao-cao-tai-chinh-hop-nhat-quy-3-nam-2026_1192.pdf#page=47",
+          "share_visual_verified": true,
+          "audit": "reports/source-audits/KBC-2025Q1-2026Q3-pb-checkpoint.json",
+          "volume_crosscheck_status": "matched",
+          "precision": "Exact VND; canonical equity in million VND"
         }
       },
       "total_assets": 76673779.293752,
@@ -1458,7 +1474,7 @@
       "roe": 13.66,
       "average_total_assets": 75372680.069766,
       "average_equity": 27446478.6329975,
-      "pb": null,
+      "pb": 0.92,
       "asset_disposal_proceeds": null,
       "equity_investment_disbursements": null,
       "financial_line_items_extracted_fields": [
@@ -1677,13 +1693,24 @@
         "roa",
         "roe",
         "average_total_assets",
-        "average_equity"
+        "average_equity",
+        "pb",
+        "price",
+        "shares_outstanding",
+        "parent_equity",
+        "market_cap",
+        "bvps"
       ],
       "financial_line_items_rejected_fields": [
         "asset_disposal_proceeds",
         "equity_investment_disbursements"
       ],
-      "financial_line_items_note": "Đã sửa lỗi đơn vị VND/triệu VND và OCR; B03 quý dùng H1 soát xét cùng cơ sở. Mã22 và 25 có chênh lệch trái dấu dòng thu/chi gộp giữa hai phiên bản, giữ null riêng quý và giữ nguyên 9T; tổng CFI và cầu tiền khớp."
+      "financial_line_items_note": "Đã sửa lỗi đơn vị VND/triệu VND và OCR; B03 quý dùng H1 soát xét cùng cơ sở. Mã22 và 25 có chênh lệch trái dấu dòng thu/chi gộp giữa hai phiên bản, giữ null riêng quý và giữ nguyên 9T; tổng CFI và cầu tiền khớp.",
+      "price": 25400,
+      "shares_outstanding": 941754759,
+      "parent_equity": 25945827.771451,
+      "market_cap": 23920570.8786,
+      "bvps": 27550.514105181177
     }
   ],
   "sync_status": "records_found",
