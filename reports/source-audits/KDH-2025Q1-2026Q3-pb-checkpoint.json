@@ -1,6 +1,6 @@
 {
   "ticker": "KDH",
-  "status": "seven_pb_source_verified_pending_ci",
+  "status": "completed_ci_merge_live_verified_with_documented_source_limitations",
   "base_commit": "0abbe7f27d827cc9c8f19864eb4241f5403db159",
   "previous_ticker": {
     "ticker": "FPT",
@@ -25,7 +25,7 @@
   "periods": [
     {
       "period": "2025-Q1",
-      "status": "valuation_verified_pending_ci",
+      "status": "valuation_verified_ci_pass",
       "source_unit": "nghìn VND",
       "exact_thousand_vnd": {
         "total_assets": 30201717296,
@@ -112,7 +112,7 @@
     },
     {
       "period": "2025-Q2",
-      "status": "valuation_verified_pending_ci",
+      "status": "valuation_verified_ci_pass",
       "source_unit": "nghìn VND",
       "exact_thousand_vnd": {
         "total_assets": 31254518576,
@@ -188,7 +188,7 @@
     },
     {
       "period": "2025-Q3",
-      "status": "valuation_verified_pending_ci",
+      "status": "valuation_verified_ci_pass",
       "source_unit": "nghìn VND",
       "exact_thousand_vnd": {
         "total_assets": 33080867528,
@@ -259,7 +259,7 @@
     },
     {
       "period": "2025-Q4",
-      "status": "valuation_verified_pending_ci",
+      "status": "valuation_verified_ci_pass",
       "source_unit": "nghìn VND",
       "exact_thousand_vnd": {
         "total_assets": 34074020087,
@@ -334,7 +334,7 @@
     },
     {
       "period": "2026-Q1",
-      "status": "valuation_verified_pending_ci",
+      "status": "valuation_verified_ci_pass",
       "source_unit": "nghìn VND",
       "exact_thousand_vnd": {
         "total_assets": 39861897315,
@@ -401,7 +401,7 @@
     },
     {
       "period": "2026-Q2",
-      "status": "valuation_verified_pending_ci",
+      "status": "valuation_verified_ci_pass",
       "source_unit": "nghìn VND",
       "exact_thousand_vnd": {
         "total_assets": 39481210540,
@@ -485,7 +485,7 @@
     },
     {
       "period": "2026-Q3",
-      "status": "valuation_verified_pending_ci",
+      "status": "valuation_verified_ci_pass",
       "source_unit": "nghìn VND",
       "exact_thousand_vnd": {
         "total_assets": 43310375607,
@@ -550,5 +550,15 @@
       "source_hash_note": "Previously recorded hashes preserved; not recomputed in this batch."
     }
   ],
-  "next": "Regression CI and browser/production gates; reviewed H1 2026 screenshot recovery if available; no repeat prior statement evidence."
+  "next": "Audit remaining missing P/B on main; resume paused KBC/VHM only when authorized; TCX prelisting periods require eligibility check.",
+  "production": {
+    "pr": 304,
+    "merge_commit": "a80acabcf002ea29f2975d896f221738715d82a4",
+    "data_run": 49003524366,
+    "browser_run": 49002269290,
+    "live_run": 49003524325,
+    "live_job": 150725611897,
+    "live_result": "45/45 SHA256 PASS",
+    "pages_run": 49003523326
+  }
 }
