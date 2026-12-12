@@ -1,0 +1,104 @@
+{
+  "ticker": "FPT",
+  "status": "q3_2026_valuation_verified_pending_ci",
+  "base_commit": "ef1a55fa3322c4022e9e5bdd517c68085801d126",
+  "prior_ticker": {
+    "ticker": "KBC",
+    "paused_checkpoint": "d544453f1a54ecf8b0ad611126935e376d615c61",
+    "pr": 302,
+    "reason": "User requested next ticker",
+    "production_merged": false
+  },
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/FPT_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "pb_status": "pending"
+    },
+    {
+      "period": "2025-Q2",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/FPT_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+      "pb_status": "pending"
+    },
+    {
+      "period": "2025-Q3",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/FPT_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
+      "pb_status": "pending"
+    },
+    {
+      "period": "2025-Q4",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/FPT_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
+      "pb_status": "pending"
+    },
+    {
+      "period": "2026-Q1",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/FPT_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+      "pb_status": "pending"
+    },
+    {
+      "period": "2026-Q2",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/FPT_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
+      "pb_status": "pending"
+    },
+    {
+      "period": "2026-Q3",
+      "source": "https://static2.vietstock.vn/vietstock/2026/10/28/20261028___fpt___bctc_hop_nhat_quy_3_nam_2026.pdf",
+      "pb_status": "hsx_visual_ownership_two_close_sources_pending_ci"
+    }
+  ],
+  "q3_2026": {
+    "statement_ledger": "reports/source-audits/FPT-2026Q3-original-and-reviewed-H1-exact-vnd.json",
+    "equity_vnd": 44039381339841,
+    "nci_vnd": 1165791218519,
+    "parent_equity_vnd": 42873590121322,
+    "shares_outstanding": 1885727648,
+    "price_vnd": 63000,
+    "market_cap_vnd": 118800841824000,
+    "bvps_vnd": 22735.833653811922,
+    "pb": 2.77,
+    "ownership": {
+      "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2508914/20261028%20-%20FPT%20-%20BCTC%20hop%20nhat%20Quy%203%20nam%202026.pdf",
+      "pdf_page": 44,
+      "printed_page": 43,
+      "note": "22b",
+      "equity_note_page": 43,
+      "visual_verified": true,
+      "issued": 1885727648,
+      "treasury": 0,
+      "preferred": 0,
+      "restricted_ordinary_shares": 36828747,
+      "prior_year_end_outstanding": 1703507121,
+      "par_vnd": 10000,
+      "full_pdf_hash_verified": false
+    },
+    "price_evidence": {
+      "date": "2026-09-30",
+      "close_vnd": 63000,
+      "sources": [
+        {
+          "url": "https://web.stockbiz.vn/Stocks/FPT/LookupQuote.aspx?Date=30%2F09%2F2026",
+          "close_vnd": 63000,
+          "volume": 3769610
+        },
+        {
+          "url": "https://cophieu68.vn/quote/history.php?id=FPT",
+          "close_vnd": 63000,
+          "volume": 3041400
+        }
+      ],
+      "volume_status": "not_matched",
+      "conflicting_source": {
+        "url": "https://vnrate247.com/chung-khoan/fpt",
+        "close_vnd": 63100,
+        "volume": 2645000,
+        "note": "Different quoted close and lower volume; not selected; no inference of cause."
+      },
+      "corroborating_source": {
+        "url": "https://www.hodl.vn/danh-muc-tu-doanh-vci-q3-2026",
+        "close_vnd": 63000
+      },
+      "corporate_action_note": "Cophieu68 indicates 10% bonus adjustment 2026-09-21; 30 Sep is after adjustment. Earlier history requires raw close rather than retrospective adjusted series."
+    }
+  },
+  "next": "Confirm CI; verify Q1/2025 ownership and raw close, then remaining historical periods; preserve exact Q3 statements and reviewed H1 vintage."
+}
