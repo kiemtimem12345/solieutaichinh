@@ -116,3 +116,56 @@ assert r1["pb"]==p1["pb"]==(r1["market_cap"]/r1["parent_equity"]).quantize(D(".0
 assert r1["roa"]==(D(i1["net_profit"])*800/(o1["total_assets"]+b1["total_assets"])).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("14.22")
 assert r1["roe"]==(D(i1["net_profit"])*800/(o1["equity"]+b1["equity"])).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("28.20")
 print("PASS FPT Q1 2025: 26 exact VND checks, FX-inclusive cash, code410 less NCI, raw price, P/B 5.55")
+
+# Q2 2025 original full consolidation; direct quarter earnings and FX-inclusive cash.
+p2=json.loads((root/"reports/source-audits/FPT-2025Q1-2026Q3-pb-checkpoint.json").read_text(),parse_float=D)["periods"][1]
+r2=rows[1]
+b2,i2,y2,c2,h2=(p2["exact_vnd"][k] for k in ("b01","b02","b02_ytd","b03","b03_ytd"))
+assert p2["period"]==r2["period"]=="2025-Q2"
+assert len(p2["checks_vnd"])==36 and set(p2["checks_vnd"].values())=={0}
+assert b2["total_assets"]==b2["total_liabilities"]+b2["equity"]==b2["current_assets"]+b2["non_current_assets"]
+assert b2["current_assets"]==sum(b2[k] for k in ("cash_and_equivalents","short_term_investments","short_term_receivables","inventory","other_current_assets"))
+assert b2["non_current_assets"]==sum(b2[k] for k in ("long_term_receivables","fixed_assets","long_term_construction_in_progress","long_term_financial_investments","other_non_current_assets"))
+assert b2["total_liabilities"]==b2["current_liabilities"]+b2["long_term_liabilities"]
+assert b2["cash_and_equivalents"]==b2["cash_only"]+b2["cash_equivalents_only"]
+assert b2["shareholders_equity_excluding_funding"]==sum(b2[k] for k in ("share_capital","share_premium","other_owner_capital","foreign_exchange_difference","development_investment_fund","other_equity_funds","retained_earnings","non_controlling_interest_equity"))
+assert b2["equity"]==b2["shareholders_equity_excluding_funding"]+b2["other_funding"]
+for x in (i2,y2):
+    assert x["gross_revenue"]-x["revenue_deductions"]==x["revenue"]
+    assert x["revenue"]-x["cost_of_goods_sold"]==x["gross_profit"]
+    assert x["gross_profit"]+x["financial_income"]+x["profit_from_associates"]-x["financial_expense"]-x["selling_expense"]-x["admin_expense"]==x["operating_profit"]
+    assert x["other_income"]-x["other_expense"]==x["other_profit"]
+    assert x["operating_profit"]+x["other_profit"]==x["pretax_profit"]
+    assert x["income_tax_current"]+x["income_tax_deferred"]==x["income_tax"]
+    assert x["pretax_profit"]-x["income_tax"]==x["net_profit"]==x["net_profit_attributable"]+x["non_controlling_interest_profit"]
+assert all(y2[k]-i1[k]==i2[k] for k in i2 if k not in ("eps","diluted_eps"))
+assert i2["eps"]==i2["diluted_eps"]==1529 and y2["eps"]==y2["diluted_eps"]==3007
+for x in (h2,c2):
+    assert sum(x[k] for k in ("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","equity_investment_disbursements","equity_investment_recoveries","investment_income_received"))==x["investing_cash_flow"]
+    assert sum(x[k] for k in ("share_issue_proceeds","new_borrowings","borrowing_repayments","finance_lease_principal_repayments","dividends_paid"))==x["financing_cash_flow"]
+    assert sum(x[k] for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))==x["net_cash_change"]
+    assert x["cash_beginning"]+x["net_cash_change"]+x["foreign_exchange_effect"]==x["cash_ending"]
+assert h2["cash_beginning"]==c1["cash_beginning"]
+assert c2["cash_beginning"]==c1["cash_ending"]
+assert c2["cash_ending"]==h2["cash_ending"]==b2["cash_and_equivalents"]
+for k,n in c2.items():
+    if k not in ("cash_beginning","cash_ending"):
+        assert n==h2[k]-c1.get(k,0),k
+for k,n in {**b2,**i2,**c2,**{k+"_ytd":n for k,n in y2.items()},**{k+"_ytd":n for k,n in h2.items()}}.items():
+    assert D(r2[k])*(1 if k in ("eps","eps_ytd","diluted_eps","diluted_eps_ytd") else 1000000)==n,k
+    assert k in r2["financial_line_items_manually_verified_fields"],k
+    assert k not in r2["financial_line_items_rejected_fields"],k
+assert p2["ownership"]["visual_verified"] and p2["ownership"]["pdf_page"]==38
+assert p2["ownership"]["treasury"]==p2["ownership"]["preferred"]==0
+assert r2["shares_outstanding"]==p2["shares_outstanding"]==1481330122
+assert r2["shares_outstanding"]-r1["shares_outstanding"]==10260939
+assert r2["shares_outstanding"]*10000==b2["share_capital"]
+assert r2["parent_equity"]*1000000==b2["shareholders_equity_excluding_funding"]-b2["non_controlling_interest_equity"]==33304180546133
+assert r2["market_cap"]*1000000==r2["shares_outstanding"]*r2["price"]
+assert p2["price_evidence"]["date"]=="2025-06-30"
+assert len(p2["price_evidence"]["sources"])==3 and all(s["close_vnd"]==r2["price"]==118200 for s in p2["price_evidence"]["sources"])
+assert p2["price_evidence"]["adjusted_close_not_used"]==89170
+assert r2["pb"]==p2["pb"]==(r2["market_cap"]/r2["parent_equity"]).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("5.26")
+assert r2["roa"]==(D(i2["net_profit"])*800/(b1["total_assets"]+b2["total_assets"])).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("14.09")
+assert r2["roe"]==(D(i2["net_profit"])*800/(b1["equity"]+b2["equity"])).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("28.19")
+print("PASS FPT Q2 2025: 36 exact VND checks, original cash bridge, raw-price P/B 5.26 and point-in-time shares")
