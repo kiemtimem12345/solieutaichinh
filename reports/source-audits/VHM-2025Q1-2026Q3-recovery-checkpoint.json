@@ -147,8 +147,8 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 2/VHM_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
       "source_sha256": "76ea6eb4368dcfd22f2495856a23b92080840294ea36dcef2c37d336767f4304",
       "missing": [],
-      "cash_status": "signed_original_sections_and_cash_bridge_verified_pending_ci",
-      "pb_status": "source_visual_verified_pending_ci",
+      "cash_status": "signed_original_sections_and_cash_bridge_verified_ci_pass",
+      "pb_status": "source_visual_verified_ci_pass",
       "prior_core": {
         "total_assets": 658041377,
         "total_liabilities": 427429957,
@@ -526,6 +526,12 @@
         "image_hashes_verified": 16,
         "zip_integrity": "PASS",
         "source_basis": "original H1 minus original Q1; no claim full PDF hash verified locally or direct HSX equivalence"
+      },
+      "ci": {
+        "head": "f695dca40075efde6b0764a1a1fa683e8251de2b",
+        "data_run": 48874007615,
+        "browser_run": 48874007598,
+        "result": "2/2 success"
       }
     },
     {
@@ -552,7 +558,86 @@
         "investing_cash_flow": -82804418,
         "financing_cash_flow": 166226,
         "cash_ending": null
-      }
+      },
+      "partial_visual_b01": {
+        "artifact_id": 16249090889,
+        "worker_pdf_sha256": "a3df7839246ff1ced802a7b1694a680958ff3a327b70e048fcbfade797a104db",
+        "pdf_bytes": 3342292,
+        "pdf_pages": 139,
+        "toc_pdf_page": 7,
+        "printed_to_pdf_offset": 7,
+        "visual_pages": [
+          3,
+          7,
+          11,
+          12,
+          13
+        ],
+        "b01": {
+          "total_assets": 768264553,
+          "current_assets": 436436596,
+          "non_current_assets": 331827957,
+          "cash_and_equivalents": 48767614,
+          "short_term_investments": 2116747,
+          "short_term_receivables": 218408164,
+          "trade_receivables": 22082436,
+          "inventory": 125608165,
+          "other_current_assets": 41535906,
+          "long_term_receivables": 72204430,
+          "fixed_assets": 18119705,
+          "investment_property": 16221717,
+          "long_term_construction_in_progress": 84999021,
+          "long_term_investments": 12435017,
+          "other_non_current_assets": 127848067,
+          "total_liabilities": 533334874,
+          "current_liabilities": 329506259,
+          "long_term_liabilities": 203828615,
+          "trade_payables": 17348222,
+          "customer_advances": 100841103,
+          "short_term_borrowings": 48372781,
+          "long_term_borrowings": 93117003
+        },
+        "checks_million_vnd": {
+          "asset_split": 0,
+          "current_components": 0,
+          "noncurrent_components": 0,
+          "liability_split": 0,
+          "asset_less_liability_vs_existing_equity": 0
+        },
+        "reported_net_profit_million_vnd": 4435641,
+        "prior_values_corrected_or_withheld": {
+          "short_term_investments": 128360598,
+          "fixed_assets": 18119708,
+          "current_liabilities": 329506258,
+          "operating_cash_flow": 539639,
+          "investing_cash_flow": -82804418,
+          "financing_cash_flow": 166226,
+          "capital_expenditure": 208233,
+          "operating_cash_flow_ytd": 539639,
+          "investing_cash_flow_ytd": -82804418,
+          "financing_cash_flow_ytd": 166226,
+          "capital_expenditure_ytd": 208233,
+          "financial_income": 633816,
+          "financial_expense": 1892,
+          "interest_expense": 593399,
+          "selling_expense": 1181,
+          "retained_earnings": 181864292
+        },
+        "remaining_required_pages": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "ownership_search_window": [
+          55,
+          72
+        ],
+        "note": "Existing equity only arithmetic cross-check, not verified from p14. No direct HSX or local full PDF hash claim."
+      },
+      "next": "Q3 2025: recover PDF p14–19 and Vietnamese ownership note, using TOC offset 7; preserve Q1/Q2 verified fields and prices."
     },
     {
       "period": "2025-Q4",
@@ -696,7 +781,7 @@
     "q3_share_capital_reported_million_vnd": 82148240,
     "policy": "Preserve verified Q3 core and corrected reviewed H1 comparator; use reported million VND precision and documented rounding, not fabricated exact VND. Only missing ownership note for Q3. Actual shares not inferred from rounded share capital."
   },
-  "next": "Confirm Q2 CI, then Q3/2025 original statements and ownership; reuse historical artifact and cached prices.",
+  "next": "Q3 2025: recover PDF p14–19 and Vietnamese ownership note, using TOC offset 7; preserve Q1/Q2 verified fields and prices.",
   "price_evidence": {
     "run": 48228186049,
     "job": 148045059347,
