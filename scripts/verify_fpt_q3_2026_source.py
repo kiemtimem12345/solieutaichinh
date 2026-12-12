@@ -50,3 +50,25 @@ for k,field,expected in (("roa","total_assets","14.66"),("roe","equity","25.68")
 assert q["eps"]==1174 and q["eps_ytd"]==4142
 assert len(l["exact_identity_residuals_vnd"])==35 and set(l["exact_identity_residuals_vnd"].values())=={"0"}
 print("PASS FPT Q3 original B01/B02/B03, reviewed H1 B03, 35 exact identities, 21 income bridges and six-month vintage isolated")
+
+# FPT valuation uses point-in-time ordinary shares, including restricted ordinary shares.
+a=json.loads((root/"reports/source-audits/FPT-2025Q1-2026Q3-pb-checkpoint.json").read_text(),parse_float=D)["q3_2026"]
+assert a["equity_vnd"]==B["equity"]
+assert a["nci_vnd"]==B["non_controlling_interest_equity"]
+assert a["parent_equity_vnd"]==B["equity"]-B["non_controlling_interest_equity"]==42873590121322
+assert a["ownership"]["visual_verified"] and a["ownership"]["pdf_page"]==44
+assert a["ownership"]["treasury"]==a["ownership"]["preferred"]==0
+assert a["ownership"]["restricted_ordinary_shares"]==36828747
+assert q["shares_outstanding"]==a["shares_outstanding"]==a["ownership"]["issued"]==1885727648
+assert q["shares_outstanding"]*10000==B["share_capital"]
+assert a["price_evidence"]["date"]=="2026-09-30"
+assert len(a["price_evidence"]["sources"])==2
+assert all(s["close_vnd"]==q["price"]==63000 for s in a["price_evidence"]["sources"])
+assert a["price_evidence"]["volume_status"]=="not_matched"
+assert a["price_evidence"]["conflicting_source"]["close_vnd"]==63100
+assert v("parent_equity")==a["parent_equity_vnd"]
+assert v("market_cap")==a["market_cap_vnd"]==q["price"]*q["shares_outstanding"]
+assert abs(q["bvps"]-D(a["parent_equity_vnd"])/q["shares_outstanding"])<D("0.000001")
+assert q["pb"]==a["pb"]==(D(a["market_cap_vnd"])/a["parent_equity_vnd"]).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("2.77")
+assert q["source_validation"]["pb_basis"]["share_visual_verified"]
+print("PASS FPT Q3 HSX ordinary shares, exact parent equity, P/B 2.77; price volume disagreement explicitly retained")
