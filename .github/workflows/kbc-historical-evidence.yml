@@ -1,0 +1,85 @@
+name: KBC historical source evidence
+on:
+  # Q1 2025 recovered in run 48962295821; explicit dispatch only for pending periods.
+  workflow_dispatch:
+    inputs:
+      period:
+        description: Exact pending report period
+        required: true
+        default: '2025-Q1'
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      TARGET_PERIOD: ${{ inputs.period || '2025-Q1' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preflight fixed ledger and pending period
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path("reports/source-audits/KBC-2025Q1-2026Q3-pb-checkpoint.json")
+          assert p.is_file()
+          ledger=json.loads(p.read_text())
+          rows=[x for x in ledger["periods"] if x["period"]==os.environ["TARGET_PERIOD"]]
+          assert len(rows)==1 and ledger["ticker"]=="KBC"
+          assert rows[0]["pb_status"] in ("pending","price_verified_ownership_pending"), "Verified period must not be recovered again"
+          PY
+      - run: python -m pip install pymupdf==1.26.6
+      - name: Recover selected original only
+        run: |
+          python -u - <<'PY'
+          import fitz, hashlib, json, os, urllib.request
+          from pathlib import Path
+          from urllib.parse import urlparse
+          period=os.environ["TARGET_PERIOD"]
+          ledger=json.loads(Path("reports/source-audits/KBC-2025Q1-2026Q3-pb-checkpoint.json").read_text())
+          row=next(x for x in ledger["periods"] if x["period"]==period)
+          urls=list(dict.fromkeys(u for u in (row.get("issuer_pdf"),row.get("source")) if u))
+          out=Path("evidence/kbc");out.mkdir(parents=True,exist_ok=True)
+          attempts=[]; data=None
+          for url in urls:
+              assert urlparse(url).scheme=="https" and urlparse(url).hostname in ("kinhbaccity.vn","static2.vietstock.vn")
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=45) as response:
+                      candidate=response.read(25000001)
+                  assert candidate.startswith(b"%PDF") and len(candidate)<=25000000
+                  doc=fitz.open(stream=candidate,filetype="pdf")
+                  assert 10<=len(doc)<=200
+                  expected=row.get("source_sha256")
+                  if expected: assert hashlib.sha256(candidate).hexdigest()==expected
+                  attempts.append({"url":url,"status":"downloaded"})
+                  data=candidate
+                  break
+              except Exception as exc:
+                  attempts.append({"url":url,"status":"failed","error":str(exc)})
+          assert data is not None, attempts
+          manifest={"ticker":"KBC","period":period,"source_url":url,"source_attempts":attempts,"pdf_sha256":hashlib.sha256(data).hexdigest(),"pdf_bytes":len(data),"pdf_pages":len(doc),"visual_review_pending":True,"images":[]}
+          # Preserve original bytes in private runner artifact for targeted recovery without re-download.
+          (out/"original.pdf").write_bytes(data)
+          # Initial statement pages plus bounded note fallback and text matches.
+          import re
+          hits=[i+1 for i,page in enumerate(doc) if re.search(r"cổ phiếu (?:phổ thông )?đang lưu hành|ordinary shares outstanding|shares in circulation|cổ phiếu quỹ|treasury shares",page.get_text(),re.I)]
+          pages=sorted(set(range(1,min(15,len(doc))+1))|set(range(max(1,len(doc)-24),len(doc)+1))|set(hits))
+          assert len(pages)<=55, "Split page selection into bounded batches"
+          for p in pages:
+              img=out/f"page-{p:03}.png"
+              doc[p-1].get_pixmap(matrix=fitz.Matrix(1.8,1.8),alpha=False).save(img)
+              manifest["images"].append({"page":p,"file":img.name,"sha256":hashlib.sha256(img.read_bytes()).hexdigest()})
+          manifest["ownership_text_matches"]=hits
+          (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
+          print("PASS selected source recovery; visual review still required",json.dumps(manifest))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kbc-historical-${{ env.TARGET_PERIOD }}
+          path: evidence/kbc/
+          retention-days: 14
+          if-no-files-found: error
