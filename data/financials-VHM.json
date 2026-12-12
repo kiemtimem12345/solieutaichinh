@@ -723,18 +723,18 @@
         "selling_expense",
         "short_term_investments"
       ],
-      "financial_line_items_status": "auto_extracted_pending_visual_review",
+      "financial_line_items_status": "manual_visual_partial_verified",
       "financial_line_items_source": "reports/raw/VHM/vietstock-vhm-2024-2026-20261019/a3df7839246ff1ce.pdf",
       "financial_line_items_updated_at": "2026-10-24T04:24:33+00:00",
       "financial_line_items_note": "Signed original mirror: original 9M minus original H1 cash totals balance. Three gross cash flow sign reversals withheld; EPS standalone not printed. Do not substitute cumulative EPS.",
       "operating_cash_flow": -7550386,
-      "operating_cash_flow_calculation": "reported as standalone quarter",
+      "operating_cash_flow_calculation": "Original 9M signed B03 minus original H1 signed B03, million VND as printed.",
       "investing_cash_flow": -44483834,
-      "investing_cash_flow_calculation": "reported as standalone quarter",
+      "investing_cash_flow_calculation": "Original 9M signed B03 minus original H1 signed B03, million VND as printed.",
       "financing_cash_flow": 52129710,
-      "financing_cash_flow_calculation": "reported as standalone quarter",
+      "financing_cash_flow_calculation": "Original 9M signed B03 minus original H1 signed B03, million VND as printed.",
       "capital_expenditure": -3363236,
-      "capital_expenditure_calculation": "reported as standalone quarter",
+      "capital_expenditure_calculation": "Original 9M signed B03 minus original H1 signed B03, million VND as printed.",
       "financial_line_items_prior_values": {
         "short_term_investments": 128360598,
         "fixed_assets": 18119708,
@@ -768,7 +768,7 @@
         }
       },
       "income_tax": 984732,
-      "income_tax_calculation": "Lợi nhuận trước thuế - lợi nhuận sau thuế; chỉ dùng khi hai tổng lợi nhuận của cùng kỳ đã có.",
+      "income_tax_calculation": "Sum of directly reported current and deferred tax, signed Q3 B02.",
       "financial_line_items_schema_version": "2026-10-26-bank-reconciliation-cashflow-v5",
       "financial_line_items_schema_updated_at": "2026-10-25T20:27:40+00:00",
       "financial_line_items_rejected_fields": [
@@ -1049,7 +1049,9 @@
       "parent_equity": 217299118,
       "shares_outstanding": 4107412004,
       "eps": null,
-      "cashflow_ytd_period_basis": "year_to_date"
+      "cashflow_ytd_period_basis": "year_to_date",
+      "net_cash_change_calculation": "Original 9M signed B03 minus original H1 signed B03, million VND as printed.",
+      "financial_line_items_cash_check": "Reported totals and quarterly cash bridge match; three gross sign reversals withheld."
     },
     {
       "symbol": "VHM",
