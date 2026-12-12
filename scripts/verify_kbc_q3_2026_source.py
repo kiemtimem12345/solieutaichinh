@@ -117,3 +117,51 @@ assert r1["parent_equity"]*1000000==b1["equity"]-b1["noncontrolling_equity"]==19
 assert r1["market_cap"]*1000000==r1["price"]*r1["shares_outstanding"]
 assert r1["pb"]==p1["pb"]==round(r1["market_cap"]/r1["parent_equity"],2)==Decimal("1.22")
 print("PASS KBC Q1 2025 exact signed VND, 24 identities, no erroneous FX, period-specific ownership and P/B 1.22")
+
+# Q2 2025: preserve signed negative cost and ordinary shares after private placement.
+p2=load("reports/source-audits/KBC-2025Q1-2026Q3-pb-checkpoint.json")["periods"][1]
+r2=rows[1]
+b2,i2,y2,c2,h2=(p2["exact_vnd"][k] for k in ("b01","b02","b02_ytd","b03","b03_ytd"))
+assert len(p2["checks_vnd"])==32 and all(v==0 for v in p2["checks_vnd"].values())
+assert b2["total_assets"]==b2["total_liabilities"]+b2["equity"]==b2["current_assets"]+b2["non_current_assets"]
+assert b2["total_liabilities"]==b2["current_liabilities"]+b2["long_term_liabilities"]
+assert b2["equity"]==sum(b2[k] for k in ("share_capital","share_premium","other_owner_capital","development_fund","retained_earnings","noncontrolling_equity"))
+for x in (i2,y2):
+    assert x["revenue"]-x["cost_of_goods_sold"]==x["gross_profit"]
+    assert x["gross_profit"]+x["financial_income"]-x["financial_expense"]+x["share_of_profit_in_associates"]-x["selling_expense"]-x["admin_expense"]==x["operating_profit"]
+    assert x["other_income"]-x["other_expense"]==x["other_profit"]
+    assert x["operating_profit"]+x["other_profit"]==x["pretax_profit"]
+    assert x["income_tax_current"]+x["income_tax_deferred"]==x["income_tax"]
+    assert x["pretax_profit"]-x["income_tax"]==x["net_profit"]==x["net_profit_attributable"]+x["non_controlling_interest_profit"]
+assert i2["cost_of_goods_sold"]==-9920227694
+assert i2["other_income"]==-17133183795
+assert all(y2[k]-i1[k]==i2[k] for k in i2 if k!="eps")
+for x in (c2,h2):
+    assert sum(x[k] for k in cf)==x["investing_cash_flow"]
+    assert sum(x[k] for k in ff)==x["financing_cash_flow"]
+    assert sum(x[k] for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))==x["net_cash_change"]
+    assert x["cash_beginning"]+x["net_cash_change"]==x["cash_ending"]
+assert h2["cash_beginning"]==c1["cash_beginning"]
+assert c2["cash_beginning"]==c1["cash_ending"]
+assert c2["cash_ending"]==h2["cash_ending"]==b2["cash_and_equivalents"]
+for k in c2:
+    if k not in ("cash_beginning","cash_ending"):
+        assert c2[k]==h2[k]-c1.get(k,0),k
+for k,v in {**b2,**i2,**c2,**{k+"_ytd":v for k,v in y2.items()},**{k+"_ytd":v for k,v in h2.items()}}.items():
+    assert Decimal(r2[k])*(1 if k in ("eps","eps_ytd") else 1000000)==v,k
+    assert k in r2["financial_line_items_manually_verified_fields"],k
+assert r2["foreign_exchange_effect"] is None and r2["foreign_exchange_effect_ytd"] is None
+assert r2["roa"]==round(Decimal(i2["net_profit"])*800/(b1["total_assets"]+b2["total_assets"]),2)==Decimal("2.56")
+assert r2["roe"]==round(Decimal(i2["net_profit"])*800/(b1["equity"]+b2["equity"]),2)==Decimal("6.76")
+assert p2["ownership"]["visual_verified"] and p2["ownership"]["pdf_page"]==44
+assert p2["ownership"]["treasury"]==p2["ownership"]["preferred"]==0
+assert p2["ownership"]["issue_date"]=="2025-06-24"
+assert r1["shares_outstanding"]+p2["ownership"]["new_shares"]==r2["shares_outstanding"]==941754759
+assert r2["shares_outstanding"]*10000==b2["share_capital"]
+assert len(p2["price_evidence"]["sources"])==2
+assert all(x["close_vnd"]==r2["price"]==26750 for x in p2["price_evidence"]["sources"])
+assert r2["parent_equity"]*1000000==b2["equity"]-b2["noncontrolling_equity"]==23901333777462
+assert r2["market_cap"]*1000000==r2["shares_outstanding"]*r2["price"]
+assert r2["pb"]==p2["pb"]==round(r2["market_cap"]/r2["parent_equity"],2)==Decimal("1.05")
+assert not p2["recovery"]["full_pdf_hash_verified_locally"]
+print("PASS KBC Q2 2025 exact VND signed negative cost, cash bridge, share issuance, P/B 1.05")
