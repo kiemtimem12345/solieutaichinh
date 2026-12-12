@@ -169,3 +169,30 @@ assert r2["pb"]==p2["pb"]==(r2["market_cap"]/r2["parent_equity"]).quantize(D(".0
 assert r2["roa"]==(D(i2["net_profit"])*800/(b1["total_assets"]+b2["total_assets"])).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("14.09")
 assert r2["roe"]==(D(i2["net_profit"])*800/(b1["equity"]+b2["equity"])).quantize(D(".01"),rounding=ROUND_HALF_UP)==D("28.19")
 print("PASS FPT Q2 2025: 36 exact VND checks, original cash bridge, raw-price P/B 5.26 and point-in-time shares")
+
+# Batch valuation gate: verify all remaining periods independently, no repeated evidence.
+batch=json.loads((root/"reports/source-audits/FPT-2025Q1-2026Q3-pb-checkpoint.json").read_text(),parse_float=D)
+expected_pb={"2025-Q3":D("4.43"),"2025-Q4":D("4.47"),"2026-Q1":D("3.27"),"2026-Q2":D("3.00")}
+for period,expected in expected_pb.items():
+    a=next(x for x in batch["periods"] if x["period"]==period)
+    r=next(x for x in rows if x["period"]==period)
+    b=a["valuation_exact_vnd"]
+    assert set(a["valuation_checks_vnd"].values())=={0}
+    assert b["total_assets"]==b["total_liabilities"]+b["equity"]
+    assert b["equity"]==b["shareholders_equity_excluding_funding"]+b["other_funding"]
+    assert b["shareholders_equity_excluding_funding"]==sum(b[k] for k in ("share_capital","share_premium","other_owner_capital","foreign_exchange_difference","development_investment_fund","other_equity_funds","retained_earnings","non_controlling_interest_equity"))
+    assert b["other_funding"]==(2750000000 if period.startswith("2025") else 0)
+    assert a["ownership"]["visual_verified"] and a["ownership"]["treasury"]==a["ownership"]["preferred"]==0
+    assert a["shares_outstanding"]==r["shares_outstanding"]==1703507121
+    assert r["shares_outstanding"]*10000==b["share_capital"]
+    assert len(a["price_evidence"]["sources"])>=2
+    assert all(s["close_vnd"]==r["price"]==a["price_vnd"] for s in a["price_evidence"]["sources"])
+    assert r["parent_equity"]*1000000==a["parent_equity_vnd"]==b["shareholders_equity_excluding_funding"]-b["non_controlling_interest_equity"]
+    assert r["market_cap"]*1000000==a["market_cap_vnd"]==r["price"]*r["shares_outstanding"]
+    assert abs(r["bvps"]-D(a["parent_equity_vnd"])/r["shares_outstanding"])<D("0.000001")
+    assert r["pb"]==a["pb"]==(r["market_cap"]/r["parent_equity"]).quantize(D(".01"),rounding=ROUND_HALF_UP)==expected
+    for k,n in b.items():
+        assert D(r[k])*1000000==n,k
+        assert k in r["financial_line_items_manually_verified_fields"],k
+assert [r["pb"] for r in rows]==[D(x) for x in ("5.55","5.26","4.43","4.47","3.27","3.00","2.77")]
+print("PASS all 7 FPT historical valuations; 4 remaining period-specific shares, close corroboration, exact equity and funding exclusion")
