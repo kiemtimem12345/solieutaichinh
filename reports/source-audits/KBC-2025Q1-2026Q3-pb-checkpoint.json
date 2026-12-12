@@ -243,7 +243,7 @@
     {
       "period": "2025-Q2",
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/KBC_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
-      "pb_status": "visual_ownership_and_two_close_sources_verified_pending_ci",
+      "pb_status": "visual_ownership_and_two_close_sources_verified_ci_pass",
       "prior_equity_million_vnd": 25697231,
       "issuer_pdf": "https://kinhbaccity.vn/pic/FileLibrary/20250730-kbc-cbtt-bao-cao-tai-chinh-hop-nhat-quy-2-nam-2025_6629.pdf",
       "equity_vnd": 25697231390061,
@@ -491,9 +491,8 @@
       "ci": {
         "head": "57e1859693736c739a267cb4c844a78c71f72563",
         "data_run": 48965767518,
-        "data_result": "success",
         "browser_run": 48965767647,
-        "browser_result": "queued at last check"
+        "result": "2/2 success"
       }
     },
     {
@@ -843,5 +842,5 @@
       "result": "2/2 success"
     }
   },
-  "next": "Confirm Q2 and Q3 CI; then Q4/2025. Keep gross payment exceptions quarantined; seek comparable reviewed H1/new explanation only."
+  "next": "Confirm Q3 2025 CI then Q4/2025; preserve original Q1/Q2 and Q3 2026. Q3 gross payment exceptions remain withheld; seek reviewed H1/new explanation only."
 }
