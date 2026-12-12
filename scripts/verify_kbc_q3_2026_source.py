@@ -50,7 +50,23 @@ for k,v in {**q,**c}.items():
     assert k in row["financial_line_items_manually_verified_fields"],k
 for k,den in (("roa","total_assets"),("roe","equity")):
     assert row[k]==round(Decimal(q["net_profit"])*800/(h[den]+q[den]),2)
-assert row["pb"] is None
+# Valuation independently verified; original statement and cash quarantine unchanged.
+a=load("reports/source-audits/KBC-2025Q1-2026Q3-pb-checkpoint.json")["q3_2026"]
+assert a["equity_vnd"]==q["equity"] and a["nci_vnd"]==q["noncontrolling_equity"]
+assert a["parent_equity_vnd"]==q["equity"]-q["noncontrolling_equity"]==25945827771451
+assert a["ownership"]["visual_verified"] and a["ownership"]["pdf_page"]==47
+assert a["ownership"]["treasury"]==a["ownership"]["preferred"]==0
+assert a["shares_outstanding"]==a["ownership"]["issued"]==row["shares_outstanding"]==941754759
+assert row["shares_outstanding"]*a["ownership"]["par_vnd"]==q["share_capital"]
+assert a["price_evidence"]["date"]=="2026-09-30"
+assert len(a["price_evidence"]["sources"])==2
+assert all(s["close_vnd"]==row["price"]==25400 and s["volume"]==1209100 for s in a["price_evidence"]["sources"])
+assert Decimal(row["parent_equity"])*1000000==a["parent_equity_vnd"]
+assert Decimal(row["market_cap"])*1000000==a["market_cap_vnd"]==row["price"]*row["shares_outstanding"]
+assert row["pb"]==a["pb"]==round(Decimal(a["market_cap_vnd"])/a["parent_equity_vnd"],2)==Decimal("0.92")
+assert abs(row["bvps"]-Decimal(a["parent_equity_vnd"])/row["shares_outstanding"])<Decimal("0.000001")
+assert row["source_validation"]["pb_basis"]["share_visual_verified"]
+print("PASS KBC Q3 P/B 0.92, issuer ownership and matched closing prices; unchanged verified B01/B02/B03")
 assert len(l["checks"])==70 and all(v==0 for v in l["checks"].values())
 assert q["net_profit_attributable"]==911255360018
 assert row["inventory"]==Decimal("35415364.824228")
