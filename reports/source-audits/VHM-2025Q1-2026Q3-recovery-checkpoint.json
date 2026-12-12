@@ -1,6 +1,6 @@
 {
   "ticker": "VHM",
-  "status": "five_pb_periods_visual_verified_pending_ci",
+  "status": "six_pb_periods_visual_verified_pending_ci",
   "base_commit": "a2ca6394c0bb0225dacfcd16a3e0b8dc8e215dcc",
   "prior_NLG": {
     "status": "released_verified_core_with_terminal_exceptions",
@@ -842,8 +842,8 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 4/VHM_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
       "source_sha256": "767b0c6ded8f9c08b9168dcb92a23518859ebaf515eb5490bb7055683c6138ec",
       "missing": [],
-      "cash_status": "signed_totals_verified_gross_sign_exception_pending_ci",
-      "pb_status": "source_visual_verified_pending_ci",
+      "cash_status": "signed_totals_verified_gross_sign_exception_ci_pass",
+      "pb_status": "source_visual_verified_ci_pass",
       "prior_core": {
         "total_assets": 786375247,
         "total_liabilities": 538469649,
@@ -1139,6 +1139,12 @@
         "artifact": 16609706902,
         "status": "visual_review_complete",
         "policy": "Keep ledger path invariant; preflight period separately; recover missing pages only."
+      },
+      "ci": {
+        "head": "e69fe7b2ad0aa6979ab9d0fd028aaa6275be1069",
+        "data_run": 48957598985,
+        "browser_run": 48957598998,
+        "result": "2/2 success"
       }
     },
     {
@@ -1146,16 +1152,12 @@
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY 1/VHM_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
       "source_sha256": "58e9e928c9ce43da65835114f4c9dc3220c5433ad6cb8f18640f387164f3bb8f",
       "missing": [
-        "revenue",
-        "operating_cash_flow",
-        "investing_cash_flow",
-        "financing_cash_flow",
-        "pb",
-        "noncontrolling_equity",
-        "share_capital"
+        "b01_liability_pages",
+        "b02_remaining",
+        "b03"
       ],
-      "cash_status": "pending_original_vintage_comparison",
-      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "cash_status": "pending_original_B03_visual",
+      "pb_status": "source_visual_verified_pending_ci",
       "prior_core": {
         "total_assets": 869974503,
         "total_liabilities": 597132268,
@@ -1168,7 +1170,108 @@
         "investing_cash_flow": null,
         "financing_cash_flow": null,
         "cash_ending": null
-      }
+      },
+      "equity_reported_million_vnd": 272842235,
+      "nci_reported_million_vnd": 10582880,
+      "parent_equity_reported_million_vnd": 262259355,
+      "shares_outstanding": 4107412004,
+      "price_vnd": 103000,
+      "market_cap_vnd": 423063436412000,
+      "bvps_vnd": 63850.26745420205,
+      "pb": 1.61,
+      "ownership": {
+        "source_page_1_based": 132,
+        "printed_page": 56,
+        "note": "26.3",
+        "language": "Vietnamese",
+        "outstanding": 4107412004,
+        "preferred_parent_shares": 0,
+        "visual_verified": true
+      },
+      "partial_visual": {
+        "artifact_id": 16249090889,
+        "zip_integrity": "PASS",
+        "worker_pdf_sha256": "58e9e928c9ce43da65835114f4c9dc3220c5433ad6cb8f18640f387164f3bb8f",
+        "pdf_bytes": 8716800,
+        "pdf_pages": 142,
+        "toc_pdf_page": 8,
+        "visual_pages": [
+          3,
+          8,
+          12,
+          13,
+          131,
+          132
+        ],
+        "b01_partial": {
+          "total_assets": 869974503,
+          "current_assets": 517760338,
+          "non_current_assets": 352214165,
+          "cash_and_equivalents": 35837536,
+          "short_term_investments": 10288183,
+          "short_term_receivables": 225589117,
+          "inventory": 138885119,
+          "other_current_assets": 107160383,
+          "long_term_receivables": 43127452,
+          "fixed_assets": 21404537,
+          "investment_property": 15918108,
+          "long_term_construction_in_progress": 97043207,
+          "long_term_investments": 56183711,
+          "other_non_current_assets": 118537150,
+          "equity": 272842235,
+          "share_capital": 41074120,
+          "share_premium": -6755610,
+          "other_equity_funds": 1116316,
+          "retained_earnings": 226824529,
+          "noncontrolling_equity": 10582880
+        },
+        "b02_partial": {
+          "net_profit": 25625357,
+          "net_profit_attributable": 25551946,
+          "non_controlling_interest_profit": 73411
+        },
+        "restated_opening": {
+          "total_assets": 787857267,
+          "equity": 249216707,
+          "cash_and_equivalents": 49086598,
+          "current_assets": 496890087,
+          "non_current_assets": 290967180,
+          "noncontrolling_equity": 11137640
+        },
+        "checks_million_vnd": {
+          "assets": 0,
+          "current": 0,
+          "noncurrent": 0,
+          "equity": 0,
+          "profit": 0,
+          "opening_assets": 0,
+          "equity_movement": 0
+        },
+        "prior_values_corrected_or_withheld": {
+          "net_profit": 22509739,
+          "net_profit_attributable": 22436328,
+          "average_total_assets": 828174875,
+          "average_equity": 260373916.5,
+          "roa": 10.872,
+          "roe": 34.5806,
+          "pretax_profit": 32840636,
+          "income_tax": 10330897,
+          "gross_profit": 26211,
+          "financial_expense": 973325,
+          "interest_expense": 88858,
+          "selling_expense": 62535
+        },
+        "remaining_required_pages": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "note": "English B01 assets; Vietnamese equity note. No claim direct HSX hash. Q1 2025 explanation comparative differs by 2 million from original; preserve prior verified Q1 2025."
+      },
+      "next": "Recover PDF pages 14–19 only; preserve verified shares and cached prices."
     },
     {
       "period": "2026-Q2",
@@ -1257,7 +1360,7 @@
     "q3_share_capital_reported_million_vnd": 82148240,
     "policy": "Preserve verified Q3 core and corrected reviewed H1 comparator; use reported million VND precision and documented rounding, not fabricated exact VND. Only missing ownership note for Q3. Actual shares not inferred from rounded share capital."
   },
-  "next": "Confirm CI then Q1/2026; compare audited FY only as separate vintage; preserve verified prices.",
+  "next": "Recover PDF pages 14–19 only; preserve verified shares and cached prices.",
   "price_evidence": {
     "run": 48228186049,
     "job": 148045059347,
