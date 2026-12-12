@@ -73,6 +73,8 @@ jobs:
         run: python scripts/verify_idc_ratios.py
       - name: Verify FPT Q3 2026 signed and reviewed H1 exact cash bridge
         run: python scripts/verify_fpt_q3_2026_source.py
+      - name: Verify KDH seven historical valuations and report vintages
+        run: python scripts/verify_kdh_historical_pb.py
       - name: Verify TCX Q3 2026 original B01 B02 and reviewed H1 B03
         run: python scripts/verify_tcx_q3_2026_source.py
       - name: Verify 7 quarters MBB bank P&L against signed B03a current-quarter sources
