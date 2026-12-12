@@ -1,6 +1,6 @@
 {
   "ticker": "FPT",
-  "status": "seven_pb_and_original_statements_visual_verified_pending_ci",
+  "status": "completed_ci_merge_live_verified",
   "base_commit": "ef1a55fa3322c4022e9e5bdd517c68085801d126",
   "prior_ticker": {
     "ticker": "KBC",
@@ -516,7 +516,7 @@
     {
       "period": "2025-Q3",
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/FPT_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
-      "pb_status": "visual_ownership_multiple_close_sources_pending_ci",
+      "pb_status": "visual_ownership_multiple_close_sources_ci_pass",
       "equity_vnd": 42830523910473,
       "shareholders_equity_vnd": 42827773910473,
       "nonshareholder_funding_vnd": 2750000000,
@@ -590,7 +590,7 @@
         "full_pdf_hash_verified_locally": false,
         "direct_hsx_pdf_not_verified": true
       },
-      "statement_status": "original_signed_B01_B02_B03_visual_reconciled_pending_CI",
+      "statement_status": "original_signed_B01_B02_B03_visual_reconciled_CI_pass",
       "prior_values_corrected": {
         "total_assets": 82738305,
         "total_liabilities": 39907781,
@@ -849,7 +849,7 @@
     {
       "period": "2025-Q4",
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/FPT_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
-      "pb_status": "visual_ownership_multiple_close_sources_pending_ci",
+      "pb_status": "visual_ownership_multiple_close_sources_ci_pass",
       "equity_vnd": 43751466292590,
       "shareholders_equity_vnd": 43748716292590,
       "nonshareholder_funding_vnd": 2750000000,
@@ -927,7 +927,7 @@
         "full_pdf_hash_verified_locally": false,
         "direct_hsx_pdf_not_verified": true
       },
-      "statement_status": "original_signed_B01_B02_B03_visual_reconciled_pending_CI",
+      "statement_status": "original_signed_B01_B02_B03_visual_reconciled_CI_pass",
       "prior_values_corrected": {
         "total_assets": 88089622,
         "total_liabilities": 44338155,
@@ -1183,7 +1183,7 @@
     {
       "period": "2026-Q1",
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/FPT_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
-      "pb_status": "visual_ownership_multiple_close_sources_pending_ci",
+      "pb_status": "visual_ownership_multiple_close_sources_ci_pass",
       "equity_vnd": 40122036570361,
       "shareholders_equity_vnd": 40122036570361,
       "nonshareholder_funding_vnd": 0,
@@ -1258,7 +1258,7 @@
         "full_pdf_hash_verified_locally": false,
         "direct_hsx_pdf_not_verified": true
       },
-      "statement_status": "original_signed_B01_B02_B03_visual_reconciled_pending_CI",
+      "statement_status": "original_signed_B01_B02_B03_visual_reconciled_CI_pass",
       "prior_values_corrected": {
         "total_assets": 68586095,
         "total_liabilities": 28464058,
@@ -1491,7 +1491,7 @@
     {
       "period": "2026-Q2",
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/FPT_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
-      "pb_status": "visual_ownership_multiple_close_sources_pending_ci",
+      "pb_status": "visual_ownership_multiple_close_sources_ci_pass",
       "equity_vnd": 40995747830250,
       "shareholders_equity_vnd": 40995747830250,
       "nonshareholder_funding_vnd": 0,
@@ -1570,7 +1570,7 @@
         "full_pdf_hash_verified_locally": false,
         "direct_hsx_pdf_not_verified": true
       },
-      "statement_status": "original_signed_B01_B02_B03_visual_reconciled_pending_CI",
+      "statement_status": "original_signed_B01_B02_B03_visual_reconciled_CI_pass",
       "prior_values_corrected": {
         "total_assets": 73734163,
         "total_liabilities": 32738415,
@@ -1880,5 +1880,31 @@
       "result": "2/2 success"
     }
   },
-  "next": "Confirm batch data/browser CI and compare main before merge/live; preserve separately reviewed H1 and FTEL change. No repeat seven verified valuation sources."
+  "next": "KDH batch missing seven P/B periods; preserve FPT sources and do not repeat.",
+  "batch_ci": {
+    "head": "2bc6889effb899d5598e019c7fe337c98f4472ee",
+    "data_run": 48995473741,
+    "browser_run": 48995473730,
+    "data_job": 150699506706,
+    "browser_job": 150699506395,
+    "result": "2/2 success",
+    "verified_pb_periods": 7,
+    "batch_statement_checks": 116
+  },
+  "production": {
+    "merged_pr": 303,
+    "merge_commit": "ccbe8c55c4c22f163b39814acc06368136eb6ecc",
+    "live_run": 48998874376,
+    "live_job": 150710531784,
+    "live_result": "45/45 HTTPS URLs serve exact tracked Git content (SHA256)",
+    "pages_run": 48998873191,
+    "pages_result": "success",
+    "main_data_run": 48998874413,
+    "main_data_status": "completed",
+    "main_data_conclusion": "success",
+    "site": "https://solieutaichinh.online/",
+    "verified_live": true,
+    "source_limitations": "Historical PDFs visually reviewed via Vietstock; full source PDF SHA256 not verified. Q3/2026 closing price sources agree on 63000 but volumes and one alternative close differ; retained in ledger. Original vs reviewed H1 2026 and FTEL scope change remain distinct."
+  },
+  "next_ticker": "KDH"
 }
