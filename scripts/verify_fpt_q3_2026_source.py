@@ -196,3 +196,54 @@ for period,expected in expected_pb.items():
         assert k in r["financial_line_items_manually_verified_fields"],k
 assert [r["pb"] for r in rows]==[D(x) for x in ("5.55","5.26","4.43","4.47","3.27","3.00","2.77")]
 print("PASS all 7 FPT historical valuations; 4 remaining period-specific shares, close corroboration, exact equity and funding exclusion")
+
+# Batch original statement gate. Do not confuse original Q2 2026 with reviewed H1.
+for period in expected_pb:
+    a=next(x for x in batch["periods"] if x["period"]==period)
+    r=next(x for x in rows if x["period"]==period)
+    b,i,y,c,h,o=(a["exact_vnd"][k] for k in ("b01","b02","b02_ytd","b03","b03_ytd","opening"))
+    assert len(a["checks_vnd"])==29 and set(a["checks_vnd"].values())=={0}
+    assert b["total_assets"]==b["total_liabilities"]+b["equity"]==b["current_assets"]+b["non_current_assets"]
+    assert b["current_assets"]==sum(b[k] for k in ("cash_and_equivalents","short_term_investments","short_term_receivables","inventory","other_current_assets"))
+    assert b["non_current_assets"]==sum(b[k] for k in ("long_term_receivables","fixed_assets","long_term_construction_in_progress","long_term_financial_investments","other_non_current_assets"))
+    assert b["total_liabilities"]==b["current_liabilities"]+b["long_term_liabilities"]
+    assert b["cash_and_equivalents"]==b["cash_only"]+b["cash_equivalents_only"]
+    for x in (i,y):
+        assert x["gross_revenue"]-x["revenue_deductions"]==x["revenue"]
+        assert x["revenue"]-x["cost_of_goods_sold"]==x["gross_profit"]
+        assert x["gross_profit"]+x["financial_income"]+x["profit_from_associates"]-x["financial_expense"]-x["selling_expense"]-x["admin_expense"]==x["operating_profit"]
+        assert x["other_income"]-x["other_expense"]==x["other_profit"]
+        assert x["operating_profit"]+x["other_profit"]==x["pretax_profit"]
+        assert x["income_tax"]==x["income_tax_current"]+x["income_tax_deferred"]
+        assert x["pretax_profit"]-x["income_tax"]==x["net_profit"]==x["net_profit_attributable"]+x["non_controlling_interest_profit"]
+    for x in (h,c):
+        assert sum(x[k] for k in ("capital_expenditure","asset_disposal_proceeds","investment_disbursements","investment_recoveries","equity_investment_disbursements","equity_investment_recoveries","investment_income_received"))+x.get("loss_of_control_cash",0)==x["investing_cash_flow"]
+        assert sum(x[k] for k in ("share_issue_proceeds","new_borrowings","borrowing_repayments","finance_lease_principal_repayments","dividends_paid"))==x["financing_cash_flow"]
+        assert sum(x[k] for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))==x["net_cash_change"]
+        assert x["cash_beginning"]+x["net_cash_change"]+x["foreign_exchange_effect"]==x["cash_ending"]
+    assert c["cash_ending"]==h["cash_ending"]==b["cash_and_equivalents"]
+    assert not a["quarantined_gross_fields_vnd"]
+    if period.endswith("Q1"):
+        assert c==h and i==y and c["cash_beginning"]==o["cash_and_equivalents"]
+    else:
+        prev=batch["periods"][batch["periods"].index(a)-1]["exact_vnd"]
+        ph=prev.get("b03_ytd",prev["b03"])
+        py=prev.get("b02_ytd",prev["b02"])
+        assert h["cash_beginning"]==ph["cash_beginning"] and c["cash_beginning"]==ph["cash_ending"]
+        for k,n in c.items():
+            if k not in ("cash_beginning","cash_ending"):
+                assert n==h[k]-ph.get(k,0),k
+        assert a["cross_vintage_b02_deltas_vnd"]=={k:y[k]-py[k]-i[k] for k in i if "eps" not in k and y[k]-py[k]-i[k]}
+    for k,n in {**b,**i,**c,**{k+"_ytd":n for k,n in y.items()},**{k+"_ytd":n for k,n in h.items()}}.items():
+        assert D(r[k])*(1 if "eps" in k else 1000000)==n,(period,k)
+        assert k in r["financial_line_items_manually_verified_fields"],k
+        assert k not in r["financial_line_items_rejected_fields"],k
+    assert r["cash_beginning_reported_ytd"]*1000000==h["cash_beginning"]
+    assert r["roa"]==(D(i["net_profit"])*800/(o["total_assets"]+b["total_assets"])).quantize(D(".01"),rounding=ROUND_HALF_UP)
+    assert r["roe"]==(D(i["net_profit"])*800/(o["equity"]+b["equity"])).quantize(D(".01"),rounding=ROUND_HALF_UP)
+assert next(x for x in batch["periods"] if x["period"]=="2026-Q1")["exact_vnd"]["b03"]["loss_of_control_cash"]==-713425316747
+assert next(x for x in batch["periods"] if x["period"]=="2026-Q2")["exact_vnd"]["b03"]["loss_of_control_cash"]==0
+assert next(x for x in batch["periods"] if x["period"]=="2025-Q3")["cross_vintage_b02_deltas_vnd"]["net_profit"]==29322825
+assert next(x for x in batch["periods"] if x["period"]=="2026-Q2")["exact_vnd"]["b01"]["total_assets"]==73734163085489
+assert l["source_h1"]["total_assets"]==73563105859500
+print("PASS FPT four original B01/B02/B03 periods; 116 exact VND checks, original vs reviewed vintages separate and FX bridge preserved")
