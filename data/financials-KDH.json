@@ -50,6 +50,26 @@
           "cfo": 0,
           "cfi": 0,
           "cff": 0
+        },
+        "valuation_audit_ledger": "reports/source-audits/KDH-2025Q1-2026Q3-pb-checkpoint.json",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "nghìn VND",
+          "precision": "Exact to reported thousand VND; VND equivalents are scaled from source",
+          "total_equity_vnd": 19568101722000,
+          "nci_vnd": 2051480584000,
+          "parent_equity_vnd": 17516621138000,
+          "ordinary_shares_outstanding": 1011142565,
+          "price_date": "2025-03-31",
+          "price_unadjusted_vnd": 32600,
+          "price_source": "https://agriseco.com.vn/Report/ReportFile/1152688#page=1",
+          "shares_source": "https://www.khangdien.vn/Data/Sites/1/media/co-dong/bao-cao-tai-chinh/2025/20250429-kdh-bctc-hop-nhat-q12025-giai-trinh-trong-tm.pdf#page=36",
+          "share_visual_verified": true,
+          "audit": "reports/source-audits/KDH-2025Q1-2026Q3-pb-checkpoint.json",
+          "volume_crosscheck_status": "not independently matched",
+          "reviewed_b01_visual_verified": true,
+          "vintage": "original signed quarter"
         }
       },
       "published_at": "2025-04-29",
@@ -436,7 +456,17 @@
         "other_non_current_assets",
         "short_term_borrowings",
         "long_term_borrowings",
-        "interest_expense"
+        "interest_expense",
+        "share_capital",
+        "share_premium",
+        "development_investment_fund",
+        "non_controlling_interest_equity",
+        "parent_equity",
+        "shares_outstanding",
+        "price",
+        "market_cap",
+        "bvps",
+        "pb"
       ],
       "investing_cash_flow_calculation": "Q1 reported directly",
       "other_current_assets": 208882.239,
@@ -449,7 +479,17 @@
       "interest_expense": 0,
       "average_total_assets": 30479718.603,
       "average_equity": 19510767.653,
-      "diluted_eps": 110
+      "diluted_eps": 110,
+      "share_capital": 10111425.65,
+      "share_premium": 3313574.244,
+      "development_investment_fund": 351865.559,
+      "non_controlling_interest_equity": 2051480.584,
+      "parent_equity": 17516621.138,
+      "shares_outstanding": 1011142565,
+      "price": 32600,
+      "market_cap": 32963247.619,
+      "bvps": 17323.59188933956,
+      "pb": 1.88
     },
     {
       "symbol": "KDH",
@@ -479,7 +519,27 @@
         "reviewed_or_audited_pdf": "https://www.khangdien.vn/Data/Sites/1/media/co-dong/bao-cao-tai-chinh/2025/20250829-kdh-bctc-soat-xet-hop-nhat-6-thang-2025.pdf",
         "reviewed_or_audited_sha256": "a4320953a35c2c062fa930da12a3ca18ddb0e6bdc8285406b3f6df0daaaf0287",
         "reviewed_at": "2026-11-26",
-        "method": "Đọc bản PDF tải trực tiếp, đối chiếu bảng gốc và cân đối số nguyên."
+        "method": "Đọc bản PDF tải trực tiếp, đối chiếu bảng gốc và cân đối số nguyên.",
+        "valuation_audit_ledger": "reports/source-audits/KDH-2025Q1-2026Q3-pb-checkpoint.json",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "nghìn VND",
+          "precision": "Exact to reported thousand VND; VND equivalents are scaled from source",
+          "total_equity_vnd": 19708345849000,
+          "nci_vnd": 2049418985000,
+          "parent_equity_vnd": 17658926864000,
+          "ordinary_shares_outstanding": 1011142565,
+          "price_date": "2025-06-30",
+          "price_unadjusted_vnd": 29400,
+          "price_source": "https://www.lpbs.com.vn/upload/files/Market%20Pulse_20250630.pdf#page=1",
+          "shares_source": "https://www.khangdien.vn/Data/Sites/1/media/co-dong/bao-cao-tai-chinh/2025/20250829-kdh-bctc-soat-xet-hop-nhat-6-thang-2025.pdf#page=42",
+          "share_visual_verified": true,
+          "audit": "reports/source-audits/KDH-2025Q1-2026Q3-pb-checkpoint.json",
+          "volume_crosscheck_status": "not independently matched",
+          "reviewed_b01_visual_verified": true,
+          "vintage": "reviewed H1; canonical B01"
+        }
       },
       "published_at": "2025-07-30",
       "source_archive_file": "reports/raw/KDH/auto-kdh-20261021/6c09a943765f4d6e.pdf",
@@ -758,7 +818,17 @@
         "long_term_investments",
         "interest_expense",
         "eps",
-        "diluted_eps"
+        "diluted_eps",
+        "share_capital",
+        "share_premium",
+        "development_investment_fund",
+        "non_controlling_interest_equity",
+        "parent_equity",
+        "shares_outstanding",
+        "price",
+        "market_cap",
+        "bvps",
+        "pb"
       ],
       "prior_year_comparative_in_2026_q2": {
         "source_url": "https://cdn.financialreports.eu/financialreports/media/filings/66864/2026/RNS/66864_rns_2026-07-31_792823cd-a022-4b63-90f4-f189372990e9.pdf",
@@ -876,7 +946,17 @@
           "net_profit": 195978
         }
       },
-      "long_term_investments": 0
+      "long_term_investments": 0,
+      "share_capital": 10111425.65,
+      "share_premium": 3313574.244,
+      "development_investment_fund": 351865.559,
+      "non_controlling_interest_equity": 2049418.985,
+      "parent_equity": 17658926.864,
+      "shares_outstanding": 1011142565,
+      "price": 29400,
+      "market_cap": 29727591.411,
+      "bvps": 17464.329438055058,
+      "pb": 1.68
     },
     {
       "symbol": "KDH",
@@ -904,7 +984,27 @@
         "quarter_pdf": "https://www.khangdien.vn/Data/Sites/1/media/co-dong/bao-cao-tai-chinh/2025/20251029---kdh---bctc-hop-nhat-q3.2025---giai-trinh-trong-tm.pdf",
         "sha256": "5d72992f876dcaaffb375b576ef42c133628623b08fd87cd16708b9ac9b0bab4",
         "reviewed_at": "2026-11-26",
-        "method": "Đọc bản PDF tải trực tiếp, đối chiếu bảng gốc và cân đối số nguyên."
+        "method": "Đọc bản PDF tải trực tiếp, đối chiếu bảng gốc và cân đối số nguyên.",
+        "valuation_audit_ledger": "reports/source-audits/KDH-2025Q1-2026Q3-pb-checkpoint.json",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "nghìn VND",
+          "precision": "Exact to reported thousand VND; VND equivalents are scaled from source",
+          "total_equity_vnd": 20377792655000,
+          "nci_vnd": 2343660838000,
+          "parent_equity_vnd": 18034131817000,
+          "ordinary_shares_outstanding": 1122214899,
+          "price_date": "2025-09-30",
+          "price_unadjusted_vnd": 33800,
+          "price_source": "https://nmquan.vn/data/ma/KDH/cong-bo/28072313-bctc-soat-xet-hop-nhat-6-thang-2025-sign",
+          "shares_source": "https://www.khangdien.vn/Data/Sites/1/media/co-dong/bao-cao-tai-chinh/2025/20251029---kdh---bctc-hop-nhat-q3.2025---giai-trinh-trong-tm.pdf#page=37",
+          "share_visual_verified": true,
+          "audit": "reports/source-audits/KDH-2025Q1-2026Q3-pb-checkpoint.json",
+          "volume_crosscheck_status": "not independently matched",
+          "reviewed_b01_visual_verified": true,
+          "vintage": "original signed quarter"
+        }
       },
       "published_at": "2025-10-29",
       "source_archive_file": "reports/raw/KDH/auto-kdh-20261021/6cb159cdb6dd308a.pdf",
@@ -1172,7 +1272,17 @@
         "long_term_investments",
         "interest_expense",
         "eps",
-        "diluted_eps"
+        "diluted_eps",
+        "share_capital",
+        "share_premium",
+        "development_investment_fund",
+        "non_controlling_interest_equity",
+        "parent_equity",
+        "shares_outstanding",
+        "price",
+        "market_cap",
+        "bvps",
+        "pb"
       ],
       "operating_cash_flow_calculation": "Dòng tiền riêng quý III bằng 9T trừ 6T soát xét.",
       "average_total_assets": 32167693.052,
@@ -1203,7 +1313,17 @@
           "net_profit": 525904
         }
       },
-      "long_term_investments": 0
+      "long_term_investments": 0,
+      "share_capital": 11222148.99,
+      "share_premium": 3353414.244,
+      "development_investment_fund": 351865.559,
+      "non_controlling_interest_equity": 2343660.838,
+      "parent_equity": 18034131.817,
+      "shares_outstanding": 1122214899,
+      "price": 33800,
+      "market_cap": 37930863.5862,
+      "bvps": 16070.123318688893,
+      "pb": 2.1
     },
     {
       "symbol": "KDH",
@@ -1233,7 +1353,27 @@
         "reviewed_or_audited_pdf": "https://www.khangdien.vn/Data/Sites/1/media/co-dong/bao-cao-tai-chinh/2025/20260327---kdh---bctc-hop-nhat-kiem-toan-nam-2025---giai-trinh-sign.pdf",
         "reviewed_or_audited_sha256": "e0b961179b3a830a3b1b22a637c46fc07f7a93db72ac23e076077d3dbf95997d",
         "reviewed_at": "2026-11-26",
-        "method": "Đọc bản PDF tải trực tiếp, đối chiếu bảng gốc và cân đối số nguyên."
+        "method": "Đọc bản PDF tải trực tiếp, đối chiếu bảng gốc và cân đối số nguyên.",
+        "valuation_audit_ledger": "reports/source-audits/KDH-2025Q1-2026Q3-pb-checkpoint.json",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "nghìn VND",
+          "precision": "Exact to reported thousand VND; VND equivalents are scaled from source",
+          "total_equity_vnd": 21164279720000,
+          "nci_vnd": 2641421318000,
+          "parent_equity_vnd": 18522858402000,
+          "ordinary_shares_outstanding": 1122214899,
+          "price_date": "2025-12-31",
+          "price_unadjusted_vnd": 31500,
+          "price_source": "https://www.vndirect.com.vn/Format-tieng-viet-bao-cao-daily-ngay-31.12.2025-1.pdf#page=6",
+          "shares_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2458191/20260429%20-%20KDH%20-%20BCTC%20Hop%20nhat%20Q1.2026%20%2B%20Giai%20trinh%20trong%20TM%20sign.pdf#page=37",
+          "share_visual_verified": true,
+          "audit": "reports/source-audits/KDH-2025Q1-2026Q3-pb-checkpoint.json",
+          "volume_crosscheck_status": "not independently matched",
+          "reviewed_b01_visual_verified": true,
+          "vintage": "audited FY canonical B01, exact matching comparative in HSX Q1/2026; audited PDF not reopened in current batch"
+        }
       },
       "published_at": "2026-02-02",
       "source_archive_file": "reports/raw/KDH/auto-kdh-20261021/32da0601f1f04025.pdf",
@@ -1517,7 +1657,17 @@
         "income_tax",
         "long_term_investments",
         "eps",
-        "diluted_eps"
+        "diluted_eps",
+        "share_capital",
+        "share_premium",
+        "development_investment_fund",
+        "non_controlling_interest_equity",
+        "parent_equity",
+        "shares_outstanding",
+        "price",
+        "market_cap",
+        "bvps",
+        "pb"
       ],
       "first_issued_year_end": {
         "unit": "nghìn VND",
@@ -1606,7 +1756,17 @@
           "pretax_profit": 983255
         }
       },
-      "long_term_investments": 0
+      "long_term_investments": 0,
+      "share_capital": 11222148.99,
+      "share_premium": 3353414.244,
+      "development_investment_fund": 351865.559,
+      "non_controlling_interest_equity": 2641421.318,
+      "parent_equity": 18522858.402,
+      "shares_outstanding": 1122214899,
+      "price": 31500,
+      "market_cap": 35349769.3185,
+      "bvps": 16505.625097746986,
+      "pb": 1.91
     },
     {
       "symbol": "KDH",
@@ -1634,7 +1794,27 @@
         "quarter_pdf": "https://cdn.financialreports.eu/financialreports/media/filings/66864/2026/RNS/66864_rns_2026-05-06_5b0cdfef-14cf-4bd5-9e8a-7b8a3ecfac25.pdf",
         "sha256": "bd3e1e9f66a50c64d661c137835291143a4ec31e801f43dc64869ddbbe38ce4e",
         "reviewed_at": "2026-11-26",
-        "method": "Đọc bản PDF tải trực tiếp, đối chiếu bảng gốc và cân đối số nguyên."
+        "method": "Đọc bản PDF tải trực tiếp, đối chiếu bảng gốc và cân đối số nguyên.",
+        "valuation_audit_ledger": "reports/source-audits/KDH-2025Q1-2026Q3-pb-checkpoint.json",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "nghìn VND",
+          "precision": "Exact to reported thousand VND; VND equivalents are scaled from source",
+          "total_equity_vnd": 21524180563000,
+          "nci_vnd": 2719936710000,
+          "parent_equity_vnd": 18804243853000,
+          "ordinary_shares_outstanding": 1122214899,
+          "price_date": "2026-03-31",
+          "price_unadjusted_vnd": 26000,
+          "price_source": "https://web.stockbiz.vn/Stocks/KDH/LookupQuote.aspx?Date=31%2F03%2F2026",
+          "shares_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2458191/20260429%20-%20KDH%20-%20BCTC%20Hop%20nhat%20Q1.2026%20%2B%20Giai%20trinh%20trong%20TM%20sign.pdf#page=37",
+          "share_visual_verified": true,
+          "audit": "reports/source-audits/KDH-2025Q1-2026Q3-pb-checkpoint.json",
+          "volume_crosscheck_status": "not_matched",
+          "reviewed_b01_visual_verified": true,
+          "vintage": "original signed quarter HSX"
+        }
       },
       "published_at": "2026-04-29",
       "source_archive_file": "reports/raw/KDH/auto-kdh-20261021/d2fe8d8130ad6e4a.pdf",
@@ -1919,7 +2099,17 @@
         "long_term_investments",
         "interest_expense",
         "eps",
-        "diluted_eps"
+        "diluted_eps",
+        "share_capital",
+        "share_premium",
+        "development_investment_fund",
+        "non_controlling_interest_equity",
+        "parent_equity",
+        "shares_outstanding",
+        "price",
+        "market_cap",
+        "bvps",
+        "pb"
       ],
       "historical_parser_evidence": {
         "financial_line_items_rejected_fields": [
@@ -1970,7 +2160,17 @@
           "net_profit": 327045
         }
       },
-      "long_term_investments": 0
+      "long_term_investments": 0,
+      "share_capital": 11222148.99,
+      "share_premium": 3353414.244,
+      "development_investment_fund": 351865.559,
+      "non_controlling_interest_equity": 2719936.71,
+      "parent_equity": 18804243.853,
+      "shares_outstanding": 1122214899,
+      "price": 26000,
+      "market_cap": 29177587.374,
+      "bvps": 16756.36624478642,
+      "pb": 1.55
     },
     {
       "symbol": "KDH",
@@ -2000,7 +2200,27 @@
         "reviewed_or_audited_pdf": "https://cdn.financialreports.eu/financialreports/media/filings/66864/2026/RNS/66864_rns_2026-09-03_53742e13-cf72-461d-b62c-7ba22fc9602f.pdf",
         "reviewed_or_audited_sha256": "0750ff85afc7bc0566b070db1f73f0a90b47d40ed5ca023fe933928925ce5013",
         "reviewed_at": "2026-11-26",
-        "method": "Đọc bản PDF tải trực tiếp, đối chiếu bảng gốc và cân đối số nguyên."
+        "method": "Đọc bản PDF tải trực tiếp, đối chiếu bảng gốc và cân đối số nguyên.",
+        "valuation_audit_ledger": "reports/source-audits/KDH-2025Q1-2026Q3-pb-checkpoint.json",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "nghìn VND",
+          "precision": "Exact to reported thousand VND; VND equivalents are scaled from source",
+          "total_equity_vnd": 19975515450000,
+          "nci_vnd": 1367550088000,
+          "parent_equity_vnd": 18607965362000,
+          "ordinary_shares_outstanding": 1122214899,
+          "price_date": "2026-06-30",
+          "price_unadjusted_vnd": 21600,
+          "price_source": "https://web.stockbiz.vn/Stocks/KDH/LookupQuote.aspx?Date=01%2F07%2F2026",
+          "shares_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2484512/20260729%20-%20KDH%20-%20BCTC%20Hop%20nhat%20Q2.2026%20%2B%20Giai%20trinh%20trong%20TM%20sign.pdf#page=39",
+          "share_visual_verified": true,
+          "audit": "reports/source-audits/KDH-2025Q1-2026Q3-pb-checkpoint.json",
+          "volume_crosscheck_status": "not_matched",
+          "reviewed_b01_visual_verified": false,
+          "vintage": "reviewed H1 HSX text, printed pages 7 and 47; screenshot unavailable; canonical B01 already source-verified November 26"
+        }
       },
       "published_at": "2026-07-31",
       "source_archive_file": "reports/raw/KDH/auto-kdh-20261021/aba42de2731a352e.pdf",
@@ -2374,8 +2594,28 @@
         "long_term_investments",
         "interest_expense",
         "eps",
-        "diluted_eps"
-      ]
+        "diluted_eps",
+        "share_capital",
+        "share_premium",
+        "development_investment_fund",
+        "non_controlling_interest_equity",
+        "parent_equity",
+        "shares_outstanding",
+        "price",
+        "market_cap",
+        "bvps",
+        "pb"
+      ],
+      "share_capital": 11222148.99,
+      "share_premium": 3353414.244,
+      "development_investment_fund": 351865.559,
+      "non_controlling_interest_equity": 1367550.088,
+      "parent_equity": 18607965.362,
+      "shares_outstanding": 1122214899,
+      "price": 21600,
+      "market_cap": 24239841.8184,
+      "bvps": 16581.463477789737,
+      "pb": 1.3
     },
     {
       "symbol": "KDH",
@@ -2454,7 +2694,27 @@
         "quarter_pdf": "https://cdn.financialreports.eu/financialreports/media/filings/66864/2026/RNS/66864_rns_2026-11-02_9fa834ac-ddd0-4dab-8368-c2a079616995.pdf",
         "sha256": "02ff9c4096f9be518194076965ff8769bbc5dc7b597b4a31c38dc31b36005a90",
         "reviewed_at": "2026-11-26",
-        "method": "Đọc bản PDF tải trực tiếp, đối chiếu bảng gốc và cân đối số nguyên."
+        "method": "Đọc bản PDF tải trực tiếp, đối chiếu bảng gốc và cân đối số nguyên.",
+        "valuation_audit_ledger": "reports/source-audits/KDH-2025Q1-2026Q3-pb-checkpoint.json",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "nghìn VND",
+          "precision": "Exact to reported thousand VND; VND equivalents are scaled from source",
+          "total_equity_vnd": 20144961492000,
+          "nci_vnd": 1361349705000,
+          "parent_equity_vnd": 18783611787000,
+          "ordinary_shares_outstanding": 1122214899,
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 15350,
+          "price_source": "https://web.stockbiz.vn/Stocks/KDH/LookupQuote.aspx?Date=30%2F09%2F2026",
+          "shares_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2509787/20261030%20-%20KDH%20-%20BCTC%20Hop%20nhat%20Q3.2026%20%2B%20Giai%20trinh%20sign.pdf#page=42",
+          "share_visual_verified": true,
+          "audit": "reports/source-audits/KDH-2025Q1-2026Q3-pb-checkpoint.json",
+          "volume_crosscheck_status": "not independently matched",
+          "reviewed_b01_visual_verified": true,
+          "vintage": "original signed quarter HSX"
+        }
       },
       "report_type": "BCTC hợp nhất KDH 2026-Q3",
       "source_pages": "Q3 trang in 3–7",
@@ -2530,7 +2790,17 @@
         "interest_expense",
         "share_of_profit_of_associates",
         "eps",
-        "diluted_eps"
+        "diluted_eps",
+        "share_capital",
+        "share_premium",
+        "development_investment_fund",
+        "non_controlling_interest_equity",
+        "parent_equity",
+        "shares_outstanding",
+        "price",
+        "market_cap",
+        "bvps",
+        "pb"
       ],
       "financial_line_items_extracted_fields": [
         "total_assets",
@@ -2595,7 +2865,17 @@
       ],
       "core_financial_extraction_source": "https://cdn.financialreports.eu/financialreports/media/filings/66864/2026/RNS/66864_rns_2026-11-02_9fa834ac-ddd0-4dab-8368-c2a079616995.pdf",
       "financial_line_items_source": "https://cdn.financialreports.eu/financialreports/media/filings/66864/2026/RNS/66864_rns_2026-11-02_9fa834ac-ddd0-4dab-8368-c2a079616995.pdf",
-      "revenue_calculation": "Cột B02 riêng quý công bố lần đầu"
+      "revenue_calculation": "Cột B02 riêng quý công bố lần đầu",
+      "share_capital": 11222148.99,
+      "share_premium": 3353414.244,
+      "development_investment_fund": 351865.559,
+      "non_controlling_interest_equity": 1361349.705,
+      "parent_equity": 18783611.787,
+      "shares_outstanding": 1122214899,
+      "price": 15350,
+      "market_cap": 17225998.69965,
+      "bvps": 16737.98111550469,
+      "pb": 0.92
     }
   ],
   "sync_status": "records_found",
