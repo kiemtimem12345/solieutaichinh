@@ -212,24 +212,50 @@ assert r3["roe"]==round(Decimal(r3["net_profit"])*800/(r2["equity"]+b3["equity"]
 assert v["cross_vintage_b02_deltas"]=={k:y3[k]-r2[k+"_ytd"]-i3[k] for k in i3 if y3[k]-r2[k+"_ytd"]-i3[k]}
 print("PASS VHM Q3 2025 signed B01/B02/B03 and note 26.3; P/B 1.95, exact cash bridge, 3 reversed gross fields withheld")
 
-# Q4 2025: original source B01 and English equity/ownership notes, partial B02.
+# Q4 2025: signed original full-year and Q4 columns, source-backed P/B.
 z4=next(x for x in a["periods"] if x["period"]=="2025-Q4")
 r4=rows[3]
-v4=z4["partial_visual"]
-b4,i4=v4["b01"],v4["b02_partial"]
-assert v4["visual_pages"]==[3,11,12,13,130,131,132]
-assert v4["worker_pdf_sha256"]==z4["source_sha256"]
+v4=z4["visual_verified_full"]
+b4,i4,y4,h4,c4=(v4[k] for k in ("b01","b02_quarter","b02_ytd","b03_ytd","b03_quarter"))
+assert v4["visual_pages"]==[14,15,16,17,18,19]
+assert v4["worker_pdf_sha256"]==z4["source_sha256"] and v4["image_hashes_verified"]==6
+assert len(v4["checks_million_vnd"])==26 and all(v==0 for v in v4["checks_million_vnd"].values())
 assert b4["total_assets"]==b4["total_liabilities"]+b4["equity"]==b4["current_assets"]+b4["non_current_assets"]
 assert b4["current_assets"]==sum(b4[k] for k in ("cash_and_equivalents","short_term_investments","short_term_receivables","inventory","other_current_assets"))
 assert b4["non_current_assets"]==sum(b4[k] for k in ("long_term_receivables","fixed_assets","investment_property","long_term_construction_in_progress","long_term_investments","other_non_current_assets"))
 assert b4["total_liabilities"]==b4["current_liabilities"]+b4["long_term_liabilities"]
 assert b4["equity"]==sum(b4[k] for k in ("share_capital","share_premium","other_equity_funds","retained_earnings","noncontrolling_equity"))
-assert i4["revenue"]==87503312+8370155+753274+6382791
-assert i4["cost_of_goods_sold"]==55855288+7321472+680733+5529549
-assert i4["financial_income"]==4864766+2400453+321972
-assert i4["net_profit"]==26797993
-for k,val in {**b4,**i4}.items():
+for x in (i4,y4):
+    assert x["revenue"]-x["cost_of_goods_sold"]==x["gross_profit"]
+    assert x["gross_profit"]+x["financial_income"]-x["financial_expense"]+x["share_of_profit_in_associates"]-x["selling_expense"]-x["admin_expense"]==x["operating_profit"]
+    assert x["other_income"]-x["other_expense"]==x["other_profit"]
+    assert x["operating_profit"]+x["other_profit"]==x["pretax_profit"]
+    assert x["income_tax"]==x["income_tax_current"]+x["income_tax_deferred"]
+    assert x["pretax_profit"]-x["income_tax"]==x["net_profit"]==x["net_profit_attributable"]+x["non_controlling_interest_profit"]
+assert i4["net_profit"]==26797995
+assert i4["net_profit"]-v4["issuer_explanation_profit_million_vnd"]==v4["issuer_explanation_difference_million_vnd"]==2
+assert all(y4[k]-r3[k+"_ytd"]==i4[k] for k in i4)
+for k,val in {**b4,**i4,**{k+"_ytd":val for k,val in y4.items()}}.items():
     assert r4[k]==val and k in r4["financial_line_items_manually_verified_fields"],k
+for x,opening in ((h4,h4["cash_beginning_reported_ytd"]),(c4,c4["cash_beginning"])):
+    assert sum(x[k] for k in cfkeys)==x["investing_cash_flow"]
+    assert sum(x[k] for k in ("share_issue_proceeds","new_borrowings","borrowing_repayments","dividends_paid"))==x["financing_cash_flow"]
+    assert sum(x[k] for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))==x["net_cash_change"]
+    assert opening+x["net_cash_change"]==x["cash_ending"]
+assert h4["cash_beginning_reported_ytd"]==r3["cash_beginning_reported_ytd"]
+assert c4["cash_beginning"]==r3["cash_ending"]
+assert c4["cash_ending"]==h4["cash_ending"]==b4["cash_and_equivalents"]==49948510
+assert v4["quarantined_gross_fields"]=={"asset_disposal_proceeds":-26733}
+for k,val in c4.items():
+    if k not in ("cash_beginning","cash_ending"):
+        assert val==h4[k]-r3[k+"_ytd"] and r4[k+"_ytd"]==h4[k],k
+    if k=="asset_disposal_proceeds":
+        assert r4[k] is None and k in r4["financial_line_items_rejected_fields"] and k not in r4["financial_line_items_manually_verified_fields"]
+    else:
+        assert r4[k]==val and k in r4["financial_line_items_manually_verified_fields"],k
+assert r4["capital_return_and_share_repurchase_ytd"]==h4["capital_return_and_share_repurchase"]==0
+assert r4["capital_return_and_share_repurchase"] is None
+assert r4["eps"] is None and r4["eps_ytd"]==10008
 assert z4["ownership"]["visual_verified"] and z4["ownership"]["source_page_1_based"]==131
 assert z4["ownership"]["preferred_parent_shares"]==0
 assert r4["shares_outstanding"]==z4["ownership"]["outstanding"]==4107412004
@@ -240,6 +266,4 @@ assert r4["market_cap"]*1000000==r4["price"]*r4["shares_outstanding"]
 assert r4["pb"]==check_ownership(b4["equity"]*1000000,b4["noncontrolling_equity"]*1000000,r4["shares_outstanding"],r4["price"])==Decimal("2.16")
 assert r4["roa"]==round(Decimal(i4["net_profit"])*800/(r3["total_assets"]+b4["total_assets"]),2)
 assert r4["roe"]==round(Decimal(i4["net_profit"])*800/(r3["equity"]+b4["equity"]),2)
-for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","capital_expenditure","operating_cash_flow_ytd","investing_cash_flow_ytd","financing_cash_flow_ytd","capital_expenditure_ytd","pretax_profit","net_profit_attributable","income_tax"):
-    assert r4.get(k) is None,k
-print("PASS VHM Q4 original B01 and English ownership note, partial B02; P/B 2.16, unverified annual cash withheld")
+print("PASS VHM Q4 2025 signed original B01 B02 B03, P/B 2.16; exact original annual cash bridge, negative gross disposal withheld")
