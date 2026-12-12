@@ -25,13 +25,13 @@
       "verification_status": "manual_visual_reconciliation",
       "source_validation": {
         "reviewed_at": "2026-10-23T20:03:35+00:00",
-        "single_source_policy": "Chỉ danh mục VietstockFinance và tệp do danh mục đó liên kết.",
-        "source_catalog_url": "https://finance.vietstock.vn/KBC/tai-tai-lieu.htm?doctype=1",
+        "single_source_policy": "Issuer signed filing accepted per official-source priority; Vietstock index retained as historical locator. Direct HSX PDF not retrieved.",
+        "source_catalog_url": "https://kinhbaccity.vn/kbc-cbtt-bao-cao-tai-chinh-hop-nhat-quy-i-nam-2025.htm",
         "source_document_url": "https://kinhbaccity.vn/pic/FileLibrary/20250429-kbc-cbtt-bao-cao-tai-chinh-hop-nhat-quy-1-nam-2025_8007.pdf",
         "listing_title": "Báo cáo tài chính Hợp nhất quý 1 năm 2025  | BCTC Hợp nhất quý 1 năm 2025  | https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 1/KBC_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
         "document_id": "504660",
         "manually_visual_reviewed": true,
-        "extraction_deferred_for_short_batch": true,
+        "extraction_deferred_for_short_batch": false,
         "source_scope": "consolidated",
         "source_scope_verified": true,
         "scope_validation_required": false,
@@ -93,9 +93,10 @@
           "audit": "reports/source-audits/KBC-2025Q1-2026Q3-pb-checkpoint.json",
           "volume_crosscheck_status": "not_matched_across_sources; close verified by issuer HSX appendix and two market sources",
           "precision": "Exact VND"
-        }
+        },
+        "prior_vietstock_publication_date": "2025-05-02"
       },
-      "published_at": "2025-05-02",
+      "published_at": "2025-04-29",
       "source_archive_file": "reports/raw/KBC/auto-kbc-20261021/f85f2884a9b02629.pdf",
       "source_archive_source": "VietstockFinance document index",
       "source_archive_title": "Báo cáo tài chính Hợp nhất quý 1 năm 2025 Báo cáo tài chính Hợp nhất quý 1 năm 2025  ",
@@ -113,8 +114,8 @@
         "total_liabilities"
       ],
       "core_financial_extraction_status": "manual_visual_verified",
-      "core_financial_extraction_note": "Đã trích xuất và chuẩn hóa số liệu sang triệu VND. Bảng cân đối đối chiếu giữa tổng tài sản và nợ phải trả + vốn chủ sở hữu; lợi nhuận trước thuế/sau thuế lấy từ KQKD hợp nhất. Chưa xác minh trực quan PDF; giá trị làm tròn triệu VND.",
-      "verification_status_note": "Các chỉ tiêu lõi đã được trích xuất tự động từ BCTC hợp nhất VietstockFinance; cần đối chiếu trực quan trước khi coi là xác minh.",
+      "core_financial_extraction_note": "Original signed issuer scan, manually inspected, exact VND normalized once to million VND.",
+      "verification_status_note": "B01/B02/B03 and ownership note reviewed from hash-verified original issuer PDF.",
       "core_financial_extraction_parser_version": "2026-10-23-ngan-vnd-unit-v2-statement-rows",
       "core_financial_extraction_evidence_fingerprint": "fc4c807d02e260790c8e6292e6421200a6ba08e44405498df324d6b67bcbab1d",
       "core_financial_extraction_evidence_attempt_count": 0,
@@ -225,7 +226,7 @@
       "core_financial_extraction_updated_at": "2026-10-25T10:00:33+00:00",
       "core_financial_extraction_source": "Archived VietstockFinance consolidated financial statement OCR sidecar",
       "ratio_calculation_status": "derived_from_quarterly_net_profit_and_average_balances",
-      "ratio_calculation_note": "ROA/ROE thường niên hóa từ LNST hợp nhất riêng quý chia bình quân tài sản/vốn chủ sở hữu đầu và cuối quý; số liệu dựa trên OCR đã lưu, chưa xác minh trực quan PDF.",
+      "ratio_calculation_note": "Same-source beginning and ending assets and equity; quarterly consolidated net profit, annualized.",
       "financial_income": 135000.217669,
       "financial_expense": 113098.392501,
       "interest_expense": 103205.588793,
@@ -248,7 +249,7 @@
         "foreign_exchange_effect",
         "foreign_exchange_effect_ytd"
       ],
-      "capital_expenditure_audit_note": "Tạm để trống: dòng chi mua sắm TSCĐ trong OCR chưa được đối chiếu theo cột và cơ sở lũy kế; không dùng số chưa xác minh.",
+      "capital_expenditure_audit_note": "Direct signed B03 code21 verified in original VND.",
       "cashflow_ytd_basis": "year_to_date",
       "financial_line_items_rejected_updated_at": "2026-10-25T21:30:13+00:00",
       "income_tax": 275491.832096,
@@ -443,7 +444,8 @@
       "roa_formula": "Quarter consolidated PAT / average same-report beginning and ending assets × 400",
       "roe_formula": "Quarter consolidated PAT / average same-report beginning and ending equity × 400",
       "operating_cash_flow_calculation": "Direct signed Q1 original, VND converted once.",
-      "investing_cash_flow_calculation": "Direct signed Q1 original, VND converted once."
+      "investing_cash_flow_calculation": "Direct signed Q1 original, VND converted once.",
+      "publication_date_basis": "Issuer official disclosure page; Vietstock index date retained separately."
     },
     {
       "symbol": "KBC",
