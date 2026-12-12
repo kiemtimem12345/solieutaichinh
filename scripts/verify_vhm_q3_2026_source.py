@@ -159,3 +159,22 @@ assert r2["market_cap"]*1000000==r2["price"]*r2["shares_outstanding"]
 assert r2["pb"]==check_ownership(b2["equity"]*1000000,b2["noncontrolling_equity"]*1000000,r2["shares_outstanding"],r2["price"])==Decimal("1.48")
 assert r2["fixed_assets"] is None
 print("PASS VHM Q2 signed B01/B02/B03 and note 25.3; zero tax and cash bridge residuals, P/B 1.48, original H1 vintage preserved")
+
+# Q3 2025 partial source recovery: no unverified B03 or ownership promotion.
+z3=next(x for x in a["periods"] if x["period"]=="2025-Q3")
+r3=rows[2]
+v=z3["partial_visual_b01"]
+b3=v["b01"]
+assert v["visual_pages"]==[3,7,11,12,13]
+assert v["worker_pdf_sha256"]==z3["source_sha256"]
+assert b3["total_assets"]==b3["current_assets"]+b3["non_current_assets"]
+assert b3["current_assets"]==sum(b3[k] for k in ("cash_and_equivalents","short_term_investments","short_term_receivables","inventory","other_current_assets"))
+assert b3["non_current_assets"]==sum(b3[k] for k in ("long_term_receivables","fixed_assets","investment_property","long_term_construction_in_progress","long_term_investments","other_non_current_assets"))
+assert b3["total_liabilities"]==b3["current_liabilities"]+b3["long_term_liabilities"]
+assert r3["net_profit"]==v["reported_net_profit_million_vnd"]==4435641
+for k,val in b3.items():
+    assert r3[k]==val and k in r3["financial_line_items_manually_verified_fields"],k
+for k in ("pb","operating_cash_flow","investing_cash_flow","financing_cash_flow","capital_expenditure","operating_cash_flow_ytd","investing_cash_flow_ytd","financing_cash_flow_ytd","capital_expenditure_ytd"):
+    assert r3.get(k) is None,k
+assert r3["roa"]==round(Decimal(r3["net_profit"])*800/(r2["total_assets"]+b3["total_assets"]),2)
+print("PASS VHM Q3 2025 partial B01 source checks; legacy unverified cashflow withheld pending missing pages")
