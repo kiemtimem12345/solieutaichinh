@@ -1,6 +1,6 @@
 {
   "ticker": "KBC",
-  "status": "q3_2026_ownership_and_price_verified_pending_ci",
+  "status": "q3_2026_ci_pass_q1_2025_price_verified",
   "base_commit": "ef1a55fa3322c4022e9e5bdd517c68085801d126",
   "prior_ticker": {
     "ticker": "VHM",
@@ -13,8 +13,45 @@
     {
       "period": "2025-Q1",
       "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/KBC_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
-      "pb_status": "pending",
-      "prior_equity_million_vnd": 21494007
+      "pb_status": "price_verified_ownership_pending",
+      "prior_equity_million_vnd": 21494007,
+      "issuer_disclosure": "https://kinhbaccity.vn/kbc-cbtt-bao-cao-tai-chinh-hop-nhat-quy-i-nam-2025.htm",
+      "issuer_pdf": "https://kinhbaccity.vn/pic/FileLibrary/20250429-kbc-cbtt-bao-cao-tai-chinh-hop-nhat-quy-1-nam-2025_8007.pdf",
+      "price_evidence": {
+        "date": "2025-03-31",
+        "close_vnd": 30650,
+        "status": "close_verified_three_sources",
+        "sources": [
+          {
+            "url": "https://kinhbaccity.vn/pic/FileLibrary/20250619-kbc-cbtt-nq-hdqt-thong-qua-gia-chao-ban-cprl-eng_8764.pdf#page=6",
+            "basis": "issuer resolution appendix cites HSX closing price",
+            "close_vnd": 30650
+          },
+          {
+            "url": "https://www.bsc.com.vn/Report/ReportFile/13464#page=3",
+            "basis": "same-day market bulletin",
+            "close_vnd": 30650
+          },
+          {
+            "url": "https://cophieu68.vn/quote/history.php?cP=5&id=kbc",
+            "close_vnd": 30650,
+            "volume": 16190500
+          }
+        ],
+        "volume_status": "single daily-history source; BSC bulletin volume not treated as equivalent",
+        "visual_price_pdf_status": "web screenshot unavailable, text corroborated by three sources"
+      },
+      "recovery": {
+        "status": "pending_worker",
+        "direct_web_pdf_unavailable": true,
+        "local_dns_error": "curl 6 Could not resolve host kinhbaccity.vn",
+        "required": "signed B01, B02, B03 and ordinary shares note; no use of later-period shares",
+        "source_priority": [
+          "issuer_pdf",
+          "source"
+        ],
+        "direct_hsx_pdf_not_found": true
+      }
     },
     {
       "period": "2025-Q2",
@@ -49,7 +86,7 @@
     {
       "period": "2026-Q3",
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/KBC_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
-      "pb_status": "visual_ownership_and_two_price_sources_verified_pending_ci",
+      "pb_status": "visual_ownership_and_two_price_sources_verified_ci_pass",
       "prior_equity_million_vnd": 27922976.586137
     }
   ],
@@ -93,7 +130,13 @@
         }
       ],
       "note": "Close and volume agree; OHLC differs between providers, not used. Need API raw/adjusted corroboration for remaining periods."
+    },
+    "ci": {
+      "head": "e0a127f867c15595e9e233222c2d6256a472360f",
+      "data_run": 48959585118,
+      "browser_run": 48959585103,
+      "result": "2/2 success"
     }
   },
-  "next": "Confirm CI then recover six remaining historical P/B periods from original ownership notes and unadjusted quarter-end prices. Q3 statements remain unchanged."
+  "next": "Recover original Q1/2025 PDF via runner, review statement and ownership images, compute P/B only after verifying exact equity/NCI and shares. No repeat Q3 or Q1 price retrieval."
 }
