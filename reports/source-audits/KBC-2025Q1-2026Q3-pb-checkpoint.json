@@ -1,6 +1,6 @@
 {
   "ticker": "KBC",
-  "status": "six_pb_periods_verified_q1_2026_pending_ci",
+  "status": "paused_by_user_ticker_transition_six_pb_verified",
   "base_commit": "ef1a55fa3322c4022e9e5bdd517c68085801d126",
   "prior_ticker": {
     "ticker": "VHM",
@@ -1046,7 +1046,7 @@
     {
       "period": "2026-Q1",
       "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/KBC_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
-      "pb_status": "visual_ownership_and_two_close_sources_verified_pending_ci",
+      "pb_status": "visual_ownership_and_two_close_sources_verified_ci_pass",
       "prior_equity_million_vnd": 26960100,
       "issuer_pdf": "https://kinhbaccity.vn/pic/FileLibrary/20260429-kbc-cbtt-bao-cao-tai-chinh-hop-nhat-quy-1-nam-2026_5312.pdf",
       "equity_vnd": 26960100383984,
@@ -1286,6 +1286,12 @@
       "ratios": {
         "roa": 1.33,
         "roe": 3.49
+      },
+      "ci": {
+        "head": "9c92ae2d49cd6272881bc5e59e145991754d2962",
+        "data_run": 48985731384,
+        "browser_run": 48985731387,
+        "result": "2/2 success"
       }
     },
     {
@@ -1349,5 +1355,12 @@
       "result": "2/2 success"
     }
   },
-  "next": "Confirm Q1 2026 CI then Q2 2026 original and reviewed H1 comparison. Reuse verified Q3/H1 ledger, no repeat verified periods."
+  "next": "Q2 2026 original and reviewed H1 comparison; verify ordinary shares and unadjusted close; CI then merge/live. No repeat verified periods.",
+  "transition": {
+    "blocks_sequential_processing": false,
+    "production_merged": false,
+    "reason": "User requested next ticker before Q2 2026 complete",
+    "preserve_verified_periods": true,
+    "resume": "Q2 2026 original and reviewed H1 comparison; verify ordinary shares and unadjusted close; CI then merge/live. No repeat verified periods."
+  }
 }
