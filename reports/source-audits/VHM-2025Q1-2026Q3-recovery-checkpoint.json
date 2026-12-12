@@ -1,6 +1,6 @@
 {
   "ticker": "VHM",
-  "status": "six_pb_periods_visual_verified_pending_ci",
+  "status": "paused_by_user_ticker_transition_six_pb_verified",
   "base_commit": "a2ca6394c0bb0225dacfcd16a3e0b8dc8e215dcc",
   "prior_NLG": {
     "status": "released_verified_core_with_terminal_exceptions",
@@ -1157,7 +1157,7 @@
         "b03"
       ],
       "cash_status": "pending_original_B03_visual",
-      "pb_status": "source_visual_verified_pending_ci",
+      "pb_status": "source_visual_verified_ci_pass",
       "prior_core": {
         "total_assets": 869974503,
         "total_liabilities": 597132268,
@@ -1271,7 +1271,19 @@
         ],
         "note": "English B01 assets; Vietnamese equity note. No claim direct HSX hash. Q1 2025 explanation comparative differs by 2 million from original; preserve prior verified Q1 2025."
       },
-      "next": "Recover PDF pages 14–19 only; preserve verified shares and cached prices."
+      "next": "Recover PDF pages 14–19 only; preserve verified shares and cached prices.",
+      "ci": {
+        "head": "c1fd32ee59fb54551cec51d2c04f0c802230cbf2",
+        "data_run": 48958649808,
+        "browser_run": 48958649799,
+        "recovery_run": 48958649845,
+        "result": "3/3 success"
+      },
+      "targeted_missing_page_recovery": {
+        "status": "artifact_ready_not_reviewed",
+        "artifact_id": 16609538271,
+        "run": 48958649845
+      }
     },
     {
       "period": "2026-Q2",
@@ -1360,7 +1372,7 @@
     "q3_share_capital_reported_million_vnd": 82148240,
     "policy": "Preserve verified Q3 core and corrected reviewed H1 comparator; use reported million VND precision and documented rounding, not fabricated exact VND. Only missing ownership note for Q3. Actual shares not inferred from rounded share capital."
   },
-  "next": "Recover PDF pages 14–19 only; preserve verified shares and cached prices.",
+  "next": "Review existing artifact 16609538271 for 2026-Q1; then Q2 2026, CI and merge/live. Do not download prices or repeat completed periods.",
   "price_evidence": {
     "run": 48228186049,
     "job": 148045059347,
@@ -1837,5 +1849,13 @@
     ],
     "price_match_count": 7,
     "volume_match_count": 7
+  },
+  "transition": {
+    "blocks_sequential_processing": false,
+    "production_merged": false,
+    "reason": "User requested next ticker before VHM complete",
+    "preserve_verified_periods": true,
+    "next_ticker": "KBC",
+    "resume": "Review existing artifact 16609538271 for 2026-Q1; then Q2 2026, CI and merge/live. Do not download prices or repeat completed periods."
   }
 }
