@@ -1,8 +1,6 @@
 name: KBC historical source evidence
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/kbc-historical-evidence.yml'
+  # Q1 2025 recovered in run 48962295821; explicit dispatch only for pending periods.
   workflow_dispatch:
     inputs:
       period:
