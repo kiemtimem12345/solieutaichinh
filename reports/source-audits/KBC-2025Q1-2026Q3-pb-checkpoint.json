@@ -1,0 +1,99 @@
+{
+  "ticker": "KBC",
+  "status": "q3_2026_ownership_and_price_verified_pending_ci",
+  "base_commit": "ef1a55fa3322c4022e9e5bdd517c68085801d126",
+  "prior_ticker": {
+    "ticker": "VHM",
+    "paused_checkpoint": "d331d968bf557d8f5e5c1901bf2f5884e66aafe3",
+    "pr": 298,
+    "reason": "User requested next ticker before completion"
+  },
+  "policy": "Use official HSX filing where available; issuer signed report and independent price sources; preserve existing exact VND statement ledger and do not invent missing fields.",
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/KBC_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+      "pb_status": "pending",
+      "prior_equity_million_vnd": 21494007
+    },
+    {
+      "period": "2025-Q2",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/KBC_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+      "pb_status": "pending",
+      "prior_equity_million_vnd": 25697231
+    },
+    {
+      "period": "2025-Q3",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/KBC_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
+      "pb_status": "pending",
+      "prior_equity_million_vnd": 26063326
+    },
+    {
+      "period": "2025-Q4",
+      "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/KBC_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
+      "pb_status": "pending",
+      "prior_equity_million_vnd": 26744517
+    },
+    {
+      "period": "2026-Q1",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/KBC_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+      "pb_status": "pending",
+      "prior_equity_million_vnd": 26960100
+    },
+    {
+      "period": "2026-Q2",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/KBC_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
+      "pb_status": "pending",
+      "prior_equity_million_vnd": 26994590
+    },
+    {
+      "period": "2026-Q3",
+      "source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/KBC_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+      "pb_status": "visual_ownership_and_two_price_sources_verified_pending_ci",
+      "prior_equity_million_vnd": 27922976.586137
+    }
+  ],
+  "q3_2026": {
+    "statement_ledger": "reports/source-audits/KBC-2026Q3-visual-vnd-reviewed-H1.json",
+    "equity_vnd": 27922976586137,
+    "nci_vnd": 1977148814686,
+    "parent_equity_vnd": 25945827771451,
+    "shares_outstanding": 941754759,
+    "price_vnd": 25400,
+    "market_cap_vnd": 23920570878600,
+    "bvps_vnd": 27550.514105181177,
+    "pb": 0.92,
+    "ownership": {
+      "source_url": "https://kinhbaccity.vn/pic/FileLibrary/20261012-kbc-bao-cao-tai-chinh-hop-nhat-quy-3-nam-2026_1192.pdf",
+      "pdf_page": 47,
+      "printed_page": 43,
+      "note": "21.4",
+      "visual_verified": true,
+      "issued": 941754759,
+      "treasury": 0,
+      "preferred": 0,
+      "par_vnd": 10000,
+      "prior_year_end_outstanding": 941754759,
+      "source_hash_status": "Issuer PDF visually reviewed; no claim byte-identical to archived Vietstock PDF or HSX direct copy."
+    },
+    "price_evidence": {
+      "date": "2026-09-30",
+      "close_vnd": 25400,
+      "matched_volume": 1209100,
+      "sources": [
+        {
+          "url": "https://www.bsc.com.vn/du-lieu-lich-su/?mck=KBC",
+          "close_vnd": 25400,
+          "volume": 1209100
+        },
+        {
+          "url": "https://cophieu68.vn/quote/history.php?id=KBC",
+          "close_vnd": 25400,
+          "volume": 1209100
+        }
+      ],
+      "note": "Close and volume agree; OHLC differs between providers, not used. Need API raw/adjusted corroboration for remaining periods."
+    }
+  },
+  "next": "Confirm CI then recover six remaining historical P/B periods from original ownership notes and unadjusted quarter-end prices. Q3 statements remain unchanged."
+}
