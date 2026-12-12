@@ -211,3 +211,35 @@ assert r3["roa"]==round(Decimal(r3["net_profit"])*800/(r2["total_assets"]+b3["to
 assert r3["roe"]==round(Decimal(r3["net_profit"])*800/(r2["equity"]+b3["equity"]),2)
 assert v["cross_vintage_b02_deltas"]=={k:y3[k]-r2[k+"_ytd"]-i3[k] for k in i3 if y3[k]-r2[k+"_ytd"]-i3[k]}
 print("PASS VHM Q3 2025 signed B01/B02/B03 and note 26.3; P/B 1.95, exact cash bridge, 3 reversed gross fields withheld")
+
+# Q4 2025: original source B01 and English equity/ownership notes, partial B02.
+z4=next(x for x in a["periods"] if x["period"]=="2025-Q4")
+r4=rows[3]
+v4=z4["partial_visual"]
+b4,i4=v4["b01"],v4["b02_partial"]
+assert v4["visual_pages"]==[3,11,12,13,130,131,132]
+assert v4["worker_pdf_sha256"]==z4["source_sha256"]
+assert b4["total_assets"]==b4["total_liabilities"]+b4["equity"]==b4["current_assets"]+b4["non_current_assets"]
+assert b4["current_assets"]==sum(b4[k] for k in ("cash_and_equivalents","short_term_investments","short_term_receivables","inventory","other_current_assets"))
+assert b4["non_current_assets"]==sum(b4[k] for k in ("long_term_receivables","fixed_assets","investment_property","long_term_construction_in_progress","long_term_investments","other_non_current_assets"))
+assert b4["total_liabilities"]==b4["current_liabilities"]+b4["long_term_liabilities"]
+assert b4["equity"]==sum(b4[k] for k in ("share_capital","share_premium","other_equity_funds","retained_earnings","noncontrolling_equity"))
+assert i4["revenue"]==87503312+8370155+753274+6382791
+assert i4["cost_of_goods_sold"]==55855288+7321472+680733+5529549
+assert i4["financial_income"]==4864766+2400453+321972
+assert i4["net_profit"]==26797993
+for k,val in {**b4,**i4}.items():
+    assert r4[k]==val and k in r4["financial_line_items_manually_verified_fields"],k
+assert z4["ownership"]["visual_verified"] and z4["ownership"]["source_page_1_based"]==131
+assert z4["ownership"]["preferred_parent_shares"]==0
+assert r4["shares_outstanding"]==z4["ownership"]["outstanding"]==4107412004
+assert round(Decimal(r4["shares_outstanding"])*10000/1000000)==b4["share_capital"]
+assert r4["parent_equity"]==b4["equity"]-b4["noncontrolling_equity"]==236203797
+assert r4["price"]==a["price_evidence"]["rows"][3]["price_vnd"]==124000
+assert r4["market_cap"]*1000000==r4["price"]*r4["shares_outstanding"]
+assert r4["pb"]==check_ownership(b4["equity"]*1000000,b4["noncontrolling_equity"]*1000000,r4["shares_outstanding"],r4["price"])==Decimal("2.16")
+assert r4["roa"]==round(Decimal(i4["net_profit"])*800/(r3["total_assets"]+b4["total_assets"]),2)
+assert r4["roe"]==round(Decimal(i4["net_profit"])*800/(r3["equity"]+b4["equity"]),2)
+for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","capital_expenditure","operating_cash_flow_ytd","investing_cash_flow_ytd","financing_cash_flow_ytd","capital_expenditure_ytd","pretax_profit","net_profit_attributable","income_tax"):
+    assert r4.get(k) is None,k
+print("PASS VHM Q4 original B01 and English ownership note, partial B02; P/B 2.16, unverified annual cash withheld")
