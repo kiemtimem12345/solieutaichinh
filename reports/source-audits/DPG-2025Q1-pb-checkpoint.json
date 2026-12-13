@@ -1,0 +1,57 @@
+{
+  "ticker": "DPG",
+  "period": "2025-Q1",
+  "status": "source_verified_pending_ci",
+  "base_commit": "97866e3d721c6994e0b645bc83d54f05fb667c00",
+  "basis": {
+    "scope": "consolidated",
+    "basis_type": "parent_equity_ordinary_outstanding",
+    "source_unit": "VND",
+    "total_equity_vnd": 2698640187758,
+    "nci_vnd": 669956595046,
+    "parent_equity_vnd": 2028683592712,
+    "parent_equity_million_vnd": 2028683.592712,
+    "ordinary_shares_outstanding": 62999554,
+    "price_date": "2025-03-31",
+    "price_unadjusted_vnd": 51400,
+    "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ADPG~date%3A2025-03-31&size=10",
+    "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/DPG_Baocaotaichinh_Q1_2025_Hopnhat.pdf#page=7",
+    "audit": "reports/source-audits/DPG-2025Q1-pb-checkpoint.json",
+    "method": "Original signed B01 code 411a ordinary capital / nominal VND 10000, no preferred or treasury shares reported; equity less code 429 NCI; raw close verified by three sources.",
+    "vintage": "original signed quarter",
+    "share_visual_verified": true
+  },
+  "source_pdf_sha256": "0cbea7350b235dda0ce46700f97ddab066cbbcbddd24efbc164e62a204104a39",
+  "pdf_artifact": 16671846443,
+  "pdf_run": 49103560762,
+  "price_run": 49121576687,
+  "price_job": 151103865888,
+  "price_evidence": [
+    {
+      "provider": "VNDirect",
+      "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ADPG~date%3A2025-03-31&size=10",
+      "field": "close",
+      "raw_thousand_vnd": 51.4,
+      "sha256": "b780e359009f7c9bf48471802ce957b232dd2fb2d891cd5baf4c33e9516cea70"
+    },
+    {
+      "provider": "CafeF",
+      "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=DPG&StartDate=03%2F31%2F2025&EndDate=03%2F31%2F2025&PageIndex=1&PageSize=20",
+      "field": "GiaDongCua",
+      "raw_thousand_vnd": 51.4,
+      "sha256": "4218460fbb96a5143f72c31106dbb6b2a8d69ba1e87406ad037cdb7d1646933a"
+    },
+    {
+      "provider": "Stockbiz",
+      "url": "https://web.stockbiz.vn/Stocks/DPG/LookupQuote.aspx?Date=31%2F03%2F2025",
+      "field": "Giá đóng cửa",
+      "raw_thousand_vnd": 51.4,
+      "sha256": "7f8ad597ab41f2cff5904f88bb1b52fc8e63f25de07385a61b9db6525ba2013c"
+    }
+  ],
+  "bvps_vnd": 32201.554835007246,
+  "pb_unrounded": 1.5961962167156465,
+  "pb": 1.6,
+  "market_cap_million_vnd": 3238177.0756,
+  "next": "CI, merge, production verification, then Q2/2025; preserve existing cash flow exceptions"
+}
