@@ -144,7 +144,25 @@
         "opening_equity_vnd": 2612536834392,
         "expense_convention": "B02 expenses printed positive, deducted in formulas; B03 parentheses negative.",
         "fixed_assets_note": "Mã 220 gồm hữu hình mã 221 và vô hình mã 227; dữ liệu cũ chỉ lấy mã 221.",
-        "dividends_note": "B03 mã 36 dấu gạch; mã 61 dấu gạch."
+        "dividends_note": "B03 mã 36 dấu gạch; mã 61 dấu gạch.",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 2698640187758,
+          "nci_vnd": 669956595046,
+          "parent_equity_vnd": 2028683592712,
+          "parent_equity_million_vnd": 2028683.592712,
+          "ordinary_shares_outstanding": 62999554,
+          "price_date": "2025-03-31",
+          "price_unadjusted_vnd": 51400,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ADPG~date%3A2025-03-31&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/DPG_Baocaotaichinh_Q1_2025_Hopnhat.pdf#page=7",
+          "audit": "reports/source-audits/DPG-2025Q1-pb-checkpoint.json",
+          "method": "Original signed B01 code 411a ordinary capital / nominal VND 10000, no preferred or treasury shares reported; equity less code 429 NCI; raw close verified by three sources.",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true
+        }
       },
       "published_at": "2025-04-28",
       "source_archive_file": "reports/raw/DPG/auto-dpg-20261021/0cbea7350b235dda.pdf",
@@ -335,7 +353,12 @@
       "average_equity": 2655588.511075,
       "roe_formula": "LNST hợp nhất riêng quý × 4 / bình quân số dư đầu và cuối quý × 100",
       "roa_formula": "LNST hợp nhất riêng quý × 4 / bình quân số dư đầu và cuối quý × 100",
-      "dividends_paid_calculation": "B03 Q1/2025 trực tiếp"
+      "dividends_paid_calculation": "B03 Q1/2025 trực tiếp",
+      "price": 51400,
+      "shares_outstanding": 62999554,
+      "market_cap": 3238177.0756,
+      "bvps": 32201.554835007246,
+      "pb": 1.6
     },
     {
       "symbol": "DPG",
