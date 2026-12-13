@@ -1,5 +1,21 @@
 name: DPG source evidence
 on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: 'DPG source batch'
+        type: choice
+        required: true
+        default: '2025-Q1'
+        options:
+          - '2025-Q1'
+          - '2025-Q2'
+          - '2025-H1-Q3'
+          - '2025-Q4'
+          - '2025-FY-2026-Q1'
+          - '2026-Q2'
+          - '2026-H1-Q3'
+          - '2026-H1-notes'
   pull_request:
     paths:
       - 'scripts/verify-dpg-source-bytes.py'
@@ -15,7 +31,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: python3 scripts/verify-dpg-source-bytes.py
         env:
-          DPG_SOURCE_BATCH: '2026-H1-notes'
+          DPG_SOURCE_BATCH: ${{ inputs.batch || '2025-Q1' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -23,4 +39,4 @@ jobs:
           path: |
             dpg-page-evidence/
             dpg-source-verification.json
-          retention-days: 3
+          retention-days: 14
