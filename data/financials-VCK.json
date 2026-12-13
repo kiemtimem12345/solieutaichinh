@@ -71,6 +71,12 @@
             5,
             6
           ]
+        },
+        "pb_applicability": {
+          "status": "not_applicable_prelisting",
+          "first_trading_date": "2025-12-16",
+          "market": "HOSE",
+          "audit": "reports/source-audits/VCK-listed-quarter-pb-2025Q4-2026Q3.json"
         }
       },
       "published_at": "2025-04-17",
@@ -403,7 +409,8 @@
       "financial_other_expense": 6.666666,
       "securities_fvtpl_disposal_gain": 76875.371282,
       "securities_fvtpl_revaluation_gain": 22309.774923,
-      "securities_fvtpl_dividend_interest": 124537.213449
+      "securities_fvtpl_dividend_interest": 124537.213449,
+      "pb": null
     },
     {
       "symbol": "VCK",
@@ -494,7 +501,13 @@
           "q3_cff": 0,
           "client": 0
         },
-        "source_scope": "issuer_standalone"
+        "source_scope": "issuer_standalone",
+        "pb_applicability": {
+          "status": "not_applicable_prelisting",
+          "first_trading_date": "2025-12-16",
+          "market": "HOSE",
+          "audit": "reports/source-audits/VCK-listed-quarter-pb-2025Q4-2026Q3.json"
+        }
       },
       "published_at": "2025-07-19",
       "source_archive_source": "VietstockFinance document index",
@@ -1096,7 +1109,8 @@
         "revised_q1_source": "https://financialfilings.com/filings/cong-ty-co-phan-chung-khoan-vps/interim-quarterly-report/2026/66392467/",
         "q2_comparative_source": "https://financialfilings.com/filings/cong-ty-co-phan-chung-khoan-vps/interim-quarterly-report/2026/67923237/",
         "revision_note": "Q1 comparison expenses decrease 54,329,401 operating and 859,202,982 admin. Total 913,532,383 increases PBT and NP; tax unchanged. Accounting reason not separately identified. H1 cash reclassification 605m CFO to CFI; total cash unchanged."
-      }
+      },
+      "pb": null
     },
     {
       "symbol": "VCK",
@@ -1166,7 +1180,13 @@
           "annualization_factor": 4,
           "rounding_decimals": 2
         },
-        "source_scope": "issuer_standalone"
+        "source_scope": "issuer_standalone",
+        "pb_applicability": {
+          "status": "not_applicable_prelisting",
+          "first_trading_date": "2025-12-16",
+          "market": "HOSE",
+          "audit": "reports/source-audits/VCK-listed-quarter-pb-2025Q4-2026Q3.json"
+        }
       },
       "published_at": "2025-10-14",
       "source_archive_source": "VietstockFinance original VPSS signed ZIP; PDF member hash verified",
@@ -1498,7 +1518,8 @@
         "roe"
       ],
       "roa_formula": "Quarter PAT × 4 / average opening and closing assets × 100",
-      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100"
+      "roe_formula": "Quarter PAT × 4 / average opening and closing equity × 100",
+      "pb": null
     },
     {
       "symbol": "VCK",
