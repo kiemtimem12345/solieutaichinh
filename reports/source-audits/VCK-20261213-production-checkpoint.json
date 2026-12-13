@@ -1,0 +1,19 @@
+{
+  "ticker": "VCK",
+  "status": "completed_ci_merge_production_smoke_verified",
+  "prelisting_periods": [
+    "2025-Q1",
+    "2025-Q2",
+    "2025-Q3"
+  ],
+  "listed_periods_verified": 4,
+  "pr": 305,
+  "merge_commit": "c7c6244fb94f27fa5aa1e609b38e871545b2a81a",
+  "data_run": 49075391487,
+  "browser_run": 49075391004,
+  "pages_run": 49087896438,
+  "live_run": 49087897288,
+  "live_job": 150997540136,
+  "live_result": "success; deployed HTTP asset validation step passed",
+  "next": "DPG seven periods; verify NCI equity, ordinary shares, raw closes; preserve existing BCTC and cashflow exceptions"
+}
