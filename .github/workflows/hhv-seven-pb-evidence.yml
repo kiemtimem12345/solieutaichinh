@@ -1,0 +1,42 @@
+name: HHV seven quarter valuation evidence
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/hhv-seven-pb-evidence.yml'
+      - 'scripts/recover_hhv_seven_prices.py'
+permissions:
+  contents: read
+jobs:
+  reports:
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: ['2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4', '2025-FY-audited', '2026-Q1', '2026-Q2', '2026-H1-Q3']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: python3 scripts/verify-hhv-source-bytes.py
+        env:
+          HHV_SOURCE_BATCH: ${{ matrix.batch }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hhv-pb-${{ matrix.batch }}
+          path: |
+            hhv-page-evidence/
+            hhv-source-verification.json
+          retention-days: 14
+  prices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/recover_hhv_seven_prices.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hhv-seven-quarter-prices
+          path: hhv-seven-quarter-prices.json
+          retention-days: 14
