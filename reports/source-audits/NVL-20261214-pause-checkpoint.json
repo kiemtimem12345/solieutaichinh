@@ -1,0 +1,103 @@
+{
+  "ticker": "NVL",
+  "status": "paused_by_user_pending_share_restatement_verification",
+  "date": "2026-12-14",
+  "resume_date": "2026-12-15",
+  "base_commit": "2322eca467fa3b23d0466a2e1f28947274ec0c07",
+  "price_run": 49307595210,
+  "price_job": 151716159361,
+  "price_status": "7/7 exact unadjusted close matches; do not retrieve again",
+  "periods": [
+    {
+      "period": "2025-Q1",
+      "price_vnd": 10300,
+      "equity_vnd": 48855015598000,
+      "nci_vnd": 11023146013573,
+      "provisional_shares": 1950104538,
+      "artifact_id": 16762282279,
+      "vintage": "original",
+      "status": "provisional; recheck outstanding share count and source basis before promotion"
+    },
+    {
+      "period": "2025-Q2",
+      "price_vnd": 15150,
+      "equity_vnd": 51967661499965,
+      "nci_vnd": 12889797597817,
+      "provisional_shares": 1950104538,
+      "artifact_id": 16762327142,
+      "vintage": "reviewed",
+      "status": "provisional; recheck outstanding share count and source basis before promotion"
+    },
+    {
+      "period": "2025-Q3",
+      "price_vnd": 15250,
+      "equity_vnd": 50814196861281,
+      "nci_vnd": 12574496778998,
+      "provisional_shares": 1950104538,
+      "artifact_id": 16762483112,
+      "vintage": "original",
+      "status": "provisional; recheck outstanding share count and source basis before promotion"
+    },
+    {
+      "period": "2025-Q4",
+      "price_vnd": 13350,
+      "equity_vnd": 58892990375863,
+      "nci_vnd": 13553829162892,
+      "provisional_shares": 2232018549,
+      "artifact_id": 16761398633,
+      "vintage": "audited",
+      "status": "provisional; recheck outstanding share count and source basis before promotion"
+    },
+    {
+      "period": "2026-Q1",
+      "price_vnd": 14150,
+      "equity_vnd": 59836468358928,
+      "nci_vnd": 13512091804396,
+      "provisional_shares": 2232018549,
+      "artifact_id": 16760673463,
+      "vintage": "original",
+      "status": "provisional; recheck outstanding share count and source basis before promotion"
+    },
+    {
+      "period": "2026-Q2",
+      "price_vnd": 12400,
+      "equity_vnd": 65237918524066,
+      "nci_vnd": 16741598775909,
+      "provisional_shares": 2234496474,
+      "artifact_id": 16761019238,
+      "vintage": "reviewed",
+      "status": "provisional; recheck outstanding share count and source basis before promotion"
+    },
+    {
+      "period": "2026-Q3",
+      "price_vnd": 10200,
+      "equity_vnd": 66329033719671,
+      "nci_vnd": 16714687607923,
+      "provisional_shares": 2402067972,
+      "artifact_id": 16762593047,
+      "vintage": "original",
+      "status": "provisional; recheck outstanding share count and source basis before promotion"
+    }
+  ],
+  "exceptions": {
+    "share_restatement": {
+      "reported_2025_year_end": 2232018549,
+      "restated_2025_year_end": 2047609764,
+      "difference": 184408785,
+      "source_hint": "NVL Q1/2026 note 26 and VSDC; verify original effective dates and scope, including Q1/2026 share count"
+    },
+    "june_2026_issuance": {
+      "shares": 167571498,
+      "source_hint": "check VSDC registration, issuer completion and actual outstanding dates; distinguish listing/trading from issuance"
+    },
+    "q3_nci": "partially obscured by stamp; provisional calculation from equity components; confirm exact values"
+  },
+  "next": [
+    "verify restated shares and effective dates for Q4/2025, Q1/2026 and Q2/2026 against signed notes and VSDC",
+    "verify Q3 NCI and outstanding shares; preserve existing B01 vintage, cashflow exceptions",
+    "recalculate 7 P/B, add source audit and data PR, CI, merge, verify production, close NVL",
+    "do not reopen DPG or HHV; KBC/VHM remain paused pending direction"
+  ],
+  "production": "no NVL P/B written; all preliminary numbers withheld",
+  "pause": "stop now at user's request; resume tomorrow only"
+}
