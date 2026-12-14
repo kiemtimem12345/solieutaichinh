@@ -1,0 +1,42 @@
+name: NVL seven quarter valuation evidence
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/nvl-seven-pb-evidence.yml'
+      - 'scripts/recover_nvl_seven_prices.py'
+permissions:
+  contents: read
+jobs:
+  reports:
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: ['2025-Q1', '2025-Q2', '2025-H1-reviewed', '2025-Q3', '2025-Q4', '2025-FY-audited', '2026-Q1', '2026-Q2', '2026-H1-reviewed', '2026-Q3']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: python3 scripts/recover_nvl_pb_report_evidence.py
+        env:
+          NVL_SOURCE_BATCH: ${{ matrix.batch }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nvl-pb-${{ matrix.batch }}
+          path: |
+            nvl-page-evidence/
+            nvl-source-verification.json
+          retention-days: 14
+  prices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/recover_nvl_seven_prices.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nvl-seven-quarter-prices
+          path: nvl-seven-quarter-prices.json
+          retention-days: 14
