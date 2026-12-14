@@ -605,6 +605,24 @@
             "cash": 0
           },
           "note": "Separate reviewed vintage; original Q2 not overwritten. Q3 cumulative profit corroborates reviewed H1. Substantial CFO/CFI/CFF changes; economic cause not asserted."
+        },
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 2709179832803,
+          "nci_vnd": 674069864031,
+          "parent_equity_vnd": 2035109968772,
+          "parent_equity_million_vnd": 2035109.968772,
+          "ordinary_shares_outstanding": 100799032,
+          "price_date": "2025-06-30",
+          "price_unadjusted_vnd": 43400,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ADPG~date%3A2025-06-30&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/DPG_Baocaotaichinh_Q2_2025_Hopnhat.pdf#page=9",
+          "audit": "reports/source-audits/DPG-2025Q2-2026Q3-pb-checkpoint.json",
+          "method": "Signed original B01 code 400 less code 429; code 411a / nominal 10000 VND; no reported preferred or treasury shares; two-provider raw close match.",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true
         }
       },
       "published_at": "2025-07-31",
@@ -827,7 +845,12 @@
       "average_total_assets": 6807190.239934,
       "average_equity": 2703910.0102805,
       "roe_formula": "LNST hợp nhất riêng quý × 4 / bình quân số dư cuối Q1 và Q2 × 100",
-      "roa_formula": "LNST hợp nhất riêng quý × 4 / bình quân số dư cuối Q1 và Q2 × 100"
+      "roa_formula": "LNST hợp nhất riêng quý × 4 / bình quân số dư cuối Q1 và Q2 × 100",
+      "price": 43400,
+      "shares_outstanding": 100799032,
+      "market_cap": 4374677.9888,
+      "bvps": 20189.776909484608,
+      "pb": 2.15
     },
     {
       "symbol": "DPG",
@@ -934,7 +957,25 @@
         "quarter_opening_basis": "H1 soát xét, bản tự lập lưu riêng",
         "opening_cash_delta_vs_original_q2_vnd": -2000000000,
         "rounding_note": "Ba phép nối LNTT, LNST và LNST mẹ lũy kế chênh -4 VND; giữ số in gốc. Không coi chênh lệch tiền đầu quý giữa hai phiên bản là dòng tiền.",
-        "expense_convention": "B02 expenses printed positive; B03 parentheses negative."
+        "expense_convention": "B02 expenses printed positive; B03 parentheses negative.",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 2804972366717,
+          "nci_vnd": 696092384550,
+          "parent_equity_vnd": 2108879982167,
+          "parent_equity_million_vnd": 2108879.982167,
+          "ordinary_shares_outstanding": 100799032,
+          "price_date": "2025-09-30",
+          "price_unadjusted_vnd": 45500,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ADPG~date%3A2025-09-30&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/DPG_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=9",
+          "audit": "reports/source-audits/DPG-2025Q2-2026Q3-pb-checkpoint.json",
+          "method": "Signed original B01 code 400 less code 429; code 411a / nominal 10000 VND; no reported preferred or treasury shares; two-provider raw close match.",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true
+        }
       },
       "published_at": "2025-10-29",
       "source_archive_file": "reports/raw/DPG/auto-dpg-20261021/1758b055a5648cab.pdf",
@@ -1132,7 +1173,12 @@
       "financing_cash_flow_calculation": "B03 lũy kế 9T trừ H1 soát xét, cùng tiền đầu năm; Q2 tự lập giữ riêng",
       "net_cash_change_calculation": "B03 lũy kế 9T trừ H1 soát xét, cùng tiền đầu năm; Q2 tự lập giữ riêng",
       "capital_expenditure_calculation": "B03 lũy kế 9T trừ H1 soát xét, cùng tiền đầu năm; Q2 tự lập giữ riêng",
-      "dividends_paid_calculation": "B03 lũy kế 9T trừ H1 soát xét, cùng tiền đầu năm; Q2 tự lập giữ riêng"
+      "dividends_paid_calculation": "B03 lũy kế 9T trừ H1 soát xét, cùng tiền đầu năm; Q2 tự lập giữ riêng",
+      "price": 45500,
+      "shares_outstanding": 100799032,
+      "market_cap": 4586355.956,
+      "bvps": 20921.629308573123,
+      "pb": 2.17
     },
     {
       "symbol": "DPG",
@@ -1395,6 +1441,24 @@
             "cashB01": 0
           },
           "note": "Audited annual values preserved separately; original Q4 unchanged."
+        },
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 2924056153923,
+          "nci_vnd": 697923637640,
+          "parent_equity_vnd": 2226132516283,
+          "parent_equity_million_vnd": 2226132.516283,
+          "ordinary_shares_outstanding": 100799032,
+          "price_date": "2025-12-31",
+          "price_unadjusted_vnd": 37500,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ADPG~date%3A2025-12-31&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/DPG_Baocaotaichinh_Q4_2025_Hopnhat.pdf#page=9",
+          "audit": "reports/source-audits/DPG-2025Q2-2026Q3-pb-checkpoint.json",
+          "method": "Signed original B01 code 400 less code 429; code 411a / nominal 10000 VND; no reported preferred or treasury shares; two-provider raw close match.",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true
         }
       },
       "published_at": "2026-01-30",
@@ -1594,7 +1658,12 @@
       "average_equity": 2864514.2603200004,
       "roe_formula": "LNST hợp nhất riêng quý × 4 / bình quân cuối Q3 và Q4 × 100",
       "roa_formula": "LNST hợp nhất riêng quý × 4 / bình quân cuối Q3 và Q4 × 100",
-      "dividends_paid_calculation": "B03 lũy kế năm 2025 tự lập trừ 9T tự lập cùng số dư đầu năm"
+      "dividends_paid_calculation": "B03 lũy kế năm 2025 tự lập trừ 9T tự lập cùng số dư đầu năm",
+      "price": 37500,
+      "shares_outstanding": 100799032,
+      "market_cap": 3779963.7,
+      "bvps": 22084.860063765296,
+      "pb": 1.7
     },
     {
       "symbol": "DPG",
@@ -1746,7 +1815,25 @@
         "comparative_q1_2025_eps": 648,
         "comparative_q1_2025_eps_note": "Prior-year EPS 648 in Q1/2026 comparative, original Q1/2025 EPS 1036 preserved; not overwritten without explicit vintage policy.",
         "cashflow_line24_note": "B03 code 24 printed negative -352360400000; preserved printed sign, CFI totals exactly match. No invented reclassification.",
-        "statement_mapping_note": "2026 total assets code280; construction in progress code252; borrowings codes321/339; retained earnings code420; map by labels."
+        "statement_mapping_note": "2026 total assets code280; construction in progress code252; borrowings codes321/339; retained earnings code420; map by labels.",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 3617662062686,
+          "nci_vnd": 693947431134,
+          "parent_equity_vnd": 2923714631552,
+          "parent_equity_million_vnd": 2923714.631552,
+          "ordinary_shares_outstanding": 118587096,
+          "price_date": "2026-03-31",
+          "price_unadjusted_vnd": 42200,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ADPG~date%3A2026-03-31&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/DPG_Baocaotaichinh_Q1_2026_Hopnhat.pdf#page=9",
+          "audit": "reports/source-audits/DPG-2025Q2-2026Q3-pb-checkpoint.json",
+          "method": "Signed original B01 code 400 less code 429; code 411a / nominal 10000 VND; no reported preferred or treasury shares; two-provider raw close match.",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true
+        }
       },
       "published_at": "2026-04-29",
       "source_archive_file": "reports/raw/DPG/auto-dpg-20261021/7f4aca59275675d3.pdf",
@@ -1943,7 +2030,12 @@
       "average_equity": 3271097.434613,
       "roe_formula": "LNST hợp nhất riêng quý × 4 / bình quân đầu kỳ kiểm toán và cuối quý × 100",
       "roa_formula": "LNST hợp nhất riêng quý × 4 / bình quân đầu kỳ kiểm toán và cuối quý × 100",
-      "dividends_paid_calculation": "B03 Q1/2026 trực tiếp"
+      "dividends_paid_calculation": "B03 Q1/2026 trực tiếp",
+      "price": 42200,
+      "shares_outstanding": 118587096,
+      "market_cap": 5004375.4512,
+      "bvps": 24654.57651102275,
+      "pb": 1.71
     },
     {
       "symbol": "DPG",
@@ -2244,6 +2336,24 @@
           "cash_q3_billion": 603.7,
           "restricted_other_current_assets_h1_billion": 52.4,
           "limitation": "No independent quarterly B03 or WiData confirmation."
+        },
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 3675029467509,
+          "nci_vnd": 714065351985,
+          "parent_equity_vnd": 2960964115524,
+          "parent_equity_million_vnd": 2960964.115524,
+          "ordinary_shares_outstanding": 118587096,
+          "price_date": "2026-06-30",
+          "price_unadjusted_vnd": 38100,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ADPG~date%3A2026-06-30&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/DPG_Baocaotaichinh_Q2_2026_Hopnhat.pdf#page=9",
+          "audit": "reports/source-audits/DPG-2025Q2-2026Q3-pb-checkpoint.json",
+          "method": "Signed original B01 code 400 less code 429; code 411a / nominal 10000 VND; no reported preferred or treasury shares; two-provider raw close match.",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true
         }
       },
       "published_at": "2026-07-31",
@@ -2454,7 +2564,12 @@
       "average_equity": 3646345.7650975,
       "roe_formula": "LNST hợp nhất riêng quý × 4 / bình quân cuối Q1 và Q2 × 100",
       "roa_formula": "LNST hợp nhất riêng quý × 4 / bình quân cuối Q1 và Q2 × 100",
-      "dividends_paid_calculation": "Chưa xác minh dòng tiền riêng quý do số dư đầu năm khác nhau"
+      "dividends_paid_calculation": "Chưa xác minh dòng tiền riêng quý do số dư đầu năm khác nhau",
+      "price": 38100,
+      "shares_outstanding": 118587096,
+      "market_cap": 4518168.3576,
+      "bvps": 24968.687280477803,
+      "pb": 1.53
     },
     {
       "symbol": "DPG",
@@ -2578,7 +2693,25 @@
         "opening_cash_delta_vs_original_q2_vnd": 77269452055,
         "comparative_q3_2025_eps": 690,
         "expense_convention": "B02 expenses positive, B03 signed.",
-        "statement_mapping_note": "TT43/2026/TT-BTC, map by label and new codes."
+        "statement_mapping_note": "TT43/2026/TT-BTC, map by label and new codes.",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 3775392245571,
+          "nci_vnd": 708423063798,
+          "parent_equity_vnd": 3066969181773,
+          "parent_equity_million_vnd": 3066969.181773,
+          "ordinary_shares_outstanding": 118587096,
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 27400,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ADPG~date%3A2026-09-30&size=10",
+          "shares_source": "https://datphuong.com.vn/storage/bctc/2026/bctc-hop-nhat-q3-2026.pdf#page=7",
+          "audit": "reports/source-audits/DPG-2025Q2-2026Q3-pb-checkpoint.json",
+          "method": "Signed original B01 code 400 less code 429; code 411a / nominal 10000 VND; no reported preferred or treasury shares; two-provider raw close match.",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true
+        }
       },
       "average_total_assets": 10410708.861749,
       "average_equity": 3722709.5285755,
@@ -2673,7 +2806,12 @@
         "long_term_work_in_progress",
         "exchange_rate_effect_on_cash",
         "exchange_rate_effect_on_cash_ytd"
-      ]
+      ],
+      "price": 27400,
+      "shares_outstanding": 118587096,
+      "market_cap": 3249286.4304,
+      "bvps": 25862.587796002696,
+      "pb": 1.06
     }
   ],
   "sync_status": "records_found",
