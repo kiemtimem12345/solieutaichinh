@@ -1,0 +1,33 @@
+{
+  "ticker": "HHV",
+  "status": "classification_crosschecked_pending_exact_quarter_inputs",
+  "previous_checkpoint": "79052a7c84a754ae02b1db375dccf232cceab0c4",
+  "evidence": [
+    {
+      "url": "https://hhv.com.vn/wp-content/uploads/2025/04/290425_BCTN_DEOCA2024_Full_VN_HQ_View.pdf#page=77",
+      "finding": "Company annual report 2024 note V identifies additions to funding as state budget support under project contract 26/HĐXD-DEOCA dated 2012-11-08; does not establish unrestricted shareholder entitlement."
+    },
+    {
+      "url": "https://dulieu.nguoiquansat.vn/bao-cao-tai-chinh/HHV/cdkt",
+      "finding": "Secondary balance sheet shows 4173092.87 million VND reclassified from funding forming fixed assets to other owners equity in 2026; verify exact amounts against original quarterly PDFs."
+    },
+    {
+      "url": "https://live.algolab.vn/report/ticker/HHV/HHV-20261112-AlgolabX-phan-tich",
+      "finding": "Reports P/B 0.43 and BVPS excluding NCI."
+    },
+    {
+      "url": "https://dstock.vndirect.com.vn/tong-quan/HHV",
+      "finding": "Displayed P/B 0.4; crosscheck only, not historical input."
+    },
+    {
+      "url": "https://24hmoney.vn/stock/hhv",
+      "finding": "Displayed P/B 0.45; crosscheck only."
+    },
+    {
+      "url": "https://www.hodl.vn/symbol/hhv",
+      "finding": "Displayed latest P/B 0.4; methodology not independently verified."
+    }
+  ],
+  "decision": "Use reported consolidated total equity less NCI and preferred equity for primary reported-book P/B, consistently across 2025-2026; disclose state funding and avoid claiming distributable shareholder value. Separate adjusted metric only with adequate evidence. Do not change B01. Secondary ratios are indicative, not proof of methodology.",
+  "next": "Read exact original quarterly B01 NCI and ordinary share capital; reconcile 2026 reclassification; compute and validate seven periods."
+}
