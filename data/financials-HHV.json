@@ -87,7 +87,28 @@
         "dividends_note": "B03 không có dòng 36, mã 31 là dấu gạch ngang; tổng mã 33–35 khớp mã 40. Cổ tức đã trả bằng 0 trong báo cáo.",
         "equity_note": "Mã 400 bao gồm mã 410 và 430; giữ nguyên tổng báo cáo.",
         "opening_assets_vnd": 38906360732239,
-        "opening_equity_vnd": 10929626950095
+        "opening_equity_vnd": 10929626950095,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 11271145846283,
+          "nci_vnd": 1493874091892,
+          "parent_equity_vnd": 9777271754391,
+          "parent_equity_million_vnd": 9777271.754391,
+          "ordinary_shares_outstanding": 432255528,
+          "price_date": "2025-03-31",
+          "price_unadjusted_vnd": 12200,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHHV~date%3A2025-03-31&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/HHV_Baocaotaichinh_Q1_2025_Hopnhat.pdf#page=12",
+          "audit": "reports/source-audits/HHV-2025Q1-2026Q3-pb-checkpoint.json",
+          "method": "Original signed B01 code 400 less 429, ordinary voting capital code 411a / nominal VND 10000; no separate treasury/preferred balance shown; two-source raw close match.",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true,
+          "restricted_funding_vnd": 4173092872545,
+          "restricted_funding_b01_code": "432",
+          "restricted_funding_note": "State project funding retained in reported book equity, not necessarily distributable to shareholders. Reclassification in 2026 does not create new capital."
+        }
       },
       "published_at": "2025-04-30",
       "source_archive_file": "reports/raw/HHV/auto-hhv-20261021/ac52e528cfe30786.pdf",
@@ -276,7 +297,12 @@
       "average_total_assets": 39083570.495107,
       "average_equity": 11100386.398189,
       "roe_formula": "LNST hợp nhất riêng quý × 4 / bình quân đầu và cuối quý × 100",
-      "roa_formula": "LNST hợp nhất riêng quý × 4 / bình quân đầu và cuối quý × 100"
+      "roa_formula": "LNST hợp nhất riêng quý × 4 / bình quân đầu và cuối quý × 100",
+      "price": 12200,
+      "shares_outstanding": 432255528,
+      "market_cap": 5273517.4416,
+      "bvps": 22619.194252134585,
+      "pb": 0.54
     },
     {
       "symbol": "HHV",
@@ -384,7 +410,28 @@
             "diluted_eps_ytd": 535
           }
         },
-        "dividends_note": "B03 mã 36 không xuất hiện, mã 31/33/34/35 khớp mã 40; cổ tức 0."
+        "dividends_note": "B03 mã 36 không xuất hiện, mã 31/33/34/35 khớp mã 40; cổ tức 0.",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 11825457374004,
+          "nci_vnd": 1514514043636,
+          "parent_equity_vnd": 10310943330368,
+          "parent_equity_million_vnd": 10310943.330368,
+          "ordinary_shares_outstanding": 473755528,
+          "price_date": "2025-06-30",
+          "price_unadjusted_vnd": 12350,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHHV~date%3A2025-06-30&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/HHV_Baocaotaichinh_Q2_2025_Hopnhat.pdf#page=12",
+          "audit": "reports/source-audits/HHV-2025Q1-2026Q3-pb-checkpoint.json",
+          "method": "Original signed B01 code 400 less 429, ordinary voting capital code 411a / nominal VND 10000; no separate treasury/preferred balance shown; two-source raw close match.",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true,
+          "restricted_funding_vnd": 4173092872545,
+          "restricted_funding_b01_code": "432",
+          "restricted_funding_note": "State project funding retained in reported book equity, not necessarily distributable to shareholders. Reclassification in 2026 does not create new capital."
+        }
       },
       "published_at": "2025-07-31",
       "source_archive_file": "reports/raw/HHV/auto-hhv-20261021/cef9348b5d370efa.pdf",
@@ -574,7 +621,12 @@
       "average_equity": 11548301.610143501,
       "roe_formula": "LNST hợp nhất riêng quý × 4 / bình quân đầu và cuối quý × 100",
       "roa_formula": "LNST hợp nhất riêng quý × 4 / bình quân đầu và cuối quý × 100",
-      "capital_expenditure_calculation": "B03 lũy kế H1/2025 bản tự lập trừ Q1/2025 bản tự lập"
+      "capital_expenditure_calculation": "B03 lũy kế H1/2025 bản tự lập trừ Q1/2025 bản tự lập",
+      "price": 12350,
+      "shares_outstanding": 473755528,
+      "market_cap": 5850880.7708,
+      "bvps": 21764.270221598345,
+      "pb": 0.57
     },
     {
       "symbol": "HHV",
@@ -668,7 +720,28 @@
           "cash_beginning": 570438756758,
           "cash_ending": 474622867199
         },
-        "dividends_note": "Mã 36 không xuất hiện; tổng 31/33/34/35 khớp mã 40; cổ tức 0."
+        "dividends_note": "Mã 36 không xuất hiện; tổng 31/33/34/35 khớp mã 40; cổ tức 0.",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 11977339669410,
+          "nci_vnd": 1538050091619,
+          "parent_equity_vnd": 10439289577791,
+          "parent_equity_million_vnd": 10439289.577791,
+          "ordinary_shares_outstanding": 497433003,
+          "price_date": "2025-09-30",
+          "price_unadjusted_vnd": 16300,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHHV~date%3A2025-09-30&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/HHV_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=13",
+          "audit": "reports/source-audits/HHV-2025Q1-2026Q3-pb-checkpoint.json",
+          "method": "Original signed B01 code 400 less 429, ordinary voting capital code 411a / nominal VND 10000; no separate treasury/preferred balance shown; two-source raw close match.",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true,
+          "restricted_funding_vnd": 4173092872545,
+          "restricted_funding_b01_code": "432",
+          "restricted_funding_note": "State project funding retained in reported book equity, not necessarily distributable to shareholders. Reclassification in 2026 does not create new capital."
+        }
       },
       "published_at": "2025-10-30",
       "source_archive_file": "reports/raw/HHV/auto-hhv-20261021/de02046176473385.pdf",
@@ -860,7 +933,12 @@
       "average_equity": 11901398.521707,
       "roe_formula": "LNST hợp nhất riêng quý × 4 / bình quân đầu và cuối quý × 100",
       "roa_formula": "LNST hợp nhất riêng quý × 4 / bình quân đầu và cuối quý × 100",
-      "capital_expenditure_calculation": "B03 lũy kế 9T/2025 bản tự lập trừ H1/2025 bản tự lập; không trừ bản soát xét"
+      "capital_expenditure_calculation": "B03 lũy kế 9T/2025 bản tự lập trừ H1/2025 bản tự lập; không trừ bản soát xét",
+      "price": 16300,
+      "shares_outstanding": 497433003,
+      "market_cap": 8108157.9489,
+      "bvps": 20986.322810975613,
+      "pb": 0.78
     },
     {
       "symbol": "HHV",
@@ -1068,6 +1146,27 @@
           "review_status": "B01_B02_B03_summary_source_verified",
           "note": "Original quarterly values unchanged; audited cash and CFF verified from page 19; annual EPS not treated as quarterly EPS.",
           "continuation_artifact_id": 15253298542
+        },
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 12177809986878,
+          "nci_vnd": 1557940862855,
+          "parent_equity_vnd": 10619869124023,
+          "parent_equity_million_vnd": 10619869.124023,
+          "ordinary_shares_outstanding": 497433003,
+          "price_date": "2025-12-31",
+          "price_unadjusted_vnd": 13150,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHHV~date%3A2025-12-31&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/HHV_Baocaotaichinh_Q4_2025_Hopnhat.pdf#page=13",
+          "audit": "reports/source-audits/HHV-2025Q1-2026Q3-pb-checkpoint.json",
+          "method": "Original signed B01 code 400 less 429, ordinary voting capital code 411a / nominal VND 10000; no separate treasury/preferred balance shown; two-source raw close match.",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true,
+          "restricted_funding_vnd": 4173092872545,
+          "restricted_funding_b01_code": "432",
+          "restricted_funding_note": "State project funding retained in reported book equity, not necessarily distributable to shareholders. Reclassification in 2026 does not create new capital."
         }
       },
       "published_at": "2026-02-02",
@@ -1260,7 +1359,12 @@
       "roe_formula": "LNST hợp nhất riêng quý × 4 / bình quân đầu và cuối quý × 100",
       "roa_formula": "LNST hợp nhất riêng quý × 4 / bình quân đầu và cuối quý × 100",
       "investing_cash_flow_calculation": "B03 lũy kế năm 2025 bản tự lập trừ 9T/2025 bản tự lập",
-      "net_cash_change_calculation": "B03 lũy kế năm 2025 bản tự lập trừ 9T/2025 bản tự lập"
+      "net_cash_change_calculation": "B03 lũy kế năm 2025 bản tự lập trừ 9T/2025 bản tự lập",
+      "price": 13150,
+      "shares_outstanding": 497433003,
+      "market_cap": 6541243.98945,
+      "bvps": 21349.3456605713,
+      "pb": 0.62
     },
     {
       "symbol": "HHV",
@@ -1337,7 +1441,28 @@
         "opening_cash_vnd": 586763423469,
         "opening_cash_delta_vs_original_q4_vnd": -38091,
         "opening_basis_note": "Opening uses audited FY2025 cash/assets/equity as printed in Q1. No adjustment counted as cash flow. Original Q4 retained. Opening short/long receivables and investments reclassified (not used in ratios).",
-        "dividends_note": "Mã 36 không xuất hiện; mã 31/33/34/35 khớp mã 40."
+        "dividends_note": "Mã 36 không xuất hiện; mã 31/33/34/35 khớp mã 40.",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 12887073187960,
+          "nci_vnd": 1594915559272,
+          "parent_equity_vnd": 11292157628688,
+          "parent_equity_million_vnd": 11292157.628688,
+          "ordinary_shares_outstanding": 547166296,
+          "price_date": "2026-03-31",
+          "price_unadjusted_vnd": 12300,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHHV~date%3A2026-03-31&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/HHV_Baocaotaichinh_Q1_2026_Hopnhat.pdf#page=13",
+          "audit": "reports/source-audits/HHV-2025Q1-2026Q3-pb-checkpoint.json",
+          "method": "Original signed B01 code 400 less 429, ordinary voting capital code 411a / nominal VND 10000; no separate treasury/preferred balance shown; two-source raw close match.",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true,
+          "restricted_funding_vnd": 4173092872545,
+          "restricted_funding_b01_code": "414",
+          "restricted_funding_note": "State project funding retained in reported book equity, not necessarily distributable to shareholders. Reclassification in 2026 does not create new capital."
+        }
       },
       "published_at": "2026-05-04",
       "source_archive_file": "reports/raw/HHV/auto-hhv-20261021/5a4b233095874883.pdf",
@@ -1527,7 +1652,12 @@
       "capital_expenditure_calculation": "B03 Q1/2026 trực tiếp",
       "dividends_paid_calculation": "B03 Q1/2026 trực tiếp",
       "net_cash_change_calculation": "B03 Q1/2026 trực tiếp",
-      "foreign_exchange_effect_calculation": "B03 Q1/2026 trực tiếp"
+      "foreign_exchange_effect_calculation": "B03 Q1/2026 trực tiếp",
+      "price": 12300,
+      "shares_outstanding": 547166296,
+      "market_cap": 6730145.4408,
+      "bvps": 20637.524115132997,
+      "pb": 0.6
     },
     {
       "symbol": "HHV",
@@ -1705,6 +1835,27 @@
           "reason": "Same-basis Q1/2026 cash flow unavailable; independent WiData/WiChart quarterly corroboration not obtained.",
           "next_action": "Seek revised Q1 B03 or independent corroborated quarterly figures; retain verified H1 YTD and leave quarter-only flow fields null.",
           "allow_other_periods_release": true
+        },
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 13038055628397,
+          "nci_vnd": 1620358863142,
+          "parent_equity_vnd": 11417696765255,
+          "parent_equity_million_vnd": 11417696.765255,
+          "ordinary_shares_outstanding": 547166296,
+          "price_date": "2026-06-30",
+          "price_unadjusted_vnd": 11400,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHHV~date%3A2026-06-30&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/HHV_Baocaotaichinh_Q2_2026_Hopnhat.pdf#page=13",
+          "audit": "reports/source-audits/HHV-2025Q1-2026Q3-pb-checkpoint.json",
+          "method": "Original signed B01 code 400 less 429, ordinary voting capital code 411a / nominal VND 10000; no separate treasury/preferred balance shown; two-source raw close match.",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true,
+          "restricted_funding_vnd": 4173092872545,
+          "restricted_funding_b01_code": "414",
+          "restricted_funding_note": "State project funding retained in reported book equity, not necessarily distributable to shareholders. Reclassification in 2026 does not create new capital."
         }
       },
       "published_at": "2026-07-31",
@@ -1885,7 +2036,12 @@
       "average_total_assets": 41214527.1049425,
       "average_equity": 12962564.4081785,
       "roe_formula": "LNST hợp nhất riêng quý × 4 / bình quân số dư cuối Q1 và Q2 × 100",
-      "roa_formula": "LNST hợp nhất riêng quý × 4 / bình quân số dư cuối Q1 và Q2 × 100"
+      "roa_formula": "LNST hợp nhất riêng quý × 4 / bình quân số dư cuối Q1 và Q2 × 100",
+      "price": 11400,
+      "shares_outstanding": 547166296,
+      "market_cap": 6237695.7744,
+      "bvps": 20866.959183566014,
+      "pb": 0.55
     },
     {
       "symbol": "HHV",
@@ -2000,7 +2156,28 @@
         "reviewed_h1_sha256": "306ffee5fefbe622999437bae77202ac597e349b21a6baa9bbeabf980ac78301",
         "quarter_opening_basis": "H1 soát xét",
         "opening_cash_delta_vs_original_q2_vnd": 11025162,
-        "note": "B03 continuation PDF p17 heading says June 30 but 9-month columns, signed October 30 and identities confirm Q3; no alteration of printed values."
+        "note": "B03 continuation PDF p17 heading says June 30 but 9-month columns, signed October 30 and identities confirm Q3; no alteration of printed values.",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 13250884976118,
+          "nci_vnd": 1646860996657,
+          "parent_equity_vnd": 11604023979461,
+          "parent_equity_million_vnd": 11604023.979461,
+          "ordinary_shares_outstanding": 574511888,
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 9060,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHHV~date%3A2026-09-30&size=10",
+          "shares_source": "https://hhv.cdn.vccloud.vn/wp-content/uploads/2026/10/20261030-HHV-Bao-cao-tai-chinh-hop-nhat-giua-nien-do-Quy-3-nam-2026.pdf#page=13",
+          "audit": "reports/source-audits/HHV-2025Q1-2026Q3-pb-checkpoint.json",
+          "method": "Original signed B01 code 400 less 429, ordinary voting capital code 411a / nominal VND 10000; no separate treasury/preferred balance shown; two-source raw close match.",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true,
+          "restricted_funding_vnd": 4173092872545,
+          "restricted_funding_b01_code": "414",
+          "restricted_funding_note": "State project funding retained in reported book equity, not necessarily distributable to shareholders. Reclassification in 2026 does not create new capital."
+        }
       },
       "average_total_assets": 41232161.6838385,
       "average_equity": 13144470.429181,
@@ -2092,7 +2269,12 @@
         "long_term_work_in_progress",
         "exchange_rate_effect_on_cash",
         "exchange_rate_effect_on_cash_ytd"
-      ]
+      ],
+      "price": 9060,
+      "shares_outstanding": 574511888,
+      "market_cap": 5205077.70528,
+      "bvps": 20198.057206191355,
+      "pb": 0.45
     }
   ],
   "sync_status": "records_found",
