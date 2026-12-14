@@ -1,0 +1,25 @@
+{
+  "ticker": "HHV",
+  "status": "classification_policy_recorded_pending_source_notes",
+  "base_commit": "83e3dd0c8608d189b31becde6e30dd96878a8a89",
+  "period": "2025-Q1",
+  "source_artifact": 16720777816,
+  "price_vnd": 12200,
+  "shares": 432255528,
+  "reported_total_equity_million_vnd": 11271145.846283,
+  "source_funding_approx_million_vnd": 4173093,
+  "nci_approx_million_vnd": 1493874,
+  "policy": {
+    "primary": "reported consolidated book equity less NCI and any preferred equity; retain restricted funding classification in source note; no automatic exclusion based solely on account 466/432",
+    "alternative": "separate adjusted P/B only if legal/economic entitlement and exact amount are documented",
+    "transition": "TT99 effective 2026-01-01 transfers 466 to 4118; do not interpret reclassification as disappearance or new equity",
+    "preserve_B01": true
+  },
+  "references": [
+    "https://vanban.org/van-ban/thong-tu-200-2014-tt-btc-che-do-ke-toan-doanh-nghiep/dieu-77",
+    "https://www.crowe.com/vn/vi-vn/insights/accounting-publications/circular-no-99-2025-tt-btc",
+    "https://thuvienphapluat.vn/hoi-dap-phap-luat/nguyen-tac-ke-toan-von-chu-so-huu-theo-thong-tu-99-la-gi-138089145.html"
+  ],
+  "price_run": 49222045432,
+  "next": "Inspect original B01 exact VND NCI and shares for seven quarters, review funding notes and TT99 transition, then update P/B with explicit basis and CI; do not reopen DPG"
+}
