@@ -1,0 +1,23 @@
+{
+  "ticker": "DPG",
+  "valuation_status": "complete",
+  "periods": 7,
+  "pb": [
+    1.6,
+    2.15,
+    2.17,
+    1.7,
+    1.71,
+    1.53,
+    1.06
+  ],
+  "deployment_commit": "992d66a7ba6bbfa067e83dc9128b7e0ec5ccc7bf",
+  "runs": {
+    "validation": 49217282261,
+    "deployment": 49217280775,
+    "production_verification": 49217282466
+  },
+  "all_runs": "success",
+  "existing_cashflow_exceptions": "preserved",
+  "next": "HHV seven quarterly historical P/B periods; do not reopen DPG absent new evidence"
+}
