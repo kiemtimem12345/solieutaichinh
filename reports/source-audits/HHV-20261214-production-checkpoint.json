@@ -1,0 +1,23 @@
+{
+  "ticker": "HHV",
+  "valuation_status": "complete",
+  "periods": 7,
+  "pb": [
+    0.54,
+    0.57,
+    0.78,
+    0.62,
+    0.6,
+    0.55,
+    0.45
+  ],
+  "deployment_commit": "fb18b370cfa8a267ef7fec1de70ee48edcce9989",
+  "runs": {
+    "validation": 49307450062,
+    "production_verification": 49307444231,
+    "deployment": 49307442905
+  },
+  "all_runs": "success",
+  "funding_classification": "preserved in reported book equity",
+  "next": "NVL"
+}
