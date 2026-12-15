@@ -1,7 +1,5 @@
 name: PLX parent Q2 opening balance targeted recovery
 on:
-  pull_request:
-    paths: ['.github/workflows/plx-parent-q2-opening.yml']
   workflow_dispatch:
 permissions:
   contents: read
