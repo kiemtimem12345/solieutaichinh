@@ -50,7 +50,32 @@ for k,v in {**q,**c}.items():
     assert k in row["financial_line_items_manually_verified_fields"],k
 for k,den in (("roa","total_assets"),("roe","equity")):
     assert row[k]==round(Decimal(q["net_profit"])*800/(h[den]+q[den]),2)
-assert row["pb"] is None
+# Replace legacy null-only gate with exact source-linked P/B validation for all seven periods.
+from decimal import ROUND_HALF_UP
+valuation=load("reports/source-audits/KBC-2025Q1-2026Q3-pb-checkpoint.json")
+assert valuation["ticker"]=="KBC" and len(valuation["periods"])==len(rows)==7
+for r, a in zip(rows, valuation["periods"]):
+    m=r["source_validation"]["pb_basis"]
+    assert r["period"]==a["period"] and m==a["basis"]
+    assert m["scope"]=="consolidated" and m["share_visual_verified"] is True
+    total,nci,shares,price=(m[k] for k in ("total_equity_vnd","nci_vnd","ordinary_shares_outstanding","price_unadjusted_vnd"))
+    assert sum(a["components_vnd"].values())==total
+    assert a["components_vnd"]["nci"]==nci
+    assert a["components_vnd"]["ordinary_capital"]==shares*10000
+    assert total-nci==m["parent_equity_vnd"]>0
+    assert m["parent_equity_million_vnd"]*1000000==total-nci
+    delta=r["equity"]*1000000-total
+    assert delta==m["equity_snapshot_rounding_delta_vnd"] and abs(delta)<=500000
+    assert r["shares_outstanding"]==shares and r["price"]==price
+    assert shares==(767604759 if r["period"]=="2025-Q1" else 941754759)
+    assert r["market_cap"]==Decimal(price*shares)/1000000
+    assert abs(r["bvps"]-Decimal(total-nci)/shares)<Decimal("0.000001")
+    assert r["pb"]==(Decimal(price*shares)/(total-nci)).quantize(Decimal(".01"),rounding=ROUND_HALF_UP)==a["pb"]
+    assert len(m["balance_sheet_sha256"])==64
+    assert {x["provider"] for x in a["price_evidence"]}=={"vndirect","cafef"}
+    for x in a["price_evidence"]:
+        assert x["raw_close_vnd"]==price and x["date"]==m["price_date"] and len(x["sha256"])==64
+print("PASS KBC seven-quarter source-linked P/B, exact equity components, legacy rounding and dual price evidence")
 assert len(l["checks"])==70 and all(v==0 for v in l["checks"].values())
 assert q["net_profit_attributable"]==911255360018
 assert row["inventory"]==Decimal("35415364.824228")
