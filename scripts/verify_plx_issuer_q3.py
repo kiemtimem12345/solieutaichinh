@@ -130,3 +130,23 @@ previous=next(r for r in obj["items"] if r["period"]=="2025-Q3" and "hợp nhấ
 prev_issuer=Decimal("705970.238434")
 assert abs(Decimal(str(previous["net_profit"]))-prev_issuer)/prev_issuer*100<=Decimal("0.01")
 print("PASS: PLX Q3 consolidated B01/B02/B03 and reviewed-H1 standalone cash source-verified; PLX parent Q3 source-printed CFF 87,654,015,000 VND discrepancy independently quarantined")
+
+# Independent parent opening-balance ratio test; cashflow quarantine unchanged.
+from pathlib import Path
+from decimal import ROUND_HALF_UP
+z=json.loads((Path(__file__).resolve().parents[1]/"reports/source-audits/PLX-2026Q3-parent-ratios-original-reviewed-H1.json").read_text(),parse_float=Decimal)
+rr=json.loads((Path(__file__).resolve().parents[1]/"data/financials-PLX.json").read_text(),parse_float=Decimal)["items"]
+p=next(x for x in rr if x["period"]=="2026-Q3" and x["source_validation"].get("scope")=="parent_company")
+o,h,c=(z[k] for k in ("original_opening_vnd","reviewed_opening_vnd","closing_vnd"))
+assert z["scope"]=="parent_company" and z["image_sha256_verified"]==30
+assert z["original_hose"]["matching_rendered_pages"]==list(range(2,11))
+for x in (o,h,c): assert x["assets"]==x["liabilities"]+x["equity"]
+assert p["total_assets"]*1000000==c["assets"] and p["equity"]*1000000==c["equity"]
+assert p["net_profit"]*1000000==z["net_profit_vnd"]
+for k,f,expected in (("roa","assets",Decimal("8.27")),("roe","equity",Decimal("22.85"))):
+    avg=(Decimal(o[f])+Decimal(c[f]))/2
+    assert p[k]==(Decimal(z["net_profit_vnd"])*400/avg).quantize(Decimal(".01"),rounding=ROUND_HALF_UP)==expected
+    assert z["reviewed_ratio"][k]==(Decimal(z["net_profit_vnd"])*800/(h[f]+c[f])).quantize(Decimal(".01"),rounding=ROUND_HALF_UP)
+assert p.get("pb") is None and all(p.get(k) is None for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))
+assert p["source_validation"]["derived_ratio_basis"]["scope"]=="parent_company"
+print("PASS PLX parent Q3 ratios original Q2 same scope, reviewed alternative, unchanged CFF source quarantine")
