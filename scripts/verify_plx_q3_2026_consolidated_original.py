@@ -143,5 +143,11 @@ assert Decimal(m["net_profit_vnd"])==Decimal(str(q["net_profit"]))*1000000
 for key,field,expected in (("roa","total_assets","5.54"),("roe","equity","18.02")):
     average=(Decimal(str(opening[field]))+Decimal(str(q[field])))/2
     assert Decimal(str(q[key]))==(Decimal(str(q["net_profit"]))*400/average).quantize(Decimal(".01"),rounding=ROUND_HALF_UP)==Decimal(expected)
-assert parent.get("roa") is None and parent.get("roe") is None
+# Independent parent ratios now verified against original Q2 same-scope B01.
+parent_basis=parent["source_validation"]["derived_ratio_basis"]
+parent_audit=json.loads((Path(__file__).resolve().parents[1]/parent_basis["opening_audit"]).read_text(),parse_float=Decimal)
+assert parent_basis["scope"]==parent_audit["scope"]=="parent_company"
+assert parent["roa"]==Decimal("8.27") and parent["roe"]==Decimal("22.85")
+assert parent_audit["original_ratio"]=={"roa":parent["roa"],"roe":parent["roe"]}
+assert parent.get("pb") is None
 print("PASS PLX Q3 2026 consolidated ROA 5.54 and ROE 18.02; parent scope isolated")
