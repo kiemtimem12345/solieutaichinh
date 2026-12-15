@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-15",
+  "status": "historical_exceptions_reopened_by_user",
+  "acb": {
+    "status": "resolved_production_verified",
+    "commit": "39d7daabbb0834d6e7e1942e96a90a0bc45f2487",
+    "pr": 317,
+    "ci": [
+      49588754847,
+      49588754882,
+      49591262371
+    ],
+    "deployment": 49591259774,
+    "live_run": 49591262404,
+    "live_job": 152708992306,
+    "live_sha256": "45/45",
+    "revenue_numeric": 224,
+    "quarter_cash_complete": 217
+  },
+  "geg_parent": {
+    "status": "source_verified_data_ci_pass_browser_pending",
+    "pr": 318,
+    "head": "fcf54d25fb4c2903c1540fb0a3ee4868b887674a",
+    "roa": 2.4,
+    "roe": 3.11,
+    "ci": 49591888621,
+    "browser": 49591888601,
+    "audit": "reports/source-audits/GEG-2026Q3-parent-ratios-HSX-Q2.json",
+    "next": "Confirm both browser jobs and merge, verify production; close queue entries."
+  },
+  "dpg": {
+    "period": "2026-Q2",
+    "status": "new_secondary_CFO_corroboration_not_sufficient_for_release",
+    "source_catalog": "https://www.datphuong.com.vn/documents/tap-doan-dat-phuong/bao-cao-tai-chinh",
+    "secondary": "https://stagwarh.com/co-phieu/DPG/bctc/q2-2026",
+    "secondary_cfo_billion": -7.1,
+    "reviewed_h1_less_original_q1_cfo_vnd": -7141838684,
+    "original_h1_less_q1_cfo_vnd": 217110003347,
+    "reviewed_opening_delta_vnd": -84509478863,
+    "original_h1_opening_delta_vnd": -85000000000,
+    "reason": "Rounded secondary matches mixed-vintage reviewed CFO subtraction but cannot prove exact same-basis Q1 or allocate opening classification and accrued interest. Keep primary quarter fields null; official H1 data retained."
+  },
+  "hhv": {
+    "period": "2026-Q2",
+    "status": "new_secondary_conflict_no_release",
+    "secondary": [
+      "https://stagwarh.com/co-phieu/HHV/bctc/q2-2026",
+      "https://algolab.vn/report/ticker/HHV/HHV-20261112-AlgolabX-phan-tich"
+    ],
+    "secondary_cfo_billion": [
+      191,
+      190.7
+    ],
+    "original_h1_less_q1_cfo_vnd": 205288586759,
+    "reviewed_h1_less_q1_cfo_vnd": 205754813134,
+    "reviewed_opening_delta_vnd": -15027854887,
+    "reason": "Secondary values may reflect opening-basis adjustment but do not establish audited cash flow allocation. Do not force difference into CFO. Require comparable signed Q1 or disclosure."
+  },
+  "plx_parent": {
+    "period": "2026-Q3",
+    "status": "source_links_found_pdf_inaccessible",
+    "original_q2": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2485128/20260730%20-%20PLX%20-%20Bao%20cao%20tai%20chinh%20Cong%20ty%20me%20Quy%202%20nam%202026.pdf",
+    "reviewed_h1": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2493840/20260828%20-%20PLX%20-%20Bao%20cao%20tai%20chinh%20Cong%20ty%20me%206%20thang%20nam%202026%20sau%20soat%20xet.pdf",
+    "issuer_catalog": "https://sm.petrolimex.com.vn/quan-he-nha-dau-tu.html",
+    "reason": "HSX and issuer direct links returned inaccessible in web session. No new values."
+  },
+  "next": "Finish GEG PR318 then remaining NLG PLX HCM GEG IDC cash exceptions. No repeat ACB or P/B. Automatic weekly ingestion not yet verified."
+}
