@@ -431,7 +431,7 @@
       "ticker": "PLX",
       "period": "2026-Q3",
       "scope": "parent",
-      "status": "handover_unresolved_source_gap",
+      "status": "parent_ratio_source_verified_pending_ci_B03_still_blocked",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
@@ -439,21 +439,24 @@
       "fields": [
         "operating_cash_flow",
         "investing_cash_flow",
-        "financing_cash_flow",
+        "financing_cash_flow"
+      ],
+      "reason": "Original Q3 CFF discrepancy 87,654,015,000 VND verified on signed original and mirror; H1 B03 comparator already verified. Q2 B01 recovered; ratios pending CI.",
+      "evidence_ledger": "data/financials-PLX.json",
+      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval.",
+      "pending_ratio_fields": [
         "roa",
         "roe"
       ],
-      "reason": "Parent-only extra report; official B03 CFF discrepancy, same-scope H1 needed; missing parent ratios need verified opening balance.",
-      "evidence_ledger": "data/financials-PLX.json",
-      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+      "ratio_evidence": "reports/source-audits/PLX-2026Q3-parent-ratios-original-reviewed-H1.json"
     },
     {
       "id": "GEG-2026Q3-parent-handover-gap",
       "ticker": "GEG",
       "period": "2026-Q3",
       "scope": "parent",
-      "status": "source_verified_pending_ci_and_production",
-      "production_eligible": false,
+      "status": "resolved_source_CI_production_verified",
+      "production_eligible": true,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
       "private_only": true,
@@ -463,7 +466,9 @@
       ],
       "reason": "Parent-only extra report; opening-balance evidence needed for ratios.",
       "evidence_ledger": "reports/source-audits/GEG-2026Q3-parent-ratios-HSX-Q2.json",
-      "next_evidence_step": "Confirm CI and live before closing."
+      "next_evidence_step": "No repeat absent new source contradiction.",
+      "resolved_commit": "66433f582435269a60dd14cb81308464b0e60aaf",
+      "production_run": 49592208936
     }
   ]
 }
