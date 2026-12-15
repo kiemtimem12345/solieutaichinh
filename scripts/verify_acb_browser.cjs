@@ -27,7 +27,8 @@ const labels=[/^Lưu chuyển tiền thuần từ hoạt động kinh doanh$/,/^
 await page.locator('#stockCashflowBasis').selectOption('ytd');
 for(const [i,n] of [-42374834,-587848,-3595660,-46558342,-122407].entries())assert.equal(number(await cell(labels[i],'Q2/2026')),n);
 await page.locator('#stockCashflowBasis').selectOption('quarter');
-for(const label of labels)assert.equal(await cell(label,'Q2/2026'),'—');
+for(const [i,n] of [-21438814,-336492,0,-21775306,-89055].entries())assert.equal(number(await cell(labels[i],'Q1/2026')),n);
+for(const [i,n] of [-20936020,-251356,-3595660,-24783036,-33352].entries())assert.equal(number(await cell(labels[i],'Q2/2026')),n);
 for(const [i,n] of [-3317232,-393464,330000,-3380696].entries())assert.equal(number(await cell(labels[i],'Q3/2026')),n);
 await page.screenshot({path:'acb-quarter-browser.png',fullPage:true});
 assert.deepEqual(errors,[]);

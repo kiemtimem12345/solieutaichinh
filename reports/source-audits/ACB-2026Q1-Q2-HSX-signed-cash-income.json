@@ -1,0 +1,232 @@
+{
+  "ticker": "ACB",
+  "scope": "consolidated",
+  "unit": "million VND as printed",
+  "source_method": "direct HSX PDF visual pages; signed originals, no independent file SHA256 claimed",
+  "sources": {
+    "q1": {
+      "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2456107/20260422%20-%20ACB%20-%20BCTC%20Hop%20nhat%20Quy%201%20nam%202026.pdf",
+      "signed": "2026-04-20",
+      "pages": [
+        4,
+        6,
+        7,
+        8
+      ]
+    },
+    "q2": {
+      "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2481678/20260722%20-%20ACB%20-%20BCTC%20hop%20nhat%20Quy%202%20nam%202026.pdf",
+      "signed": "2026-07-21",
+      "pages": [
+        6,
+        7,
+        8
+      ]
+    },
+    "reviewed_h1": "https://cdn.24hmoney.vn/upload/file/2026-3/2026-08-20/no-name-1787166133.pdf"
+  },
+  "q1": {
+    "income": {
+      "bank_interest_income": 17220377,
+      "bank_interest_expense": -10231215,
+      "bank_net_interest_income": 6989162,
+      "bank_service_income": 1451747,
+      "bank_service_expense": -458837,
+      "bank_net_service_income": 992910,
+      "bank_fx_net_income": 482922,
+      "bank_trading_securities_net": 185563,
+      "bank_investment_securities_net": -593,
+      "bank_other_operating_net": 229684,
+      "bank_dividend_and_capital_income": 25017,
+      "revenue": 8904665,
+      "bank_operating_expenses": 2850503,
+      "bank_pre_provision_operating_profit": 6054162,
+      "operating_profit": 6054162,
+      "bank_provision_expense": 686024,
+      "pretax_profit": 5368138,
+      "income_tax_current": -1073956,
+      "income_tax_deferred": 26206,
+      "income_tax": 1047750,
+      "net_profit": 4320388
+    },
+    "cash": {
+      "operating_cash_flow": -21438814,
+      "investing_cash_flow": -336492,
+      "financing_cash_flow": 0,
+      "net_cash_change": -21775306,
+      "foreign_exchange_effect": -89055,
+      "capital_expenditure": -351773,
+      "dividends_paid": 0
+    },
+    "opening": 163213792,
+    "closing": 141349431,
+    "cfo_components_01_22": [
+      16681975,
+      -8404855,
+      851243,
+      674347,
+      166204,
+      66237,
+      -3047926,
+      -2033121,
+      -3528746,
+      -2488011,
+      324298,
+      -22248716,
+      -496369,
+      1609607,
+      -649504,
+      -3412440,
+      -16070567,
+      22646862,
+      -1842,
+      12990,
+      -2080421,
+      -10059
+    ],
+    "cfi_components": [
+      -351773,
+      35,
+      -11246,
+      0,
+      0,
+      0,
+      26492
+    ],
+    "closing_components": [
+      8157465,
+      17077655,
+      116114311
+    ],
+    "equity_components": [
+      51366566,
+      271779,
+      17583061,
+      -89055,
+      29618701
+    ]
+  },
+  "h1": {
+    "cash": {
+      "operating_cash_flow": -42374834,
+      "investing_cash_flow": -587848,
+      "financing_cash_flow": -3595660,
+      "net_cash_change": -46558342,
+      "foreign_exchange_effect": -122407,
+      "capital_expenditure": -446854,
+      "dividends_paid": -3595660
+    },
+    "opening": 163213792,
+    "closing": 116533043,
+    "cfo_components_01_22": [
+      36350924,
+      -21511556,
+      1535010,
+      989305,
+      149863,
+      258133,
+      -5625860,
+      -3102702,
+      -6910625,
+      -21338651,
+      209387,
+      -58981951,
+      -1305430,
+      1603062,
+      -11957263,
+      -6639321,
+      -8576573,
+      65715770,
+      -4533,
+      0,
+      -3214962,
+      -16861
+    ],
+    "cfi_components": [
+      -446854,
+      1247,
+      -202188,
+      0,
+      0,
+      0,
+      59947
+    ],
+    "closing_components": [
+      6151699,
+      5827087,
+      104554257
+    ]
+  },
+  "q2": {
+    "income": {
+      "bank_interest_income": 20080123,
+      "bank_interest_expense": -12295432,
+      "bank_net_interest_income": 7784691,
+      "bank_service_income": 1273026,
+      "bank_service_expense": -447593,
+      "bank_net_service_income": 825433,
+      "bank_fx_net_income": 293011,
+      "bank_trading_securities_net": 41335,
+      "bank_investment_securities_net": -21303,
+      "bank_other_operating_net": 176691,
+      "bank_dividend_and_capital_income": 43042,
+      "revenue": 9142900,
+      "bank_operating_expenses": 2715827,
+      "bank_pre_provision_operating_profit": 6427073,
+      "operating_profit": 6427073,
+      "bank_provision_expense": 1060172,
+      "pretax_profit": 5366901,
+      "income_tax_current": -1076615,
+      "income_tax_deferred": 2192,
+      "income_tax": 1074423,
+      "net_profit": 4292478
+    },
+    "cash": {
+      "operating_cash_flow": -20936020,
+      "investing_cash_flow": -251356,
+      "financing_cash_flow": -3595660,
+      "net_cash_change": -24783036,
+      "foreign_exchange_effect": -33352,
+      "capital_expenditure": -95081,
+      "dividends_paid": -3595660
+    },
+    "opening": 141349431,
+    "closing": 116533043
+  },
+  "checks": {
+    "q1": {
+      "interest": 0,
+      "service": 0,
+      "revenue": 0,
+      "pre": 0,
+      "pbt": 0,
+      "tax": 0,
+      "np": 0,
+      "net": 0,
+      "bridge": 0
+    },
+    "q2": {
+      "interest": 0,
+      "service": 0,
+      "revenue": 0,
+      "pre": 0,
+      "pbt": 0,
+      "tax": 0,
+      "np": 0,
+      "net": 0,
+      "bridge": 0
+    },
+    "cfo_q1": 0,
+    "cfo_h1": 0,
+    "cfo_pre_q1": 0,
+    "cfo_pre_h1": 0,
+    "cfi_q1": 0,
+    "cfi_h1": 0,
+    "h1_net": 0,
+    "h1_bridge": 0,
+    "closing_q1": 0,
+    "closing_h1": 0
+  },
+  "status": "source_verified_pending_ci",
+  "policy": "Q1 direct signed B04; Q2 H1 signed minus Q1 signed, H1 totals equal already verified KPMG comparator. FX excluded from net change and added only to cash bridge; original income lines use direct quarter. No changes to valuation or other periods."
+}
