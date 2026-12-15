@@ -1,0 +1,77 @@
+{
+  "ticker": "PLX",
+  "scope": "parent_company",
+  "unit": "VND",
+  "opening_period": "2026-Q2",
+  "closing_period": "2026-Q3",
+  "artifact_id": 16903704456,
+  "source_run": 49593227227,
+  "zip_sha256": "e905353795a6960de9f50586a2ccbac44a770e5909359a636a13ee944cfd0062",
+  "image_sha256_verified": 30,
+  "original_issuer": {
+    "url": "https://files.petrolimex.com.vn/files/6783dc1271ff449e95b74a9520964169/application%3Dpdf/cbb584b5aacf4213bd47631b86864dbf/20260730%20-%20PLX%20-%20Bao%20cao%20tai%20chinh%20Cong%20ty%20me%20Quy%202%20nam%202026.pdf",
+    "sha256": "16331e98d0b024922fc201ec06f0cf4a1bc8c61fca86d294041e5d98c972ebf8",
+    "signed_date": "2026-07-30",
+    "pdf_pages": 36,
+    "visual_pages": [
+      4,
+      5
+    ]
+  },
+  "original_hose": {
+    "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2485128/20260730%20-%20PLX%20-%20Bao%20cao%20tai%20chinh%20Cong%20ty%20me%20Quy%202%20nam%202026.pdf",
+    "sha256": "55938fa90b7d146690704703c40b6241d2ace27cadf3f62f72ae7dd2737e165e",
+    "matching_rendered_pages": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "reviewed_h1": {
+    "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/PLX_Baocaotaichinh_6T_2026_Soatxet_Congtyme.pdf?ver=412f8829",
+    "sha256": "a7929fbbc64f8f7fd201c33df9d09f32098ea1829ead9d6ea39c434f8821cd2c",
+    "signed_date": "2026-08-28",
+    "visual_pages": [
+      7,
+      8
+    ]
+  },
+  "original_opening_vnd": {
+    "assets": 53443345584867,
+    "liabilities": 31486071415779,
+    "equity": 21957274169088
+  },
+  "reviewed_opening_vnd": {
+    "assets": 54197439492808,
+    "liabilities": 32264748499686,
+    "equity": 21932690993122
+  },
+  "closing_vnd": {
+    "assets": 73735716400522,
+    "liabilities": 49645102958279,
+    "equity": 24090613442243
+  },
+  "net_profit_vnd": 1315029909162,
+  "original_ratio": {
+    "roa": 8.27,
+    "roe": 22.85
+  },
+  "reviewed_ratio": {
+    "roa": 8.22,
+    "roe": 22.86
+  },
+  "chosen_basis": "original signed Q2 and Q3 original B01; reviewed H1 alternative retained separately; no cross-vintage cashflow correction",
+  "closing_source": "https://files.petrolimex.com.vn/files/6783dc1271ff449e95b74a9520964169/application%3Dpdf/5011693c3c5240a0833bfaea0e7983a5/20261030%20-%20PLX%20-%20Bao%20cao%20tai%20chinh%20Cong%20ty%20m%E1%BA%B9%20Q3%20nam%202026.pdf",
+  "checks": {
+    "original_balance": 0,
+    "reviewed_balance": 0,
+    "closing_balance": 0
+  },
+  "b03_policy": "Retain quarantine; issuer signed CFF subtotal gap 87654015000 VND. P/B consolidated unchanged."
+}
