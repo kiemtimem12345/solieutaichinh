@@ -1,0 +1,72 @@
+name: VHM Q2 2025 targeted missing pages
+on:
+  # Evidence recovered by run 48863960082, artifact 16564846421.
+  # Do not download the same verified original again on PR updates.
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pymupdf==1.26.6
+      - name: Recover only missing Q2 pages with pinned archive hash
+        run: |
+          python -u - <<'PY'
+          import hashlib, json, time, urllib.request
+          from pathlib import Path
+          import fitz
+          from sys import path
+          path.insert(0, "scripts")
+          from source_evidence_policy import select_pages
+          audit=json.loads(Path("reports/source-audits/VHM-2025Q1-2026Q3-recovery-checkpoint.json").read_text())
+          period=next(p for p in audit["periods"] if p["period"]=="2025-Q2")
+          row=next(r for r in json.loads(Path("data/financials-VHM.json").read_text())["items"] if r["period"]=="2025-Q2")
+          expected="76ea6eb4368dcfd22f2495856a23b92080840294ea36dcef2c37d336767f4304"
+          assert expected==period["source_sha256"]==row["source_archive_sha256"]
+          archive=Path(row["source_archive_file"])
+          data=archive.read_bytes() if archive.is_file() else b""
+          retrieval="existing_archive"
+          if not data.startswith(b"%PDF"):
+              retrieval="pinned_vietstock_mirror"
+              url=period["source"].replace(" ","%20")
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=45) as response:
+                          data=response.read(20000001)
+                      break
+                  except (OSError, TimeoutError):
+                      if attempt==2: raise
+                      time.sleep(2**attempt)
+          assert len(data)==14713937 and hashlib.sha256(data).hexdigest()==expected
+          doc=fitz.open(stream=data,filetype="pdf")
+          assert len(doc)==139
+          # Original visual TOC on PDF p4: printed pages 11–12 are B03.
+          # Four-page prefix and two language segments; search within Vietnamese
+          # segment, not at the end of the entire bilingual file.
+          required=[14,15,16]
+          fallback=list(range(54,67))
+          texts=[doc[i].get_text() if i<69 else "" for i in range(len(doc))]
+          selection=select_pages(texts,required_pages=required,fallback_pages=fallback,cap=20)
+          assert set(required).issubset(selection["pages"])
+          assert all(1<=p<=69 for p in selection["pages"])
+          out=Path("evidence/vhm-q2-missing");out.mkdir(parents=True,exist_ok=True)
+          manifest={"period":"2025-Q2","pdf_sha256":expected,"pdf_bytes":len(data),"pdf_pages":len(doc),"retrieval":retrieval,"toc_pdf_page":4,"printed_to_pdf_offset":4,"required_pages":required,"selection":selection,"images":[],"visual_review_pending":True}
+          for p in selection["pages"]:
+              img=out/f"page-{p:02}.png"
+              doc[p-1].get_pixmap(matrix=fitz.Matrix(2,2),alpha=False).save(img)
+              manifest["images"].append({"page":p,"sha256":hashlib.sha256(img.read_bytes()).hexdigest(),"file":img.name})
+          (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
+          print("PASS pinned original and targeted rendering:",json.dumps(manifest))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vhm-q2-missing-b03-ownership
+          path: evidence/vhm-q2-missing/
+          retention-days: 14
+          if-no-files-found: error
