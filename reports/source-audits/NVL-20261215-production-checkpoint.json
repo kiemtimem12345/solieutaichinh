@@ -1,0 +1,25 @@
+{
+  "ticker": "NVL",
+  "valuation_status": "complete",
+  "periods": 7,
+  "pb": [
+    0.53,
+    0.76,
+    0.78,
+    0.6,
+    0.68,
+    0.57,
+    0.49
+  ],
+  "deployment_commit": "b19aae745a7b82a16bb44ffc851c99389f1be938",
+  "runs": {
+    "validation": 49523112043,
+    "deployment": 49523110168,
+    "production_verification": 49523112167,
+    "smoke_job": 152467552878
+  },
+  "all_runs": "success",
+  "production_evidence": "2026-12-15T10:52:16Z; 45/45 HTTPS URLs exact SHA256 match with tracked commit, all 41 JSON including 32 financial files",
+  "warning": "Node.js 20 deprecated, actions forced to Node.js 24; nonblocking; no redeploy needed based on observed results",
+  "next": "KBC and VHM paused per prior direction; await scope instruction. Do not repeat NVL absent new evidence."
+}
