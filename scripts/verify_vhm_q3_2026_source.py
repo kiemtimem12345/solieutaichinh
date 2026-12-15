@@ -311,3 +311,41 @@ assert c5["cash_beginning"]==o5["cash_and_equivalents"]
 assert abs(i5full["pretax_profit"]-i5full["income_tax"]-i5full["net_profit"])<=1
 assert all(abs(v)<=1 for v in full5["checks_million_vnd"].values())
 print("PASS VHM Q1 2026 source P/B 1.61, restated opening ROA 12.37 ROE 39.27; signed statement and cash bridge verified")
+
+# Q2 2026: signed original pages and exact ownership, separate from corrected reviewed H1.
+z6=next(x for x in a["periods"] if x["period"]=="2026-Q2")
+r6=rows[5]
+v6=z6["visual_verified_full"]
+b6,i6,y6,h6,c6=(v6[k] for k in ("b01","b02_quarter","b02_ytd","b03_ytd","b03_quarter"))
+assert v6["artifact_id"]==16901305953 and v6["worker_pdf_sha256"]==z6["source_sha256"]
+assert {k:v for k,v in v6["checks_million_vnd"].items() if v}=={"h1_nci":2}
+assert b6["total_assets"]==b6["total_liabilities"]+b6["equity"]==b6["current_assets"]+b6["non_current_assets"]
+assert b6["equity"]==sum(b6[k] for k in ("share_capital","share_premium","other_equity_funds","retained_earnings","noncontrolling_equity"))
+for k,val in {**b6,**i6,**{k+"_ytd":val for k,val in y6.items()}}.items():
+    assert r6[k]==val and k in r6["financial_line_items_manually_verified_fields"],k
+assert i6["pretax_profit"]-i6["income_tax"]==i6["net_profit"]==i6["net_profit_attributable"]+i6["non_controlling_interest_profit"]
+assert y6["net_profit"]-y6["net_profit_attributable"]-y6["non_controlling_interest_profit"]==2
+assert h6["cash_beginning_reported_ytd"]==r5["cash_beginning_reported_ytd"]
+assert c6["cash_beginning"]==r5["cash_ending"] and c6["cash_ending"]==b6["cash_and_equivalents"]==h6["cash_ending"]
+for x,opening in ((h6,h6["cash_beginning_reported_ytd"]),(c6,c6["cash_beginning"])):
+    assert sum(x[k] for k in cfkeys)==x["investing_cash_flow"]
+    assert sum(x[k] for k in ("share_issue_proceeds","new_borrowings","borrowing_repayments","dividends_paid"))==x["financing_cash_flow"]
+    assert sum(x[k] for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))==x["net_cash_change"]
+    assert opening+x["net_cash_change"]==x["cash_ending"]
+for k,val in c6.items():
+    if k not in ("cash_beginning","cash_ending"):
+        assert val==h6[k]-r5[k+"_ytd"] and r6[k+"_ytd"]==h6[k],k
+    if k=="investment_disbursements":
+        assert val==6229181 and r6[k] is None and k in r6["financial_line_items_rejected_fields"] and k not in r6["financial_line_items_manually_verified_fields"]
+    else:
+        assert r6[k]==val and k in r6["financial_line_items_manually_verified_fields"],k
+assert r6["shares_outstanding"]==z6["ownership"]["outstanding"]==4107412004
+assert z6["ownership"]["visual_verified"] and z6["ownership"]["preferred_parent_shares"]==0
+assert r6["parent_equity"]==b6["equity"]-b6["noncontrolling_equity"]==259756839
+assert r6["price"]==a["price_evidence"]["rows"][5]["price_vnd"]==151800
+assert r6["market_cap"]*1000000==r6["price"]*r6["shares_outstanding"]
+assert r6["pb"]==check_ownership(b6["equity"]*1000000,b6["noncontrolling_equity"]*1000000,r6["shares_outstanding"],r6["price"])==Decimal("2.40")
+assert r6["roa"]==round(Decimal(i6["net_profit"])*800/(r5["total_assets"]+b6["total_assets"]),2)
+assert r6["roe"]==round(Decimal(i6["net_profit"])*800/(r5["equity"]+b6["equity"]),2)
+assert all(r.get("pb") is not None for r in rows)
+print("PASS VHM Q2 2026 signed B01/B02/B03, seven P/B; preserve gross code23 exception and reported H1 attribution residual")
