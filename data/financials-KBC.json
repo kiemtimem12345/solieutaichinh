@@ -31,7 +31,32 @@
         "listing_title": "Báo cáo tài chính Hợp nhất quý 1 năm 2025  | BCTC Hợp nhất quý 1 năm 2025  | https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 1/KBC_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
         "document_id": "504660",
         "manually_visual_reviewed": false,
-        "extraction_deferred_for_short_batch": true
+        "extraction_deferred_for_short_batch": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 21494007079294,
+          "nci_vnd": 2153406061724,
+          "parent_equity_vnd": 19340601017570,
+          "parent_equity_million_vnd": 19340601.01757,
+          "ordinary_shares_outstanding": 767604759,
+          "price_date": "2025-03-31",
+          "price_unadjusted_vnd": 30650,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AKBC~date%3A2025-03-31&size=10",
+          "shares_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/NAM/KBC_Baocaotaichinh_2025_Kiemtoan_Hopnhat.pdf#page=46",
+          "balance_sheet_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/KBC_Baocaotaichinh_Q1_2025_Hopnhat.pdf#page=7",
+          "balance_sheet_sha256": "f85f2884a9b026296d5c946ca6c49f1db427ff4375dd2737390f29425cccc9df",
+          "audit": "reports/source-audits/KBC-2025Q1-2026Q3-pb-checkpoint.json",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true,
+          "preferred_equity_vnd": 0,
+          "treasury_shares_reported_on_b01": false,
+          "other_owner_capital_vnd": 3324832200000,
+          "other_owner_capital_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/NAM/KBC_Baocaotaichinh_2025_Kiemtoan_Hopnhat.pdf#page=45",
+          "equity_snapshot_rounding_delta_vnd": -79294,
+          "method": "Original B01 400 less 429; code 411a / nominal VND 10000, no preferred or treasury line shown; corroborated by issuer June 24 completion and audited Note 27. Other owners capital arises from subsidiaries capitalizing retained earnings attributable to parent (Note 26). Preserve original B01 rounded snapshot."
+        }
       },
       "published_at": "2025-05-02",
       "source_archive_file": "reports/raw/KBC/auto-kbc-20261021/f85f2884a9b02629.pdf",
@@ -190,7 +215,12 @@
       "cashflow_ytd_basis": "year_to_date",
       "financial_line_items_rejected_updated_at": "2026-10-25T21:30:13+00:00",
       "income_tax": 275492,
-      "income_tax_calculation": "Lợi nhuận trước thuế - lợi nhuận sau thuế; chỉ dùng khi hai tổng lợi nhuận của cùng kỳ đã có."
+      "income_tax_calculation": "Lợi nhuận trước thuế - lợi nhuận sau thuế; chỉ dùng khi hai tổng lợi nhuận của cùng kỳ đã có.",
+      "price": 30650,
+      "shares_outstanding": 767604759,
+      "market_cap": 23527085.86335,
+      "bvps": 25196.04104951882,
+      "pb": 1.22
     },
     {
       "symbol": "KBC",
@@ -220,7 +250,32 @@
         "listing_title": "Báo cáo tài chính Hợp nhất quý 2 năm 2025  | BCTC Hợp nhất quý 2 năm 2025  | https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 2/KBC_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
         "document_id": "513898",
         "manually_visual_reviewed": false,
-        "extraction_deferred_for_short_batch": true
+        "extraction_deferred_for_short_batch": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 25697231390061,
+          "nci_vnd": 1795897612599,
+          "parent_equity_vnd": 23901333777462,
+          "parent_equity_million_vnd": 23901333.777462,
+          "ordinary_shares_outstanding": 941754759,
+          "price_date": "2025-06-30",
+          "price_unadjusted_vnd": 26750,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AKBC~date%3A2025-06-30&size=10",
+          "shares_source": "https://kinhbaccity.vn/pic/FileLibrary/20250624-kbc-bao-cao-ket-qua-chao-ban-cprl_8656.pdf#page=3",
+          "balance_sheet_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/KBC_Baocaotaichinh_Q2_2025_Hopnhat.pdf#page=7",
+          "balance_sheet_sha256": "da32cf40760390a081c4d77dbe08e1054331d231a214eb33bccbe54a1eb10a0f",
+          "audit": "reports/source-audits/KBC-2025Q1-2026Q3-pb-checkpoint.json",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true,
+          "preferred_equity_vnd": 0,
+          "treasury_shares_reported_on_b01": false,
+          "other_owner_capital_vnd": 3324832200000,
+          "other_owner_capital_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/NAM/KBC_Baocaotaichinh_2025_Kiemtoan_Hopnhat.pdf#page=45",
+          "equity_snapshot_rounding_delta_vnd": -390061,
+          "method": "Original B01 400 less 429; code 411a / nominal VND 10000, no preferred or treasury line shown; corroborated by issuer June 24 completion and audited Note 27. Other owners capital arises from subsidiaries capitalizing retained earnings attributable to parent (Note 26). Preserve original B01 rounded snapshot."
+        }
       },
       "published_at": "2025-07-30",
       "source_archive_file": "reports/raw/KBC/auto-kbc-20261021/da32cf40760390a0.pdf",
@@ -391,7 +446,12 @@
         "reconstructed_value": 598504,
         "formula": "gross_profit + abs(cost_of_goods_sold)",
         "difference_from_parsed_value": -19840
-      }
+      },
+      "price": 26750,
+      "shares_outstanding": 941754759,
+      "market_cap": 25191939.80325,
+      "bvps": 25379.573130951387,
+      "pb": 1.05
     },
     {
       "symbol": "KBC",
@@ -421,7 +481,32 @@
         "listing_title": "Báo cáo tài chính Hợp nhất quý 3 năm 2025  | BCTC Hợp nhất quý 3 năm 2025  | https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY 3/KBC_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
         "document_id": "523552",
         "manually_visual_reviewed": false,
-        "extraction_deferred_for_short_batch": true
+        "extraction_deferred_for_short_batch": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 26063325600188,
+          "nci_vnd": 1851514349981,
+          "parent_equity_vnd": 24211811250207,
+          "parent_equity_million_vnd": 24211811.250207,
+          "ordinary_shares_outstanding": 941754759,
+          "price_date": "2025-09-30",
+          "price_unadjusted_vnd": 36100,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AKBC~date%3A2025-09-30&size=10",
+          "shares_source": "https://kinhbaccity.vn/pic/FileLibrary/20250624-kbc-bao-cao-ket-qua-chao-ban-cprl_8656.pdf#page=3",
+          "balance_sheet_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/KBC_Baocaotaichinh_Q3_2025_Hopnhat.pdf#page=7",
+          "balance_sheet_sha256": "ade9f3614e1a781e9219bfc247de68a87eb5703811124637632f39f755ef2550",
+          "audit": "reports/source-audits/KBC-2025Q1-2026Q3-pb-checkpoint.json",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true,
+          "preferred_equity_vnd": 0,
+          "treasury_shares_reported_on_b01": false,
+          "other_owner_capital_vnd": 3324832200000,
+          "other_owner_capital_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/NAM/KBC_Baocaotaichinh_2025_Kiemtoan_Hopnhat.pdf#page=45",
+          "equity_snapshot_rounding_delta_vnd": 399812,
+          "method": "Original B01 400 less 429; code 411a / nominal VND 10000, no preferred or treasury line shown; corroborated by issuer June 24 completion and audited Note 27. Other owners capital arises from subsidiaries capitalizing retained earnings attributable to parent (Note 26). Preserve original B01 rounded snapshot."
+        }
       },
       "published_at": "2025-10-30",
       "source_archive_file": "reports/raw/KBC/auto-kbc-20261021/ade9f3614e1a781e.pdf",
@@ -585,7 +670,12 @@
       "cashflow_source_unit": "VND",
       "cashflow_conversion_note": "Source cash flow table in VND; YTD flows converted to million VND; standalone quarters derived by difference between cumulative report periods where available. OCR text not visually verified.",
       "capital_expenditure_audit_note": "Tạm để trống: dòng chi mua sắm TSCĐ trong OCR chưa được đối chiếu theo cột và cơ sở lũy kế; không dùng số chưa xác minh.",
-      "cashflow_ytd_basis": "year_to_date"
+      "cashflow_ytd_basis": "year_to_date",
+      "price": 36100,
+      "shares_outstanding": 941754759,
+      "market_cap": 33997346.7999,
+      "bvps": 25709.252880140742,
+      "pb": 1.4
     },
     {
       "symbol": "KBC",
@@ -621,7 +711,32 @@
           9,
           10
         ],
-        "review_note": "Đã chuẩn hóa đơn vị và số quý riêng từ OCR. LNST là 664.270 triệu VND (không dùng số lũy kế 2.226.815 triệu). Chưa xác minh trực quan."
+        "review_note": "Đã chuẩn hóa đơn vị và số quý riêng từ OCR. LNST là 664.270 triệu VND (không dùng số lũy kế 2.226.815 triệu). Chưa xác minh trực quan.",
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 26744517367035,
+          "nci_vnd": 1900266489088,
+          "parent_equity_vnd": 24844250877947,
+          "parent_equity_million_vnd": 24844250.877947,
+          "ordinary_shares_outstanding": 941754759,
+          "price_date": "2025-12-31",
+          "price_unadjusted_vnd": 35350,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AKBC~date%3A2025-12-31&size=10",
+          "shares_source": "https://kinhbaccity.vn/pic/FileLibrary/20250624-kbc-bao-cao-ket-qua-chao-ban-cprl_8656.pdf#page=3",
+          "balance_sheet_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/KBC_Baocaotaichinh_Q4_2025_Hopnhat.pdf#page=7",
+          "balance_sheet_sha256": "cc8416858d0b46fcf0d9b0c7443628e3d7554007eae0e200751947832a4bda8a",
+          "audit": "reports/source-audits/KBC-2025Q1-2026Q3-pb-checkpoint.json",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true,
+          "preferred_equity_vnd": 0,
+          "treasury_shares_reported_on_b01": false,
+          "other_owner_capital_vnd": 3324832200000,
+          "other_owner_capital_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/NAM/KBC_Baocaotaichinh_2025_Kiemtoan_Hopnhat.pdf#page=45",
+          "equity_snapshot_rounding_delta_vnd": -367035,
+          "method": "Original B01 400 less 429; code 411a / nominal VND 10000, no preferred or treasury line shown; corroborated by issuer June 24 completion and audited Note 27. Other owners capital arises from subsidiaries capitalizing retained earnings attributable to parent (Note 26). Preserve original B01 rounded snapshot."
+        }
       },
       "published_at": "2026-01-30",
       "source_archive_file": "reports/raw/KBC/auto-kbc-20261021/cc8416858d0b46fc.pdf",
@@ -765,7 +880,12 @@
           "new_value": 8386,
           "reason": "reparsed with corrected VND unit scale after detecting an OCR-corrupted statement unit header"
         }
-      }
+      },
+      "price": 35350,
+      "shares_outstanding": 941754759,
+      "market_cap": 33291030.73065,
+      "bvps": 26380.807360429808,
+      "pb": 1.34
     },
     {
       "symbol": "KBC",
@@ -795,7 +915,32 @@
         "listing_title": "Báo cáo tài chính Hợp nhất quý 1 năm 2026  | BCTC Hợp nhất quý 1 năm 2026  | https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY 1/KBC_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
         "document_id": "544460",
         "manually_visual_reviewed": false,
-        "extraction_deferred_for_short_batch": true
+        "extraction_deferred_for_short_batch": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 26960100383984,
+          "nci_vnd": 1934845817441,
+          "parent_equity_vnd": 25025254566543,
+          "parent_equity_million_vnd": 25025254.566543,
+          "ordinary_shares_outstanding": 941754759,
+          "price_date": "2026-03-31",
+          "price_unadjusted_vnd": 31900,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AKBC~date%3A2026-03-31&size=10",
+          "shares_source": "https://kinhbaccity.vn/pic/FileLibrary/20250624-kbc-bao-cao-ket-qua-chao-ban-cprl_8656.pdf#page=3",
+          "balance_sheet_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/KBC_Baocaotaichinh_Q1_2026_Hopnhat.pdf#page=7",
+          "balance_sheet_sha256": "f3e1ce721e98eb23e85a256f109930927b2f206a5fd0f4a889b7c32f4a655f9d",
+          "audit": "reports/source-audits/KBC-2025Q1-2026Q3-pb-checkpoint.json",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true,
+          "preferred_equity_vnd": 0,
+          "treasury_shares_reported_on_b01": false,
+          "other_owner_capital_vnd": 3324832200000,
+          "other_owner_capital_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/NAM/KBC_Baocaotaichinh_2025_Kiemtoan_Hopnhat.pdf#page=45",
+          "equity_snapshot_rounding_delta_vnd": -383984,
+          "method": "Original B01 400 less 429; code 411a / nominal VND 10000, no preferred or treasury line shown; corroborated by issuer June 24 completion and audited Note 27. Other owners capital arises from subsidiaries capitalizing retained earnings attributable to parent (Note 26). Preserve original B01 rounded snapshot."
+        }
       },
       "published_at": "2026-04-29",
       "source_archive_file": "reports/raw/KBC/auto-kbc-20261021/f3e1ce721e98eb23.pdf",
@@ -975,7 +1120,12 @@
       "income_tax": 84275,
       "income_tax_calculation": "Lợi nhuận trước thuế - lợi nhuận sau thuế; chỉ dùng khi hai tổng lợi nhuận của cùng kỳ đã có.",
       "operating_cash_flow_calculation": "Q1 equals YTD Q1",
-      "investing_cash_flow_calculation": "Q1 equals YTD Q1"
+      "investing_cash_flow_calculation": "Q1 equals YTD Q1",
+      "price": 31900,
+      "shares_outstanding": 941754759,
+      "market_cap": 30041976.8121,
+      "bvps": 26573.00568686906,
+      "pb": 1.2
     },
     {
       "symbol": "KBC",
@@ -1005,7 +1155,32 @@
         "listing_title": "Báo cáo tài chính Hợp nhất quý 2 năm 2026  | BCTC Hợp nhất quý 2 năm 2026  | https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY 2/KBC_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
         "document_id": "555674",
         "manually_visual_reviewed": false,
-        "extraction_deferred_for_short_batch": true
+        "extraction_deferred_for_short_batch": true,
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 26994590007987,
+          "nci_vnd": 1953820009902,
+          "parent_equity_vnd": 25040769998085,
+          "parent_equity_million_vnd": 25040769.998085,
+          "ordinary_shares_outstanding": 941754759,
+          "price_date": "2026-06-30",
+          "price_unadjusted_vnd": 30500,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AKBC~date%3A2026-06-30&size=10",
+          "shares_source": "https://kinhbaccity.vn/pic/FileLibrary/20250624-kbc-bao-cao-ket-qua-chao-ban-cprl_8656.pdf#page=3",
+          "balance_sheet_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/KBC_Baocaotaichinh_Q2_2026_Hopnhat.pdf#page=7",
+          "balance_sheet_sha256": "5840de75f307e068d05ea50ad5c80b908b92953b823c2d5e6dcdf5e509504a94",
+          "audit": "reports/source-audits/KBC-2025Q1-2026Q3-pb-checkpoint.json",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true,
+          "preferred_equity_vnd": 0,
+          "treasury_shares_reported_on_b01": false,
+          "other_owner_capital_vnd": 3324832200000,
+          "other_owner_capital_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/NAM/KBC_Baocaotaichinh_2025_Kiemtoan_Hopnhat.pdf#page=45",
+          "equity_snapshot_rounding_delta_vnd": -7987,
+          "method": "Original B01 400 less 429; code 411a / nominal VND 10000, no preferred or treasury line shown; corroborated by issuer June 24 completion and audited Note 27. Other owners capital arises from subsidiaries capitalizing retained earnings attributable to parent (Note 26). Preserve original B01 rounded snapshot."
+        }
       },
       "published_at": "2026-07-31",
       "source_archive_file": "reports/raw/KBC/auto-kbc-20261021/5840de75f307e068.pdf",
@@ -1172,7 +1347,12 @@
       "capital_expenditure_audit_note": "Tạm để trống: dòng chi mua sắm TSCĐ trong OCR chưa được đối chiếu theo cột và cơ sở lũy kế; không dùng số chưa xác minh.",
       "cashflow_ytd_basis": "year_to_date",
       "investing_cash_flow_calculation": "current YTD minus previous quarter YTD",
-      "cash_beginning_reported_ytd": 6930682.751
+      "cash_beginning_reported_ytd": 6930682.751,
+      "price": 30500,
+      "shares_outstanding": 941754759,
+      "market_cap": 28723520.1495,
+      "bvps": 26589.48071011022,
+      "pb": 1.15
     },
     {
       "symbol": "KBC",
@@ -1349,6 +1529,31 @@
         "source_pdf_bytes": {
           "q3": 3252691,
           "h1": 3443769
+        },
+        "pb_basis": {
+          "scope": "consolidated",
+          "basis_type": "parent_equity_ordinary_outstanding",
+          "source_unit": "VND",
+          "total_equity_vnd": 27922976586137,
+          "nci_vnd": 1977148814686,
+          "parent_equity_vnd": 25945827771451,
+          "parent_equity_million_vnd": 25945827.771451,
+          "ordinary_shares_outstanding": 941754759,
+          "price_date": "2026-09-30",
+          "price_unadjusted_vnd": 25400,
+          "price_source": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AKBC~date%3A2026-09-30&size=10",
+          "shares_source": "https://kinhbaccity.vn/pic/FileLibrary/20250624-kbc-bao-cao-ket-qua-chao-ban-cprl_8656.pdf#page=3",
+          "balance_sheet_source": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/KBC_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=7",
+          "balance_sheet_sha256": "e5e107ac51bdb756f4b4e10a2f3a94b8b113e9ecb976efab8ab5bde9fd10b1c0",
+          "audit": "reports/source-audits/KBC-2025Q1-2026Q3-pb-checkpoint.json",
+          "vintage": "original signed quarter",
+          "share_visual_verified": true,
+          "preferred_equity_vnd": 0,
+          "treasury_shares_reported_on_b01": false,
+          "other_owner_capital_vnd": 3324832200000,
+          "other_owner_capital_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/NAM/KBC_Baocaotaichinh_2025_Kiemtoan_Hopnhat.pdf#page=45",
+          "equity_snapshot_rounding_delta_vnd": 0,
+          "method": "Original B01 400 less 429; code 411a / nominal VND 10000, no preferred or treasury line shown; corroborated by issuer June 24 completion and audited Note 27. Other owners capital arises from subsidiaries capitalizing retained earnings attributable to parent (Note 26). Preserve original B01 rounded snapshot."
         }
       },
       "total_assets": 76673779.293752,
@@ -1458,7 +1663,7 @@
       "roe": 13.66,
       "average_total_assets": 75372680.069766,
       "average_equity": 27446478.6329975,
-      "pb": null,
+      "pb": 0.92,
       "asset_disposal_proceeds": null,
       "equity_investment_disbursements": null,
       "financial_line_items_extracted_fields": [
@@ -1683,7 +1888,11 @@
         "asset_disposal_proceeds",
         "equity_investment_disbursements"
       ],
-      "financial_line_items_note": "Đã sửa lỗi đơn vị VND/triệu VND và OCR; B03 quý dùng H1 soát xét cùng cơ sở. Mã22 và 25 có chênh lệch trái dấu dòng thu/chi gộp giữa hai phiên bản, giữ null riêng quý và giữ nguyên 9T; tổng CFI và cầu tiền khớp."
+      "financial_line_items_note": "Đã sửa lỗi đơn vị VND/triệu VND và OCR; B03 quý dùng H1 soát xét cùng cơ sở. Mã22 và 25 có chênh lệch trái dấu dòng thu/chi gộp giữa hai phiên bản, giữ null riêng quý và giữ nguyên 9T; tổng CFI và cầu tiền khớp.",
+      "price": 25400,
+      "shares_outstanding": 941754759,
+      "market_cap": 23920570.8786,
+      "bvps": 27550.514105181177
     }
   ],
   "sync_status": "records_found",
