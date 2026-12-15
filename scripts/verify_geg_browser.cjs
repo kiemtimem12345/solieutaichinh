@@ -46,7 +46,9 @@ for(const unit of ['billion','million']){
 }
 console.log('GEG seven quarterly ROA/ROE rendered in both monetary units');
 await page.locator('#stockReportBasis').selectOption('separate');
-for(const label of [/^ROA \(%\)$/i,/^ROE \(%\)$/i,/^P\/B \(lần\)$/i])assert.equal(await cell(label,'Q3/2026'),'—');
+assert.ok(Math.abs(number(await cell(/^ROA \(%\)$/i,'Q3/2026'))-2.40)<=0.0500001);
+assert.ok(Math.abs(number(await cell(/^ROE \(%\)$/i,'Q3/2026'))-3.11)<=0.0500001);
+assert.equal(await cell(/^P\/B \(lần\)$/i,'Q3/2026'),'—');
 await page.locator('#stockReportBasis').selectOption('consolidated');
 await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
 await page.screenshot({path:'geg-quarter-browser.png',fullPage:true});

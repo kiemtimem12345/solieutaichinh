@@ -276,8 +276,8 @@
       "ticker": "ACB",
       "period": "2026-Q1",
       "scope": "primary",
-      "status": "handover_unresolved_source_gap",
-      "production_eligible": false,
+      "status": "resolved_source_CI_production_verified",
+      "production_eligible": true,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
       "private_only": true,
@@ -287,16 +287,18 @@
         "financing_cash_flow"
       ],
       "reason": "Cash reconciliation failed; original same-scope Q1 statement and exact FX-aware bridge required.",
-      "evidence_ledger": "data/financials-ACB.json",
-      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+      "evidence_ledger": "reports/source-audits/ACB-2026Q1-Q2-HSX-signed-cash-income.json",
+      "next_evidence_step": "No reprocessing absent new source contradiction.",
+      "resolved_commit": "39d7daabbb0834d6e7e1942e96a90a0bc45f2487",
+      "production_run": 49591262404
     },
     {
       "id": "ACB-2026Q2-primary-handover-gap",
       "ticker": "ACB",
       "period": "2026-Q2",
       "scope": "primary",
-      "status": "handover_unresolved_source_gap",
-      "production_eligible": false,
+      "status": "resolved_source_CI_production_verified",
+      "production_eligible": true,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
       "private_only": true,
@@ -307,8 +309,10 @@
         "financing_cash_flow"
       ],
       "reason": "Bank total operating income and original/reviewed H1 cash comparable basis pending.",
-      "evidence_ledger": "data/financials-ACB.json",
-      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+      "evidence_ledger": "reports/source-audits/ACB-2026Q1-Q2-HSX-signed-cash-income.json",
+      "next_evidence_step": "No reprocessing absent new source contradiction.",
+      "resolved_commit": "39d7daabbb0834d6e7e1942e96a90a0bc45f2487",
+      "production_run": 49591262404
     },
     {
       "id": "DPG-2026Q2-primary-handover-gap",
@@ -448,7 +452,7 @@
       "ticker": "GEG",
       "period": "2026-Q3",
       "scope": "parent",
-      "status": "handover_unresolved_source_gap",
+      "status": "source_verified_pending_ci_and_production",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
@@ -458,8 +462,8 @@
         "roe"
       ],
       "reason": "Parent-only extra report; opening-balance evidence needed for ratios.",
-      "evidence_ledger": "data/financials-GEG.json",
-      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+      "evidence_ledger": "reports/source-audits/GEG-2026Q3-parent-ratios-HSX-Q2.json",
+      "next_evidence_step": "Confirm CI and live before closing."
     }
   ]
 }

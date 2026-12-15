@@ -3645,7 +3645,24 @@
         "company_parent_or_consolidated": "parent",
         "source_unit": "VND",
         "website_unit": "triệu VND",
-        "source_method_note": "Số liệu trích từ đúng BCTC GEG ký/đóng dấu, đối chiếu danh tính tài liệu với hồ sơ công bố HOSE; bản lưu dùng để truy xuất không thay đổi nguồn gốc báo cáo."
+        "source_method_note": "Số liệu trích từ đúng BCTC GEG ký/đóng dấu, đối chiếu danh tính tài liệu với hồ sơ công bố HOSE; bản lưu dùng để truy xuất không thay đổi nguồn gốc báo cáo.",
+        "derived_ratio_basis": {
+          "scope": "parent",
+          "opening_period": "2026-Q2",
+          "closing_period": "2026-Q3",
+          "opening_source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2484429/20260729%20-%20GEG%20-%20BCTC%20rieng%20le%20Q2.2026%20%26%20giai%20trinh.pdf",
+          "opening_source_pages": [
+            4,
+            5
+          ],
+          "opening_assets_vnd": "6373012768417",
+          "opening_equity_vnd": "4871752819991",
+          "closing_assets_vnd": "6318693100184",
+          "closing_equity_vnd": "4909789426629",
+          "net_profit_vnd": "38036606638",
+          "annualization_factor": 4,
+          "opening_audit": "reports/source-audits/GEG-2026Q3-parent-ratios-HSX-Q2.json"
+        }
       },
       "financial_line_items_schema_version": "2026-11-17-manual-visual-B01-B02-B03Q3-v3",
       "financial_line_items_schema_updated_at": "2026-11-17T13:00:00+07:00",
@@ -3749,6 +3766,19 @@
       "retained_earnings": 514735.33317,
       "not_presented_in_statement_fields": [
         "eps"
+      ],
+      "average_total_assets": 6345852.9343005,
+      "average_equity": 4890771.12331,
+      "roa": 2.4,
+      "roe": 3.11,
+      "ratio_unit": "%/năm (thường niên hóa từ lợi nhuận quý)",
+      "roa_formula": "LNST riêng quý × 4 × 100 / bình quân tài sản công ty mẹ đầu-cuối quý",
+      "roe_formula": "LNST riêng quý × 4 × 100 / bình quân vốn CSH công ty mẹ đầu-cuối quý",
+      "financial_line_items_manually_verified_fields": [
+        "roa",
+        "roe",
+        "average_total_assets",
+        "average_equity"
       ]
     },
     {
