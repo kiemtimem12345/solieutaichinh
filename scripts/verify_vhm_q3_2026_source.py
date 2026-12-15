@@ -298,6 +298,16 @@ assert r5["parent_equity"]==b5["equity"]-b5["noncontrolling_equity"]==262259355
 assert r5["price"]==a["price_evidence"]["rows"][4]["price_vnd"]==103000
 assert r5["market_cap"]*1000000==r5["price"]*r5["shares_outstanding"]
 assert r5["pb"]==check_ownership(b5["equity"]*1000000,b5["noncontrolling_equity"]*1000000,r5["shares_outstanding"],r5["price"])==Decimal("1.61")
-for k in ("pretax_profit","income_tax","gross_profit","financial_expense","interest_expense","selling_expense","operating_cash_flow","investing_cash_flow","financing_cash_flow"):
-    assert r5.get(k) is None,k
-print("PASS VHM Q1 2026 source P/B 1.61, restated opening ROA 12.37 ROE 39.27; unverified statement detail withheld")
+full5=z5["visual_verified_full"]
+assert full5["artifact_id"]==16609538271 and full5["image_hashes_verified"]==6
+assert full5["worker_pdf_sha256"]==z5["source_sha256"]
+for k,val in {**full5["b01"],**full5["b02"],**full5["b03"]}.items():
+    assert r5[k]==val and k in r5["financial_line_items_manually_verified_fields"],k
+    assert k not in r5["financial_line_items_rejected_fields"],k
+c5=full5["b03"]; i5full=full5["b02"]
+assert sum(c5[k] for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))==c5["net_cash_change"]
+assert c5["cash_beginning"]+c5["net_cash_change"]==c5["cash_ending"]==r5["cash_and_equivalents"]
+assert c5["cash_beginning"]==o5["cash_and_equivalents"]
+assert abs(i5full["pretax_profit"]-i5full["income_tax"]-i5full["net_profit"])<=1
+assert all(abs(v)<=1 for v in full5["checks_million_vnd"].values())
+print("PASS VHM Q1 2026 source P/B 1.61, restated opening ROA 12.37 ROE 39.27; signed statement and cash bridge verified")
