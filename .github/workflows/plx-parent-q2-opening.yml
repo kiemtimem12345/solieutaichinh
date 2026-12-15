@@ -1,0 +1,56 @@
+name: PLX parent Q2 opening balance targeted recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf==1.26.6
+      - name: Recover only missing parent opening B01 pages
+        run: |
+          python -u - <<'PY'
+          import fitz,urllib.request,json,hashlib
+          from pathlib import Path
+          sources={
+              "issuer_q2":"https://files.petrolimex.com.vn/files/6783dc1271ff449e95b74a9520964169/application%3Dpdf/cbb584b5aacf4213bd47631b86864dbf/20260730%20-%20PLX%20-%20Bao%20cao%20tai%20chinh%20Cong%20ty%20me%20Quy%202%20nam%202026.pdf",
+              "hose_q2":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2485128/20260730%20-%20PLX%20-%20Bao%20cao%20tai%20chinh%20Cong%20ty%20me%20Quy%202%20nam%202026.pdf",
+              "reviewed_h1":"https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/PLX_Baocaotaichinh_6T_2026_Soatxet_Congtyme.pdf?ver=412f8829"}
+          from concurrent.futures import ThreadPoolExecutor
+          root=Path("evidence");root.mkdir(exist_ok=True)
+          def recover(item):
+              key,url=item
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=60) as resp:
+                      b=resp.read(64*1024*1024+1)
+                  assert b.startswith(b"%PDF") and len(b)<=64*1024*1024
+                  digest=hashlib.sha256(b).hexdigest()
+                  if key=="reviewed_h1": assert digest=="a7929fbbc64f8f7fd201c33df9d09f32098ea1829ead9d6ea39c434f8821cd2c","Changed source hash; review separately"
+                  doc=fitz.open(stream=b,filetype="pdf")
+                  out=root/key;out.mkdir(exist_ok=True)
+                  pages=[]
+                  for i in range(min(10,len(doc))):
+                      f=out/f"page-{i+1:02}.png"
+                      doc[i].get_pixmap(matrix=fitz.Matrix(1.8,1.8),alpha=False).save(f)
+                      pages.append({"page":i+1,"sha256":hashlib.sha256(f.read_bytes()).hexdigest()})
+                  return {"source":key,"url":url,"sha256":digest,"pdf_pages":len(doc),"pages":pages,"status":"visual_review_pending"}
+              except Exception as e:
+                  return {"source":key,"url":url,"status":"failed","reason":str(e)}
+          with ThreadPoolExecutor(max_workers=3) as pool: records=list(pool.map(recover,sources.items()))
+          (root/"manifest.json").write_text(json.dumps(records,indent=2))
+          print(json.dumps(records))
+          assert any(r["status"]=="visual_review_pending" for r in records)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plx-parent-q2-opening
+          path: evidence/
+          retention-days: 14
+          if-no-files-found: error

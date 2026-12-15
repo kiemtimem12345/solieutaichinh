@@ -3866,7 +3866,11 @@
         "total_liabilities"
       ],
       "financial_line_items_manually_verified_fields": [
-        "net_profit"
+        "net_profit",
+        "roa",
+        "roe",
+        "average_total_assets",
+        "average_equity"
       ],
       "financial_line_items_note": "B01/B02 công ty mẹ Q3/2026 từ PDF gốc của Petrolimex: 9 phương trình số học đối chiếu chính xác từng VND, 30 trường trực tiếp. PDF web chỉ trích xuất được văn bản, bước chụp ảnh trang trả Cache miss; chưa gắn trạng thái rà soát trực quan. B03 không đưa số vì CFF in 5.966.101.543.718 VND khác tổng cấu phần 6.053.755.558.718 VND đúng 87.654.015.000 VND, và tổng cấu phần mới khớp dòng tiền thuần in; phải làm rõ báo cáo và lấy 6 tháng cùng phạm vi trước khi tính Q3 riêng. Signed issuer original PDF source pages 2-8 visually verified 2026-11-20; printed B03 line 40 CFF is inconsistent with rows 31–36 and printed net change. B03 is excluded until issuer correction; do not substitute computed subtotal.",
       "source_validation": {
@@ -4043,7 +4047,29 @@
         "no_automatic_repeat_same_signed_pdf_for_b03": true,
         "reopen_condition": "Authenticated issuer-signed amended B03 or accounting disclosure explicitly resolving 87,654,015,000 VND gap; new SHA and page-image comparison required",
         "next_processable_target": "GEG consolidated 2026-Q2 standalone cash, 2025FY audited cash-equivalents comparative difference 11,422,218,903 VND",
-        "plx_unblocked_scope_note": "PLX Q3/2026 consolidated and parent B01/B02 verified; parent B03 only quarantined"
+        "plx_unblocked_scope_note": "PLX Q3/2026 consolidated and parent B01/B02 verified; parent B03 only quarantined",
+        "derived_ratio_basis": {
+          "scope": "parent_company",
+          "opening_period": "2026-Q2",
+          "closing_period": "2026-Q3",
+          "opening_source_url": "https://files.petrolimex.com.vn/files/6783dc1271ff449e95b74a9520964169/application%3Dpdf/cbb584b5aacf4213bd47631b86864dbf/20260730%20-%20PLX%20-%20Bao%20cao%20tai%20chinh%20Cong%20ty%20me%20Quy%202%20nam%202026.pdf",
+          "opening_source_pages": [
+            4,
+            5
+          ],
+          "opening_assets_vnd": "53443345584867",
+          "opening_equity_vnd": "21957274169088",
+          "closing_assets_vnd": "73735716400522",
+          "closing_equity_vnd": "24090613442243",
+          "net_profit_vnd": "1315029909162",
+          "annualization_factor": 4,
+          "opening_audit": "reports/source-audits/PLX-2026Q3-parent-ratios-original-reviewed-H1.json",
+          "opening_vintage": "original signed Q2",
+          "reviewed_h1_alternative": {
+            "roa": 8.22,
+            "roe": 22.86
+          }
+        }
       },
       "net_profit": 1315029.909162,
       "report_type": "BCTC riêng lẻ công ty mẹ PLX Q3/2026 — LNST xác nhận từ công bố chính thức, B01/B02/B03 chi tiết chờ PDF gốc",
@@ -4076,7 +4102,14 @@
       "pretax_profit": 1529964.370494,
       "income_tax_current": 214934.461332,
       "income_tax_deferred": 0,
-      "income_tax": 214934.461332
+      "income_tax": 214934.461332,
+      "roa": 8.27,
+      "roe": 22.85,
+      "average_total_assets": 63589530.9926945,
+      "average_equity": 23023943.8056655,
+      "ratio_unit": "%/năm (thường niên hóa từ lợi nhuận quý)",
+      "roa_formula": "LNST riêng quý × 4 × 100 / bình quân tài sản công ty mẹ đầu-cuối quý",
+      "roe_formula": "LNST riêng quý × 4 × 100 / bình quân vốn CSH công ty mẹ đầu-cuối quý"
     }
   ],
   "sync_status": "PLX Q3/2026 two scopes partially updated from official issuer disclosure; financial statement source pending",
