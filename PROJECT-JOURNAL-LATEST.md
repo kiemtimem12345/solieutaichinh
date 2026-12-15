@@ -1,3 +1,9 @@
+# Nhật ký mới nhất — Bàn giao ngày 15/12/2026
+
+**Đóng giai đoạn chuẩn hóa lịch sử và P/B, chuyển sang công việc khác theo chỉ dẫn người dùng.** Website và 32 mã đã xác nhận production 45/45 URL, 41/41 JSON. Đủ 224 kỳ chính, 218 P/B có số và 6 kỳ trước niêm yết TCX/VCK không áp dụng. Không gọi toàn bộ từng dòng BCTC hoàn tất: 9 kỳ có dòng tiền quý còn thiếu, 1 kỳ thiếu doanh thu; báo cáo công ty mẹ bổ sung có ngoại lệ. Hàng chờ 25 hồ sơ (không chặn bàn giao). Đọc [hồ sơ bàn giao](reports/PROJECT-HANDOVER-20261215.json) và [hàng chờ](reports/financial-exception-queue.json) trước mọi lần mở lại. Production verified commit 84bbfdd48bc2d3c539a07be346c2aa94575665c3, run 49586049532; lần full CI + deployment + production PASS commit 39d3a23e10982be5589835ce645b011770e8b4eb. Tác vụ lịch sử đều đang tạm dừng; không tự kích hoạt lại hoặc merge PR cũ. Đồng bộ tuần chưa được xác nhận hoạt động. Chỉ mở lại theo chỉ dẫn mới hoặc bằng chứng nguồn mới trong phạm vi bảo trì được phép. Không đọc lại nhật ký cũ nếu không cần thiết.
+
+---
+
 # Nhật ký dự án — 24/11/2026
 
 ## Quy tắc bắt buộc khi mở cuộc trò chuyện mới
