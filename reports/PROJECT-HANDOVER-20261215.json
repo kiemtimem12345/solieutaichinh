@@ -11,9 +11,9 @@
     "verified_at_utc": "2026-12-15T16:12:27Z",
     "https_exact_sha256": "45/45",
     "json": "41/41",
-    "last_full_validated_and_deployed_commit": "39d3a23e10982be5589835ce645b011770e8b4eb",
-    "validation_run": 49584773365,
-    "pages_deployment_run": 49584768853
+    "last_full_validated_and_deployed_commit": "84bbfdd48bc2d3c539a07be346c2aa94575665c3",
+    "validation_run": 49586050063,
+    "pages_deployment_run": 49586041801
   },
   "primary_scope": {
     "tickers": 32,
@@ -94,6 +94,17 @@
     "policy": "Do not merge or rerun stale PRs merely to close handover. Inspect before any future merge."
   },
   "technical_warning": "Node20 deprecation on legacy actions; not blocking current deploy",
-  "backup": "Git commit immutable snapshot available; external ZIP backup and Library sync not yet verified",
+  "backup": {
+    "status": "verified",
+    "snapshot_commit": "a95acfc8dd63d3d50391c2fea3ce9817c146f4a3",
+    "run": 49586480976,
+    "artifact_id": 16902890011,
+    "files": 784,
+    "sha256": "34d8f1f563fc637e70ac2724978464bb27e96e28f878a0b7dcb986fe4d48bc10",
+    "zip_integrity": "PASS",
+    "manifest_sha256_all_files": "PASS independently after download",
+    "library_sync": "not performed",
+    "contains_raw_pdfs": false
+  },
   "next": "Switch user to other work. Resume only when explicitly requested or relevant new evidence via authorized maintenance."
 }
