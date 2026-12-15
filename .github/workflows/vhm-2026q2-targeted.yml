@@ -1,0 +1,70 @@
+name: VHM Q2 2026 targeted valuation and original statements
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/vhm-2026q2-targeted.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pymupdf==1.26.6
+      - name: Recover only original Q2 and targeted ownership pages
+        run: |
+          python -u - <<'PY'
+          import hashlib,json,urllib.request,time,re
+          from pathlib import Path
+          import fitz
+          a=json.loads(Path("reports/source-audits/VHM-2025Q1-2026Q3-recovery-checkpoint.json").read_text())
+          z=next(x for x in a["periods"] if x["period"]=="2026-Q2")
+          r=next(x for x in json.loads(Path("data/financials-VHM.json").read_text())["items"] if x["period"]=="2026-Q2")
+          expected="83a37704311f6c21c885e5585fd76eee5a5170b3d26ae5571502b1c93c45f98d"
+          assert z["source_sha256"]==expected
+          p=Path(r["source_archive_file"])
+          data=p.read_bytes() if p.is_file() else b""
+          if not data.startswith(b"%PDF"):
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(z["source"].replace(" ","%20"),headers={"User-Agent":"Mozilla/5.0"}),timeout=60) as response:
+                          data=response.read(64*1024*1024+1)
+                      break
+                  except OSError:
+                      if attempt==2: raise
+                      time.sleep(2**attempt)
+          assert data.startswith(b"%PDF") and len(data)<=64*1024*1024
+          assert hashlib.sha256(data).hexdigest()==expected, "source changed; do not substitute another vintage"
+          doc=fitz.open(stream=data,filetype="pdf")
+          n=len(doc); out=Path("evidence/vhm-2026q2");out.mkdir(parents=True,exist_ok=True)
+          # Statements at start; ownership near end of each language segment.
+          # Text search supplements bounded scan windows without claiming ownership verified.
+          selected=set(range(1,min(n,21)+1))
+          text_hits=[]
+          for i,p in enumerate(doc):
+              t=p.get_text()
+              if re.search(r'shares outstanding|outstanding shares|shares in circulation|cổ phiếu đang lưu hành|cổ phiếu lưu hành|số cổ phiếu đã phát hành|number of shares issued',t,re.I):
+                  text_hits.append(i+1)
+                  selected.update(range(max(1,i),min(n,i+2)+1))
+          if not text_hits:
+              for end in sorted(set([n, n//2] if n>90 else [n])):
+                  selected.update(range(max(1,end-27),end+1))
+          manifest={"period":"2026-Q2","pdf_sha256":expected,"pdf_bytes":len(data),"pdf_pages":n,"text_hits":text_hits,"selection":"initial statements plus bounded ownership-note candidates; visual review pending","images":[]}
+          for p in sorted(selected):
+              f=out/f"page-{p:03}.png"
+              doc[p-1].get_pixmap(matrix=fitz.Matrix(1.7,1.7),alpha=False).save(f)
+              manifest["images"].append({"page":p,"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"file":f.name})
+          (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
+          print("PASS pinned original, pages rendered:",n,sorted(selected))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vhm-2026q2-original-targeted
+          path: evidence/vhm-2026q2/
+          retention-days: 14
+          if-no-files-found: error
