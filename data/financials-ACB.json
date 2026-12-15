@@ -1534,11 +1534,11 @@
       "financial_line_items_status": "auto_extracted_pending_visual_review",
       "financial_line_items_source": "reports/raw/ACB/vietstock-acb-2026-priority-20261019/0e27e2eb7262b4c8.zip",
       "financial_line_items_updated_at": "2026-10-27T03:24:07+00:00",
-      "financial_line_items_note": "Trích xuất từ văn bản PDF/ZIP đã lưu; cần đối chiếu trực quan với báo cáo gốc. Doanh thu cũ trùng thu nhập lãi thuần nhưng chưa đủ cấu phần để tái lập tổng thu nhập hoạt động; đã ẩn. Tổng thuế được đối chiếu từ lợi nhuận trước thuế trừ lợi nhuận sau thuế. Dòng tiền tự trích xuất bị ẩn vì tổng các luồng tiền không khớp biến động tiền thuần.",
-      "operating_cash_flow_calculation": "Q1 equals YTD Q1",
-      "investing_cash_flow_calculation": "Q1 equals YTD Q1",
-      "financing_cash_flow_calculation": "Q1 equals YTD Q1",
-      "net_cash_change_calculation": "Q1 equals YTD Q1",
+      "financial_line_items_note": "Signed HSX B03a/B04a income and cash fields independently verified; separate FX; remaining unrelated fields unchanged.",
+      "operating_cash_flow_calculation": "signed original Q1 B04",
+      "investing_cash_flow_calculation": "signed original Q1 B04",
+      "financing_cash_flow_calculation": "signed original Q1 B04",
+      "net_cash_change_calculation": "signed original Q1 B04",
       "financial_line_items_prior_values": {
         "income_tax": -1073956,
         "revenue": 6989162,
@@ -1549,40 +1549,7 @@
         "bank_derivatives_and_other_financial_assets": 324298,
         "financing_cash_flow_ytd": -21775306
       },
-      "financial_line_items_rejected_values": {
-        "operating_cash_flow": {
-          "value": 495410,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "investing_cash_flow": {
-          "value": -336492,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "financing_cash_flow": {
-          "value": 0,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "net_cash_change": {
-          "value": -21775306,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "operating_cash_flow_ytd": {
-          "value": 495410,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "investing_cash_flow_ytd": {
-          "value": -336492,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "financing_cash_flow_ytd": {
-          "value": 0,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        },
-        "net_cash_change_ytd": {
-          "value": -21775306,
-          "reason": "cash-flow components do not reconcile to reported net cash change"
-        }
-      },
+      "financial_line_items_rejected_values": {},
       "income_tax_calculation": "Lợi nhuận trước thuế - lợi nhuận sau thuế; chỉ dùng khi hai tổng lợi nhuận của cùng kỳ đã có.",
       "bank_cash_on_hand": 8157465,
       "bank_deposits_at_state_bank": 17077655,
@@ -1598,7 +1565,7 @@
       "bank_valuable_papers": 155942640,
       "bank_funding_and_trust_liabilities": 17237,
       "bank_other_liabilities": 23153480,
-      "bank_net_interest_income": null,
+      "bank_net_interest_income": 6989162,
       "bank_service_income": 1451747,
       "bank_service_expense": -458837,
       "bank_net_service_income": 992910,
@@ -1650,16 +1617,7 @@
         }
       },
       "bank_provision_expense_calculation": "Lợi nhuận trước dự phòng - lợi nhuận trước thuế; chi phí dự phòng ghi dương như BCTC.",
-      "financial_line_items_rejected_fields": [
-        "financing_cash_flow",
-        "financing_cash_flow_ytd",
-        "investing_cash_flow",
-        "investing_cash_flow_ytd",
-        "net_cash_change",
-        "net_cash_change_ytd",
-        "operating_cash_flow",
-        "operating_cash_flow_ytd"
-      ],
+      "financial_line_items_rejected_fields": [],
       "bank_net_service_income_calculation": "Thu nhập dịch vụ - |chi phí dịch vụ| theo BCTC ngân hàng.",
       "core_financial_extraction_parser_version": "2026-10-23-ngan-vnd-unit-v2-statement-rows",
       "core_financial_extraction_evidence_fingerprint": "8fe04e13498535e7c406c48659fb7e2a9335d9287a60a87477d82a1af20ad3bc",
@@ -1680,7 +1638,7 @@
       "core_financial_extraction_note": "Chỉ tiêu lõi được trích xuất từ văn bản PDF/ZIP đã lưu; chưa xác minh thủ công trên bản PDF.",
       "bank_operating_expenses": 2850503,
       "revenue": 8904665,
-      "revenue_calculation": "Lợi nhuận trước dự phòng + chi phí hoạt động; đối chiếu theo tổng phụ BCTC ngân hàng.",
+      "revenue_calculation": "Sum of seven signed net operating income components; equals pre-provision operating profit plus operating expenses",
       "bank_pre_provision_operating_profit_calculation": "Tổng thu nhập hoạt động - |chi phí hoạt động| theo BCTC ngân hàng.",
       "bank_trading_securities_net": 185563,
       "bank_other_operating_net": 229684,
@@ -1708,8 +1666,87 @@
           "method": "Two tables omit NCI, exact components and assets less liabilities; original visual pending",
           "volume_crosscheck_status": "matched",
           "equity_verification": "cross_source_exact_accepted_for_pb_original_visual_pending"
-        }
-      }
+        },
+        "quarter_cashflow_status": "signed_same_basis_verified",
+        "quarter_cashflow_note": "signed original Q1 B04",
+        "signed_hsx_b03_b04_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2456107/20260422%20-%20ACB%20-%20BCTC%20Hop%20nhat%20Quy%201%20nam%202026.pdf",
+        "signed_hsx_pdf_pages": [
+          4,
+          6,
+          7,
+          8
+        ],
+        "cash_income_audit": "reports/source-audits/ACB-2026Q1-Q2-HSX-signed-cash-income.json"
+      },
+      "bank_interest_income": 17220377,
+      "bank_interest_expense": -10231215,
+      "bank_fx_net_income": 482922,
+      "bank_investment_securities_net": -593,
+      "income_tax_deferred": 26206,
+      "operating_cash_flow": -21438814,
+      "investing_cash_flow": -336492,
+      "financing_cash_flow": 0,
+      "net_cash_change": -21775306,
+      "foreign_exchange_effect": -89055,
+      "capital_expenditure": -351773,
+      "dividends_paid": 0,
+      "operating_cash_flow_ytd": -21438814,
+      "investing_cash_flow_ytd": -336492,
+      "financing_cash_flow_ytd": 0,
+      "net_cash_change_ytd": -21775306,
+      "foreign_exchange_effect_ytd": -89055,
+      "capital_expenditure_ytd": -351773,
+      "dividends_paid_ytd": 0,
+      "cash_beginning_reported_ytd": 163213792,
+      "cash_beginning": 163213792,
+      "cash_ending": 141349431,
+      "cash_ending_ytd": 141349431,
+      "cash_fx_effect": -89055,
+      "cash_fx_effect_ytd": -89055,
+      "financial_line_items_manually_verified_fields": [
+        "bank_interest_income",
+        "bank_interest_expense",
+        "bank_net_interest_income",
+        "bank_service_income",
+        "bank_service_expense",
+        "bank_net_service_income",
+        "bank_fx_net_income",
+        "bank_trading_securities_net",
+        "bank_investment_securities_net",
+        "bank_other_operating_net",
+        "bank_dividend_and_capital_income",
+        "revenue",
+        "bank_operating_expenses",
+        "bank_pre_provision_operating_profit",
+        "operating_profit",
+        "bank_provision_expense",
+        "pretax_profit",
+        "income_tax_current",
+        "income_tax_deferred",
+        "income_tax",
+        "net_profit",
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow",
+        "net_cash_change",
+        "foreign_exchange_effect",
+        "capital_expenditure",
+        "dividends_paid",
+        "operating_cash_flow_ytd",
+        "investing_cash_flow_ytd",
+        "financing_cash_flow_ytd",
+        "net_cash_change_ytd",
+        "foreign_exchange_effect_ytd",
+        "capital_expenditure_ytd",
+        "dividends_paid_ytd",
+        "cash_beginning_reported_ytd",
+        "cash_beginning",
+        "cash_ending",
+        "cash_ending_ytd",
+        "cash_fx_effect",
+        "cash_fx_effect_ytd"
+      ],
+      "cashflow_quarter_basis": "signed original Q1 B04"
     },
     {
       "symbol": "ACB",
@@ -1762,7 +1799,7 @@
       "bank_funding_and_trust_liabilities": 14546,
       "bank_other_liabilities": 23520322,
       "bank_interest_income": 20080123,
-      "bank_net_interest_income": null,
+      "bank_net_interest_income": 7784691,
       "bank_service_income": 1273026,
       "bank_service_expense": -447593,
       "bank_net_service_income": 825433,
@@ -1816,10 +1853,10 @@
       "financial_line_items_status": "auto_extracted_pending_visual_review",
       "financial_line_items_source": "reports/raw/ACB/vietstock-acb-2026-priority-20261019/db55bb607d254aee.pdf",
       "financial_line_items_updated_at": "2026-10-27T03:24:07+00:00",
-      "financial_line_items_note": "Trích xuất từ văn bản PDF/ZIP đã lưu; cần đối chiếu trực quan với báo cáo gốc. Tổng thuế được đối chiếu từ lợi nhuận trước thuế trừ lợi nhuận sau thuế. Doanh thu cũ trùng thu nhập lãi thuần nhưng chưa đủ cấu phần để tái lập tổng thu nhập hoạt động; đã ẩn. Một số chỉ tiêu bị giữ trống vì không vượt qua kiểm tra cân đối kế toán hoặc đối chiếu chéo; xem danh sách trường bị loại.",
-      "operating_cash_flow": null,
-      "financing_cash_flow": null,
-      "net_cash_change": null,
+      "financial_line_items_note": "Signed HSX B03a/B04a income and cash fields independently verified; separate FX; remaining unrelated fields unchanged.",
+      "operating_cash_flow": -20936020,
+      "financing_cash_flow": -3595660,
+      "net_cash_change": -24783036,
       "financial_line_items_prior_values": {
         "income_tax": -1076615,
         "revenue": 7784691,
@@ -1827,21 +1864,16 @@
         "bank_provision_expense": -1060172,
         "bank_net_interest_income": 7784691,
         "bank_net_service_income": 825433,
-        "bank_pre_provision_operating_profit": 6427073
+        "bank_pre_provision_operating_profit": 6427073,
+        "bank_other_operating_net": 476691
       },
-      "financial_line_items_rejected_values": {
-        "revenue": {
-          "value": 7784691,
-          "reason": "legacy parser mapped net interest income into total bank operating income"
-        }
-      },
+      "financial_line_items_rejected_values": {},
       "income_tax_calculation": "Lợi nhuận trước thuế - lợi nhuận sau thuế; chỉ dùng khi hai tổng lợi nhuận của cùng kỳ đã có.",
       "financial_line_items_schema_version": "2026-10-27-note-reference-alias-and-manual-guards-v8",
       "financial_line_items_schema_updated_at": "2026-10-27T03:24:07+00:00",
       "financial_line_items_rejected_fields": [
         "bank_investment_securities_magnitude",
-        "bank_valuable_papers_magnitude",
-        "revenue"
+        "bank_valuable_papers_magnitude"
       ],
       "bank_net_service_income_calculation": "Thu nhập dịch vụ - |chi phí dịch vụ| theo BCTC ngân hàng.",
       "core_financial_extraction_parser_version": "2026-10-23-ngan-vnd-unit-v2-statement-rows",
@@ -1867,7 +1899,7 @@
       "financial_line_items_rejected_updated_at": "2026-10-25T06:57:29+00:00",
       "bank_operating_expenses": 2715827,
       "bank_trading_securities_net": 41335,
-      "bank_other_operating_net": 476691,
+      "bank_other_operating_net": 176691,
       "financial_line_items_value_corrections": {
         "bank_operating_expenses": {
           "previous_value": -2715827,
@@ -1931,8 +1963,8 @@
           },
           "basis": "signed Q2 and KPMG reviewed H1 agree; Q1 standalone unresolved"
         },
-        "quarter_cashflow_status": "pending_comparable_basis_and_reviewed_h1",
-        "quarter_cashflow_note": "H1 reviewed verified; signed Q1 B04 still missing. Do not derive Q2 until Q1 verified.",
+        "quarter_cashflow_status": "signed_same_basis_verified",
+        "quarter_cashflow_note": "signed original H1 minus signed Q1; H1 matches KPMG reviewed totals",
         "pb_basis": {
           "scope": "consolidated",
           "basis_type": "issuer_reported_ordinary_outstanding",
@@ -1948,7 +1980,14 @@
           "method": "Complete equity components, no NCI line in consolidated issuer statement; Q3/Q4 2025 ownership and omission policy explicitly verified.",
           "volume_crosscheck_status": "matched",
           "equity_verification": "equity_components_verified_nci_zero_pb_ready"
-        }
+        },
+        "signed_hsx_b03_b04_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2481678/20260722%20-%20ACB%20-%20BCTC%20hop%20nhat%20Quy%202%20nam%202026.pdf",
+        "signed_hsx_pdf_pages": [
+          6,
+          7,
+          8
+        ],
+        "cash_income_audit": "reports/source-audits/ACB-2026Q1-Q2-HSX-signed-cash-income.json"
       },
       "investing_cash_flow_ytd": -587848,
       "foreign_exchange_effect_ytd": -122407,
@@ -1957,11 +1996,11 @@
       "cash_ending": 116533043,
       "capital_expenditure_ytd": -446854,
       "dividends_paid_ytd": -3595660,
-      "investing_cash_flow": null,
-      "cash_beginning": null,
-      "foreign_exchange_effect": null,
-      "capital_expenditure": null,
-      "dividends_paid": null,
+      "investing_cash_flow": -251356,
+      "cash_beginning": 141349431,
+      "foreign_exchange_effect": -33352,
+      "capital_expenditure": -95081,
+      "dividends_paid": -3595660,
       "price": 22650,
       "shares_outstanding": 5804421957,
       "bvps": 17110.147872731577,
@@ -1969,7 +2008,64 @@
       "market_cap": 131470157.32605,
       "parent_equity": 99314518,
       "non_controlling_interest_equity": 0,
-      "bank_non_controlling_equity": 0
+      "bank_non_controlling_equity": 0,
+      "bank_interest_expense": -12295432,
+      "bank_fx_net_income": 293011,
+      "bank_investment_securities_net": -21303,
+      "revenue": 9142900,
+      "operating_profit": 6427073,
+      "income_tax_deferred": 2192,
+      "cash_fx_effect": -33352,
+      "cash_fx_effect_ytd": -122407,
+      "financial_line_items_manually_verified_fields": [
+        "bank_interest_income",
+        "bank_interest_expense",
+        "bank_net_interest_income",
+        "bank_service_income",
+        "bank_service_expense",
+        "bank_net_service_income",
+        "bank_fx_net_income",
+        "bank_trading_securities_net",
+        "bank_investment_securities_net",
+        "bank_other_operating_net",
+        "bank_dividend_and_capital_income",
+        "revenue",
+        "bank_operating_expenses",
+        "bank_pre_provision_operating_profit",
+        "operating_profit",
+        "bank_provision_expense",
+        "pretax_profit",
+        "income_tax_current",
+        "income_tax_deferred",
+        "income_tax",
+        "net_profit",
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow",
+        "net_cash_change",
+        "foreign_exchange_effect",
+        "capital_expenditure",
+        "dividends_paid",
+        "operating_cash_flow_ytd",
+        "investing_cash_flow_ytd",
+        "financing_cash_flow_ytd",
+        "net_cash_change_ytd",
+        "foreign_exchange_effect_ytd",
+        "capital_expenditure_ytd",
+        "dividends_paid_ytd",
+        "cash_beginning_reported_ytd",
+        "cash_beginning",
+        "cash_ending",
+        "cash_ending_ytd",
+        "cash_fx_effect",
+        "cash_fx_effect_ytd"
+      ],
+      "cashflow_quarter_basis": "signed original H1 minus signed Q1; H1 matches KPMG reviewed totals",
+      "operating_cash_flow_calculation": "signed original H1 minus signed Q1; H1 matches KPMG reviewed totals",
+      "investing_cash_flow_calculation": "signed original H1 minus signed Q1; H1 matches KPMG reviewed totals",
+      "financing_cash_flow_calculation": "signed original H1 minus signed Q1; H1 matches KPMG reviewed totals",
+      "net_cash_change_calculation": "signed original H1 minus signed Q1; H1 matches KPMG reviewed totals",
+      "revenue_calculation": "Sum of seven signed net operating income components; equals pre-provision operating profit plus operating expenses"
     },
     {
       "symbol": "ACB",
