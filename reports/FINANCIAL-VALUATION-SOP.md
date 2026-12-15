@@ -76,3 +76,7 @@
 
 ### Quy tắc ưu tiên công bố HSX — người dùng phê duyệt 2026-12-11
 - Lưu bản gốc và các phiên bản sửa đổi tách biệt bằng URL, ngày công bố, SHA-256, trang và phạm vi. Không trộn số giữa phiên bản; nếu bản HSX có lỗi nội bộ, giữ nguyên dữ kiện gốc trong ledger, ghi sai lệch, đối chiếu bản đính chính chính thức; không coi nguồn ưu tiên là lý do bỏ qua đẳng thức kế toán. Phân biệt chỉ tiêu công bố và chỉ tiêu phân tích suy ra. HCM: số B03 lũy kế theo bản công bố chính thức là cơ sở chuẩn; CFO riêng Q3 theo cơ sở mới vẫn thiếu cầu nối tháng 6, không gán CFO quy đổi làm số HSX công bố.
+
+### Bổ sung kiểm soát KBC — 2026-12-15
+- Khi B01 cũ lưu số làm tròn triệu VND, dùng số nguyên VND từ cùng B01 để tính định giá, lưu chênh lệch làm tròn và kiểm thử không quá 500.000 VND; không tự sửa các dòng B01–B03 khác. Nếu khác phiên bản, đối chiếu và ghi riêng, không coi là sai số làm tròn.
+- Vốn khác do công ty con vốn hóa lợi nhuận thuộc công ty mẹ được giữ trong giá trị sổ sách công ty mẹ khi thuyết minh xác nhận; không loại theo tên khoản mục. Ngày hoàn tất phát hành và số cổ phiếu thực tế theo doanh nghiệp ưu tiên hơn ngày lưu ký/niêm yết đơn thuần. Bộ kiểm thử null cũ chỉ được thay bằng kiểm thử định giá có đủ chứng cứ, không vô hiệu hóa các kiểm tra BCTC và ngoại lệ.
