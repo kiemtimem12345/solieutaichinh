@@ -1,0 +1,22 @@
+{
+  "ticker": "VHM",
+  "valuation_status": "complete",
+  "pb": [
+    1.03,
+    1.48,
+    1.95,
+    2.16,
+    1.61,
+    2.4,
+    1.96
+  ],
+  "deployment_commit": "39d3a23e10982be5589835ce645b011770e8b4eb",
+  "source_merge": "cbbb393f1e2b9ca4525bc1ff7794d3d38f5d770d",
+  "runs": {
+    "validation": 49584773365,
+    "deployment": 49584768853,
+    "production_verification": 49584773143
+  },
+  "production_evidence": "45/45 HTTPS exact SHA256, 41 JSON; 2026-12-15T16:06:37Z",
+  "nonblocking_exceptions": "see financial-exception-queue.json"
+}
