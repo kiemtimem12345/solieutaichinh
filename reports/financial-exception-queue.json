@@ -220,6 +220,56 @@
       "evidence_ledger": "reports/source-audits/KBC-2026Q3-visual-vnd-reviewed-H1.json",
       "reason": "Signed 9M code22 zero vs reviewed H1 +6000000000 VND, code25 -712000000000 vs H1 -715900178082 VND. Quarter subtraction produces negative receipt -6000000000 and positive signed expenditure +3900178082; retain signed YTD and exact quarterly CFI, hold both gross quarter fields null.",
       "next_evidence_step": "Seek issuer explanation or corrected comparable B03 and FY2026 audited notes; do not repeat source verification without new evidence."
+    },
+    {
+      "id": "VHM-2025Q3-gross-vintage",
+      "ticker": "VHM",
+      "period": "2025-Q3",
+      "status": "pending_comparable_gross_cashflow_source",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "evidence_ledger": "reports/source-audits/VHM-2025Q1-2026Q3-recovery-checkpoint.json",
+      "quarantined_gross_fields_million_vnd": {
+        "investment_disbursements": 9183911,
+        "investment_recoveries": -184559,
+        "dividends_paid": 987282
+      },
+      "reason": "Quarter subtraction of signed cumulative gross cash flow lines yields reversed economic signs. Keep original YTD and verified aggregate cash flow; withhold only affected quarter gross fields, without inferring causes.",
+      "next_evidence_step": "Seek issuer explanation or corrected same-vintage comparison; inspect next audited statements if relevant; do not rerun identical verified sources."
+    },
+    {
+      "id": "VHM-2025Q4-gross-vintage",
+      "ticker": "VHM",
+      "period": "2025-Q4",
+      "status": "pending_comparable_gross_cashflow_source",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "evidence_ledger": "reports/source-audits/VHM-2025Q1-2026Q3-recovery-checkpoint.json",
+      "quarantined_gross_fields_million_vnd": {
+        "asset_disposal_proceeds": -26733
+      },
+      "reason": "Quarter subtraction of signed cumulative gross cash flow lines yields reversed economic signs. Keep original YTD and verified aggregate cash flow; withhold only affected quarter gross fields, without inferring causes.",
+      "next_evidence_step": "Seek issuer explanation or corrected same-vintage comparison; inspect next audited statements if relevant; do not rerun identical verified sources."
+    },
+    {
+      "id": "VHM-2026Q2-gross-vintage",
+      "ticker": "VHM",
+      "period": "2026-Q2",
+      "status": "pending_comparable_gross_cashflow_source",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "evidence_ledger": "reports/source-audits/VHM-2025Q1-2026Q3-recovery-checkpoint.json",
+      "quarantined_gross_fields_million_vnd": {
+        "investment_disbursements": 6229181
+      },
+      "reason": "Quarter subtraction of signed cumulative gross cash flow lines yields reversed economic signs. Keep original YTD and verified aggregate cash flow; withhold only affected quarter gross fields, without inferring causes.",
+      "next_evidence_step": "Seek issuer explanation or corrected same-vintage comparison; inspect next audited statements if relevant; do not rerun identical verified sources."
     }
   ]
 }
