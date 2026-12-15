@@ -270,6 +270,196 @@
       },
       "reason": "Quarter subtraction of signed cumulative gross cash flow lines yields reversed economic signs. Keep original YTD and verified aggregate cash flow; withhold only affected quarter gross fields, without inferring causes.",
       "next_evidence_step": "Seek issuer explanation or corrected same-vintage comparison; inspect next audited statements if relevant; do not rerun identical verified sources."
+    },
+    {
+      "id": "ACB-2026Q1-primary-handover-gap",
+      "ticker": "ACB",
+      "period": "2026-Q1",
+      "scope": "primary",
+      "status": "handover_unresolved_source_gap",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "fields": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow"
+      ],
+      "reason": "Cash reconciliation failed; original same-scope Q1 statement and exact FX-aware bridge required.",
+      "evidence_ledger": "data/financials-ACB.json",
+      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+    },
+    {
+      "id": "ACB-2026Q2-primary-handover-gap",
+      "ticker": "ACB",
+      "period": "2026-Q2",
+      "scope": "primary",
+      "status": "handover_unresolved_source_gap",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "fields": [
+        "revenue",
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow"
+      ],
+      "reason": "Bank total operating income and original/reviewed H1 cash comparable basis pending.",
+      "evidence_ledger": "data/financials-ACB.json",
+      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+    },
+    {
+      "id": "DPG-2026Q2-primary-handover-gap",
+      "ticker": "DPG",
+      "period": "2026-Q2",
+      "scope": "primary",
+      "status": "handover_unresolved_source_gap",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "fields": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow"
+      ],
+      "reason": "Comparable H1 reviewed and Q1 cash bridge pending.",
+      "evidence_ledger": "data/financials-DPG.json",
+      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+    },
+    {
+      "id": "HHV-2026Q2-primary-handover-gap",
+      "ticker": "HHV",
+      "period": "2026-Q2",
+      "scope": "primary",
+      "status": "handover_unresolved_source_gap",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "fields": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow"
+      ],
+      "reason": "Original YTD verified, separate quarter bridge pending.",
+      "evidence_ledger": "data/financials-HHV.json",
+      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+    },
+    {
+      "id": "GEG-2026Q2-primary-handover-gap",
+      "ticker": "GEG",
+      "period": "2026-Q2",
+      "scope": "primary",
+      "status": "handover_unresolved_source_gap",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "fields": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow"
+      ],
+      "reason": "Previously accepted source-vintage exception pending signed FY2026 annual audit.",
+      "evidence_ledger": "data/financials-GEG.json",
+      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+    },
+    {
+      "id": "IDC-2026Q2-primary-handover-gap",
+      "ticker": "IDC",
+      "period": "2026-Q2",
+      "scope": "primary",
+      "status": "handover_unresolved_source_gap",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "fields": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow"
+      ],
+      "reason": "Previously accepted source-vintage exception pending signed FY2026 annual audit.",
+      "evidence_ledger": "data/financials-IDC.json",
+      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+    },
+    {
+      "id": "NLG-2026Q2-primary-handover-gap",
+      "ticker": "NLG",
+      "period": "2026-Q2",
+      "scope": "primary",
+      "status": "handover_unresolved_source_gap",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "fields": [
+        "operating_cash_flow"
+      ],
+      "reason": "Mixed-vintage opening classification; comparable Q1 restated cash basis required.",
+      "evidence_ledger": "data/financials-NLG.json",
+      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+    },
+    {
+      "id": "PLX-2025Q4-primary-handover-gap",
+      "ticker": "PLX",
+      "period": "2025-Q4",
+      "scope": "primary",
+      "status": "handover_unresolved_source_gap",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "fields": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow"
+      ],
+      "reason": "Original versus audited FY vintage conflict.",
+      "evidence_ledger": "data/financials-PLX.json",
+      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+    },
+    {
+      "id": "PLX-2026Q3-parent-handover-gap",
+      "ticker": "PLX",
+      "period": "2026-Q3",
+      "scope": "parent",
+      "status": "handover_unresolved_source_gap",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "fields": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow",
+        "roa",
+        "roe"
+      ],
+      "reason": "Parent-only extra report; official B03 CFF discrepancy, same-scope H1 needed; missing parent ratios need verified opening balance.",
+      "evidence_ledger": "data/financials-PLX.json",
+      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+    },
+    {
+      "id": "GEG-2026Q3-parent-handover-gap",
+      "ticker": "GEG",
+      "period": "2026-Q3",
+      "scope": "parent",
+      "status": "handover_unresolved_source_gap",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "fields": [
+        "roa",
+        "roe"
+      ],
+      "reason": "Parent-only extra report; opening-balance evidence needed for ratios.",
+      "evidence_ledger": "data/financials-GEG.json",
+      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
     }
   ]
 }
