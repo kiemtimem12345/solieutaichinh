@@ -147,7 +147,7 @@ for key,field,expected in (("roa","total_assets","5.54"),("roe","equity","18.02"
 parent_basis=parent["source_validation"]["derived_ratio_basis"]
 parent_audit=json.loads((Path(__file__).resolve().parents[1]/parent_basis["opening_audit"]).read_text(),parse_float=Decimal)
 assert parent_basis["scope"]==parent_audit["scope"]=="parent_company"
-assert parent["roa"]==Decimal("8.27") and parent["roe"]==Decimal("22.85")
-assert parent_audit["original_ratio"]=={"roa":parent["roa"],"roe":parent["roe"]}
+assert Decimal(str(parent["roa"]))==Decimal("8.27") and Decimal(str(parent["roe"]))==Decimal("22.85")
+assert parent_audit["original_ratio"]=={k:Decimal(str(parent[k])) for k in ("roa","roe")}
 assert parent.get("pb") is None
 print("PASS PLX Q3 2026 consolidated ROA 5.54 and ROE 18.02; parent scope isolated")
