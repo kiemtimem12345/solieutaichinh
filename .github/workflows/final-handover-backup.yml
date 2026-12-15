@@ -1,0 +1,83 @@
+name: Final handover snapshot and backup (read-only)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/final-handover-backup.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a95acfc8dd63d3d50391c2fea3ce9817c146f4a3
+      - name: Check handover coverage and create manifest ZIP
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from decimal import Decimal
+          from hashlib import sha256
+          import json, zipfile, math
+          periods=[f"{y}-Q{q}" for y in (2025,2026) for q in range(1,5) if (y,q)<=(2026,3)]
+          paths=sorted(Path("data").glob("financials-*.json"))
+          assert len(paths)==32
+          assert len(list(Path("data").glob("*.json")))==41
+          primary=[]; extra=0
+          for p in paths:
+              d=json.loads(p.read_text(),parse_float=Decimal)
+              rows=d["items"]; sym=d["symbol"]
+              assert p.stem=="financials-"+sym
+              assert len(rows)<=20
+              for period in periods:
+                  rr=[r for r in rows if r["period"]==period]
+                  assert rr,(sym,period)
+                  if len(rr)>1:
+                      rr=[r for r in rr if "hợp nhất" in r.get("report_type","").lower() or r.get("source_validation",{}).get("source_scope")=="consolidated"]
+                  assert len(rr)==1,(sym,period,"ambiguous primary scope")
+                  primary.append((sym,rr[0]))
+              assert all(r["period"] in periods for r in rows)
+              extra+=len(rows)-7
+          def num(x): return isinstance(x,(int,float,Decimal)) and not isinstance(x,bool) and math.isfinite(x)
+          for s,r in primary:
+              for k in ("total_assets","total_liabilities","equity","net_profit","roa","roe"):
+                  assert num(r.get(k)),(s,r["period"],k)
+              assert abs(r["total_assets"]-r["total_liabilities"]-r["equity"])<=1,(s,r["period"])
+          blank=[(s,r["period"]) for s,r in primary if not num(r.get("pb"))]
+          assert set(blank)=={(s,p) for s in ("TCX","VCK") for p in periods[:3]}
+          assert all(r.get("source_validation",{}).get("pb_applicability",{}).get("status")=="not_applicable_prelisting" for s,r in primary if (s,r["period"]) in blank)
+          cash=[(s,r["period"]) for s,r in primary if any(not num(r.get(k)) for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow"))]
+          revenue=[(s,r["period"]) for s,r in primary if not num(r.get("revenue"))]
+          assert len(primary)==224 and extra==3 and len(cash)==9 and revenue==[("ACB","2026-Q2")]
+          report={"baseline":"a95acfc8dd63d3d50391c2fea3ce9817c146f4a3","primary_records":len(primary),"parent_extra":extra,"pb_numeric":len(primary)-len(blank),"prelisting":blank,"missing_quarter_cash":cash,"missing_revenue":revenue}
+          print("PASS handover coverage",json.dumps(report))
+          out=Path("handover");out.mkdir(exist_ok=True)
+          selected=set(Path("data").glob("*.json"))
+          selected.update(Path("reports/source-audits").glob("*.json"))
+          selected.update(Path("scripts").glob("*.py"))
+          selected.update(Path("scripts").glob("*.cjs"))
+          selected.update(Path(".github/workflows").glob("*.yml"))
+          selected.update(Path("docs").glob("*.md"))
+          selected.update(Path(p) for p in ("PROJECT-JOURNAL-LATEST.md","PROJECT_AUTOMATION_RULES.md","reports/FINANCIAL-VALUATION-SOP.md","reports/financial-exception-queue.json","reports/PROJECT-HANDOVER-20261215.json","index.html","assets/app.js","assets/styles.css"))
+          manifest={}
+          with zipfile.ZipFile(out/"solieutaichinh-handover-20261215.zip","w",zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(selected):
+                  assert p.is_file()
+                  data=p.read_bytes()
+                  if p.suffix==".json": json.loads(data)
+                  manifest[p.as_posix()]=sha256(data).hexdigest()
+                  z.writestr(p.as_posix(),data)
+              z.writestr("HANDOVER-MANIFEST.json",json.dumps({"coverage":report,"sha256":manifest},indent=2))
+          with zipfile.ZipFile(out/"solieutaichinh-handover-20261215.zip") as z:
+              assert z.testzip() is None
+              for p,h in manifest.items(): assert sha256(z.read(p)).hexdigest()==h
+          print("PASS ZIP integrity and SHA256:",len(manifest),"files")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: solieutaichinh-handover-20261215
+          path: handover/solieutaichinh-handover-20261215.zip
+          retention-days: 90
+          if-no-files-found: error
