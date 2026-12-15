@@ -1,0 +1,36 @@
+{
+  "ticker": "GEG",
+  "scope": "parent",
+  "unit": "VND",
+  "opening_period": "2026-Q2",
+  "closing_period": "2026-Q3",
+  "opening_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2484429/20260729%20-%20GEG%20-%20BCTC%20rieng%20le%20Q2.2026%20%26%20giai%20trinh.pdf",
+  "opening_visual_pages_1_based": [
+    4,
+    5
+  ],
+  "opening_signed_report_visual_verified": true,
+  "opening_vnd": {
+    "assets": 6373012768417,
+    "liabilities": 1501259948426,
+    "equity": 4871752819991,
+    "cash": 10288634383
+  },
+  "closing_source": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2509731/20261030%20-%20GEG%20-%20BCTC%20rieng%20le%20Q3.2026%20%2B%20giai%20trinh.pdf",
+  "closing_basis": "existing verified Q3 parent snapshot; not re-extracted",
+  "closing_vnd": {
+    "assets": 6318693100184,
+    "liabilities": 1408903673555,
+    "equity": 4909789426629,
+    "cash": 23939007782
+  },
+  "net_profit_vnd": 38036606638,
+  "checks": {
+    "opening_balance": 0,
+    "closing_balance": 0,
+    "opening_cash_matches_Q3": 0
+  },
+  "roa": 2.4,
+  "roe": 3.11,
+  "pb_policy": "Do not apply stock P/B to separate parent-only balance sheet; consolidated P/B unchanged."
+}
