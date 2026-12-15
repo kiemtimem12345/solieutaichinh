@@ -54,7 +54,20 @@ for i,q in enumerate(rows[1:],1):
         assert q[k]==(q["net_profit"]*400/d).quantize(D(".01"),rounding=ROUND_HALF_UP)==D(v)
     assert abs(D(q["average_total_assets"])-a)<D("0.000001")
     assert abs(D(q["average_equity"])-e)<D("0.000001")
-for q in all_rows:
-    if "hợp nhất" not in q["report_type"]:
-        assert q.get("roa") is None and q.get("roe") is None
+parents=[q for q in all_rows if "hợp nhất" not in q["report_type"]]
+assert len(parents)==1
+p=parents[0]
+z=json.loads(Path("reports/source-audits/GEG-2026Q3-parent-ratios-HSX-Q2.json").read_text(),parse_float=D)
+o,c=z["opening_vnd"],z["closing_vnd"]
+assert z["scope"]=="parent" and z["opening_signed_report_visual_verified"]
+assert p["period"]=="2026-Q3" and p["source_validation"]["company_parent_or_consolidated"]=="parent"
+for x in (o,c): assert x["assets"]==x["liabilities"]+x["equity"]
+assert p["total_assets"]*1000000==c["assets"] and p["equity"]*1000000==c["equity"]
+assert p["cash_beginning"]*1000000==o["cash"]
+assert p["net_profit"]*1000000==z["net_profit_vnd"]
+for k,field,expected in (("roa","assets",D("2.40")),("roe","equity",D("3.11"))):
+    avg=(D(o[field])+D(c[field]))/2
+    assert p[k]==(D(z["net_profit_vnd"])*400/avg).quantize(D(".01"),rounding=ROUND_HALF_UP)==expected
+assert p.get("pb") is None
+assert p["source_validation"]["derived_ratio_basis"]["scope"]=="parent"
 print("PASS GEG seven consolidated quarterly ratios; parent scope isolated")
