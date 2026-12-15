@@ -1,0 +1,24 @@
+{
+  "ticker": "KBC",
+  "valuation_status": "complete",
+  "periods": 7,
+  "pb": [
+    1.22,
+    1.05,
+    1.4,
+    1.34,
+    1.2,
+    1.15,
+    0.92
+  ],
+  "deployment_commit": "4be3924d2c8848b596f90e856254b3fb9a0f518a",
+  "runs": {
+    "validation": 49539600841,
+    "deployment": 49539597934,
+    "production_verification": 49539600926,
+    "smoke_job": 152524925964
+  },
+  "production_evidence": "2026-12-15T12:26:24Z; 45/45 HTTPS exact SHA256 match, all 41 JSON including 32 financial files",
+  "remaining_nonblocking_exception": "KBC-2026Q3-code22-25-vintage; do not reopen absent new evidence",
+  "next": "VHM remaining valuation periods only"
+}
