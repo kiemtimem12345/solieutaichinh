@@ -1,0 +1,46 @@
+{
+  "ticker": "NVL",
+  "prior_checkpoint": "1e3617b808070f5850d3f0f7247f628c68659531",
+  "status": "registered_share_bridge_verified_outstanding_and_equity_vintage_pending",
+  "source": "https://vsdc.vn/vi/s-detail/4563",
+  "june_notice": "https://vsdc.vn/vi/ad1/197585",
+  "registered_share_events": [
+    [
+      "2025-10-28",
+      97505226
+    ],
+    [
+      "2026-01-22",
+      163658391
+    ],
+    [
+      "2026-02-13",
+      20750394
+    ],
+    [
+      "2026-05-12",
+      2477925
+    ],
+    [
+      "2026-06-30",
+      167571498
+    ]
+  ],
+  "registered_shares_at_quarter_end": {
+    "2025-Q1": 1950104538,
+    "2025-Q2": 1950104538,
+    "2025-Q3": 1950104538,
+    "2025-Q4": 2047609764,
+    "2026-Q1": 2232018549,
+    "2026-Q2": 2402067972,
+    "2026-Q3": 2402067972
+  },
+  "checks": {
+    "restatement_difference": 184408785,
+    "jan_feb_sum": 184408785,
+    "june_registration_date": "2026-06-30",
+    "june_notice_date": "2026-07-01"
+  },
+  "guardrail": "Registered shares are not automatically identical to outstanding shares; verify issuer notes, treasury shares and issuance completion date. Match equity vintage and document any difference between book capital and registered count. Do not promote provisional PB yet.",
+  "next": "Confirm issuer note 26 and Q3 exact NCI; reconcile Q4 audited equity with restated comparative and Q2 June bonus recognition; calculate then CI."
+}
