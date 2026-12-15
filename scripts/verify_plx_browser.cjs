@@ -50,7 +50,9 @@ for(const unit of ['billion','million']){
  }
 }
 await page.locator('#stockReportBasis').selectOption('separate');
-for(const label of [/^ROA \(%\)$/i,/^ROE \(%\)$/i,/^P\/B \(lần\)$/i])assert.equal(await cell(label,'Q3/2026'),'—');
+assert.ok(Math.abs(percent(await cell(/^ROA \(%\)$/i,'Q3/2026'))-8.27)<=0.0500001);
+assert.ok(Math.abs(percent(await cell(/^ROE \(%\)$/i,'Q3/2026'))-22.85)<=0.0500001);
+assert.equal(await cell(/^P\/B \(lần\)$/i,'Q3/2026'),'—');
 console.log('PLX Q3 consolidated ratios in both units; parent isolated');
 assert.deepEqual(errors,[]);
 console.log('PLX browser acceptance checks passed');
