@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-15",
+  "repository": "kiemtimem12345/solieutaichinh",
+  "website": "https://solieutaichinh.online/",
+  "status": "historical_valuation_phase_complete_production_verified; handover_with_documented_unresolved_statement_fields",
+  "audited_data_commit": "39d3a23e10982be5589835ce645b011770e8b4eb",
+  "exception_checkpoint": "84bbfdd48bc2d3c539a07be346c2aa94575665c3",
+  "production": {
+    "run": 49586049532,
+    "job": 152690185444,
+    "verified_at_utc": "2026-12-15T16:12:27Z",
+    "https_exact_sha256": "45/45",
+    "json": "41/41",
+    "last_full_validated_and_deployed_commit": "39d3a23e10982be5589835ce645b011770e8b4eb",
+    "validation_run": 49584773365,
+    "pages_deployment_run": 49584768853
+  },
+  "primary_scope": {
+    "tickers": 32,
+    "periods_per_ticker": 7,
+    "period_start": "2025-Q1",
+    "period_end": "2026-Q3",
+    "records": 224,
+    "financial_files": 32,
+    "extra_parent_records": 3,
+    "total_records": 227,
+    "assets_liabilities_equity_and_net_profit_numeric": 224,
+    "roa_roe_numeric": 224,
+    "pb_numeric": 218,
+    "pb_not_applicable_prelisting": {
+      "TCX": [
+        "2025-Q1",
+        "2025-Q2",
+        "2025-Q3"
+      ],
+      "VCK": [
+        "2025-Q1",
+        "2025-Q2",
+        "2025-Q3"
+      ]
+    },
+    "revenue_numeric": 223,
+    "all_three_quarter_cashflow_totals_numeric": 215,
+    "quarter_cashflow_missing_periods": {
+      "ACB": [
+        "2026-Q1",
+        "2026-Q2"
+      ],
+      "DPG": [
+        "2026-Q2"
+      ],
+      "GEG": [
+        "2026-Q2"
+      ],
+      "HCM": [
+        "2026-Q3"
+      ],
+      "HHV": [
+        "2026-Q2"
+      ],
+      "IDC": [
+        "2026-Q2"
+      ],
+      "NLG": [
+        "2026-Q2"
+      ],
+      "PLX": [
+        "2025-Q4"
+      ]
+    },
+    "scope_method": "One primary report per symbol-period; issuer standalone where applicable, not artificially labeled consolidated. GAS GEG PLX additionally have separate parent Q3 reports.",
+    "note": "Numeric presence and balance checks are not new independent visual source certification of every detail; historical detailed source audits remain authoritative."
+  },
+  "exceptions": {
+    "queue_path": "reports/financial-exception-queue.json",
+    "entries": 25,
+    "blocking": 0,
+    "policy": "No fabrication; no auto-rerun of historical gaps; reopen only with relevant new signed source or explicit instruction."
+  },
+  "automation": {
+    "status": "all existing project tasks paused; weekly sync not verified active",
+    "old_repo": "kiemtimem123/so-lieu",
+    "maintenance": "Keep current paused state on user request to close work; when reactivating update repo and scope, only new periods, maintain 20-period cap and CI/live gates.",
+    "full_automatic_ingestion_verified": false
+  },
+  "open_prs": {
+    "count": 21,
+    "historical_draft_verification": 18,
+    "old_other_prs": [
+      302,
+      180,
+      133
+    ],
+    "policy": "Do not merge or rerun stale PRs merely to close handover. Inspect before any future merge."
+  },
+  "technical_warning": "Node20 deprecation on legacy actions; not blocking current deploy",
+  "backup": "Git commit immutable snapshot available; external ZIP backup and Library sync not yet verified",
+  "next": "Switch user to other work. Resume only when explicitly requested or relevant new evidence via authorized maintenance."
+}
