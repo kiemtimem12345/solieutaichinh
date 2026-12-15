@@ -1,6 +1,6 @@
 {
   "ticker": "VHM",
-  "status": "six_pb_verified_q1_statements_completed_q2_2026_pending",
+  "status": "seven_pb_source_verified_q2_remaining_statements_pending",
   "base_commit": "a2ca6394c0bb0225dacfcd16a3e0b8dc8e215dcc",
   "prior_NLG": {
     "status": "released_verified_core_with_terminal_exceptions",
@@ -1376,7 +1376,7 @@
         "share_capital"
       ],
       "cash_status": "pending_original_vintage_comparison",
-      "pb_status": "pending_raw_price_and_ordinary_shares",
+      "pb_status": "source_visual_verified_pending_data_update_and_ci",
       "prior_core": {
         "total_assets": 1110736206,
         "total_liabilities": 836731048,
@@ -1389,7 +1389,87 @@
         "investing_cash_flow": null,
         "financing_cash_flow": null,
         "cash_ending": 53178983
-      }
+      },
+      "equity_reported_million_vnd": 274005158,
+      "nci_reported_million_vnd": 14248319,
+      "parent_equity_reported_million_vnd": 259756839,
+      "shares_outstanding": 4107412004,
+      "price_vnd": 151800,
+      "market_cap_vnd": 623505142207200,
+      "bvps_vnd": 63240.999136934886,
+      "pb": 2.4,
+      "ownership": {
+        "url": "https://cafef1.mediacdn.vn/download/310726/vhm121025-bao-cao-tai-chinh-quy-2-2026-1-628266.pdf#page=133",
+        "source_page_1_based": 133,
+        "printed_page": 57,
+        "note": "26.3",
+        "issued": 4107412004,
+        "outstanding": 4107412004,
+        "preferred_parent_shares": 0,
+        "par_vnd": 10000,
+        "visual_verified": true
+      },
+      "alternate_source_verification": {
+        "signed_date": "2026-07-30",
+        "scope": "consolidated",
+        "unit": "million VND printed",
+        "issuer_english": "https://storage.googleapis.com/vinhomes-data-02/Consolidated%20Financial%20Statements%20QII.2026.pdf",
+        "issuer_catalog": "https://vinhomes.vn/en/bao-cao-tai-chinh",
+        "cafef_bilingual": "https://cafef1.mediacdn.vn/download/310726/vhm121025-bao-cao-tai-chinh-quy-2-2026-1-628266.pdf",
+        "cafef_catalog": "https://dev-adtech.cafef.vn/du-lieu/vhm121025-2943374/vhm121025-bao-cao-tai-chinh-quy-22026.chn",
+        "cafef_visual_pages_1_based": [
+          14,
+          15,
+          133
+        ],
+        "visual_verified_fields": [
+          "equity",
+          "noncontrolling_equity",
+          "share_capital",
+          "shares_outstanding",
+          "preferred_parent_shares",
+          "quarter_income_statement"
+        ],
+        "equity_components_million_vnd": {
+          "share_capital": 41074120,
+          "share_premium": -6755610,
+          "other_equity_funds": 1121316,
+          "retained_earnings": 224317013,
+          "noncontrolling_equity": 14248319
+        },
+        "b02_quarter_million_vnd": {
+          "revenue": 52721631,
+          "cost_of_goods_sold": 17989260,
+          "gross_profit": 34732371,
+          "investment_property_disposal_gain": 328658,
+          "financial_income": 4813098,
+          "financial_expense": 5293024,
+          "interest_expense": 3967381,
+          "selling_expense": 482191,
+          "admin_expense": 568578,
+          "share_of_profit_in_associates": 371,
+          "operating_profit": 33529705,
+          "other_income": 339126,
+          "other_expense": 1028194,
+          "other_profit": -689068,
+          "pretax_profit": 32840637,
+          "income_tax_current": 6237235,
+          "income_tax_deferred": 136807,
+          "net_profit": 26466595,
+          "net_profit_attributable": 22583150,
+          "non_controlling_interest_profit": 3883445
+        },
+        "hsx_ex_rights_notice": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2482208/20260723%20-%20VHM%20-%20Thong%20Bao%20Ngay%20DKCC%20Tra%20Co%20Tuc%20Nam%202025%20Bang%20Co%20Phieu.pdf",
+        "ex_rights_date": "2026-08-06",
+        "stock_dividend_ratio": "1:1",
+        "corrected_reviewed_h1": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2495045/20260904%20-%20VHM%20-%20Dinh%20Chinh%20Bao%20cao%20tai%20chinh%20hop%20nhat%20soat%20xet%20Q2%20nam%202026%20va%20giai%20trinh.pdf",
+        "full_hash_verified": false,
+        "mirror_byte_identity_verified": false,
+        "issuer_pdf_screenshot_unavailable": true,
+        "method": "Issuer English indexed text corroborated by direct CafeF bilingual PDF screenshots (B01 p14, B02 p15, ownership p133). Do not claim hash match to pinned Vietstock original. HSX notice confirms ex-rights after quarter end.",
+        "production_eligible": false
+      },
+      "next": "Complete Q2 original B01 and B03 visual checks, reconcile source-vintage differences, promote all seven P/B and verified statements, run CI on current main."
     },
     {
       "period": "2026-Q3",
@@ -1449,7 +1529,7 @@
     "q3_share_capital_reported_million_vnd": 82148240,
     "policy": "Preserve verified Q3 core and corrected reviewed H1 comparator; use reported million VND precision and documented rounding, not fabricated exact VND. Only missing ownership note for Q3. Actual shares not inferred from rounded share capital."
   },
-  "next": "Recover only original Q2/2026 B01/B02/B03 and ownership; compare corrected H1 separately; CI, merge and verify production",
+  "next": "Complete Q2 original B01 and B03 visual checks, reconcile source-vintage differences, promote all seven P/B and verified statements, run CI on current main.",
   "price_evidence": {
     "run": 48228186049,
     "job": 148045059347,
