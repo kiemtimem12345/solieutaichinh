@@ -186,14 +186,69 @@
       "id": "NLG-2026Q3-gross-borrowing-vintage",
       "ticker": "NLG",
       "period": "2026-Q3",
-      "status": "pending_comparable_gross_source",
+      "status": "three_signed_debt_notes_confirm_gross_vintage_conflict",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
       "private_only": true,
       "evidence_ledger": "reports/source-audits/NLG-2026Q3-visual-vnd-reviewed-H1.json",
       "reason": "9M code33 less than EY H1 by 22595489762 VND. Do not publish negative gross loan receipts or presume gross repayments comparable. Quarterly net CFF and cash bridge exact, 9M original retained. Other income and expense each cross-vintage delta -1523366756 VND, zero net profit impact; preserve direct columns.",
-      "next_evidence_step": "Compare signed issuer Q2 original and Q3 note23.4 to H1 note22.4, seek corrected or audited comparable cash disclosure; do not infer cause or rerun unchanged source."
+      "next_evidence_step": "Only corrected issuer disclosure or FY2026 audit; no repeat original Q2, reviewed H1, or Q3 notes 22.4/23.4. Preserve net loan movement separately as analytical, no invented gross split.",
+      "new_visual_evidence": {
+        "date": "2026-12-16",
+        "sources": [
+          {
+            "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2484581/20260730%20-%20NLG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Q2.2026.pdf#page=39",
+            "printed_page": 37,
+            "note": "22.4",
+            "values_vnd": [
+              1895941384709,
+              761581180107,
+              -1097828674715,
+              1559693890101
+            ]
+          },
+          {
+            "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2491148/20260820%20-%20NLG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20soat%20xet%20ban%20nien%202026.pdf#page=48",
+            "printed_page": 46,
+            "note": "22.4",
+            "values_vnd": [
+              1895941384709,
+              761581180107,
+              -1097828674715,
+              1559693890101
+            ]
+          },
+          {
+            "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2510033/20261030%20-%20NLG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Q3.2026.pdf#page=45",
+            "printed_page": 43,
+            "note": "23.4",
+            "values_vnd": [
+              1895941384709,
+              738985690345,
+              -1221086907961,
+              1413840167093
+            ]
+          }
+        ],
+        "values_order": [
+          "opening_bank_loans",
+          "cash_receipts",
+          "signed_principal_repayments",
+          "closing_bank_loans"
+        ],
+        "checks_vnd": {
+          "original_reviewed_receipts": 0,
+          "original_reviewed_repayments": 0,
+          "h1_debt_rollforward": 0,
+          "q3_debt_rollforward": 0,
+          "quarter_net_loan_rollforward": 0
+        },
+        "quarter_net_loan_movement_vnd": -145853723008,
+        "quarter_gross_receipt_delta_vnd": -22595489762,
+        "quarter_gross_repayment_delta_vnd": -123258233246,
+        "gross_fields_release": false
+      }
     },
     {
       "id": "VHM-2026Q3-code22-vintage",
@@ -212,14 +267,54 @@
       "id": "KBC-2026Q3-code22-25-vintage",
       "ticker": "KBC",
       "period": "2026-Q3",
-      "status": "pending_comparable_gross_investment_source",
+      "status": "original_H1_alternative_confirmed_reviewed_basis_gross_conflict",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
       "private_only": true,
       "evidence_ledger": "reports/source-audits/KBC-2026Q3-visual-vnd-reviewed-H1.json",
       "reason": "Signed 9M code22 zero vs reviewed H1 +6000000000 VND, code25 -712000000000 vs H1 -715900178082 VND. Quarter subtraction produces negative receipt -6000000000 and positive signed expenditure +3900178082; retain signed YTD and exact quarterly CFI, hold both gross quarter fields null.",
-      "next_evidence_step": "Seek issuer explanation or corrected comparable B03 and FY2026 audited notes; do not repeat source verification without new evidence."
+      "next_evidence_step": "Seek issuer explanation of reviewed H1 adjustments, or FY2026 audit. Original H1 gives zero for both gross fields; do not mix original gross with reviewed H1 quarter aggregates.",
+      "new_visual_evidence": {
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2484571/20260730%20-%20KBC%20-%20Bao%20cao%20tai%20chinh%20Q2.2026%20-%20Hop%20nhat.pdf",
+        "pdf_pages": [
+          11,
+          12
+        ],
+        "printed_pages": [
+          7,
+          8
+        ],
+        "original_H1": {
+          "code22_vnd": 0,
+          "code25_vnd": -712000000000,
+          "cfo_vnd": -7268641878565,
+          "cfi_vnd": 322296361675,
+          "cff_vnd": 4100251981603,
+          "cash_open_vnd": 8368534552023,
+          "cash_close_vnd": 5522441016736
+        },
+        "reviewed_H1": {
+          "code22_vnd": 6000000000,
+          "code25_vnd": -715900178082,
+          "cash_close_vnd": 5522243016736
+        },
+        "q3_original": {
+          "code22_vnd": 0,
+          "code25_vnd": -712000000000
+        },
+        "original_basis_q3_candidate": {
+          "code22_vnd": 0,
+          "code25_vnd": 0,
+          "cfo_vnd": 2715475608,
+          "cfi_vnd": -837698632931,
+          "cff_vnd": 457033019645,
+          "net_vnd": -377950137678,
+          "residual_vnd": 0,
+          "production_eligible": false
+        },
+        "reason": "Original and reviewed six-month reports differ; candidate must not be inserted into the reviewed-basis published CFI."
+      }
     },
     {
       "id": "VHM-2025Q3-gross-vintage",
@@ -470,7 +565,7 @@
       "ticker": "NLG",
       "period": "2026-Q2",
       "scope": "primary",
-      "status": "handover_unresolved_source_gap",
+      "status": "TT99_opening_reclassification_visual_verified_CFO_pending",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
@@ -478,9 +573,20 @@
       "fields": [
         "operating_cash_flow"
       ],
-      "reason": "Mixed-vintage opening classification; comparable Q1 restated cash basis required.",
+      "reason": "Reviewed H1 note37 printed p63 confirms opening cash reduction 12,686,000,000 and equivalents reduction 22,446,056,810 VND. Exact Q1 to reviewed H1 opening reconciliation; no signed restatement of current-year Q1 CFO.",
       "evidence_ledger": "data/financials-NLG.json",
-      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+      "next_evidence_step": "Seek comparable signed Q1 CFO or FY2026 audit; no repeat note37 or release mixed-vintage CFO. CFI/CFF already separately released.",
+      "opening_evidence": {
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2491148/20260820%20-%20NLG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20soat%20xet%20ban%20nien%202026.pdf#page=65",
+        "printed_page": 63,
+        "visual_verified": true,
+        "q1_original_vnd": 6814304742347,
+        "adjustment_vnd": -35132056810,
+        "h1_reviewed_vnd": 6779172685537,
+        "h1_original_vnd": 6781220022525,
+        "original_to_reviewed_delta_vnd": -2047336988,
+        "residual_vnd": 0
+      }
     },
     {
       "id": "PLX-2025Q4-primary-handover-gap",
