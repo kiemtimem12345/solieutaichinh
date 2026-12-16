@@ -1,0 +1,25 @@
+name: Public financial source catalog health
+on:
+  workflow_dispatch:
+  push:
+    branches: [fix/source-routing-and-exception-gates]
+    paths: ['.github/workflows/financial-source-health.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Probe only official public catalogs and produce read-only exception plan
+        run: python scripts/financial_source_router.py --probe --output evidence/source-health.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: financial-source-health
+          path: evidence/source-health.json
+          retention-days: 14
+          if-no-files-found: error
