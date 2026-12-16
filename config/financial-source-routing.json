@@ -87,7 +87,8 @@
     "timeout_seconds": 15,
     "catalog_read_bytes": 262144,
     "attempts_per_catalog": 1,
-    "default_artifact_retention_days": 14
+    "default_artifact_retention_days": 14,
+    "max_alternate_catalogs_per_channel": 2
   },
   "references": [
     {
@@ -101,5 +102,25 @@
     "correction": "A new URL, new file hash or later publication date alone is not authority to overwrite; establish signed amendment, scope, period, version, exact fields and reconciliation.",
     "transport": "On inaccessible catalog, immediately proceed to remaining approved channels; keep source unverified; no login, CAPTCHA bypass or insecure TLS.",
     "terminal": "Only bounded catalog discovery for explicit new-evidence follow-up; no repeat download of identical verified source. Manual or scheduled invocation requires project authorization."
-  }
+  },
+  "catalog_alternates": {
+    "HOSE": [
+      "https://www.hsx.vn/vi/tin-tuc/dpm-cong-bo-thong-tin-bctc-hn-va-rieng-nam-2025-da-kiem-toan/2447113"
+    ],
+    "HNX": [
+      "https://hnx.vn/",
+      "https://cbinfo.hnx.vn/"
+    ],
+    "SSC": []
+  },
+  "catalog_alternate_note": "Known public official host/page examples only; test connectivity, not proof of ticker-specific completeness. For HNX, alternate official hosts may have different TLS/DNS behavior. Never disable certificate verification.",
+  "discovery_domains": {
+    "HOSE": "hsx.vn",
+    "HNX": "hnx.vn",
+    "SSC": "congbothongtin.ssc.gov.vn",
+    "VietstockFinance": "finance.vietstock.vn",
+    "WiData": "widata.vn",
+    "CafeF": "cafef.vn"
+  },
+  "reference_hnx_public_portal": "https://cbinfo.hnx.vn/vi-vn/cophieu-etfs/chi-tiet-chung-khoan-uc-gdh.html"
 }
