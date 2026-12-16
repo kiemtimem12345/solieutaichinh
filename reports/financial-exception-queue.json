@@ -319,7 +319,7 @@
       "ticker": "DPG",
       "period": "2026-Q2",
       "scope": "primary",
-      "status": "handover_unresolved_source_gap",
+      "status": "TT99_opening_reclassification_confirmed_quarter_basis_pending",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
@@ -329,9 +329,40 @@
         "investing_cash_flow",
         "financing_cash_flow"
       ],
-      "reason": "Comparable H1 reviewed and Q1 cash bridge pending.",
+      "reason": "HOSE signed reviewed H1 Note VIII.3 comparative table (printed p47, PDF p50) explicitly confirms TT99 reclassification of restricted term deposits and accrued deposit interest. Opening difference exact, no authority to allocate Q1/Q2 flows. Secondary rounded CFO supports reviewed-H1-minus-original-Q1 candidate only.",
       "evidence_ledger": "data/financials-DPG.json",
-      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+      "next_evidence_step": "Seek revised Q1 B03 or signed current-quarter cash bridge under TT99; do not repeat opening explanation or promote mixed-vintage candidates; recheck FY2026 audited notes.",
+      "opening_reclassification_evidence": {
+        "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2492921/20260827%20-%20DPG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%2006%20thang%20dau%20nam%202026_signed.pdf#page=50",
+        "access": "indexed PDF text retrieved; screenshot failed, visual verification not claimed",
+        "printed_page": 47,
+        "original_cash_equivalents_vnd": 468050000000,
+        "adjustment_vnd": -84509478863,
+        "reviewed_cash_equivalents_vnd": 383540521137,
+        "restricted_deposit_to_code165_vnd": 85000000000,
+        "accrued_interest_from_code135_vnd": 490521137,
+        "opening_cash_vnd": 711746980692,
+        "opening_reconciliation_residual_vnd": 0,
+        "policy": "Accounting presentation reclassification, not evidence of actual cash movement."
+      },
+      "reviewed_h1_minus_original_q1_candidate_vnd": {
+        "operating_cash_flow": -7141838684,
+        "investing_cash_flow": -394132611765,
+        "financing_cash_flow": 544232495425,
+        "net_cash_change": 142958044976,
+        "opening_basis_difference_vnd": -84509478863,
+        "production_eligible": false
+      },
+      "secondary_reference_only": [
+        {
+          "url": "https://stagwarh.com/co-phieu/DPG/bctc/q2-2026",
+          "cfo_billion_rounded": -7.1
+        },
+        {
+          "url": "https://chungkhoanhuynguyen.com/ma/DPG.html",
+          "cfo_billion_rounded": -7
+        }
+      ]
     },
     {
       "id": "HHV-2026Q2-primary-handover-gap",
