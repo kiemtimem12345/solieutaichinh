@@ -254,14 +254,29 @@
       "id": "VHM-2026Q3-code22-vintage",
       "ticker": "VHM",
       "period": "2026-Q3",
-      "status": "pending_comparable_gross_receipt_source",
+      "status": "official_HOSE_H1_and_Vietstock_Q3_visual_confirmed",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
       "private_only": true,
       "evidence_ledger": "reports/source-audits/VHM-2026Q3-visual-million-vnd-reviewed-H1.json",
       "reason": "B03 code22 original 9M923246 vs corrected reviewed H11387835 million VND, negative quarter delta -464589 million. Keep YTD as printed, quarter gross disposal proceeds null, total CFI and exact cash bridge independently verified. Six printed B02 residuals +/-1 million retained; no claim of unrounded VND precision.",
-      "next_evidence_step": "Obtain issuer explanation or corrected comparable B03 and inspect FY2026 audited notes, no rerun of identical verified sources."
+      "next_evidence_step": "Only new issuer correction or explanatory source; no repeat visual verification of the two PDFs.",
+      "new_evidence": {
+        "unit": "million VND",
+        "h1_corrected": {
+          "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2495045/20260904%20-%20VHM%20-%20Dinh%20Chinh%20Bao%20cao%20tai%20chinh%20hop%20nhat%20soat%20xet%20Q2%20nam%202026%20va%20giai%20trinh.pdf#page=21",
+          "printed_page": 13,
+          "code22": 1387835
+        },
+        "q3": {
+          "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/VHM_Baocaotaichinh_Q3_2026_Hopnhat.pdf#page=15",
+          "printed_page": 10,
+          "code22": 923246
+        },
+        "quarter_delta": -464589,
+        "production_eligible": false
+      }
     },
     {
       "id": "KBC-2026Q3-code22-25-vintage",
@@ -320,7 +335,7 @@
       "id": "VHM-2025Q3-gross-vintage",
       "ticker": "VHM",
       "period": "2025-Q3",
-      "status": "pending_comparable_gross_cashflow_source",
+      "status": "2026_signed_comparative_candidate_opening_mismatch",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
@@ -332,13 +347,60 @@
         "dividends_paid": 987282
       },
       "reason": "Quarter subtraction of signed cumulative gross cash flow lines yields reversed economic signs. Keep original YTD and verified aggregate cash flow; withhold only affected quarter gross fields, without inferring causes.",
-      "next_evidence_step": "Seek issuer explanation or corrected same-vintage comparison; inspect next audited statements if relevant; do not rerun identical verified sources."
+      "next_evidence_step": "Do not use 2026 comparative candidate: cash bridge differs by 709000 million and code36 label/scope differs; two gross lines still reverse signs. Seek matching restated H1 and 9M basis or explicit issuer explanation.",
+      "new_evidence": {
+        "unit": "million VND",
+        "h1_2025_restated_in_corrected_h1_2026": {
+          "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2495045/20260904%20-%20VHM%20-%20Dinh%20Chinh%20Bao%20cao%20tai%20chinh%20hop%20nhat%20soat%20xet%20Q2%20nam%202026%20va%20giai%20trinh.pdf",
+          "visual_pdf_pages": [
+            20,
+            21,
+            22
+          ],
+          "code23": -23372248,
+          "code24": 8802799,
+          "code36": -6500,
+          "cfo": 38843601,
+          "cfi": -27817186,
+          "cff": 8882295,
+          "opening_cash": 28071123,
+          "closing_cash": 47979833
+        },
+        "nine_month_2025_comparative_in_q3_2026": {
+          "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/VHM_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+          "visual_pdf_pages": [
+            15,
+            16
+          ],
+          "code23": -14201398,
+          "code24": 8105889,
+          "code36": -106500,
+          "code36_label": "dividends and profits paid to non-controlling shareholders",
+          "cfo": 42908369,
+          "cfi": -82804418,
+          "cff": 59883540,
+          "opening_cash": 28780123,
+          "closing_cash": 48767614
+        },
+        "candidate": {
+          "code23": 9170850,
+          "code24": -696910,
+          "code36": -100000,
+          "cfo": 4064768,
+          "cfi": -54987232,
+          "cff": 51001245,
+          "net": 78781,
+          "opening_difference": 709000,
+          "cash_bridge_residual": 709000,
+          "production_eligible": false
+        }
+      }
     },
     {
       "id": "VHM-2025Q4-gross-vintage",
       "ticker": "VHM",
       "period": "2025-Q4",
-      "status": "pending_comparable_gross_cashflow_source",
+      "status": "audited_FY_alternative_text_corroborated_visual_pending",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
@@ -348,7 +410,38 @@
         "asset_disposal_proceeds": -26733
       },
       "reason": "Quarter subtraction of signed cumulative gross cash flow lines yields reversed economic signs. Keep original YTD and verified aggregate cash flow; withhold only affected quarter gross fields, without inferring causes.",
-      "next_evidence_step": "Seek issuer explanation or corrected same-vintage comparison; inspect next audited statements if relevant; do not rerun identical verified sources."
+      "next_evidence_step": "Recover only audited FY B03 images and confirm comparable source basis, then test coherent separately labeled audited presentation (not mix audited code22 into original CFI).",
+      "audited_alternative": {
+        "unit": "million VND",
+        "source_urls": [
+          "https://staticfile.hsx.vn/Uploads/UploadDocuments/2446278/20260323%20-%20VHM%20-%20BCTC%20HN%20Kiem%20toan%20nam%202025%20%2B%20Giai%20trinh%20%28Viet%2BAnh%29.pdf#page=21",
+          "https://storage.googleapis.com/vinhomes-data-02/BCTC%20H%E1%BB%A3p%20nh%E1%BA%A5t%202025%20%28%C4%91%C3%A3%20ki%E1%BB%83m%20to%C3%A1n%29.pdf#page=16",
+          "https://static2.vietstock.vn/vietstock/2026/3/24/20260323___vhm___bctc_hn_kiem_toan_nam_2025___giai_trinh__viet_anh_.pdf#page=21"
+        ],
+        "visual_verified": false,
+        "source_access": "Three indexed texts agree; screenshot requests failed.",
+        "annual": {
+          "code22": 4660874,
+          "cfo": 41189141,
+          "cfi": -78087978,
+          "cff": 58080605,
+          "net": 21181768,
+          "cash_open": 28780123,
+          "cash_close": 49961891
+        },
+        "candidate_quarter": {
+          "code22": 2157280,
+          "cfo": -1719228,
+          "cfi": 4716440,
+          "cff": -1802935,
+          "net": 1194277,
+          "cash_open": 48767614,
+          "cash_close": 49961891,
+          "cash_bridge_residual": 0
+        },
+        "first_issued_cash_close": 49948510,
+        "production_eligible": false
+      }
     },
     {
       "id": "VHM-2026Q2-gross-vintage",
@@ -593,8 +686,8 @@
       "ticker": "PLX",
       "period": "2025-Q4",
       "scope": "primary",
-      "status": "handover_unresolved_source_gap",
-      "production_eligible": false,
+      "status": "resolved_audited_derived_presentation_CI_production_verified",
+      "production_eligible": true,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
       "private_only": true,
@@ -603,9 +696,18 @@
         "investing_cash_flow",
         "financing_cash_flow"
       ],
-      "reason": "Original versus audited FY vintage conflict.",
+      "reason": "Consolidated Q4 CFO/CFI/CFF already served by separately labeled audited FY minus signed 9M presentation; first-issued raw fields deliberately null. Browser regression explicitly checks 5146.9/-362.2/-6696.7 billion and scope isolation. Main validation and 45 URL production hash verification succeeded at bb628b6.",
       "evidence_ledger": "data/financials-PLX.json",
-      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+      "next_evidence_step": "No repeat of released fields. Preserve as-issued annual and audited display separately; original-vintage conflict remains documented; do not promote raw withheld fields.",
+      "released_fields": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow"
+      ],
+      "release_basis": "audited FY minus signed 9M, derived not separately audited",
+      "validation_run": 49769576967,
+      "production_run": 49769577130,
+      "verified_at_commit": "bb628b6f9840dd0130136b0628e08665c28afef4"
     },
     {
       "id": "PLX-2026Q3-parent-handover-gap",
