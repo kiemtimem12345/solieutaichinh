@@ -51,6 +51,16 @@ assert.ok(Math.abs(number(await cell(/^ROE \(%\)$/i,'Q3/2026'))-3.11)<=0.0500001
 assert.equal(await cell(/^P\/B \(lần\)$/i,'Q3/2026'),'—');
 await page.locator('#stockReportBasis').selectOption('consolidated');
 await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
+await page.locator('#stockUnit').selectOption('billion');
+await page.locator('[data-statement="cashflow"]').click();
+await page.locator('#stockCashflowBasis').selectOption('quarter');
+const cashLabels=[/^Lưu chuyển tiền thuần từ hoạt động kinh doanh$/,/^Lưu chuyển tiền thuần từ hoạt động đầu tư$/,/^Lưu chuyển tiền thuần từ hoạt động tài chính$/];
+for(const label of cashLabels)assert.match(await cell(label,'Q2/2026'),/^[-—–]$/,'Unresolved quarter must remain withheld');
+await page.locator('#stockCashflowBasis').selectOption('ytd');
+for(const [i,n] of [722160.976132,-732448.267884,35658.80867].entries()){
+ const raw=await cell(cashLabels[i],'Q2/2026');assert.notEqual(raw,'—');assert.ok(Math.abs(Number(raw.replace(/,/g,''))-n/1000)<=0.051,raw);
+}
+await page.locator('#stockCashflowBasis').selectOption('quarter');
 await page.screenshot({path:'geg-quarter-browser.png',fullPage:true});
 assert.deepEqual(errors,[]);
 console.log('GEG browser acceptance checks passed');
