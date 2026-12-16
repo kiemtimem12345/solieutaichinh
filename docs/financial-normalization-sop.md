@@ -4,7 +4,7 @@
 
 ## 1. Checkpoint và bằng chứng
 - Đọc checkpoint mới nhất, CI và production; xử lý đúng một mã mỗi lần. Lập danh sách trường thiếu theo kỳ, phạm vi hợp nhất/riêng, đơn vị, phiên bản nguồn.
-- Trường đã xác minh hoặc terminal_manual_review: bỏ qua. Artifact hết hạn không làm mất hiệu lực trường đã xác minh. Chỉ phục hồi đúng trường/trang còn thiếu. Ưu tiên VietstockFinance, sau đó nguồn được phép (WiData, SSC, HOSE, HNX, IR).
+- Trường đã xác minh hoặc terminal_manual_review: bỏ qua. Artifact hết hạn không làm mất hiệu lực trường đã xác minh. Chỉ phục hồi đúng trường/trang còn thiếu. Ưu tiên theo R14 tại mục 5; nguồn sở/UBCKNN/IR là tài liệu chính thức, VietstockFinance là kênh tìm và tải bản sao.
 - Ghi URL, SHA256, ngày ký, loại bản, số trang PDF (1-based), giá trị nguyên VND, phương trình và sai số vào JSON source-audit được commit. Không lưu toàn bộ PDF có hạn chế quyền. Artifact ảnh là bằng chứng tạm; đề nghị 30 ngày nếu chính sách repo cho phép. Tách jobs giá/nguồn; không chạy lại giá đã khớp.
 - PDF scan có watermark nhưng không có nội dung hữu ích: không kết luận thiếu chỉ tiêu. Chọn trang cụ thể hoặc khoảng thuyết minh giới hạn; chạy scripts/source_evidence_policy.py select_pages, kiểm tra hash và manifest. Nếu vượt giới hạn trang, chia lô; không cắt bỏ âm thầm. Chỉ đánh dấu đã xác minh sau khi đọc ảnh thực tế.
 
@@ -27,3 +27,11 @@
 - Q2/2026 ROA 28,13%, ROE 41,70% thay cho 31,32%/44,26% do sai mốc bình quân.
 - Q1/2025 lợi nhuận gốc được nhắc lại ở Q1/2026, không thay bằng Q1 suy ngược từ H1 soát xét.
 - FY2025 CFI cấu phần bản đầu lệch 126 triệu: giữ tổng, lưu bản kiểm toán riêng; không tự tạo cấu phần bù.
+
+## 5. R14 — Ưu tiên nguồn và xử lý điểm nghẽn (16/12/2026)
+- Nguồn gốc ưu tiên theo sàn: HOSE cho mã HOSE, HNX cho mã HNX/UPCoM, UBCKNN cho công ty đại chúng chưa niêm yết. Tiếp theo IR doanh nghiệp, cổng công bố UBCKNN (đối với mã đã niêm yết), VietstockFinance làm kênh tìm/tải bản sao có chứng cứ, WiData/CafeF để tra cứu/đối chiếu. Sàn chưa xác định: kiểm chứng trước khi chọn sàn. Không đoán URL hoặc ID tài liệu.
+- Tách thẩm quyền tài liệu khỏi khả năng truy cập. Cổng công bố một đầu mối HNX triển khai 08/03/2024 theo thông báo UBCKNN: https://ssc.gov.vn/webcenter/portal/ubck/pages_r/l/chitit?dDocName=APPSSCGOVVN1620142366&dID=145854 . SSC công khai tại https://congbothongtin.ssc.gov.vn/; không yêu cầu dùng hệ thống đăng nhập để lấy báo cáo công khai. Nếu cổng lỗi, chuyển ngay nguồn chính thức kế tiếp, không kết luận doanh nghiệp chưa công bố.
+- Chạy `python scripts/financial_source_router.py` để tạo kế hoạch từ hàng chờ hiện hành, không sửa snapshot. `--probe` chỉ kiểm tra khả năng truy cập catalog HTTPS công khai với timeout/giới hạn bytes; HTTP 200 không chứng minh đã truy vấn theo mã. Workflow `financial-source-health.yml` chạy theo yêu cầu, không tự bật lịch cũ đang tạm dừng. Manifest ghi rõ ticker_query_verified=false cho probe catalog.
+- Đọc báo cáo gốc có chữ ký; khi website/chữ ký/ảnh bị lỗi, thử bản công bố tiếng Anh hoặc cùng tài liệu trên sở/IR, VietstockFinance, và worker GitHub Actions tải có giới hạn, đối chiếu hash/ảnh trang. Cùng tài liệu ở nhiều nơi không phải nhiều bản đính chính độc lập. Không hạ TLS, vượt đăng nhập/captcha, hoặc coi lỗi mạng là nguồn thiếu.
+- Chỉ mở lại trường terminal khi có bằng chứng mới. Hash mới hoặc URL mới chỉ là tín hiệu kiểm tra, không đủ thay số. Bắt buộc xác minh đúng kỳ, phạm vi, phiên bản, ảnh nguồn, phép đối chiếu và đúng trường trước khi mở PR; `evidence_gate` chỉ trả candidate_ready_for_CI, không tự cấp production. Giữ số gốc bất biến, lũy kế và phần quý đủ chứng cứ; trường chưa rõ giữ null, không suy lại qua giao diện. Phân biệt đã hoàn thành luồng xử lý với ngoại lệ nguồn chưa đóng.
+- Các quy tắc kế toán, sai số có điều kiện, giữ tối đa 20 kỳ, CI/main/production và nguyên tắc không tải lại báo cáo đã xác minh tiếp tục áp dụng. R14 được kiểm thử trong validate.yml; mọi worker mới phải tuân thủ cấu hình config/financial-source-routing.json. Không tuyên bố toàn bộ worker cũ đã chuyển đổi khi chưa kiểm thử từng worker.

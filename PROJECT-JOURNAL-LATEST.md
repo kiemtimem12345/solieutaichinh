@@ -1,3 +1,12 @@
+# Nhật ký mới nhất — R14 ngày 16/12/2026
+
+- Checkpoint nền b25e799: CI 49808311401 và production 49808311416 đều PASS. KBC Q1/Q2 source 68/68, main CI 49808111919, production 49808111944 PASS; BSR vay ròng đã phát hành; không làm lại.
+- Đọc SOP R14 tại docs/financial-normalization-sop.md, config/financial-source-routing.json và reports/financial-exception-queue.json (27 hồ sơ, 11 đã đóng, 16 nguồn còn mở). Chạy scripts/financial_source_router.py để lập kế hoạch theo sàn; chỉ mở lại ngoại lệ khi có chứng cứ mới. Không coi nguồn lỗi mạng là báo cáo chưa công bố.
+- Health worker 49811340416 PASS hồi quy và 16 tuyến ngoại lệ. HOSE HTTP 200 nhưng HTML thiếu form/bảng; HNX lỗi TLS cả ba endpoint; SSC lỗi DNS. Ghi bằng chứng tại reports/source-audits/R14-20261216-public-catalog-health.json. Không tắt TLS, không tự điền số, không lặp nguồn đã xác minh.
+- PR #324 đang kiểm thử quy trình R14; kiểm tra HEAD thực tế và CI trước khi hợp nhất, xác minh main/production trước khi đóng. Không thay đổi snapshot tài chính trong PR này. Không bật lại lịch cũ đang tạm dừng. Bước sau: chỉ tìm bản đính chính có bằng chứng mới theo tuyến chính thức và xử lý đúng trường; không tải lại các PDF đã xác minh.
+
+---
+
 # Nhật ký mới nhất — Bàn giao ngày 15/12/2026
 
 **Đóng giai đoạn chuẩn hóa lịch sử và P/B, chuyển sang công việc khác theo chỉ dẫn người dùng.** Website và 32 mã đã xác nhận production 45/45 URL, 41/41 JSON. Đủ 224 kỳ chính, 218 P/B có số và 6 kỳ trước niêm yết TCX/VCK không áp dụng. Không gọi toàn bộ từng dòng BCTC hoàn tất: 9 kỳ có dòng tiền quý còn thiếu, 1 kỳ thiếu doanh thu; báo cáo công ty mẹ bổ sung có ngoại lệ. Hàng chờ 25 hồ sơ (không chặn bàn giao). Đọc [hồ sơ bàn giao](reports/PROJECT-HANDOVER-20261215.json) và [hàng chờ](reports/financial-exception-queue.json) trước mọi lần mở lại. Production verified commit 84bbfdd48bc2d3c539a07be346c2aa94575665c3, run 49586049532; lần full CI + deployment + production PASS commit 39d3a23e10982be5589835ce645b011770e8b4eb. Tác vụ lịch sử đều đang tạm dừng; không tự kích hoạt lại hoặc merge PR cũ. Đồng bộ tuần chưa được xác nhận hoạt động. Chỉ mở lại theo chỉ dẫn mới hoặc bằng chứng nguồn mới trong phạm vi bảo trì được phép. Không đọc lại nhật ký cũ nếu không cần thiết.

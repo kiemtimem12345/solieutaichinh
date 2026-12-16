@@ -36,3 +36,8 @@ Phiên bản SOP-2026-12-04. Áp dụng cho mọi mã, kỳ và mọi phiên là
 
 ### Quy tắc ưu tiên công bố HSX — người dùng phê duyệt 2026-12-11
 - Lưu bản gốc và các phiên bản sửa đổi tách biệt bằng URL, ngày công bố, SHA-256, trang và phạm vi. Không trộn số giữa phiên bản; nếu bản HSX có lỗi nội bộ, giữ nguyên dữ kiện gốc trong ledger, ghi sai lệch, đối chiếu bản đính chính chính thức; không coi nguồn ưu tiên là lý do bỏ qua đẳng thức kế toán. Phân biệt chỉ tiêu công bố và chỉ tiêu phân tích suy ra. HCM: số B03 lũy kế theo bản công bố chính thức là cơ sở chuẩn; CFO riêng Q3 theo cơ sở mới vẫn thiếu cầu nối tháng 6, không gán CFO quy đổi làm số HSX công bố.
+
+
+## R14 — nguồn chính thức và chống tắc truy xuất (16/12/2026)
+- Bắt buộc thực hiện mục 5 tại docs/financial-normalization-sop.md và config/financial-source-routing.json. Nguồn ưu tiên theo sàn, sau đó IR, SSC, VietstockFinance, WiData/CafeF; với công ty chưa niêm yết ưu tiên SSC. Nguồn truy cập lỗi không đồng nghĩa chưa công bố. Tách nguồn chính thức, bản sao và dữ liệu tham chiếu; chỉ sử dụng bản sao ký gốc đúng phạm vi/phiên bản đã kiểm chứng.
+- Dùng scripts/financial_source_router.py để lập kế hoạch cho ngoại lệ; --probe chỉ kiểm tra catalog, không xác nhận truy vấn theo mã. Chạy worker phục hồi đúng trang còn thiếu; không tải lại nguồn terminal đã xác minh, không bypass truy cập. Chỉ mở lại ngoại lệ khi có chứng cứ mới và qua đầy đủ CI/main/production. Không bật lại tác vụ định kỳ đang tạm dừng chỉ vì thay đổi SOP.
