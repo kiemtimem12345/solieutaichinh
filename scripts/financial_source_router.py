@@ -50,9 +50,16 @@ def plan(queue, cfg, health=None):
             continue
         ticker = item["ticker"]
         venue = cfg["exchange_for_active_exceptions"].get(ticker, "UNKNOWN")
+        route = route_for(venue, cfg, health)
+        year = item["period"].split("-")[0]
+        discovery_queries = [
+            {"channel": channel, "query": f'site:{cfg["discovery_domains"][channel]} "{ticker}" "{year}" ("đính chính" OR "trình bày lại" OR "giải trình") "báo cáo tài chính"'}
+            for channel in route["active"] + route["deferred"]
+            if channel in cfg.get("discovery_domains", {})
+        ]
         rows.append({
             "id": item["id"], "ticker": ticker, "period": item["period"],
-            "venue": venue, **route_for(venue, cfg, health),
+            "venue": venue, **route,\n            "discovery_queries": discovery_queries,
             "status": item["status"],
             "action": "catalog_new_evidence_only" if item.get("resume_only_with_new_source_evidence")
                       else "inspect_missing_fields_only",
@@ -98,6 +105,20 @@ def probe_catalog(name, url, cfg):
     except (URLError, TimeoutError, OSError, ValueError) as exc:
         result.update(status="unavailable", error=str(exc)[:300])
     return result
+
+def probe_channel(name, cfg):
+    """Try distinct known public endpoints only when the first route is incomplete."""
+    probes = [probe_channel(name, cfg)]
+    if probes[0]["status"] != "available_catalog":
+        for url in cfg.get("catalog_alternates", {}).get(name, [])[:cfg["limits"]["max_alternate_catalogs_per_channel"]]:
+            result = probe_catalog(name, url, cfg)
+            probes.append(result)
+            if result["status"] == "available_catalog":
+                break
+    statuses = [p["status"] for p in probes]
+    rank = ("available_catalog", "partial_catalog", "access_restricted", "unavailable")
+    return {"channel": name, "status": next(s for s in rank if s in statuses),
+            "endpoints": probes, "ticker_query_verified": False}
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
