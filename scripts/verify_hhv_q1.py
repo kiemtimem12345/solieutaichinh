@@ -138,7 +138,10 @@ assert v("cash_ending")==v("cash_beginning_reported_ytd")+v("net_cash_change_ytd
 assert v("cash_ending")==v("cash_and_equivalents")
 candidate=q["source_validation"]["candidate_mixed_opening_bridge_vnd"]
 for k in ("operating_cash_flow","investing_cash_flow","financing_cash_flow","net_cash_change"):
-    assert q[k] is None,k
+    if k=="financing_cash_flow":
+        assert v(k)==-304155088578 and k not in q["financial_line_items_rejected_fields"]
+    else:
+        assert q[k] is None,k
     assert candidate[k]==v(k+"_ytd")-int(Decimal(q1_26[k+"_ytd"])*1000000),k
 assert candidate["opening_basis_adjustment"]==-15039808794
 assert candidate["opening_basis_adjustment"]==v("cash_beginning_reported_ytd")-int(Decimal(q1_26["cash_beginning_reported_ytd"])*1000000)
@@ -182,3 +185,15 @@ assert delta["equivalents"]==-15027854887
 assert delta["vietinbank_da_nang"]+delta["tpbank_thang_long"]+delta["accrued_interest_separately_presented"]==delta["equivalents"]
 assert q2["source_validation"]["quarter_exception_queue"]["status"]=="open"
 print("HHV opening cash note component bridge and explicit exception assertions passed")
+
+# Section-specific partial release. Independently verify original and reviewed H1 components.
+z=json.loads(Path("reports/source-audits/HHV-2026Q2-financing-three-signed-sources.json").read_text())
+a,b,c=(z["sources"][k] for k in ("q1","q2","reviewed"))
+assert z["scope"]=="consolidated" and b["components"]==c["components"]
+for src in (a,b,c): assert sum(src["components"].values())==src["cff"]
+assert z["quarter_components_vnd"]=={k:b["components"][k]-a["components"][k] for k in a["components"]}
+assert sum(z["quarter_components_vnd"].values())==z["quarter_cff_vnd"]==b["cff"]-a["cff"]==-304155088578
+assert Decimal(str(q2["financing_cash_flow"]))*1000000==z["quarter_cff_vnd"]
+assert q2["source_validation"]["quarter_cashflow_verified_partial_vnd"]=={"financing_cash_flow":z["quarter_cff_vnd"]}
+assert all(q2.get(k) is None for k in z["unresolved"])
+print("PASS HHV Q2 CFF four source components, two H1 vintages; CFO/CFI remain quarantined")
