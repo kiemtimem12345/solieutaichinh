@@ -1964,7 +1964,28 @@
         "source_audit_ledger": "reports/source-audits/TCX-2026H1-quarter-bridge-and-historical-pb.json",
         "client_cash_off_balance_sheet": true,
         "quarter_cashflow_basis": "original signed Q1 company B03",
-        "source_detail_text_reconciled": true
+        "source_detail_text_reconciled": true,
+        "tcx_cash_detail_evidence": {
+          "status": "source_verified_detail",
+          "source_audit": "reports/source-audits/TCX-2026-B03-detail-R14.json",
+          "scope": "issuer_standalone",
+          "unit": "VND",
+          "verified_fields_vnd": {
+            "asset_disposal_proceeds": 0,
+            "investment_disbursements": 0,
+            "investment_recoveries": 0,
+            "share_issue_proceeds": 231314318500,
+            "new_borrowings": 32601186688865,
+            "borrowing_repayments": -25062747844917,
+            "asset_disposal_proceeds_ytd": 0,
+            "investment_disbursements_ytd": 0,
+            "investment_recoveries_ytd": 0,
+            "share_issue_proceeds_ytd": 231314318500,
+            "new_borrowings_ytd": 32601186688865,
+            "borrowing_repayments_ytd": -25062747844917
+          },
+          "code71_basis": "As printed, includes convertible option allocation; not independently verified ordinary-share cash receipts."
+        }
       },
       "financial_assets_provision": -11783.320309,
       "current_financial_assets": 84958517.220625,
@@ -2067,7 +2088,19 @@
         "financial_expense",
         "interest_expense",
         "admin_expense",
-        "operating_profit"
+        "operating_profit",
+        "asset_disposal_proceeds",
+        "investment_disbursements",
+        "investment_recoveries",
+        "share_issue_proceeds",
+        "new_borrowings",
+        "borrowing_repayments",
+        "asset_disposal_proceeds_ytd",
+        "investment_disbursements_ytd",
+        "investment_recoveries_ytd",
+        "share_issue_proceeds_ytd",
+        "new_borrowings_ytd",
+        "borrowing_repayments_ytd"
       ],
       "operating_cash_flow_calculation": "original signed Q1 company B03",
       "investing_cash_flow_calculation": "original signed Q1 company B03",
@@ -2349,7 +2382,28 @@
         "source_audit_ledger": "reports/source-audits/TCX-2026H1-quarter-bridge-and-historical-pb.json",
         "client_cash_off_balance_sheet": true,
         "quarter_cashflow_basis": "reviewed H1 less original Q1 same opening; negative issuance component withheld",
-        "source_detail_text_reconciled": true
+        "source_detail_text_reconciled": true,
+        "tcx_cash_detail_evidence": {
+          "status": "source_verified_detail",
+          "source_audit": "reports/source-audits/TCX-2026-B03-detail-R14.json",
+          "scope": "issuer_standalone",
+          "unit": "VND",
+          "verified_fields_vnd": {
+            "asset_disposal_proceeds": 49670823551,
+            "investment_disbursements": 0,
+            "investment_recoveries": 165000000000,
+            "share_issue_proceeds": null,
+            "new_borrowings": 37683404324476,
+            "borrowing_repayments": -26914035956521,
+            "asset_disposal_proceeds_ytd": 49670823551,
+            "investment_disbursements_ytd": 0,
+            "investment_recoveries_ytd": 165000000000,
+            "share_issue_proceeds_ytd": 12717413607,
+            "new_borrowings_ytd": 70284591013341,
+            "borrowing_repayments_ytd": -51976783801438
+          },
+          "code71_basis": "As printed, includes convertible option allocation; not independently verified ordinary-share cash receipts."
+        }
       },
       "financial_assets_provision": -10253.768528,
       "current_financial_assets": 97067447.204142,
@@ -2452,7 +2506,18 @@
         "financial_expense",
         "interest_expense",
         "admin_expense",
-        "operating_profit"
+        "operating_profit",
+        "asset_disposal_proceeds",
+        "investment_disbursements",
+        "investment_recoveries",
+        "new_borrowings",
+        "borrowing_repayments",
+        "asset_disposal_proceeds_ytd",
+        "investment_disbursements_ytd",
+        "investment_recoveries_ytd",
+        "share_issue_proceeds_ytd",
+        "new_borrowings_ytd",
+        "borrowing_repayments_ytd"
       ],
       "operating_cash_flow_calculation": "reviewed H1 less original Q1 same opening; negative issuance component withheld",
       "investing_cash_flow_calculation": "reviewed H1 less original Q1 same opening; negative issuance component withheld",
@@ -2622,6 +2687,27 @@
           "audit": "reports/source-audits/TCX-2025Q1-2026Q3-recovery-checkpoint.json",
           "volume_crosscheck_status": "matched",
           "method": "Use already verified issuer own-company B01 share count and same-date equity; exact-date raw close independently matched; no source redownload."
+        },
+        "tcx_cash_detail_evidence": {
+          "status": "source_verified_detail",
+          "source_audit": "reports/source-audits/TCX-2026-B03-detail-R14.json",
+          "scope": "issuer_standalone",
+          "unit": "VND",
+          "verified_fields_vnd": {
+            "asset_disposal_proceeds": null,
+            "investment_disbursements": -3291000000000,
+            "investment_recoveries": 3256239488289,
+            "share_issue_proceeds": null,
+            "new_borrowings": 19465416880491,
+            "borrowing_repayments": -25094172967405,
+            "asset_disposal_proceeds_ytd": 49325892632,
+            "investment_disbursements_ytd": -3291000000000,
+            "investment_recoveries_ytd": 3421239488289,
+            "share_issue_proceeds_ytd": 8319970000,
+            "new_borrowings_ytd": 89750007893832,
+            "borrowing_repayments_ytd": -77070956768843
+          },
+          "code71_basis": "As printed, includes convertible option allocation; not independently verified ordinary-share cash receipts."
         }
       },
       "total_assets": 96974062.769232,
