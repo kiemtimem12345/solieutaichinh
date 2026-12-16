@@ -31,3 +31,21 @@ assert all(x["action"]=="catalog_new_evidence_only" for x in out if next(y for y
 assert next(x for x in out if x["ticker"]=="IDC")["venue"]=="HNX"
 assert next(x for x in out if x["ticker"]=="TCX")["venue"]=="HOSE"
 print(f"PASS financial source routing, authority, failover, evidence gates and {len(out)} active exception routes")
+
+# Alternate endpoint probing must not turn an HTTP reachability result into a ticker verification.
+import financial_source_router as router
+old_probe=router.probe_catalog
+try:
+    attempts=[]
+    def fake_probe(name,url,cfg):
+        attempts.append(url)
+        return {"status":"available_catalog" if url=="https://hnx.vn/" else "unavailable"}
+    router.probe_catalog=fake_probe
+    h=router.probe_channel("HNX",cfg)
+    assert h["status"]=="available_catalog" and h["ticker_query_verified"] is False
+    assert attempts==["https://www.hnx.vn/","https://hnx.vn/"]
+finally:
+    router.probe_catalog=old_probe
+assert any(q["channel"]=="HNX" and '"IDC"' in q["query"] for row in out if row["ticker"]=="IDC" for q in row["discovery_queries"])
+assert all(not row["production_eligible"] for row in out)
+print("PASS alternate official endpoints and targeted correction queries")
