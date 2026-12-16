@@ -44,3 +44,57 @@ const unverified=structuredClone(q4);unverified.source_validation.scope_validati
 assert.equal(ctx.view(q4,'PLX'),null);assert.equal(ctx.view(q3,'VHM'),null);
 ctx.cashflowBasisSelect.value='ytd';for(const [k,v] of Object.entries(a))assert.equal(ctx.calc(q4,k,rows,'VHM'),v,k);
 console.log('PASS VHM audited B03 exact published-million identities, immutable original, source scope and withheld gross fields');
+
+/* Exercise the actual quarter renderer against every open queue item.
+   A permissive fallback makes bypasses observable, not hidden by the stub. */
+const common=['operating_cash_flow','investing_cash_flow','financing_cash_flow','net_cash_change','cash_beginning','capital_expenditure','dividends_paid','foreign_exchange_effect'];
+const cases=[
+ ['TCX','2026-Q3','standalone',['asset_disposal_proceeds','share_issue_proceeds']],
+ ['HCM','2026-Q3','standalone',common.filter(k=>!['investing_cash_flow','financing_cash_flow'].includes(k))],
+ ['BSR','2026-Q3','primary',['new_borrowings','borrowing_repayments']],
+ ['NLG','2026-Q3','primary',['new_borrowings','borrowing_repayments']],
+ ['NLG','2026-Q2','primary',['operating_cash_flow','net_cash_change']],
+ ['VHM','2026-Q3','primary',['asset_disposal_proceeds']],
+ ['VHM','2025-Q3','primary',['investment_disbursements','investment_recoveries','dividends_paid']],
+ ['VHM','2025-Q4','primary',cff],
+ ['VHM','2026-Q2','primary',['investment_disbursements']],
+ ['KBC','2026-Q3','primary',['asset_disposal_proceeds','equity_investment_disbursements']],
+ ['DPG','2026-Q2','primary',common],
+ ['HHV','2026-Q2','primary',common.filter(k=>k!=='financing_cash_flow')],
+ ['GEG','2026-Q2','primary',common],
+ ['IDC','2026-Q2','primary',common],
+ ['PLX','2026-Q3','parent',common]
+];
+let assertions=0;
+ctx.resolveStatementValue=()=>({value:999999});
+for(const [ticker,period,scope,blocked] of cases){
+ const all=read('data/financials-'+ticker+'.json').items;
+ const isParent=x=>x.source_validation?.source_scope==='parent_company'||/công ty mẹ/i.test(x.report_type||'');
+ const relevant=all.filter(x=>scope==='parent'?isParent(x):!isParent(x));
+ const row=relevant.find(x=>x.period===period);
+ assert.ok(row,ticker+' '+period+' '+scope);
+ ctx.cashflowBasisSelect.value='quarter';
+ for(const k of blocked){assert.equal(ctx.calc(row,k,relevant,ticker),null,ticker+' '+period+' '+k);assertions++;}
+ if(ticker==='HHV')assert.equal(Math.round(ctx.calc(row,'financing_cash_flow',relevant,ticker)*1e6),-304155088578);
+ if(ticker==='HCM'){
+  assert.equal(Math.round(ctx.calc(row,'investing_cash_flow',relevant,ticker)*1e6),-11488661688);
+  assert.equal(Math.round(ctx.calc(row,'financing_cash_flow',relevant,ticker)*1e6),-4069644995473);
+ }
+ if(['GEG','IDC'].includes(ticker)){
+  const previous=relevant.find(x=>x.period==='2026-Q1');
+  assert.ok(Number.isFinite(row.operating_cash_flow_ytd)&&Number.isFinite(previous.operating_cash_flow_ytd));
+  assert.notEqual(row.operating_cash_flow_ytd-previous.operating_cash_flow_ytd,0);
+ }
+ ctx.cashflowBasisSelect.value='ytd';
+ if(!(ticker==='VHM'&&period==='2025-Q4')){
+  for(const k of sections)if(Number.isFinite(row[k+'_ytd'])){
+    assert.equal(ctx.calc(row,k,relevant,ticker),row[k+'_ytd'],ticker+' '+period+' '+k+' YTD');
+    assertions++;
+  }
+ }
+}
+ctx.cashflowBasisSelect.value='quarter';
+const synthetic={period:'2026-Q3',cashflow_period_basis:'year_to_date',source_validation:{quarter_cashflow_blocked_fields:['operating_cash_flow']},operating_cash_flow_ytd:50};
+assert.equal(ctx.calc(synthetic,'operating_cash_flow',[{period:'2026-Q2',cashflow_period_basis:'year_to_date',operating_cash_flow_ytd:20}],'TEST'),null);
+ctx.cashflowBasisSelect.value='ytd';assert.equal(ctx.calc(synthetic,'operating_cash_flow',[],'TEST'),50);
+console.log('PASS '+assertions+' actual renderer quarter/YTD checks across all 15 open exception rows');
