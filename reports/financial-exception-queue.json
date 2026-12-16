@@ -338,19 +338,21 @@
       "ticker": "HHV",
       "period": "2026-Q2",
       "scope": "primary",
-      "status": "handover_unresolved_source_gap",
+      "status": "partial_financing_verified_pending_ci",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
       "private_only": true,
       "fields": [
         "operating_cash_flow",
-        "investing_cash_flow",
-        "financing_cash_flow"
+        "investing_cash_flow"
       ],
       "reason": "Original YTD verified, separate quarter bridge pending.",
-      "evidence_ledger": "data/financials-HHV.json",
-      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+      "evidence_ledger": "reports/source-audits/HHV-2026Q2-financing-three-signed-sources.json",
+      "next_evidence_step": "After CFF CI/live, seek signed comparable Q1 cash opening and CFO/CFI; no repeat financing evidence.",
+      "pending_release_fields": [
+        "financing_cash_flow"
+      ]
     },
     {
       "id": "GEG-2026Q2-primary-handover-gap",
@@ -431,7 +433,7 @@
       "ticker": "PLX",
       "period": "2026-Q3",
       "scope": "parent",
-      "status": "parent_ratio_source_verified_pending_ci_B03_still_blocked",
+      "status": "parent_ratios_production_verified_B03_awaiting_issuer_correction",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
@@ -441,14 +443,13 @@
         "investing_cash_flow",
         "financing_cash_flow"
       ],
-      "reason": "Original Q3 CFF discrepancy 87,654,015,000 VND verified on signed original and mirror; H1 B03 comparator already verified. Q2 B01 recovered; ratios pending CI.",
+      "reason": "ROA/ROE live verified; B03 CFF signed subtotal discrepancy remains 87654015000 VND.",
       "evidence_ledger": "data/financials-PLX.json",
-      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval.",
-      "pending_ratio_fields": [
-        "roa",
-        "roe"
-      ],
-      "ratio_evidence": "reports/source-audits/PLX-2026Q3-parent-ratios-original-reviewed-H1.json"
+      "next_evidence_step": "Authenticated issuer amendment or explicit explanation only.",
+      "pending_ratio_fields": [],
+      "ratio_evidence": "reports/source-audits/PLX-2026Q3-parent-ratios-original-reviewed-H1.json",
+      "resolved_ratio_commit": "4e259af9a270c484c3a34468e729a9cf18e02617",
+      "ratio_production_run": 49594592221
     },
     {
       "id": "GEG-2026Q3-parent-handover-gap",
