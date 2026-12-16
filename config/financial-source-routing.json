@@ -1,0 +1,105 @@
+{
+  "version": "R14-2026-12-16",
+  "purpose": "Route public document discovery by exchange, distinguish source authority from transport, and avoid repeat retrieval.",
+  "catalogs": {
+    "HOSE": "https://www.hsx.vn/",
+    "HNX": "https://www.hnx.vn/",
+    "SSC": "https://congbothongtin.ssc.gov.vn/",
+    "IR": null,
+    "VietstockFinance": null,
+    "WiData": null,
+    "CafeF": null
+  },
+  "priority": {
+    "HOSE": [
+      "HOSE",
+      "IR",
+      "SSC",
+      "VietstockFinance",
+      "WiData",
+      "CafeF"
+    ],
+    "HNX": [
+      "HNX",
+      "IR",
+      "SSC",
+      "VietstockFinance",
+      "WiData",
+      "CafeF"
+    ],
+    "UPCOM": [
+      "HNX",
+      "IR",
+      "SSC",
+      "VietstockFinance",
+      "WiData",
+      "CafeF"
+    ],
+    "UNLISTED": [
+      "SSC",
+      "IR",
+      "VietstockFinance",
+      "WiData",
+      "CafeF"
+    ],
+    "UNKNOWN": [
+      "SSC",
+      "IR",
+      "VietstockFinance",
+      "WiData",
+      "CafeF"
+    ]
+  },
+  "exchange_for_active_exceptions": {
+    "TCX": "HOSE",
+    "HCM": "HOSE",
+    "BSR": "HOSE",
+    "NLG": "HOSE",
+    "VHM": "HOSE",
+    "KBC": "HOSE",
+    "DPG": "HOSE",
+    "HHV": "HOSE",
+    "GEG": "HOSE",
+    "IDC": "HNX",
+    "PLX": "HOSE"
+  },
+  "transport_statuses": [
+    "available_catalog",
+    "partial_catalog",
+    "unavailable",
+    "access_restricted",
+    "not_checked"
+  ],
+  "authority": {
+    "official_document_hosts": [
+      "hsx.vn",
+      "hnx.vn",
+      "ssc.gov.vn"
+    ],
+    "issuer_rule": "IR requires ticker-specific verified domain and signed document; do not infer issuer ownership from filename.",
+    "mirror_rule": "VietstockFinance, WiData and CafeF may supply a signed report for visual validation; source identity, scope, date/version and provenance must be confirmed; mirrors of same publication are not independent evidence of a correction.",
+    "discovery_only": [
+      "WiData",
+      "CafeF"
+    ]
+  },
+  "limits": {
+    "timeout_seconds": 15,
+    "catalog_read_bytes": 262144,
+    "attempts_per_catalog": 1,
+    "default_artifact_retention_days": 14
+  },
+  "references": [
+    {
+      "title": "SSC 2024 one-stop disclosure announcement",
+      "url": "https://ssc.gov.vn/webcenter/portal/ubck/pages_r/l/chitit?dDocName=APPSSCGOVVN1620142366&dID=145854",
+      "note": "HNX periodic and extraordinary submissions through HNX from 2024-03-08; do not treat IDS public access as mandatory for listed reports."
+    }
+  ],
+  "policy": {
+    "unknown_venue": "Confirm listing venue before choosing exchange; never guess a document URL.",
+    "correction": "A new URL, new file hash or later publication date alone is not authority to overwrite; establish signed amendment, scope, period, version, exact fields and reconciliation.",
+    "transport": "On inaccessible catalog, immediately proceed to remaining approved channels; keep source unverified; no login, CAPTCHA bypass or insecure TLS.",
+    "terminal": "Only bounded catalog discovery for explicit new-evidence follow-up; no repeat download of identical verified source. Manual or scheduled invocation requires project authorization."
+  }
+}
