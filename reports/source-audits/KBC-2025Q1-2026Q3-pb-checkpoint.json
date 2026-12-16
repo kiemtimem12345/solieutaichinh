@@ -437,8 +437,8 @@
         "treasury_shares_reported_on_b01": false,
         "other_owner_capital_vnd": 3324832200000,
         "other_owner_capital_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/NAM/KBC_Baocaotaichinh_2025_Kiemtoan_Hopnhat.pdf#page=45",
-        "equity_snapshot_rounding_delta_vnd": -383984,
-        "method": "Original B01 400 less 429; code 411a / nominal VND 10000, no preferred or treasury line shown; corroborated by issuer June 24 completion and audited Note 27. Other owners capital arises from subsidiaries capitalizing retained earnings attributable to parent (Note 26). Preserve original B01 rounded snapshot."
+        "equity_snapshot_rounding_delta_vnd": 0,
+        "method": "Original B01 400 less 429; code 411a / nominal VND 10000, no preferred or treasury line shown; corroborated by issuer June 24 completion and audited Note 27. Other owners capital arises from subsidiaries capitalizing retained earnings attributable to parent (Note 26). B01 snapshot now normalized to exact source VND; existing price and share evidence unchanged."
       },
       "components_vnd": {
         "ordinary_capital": 9417547590000,
@@ -539,8 +539,8 @@
         "treasury_shares_reported_on_b01": false,
         "other_owner_capital_vnd": 3324832200000,
         "other_owner_capital_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/NAM/KBC_Baocaotaichinh_2025_Kiemtoan_Hopnhat.pdf#page=45",
-        "equity_snapshot_rounding_delta_vnd": -7987,
-        "method": "Original B01 400 less 429; code 411a / nominal VND 10000, no preferred or treasury line shown; corroborated by issuer June 24 completion and audited Note 27. Other owners capital arises from subsidiaries capitalizing retained earnings attributable to parent (Note 26). Preserve original B01 rounded snapshot."
+        "equity_snapshot_rounding_delta_vnd": 0,
+        "method": "Original B01 400 less 429; code 411a / nominal VND 10000, no preferred or treasury line shown; corroborated by issuer June 24 completion and audited Note 27. Other owners capital arises from subsidiaries capitalizing retained earnings attributable to parent (Note 26). B01 snapshot now normalized to exact source VND; existing price and share evidence unchanged."
       },
       "components_vnd": {
         "ordinary_capital": 9417547590000,
