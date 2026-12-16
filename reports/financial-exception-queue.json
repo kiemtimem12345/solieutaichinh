@@ -362,7 +362,13 @@
           "url": "https://chungkhoanhuynguyen.com/ma/DPG.html",
           "cfo_billion_rounded": -7
         }
-      ]
+      ],
+      "latest_targeted_source_check": {
+        "date": "2026-12-16",
+        "url": "https://www.datphuong.com.vn/documents/tap-doan-dat-phuong/bao-cao-tai-chinh",
+        "result": "Issuer index lists original Q1 dated 29 April, original Q2 dated 30 July, reviewed H1 dated 27 August and Q3 dated 29 October; no revised Q1 in visible 2026 list.",
+        "checkpoint_validation_run": 49747971216
+      }
     },
     {
       "id": "HHV-2026Q2-primary-handover-gap",
@@ -408,7 +414,7 @@
       "ticker": "GEG",
       "period": "2026-Q2",
       "scope": "primary",
-      "status": "handover_unresolved_source_gap",
+      "status": "accepted_issuer_ytd_opening_reclassification_proven_FY2026_followup",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
@@ -418,16 +424,26 @@
         "investing_cash_flow",
         "financing_cash_flow"
       ],
-      "reason": "Previously accepted source-vintage exception pending signed FY2026 annual audit.",
+      "reason": "Previously accepted issuer YTD: signed Q2 Note 11 proves 11,422,218,903 VND pledged deposits transferred from B01 code112 to code165. Missing comparable 31 March pledged amount; independent quarterly B03 not verified.",
       "evidence_ledger": "data/financials-GEG.json",
-      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+      "next_evidence_step": "Reopen only on signed 31 March pledged deposit balance with comparable B03 allocation, corrected Q1 or FY2026 audit; do not repeat Q1/Q2 original retrieval.",
+      "opening_reclassification_vnd": 11422218903,
+      "accepted_ytd_source": true,
+      "followup_period": "2026-FY",
+      "source_audit": "reports/source-audits/GEG-2026Q2-note11-pledged-cash-opening-reclassification-vnd.json",
+      "secondary_reference_only": [
+        {
+          "url": "https://dulieu.nguoiquansat.vn/bao-cao-tai-chinh/GEG/cdkt",
+          "observation": "Q2 cash equivalents 45,835.03 million differs from original 34,765.037349 million; source vintage/scope not established. No replacement."
+        }
+      ]
     },
     {
       "id": "IDC-2026Q2-primary-handover-gap",
       "ticker": "IDC",
       "period": "2026-Q2",
       "scope": "primary",
-      "status": "handover_unresolved_source_gap",
+      "status": "accepted_issuer_ytd_TT99_opening_reclassification_proven_TT43_comparability_pending",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
@@ -437,9 +453,17 @@
         "investing_cash_flow",
         "financing_cash_flow"
       ],
-      "reason": "Previously accepted source-vintage exception pending signed FY2026 annual audit.",
+      "reason": "Previously accepted issuer YTD: signed reviewed H1 Note 41 proves +890,796,892 VND noncash opening reclassification. Prior-year comparative B03 does not establish restated current Q1 under TT43.",
       "evidence_ledger": "data/financials-IDC.json",
-      "next_evidence_step": "Reopen only on new relevant signed source, correction or comparable evidence; no repeat of exhausted retrieval."
+      "next_evidence_step": "Reopen only on signed current-year Q1 TT43 restatement or explicit comparable quarterly B03 bridge, or FY2026 audit; no repeat opening note verification.",
+      "opening_reclassification_vnd": 890796892,
+      "accepted_ytd_source": true,
+      "followup_period": "2026-FY",
+      "latest_targeted_source_check": {
+        "date": "2026-12-16",
+        "url": "https://idico.com.vn/vi/quan-he-co-dong/cong-bo-thong-tin",
+        "result": "Indexed recent disclosure list includes Q3 filing; no revised Q1 identified in targeted search, not exhaustive."
+      }
     },
     {
       "id": "NLG-2026Q2-primary-handover-gap",
