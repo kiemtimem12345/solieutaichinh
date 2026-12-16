@@ -59,7 +59,8 @@ def plan(queue, cfg, health=None):
         ]
         rows.append({
             "id": item["id"], "ticker": ticker, "period": item["period"],
-            "venue": venue, **route,\n            "discovery_queries": discovery_queries,
+            "venue": venue, **route,
+            "discovery_queries": discovery_queries,
             "status": item["status"],
             "action": "catalog_new_evidence_only" if item.get("resume_only_with_new_source_evidence")
                       else "inspect_missing_fields_only",
