@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [fix/source-routing-and-exception-gates]
-    paths: ['.github/workflows/financial-source-health.yml']
+    paths: ['.github/workflows/financial-source-health.yml', 'scripts/financial_source_router.py', 'scripts/test_financial_source_router.py', 'config/financial-source-routing.json']
 permissions:
   contents: read
 jobs:
