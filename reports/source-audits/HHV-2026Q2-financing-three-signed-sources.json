@@ -1,0 +1,77 @@
+{
+  "ticker": "HHV",
+  "period": "2026-Q2",
+  "scope": "consolidated",
+  "unit": "VND",
+  "method": "Independently reviewed each of four signed B03 financing rows 31,33,34,35; original and reviewed H1 rows identical; derive only CFF; no assumption about quarter CFO/CFI or net cash change.",
+  "sources": {
+    "q1": {
+      "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/HHV_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+      "artifact_id": 16720934419,
+      "pdf_sha256": "5a4b2330958748831f9e44b7f03cc79f270d5a8f5ee6fc0a849d1fd82aef2137",
+      "page": 17,
+      "image_sha256": "7804e8d4fb075e562127414d01475e535f1af65aae50fdb3f42395903b209852",
+      "components": {
+        "31": 497157030000,
+        "33": 59024256765,
+        "34": -336582173389,
+        "35": -2381068070
+      },
+      "cff": 217218045306
+    },
+    "q2": {
+      "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/HHV_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
+      "artifact_id": 16721612019,
+      "pdf_sha256": "87f6b65a84fa369871545090d90f0ea35b8c887486d8f6c68ac407c7e8ba32d2",
+      "page": 17,
+      "image_sha256": "1f79242372d10e2a7de666a1f8768fb1ec9f196e31ebf9e86059b52e0edf7037",
+      "components": {
+        "31": 497157030000,
+        "33": 164031721806,
+        "34": -742391176220,
+        "35": -5734618858
+      },
+      "cff": -86937043272
+    },
+    "reviewed": {
+      "url": "https://hhv.cdn.vccloud.vn/wp-content/uploads/2026/08/20260827-HHV-Bao-cao-tai-chinh-hop-nhat-giua-nien-do-ket-thuc-ngay-30.6.2026-da-soat-xet.pdf",
+      "artifact_id": 16720558395,
+      "pdf_sha256": "306ffee5fefbe622999437bae77202ac597e349b21a6baa9bbeabf980ac78301",
+      "page": 19,
+      "image_sha256": "c778e6bc958fce62c33d778a697e17a76552fa2f38fbeed24e4481f6821a9ead",
+      "components": {
+        "31": 497157030000,
+        "33": 164031721806,
+        "34": -742391176220,
+        "35": -5734618858
+      },
+      "cff": -86937043272
+    }
+  },
+  "quarter_components_vnd": {
+    "31": 0,
+    "33": 105007465041,
+    "34": -405809002831,
+    "35": -3353550788
+  },
+  "quarter_cff_vnd": -304155088578,
+  "checks": {
+    "q1_component_sum": 0,
+    "original_h1_component_sum": 0,
+    "reviewed_h1_component_sum": 0,
+    "original_reviewed_component_deltas": 0,
+    "quarter_component_sum": 0
+  },
+  "secondary": {
+    "url": "https://nmquan.vn/data/ma/HHV/luu-chuyen-tien-te",
+    "rounded_billion": -304.2,
+    "limitation": "Search result excerpt shows same rounded value but no independent report vintage; not used as primary proof."
+  },
+  "unresolved": [
+    "operating_cash_flow",
+    "investing_cash_flow",
+    "net_cash_change",
+    "cash_beginning"
+  ],
+  "policy": "Keep original YTD. CFF is a section-specific derived value from identical signed component totals; do not label all quarter cashflows verified. No mixing cash balances to manufacture net movement."
+}
