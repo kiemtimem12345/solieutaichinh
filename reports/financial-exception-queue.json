@@ -338,7 +338,7 @@
       "ticker": "HHV",
       "period": "2026-Q2",
       "scope": "primary",
-      "status": "partial_financing_verified_pending_ci",
+      "status": "partial_financing_production_verified_CFO_CFI_awaiting_comparable_basis",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
@@ -347,11 +347,29 @@
         "operating_cash_flow",
         "investing_cash_flow"
       ],
-      "reason": "Original YTD verified, separate quarter bridge pending.",
+      "reason": "CFF Q2 -304155088578 VND verified by three signed sources, 25/25 PR CI and production SHA256 smoke. Original YTD retained. CFO/CFI still withheld: H1 original opening differs from Q1 by -15039808794 VND; reviewed H1 differs by -15027854887 VND.",
       "evidence_ledger": "reports/source-audits/HHV-2026Q2-financing-three-signed-sources.json",
-      "next_evidence_step": "After CFF CI/live, seek signed comparable Q1 cash opening and CFO/CFI; no repeat financing evidence.",
-      "pending_release_fields": [
+      "next_evidence_step": "Seek authenticated revised Q1 B03 or explicit cash-equivalent reclassification and CFO/CFI section bridge. Secondary CFO 190.7/191bn corroboration lacks vintage and exact components; no repeat of released CFF or exhausted retrieval.",
+      "pending_release_fields": [],
+      "released_fields": [
         "financing_cash_flow"
+      ],
+      "financing_release_commit": "b73482524bdcf0c9118061bf56356b29a9f2e7a4",
+      "financing_production_run": 49742204722,
+      "financing_validation_run": 49742204574,
+      "secondary_reference_only": [
+        {
+          "url": "https://algolab.vn/report/ticker/HHV/HHV-20261112-AlgolabX-phan-tich",
+          "cfo_billion": 190.7
+        },
+        {
+          "url": "https://stagwarh.com/co-phieu/HHV/bctc/q2-2026",
+          "cfo_billion_rounded": 191
+        },
+        {
+          "url": "https://chungkhoanhuynguyen.com/ma/HHV.html",
+          "cfo_billion_rounded": 191
+        }
       ]
     },
     {
