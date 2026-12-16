@@ -400,8 +400,8 @@
       "id": "VHM-2025Q4-gross-vintage",
       "ticker": "VHM",
       "period": "2025-Q4",
-      "status": "audited_FY_visual_verified_derived_view_pending_CI",
-      "production_eligible": false,
+      "status": "resolved_code22_audited_derived_view_CI_production_verified",
+      "production_eligible": true,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
       "private_only": true,
@@ -409,8 +409,8 @@
       "quarantined_gross_fields_million_vnd": {
         "asset_disposal_proceeds": -26733
       },
-      "reason": "Two signed FY2025 B03 source images (HOSE Vietnamese and issuer English) agree; EY audit opinion signed 23 March 2026. Audited FY minus signed 9M: code22 +2157280 million VND, all nine section and cash identities zero at printed precision. Separate audited display preserves original data; quarterly gross financing split withheld due to negative share issuance delta.",
-      "next_evidence_step": "Complete PR CI/browser, merge, verify production before closing code22; retain separate mixed-vintage financing detail exception as necessary.",
+      "reason": "Code22 exception resolved in coherent audited-derived display: +2157280 million VND. Original first-issued raw null remains intentional. PR321 all 25 CI passed; main CI and 45 URL SHA256 production verification passed. Gross financing details remain a separate exception.",
+      "next_evidence_step": "No repeat code22 or FY2025 recovery; preserve audited-derived and original bases. See separate financing gross exception.",
       "audited_alternative": {
         "unit": "million VND",
         "source_urls": [
@@ -440,7 +440,7 @@
           "cash_bridge_residual": 0
         },
         "first_issued_cash_close": 49948510,
-        "production_eligible": false,
+        "production_eligible": true,
         "artifact_id": 16992918732,
         "recovery_run": 49785527987,
         "withheld_financing_fields": [
@@ -450,9 +450,38 @@
           "dividends_paid"
         ]
       },
-      "pending_release_fields": [
+      "pending_release_fields": [],
+      "released_fields": [
         "asset_disposal_proceeds"
-      ]
+      ],
+      "resolved_commit": "fd427ddc269d4acab478501d6c8cedb093d3a59a",
+      "production_run": 49787298732,
+      "validation_run": 49787298531
+    },
+    {
+      "id": "VHM-2025Q4-audited-financing-gross-vintage",
+      "ticker": "VHM",
+      "period": "2025-Q4",
+      "scope": "primary",
+      "status": "audited_derived_total_released_gross_financing_awaiting_comparable_basis",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "fields": [
+        "share_issue_proceeds",
+        "new_borrowings",
+        "borrowing_repayments",
+        "dividends_paid"
+      ],
+      "reason": "Audited FY share issue proceeds zero vs signed 9M 3899 million VND; full financing gross group withheld in audited-derived quarter view to avoid mixing bases. Total CFF -1802935 million VND and audited annual detail verified and live.",
+      "evidence_ledger": "reports/source-audits/VHM-2025Q4-audited-B03-two-signed-sources.json",
+      "next_evidence_step": "Reopen only on comparable signed 9M financing restatement or issuer explanation. Do not repeat recovered FY2025 source.",
+      "released_fields": [
+        "financing_cash_flow"
+      ],
+      "release_commit": "fd427ddc269d4acab478501d6c8cedb093d3a59a",
+      "production_run": 49787298732
     },
     {
       "id": "VHM-2026Q2-gross-vintage",
