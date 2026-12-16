@@ -337,6 +337,12 @@
           "production_eligible": false
         },
         "reason": "Original and reviewed six-month reports differ; candidate must not be inserted into the reviewed-basis published CFI."
+      },
+      "q1_q2_source_recovery": {
+        "ledger": "reports/source-audits/KBC-2026Q1-Q2-original-visual-vnd.json",
+        "status": "pending_CI",
+        "checks_vnd_zero": 68,
+        "note": "Newly corrected original Q1/Q2 snapshots; Q3 reviewed H1 remains intact. Original basis Q3 candidate remains separately documented."
       }
     },
     {
@@ -799,6 +805,23 @@
       "next_evidence_step": "No repeat absent new source contradiction.",
       "resolved_commit": "66433f582435269a60dd14cb81308464b0e60aaf",
       "production_run": 49592208936
+    },
+    {
+      "id": "KBC-2026Q2-capital-expenditure-vintage",
+      "ticker": "KBC",
+      "period": "2026-Q2",
+      "scope": "primary",
+      "status": "original_Q1_H1_visual_verified_positive_gross_capex_delta",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "resume_only_with_new_source_evidence": true,
+      "private_only": true,
+      "fields": [
+        "capital_expenditure"
+      ],
+      "reason": "Signed original Q1 code21 -167354364204 VND, signed original H1 -162262213291 VND: arithmetic quarter delta +5092150913 VND reverses expenditure sign. Keep exact CFI and annual YTD; withhold Q2 gross capex.",
+      "evidence_ledger": "reports/source-audits/KBC-2026Q1-Q2-original-visual-vnd.json",
+      "next_evidence_step": "Reopen only with comparable Q1 restatement or issuer explanation of code21; no repeat identical original PDFs."
     }
   ]
 }
