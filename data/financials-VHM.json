@@ -1404,7 +1404,56 @@
           "quarter_cff": 0
         },
         "issuer_explanation_profit_million_vnd": 26797993,
-        "issuer_explanation_difference_million_vnd": 2
+        "issuer_explanation_difference_million_vnd": 2,
+        "audited_cashflow_presentation": {
+          "status": "verified_audited_derived_view_pending_ci",
+          "scope": "consolidated",
+          "unit": "million VND",
+          "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2446278/20260323%20-%20VHM%20-%20BCTC%20HN%20Kiem%20toan%20nam%202025%20%2B%20Giai%20trinh%20%28Viet%2BAnh%29.pdf#page=20",
+          "source_audit": "reports/source-audits/VHM-2025Q4-audited-B03-two-signed-sources.json",
+          "annual_million_vnd": {
+            "operating_cash_flow": 41189141,
+            "investing_cash_flow": -78087978,
+            "financing_cash_flow": 58080605,
+            "net_cash_change": 21181768,
+            "cash_beginning": 28780123,
+            "cash_ending": 49961891,
+            "capital_expenditure": -15430822,
+            "asset_disposal_proceeds": 4660874,
+            "investment_disbursements": -35399908,
+            "investment_recoveries": 46089440,
+            "equity_investment_disbursements": -135325650,
+            "equity_investment_recoveries": 25317321,
+            "investment_income_received": 32000767,
+            "share_issue_proceeds": 0,
+            "capital_return_and_share_repurchase": 0,
+            "new_borrowings": 137179577,
+            "borrowing_repayments": -77968571,
+            "dividends_paid": -1130401
+          },
+          "quarter_million_vnd": {
+            "operating_cash_flow": -1719228,
+            "investing_cash_flow": 4716440,
+            "financing_cash_flow": -1802935,
+            "net_cash_change": 1194277,
+            "capital_expenditure": -8260960,
+            "asset_disposal_proceeds": 2157280,
+            "investment_disbursements": -21198510,
+            "investment_recoveries": 37983551,
+            "equity_investment_disbursements": -26331193,
+            "equity_investment_recoveries": 7898032,
+            "investment_income_received": 12468240,
+            "cash_beginning": 48767614,
+            "cash_ending": 49961891
+          },
+          "withheld_quarter_fields": [
+            "share_issue_proceeds",
+            "new_borrowings",
+            "borrowing_repayments",
+            "dividends_paid"
+          ],
+          "original_cash_close_delta_million_vnd": 13381
+        }
       },
       "interest_expense": 2788122,
       "share_of_profit_in_associates": -336,
