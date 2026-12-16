@@ -1406,7 +1406,7 @@
         "issuer_explanation_profit_million_vnd": 26797993,
         "issuer_explanation_difference_million_vnd": 2,
         "audited_cashflow_presentation": {
-          "status": "verified_audited_derived_view_pending_ci",
+          "status": "source_verified_audited_derived_presentation",
           "scope": "consolidated",
           "unit": "million VND",
           "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2446278/20260323%20-%20VHM%20-%20BCTC%20HN%20Kiem%20toan%20nam%202025%20%2B%20Giai%20trinh%20%28Viet%2BAnh%29.pdf#page=20",
