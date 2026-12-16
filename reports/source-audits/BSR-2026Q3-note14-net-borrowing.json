@@ -1,0 +1,103 @@
+{
+  "ticker": "BSR",
+  "period": "2026-Q3",
+  "scope": "consolidated",
+  "unit": "VND",
+  "source": {
+    "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2510023/20261030%20-%20BSR%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Quy%203%20nam%202026.pdf#page=27",
+    "pdf_page_1_based": 27,
+    "printed_page": 24,
+    "note": 14,
+    "visual_verified": true
+  },
+  "columns": [
+    "bank",
+    "opening",
+    "increase",
+    "decrease_positive_magnitude",
+    "closing"
+  ],
+  "bank_rows": [
+    [
+      "BIDV Quang Ngai",
+      6961560808529,
+      64757186477943,
+      66039740440173,
+      5679006846299
+    ],
+    [
+      "BIDV Dung Quat",
+      83600000000,
+      1583100000000,
+      1530400000000,
+      136300000000
+    ],
+    [
+      "Vietcombank Quang Ngai",
+      2060000000000,
+      22115000000000,
+      20395000000000,
+      3780000000000
+    ],
+    [
+      "Vietcombank Dung Quat",
+      0,
+      31800000000,
+      12100000000,
+      19700000000
+    ],
+    [
+      "VietinBank Ha Noi",
+      1399000000000,
+      41830683871508,
+      39319683871508,
+      3910000000000
+    ]
+  ],
+  "totals_vnd": {
+    "opening": 10504160808529,
+    "increase": 130317770349451,
+    "decrease_positive_magnitude": 127296924311681,
+    "closing": 13525006846299
+  },
+  "reviewed_H1_B03_gross_vnd": {
+    "receipts": 85362313059352,
+    "repayment_positive_magnitude": 83100173867881,
+    "net": 2262139191471,
+    "ledger": "reports/source-audits/BSR-2026Q3-visual-vnd-pending-H1.json"
+  },
+  "original_H1_net_vnd": 2262135708651,
+  "net_ytd_vnd": 3020846037770,
+  "net_quarter_vnd": 758706846299,
+  "quarter_dividends_paid_vnd": -1504292333100,
+  "quarter_cff_vnd": -745585486801,
+  "quarter_debt_movement_candidate_vnd": {
+    "increase": 44955457290099,
+    "decrease": 44196750443800,
+    "classification": "not independently verified gross cash flows; H1 gross cash vs 9M debt movement; do not publish as B03 gross"
+  },
+  "checks_vnd": {
+    "bank_rollforwards": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "total_debt": 0,
+    "net_9m_vs_B03": 0,
+    "quarter_net_vs_debt_closing": 0,
+    "quarter_financing": 0
+  },
+  "explanation": {
+    "url": "https://cmsv6.fiingroup.vn/medialib/FG/2026/2026-08/2026-08-28/BSR/20260827BSRGiaitrinhlienquanBCTCbanniensausoatxet.pdf",
+    "document": "6199/BSR-TCKT",
+    "signed_date": "2026-08-27",
+    "visual_pages": [
+      1,
+      2
+    ],
+    "finding": "Confirms rounded reviewed H1 consolidated PAT 15,933 billion; explains year-over-year results and review emphasis, not the original-to-reviewed adjustment of 206165797750 VND."
+  },
+  "policy": "Display net borrowing as net, not gross; loan rollforward increases and decreases are not automatically gross cash receipts/payments. Keep both gross B03 fields null."
+}
