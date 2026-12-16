@@ -359,6 +359,8 @@ jobs:
         run: python scripts/verify_bsr_q2_2026_cash.py
       - name: Verify NLG signed Q3 and EY reviewed H1
         run: python scripts/verify_nlg_q3_2026_source.py
+      - name: Verify NLG net bank loan movement
+        run: node scripts/verify_nlg_net_loan_movement.cjs
       - name: Verify VHM signed Q3 and corrected reviewed H1
         run: python scripts/verify_vhm_q3_2026_source.py
       - name: Verify VHM audited FY2025 derived cash presentation
