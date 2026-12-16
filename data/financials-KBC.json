@@ -2476,6 +2476,34 @@
           "other_owner_capital_source": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/NAM/KBC_Baocaotaichinh_2025_Kiemtoan_Hopnhat.pdf#page=45",
           "equity_snapshot_rounding_delta_vnd": 0,
           "method": "Original B01 400 less 429; code 411a / nominal VND 10000, no preferred or treasury line shown; corroborated by issuer June 24 completion and audited Note 27. Other owners capital arises from subsidiaries capitalizing retained earnings attributable to parent (Note 26). Preserve original B01 rounded snapshot."
+        },
+        "original_cashflow_comparison": {
+          "status": "source_verified_original_comparison",
+          "scope": "consolidated",
+          "unit": "VND",
+          "source_audit": "reports/source-audits/KBC-2026Q3-original-comparison-R14.json",
+          "quarter_vnd": {
+            "operating_cash_flow": 2715475608,
+            "capital_expenditure": -101027904979,
+            "asset_disposal_proceeds": 0,
+            "investment_disbursements": -766780000000,
+            "investment_recoveries": 26870000000,
+            "equity_investment_disbursements": 0,
+            "equity_investment_recoveries": 0,
+            "investment_income_received": 3239272048,
+            "investing_cash_flow": -837698632931,
+            "share_issue_proceeds": 0,
+            "new_borrowings": 2065906892804,
+            "borrowing_repayments": -1608873873159,
+            "financing_cash_flow": 457033019645,
+            "net_cash_change": -377950137678,
+            "cash_beginning": 5522441016736,
+            "cash_ending": 5144490879058
+          },
+          "source_urls": [
+            "https://kinhbaccity.vn/pic/FileLibrary/20260730-kbc-cbtt-bao-cao-tai-chinh-hop-nhat-quy-2-nam-2026_2039.pdf#page=11",
+            "https://kinhbaccity.vn/pic/FileLibrary/20261012-kbc-bao-cao-tai-chinh-hop-nhat-quy-3-nam-2026_1192.pdf#page=11"
+          ]
         }
       },
       "total_assets": 76673779.293752,
