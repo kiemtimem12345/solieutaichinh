@@ -1363,7 +1363,7 @@
         item.source_validation.source_scope_verified === true &&
         !hasUnverifiedReportScope(item) &&
         view?.scope === 'consolidated' && view?.unit === 'million VND' &&
-        view?.status === 'verified_audited_derived_view_pending_ci' &&
+        view?.status === 'source_verified_audited_derived_presentation' &&
         view?.source_audit === 'reports/source-audits/VHM-2025Q4-audited-B03-two-signed-sources.json'
         ? view : null;
     };
