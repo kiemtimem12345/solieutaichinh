@@ -1,0 +1,100 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const data=read('data/financials-VHM.json');
+const ledger=read('reports/source-audits/VHM-2025Q4-audited-B03-two-signed-sources.json');
+const q3=data.items.find(x=>x.period==='2025-Q3'),q4=data.items.find(x=>x.period==='2025-Q4');
+const view=q4.source_validation.audited_cashflow_presentation;
+assert.equal(view.status,'source_verified_audited_derived_presentation');
+assert.deepEqual(view.annual_million_vnd,ledger.annual_million_vnd);
+assert.deepEqual(view.quarter_million_vnd,ledger.quarter_display_million_vnd);
+const a=view.annual_million_vnd,q=ledger.quarter_arithmetic_million_vnd;
+const cfi=['capital_expenditure','asset_disposal_proceeds','investment_disbursements','investment_recoveries','equity_investment_disbursements','equity_investment_recoveries','investment_income_received'];
+const cff=['share_issue_proceeds','new_borrowings','borrowing_repayments','dividends_paid'];
+const sections=['operating_cash_flow','investing_cash_flow','financing_cash_flow'];
+const sum=(o,keys)=>keys.reduce((s,k)=>s+o[k],0);
+assert.deepEqual([a.operating_cash_flow,a.investing_cash_flow,a.financing_cash_flow,a.cash_ending],[41189141,-78087978,58080605,49961891]);
+assert.deepEqual([q.operating_cash_flow,q.investing_cash_flow,q.financing_cash_flow,q.asset_disposal_proceeds,q.cash_ending],[-1719228,4716440,-1802935,2157280,49961891]);
+for(const o of [a,q]) {
+ assert.equal(sum(o,cfi),o.investing_cash_flow);
+ assert.equal(sum(o,cff),o.financing_cash_flow);
+ assert.equal(sum(o,sections),o.net_cash_change);
+ assert.equal(o.cash_beginning+o.net_cash_change,o.cash_ending);
+}
+for(const k of [...sections,...cfi,...cff,'net_cash_change'])assert.equal(q[k],a[k]-q3[k+'_ytd'],k);
+assert.equal(q.cash_beginning,q3.cash_ending);
+assert.equal(a.cash_beginning,q3.cash_beginning_reported_ytd);
+assert.equal(q.share_issue_proceeds,-3899);
+assert.deepEqual(view.withheld_quarter_fields,cff);
+assert.equal(q4.cash_ending,49948510);
+assert.equal(q4.asset_disposal_proceeds,null);
+assert.deepEqual([q4.operating_cash_flow,q4.investing_cash_flow,q4.financing_cash_flow],[-2234088,37435,3377549]);
+assert.equal(view.original_cash_close_delta_million_vnd,13381);
+const js=fs.readFileSync('assets/app.js','utf8'),start=js.indexOf('const plxAuditedCashPresentation = '),end=js.indexOf('const displayPeriod = ',start);
+assert.ok(start>=0&&end>start);
+const ctx=vm.createContext({cashflowBasisSelect:{value:'quarter'},validNumber:v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v)),hasUnverifiedReportScope:item=>item?.source_validation?.scope_validation_required===true,resolveStatementValue:()=>({value:null})});
+vm.runInContext(js.slice(start,end)+';globalThis.calc=cashflowValue;globalThis.view=vhmAuditedCashPresentation;',ctx);
+const rows=data.items;
+for(const [k,v] of Object.entries(view.quarter_million_vnd))assert.equal(ctx.calc(q4,k,rows,'VHM'),v,k);
+for(const k of cff)assert.equal(ctx.calc(q4,k,rows,'VHM'),null,k);
+const bad=structuredClone(q4);bad.source_validation.source_scope='parent';assert.equal(ctx.view(bad,'VHM'),null);
+const wrong=structuredClone(q4);wrong.source_validation.audited_cashflow_presentation.unit='VND';assert.equal(ctx.view(wrong,'VHM'),null);
+const unverified=structuredClone(q4);unverified.source_validation.scope_validation_required=true;assert.equal(ctx.view(unverified,'VHM'),null);
+assert.equal(ctx.view(q4,'PLX'),null);assert.equal(ctx.view(q3,'VHM'),null);
+ctx.cashflowBasisSelect.value='ytd';for(const [k,v] of Object.entries(a))assert.equal(ctx.calc(q4,k,rows,'VHM'),v,k);
+console.log('PASS VHM audited B03 exact published-million identities, immutable original, source scope and withheld gross fields');
+
+/* Exercise the actual quarter renderer against every open queue item.
+   A permissive fallback makes bypasses observable, not hidden by the stub. */
+const common=['operating_cash_flow','investing_cash_flow','financing_cash_flow','net_cash_change','cash_beginning','capital_expenditure','dividends_paid','foreign_exchange_effect'];
+const cases=[
+ ['TCX','2026-Q3','standalone',['asset_disposal_proceeds','share_issue_proceeds']],
+ ['HCM','2026-Q3','standalone',common.filter(k=>!['investing_cash_flow','financing_cash_flow'].includes(k))],
+ ['BSR','2026-Q3','primary',['new_borrowings','borrowing_repayments']],
+ ['NLG','2026-Q3','primary',['new_borrowings','borrowing_repayments']],
+ ['NLG','2026-Q2','primary',['operating_cash_flow','net_cash_change']],
+ ['VHM','2026-Q3','primary',['asset_disposal_proceeds']],
+ ['VHM','2025-Q3','primary',['investment_disbursements','investment_recoveries','dividends_paid']],
+ ['VHM','2025-Q4','primary',cff],
+ ['VHM','2026-Q2','primary',['investment_disbursements']],
+ ['KBC','2026-Q3','primary',['asset_disposal_proceeds','equity_investment_disbursements']],
+ ['DPG','2026-Q2','primary',common],
+ ['HHV','2026-Q2','primary',common.filter(k=>k!=='financing_cash_flow')],
+ ['GEG','2026-Q2','primary',common],
+ ['IDC','2026-Q2','primary',common],
+ ['PLX','2026-Q3','parent',common]
+];
+let assertions=0;
+ctx.resolveStatementValue=()=>({value:999999});
+for(const [ticker,period,scope,blocked] of cases){
+ const all=read('data/financials-'+ticker+'.json').items;
+ const isParent=x=>x.source_validation?.source_scope==='parent_company'||/công ty mẹ/i.test(x.report_type||'');
+ const relevant=all.filter(x=>scope==='parent'?isParent(x):!isParent(x));
+ const row=relevant.find(x=>x.period===period);
+ assert.ok(row,ticker+' '+period+' '+scope);
+ ctx.cashflowBasisSelect.value='quarter';
+ for(const k of blocked){assert.equal(ctx.calc(row,k,relevant,ticker),null,ticker+' '+period+' '+k);assertions++;}
+ if(ticker==='HHV')assert.equal(Math.round(ctx.calc(row,'financing_cash_flow',relevant,ticker)*1e6),-304155088578);
+ if(ticker==='HCM'){
+  assert.equal(Math.round(ctx.calc(row,'investing_cash_flow',relevant,ticker)*1e6),-11488661688);
+  assert.equal(Math.round(ctx.calc(row,'financing_cash_flow',relevant,ticker)*1e6),-4069644995473);
+ }
+ if(['GEG','IDC'].includes(ticker)){
+  const previous=relevant.find(x=>x.period==='2026-Q1');
+  assert.ok(Number.isFinite(row.operating_cash_flow_ytd)&&Number.isFinite(previous.operating_cash_flow_ytd));
+  assert.notEqual(row.operating_cash_flow_ytd-previous.operating_cash_flow_ytd,0);
+ }
+ ctx.cashflowBasisSelect.value='ytd';
+ if(!(ticker==='VHM'&&period==='2025-Q4')){
+  for(const k of sections)if(Number.isFinite(row[k+'_ytd'])){
+    assert.equal(ctx.calc(row,k,relevant,ticker),row[k+'_ytd'],ticker+' '+period+' '+k+' YTD');
+    assertions++;
+  }
+ }
+}
+ctx.cashflowBasisSelect.value='quarter';
+const synthetic={period:'2026-Q3',cashflow_period_basis:'year_to_date',source_validation:{quarter_cashflow_blocked_fields:['operating_cash_flow']},operating_cash_flow_ytd:50};
+assert.equal(ctx.calc(synthetic,'operating_cash_flow',[{period:'2026-Q2',cashflow_period_basis:'year_to_date',operating_cash_flow_ytd:20}],'TEST'),null);
+ctx.cashflowBasisSelect.value='ytd';assert.equal(ctx.calc(synthetic,'operating_cash_flow',[],'TEST'),50);
+console.log('PASS '+assertions+' actual renderer quarter/YTD checks across all 15 open exception rows');

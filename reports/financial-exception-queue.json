@@ -400,17 +400,17 @@
       "id": "VHM-2025Q4-gross-vintage",
       "ticker": "VHM",
       "period": "2025-Q4",
-      "status": "audited_FY_alternative_text_corroborated_visual_pending",
+      "status": "audited_FY_visual_verified_derived_view_pending_CI",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
       "private_only": true,
-      "evidence_ledger": "reports/source-audits/VHM-2025Q1-2026Q3-recovery-checkpoint.json",
+      "evidence_ledger": "reports/source-audits/VHM-2025Q4-audited-B03-two-signed-sources.json",
       "quarantined_gross_fields_million_vnd": {
         "asset_disposal_proceeds": -26733
       },
-      "reason": "Quarter subtraction of signed cumulative gross cash flow lines yields reversed economic signs. Keep original YTD and verified aggregate cash flow; withhold only affected quarter gross fields, without inferring causes.",
-      "next_evidence_step": "Recover only audited FY B03 images and confirm comparable source basis, then test coherent separately labeled audited presentation (not mix audited code22 into original CFI).",
+      "reason": "Two signed FY2025 B03 source images (HOSE Vietnamese and issuer English) agree; EY audit opinion signed 23 March 2026. Audited FY minus signed 9M: code22 +2157280 million VND, all nine section and cash identities zero at printed precision. Separate audited display preserves original data; quarterly gross financing split withheld due to negative share issuance delta.",
+      "next_evidence_step": "Complete PR CI/browser, merge, verify production before closing code22; retain separate mixed-vintage financing detail exception as necessary.",
       "audited_alternative": {
         "unit": "million VND",
         "source_urls": [
@@ -418,8 +418,8 @@
           "https://storage.googleapis.com/vinhomes-data-02/BCTC%20H%E1%BB%A3p%20nh%E1%BA%A5t%202025%20%28%C4%91%C3%A3%20ki%E1%BB%83m%20to%C3%A1n%29.pdf#page=16",
           "https://static2.vietstock.vn/vietstock/2026/3/24/20260323___vhm___bctc_hn_kiem_toan_nam_2025___giai_trinh__viet_anh_.pdf#page=21"
         ],
-        "visual_verified": false,
-        "source_access": "Three indexed texts agree; screenshot requests failed.",
+        "visual_verified": true,
+        "source_access": "Two signed B03 PDFs recovered by Actions and images visually crosschecked; original web screenshots failed. No repeat retrieval.",
         "annual": {
           "code22": 4660874,
           "cfo": 41189141,
@@ -440,8 +440,19 @@
           "cash_bridge_residual": 0
         },
         "first_issued_cash_close": 49948510,
-        "production_eligible": false
-      }
+        "production_eligible": false,
+        "artifact_id": 16992918732,
+        "recovery_run": 49785527987,
+        "withheld_financing_fields": [
+          "share_issue_proceeds",
+          "new_borrowings",
+          "borrowing_repayments",
+          "dividends_paid"
+        ]
+      },
+      "pending_release_fields": [
+        "asset_disposal_proceeds"
+      ]
     },
     {
       "id": "VHM-2026Q2-gross-vintage",

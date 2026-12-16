@@ -1356,6 +1356,37 @@
         view?.scope === 'consolidated' && view?.unit === 'VND' &&
         view?.status === 'corroborated_derived_presentation_pending_acceptance_tests' ? view : null;
     };
+    const vhmAuditedCashPresentation = (item, ticker) => {
+      const view = item?.source_validation?.audited_cashflow_presentation;
+      return ticker === 'VHM' && item?.period === '2025-Q4' &&
+        item?.source_validation?.source_scope === 'consolidated' &&
+        item.source_validation.source_scope_verified === true &&
+        !hasUnverifiedReportScope(item) &&
+        view?.scope === 'consolidated' && view?.unit === 'million VND' &&
+        view?.status === 'source_verified_audited_derived_presentation' &&
+        view?.source_audit === 'reports/source-audits/VHM-2025Q4-audited-B03-two-signed-sources.json'
+        ? view : null;
+    };
+    // Explicit quarter holds are authoritative, even when both YTD inputs exist.
+    // Compatibility for the already recorded GEG/IDC/PLX source-evidence gates.
+    // New recovery records should set quarter_cashflow_blocked_fields directly.
+    const quarterCashflowBlocked = (item, field) => {
+      const v = item?.source_validation;
+      if (Array.isArray(v?.quarter_cashflow_blocked_fields) && v.quarter_cashflow_blocked_fields.includes(field)) return true;
+      const unresolvedBridge =
+        (item?.period === '2026-Q2' &&
+          (v?.q2_standalone_cashflow_awaits_march31_restricted_cash_amount === true ||
+           v?.accepted_issuer_comparison_basis?.B03_quarter_standalone_not_published_or_verified === true)) ||
+        (item?.period === '2026-Q3' && v?.q3_parent_cashflow_quarter_still_blocked_by_signed_original_cff_discrepancy === true);
+      return unresolvedBridge && [
+        'operating_cash_flow','investing_cash_flow','financing_cash_flow','net_cash_change',
+        'cash_beginning','cash_opening_basis_adjustment','capital_expenditure','dividends_paid',
+        'foreign_exchange_effect','exchange_rate_effect_on_cash','asset_disposal_proceeds',
+        'investment_disbursements','investment_recoveries','equity_investment_disbursements',
+        'equity_investment_recoveries','investment_income_received','new_borrowings',
+        'borrowing_repayments','share_issue_proceeds','capital_return_and_share_repurchase'
+      ].includes(field);
+    };
     const cashflowValue = (item, field, rows, ticker) => {
       const mode = cashflowBasisSelect?.value || 'quarter';
       // The first-issued statement remains immutable. Never mix its detail
@@ -1366,6 +1397,19 @@
         const value = values?.[field];
         return Number.isSafeInteger(value) ? value / 1000000 : null;
       }
+      // VHM: use a coherent audited FY presentation, not an isolated code22
+      // correction pasted into the first-issued CFI. Values already use million VND.
+      const vhmAudited = vhmAuditedCashPresentation(item, ticker);
+      if (vhmAudited) {
+        if (mode !== 'ytd' && vhmAudited.withheld_quarter_fields?.includes(field)) return null;
+        const values = mode === 'ytd' ? vhmAudited.annual_million_vnd : vhmAudited.quarter_million_vnd;
+        const value = values?.[field];
+        return Number.isSafeInteger(value) ? value : null;
+      }
+      // Do not resurrect an explicitly rejected quarter cell from YTD, aliases,
+      // prior cash balances, or resolveStatementValue. YTD remains independent.
+      if (mode !== 'ytd' && (quarterCashflowBlocked(item, field) ||
+          item?.financial_line_items_rejected_fields?.includes(field))) return null;
       // A source-verified YTD row may still have an unresolved quarter basis.
       // Do not resurrect rejected quarterly amounts through aliases or fallback formulas.
       if (mode !== 'ytd' && item?.source_validation?.quarter_cashflow_status === 'pending_comparable_basis_and_reviewed_h1' &&
@@ -1647,7 +1691,7 @@
           ? item.financial_line_items_rejected_fields.map(String)
           : []
       );
-      if (rejectedDetailFields.has(key)) return { value: null, formula: '' };
+      if (rejectedDetailFields.has(key) || quarterCashflowBlocked(item, key)) return { value: null, formula: '' };
       if (key === 'pb' && validNumber(item.pb) && item.source_validation?.pb_basis) {
         if (item.source_validation.pb_basis.basis_type === 'reported_accounting_shares_capital_recognition_pending') {
           const basis = item.source_validation.pb_basis;
@@ -2183,6 +2227,7 @@
         ] : []),
         { label: 'Lưu chuyển tiền thuần từ hoạt động kinh doanh', key: 'operating_cash_flow', strong: true },
         { label: 'Chi đầu tư tài sản cố định', key: 'capital_expenditure', level: 1 },
+        ...(activeTicker === 'VHM' ? [{ label: 'Thu thanh lý, nhượng bán tài sản dài hạn', key: 'asset_disposal_proceeds', level: 1, vhmCashDetail: true }] : []),
         ...(activeTicker === 'NVL' ? [
           { label: 'Thu thanh lý, nhượng bán tài sản dài hạn', key: 'asset_disposal_proceeds', level: 1, verifiedCashDetail: true },
           { label: 'Chi cho vay, mua công cụ nợ', key: 'investment_disbursements', level: 1, verifiedCashDetail: true },
@@ -2346,13 +2391,15 @@
       if (statementHead) statementHead.innerHTML = '<tr><th class="statement-first-col">' + (activeStatement === 'peers' ? 'Mã chứng khoán' : 'Chỉ tiêu') + '</th>' +
         periods.map(period => {
           const report = sourceRows.find(item => item.period === period);
-          const sourceDocumentUrl = report && typeof report.source_url === 'string' && /\.(?:pdf|zip)(?:$|[?#])/i.test(report.source_url)
-            ? report.source_url
+          const vhmAuditedReport = activeStatement === 'cashflow' && vhmAuditedCashPresentation(report, ticker);
+          const documentUrl = vhmAuditedReport ? vhmAuditedReport.source_url : report?.source_url;
+          const sourceDocumentUrl = typeof documentUrl === 'string' && /\.(?:pdf|zip)(?:$|[?#])/i.test(documentUrl)
+            ? documentUrl
             : '';
           const pdfLink = sourceDocumentUrl
             ? '<a class="statement-source-link statement-period-pdf" href="' + escapeHtml(sourceDocumentUrl) + '" target="_blank" rel="noopener noreferrer" title="Mở tài liệu báo cáo gốc" aria-label="Mở tài liệu báo cáo ' + escapeHtml(displayPeriod(period)) + '">▧</a>'
             : '';
-          const auditedLabel = activeStatement === 'cashflow' && plxAuditedCashPresentation(report, ticker)
+          const auditedLabel = activeStatement === 'cashflow' && (plxAuditedCashPresentation(report, ticker) || vhmAuditedReport)
             ? ' <small title="B03 năm kiểm toán; riêng quý là số suy ra; B01/B02 giữ bản gốc">Kiểm toán*</small>' : '';
           return '<th class="statement-period">' + pdfLink + escapeHtml(displayPeriod(period)) + auditedLabel + '</th>';
         }).join('') + '</tr>';
@@ -2416,6 +2463,19 @@
               const suffix = ['liabilities_to_equity','current_ratio','quick_ratio'].includes(def.formula) ? ' lần' : '%';
               return '<td>' + rendered + (validComputed ? suffix : '') + '</td>';
             }
+            if (def.vhmCashDetail) {
+              // Directly verified VHM detail only; never reconstruct a rejected
+              // gross receipt from cumulative values or an unrelated ticker.
+              const view = vhmAuditedCashPresentation(item, ticker);
+              const key = cashflowBasisSelect?.value === 'ytd' ? def.key + '_ytd' : def.key;
+              const approved = ticker === 'VHM' && !hasUnverifiedReportScope(item) &&
+                item?.source_validation?.source_scope === 'consolidated' &&
+                item.source_validation.source_scope_verified === true &&
+                !item.financial_line_items_rejected_fields?.includes(key);
+              const amount = view ? cashflowValue(item, def.key, sourceRows, ticker) : approved && validNumber(item[key]) ? Number(item[key]) : null;
+              const note = view ? 'Năm EY kiểm toán; riêng quý là chênh lệch năm kiểm toán và 9 tháng công bố ban đầu, không phải số riêng quý được kiểm toán.' : 'Giữ số đã xác minh; không suy ra dòng thu âm.';
+              return '<td title="' + escapeHtml(note) + '">' + (validNumber(amount) && amount >= 0 ? statementNumber(amount, item) : '—') + '</td>';
+            }
             if (def.verifiedCashDetail) {
               const field = cashflowBasisSelect?.value === 'ytd' ? def.key + '_ytd' : def.key;
               const approved = !hasUnverifiedReportScope(item) && item?.source_validation?.source_scope_verified === true &&
@@ -2436,7 +2496,7 @@
             }
             if (def.text) return '<td class="statement-text-cell">' + escapeHtml(value || '—') + '</td>';
             const resolved = activeStatement === 'cashflow'
-              ? { value: cashflowValue(item, def.key, sourceRows, ticker), formula: plxAuditedCashPresentation(item, ticker) ? 'PLX Q4/2025: B03 năm đã kiểm toán; riêng quý = năm kiểm toán trừ 9 tháng đã công bố. B01/B02 giữ bản công bố ban đầu; chênh tiền cuối năm -127.355.301.578 VND. Chi tiết chưa xác minh để trống.' : cashflowBasisSelect?.value === 'ytd' ? '' : item.cashflow_period_basis === 'quarter_derived_mixed_vintage_explicit_adjustment' ? 'Số riêng quý tính từ hai phiên bản báo cáo; không hoàn toàn cùng cơ sở so sánh. Khoản điều chỉnh cơ sở được trình bày riêng, không phải dòng tiền.' : item.source_validation?.quarter_cashflow_status === 'pending_comparable_basis_and_reviewed_h1' ? (['investing_cash_flow','financing_cash_flow'].includes(def.key) && validNumber(cashflowValue(item, def.key, sourceRows, ticker)) ? (ticker === 'HHV' ? 'CFF riêng quý = H1 trừ Q1; bốn dòng B03 tài chính khớp giữa H1 tự lập và soát xét. CFO/CFI chưa xác minh.' : 'CFI/CFF riêng quý = số 9 tháng trừ số bán niên đã soát xét; CFO và tiền đầu quý chưa cùng cơ sở so sánh.') : 'Chưa xác minh chỉ tiêu riêng quý do số dư đầu năm khác cơ sở; xem số lũy kế.') : item.source_validation?.quarter_opening_basis && validNumber(item.source_validation?.opening_cash_delta_vs_original_q2_vnd) ? 'Cơ sở: ' + item.source_validation.quarter_opening_basis + '. Chênh tiền đầu quý so với bản Q2 tự lập: ' + new Intl.NumberFormat('vi-VN').format(item.source_validation.opening_cash_delta_vs_original_q2_vnd) + ' VND. Không cộng chênh phiên bản vào dòng tiền.' : '' }
+              ? { value: cashflowValue(item, def.key, sourceRows, ticker), formula: vhmAuditedCashPresentation(item, ticker) ? 'VHM Q4/2025: B03 năm EY kiểm toán; riêng quý = năm kiểm toán trừ 9 tháng công bố ban đầu, không phải số riêng quý được kiểm toán. B01/B02 giữ bản gốc. Tiền cuối năm chênh +13.381 triệu VND; chi tiết dòng tài chính riêng quý không cùng cơ sở được để trống.' : plxAuditedCashPresentation(item, ticker) ? 'PLX Q4/2025: B03 năm đã kiểm toán; riêng quý = năm kiểm toán trừ 9 tháng đã công bố. B01/B02 giữ bản công bố ban đầu; chênh tiền cuối năm -127.355.301.578 VND. Chi tiết chưa xác minh để trống.' : cashflowBasisSelect?.value === 'ytd' ? '' : item.cashflow_period_basis === 'quarter_derived_mixed_vintage_explicit_adjustment' ? 'Số riêng quý tính từ hai phiên bản báo cáo; không hoàn toàn cùng cơ sở so sánh. Khoản điều chỉnh cơ sở được trình bày riêng, không phải dòng tiền.' : item.source_validation?.quarter_cashflow_status === 'pending_comparable_basis_and_reviewed_h1' ? (['investing_cash_flow','financing_cash_flow'].includes(def.key) && validNumber(cashflowValue(item, def.key, sourceRows, ticker)) ? (ticker === 'HHV' ? 'CFF riêng quý = H1 trừ Q1; bốn dòng B03 tài chính khớp giữa H1 tự lập và soát xét. CFO/CFI chưa xác minh.' : 'CFI/CFF riêng quý = số 9 tháng trừ số bán niên đã soát xét; CFO và tiền đầu quý chưa cùng cơ sở so sánh.') : 'Chưa xác minh chỉ tiêu riêng quý do số dư đầu năm khác cơ sở; xem số lũy kế.') : item.source_validation?.quarter_opening_basis && validNumber(item.source_validation?.opening_cash_delta_vs_original_q2_vnd) ? 'Cơ sở: ' + item.source_validation.quarter_opening_basis + '. Chênh tiền đầu quý so với bản Q2 tự lập: ' + new Intl.NumberFormat('vi-VN').format(item.source_validation.opening_cash_delta_vs_original_q2_vnd) + ' VND. Không cộng chênh phiên bản vào dòng tiền.' : '' }
               : resolveStatementValue(item, def.key, sourceRows, ticker);
             const resolvedValue = resolved.value;
             // An explicitly verified source credit is not a positive expense magnitude.

@@ -45,6 +45,16 @@ await page.locator('#stockReportBasis').selectOption('separate');
 assert.ok(!(await page.locator('#stockStatementHead').innerText()).includes('Q3/2026'),'Consolidated source must not appear under separate scope');
 await page.locator('#stockReportBasis').selectOption('consolidated');
 await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
+await page.locator('#stockUnit').selectOption('billion');
+await page.locator('[data-statement="cashflow"]').click();
+await page.locator('#stockCashflowBasis').selectOption('quarter');
+const cashLabels=[/^Lưu chuyển tiền thuần từ hoạt động kinh doanh$/,/^Lưu chuyển tiền thuần từ hoạt động đầu tư$/,/^Lưu chuyển tiền thuần từ hoạt động tài chính$/];
+for(const label of cashLabels)assert.match(await cell(label,'Q2/2026'),/^[-—–]$/,'Unresolved quarter must remain withheld');
+await page.locator('#stockCashflowBasis').selectOption('ytd');
+for(const [i,n] of [-5019.03791,412225.133057,-352471.108238].entries()){
+ const raw=await cell(cashLabels[i],'Q2/2026');assert.notEqual(raw,'—');assert.ok(Math.abs(Number(raw.replace(/,/g,''))-n/1000)<=0.051,raw);
+}
+await page.locator('#stockCashflowBasis').selectOption('quarter');
 await page.screenshot({path:'idc-quarter-browser.png',fullPage:true});
 assert.deepEqual(errors,[]);
 console.log('IDC browser acceptance checks passed');
