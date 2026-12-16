@@ -369,6 +369,8 @@ jobs:
         run: python scripts/verify_kbc_q3_2026_source.py
       - name: Verify KBC Q1 Q2 signed original source
         run: python scripts/verify_kbc_q1_q2_original.py
+      - name: Verify KBC isolated original B03 comparison
+        run: node scripts/verify_kbc_original_comparison.cjs
       - name: Verify NVL Q3 targeted B03 and reviewed H1 basis
         run: python scripts/verify_nvl_q3_detail.py
       - name: Validate SFTP scripts syntax
