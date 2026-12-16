@@ -36,8 +36,10 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  const labels=[/^Lưu chuyển tiền thuần từ hoạt động kinh doanh$/,/^Lưu chuyển tiền thuần từ hoạt động đầu tư$/,/^Lưu chuyển tiền thuần từ hoạt động tài chính$/];
  for(const [i,n] of [-365093.596918,-374667.101747,807788.609853].entries())await check(labels[i],n);
  await check(/^Tiền và tương đương tiền cuối kỳ$/i,3835746.734012);
+ await check(/^Vay ngân hàng ròng \(đối chiếu mã 33\/34\)$/i,-145853.723008);
  await page.locator('#stockCashflowBasis').selectOption('ytd');
  for(const [i,n] of [-1450437.208797,-1556451.201590,63462.458862].entries())await check(labels[i],n);
+ await check(/^Vay ngân hàng ròng \(đối chiếu mã 33\/34\)$/i,-482101.217616);
  await page.locator('[data-statement="ratios"]').click();
  for(const [label,n] of [[/^ROA \(%\)$/i,0.08],[/^ROE \(%\)$/i,0.14]]){
   const raw=await cell(label,'Q3/2026');assert.match(raw,/^-?[\d,]+(?:\.\d+)?%$/);assert.ok(Math.abs(number(raw.slice(0,-1))-n)<=0.0500001,raw);
