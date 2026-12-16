@@ -231,14 +231,14 @@
       "id": "NLG-2026Q3-gross-borrowing-vintage",
       "ticker": "NLG",
       "period": "2026-Q3",
-      "status": "three_signed_debt_notes_confirm_gross_vintage_conflict",
+      "status": "net_bank_loan_movement_verified_pending_CI",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
       "private_only": true,
       "evidence_ledger": "reports/source-audits/NLG-2026Q3-visual-vnd-reviewed-H1.json",
       "reason": "9M code33 less than EY H1 by 22595489762 VND. Do not publish negative gross loan receipts or presume gross repayments comparable. Quarterly net CFF and cash bridge exact, 9M original retained. Other income and expense each cross-vintage delta -1523366756 VND, zero net profit impact; preserve direct columns.",
-      "next_evidence_step": "Only corrected issuer disclosure or FY2026 audit; no repeat original Q2, reviewed H1, or Q3 notes 22.4/23.4. Preserve net loan movement separately as analytical, no invented gross split.",
+      "next_evidence_step": "Complete net analytical row CI and production; keep gross quarter fields null; reopen only on signed corrected issuer disclosure or FY2026 audit. Do not repeat three signed debt notes or existing B03 sources.",
       "new_visual_evidence": {
         "date": "2026-12-16",
         "sources": [
@@ -293,6 +293,16 @@
         "quarter_gross_receipt_delta_vnd": -22595489762,
         "quarter_gross_repayment_delta_vnd": -123258233246,
         "gross_fields_release": false
+      },
+      "pending_release_fields": [
+        "nlg_net_bank_loan_movement"
+      ],
+      "net_comparison_evidence": {
+        "ledger": "reports/source-audits/NLG-2026Q3-net-bank-loan-movement-R14.json",
+        "checks_zero_vnd": 9,
+        "quarter_vnd": -145853723008,
+        "ytd_vnd": -482101217616,
+        "gross_release": false
       }
     },
     {

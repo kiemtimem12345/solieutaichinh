@@ -3287,6 +3287,15 @@
           "source_audit_ledger": "reports/source-audits/NLG-2026Q3-visual-vnd-reviewed-H1.json",
           "audit": "reports/source-audits/NLG-2025Q1-2026Q3-recovery-checkpoint.json",
           "volume_crosscheck_status": "matched"
+        },
+        "net_bank_loan_comparison": {
+          "status": "source_verified_derived_net",
+          "scope": "consolidated",
+          "unit": "VND",
+          "quarter_vnd": -145853723008,
+          "ytd_vnd": -482101217616,
+          "source_audit": "reports/source-audits/NLG-2026Q3-net-bank-loan-movement-R14.json",
+          "gross_quarter_release": false
         }
       },
       "total_assets": 26472353.732121,
