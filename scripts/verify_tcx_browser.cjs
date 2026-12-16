@@ -30,8 +30,20 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  await page.locator('#stockCashflowBasis').selectOption('quarter');
  const labels=[/^Lưu chuyển tiền thuần từ hoạt động kinh doanh$/,/^Lưu chuyển tiền thuần từ hoạt động đầu tư$/,/^Lưu chuyển tiền thuần từ hoạt động tài chính$/];
  for(const [i,n] of [3768085.085711,-37397.053600,-5633153.530521].entries())await check(labels[i],n);
+ const code62=/^Mã 62: Thu thanh lý tài sản$/;
+ const code71=/^Mã 71 theo BCTC \(gồm quyền chuyển đổi nếu có\)$/;
+ assert.equal(await cell(code62,'Q3/2026'),'—');
+ assert.equal(await cell(code71,'Q3/2026'),'—');
+ assert.equal(await cell(code71,'Q2/2026'),'—');
+ for(const [label,n] of [[/^Chi đầu tư công cụ nợ$/,-3291000],[/^Thu hồi đầu tư công cụ nợ$/,3256239.488289],[/^Thu từ đi vay$/,19465416.880491],[/^Trả nợ gốc vay$/,-25094172.967405]]) await check(label,n);
+
  await page.locator('#stockCashflowBasis').selectOption('ytd');
  for(const [i,n] of [-10529105.661173,141487.840021,11531579.346989].entries())await check(labels[i],n);
+ await check(code62,49325.892632);
+ await check(code71,8319.97);
+ await check(/^Thu từ đi vay$/,89750007.893832);
+ await check(/^Trả nợ gốc vay$/,-77070956.768843);
+
  await page.locator('[data-statement="ratios"]').click();
  assert.equal(await cell(/^P\/B/i,'Q3/2026'),'2.05 lần');
  for(const [period,pb] of [['Q4/2025','2.46'],['Q1/2026','2.60'],['Q2/2026','2.69']]) assert.equal(await cell(/^P\/B/i,period),pb+' lần',period);

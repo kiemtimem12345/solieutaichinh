@@ -1,0 +1,115 @@
+{
+  "ticker": "TCX",
+  "scope": "issuer_standalone",
+  "unit": "VND",
+  "basis": "Previously verified signed B03, first-issued Q1, reviewed H1 and signed 9M; direct reported YTD and independently reconciled quarter details. No new PDF visual claim.",
+  "source_ledgers": [
+    "reports/source-audits/TCX-2026H1-quarter-bridge-and-historical-pb.json",
+    "reports/source-audits/TCX-2026Q3-original-reviewed-H1-exact-vnd.json",
+    "reports/source-audits/TCX-2026-convertible-option-code71-reconciliation.json"
+  ],
+  "checks": [
+    {
+      "period": "2026-Q1",
+      "verified_fields_vnd": {
+        "asset_disposal_proceeds": 0,
+        "investment_disbursements": 0,
+        "investment_recoveries": 0,
+        "share_issue_proceeds": 231314318500,
+        "new_borrowings": 32601186688865,
+        "borrowing_repayments": -25062747844917,
+        "asset_disposal_proceeds_ytd": 0,
+        "investment_disbursements_ytd": 0,
+        "investment_recoveries_ytd": 0,
+        "share_issue_proceeds_ytd": 231314318500,
+        "new_borrowings_ytd": 32601186688865,
+        "borrowing_repayments_ytd": -25062747844917
+      }
+    },
+    {
+      "period": "2026-Q2",
+      "verified_fields_vnd": {
+        "asset_disposal_proceeds": 49670823551,
+        "investment_disbursements": 0,
+        "investment_recoveries": 165000000000,
+        "share_issue_proceeds": null,
+        "new_borrowings": 37683404324476,
+        "borrowing_repayments": -26914035956521,
+        "asset_disposal_proceeds_ytd": 49670823551,
+        "investment_disbursements_ytd": 0,
+        "investment_recoveries_ytd": 165000000000,
+        "share_issue_proceeds_ytd": 12717413607,
+        "new_borrowings_ytd": 70284591013341,
+        "borrowing_repayments_ytd": -51976783801438
+      }
+    },
+    {
+      "period": "2026-Q3",
+      "verified_fields_vnd": {
+        "asset_disposal_proceeds": null,
+        "investment_disbursements": -3291000000000,
+        "investment_recoveries": 3256239488289,
+        "share_issue_proceeds": null,
+        "new_borrowings": 19465416880491,
+        "borrowing_repayments": -25094172967405,
+        "asset_disposal_proceeds_ytd": 49325892632,
+        "investment_disbursements_ytd": -3291000000000,
+        "investment_recoveries_ytd": 3421239488289,
+        "share_issue_proceeds_ytd": 8319970000,
+        "new_borrowings_ytd": 89750007893832,
+        "borrowing_repayments_ytd": -77070956768843
+      }
+    }
+  ],
+  "approved_field_count": 33,
+  "code71": {
+    "status": "numeric_cause_reconciled_actual_cash_component_unconfirmed",
+    "option_deltas": {
+      "q2_code71_vnd": -218596904893,
+      "q2_option_delta_vnd": -218596904893,
+      "q2_esop_increment_vnd": 0,
+      "q3_code71_vnd": -4397443607,
+      "q3_option_delta_vnd": -9962663607,
+      "q3_esop_increment_vnd": 5565220000
+    },
+    "cumulative": [
+      {
+        "period": "2026-Q1",
+        "option": 228559568500,
+        "esop": 2754750000,
+        "code71": 231314318500
+      },
+      {
+        "period": "2026-Q2",
+        "option": 9962663607,
+        "esop": 2754750000,
+        "code71": 12717413607
+      },
+      {
+        "period": "2026-Q3",
+        "option": 0,
+        "esop": 8319970000,
+        "code71": 8319970000
+      }
+    ],
+    "source_checks": {
+      "2026-Q1_code71_equals_esop_plus_option": 0,
+      "2026-Q2_code71_equals_esop_plus_option": 0,
+      "2026-Q3_code71_equals_esop_plus_option": 0,
+      "q2_delta_explained": 0,
+      "q3_delta_explained": 0
+    },
+    "decision": "Source code71 includes convertible option accounting, not solely ordinary share cash proceeds. Keep Q2 and Q3 quarterly values null; retain signed YTD as printed with explicit label."
+  },
+  "code62": {
+    "status": "unresolved_source_vintage",
+    "q3_delta_vnd": -344930919,
+    "quarter_release": false
+  },
+  "new_search": {
+    "date": "2026-12-16",
+    "catalog": "https://www.tcbs.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin/page/3/",
+    "finding": "Bounded indexed search found original Q3 disclosure; no matching new signed B03 correction established."
+  },
+  "production_eligible": false
+}
