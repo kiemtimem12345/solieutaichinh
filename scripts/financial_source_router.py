@@ -108,7 +108,7 @@ def probe_catalog(name, url, cfg):
 
 def probe_channel(name, cfg):
     """Try distinct known public endpoints only when the first route is incomplete."""
-    probes = [probe_channel(name, cfg)]
+    probes = [probe_catalog(name, cfg["catalogs"][name], cfg)]
     if probes[0]["status"] != "available_catalog":
         for url in cfg.get("catalog_alternates", {}).get(name, [])[:cfg["limits"]["max_alternate_catalogs_per_channel"]]:
             result = probe_catalog(name, url, cfg)
@@ -127,7 +127,7 @@ def main():
     args = ap.parse_args()
     cfg = load_config()
     queue = load_json(ROOT / "reports/financial-exception-queue.json")
-    probes = [probe_catalog(name, cfg["catalogs"][name], cfg)
+    probes = [probe_channel(name, cfg)
               for name in ("HOSE", "HNX", "SSC")] if args.probe else []
     health = {p["channel"]: p["status"] for p in probes}
     result = {"policy_version": cfg["version"], "checked_at_utc": datetime.now(timezone.utc).isoformat(),
