@@ -1,0 +1,70 @@
+{
+  "policy": "R14-2026-12-16",
+  "checked_at_utc": "2026-12-16T13:46:26Z",
+  "source_router_commit": "2a1d05a9cdd9443845dccca90dd4efcdc5dc5fb0",
+  "health_run": 49811340416,
+  "tests": "PASS financial source routing, authority, failover, evidence gates and 16 active exception routes; PASS alternate official endpoints and targeted correction queries",
+  "channels": [
+    {
+      "channel": "HOSE",
+      "status": "partial_catalog",
+      "endpoints": [
+        {
+          "url": "https://www.hsx.vn/",
+          "http": 200,
+          "bytes_read": 1900
+        },
+        {
+          "url": "https://www.hsx.vn/vi/tin-tuc/dpm-cong-bo-thong-tin-bctc-hn-va-rieng-nam-2025-da-kiem-toan/2447113",
+          "http": 200,
+          "bytes_read": 1900
+        }
+      ],
+      "finding": "No HTML form or table in bounded response; use public indexed disclosure and exact attachment URLs; direct ticker query not verified."
+    },
+    {
+      "channel": "HNX",
+      "status": "unavailable_in_runner",
+      "endpoints": [
+        "https://www.hnx.vn/",
+        "https://hnx.vn/",
+        "https://cbinfo.hnx.vn/"
+      ],
+      "finding": "All three failed TLS certificate verification. Do not disable TLS. Indexed official HNX IDC catalog remains discoverable; issuer IR and approved signed mirrors remain alternative channels."
+    },
+    {
+      "channel": "SSC",
+      "status": "unavailable_in_runner",
+      "endpoints": [
+        "https://congbothongtin.ssc.gov.vn/"
+      ],
+      "finding": "DNS name resolution failure in runner. Public indexed landing page exists; live ticker search not verified. Use exchange/IR channels without blocking."
+    }
+  ],
+  "ticker_queries_verified": false,
+  "search_crosscheck": {
+    "date": "2026-12-16",
+    "targets": [
+      "KBC",
+      "TCX",
+      "PLX",
+      "IDC"
+    ],
+    "result": "Targeted indexed searches for corrections did not establish a new signed correction addressing the specific queued fields. Not exhaustive; no new numbers released.",
+    "false_positive_example": "HNX result BKC is not KBC; validate ticker and issuer identity, scope and period before using."
+  },
+  "prior_tests": {
+    "failed_runs": [
+      49811042367,
+      49811162729
+    ],
+    "fixes": [
+      "Remove accidental recursive alternate-endpoint call",
+      "Replace literal escaped newline in Python mapping"
+    ],
+    "passing_run": 49811340416
+  },
+  "remaining": 16,
+  "production_data_changed": false,
+  "decision": "Keep catalog health distinct from source authority; failed probes defer transport, not source authenticity. No claim of upstream DNS/TLS repair or new ticker retrieval."
+}
