@@ -1,0 +1,129 @@
+{
+  "ticker": "KBC",
+  "period": "2026-Q3",
+  "scope": "consolidated",
+  "unit": "VND",
+  "status": "source_verified_original_comparison",
+  "basis": "9M as-filed minus H1 as-filed; alternate analytical presentation, not a restatement or substitution for reviewed H1 basis",
+  "sources": [
+    {
+      "url": "https://kinhbaccity.vn/pic/FileLibrary/20260730-kbc-cbtt-bao-cao-tai-chinh-hop-nhat-quy-2-nam-2026_2039.pdf",
+      "signed_date": "2026-07-30",
+      "pdf_pages": [
+        11,
+        12
+      ],
+      "printed_pages": [
+        7,
+        8
+      ],
+      "visual_verified": true,
+      "prior_ledger": "reports/source-audits/KBC-2026Q1-Q2-original-visual-vnd.json"
+    },
+    {
+      "url": "https://kinhbaccity.vn/pic/FileLibrary/20261012-kbc-bao-cao-tai-chinh-hop-nhat-quy-3-nam-2026_1192.pdf",
+      "signed_date": "2026-10-12",
+      "pdf_pages": [
+        11,
+        12
+      ],
+      "printed_pages": [
+        7,
+        8
+      ],
+      "visual_verified": true,
+      "prior_ledger": "reports/source-audits/KBC-2026Q3-visual-vnd-reviewed-H1.json"
+    }
+  ],
+  "explanations": [
+    {
+      "url": "https://kinhbaccity.vn/pic/FileLibrary/20260828-kbc-giai-trinh-ket-qua-kinh-doanh-bao-cao-soat-xet-6-thang-nam-2026_7937.pdf",
+      "pages": [
+        3,
+        4
+      ],
+      "number": "2808.1/2026/KBC-CK",
+      "finding": "Reviewed H1 profit explained year-on-year, not B03 vintage difference."
+    },
+    {
+      "url": "https://kinhbaccity.vn/pic/FileLibrary/20261012-kbc-cbtt-giai-trinh-ket-qua-kinh-doanh-quy-3-nam-2026-rieng-hop-nhat_5196.pdf",
+      "pages": [
+        3,
+        4
+      ],
+      "number": "1210.1/2026/KBC-CK",
+      "finding": "Q3 profit explained year-on-year; no B03 amendment established."
+    }
+  ],
+  "original_h1_vnd": {
+    "operating_cash_flow": -7268641878565,
+    "capital_expenditure": -162262213291,
+    "asset_disposal_proceeds": 0,
+    "investment_disbursements": -930000000000,
+    "investment_recoveries": 1667435000000,
+    "equity_investment_disbursements": -712000000000,
+    "equity_investment_recoveries": 250000000000,
+    "investment_income_received": 209123574966,
+    "investing_cash_flow": 322296361675,
+    "share_issue_proceeds": 0,
+    "new_borrowings": 5720700483735,
+    "borrowing_repayments": -1620448502132,
+    "financing_cash_flow": 4100251981603,
+    "net_cash_change": -2846093535287,
+    "cash_beginning": 8368534552023,
+    "cash_ending": 5522441016736
+  },
+  "original_9m_vnd": {
+    "operating_cash_flow": -7265926402957,
+    "capital_expenditure": -263290118270,
+    "asset_disposal_proceeds": 0,
+    "investment_disbursements": -1696780000000,
+    "investment_recoveries": 1694305000000,
+    "equity_investment_disbursements": -712000000000,
+    "equity_investment_recoveries": 250000000000,
+    "investment_income_received": 212362847014,
+    "investing_cash_flow": -515402271256,
+    "share_issue_proceeds": 0,
+    "new_borrowings": 7786607376539,
+    "borrowing_repayments": -3229322375291,
+    "financing_cash_flow": 4557285001248,
+    "net_cash_change": -3224043672965,
+    "cash_beginning": 8368534552023,
+    "cash_ending": 5144490879058
+  },
+  "quarter_vnd": {
+    "operating_cash_flow": 2715475608,
+    "capital_expenditure": -101027904979,
+    "asset_disposal_proceeds": 0,
+    "investment_disbursements": -766780000000,
+    "investment_recoveries": 26870000000,
+    "equity_investment_disbursements": 0,
+    "equity_investment_recoveries": 0,
+    "investment_income_received": 3239272048,
+    "investing_cash_flow": -837698632931,
+    "share_issue_proceeds": 0,
+    "new_borrowings": 2065906892804,
+    "borrowing_repayments": -1608873873159,
+    "financing_cash_flow": 457033019645,
+    "net_cash_change": -377950137678,
+    "cash_beginning": 5522441016736,
+    "cash_ending": 5144490879058
+  },
+  "checks_vnd": {
+    "same_year_opening": 0,
+    "H1_cfi": 0,
+    "H1_cff": 0,
+    "H1_net": 0,
+    "H1_cash": 0,
+    "9M_cfi": 0,
+    "9M_cff": 0,
+    "9M_net": 0,
+    "9M_cash": 0,
+    "Q3_cfi": 0,
+    "Q3_cff": 0,
+    "Q3_net": 0,
+    "Q3_cash": 0
+  },
+  "reviewed_primary_unchanged": true,
+  "source_identity_note": "Issuer B03 images visually agree with previously checked exact official-source values. No new PDF byte hash claimed. No signed amendment found."
+}

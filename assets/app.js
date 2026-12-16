@@ -1387,6 +1387,18 @@
         'borrowing_repayments','share_issue_proceeds','capital_return_and_share_repurchase'
       ].includes(field);
     };
+    const kbcOriginalCashComparison = (item, ticker, field) => {
+      const v = item?.source_validation;
+      const comparison = v?.original_cashflow_comparison;
+      if (ticker !== 'KBC' || item?.period !== '2026-Q3' ||
+          cashflowBasisSelect?.value === 'ytd' || hasUnverifiedReportScope(item) ||
+          v?.source_scope !== 'consolidated' || v?.source_scope_verified !== true ||
+          comparison?.scope !== 'consolidated' || comparison?.unit !== 'VND' ||
+          comparison?.status !== 'source_verified_original_comparison' ||
+          comparison?.source_audit !== 'reports/source-audits/KBC-2026Q3-original-comparison-R14.json') return null;
+      const value = comparison.quarter_vnd?.[field];
+      return Number.isSafeInteger(value) ? value / 1000000 : null;
+    };
     const cashflowValue = (item, field, rows, ticker) => {
       const mode = cashflowBasisSelect?.value || 'quarter';
       // BSR's net borrowing is a source-reported net item, not gross receipts.
@@ -2261,7 +2273,26 @@
         { label: 'Lưu chuyển tiền thuần trong kỳ', key: 'net_cash_change', strong: true },
         { label: 'Tiền và tương đương tiền đầu kỳ', key: 'cash_beginning', level: 1 },
         { label: 'Điều chỉnh cơ sở trình bày (không phải dòng tiền)', key: 'cash_opening_basis_adjustment', level: 1 },
-        { label: 'Tiền và tương đương tiền cuối kỳ', key: 'cash_ending', strong: true }
+        { label: 'Tiền và tương đương tiền cuối kỳ', key: 'cash_ending', strong: true },
+        ...(activeTicker === 'KBC' && cashflowBasisSelect?.value !== 'ytd' ? [
+          { label: 'ĐỐI CHIẾU RIÊNG Q3/2026: 9T TỰ LẬP − H1 TỰ LẬP (KHÔNG THAY B03 CHÍNH)', type: 'section' },
+          { label: 'CFO — tự lập', key: 'kbc_original_operating_cash_flow', kbcOriginalField: 'operating_cash_flow', level: 1 },
+          { label: 'Chi đầu tư TSCĐ — tự lập', key: 'kbc_original_capital_expenditure', kbcOriginalField: 'capital_expenditure', level: 1 },
+          { label: 'Mã 22: Thu thanh lý tài sản — tự lập', key: 'kbc_original_asset_disposal_proceeds', kbcOriginalField: 'asset_disposal_proceeds', level: 1 },
+          { label: 'Chi cho vay, mua công cụ nợ — tự lập', key: 'kbc_original_investment_disbursements', kbcOriginalField: 'investment_disbursements', level: 1 },
+          { label: 'Thu hồi cho vay, công cụ nợ — tự lập', key: 'kbc_original_investment_recoveries', kbcOriginalField: 'investment_recoveries', level: 1 },
+          { label: 'Mã 25: Chi đầu tư góp vốn — tự lập', key: 'kbc_original_equity_investment_disbursements', kbcOriginalField: 'equity_investment_disbursements', level: 1 },
+          { label: 'Thu hồi vốn đầu tư — tự lập', key: 'kbc_original_equity_investment_recoveries', kbcOriginalField: 'equity_investment_recoveries', level: 1 },
+          { label: 'Thu lãi, cổ tức và lợi nhuận — tự lập', key: 'kbc_original_investment_income_received', kbcOriginalField: 'investment_income_received', level: 1 },
+          { label: 'CFI — tự lập', key: 'kbc_original_investing_cash_flow', kbcOriginalField: 'investing_cash_flow', level: 1 },
+          { label: 'Thu phát hành cổ phiếu — tự lập', key: 'kbc_original_share_issue_proceeds', kbcOriginalField: 'share_issue_proceeds', level: 1 },
+          { label: 'Thu đi vay — tự lập', key: 'kbc_original_new_borrowings', kbcOriginalField: 'new_borrowings', level: 1 },
+          { label: 'Trả nợ gốc vay — tự lập', key: 'kbc_original_borrowing_repayments', kbcOriginalField: 'borrowing_repayments', level: 1 },
+          { label: 'CFF — tự lập', key: 'kbc_original_financing_cash_flow', kbcOriginalField: 'financing_cash_flow', level: 1 },
+          { label: 'Tiền đầu quý — tự lập', key: 'kbc_original_cash_beginning', kbcOriginalField: 'cash_beginning', level: 1 },
+          { label: 'Lưu chuyển tiền thuần — tự lập', key: 'kbc_original_net_cash_change', kbcOriginalField: 'net_cash_change', level: 1 },
+          { label: 'Tiền cuối quý — tự lập', key: 'kbc_original_cash_ending', kbcOriginalField: 'cash_ending', level: 1 },
+        ] : [])
       ];
       if (activeStatement === 'ratios') return [
         { label: 'KHẢ NĂNG SINH LỜI', type: 'section' },
@@ -2474,6 +2505,11 @@
               const rendered = validComputed ? new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 }).format(computed) : '—';
               const suffix = ['liabilities_to_equity','current_ratio','quick_ratio'].includes(def.formula) ? ' lần' : '%';
               return '<td>' + rendered + (validComputed ? suffix : '') + '</td>';
+            }
+            if (def.kbcOriginalField) {
+              const amount = kbcOriginalCashComparison(item, ticker, def.kbcOriginalField);
+              const note = 'B03 riêng quý III tính từ hai báo cáo tự lập có chữ ký; không phải bản đính chính hoặc số trên cơ sở bán niên soát xét. Không cộng vào bảng chính.';
+              return '<td title="' + escapeHtml(note) + '">' + (validNumber(amount) ? statementNumber(amount, item) : '—') + '</td>';
             }
             if (def.vhmCashDetail) {
               // Directly verified VHM detail only; never reconstruct a rejected
