@@ -23,7 +23,7 @@ const cell=async(label,period)=>{
 const number=s=>Number(s.replace(/,/g,''));
 for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  await page.locator('#stockUnit').selectOption(unit);
- const check=async(label,expected)=>{const raw=await cell(label,'Q3/2026');assert.notEqual(raw,'—');assert.ok(Math.abs(number(raw)-expected/scale)<=tol,label+': '+raw);};
+ const check=async(label,expected,period='Q3/2026')=>{const raw=await cell(label,period);assert.notEqual(raw,'—');assert.ok(Math.abs(number(raw)-expected/scale)<=tol,label+': '+raw);};
  await page.locator('[data-statement="balance"]').click();
  await check(/^Tổng cộng tài sản$/i,1339198759);
  await page.locator('[data-statement="income"]').click();
@@ -36,7 +36,17 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  const labels=[/^Lưu chuyển tiền thuần từ hoạt động kinh doanh$/,/^Lưu chuyển tiền thuần từ hoạt động đầu tư$/,/^Lưu chuyển tiền thuần từ hoạt động tài chính$/];
  for(const [i,n] of [92493627,-105672777,-470946].entries())await check(labels[i],n);
  await check(/^Tiền và tương đương tiền cuối kỳ$/i,39530384);
+ const disposal=/^Thu thanh lý, nhượng bán tài sản dài hạn$/i;
+ assert.match(await cell(disposal,'Q3/2026'),/^[-—–]$/);
+ for(const [i,n] of [-1719228,4716440,-1802935].entries())await check(labels[i],n,'Q4/2025');
+ await check(disposal,2157280,'Q4/2025');
+ await check(/^Tiền và tương đương tiền cuối kỳ$/i,49961891,'Q4/2025');
+ const auditedHead=page.locator('#stockStatementHead th').filter({hasText:'Q4/2025'});
+ assert.match(await auditedHead.innerText(),/Kiểm toán/);
+ assert.match(await auditedHead.locator('a').getAttribute('href'),/2446278.*#page=20$/);
  await page.locator('#stockCashflowBasis').selectOption('ytd');
+ for(const [i,n] of [41189141,-78087978,58080605].entries())await check(labels[i],n,'Q4/2025');
+ await check(disposal,4660874,'Q4/2025');
  for(const [i,n] of [181069884,-259780979,69156052].entries())await check(labels[i],n);
  await page.locator('[data-statement="ratios"]').click();
  for(const [label,n] of [[/^ROA \(%\)$/i,7.51],[/^ROE \(%\)$/i,31.08]]){
