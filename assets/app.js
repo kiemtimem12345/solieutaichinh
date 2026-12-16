@@ -1367,6 +1367,26 @@
         view?.source_audit === 'reports/source-audits/VHM-2025Q4-audited-B03-two-signed-sources.json'
         ? view : null;
     };
+    // Explicit quarter holds are authoritative, even when both YTD inputs exist.
+    // Compatibility for the already recorded GEG/IDC/PLX source-evidence gates.
+    // New recovery records should set quarter_cashflow_blocked_fields directly.
+    const quarterCashflowBlocked = (item, field) => {
+      const v = item?.source_validation;
+      if (Array.isArray(v?.quarter_cashflow_blocked_fields) && v.quarter_cashflow_blocked_fields.includes(field)) return true;
+      const unresolvedBridge =
+        (item?.period === '2026-Q2' &&
+          (v?.q2_standalone_cashflow_awaits_march31_restricted_cash_amount === true ||
+           v?.accepted_issuer_comparison_basis?.B03_quarter_standalone_not_published_or_verified === true)) ||
+        (item?.period === '2026-Q3' && v?.q3_parent_cashflow_quarter_still_blocked_by_signed_original_cff_discrepancy === true);
+      return unresolvedBridge && [
+        'operating_cash_flow','investing_cash_flow','financing_cash_flow','net_cash_change',
+        'cash_beginning','cash_opening_basis_adjustment','capital_expenditure','dividends_paid',
+        'foreign_exchange_effect','exchange_rate_effect_on_cash','asset_disposal_proceeds',
+        'investment_disbursements','investment_recoveries','equity_investment_disbursements',
+        'equity_investment_recoveries','investment_income_received','new_borrowings',
+        'borrowing_repayments','share_issue_proceeds','capital_return_and_share_repurchase'
+      ].includes(field);
+    };
     const cashflowValue = (item, field, rows, ticker) => {
       const mode = cashflowBasisSelect?.value || 'quarter';
       // The first-issued statement remains immutable. Never mix its detail
@@ -1386,6 +1406,10 @@
         const value = values?.[field];
         return Number.isSafeInteger(value) ? value : null;
       }
+      // Do not resurrect an explicitly rejected quarter cell from YTD, aliases,
+      // prior cash balances, or resolveStatementValue. YTD remains independent.
+      if (mode !== 'ytd' && (quarterCashflowBlocked(item, field) ||
+          item?.financial_line_items_rejected_fields?.includes(field))) return null;
       // A source-verified YTD row may still have an unresolved quarter basis.
       // Do not resurrect rejected quarterly amounts through aliases or fallback formulas.
       if (mode !== 'ytd' && item?.source_validation?.quarter_cashflow_status === 'pending_comparable_basis_and_reviewed_h1' &&
@@ -1667,7 +1691,7 @@
           ? item.financial_line_items_rejected_fields.map(String)
           : []
       );
-      if (rejectedDetailFields.has(key)) return { value: null, formula: '' };
+      if (rejectedDetailFields.has(key) || quarterCashflowBlocked(item, key)) return { value: null, formula: '' };
       if (key === 'pb' && validNumber(item.pb) && item.source_validation?.pb_basis) {
         if (item.source_validation.pb_basis.basis_type === 'reported_accounting_shares_capital_recognition_pending') {
           const basis = item.source_validation.pb_basis;
