@@ -1,0 +1,122 @@
+{
+  "ticker": "VHM",
+  "period": "2025-Q4",
+  "scope": "consolidated",
+  "unit": "million VND as printed",
+  "basis": "EY audited FY minus signed first-issued 9M; derived presentation, not independently audited quarter; B01/B02 and first-issued B03 immutable",
+  "audit_date": "2026-03-23",
+  "statement_signed_date": "2026-03-20",
+  "recovery_commit": "bb28d1743fc5809247878ea18c54f93ae53391da",
+  "recovery_run": 49785527987,
+  "artifact_id": 16992918732,
+  "sources": [
+    {
+      "name": "HOSE Vietnamese",
+      "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2446278/20260323%20-%20VHM%20-%20BCTC%20HN%20Kiem%20toan%20nam%202025%20%2B%20Giai%20trinh%20%28Viet%2BAnh%29.pdf",
+      "pdf_sha256": "f2068861297d3aa4efb4be9542855b5ba58bf82e9c78a0176e4c52f71639cc62",
+      "pdf_pages": [
+        20,
+        21,
+        22
+      ],
+      "image_sha256": [
+        "ecaf1a20f5628cf6a7eb64dc368e9d80a13db5f86629c66eebc3cf42886ca437",
+        "3b532fc6f030b8bbdb2dbc178167298ed116834f083917df978ddb78af9ed6ad",
+        "929b96e7b3ee206b558b67069383cf53fe3f5b9d1b2802191f9e72cee9a63e0a"
+      ]
+    },
+    {
+      "name": "issuer English",
+      "url": "https://storage.googleapis.com/vinhomes-data-02/Audited%20Consolidated%20Financial%20Statements%20FY2025.pdf",
+      "pdf_sha256": "88897a17bac266fcf6c4f4c35568166a516cac95ce9767656ca89b7b3a95f242",
+      "pdf_pages": [
+        8,
+        15,
+        16,
+        17
+      ],
+      "image_sha256": [
+        "934a1c323804d9d7cfdf27cd0bdae6b16e7a1aa52eaea6459653ca77121e56b3",
+        "595afec62aa5b5d9985eae63d5de43191aa72ec60d45c429a1b4d4f2bafd0186",
+        "fe86bfe26f6c1251c72ef527d544be4a848112b5ad1925cab808d9d26afd2e07",
+        "171fbb2e55a9212837dfd4e4bda2ef9e506c6bac924faaccf1fa4324b741aedd"
+      ]
+    }
+  ],
+  "visual_review": "Two source images agree on displayed B03 values; English p8 EY signed opinion inspected, B03 signed pages inspected. ZIP integrity PASS; PDF hashes from worker manifest, not independently recomputed from PDF bytes locally.",
+  "annual_million_vnd": {
+    "operating_cash_flow": 41189141,
+    "investing_cash_flow": -78087978,
+    "financing_cash_flow": 58080605,
+    "net_cash_change": 21181768,
+    "cash_beginning": 28780123,
+    "cash_ending": 49961891,
+    "capital_expenditure": -15430822,
+    "asset_disposal_proceeds": 4660874,
+    "investment_disbursements": -35399908,
+    "investment_recoveries": 46089440,
+    "equity_investment_disbursements": -135325650,
+    "equity_investment_recoveries": 25317321,
+    "investment_income_received": 32000767,
+    "share_issue_proceeds": 0,
+    "capital_return_and_share_repurchase": 0,
+    "new_borrowings": 137179577,
+    "borrowing_repayments": -77968571,
+    "dividends_paid": -1130401
+  },
+  "quarter_arithmetic_million_vnd": {
+    "operating_cash_flow": -1719228,
+    "investing_cash_flow": 4716440,
+    "financing_cash_flow": -1802935,
+    "net_cash_change": 1194277,
+    "capital_expenditure": -8260960,
+    "asset_disposal_proceeds": 2157280,
+    "investment_disbursements": -21198510,
+    "investment_recoveries": 37983551,
+    "equity_investment_disbursements": -26331193,
+    "equity_investment_recoveries": 7898032,
+    "investment_income_received": 12468240,
+    "share_issue_proceeds": -3899,
+    "new_borrowings": 35856074,
+    "borrowing_repayments": -36631209,
+    "dividends_paid": -1023901,
+    "cash_beginning": 48767614,
+    "cash_ending": 49961891
+  },
+  "quarter_display_million_vnd": {
+    "operating_cash_flow": -1719228,
+    "investing_cash_flow": 4716440,
+    "financing_cash_flow": -1802935,
+    "net_cash_change": 1194277,
+    "capital_expenditure": -8260960,
+    "asset_disposal_proceeds": 2157280,
+    "investment_disbursements": -21198510,
+    "investment_recoveries": 37983551,
+    "equity_investment_disbursements": -26331193,
+    "equity_investment_recoveries": 7898032,
+    "investment_income_received": 12468240,
+    "cash_beginning": 48767614,
+    "cash_ending": 49961891
+  },
+  "checks_million_vnd": {
+    "annual_cfi": 0,
+    "annual_cff": 0,
+    "annual_net": 0,
+    "annual_cash": 0,
+    "quarter_cfi": 0,
+    "quarter_cff": 0,
+    "quarter_net": 0,
+    "quarter_cash": 0,
+    "opening": 0
+  },
+  "withheld_quarter_financing_components": [
+    "share_issue_proceeds",
+    "new_borrowings",
+    "borrowing_repayments",
+    "dividends_paid"
+  ],
+  "reason_withheld": "Audited FY share issue proceeds 0 vs 9M 3899 gives negative gross receipts. Keep total CFF; no gross detail from mixed vintage.",
+  "original_cash_close_million_vnd": 49948510,
+  "audited_cash_close_delta_million_vnd": 13381,
+  "production_eligible": false
+}
