@@ -141,14 +141,47 @@
       "id": "TCX-2026Q3-B03-gross-receipt-vintage",
       "ticker": "TCX",
       "period": "2026-Q3",
-      "status": "pending_signed_source_explanation",
+      "status": "hose_signed_B03_matches_issuer_gross_vintage_conflict",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
       "evidence_ledger": "reports/source-audits/TCX-2026Q3-original-reviewed-H1-exact-vnd.json",
       "reason": "Signed original Q2 and reviewed H1 match code 62 and code 71; Q3 nine-month gross receipts are lower by 344930919 and 4397443607 VND respectively. Keep exact original YTD values, quarter CFO/CFI/CFF and cash bridge; quarantine only two quarter-derived gross receipts. Cause not established.",
-      "next_evidence_step": "Inspect signed issuer explanation/corrected B03 or FY2026 audited statements and relevant notes when available; do not repeat identical source review.",
-      "private_only": true
+      "next_evidence_step": "Seek new signed B03 correction or specific explanatory disclosure on HOSE/SSC IDS, then FY2026 audit; do not repeat signed original or profit explanation. SSC ticker search remains unverified.",
+      "private_only": true,
+      "hose_crosscheck": {
+        "date": "2026-12-16",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2506073/20261020%20-%20TCX%20-%20Bao%20cao%20tai%20chinh%20va%20Giai%20trinh%20KQKD%20Q3.2026.pdf",
+        "pdf_pages_1_based": [
+          1,
+          3,
+          4,
+          5,
+          16,
+          17,
+          18
+        ],
+        "documents": [
+          "011910/26/CV-TCBS",
+          "021910/26/CV-TCBS"
+        ],
+        "signed_date": "2026-10-19",
+        "scope": "issuer standalone",
+        "nine_month_vnd": {
+          "asset_disposal_proceeds": 49325892632,
+          "share_issue_proceeds": 8319970000,
+          "operating_cash_flow": -10529105661173,
+          "investing_cash_flow": 141487840021,
+          "financing_cash_flow": 11531579346989,
+          "cash_ending": 4252039747554
+        },
+        "net_profit_quarter_vnd": 1747895861879,
+        "comparison": "HOSE B03 matches existing issuer source values, not evidence of restatement; signed PAT explanation pages 3–5 does not discuss B03 gross receipt discrepancies.",
+        "ssc_ids": {
+          "url": "https://congbothongtin.ssc.gov.vn/",
+          "status": "indexed public search form accessible, live open returned error; ticker-specific retrieval unverified"
+        }
+      }
     },
     {
       "id": "HCM-2026Q3-quarter-cash-term-deposit-basis",
@@ -173,22 +206,26 @@
       "id": "BSR-2026Q3-borrowing-net-and-vintage",
       "ticker": "BSR",
       "period": "2026-Q3",
-      "status": "net_borrowing_note14_reconciled_presentation_pending_CI",
+      "status": "net_borrowing_production_verified_gross_source_pending",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
       "private_only": true,
       "evidence_ledger": "reports/source-audits/BSR-2026Q3-visual-vnd-pending-H1.json",
       "reason": "Official HOSE Note 14 five-bank debt movements reconcile 9M net borrowing exactly. Q3 net +758706846299 VND and CFF -745585486801 VND verified. Gross cash flows cannot be inferred from debt increases/decreases. Signed document 6199/BSR-TCKT confirms reviewed H1 rounded PAT but does not explain before/after review delta.",
-      "next_evidence_step": "Complete net borrowing display CI/production; reopen gross fields only on signed cash receipts/repayments disclosure or FY2026 audit; do not repeat Note 14 or document 6199.",
+      "next_evidence_step": "BSR release commit CI passed; initial production check cancelled, subsequent main production SHA256 passed including BSR app and JSON. No repeat note14; reopen gross only with signed gross cash disclosure or FY2026 audit.",
       "new_evidence_ledger": "reports/source-audits/BSR-2026Q3-note14-net-borrowing.json",
-      "pending_release_fields": [
-        "net_borrowing_proceeds_reported"
-      ],
+      "pending_release_fields": [],
       "withheld_fields": [
         "new_borrowings",
         "borrowing_repayments"
-      ]
+      ],
+      "released_fields": [
+        "net_borrowing_proceeds_reported"
+      ],
+      "release_commit": "a12a40b2f2316bc2ee2fb4a81024b8a0f0757eb6",
+      "production_run": 49808111944,
+      "validation_run": 49791259975
     },
     {
       "id": "NLG-2026Q3-gross-borrowing-vintage",
@@ -340,9 +377,12 @@
       },
       "q1_q2_source_recovery": {
         "ledger": "reports/source-audits/KBC-2026Q1-Q2-original-visual-vnd.json",
-        "status": "pending_CI",
+        "status": "PR_CI_and_production_verified_main_validation_pending",
         "checks_vnd_zero": 68,
-        "note": "Newly corrected original Q1/Q2 snapshots; Q3 reviewed H1 remains intact. Original basis Q3 candidate remains separately documented."
+        "note": "Newly corrected original Q1/Q2 snapshots; Q3 reviewed H1 remains intact. Original basis Q3 candidate remains separately documented.",
+        "release_commit": "bad593ce66a7fe8abd9a884380814359573a9011",
+        "production_run": 49808111944,
+        "validation_run": 49808111919
       }
     },
     {
@@ -705,6 +745,13 @@
         "date": "2026-12-16",
         "url": "https://idico.com.vn/vi/quan-he-co-dong/cong-bo-thong-tin",
         "result": "Indexed recent disclosure list includes Q3 filing; no revised Q1 identified in targeted search, not exhaustive."
+      },
+      "hnx_catalog_crosscheck": {
+        "date": "2026-12-16",
+        "url": "https://www.hnx.vn/vi-vn/cophieu-etfs/chi-tiet-chung-khoan-ny-IDC.html?_des_tab=1",
+        "reviewed_H1_listing": "https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-633716-1.html",
+        "published": "2026-09-07",
+        "finding": "Official HNX listing confirms Vietnamese and English consolidated reviewed H1 and profit explanation; visible recent list does not identify restated Q1. No new B03 comparable basis established."
       }
     },
     {
