@@ -1,0 +1,73 @@
+{
+  "ticker": "NLG",
+  "period": "2026-Q3",
+  "scope": "consolidated",
+  "unit": "VND",
+  "basis": "Derived net of B03 codes 33 and 34, corroborated by signed bank debt notes 22.4 and 23.4; not a new signed gross disclosure",
+  "prior_evidence_ledger": "reports/source-audits/NLG-2026Q3-visual-vnd-reviewed-H1.json",
+  "sources": [
+    {
+      "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2484581/20260730%20-%20NLG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Q2.2026.pdf#page=39",
+      "printed_page": 37,
+      "note": "22.4",
+      "values_vnd": [
+        1895941384709,
+        761581180107,
+        -1097828674715,
+        1559693890101
+      ]
+    },
+    {
+      "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2491148/20260820%20-%20NLG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20soat%20xet%20ban%20nien%202026.pdf#page=48",
+      "printed_page": 46,
+      "note": "22.4",
+      "values_vnd": [
+        1895941384709,
+        761581180107,
+        -1097828674715,
+        1559693890101
+      ]
+    },
+    {
+      "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2510033/20261030%20-%20NLG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Q3.2026.pdf#page=45",
+      "printed_page": 43,
+      "note": "23.4",
+      "values_vnd": [
+        1895941384709,
+        738985690345,
+        -1221086907961,
+        1413840167093
+      ]
+    }
+  ],
+  "source_note": "Reuse previously visually verified signed source values; no new visual or hash claim",
+  "h1_net_vnd": -336247494608,
+  "nine_month_net_vnd": -482101217616,
+  "quarter_net_vnd": -145853723008,
+  "quarter_noncontrolling_capital_contributions_vnd": 1090622509072,
+  "quarter_dividends_paid_vnd": -136980176211,
+  "quarter_cff_vnd": 807788609853,
+  "checks_vnd": {
+    "h1_opening": 0,
+    "nine_month_opening": 0,
+    "opening_comparability": 0,
+    "h1_original_reviewed": 0,
+    "h1_b03": 0,
+    "nine_month_b03": 0,
+    "quarter_bank_balance": 0,
+    "quarter_b03": 0,
+    "quarter_CFF": 0
+  },
+  "quarter_gross_receipt_delta_vnd": -22595489762,
+  "quarter_gross_repayment_delta_vnd": -123258233246,
+  "gross_quarter_release": false,
+  "r14_new_source_check": {
+    "date": "2026-12-16",
+    "channels": [
+      "HOSE",
+      "IR",
+      "SSC indexed results"
+    ],
+    "finding": "No matching new signed correction identified in bounded search; SSC direct ticker query unverified; no assertion of exhaustive coverage."
+  }
+}
