@@ -361,6 +361,8 @@ jobs:
         run: python scripts/verify_vhm_q3_2026_source.py
       - name: Verify VHM audited FY2025 derived cash presentation
         run: node scripts/verify_vhm_audited_cash.cjs
+      - name: Verify BSR net borrowing and note 14 debt rollforward
+        run: node scripts/verify_bsr_net_borrowing.cjs
       - name: Verify KBC signed Q3 and Grant Thornton reviewed H1
         run: python scripts/verify_kbc_q3_2026_source.py
       - name: Verify NVL Q3 targeted B03 and reviewed H1 basis

@@ -173,14 +173,22 @@
       "id": "BSR-2026Q3-borrowing-net-and-vintage",
       "ticker": "BSR",
       "period": "2026-Q3",
-      "status": "pending_issuer_explanation_and_gross_borrowing_evidence",
+      "status": "net_borrowing_note14_reconciled_presentation_pending_CI",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
       "private_only": true,
       "evidence_ledger": "reports/source-audits/BSR-2026Q3-visual-vnd-pending-H1.json",
-      "reason": "B03 reviewed H1 footnote confirms <=3-month borrowings and repayments netted; Q3 B03 code33 and code34 only support net flow. Gross receipts and repayments withheld; preserve reported net value. B02 direct quarter and YTD totals exact within each vintage; cross-vintage finance income and expense -4368769 each, attribution +1/-1 VND, no net effect; H1 profit revision +206165797750 VND confirmed but specific adjustment cause not yet established.",
-      "next_evidence_step": "Obtain signed issuer reviewed H1 explanation and Q3 gross borrowing disclosure or audited FY2026; do not repeat verified source review."
+      "reason": "Official HOSE Note 14 five-bank debt movements reconcile 9M net borrowing exactly. Q3 net +758706846299 VND and CFF -745585486801 VND verified. Gross cash flows cannot be inferred from debt increases/decreases. Signed document 6199/BSR-TCKT confirms reviewed H1 rounded PAT but does not explain before/after review delta.",
+      "next_evidence_step": "Complete net borrowing display CI/production; reopen gross fields only on signed cash receipts/repayments disclosure or FY2026 audit; do not repeat Note 14 or document 6199.",
+      "new_evidence_ledger": "reports/source-audits/BSR-2026Q3-note14-net-borrowing.json",
+      "pending_release_fields": [
+        "net_borrowing_proceeds_reported"
+      ],
+      "withheld_fields": [
+        "new_borrowings",
+        "borrowing_repayments"
+      ]
     },
     {
       "id": "NLG-2026Q3-gross-borrowing-vintage",
