@@ -1184,7 +1184,7 @@
       ],
       "reason": "Previously accepted issuer YTD: signed Q2 Note 11 proves 11,422,218,903 VND pledged deposits transferred from B01 code112 to code165. Missing comparable 31 March pledged amount; independent quarterly B03 not verified.",
       "evidence_ledger": "data/financials-GEG.json",
-      "next_evidence_step": "After detail CI/production, no repeat original Q1/H1 or Q3. Reopen Q2 quarterly hold only for signed comparable March31 pledged amount plus B03 bridge, or FY2026 audited evidence.",
+      "next_evidence_step": "R16: no repeat or redundant confirmation. Reviewed H1 B03 canonical; preserve original and Q2 null, Q3 original basis and parent unchanged. Proceed IDC after CI/production.",
       "opening_reclassification_vnd": 11422218903,
       "accepted_ytd_source": true,
       "followup_period": "2026-FY",
@@ -1206,6 +1206,29 @@
         ],
         "approved_detail_cells": 77,
         "scope": "consolidated, original YTD only",
+        "quarter_release": false
+      },
+      "r16_disposition": {
+        "status": "closed_current_source_search_nonblocking",
+        "official_h1_reviewed_is_canonical": true,
+        "missing_fields": "retain_null_no_invention",
+        "reopen_only": "specific new official evidence",
+        "do_not_repeat": true,
+        "next_ticker": "IDC"
+      },
+      "r16_canonical_h1_b03": {
+        "status": "candidate_pending_CI_production",
+        "source_audit": "reports/source-audits/GEG-2026H1-user-uploaded-reviewed-note37-current-cashflow-version.json",
+        "verified_source_codes": 33,
+        "printed_residuals_vnd": [
+          1,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "original_immutable": true,
         "quarter_release": false
       }
     },
@@ -1292,11 +1315,14 @@
         "next_ticker": "GEG"
       },
       "r16_canonical_h1_b03": {
-        "status": "candidate_pending_CI_production",
+        "status": "CI_main_production_verified",
         "source_audit": "reports/source-audits/NLG-2026Q3-visual-vnd-reviewed-H1.json",
         "verified_field_count": 16,
         "original_immutable": true,
-        "quarter_release": false
+        "quarter_release": false,
+        "release_commit": "5555acd6633d47a7141d2543d620cf7c907aad1e",
+        "validation_run": 50093684190,
+        "production_run": 50093684300
       }
     },
     {
