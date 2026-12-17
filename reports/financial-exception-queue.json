@@ -925,6 +925,42 @@
         },
         "official_new_correction_found": false,
         "production_eligible": false
+      },
+      "official_filing_cover_confirmation": {
+        "date": "2026-12-17",
+        "q1": {
+          "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2458346/20260429%20-%20DPG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20quy%201%20nam%202026_signed.pdf",
+          "disclosed": "2026-04-29",
+          "cover_pdf_page": 1,
+          "visual_verified": true
+        },
+        "q2": {
+          "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2484711/20260730%20-%20DPG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Q2%202026_signed.pdf",
+          "disclosed": "2026-07-30",
+          "cover_pdf_page": 1,
+          "visual_verified": true
+        },
+        "finding": "Both covers explicitly address SSC and HOSE; official HOSE copies available. SSC portal inaccessible; no independent SSC approval of figures claimed. No newly identified restated Q1 in issuer catalog.",
+        "canonical_H1": "retain reviewed 2026-08-27",
+        "original_published_difference_vnd": {
+          "operating_cash_flow": 217110003347,
+          "investing_cash_flow": -724823264236,
+          "financing_cash_flow": 573892374947,
+          "net_cash_change": 66179114058,
+          "opening_basis_difference": -85000000000,
+          "observed_cash_balance_change": -18820885942,
+          "unexplained_arithmetic_residual_after_separate_basis_difference": 0
+        },
+        "reviewed_minus_original_q1_vnd": {
+          "operating_cash_flow": -7141838684,
+          "investing_cash_flow": -394132611765,
+          "financing_cash_flow": 544232495425,
+          "net_cash_change": 142958044976,
+          "opening_basis_difference": -84509478863,
+          "observed_cash_balance_change": 58448566113,
+          "unexplained_arithmetic_residual_after_separate_basis_difference": 0
+        },
+        "decision": "Both are exact arithmetic differences of official reported cumulative totals, not verified standalone cash flows. Opening-basis differences are distinct noncash comparison adjustments, not allocated to CFO/CFI/CFF. Retain reviewed H1 standard and quarter quarantine. No code or public financial snapshot change."
       }
     },
     {
