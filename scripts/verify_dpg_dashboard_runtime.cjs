@@ -52,3 +52,27 @@ assert.equal(vnd(ctx.calc(q2,'operating_cash_flow',rows,'DPG')),100013778298);
 ctx.cashflowBasisSelect.value='quarter';
 for(const k of fields)assert.equal(ctx.calc(q2,k,rows,'DPG'),null,k);
 console.log('PASS DPG 9 reviewed H1 YTD comparison rows, 27 wrong-mode/scope/period guards, 8 tamper guards; official quarterly hold unchanged');
+
+const canonical={
+ total_assets:9713123803463,current_assets:5102041846461,non_current_assets:4611081957002,
+ total_liabilities:6043096991883,current_liabilities:4031942215997,long_term_liabilities:2011154775886,
+ equity:3670026811580,cash_ending:892614846530,revenue_ytd:2355404979032,pretax_profit_ytd:251811251548,
+ net_profit_ytd:227086169192,net_profit_attributable_ytd:175708102144,
+ net_profit_non_controlling_interests_ytd:51378067048,eps_ytd:1549,diluted_eps_ytd:1549
+};
+for(const mode of ['quarter','ytd']){
+ ctx.cashflowBasisSelect.value=mode;
+ for(const [k,n] of Object.entries(canonical)){
+  const result=ctx.calc(q2,'dpg_canonical_h1_'+k,rows,'DPG');
+  assert.notEqual(result,null,k);
+  assert.equal(k.endsWith('eps_ytd')?result:vnd(result),n,k);
+  assert.equal(ctx.calc(q3,'dpg_canonical_h1_'+k,rows,'DPG'),null);
+  assert.equal(ctx.calc(q2,'dpg_canonical_h1_'+k,rows,'HHV'),null);
+ }
+}
+for(const k of ['total_assets','equity','current_liabilities','net_profit_attributable_ytd']){
+ const altered=structuredClone(q2);altered.source_validation.reviewed_h1.values_vnd_except_eps[k]++;
+ assert.equal(ctx.calc(altered,'dpg_canonical_h1_total_assets',rows,'DPG'),null,k);
+}
+assert.equal(ctx.calc(q2,'dpg_canonical_h1_roa',rows,'DPG'),null);
+console.log('PASS R15 DPG canonical H1: 15 B01/B02 fields, both modes, exact source identities, scope isolation and tamper guards');
