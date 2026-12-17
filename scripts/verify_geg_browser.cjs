@@ -86,6 +86,33 @@ assert.equal(await page.locator('#stockTableBody td.statement-row-label').filter
 for(const label of cashLabels)assert.match(await cell(label,'Q2/2026'),/^[-—–]$/);
 await page.locator('#stockUnit').selectOption('billion');
 await page.locator('#stockCashflowBasis').selectOption('quarter');
+await page.locator('#stockReportBasis').selectOption('separate');
+await page.locator('#stockCashflowBasis').selectOption('ytd');
+const parentDetails=[
+ [/^Lợi nhuận kế toán trước thuế$/i,140259.436990],
+ [/^Thu từ đi vay$/i,220366.309244],
+ [/^Trả nợ gốc vay$/i,-464974.172536],
+ [/^Thu hồi đầu tư góp vốn$/i,0],
+ [cashLabels[0],217593.679877],[cashLabels[1],41628.463504],[cashLabels[2],-244608.566692],
+ [/^Tiền và tương đương tiền cuối kỳ$/i,23939.007782],
+ [/^Tiền và tương đương tiền đầu kỳ$/i,9335.191789],
+ [/^Chi đầu tư tài sản cố định$/i,-1893.223165]
+];
+for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
+ await page.locator('#stockUnit').selectOption(unit);
+ for(const [label,n] of parentDetails){
+  const raw=await cell(label,'Q3/2026');assert.notEqual(raw,'—',String(label));
+  assert.ok(Math.abs(Number(raw.replace(/,/g,''))-n/scale)<=tol,String(label)+': '+raw);
+ }
+}
+await page.locator('#stockCashflowBasis').selectOption('quarter');
+assert.equal(await page.locator('#stockTableBody td.statement-row-label').filter({hasText:/^Thu từ đi vay$/i}).count(),0);
+for(const [i,n] of [140337.505286,-8242.632242,-118432.707785].entries()){
+ const raw=await cell(cashLabels[i],'Q3/2026');assert.notEqual(raw,'—');
+ assert.ok(Math.abs(Number(raw.replace(/,/g,''))-n)<=0.501,raw);
+}
+await page.locator('#stockReportBasis').selectOption('consolidated');
+await page.locator('#stockUnit').selectOption('billion');
 await page.screenshot({path:'geg-quarter-browser.png',fullPage:true});
 assert.deepEqual(errors,[]);
 console.log('GEG browser acceptance checks passed');
