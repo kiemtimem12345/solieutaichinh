@@ -132,5 +132,73 @@
     "report_original_b01_b02_and_b03_ytd_remain_source_verified": true,
     "next_required": "Signed March 31 2026 restricted deposit balance / signed restated Q1 current B03, and checked Q3 9M comparative if H1 reviewed version is promoted to financial website.",
     "note": "H1 reviewed is a verified alternative version. Cross-filing CFO/CFI/CFF deltas alone do not demonstrate fraud, legal noncompliance, or the cause of each row revision."
+  },
+  "r16_reviewed_b03_exact": {
+    "status": "canonical_reviewed_ytd",
+    "scope": "consolidated",
+    "period": "2026-H1",
+    "unit": "VND",
+    "source_audit": "reports/source-audits/GEG-2026H1-user-uploaded-reviewed-note37-current-cashflow-version.json",
+    "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2491976/20260825%20-%20GEG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20ban%20nien%20soat%20xet%202026%20%2B%20giai%20trinh.pdf",
+    "uploaded_pdf_sha256": "c5fcba1374cea2e2fc6e82eb66ccd4cf49320bd4a412c4c3f834d60c16ba700e",
+    "hoSE_pdf_bytes_independently_retrieved": false,
+    "pdf_pages": [
+      16,
+      17
+    ],
+    "printed_pages": [
+      11,
+      12
+    ],
+    "visual_verified": true,
+    "values_by_code_vnd": {
+      "10": -13191184944,
+      "11": 30747536662,
+      "12": 9755045899,
+      "14": -341139349268,
+      "15": -68498499208,
+      "17": -36380133795,
+      "20": 707905751019,
+      "21": -653270670725,
+      "22": 0,
+      "23": -117221057786,
+      "24": 98487676704,
+      "25": -66364596131,
+      "26": 0,
+      "27": 3902352817,
+      "30": -734466295121,
+      "31": 20000000,
+      "33": 768326501740,
+      "34": -711356519610,
+      "35": -4991802915,
+      "36": -71063400,
+      "40": 51927115815,
+      "50": 25366571713,
+      "60": 74942444345,
+      "61": 13217270,
+      "70": 100322233328,
+      "01": 304983996509,
+      "02": 404404530469,
+      "03": 1156859171,
+      "04": -13217270,
+      "05": -10800516694,
+      "06": 348469272801,
+      "08": 1048200924985,
+      "09": 78411410687
+    },
+    "printed_dashes_as_zero_codes": [
+      "22",
+      "26"
+    ],
+    "checks_vnd": [
+      1,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "quarter_release": false,
+    "source_residual_note": "Printed subtotals code08 and code20 yield +1/-1 VND component residuals respectively. Preserve source exactly; do not adjust any row."
   }
 }

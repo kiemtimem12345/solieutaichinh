@@ -91,7 +91,9 @@ for(const [ticker,period,scope,blocked] of cases){
     // NLG H1 uses the reviewed source for display, retaining the original raw data.
     const expected = ticker==='NLG' && period==='2026-Q2'
       ? read('reports/source-audits/NLG-2026Q3-visual-vnd-reviewed-H1.json').h1_reviewed_exact_vnd[k]/1e6
-      : row[k+'_ytd'];
+      : ticker==='GEG' && period==='2026-Q2'
+        ? read('reports/source-audits/GEG-2026H1-user-uploaded-reviewed-note37-current-cashflow-version.json').r16_reviewed_b03_exact.values_by_code_vnd[{"operating_cash_flow":"20","investing_cash_flow":"30","financing_cash_flow":"40","net_cash_change":"50","cash_beginning":"60","foreign_exchange_effect":"61","cash_ending":"70","capital_expenditure":"21","dividends_paid":"36"}[k]]/1e6
+        : row[k+'_ytd'];
     assert.equal(ctx.calc(row,k,relevant,ticker),expected,ticker+' '+period+' '+k+' YTD');
     assertions++;
   }
