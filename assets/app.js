@@ -1447,6 +1447,35 @@
       if (field.startsWith('signed_ytd_detail_')) {
         const concept = field.slice('signed_ytd_detail_'.length);
         const v = item?.source_validation;
+        // Parent-only proof is separate from the shared consolidated proof; never fall through.
+        if (v?.company_parent_or_consolidated === 'parent') {
+          const p = v?.geg_q3_parent_b03_visual_recovery;
+          const src = p?.source;
+          if (mode !== 'ytd' || ticker !== 'GEG' || item?.symbol !== 'GEG' || item?.period !== '2026-Q3' ||
+              hasUnverifiedReportScope(item) || !/^BCTC riêng lẻ\b/i.test(String(item?.report_type || '')) ||
+              v?.manually_visual_reviewed !== true || v?.source_scope_verified === false ||
+              (v?.source_scope && !/^parent\b/i.test(v.source_scope)) ||
+              p?.scope !== 'parent' || p?.basis !== 'original_9m_ytd' || v?.source_unit !== 'VND' ||
+              src?.visual_verified !== true || src?.full_pdf_hash_verified !== false ||
+              !/^https:\/\/staticfile\.hsx\.vn\/Uploads\/UploadDocuments\//.test(String(item?.source_url || '')) ||
+              src?.url !== item.source_url || src?.pdf_pages_1_based?.join(',') !== '6,7,8,9' ||
+              src?.signed_date !== '2026-10-27') return null;
+          const exact = (key, amount) => typeof key === 'string' && key.endsWith('_ytd') &&
+            Number.isSafeInteger(amount) && p.exact_vnd?.[key] === amount &&
+            item.financial_line_items_manually_verified_fields?.includes(key) &&
+            !item.financial_line_items_rejected_fields?.includes(key) &&
+            validNumber(item[key]) && Math.round(Number(item[key])*1000000) === amount;
+          const group = Object.values(p.groups || {}).find(g => Object.hasOwn(g?.fields || {},concept));
+          if (!group || !exact(group.total_key,group.total_vnd)) return null;
+          const entries = Object.values(group.fields);
+          if (!entries.length || !entries.every(e => exact(e.key,e.vnd)) ||
+              entries.reduce((sum,e)=>sum+e.vnd,0) !== group.total_vnd) return null;
+          const amount = group.fields[concept].vnd;
+          const out = ['capex','loans_out','equity_investment','repayments','dividends','interest_paid','taxes_paid','other_operating_paid'];
+          const into = ['disposal','loans_in','equity_divestment','interest_dividends_received','borrowings'];
+          if ((out.includes(concept)&&amount>0)||(into.includes(concept)&&amount<0)) return null;
+          return amount / 1000000;
+        }
         const proof = v?.signed_b03_ytd_detail;
         const hash = v?.original_pdf_sha256 || v?.issuer_pdf_sha256;
         const hashVerified = /^[a-f0-9]{64}$/.test(String(hash || '')) && proof?.source_pdf_sha256 === hash;
@@ -2418,6 +2447,7 @@
           { label: 'Chi cho vay, mua công cụ nợ', key: 'signed_ytd_detail_loans_out', level: 1 },
           { label: 'Thu hồi cho vay, công cụ nợ', key: 'signed_ytd_detail_loans_in', level: 1 },
           { label: 'Chi đầu tư góp vốn', key: 'signed_ytd_detail_equity_investment', level: 1 },
+          { label: 'Thu hồi đầu tư góp vốn', key: 'signed_ytd_detail_equity_divestment', level: 1 },
         ] : []),
         ...(activeTicker === 'IDC' && cashflowBasisSelect?.value === 'ytd' ? [
           { label: 'Chi tiền gửi có kỳ hạn', key: 'signed_ytd_detail_placements_out', level: 1 },
@@ -2726,7 +2756,7 @@
             }
             if (def.text) return '<td class="statement-text-cell">' + escapeHtml(value || '—') + '</td>';
             const resolved = activeStatement === 'cashflow'
-              ? { value: cashflowValue(item, def.key, sourceRows, ticker), formula: def.key.startsWith('signed_ytd_detail_') ? 'Chi tiết lũy kế của B03 hợp nhất tự lập đã xác minh; khớp nguồn và tổng nhóm. Không suy ra số riêng quý, không trộn báo cáo soát xét.' : def.key.startsWith('hhv_financing_detail_') ? 'HHV Q2/2026: từng cấu phần B03 đã đối chiếu ba báo cáo ký; chỉ xác minh nhóm tài chính, không giải phóng CFO/CFI.' : def.key === 'tcx_detail_share_issue_proceeds' ? 'Mã 71 theo BCTC đã công bố; năm 2026 có cấu phần quyền chuyển đổi. Không đồng nhất với tiền phát hành cổ phiếu thực nhận. Riêng Q2/Q3 chưa xác minh nên để trống.' : def.key.startsWith('tcx_detail_') ? 'Chỉ hiển thị giá trị đã xác minh đúng cơ sở quý/lũy kế; không suy ra khoản thu âm từ khác biệt phiên bản.' : def.key === 'nlg_net_bank_loan_movement' ? 'NLG Q3/2026: chênh lệch ròng mã 33/34 giữa 9 tháng và H1 soát xét, khớp thuyết minh dư nợ ngân hàng 22.4/23.4. Không phải dòng thu hoặc trả gộp; không cộng thêm vào CFF.' : def.key === 'net_borrowing_proceeds_reported' ? 'BSR trình bày vay và trả nợ trên cơ sở ròng; không phải tổng tiền thu đi vay. Q3/2026 = 9 tháng trừ bán niên soát xét; thuyết minh 14 khớp biến động dư nợ.' : vhmAuditedCashPresentation(item, ticker) ? 'VHM Q4/2025: B03 năm EY kiểm toán; riêng quý = năm kiểm toán trừ 9 tháng công bố ban đầu, không phải số riêng quý được kiểm toán. B01/B02 giữ bản gốc. Tiền cuối năm chênh +13.381 triệu VND; chi tiết dòng tài chính riêng quý không cùng cơ sở được để trống.' : plxAuditedCashPresentation(item, ticker) ? 'PLX Q4/2025: B03 năm đã kiểm toán; riêng quý = năm kiểm toán trừ 9 tháng đã công bố. B01/B02 giữ bản công bố ban đầu; chênh tiền cuối năm -127.355.301.578 VND. Chi tiết chưa xác minh để trống.' : cashflowBasisSelect?.value === 'ytd' ? '' : item.cashflow_period_basis === 'quarter_derived_mixed_vintage_explicit_adjustment' ? 'Số riêng quý tính từ hai phiên bản báo cáo; không hoàn toàn cùng cơ sở so sánh. Khoản điều chỉnh cơ sở được trình bày riêng, không phải dòng tiền.' : item.source_validation?.quarter_cashflow_status === 'pending_comparable_basis_and_reviewed_h1' ? (['investing_cash_flow','financing_cash_flow'].includes(def.key) && validNumber(cashflowValue(item, def.key, sourceRows, ticker)) ? (ticker === 'HHV' ? 'CFF riêng quý = H1 trừ Q1; bốn dòng B03 tài chính khớp giữa H1 tự lập và soát xét. CFO/CFI chưa xác minh.' : 'CFI/CFF riêng quý = số 9 tháng trừ số bán niên đã soát xét; CFO và tiền đầu quý chưa cùng cơ sở so sánh.') : 'Chưa xác minh chỉ tiêu riêng quý do số dư đầu năm khác cơ sở; xem số lũy kế.') : item.source_validation?.quarter_opening_basis && validNumber(item.source_validation?.opening_cash_delta_vs_original_q2_vnd) ? 'Cơ sở: ' + item.source_validation.quarter_opening_basis + '. Chênh tiền đầu quý so với bản Q2 tự lập: ' + new Intl.NumberFormat('vi-VN').format(item.source_validation.opening_cash_delta_vs_original_q2_vnd) + ' VND. Không cộng chênh phiên bản vào dòng tiền.' : '' }
+              ? { value: cashflowValue(item, def.key, sourceRows, ticker), formula: def.key.startsWith('signed_ytd_detail_') ? 'Chi tiết lũy kế B03 tự lập đã xác minh đúng phạm vi riêng lẻ hoặc hợp nhất; khớp nguồn và tổng nhóm. Không suy ra số riêng quý, không trộn báo cáo soát xét.' : def.key.startsWith('hhv_financing_detail_') ? 'HHV Q2/2026: từng cấu phần B03 đã đối chiếu ba báo cáo ký; chỉ xác minh nhóm tài chính, không giải phóng CFO/CFI.' : def.key === 'tcx_detail_share_issue_proceeds' ? 'Mã 71 theo BCTC đã công bố; năm 2026 có cấu phần quyền chuyển đổi. Không đồng nhất với tiền phát hành cổ phiếu thực nhận. Riêng Q2/Q3 chưa xác minh nên để trống.' : def.key.startsWith('tcx_detail_') ? 'Chỉ hiển thị giá trị đã xác minh đúng cơ sở quý/lũy kế; không suy ra khoản thu âm từ khác biệt phiên bản.' : def.key === 'nlg_net_bank_loan_movement' ? 'NLG Q3/2026: chênh lệch ròng mã 33/34 giữa 9 tháng và H1 soát xét, khớp thuyết minh dư nợ ngân hàng 22.4/23.4. Không phải dòng thu hoặc trả gộp; không cộng thêm vào CFF.' : def.key === 'net_borrowing_proceeds_reported' ? 'BSR trình bày vay và trả nợ trên cơ sở ròng; không phải tổng tiền thu đi vay. Q3/2026 = 9 tháng trừ bán niên soát xét; thuyết minh 14 khớp biến động dư nợ.' : vhmAuditedCashPresentation(item, ticker) ? 'VHM Q4/2025: B03 năm EY kiểm toán; riêng quý = năm kiểm toán trừ 9 tháng công bố ban đầu, không phải số riêng quý được kiểm toán. B01/B02 giữ bản gốc. Tiền cuối năm chênh +13.381 triệu VND; chi tiết dòng tài chính riêng quý không cùng cơ sở được để trống.' : plxAuditedCashPresentation(item, ticker) ? 'PLX Q4/2025: B03 năm đã kiểm toán; riêng quý = năm kiểm toán trừ 9 tháng đã công bố. B01/B02 giữ bản công bố ban đầu; chênh tiền cuối năm -127.355.301.578 VND. Chi tiết chưa xác minh để trống.' : cashflowBasisSelect?.value === 'ytd' ? '' : item.cashflow_period_basis === 'quarter_derived_mixed_vintage_explicit_adjustment' ? 'Số riêng quý tính từ hai phiên bản báo cáo; không hoàn toàn cùng cơ sở so sánh. Khoản điều chỉnh cơ sở được trình bày riêng, không phải dòng tiền.' : item.source_validation?.quarter_cashflow_status === 'pending_comparable_basis_and_reviewed_h1' ? (['investing_cash_flow','financing_cash_flow'].includes(def.key) && validNumber(cashflowValue(item, def.key, sourceRows, ticker)) ? (ticker === 'HHV' ? 'CFF riêng quý = H1 trừ Q1; bốn dòng B03 tài chính khớp giữa H1 tự lập và soát xét. CFO/CFI chưa xác minh.' : 'CFI/CFF riêng quý = số 9 tháng trừ số bán niên đã soát xét; CFO và tiền đầu quý chưa cùng cơ sở so sánh.') : 'Chưa xác minh chỉ tiêu riêng quý do số dư đầu năm khác cơ sở; xem số lũy kế.') : item.source_validation?.quarter_opening_basis && validNumber(item.source_validation?.opening_cash_delta_vs_original_q2_vnd) ? 'Cơ sở: ' + item.source_validation.quarter_opening_basis + '. Chênh tiền đầu quý so với bản Q2 tự lập: ' + new Intl.NumberFormat('vi-VN').format(item.source_validation.opening_cash_delta_vs_original_q2_vnd) + ' VND. Không cộng chênh phiên bản vào dòng tiền.' : '' }
               : resolveStatementValue(item, def.key, sourceRows, ticker);
             const resolvedValue = resolved.value;
             // An explicitly verified source credit is not a positive expense magnitude.
