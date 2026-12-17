@@ -25,7 +25,15 @@
       "production_eligible": true,
       "blocks_sequential_processing": false,
       "resolved_date": "2026-11-25",
-      "resolution": "Q1 comparative operating and admin expense revisions explain both 913532383 VND discrepancies exactly; original Q2 signed earnings, audited H1 cash minus original Q1. Historical discrepancies preserved."
+      "resolution": "Q1 comparative operating and admin expense revisions explain both 913532383 VND discrepancies exactly; original Q2 signed earnings, audited H1 cash minus original Q1. Historical discrepancies preserved.",
+      "r16_disposition": {
+        "status": "resolved_existing_evidence_preserved",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "no new values added"
+      },
+      "resume_only_with_new_source_evidence": true
     },
     {
       "id": "VCK-2026Q2-B02-H1-Q1-vintage-delta-29595000",
@@ -43,9 +51,17 @@
       "allowed_latest_percentage": "0.1",
       "exact_original_q2_lines_unmodified": true,
       "exact_cash_bridge_residual_vnd": "0",
-      "next_evidence_step": "Compare signed Q1 revision and H1 note about 29,595,000 VND administrative expense; do not plug any residual into earnings or cash",
+      "next_evidence_step": "R16: current source search closed; accept published figures within their disclosed basis. No repeat or redundant confirmation. Reopen only on specific new official evidence or material new error.",
       "user_visibility": "only_if_user_asks_which_tickers_or_periods_remain",
-      "scope": "issuer_signed_company_not_client_brokerage_cash"
+      "scope": "issuer_signed_company_not_client_brokerage_cash",
+      "r16_disposition": {
+        "status": "accepted_published_source_note_only",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "no new values added",
+        "prior_next_evidence_step": "Compare signed Q1 revision and H1 note about 29,595,000 VND administrative expense; do not plug any residual into earnings or cash"
+      }
     },
     {
       "id": "VCK-2026Q3-signed-B02-component-subtotal-500m",
@@ -68,8 +84,17 @@
       "recorded_direct_original_subtotals_without_plugs": true,
       "cashflow_and_major_B02_quarter_to_9M_bridge_exact_0_vnd": true,
       "resume_only_with_new_evidence": true,
-      "next_evidence_step": "Inspect issuer B02 Q3 2026 component subtotals and possible hidden section/typing of 500m revenue and 400k expense; do not change signed totals without corrected filing.",
-      "user_visibility": "only_if_user_explicitly_asks_for_missing_ticker_or_period_list"
+      "next_evidence_step": "R16: current source search closed; accept published figures within their disclosed basis. No repeat or redundant confirmation. Reopen only on specific new official evidence or material new error.",
+      "user_visibility": "only_if_user_explicitly_asks_for_missing_ticker_or_period_list",
+      "r16_disposition": {
+        "status": "accepted_published_source_note_only",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "no new values added",
+        "prior_next_evidence_step": "Inspect issuer B02 Q3 2026 component subtotals and possible hidden section/typing of 500m revenue and 400k expense; do not change signed totals without corrected filing."
+      },
+      "resume_only_with_new_source_evidence": true
     },
     {
       "id": "VCB-2025Q3-gross-interest-9M-minus-H1-vintage-6904m",
@@ -94,7 +119,17 @@
       "user_latest_accepted_percentage": "0.1",
       "do_not_replace_original_signed_quarter_or_invent_plug": true,
       "retry_only_if_new_revised_H1_reviewed_financial_report_proves_reclassification": true,
-      "user_visibility": "only_if_user_asks_which_tickers_or_periods_remain"
+      "user_visibility": "only_if_user_asks_which_tickers_or_periods_remain",
+      "r16_disposition": {
+        "status": "accepted_published_source_note_only",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "no new values added",
+        "prior_next_evidence_step": null
+      },
+      "resume_only_with_new_source_evidence": true,
+      "next_evidence_step": "R16: current source search closed; accept published figures within their disclosed basis. No repeat or redundant confirmation. Reopen only on specific new official evidence or material new error."
     },
     {
       "id": "VCB-2026Q1-FY2025-audited-comparative-vs-first-asfiled-vintage",
@@ -113,9 +148,18 @@
         "audited_equity_vs_first_issued": -2977150
       },
       "explanation": "Q1/2026 source B02 FY2025 comparator explicitly marked audited, Q1 B04 opening 541,688,802 vs first-issued signed Q4/2025 ending 540,799,468. Different source versions. Q1 itself balances all 30 checks. Never force these FY original and audited source vintages to match.",
-      "next_evidence_step": "Recover VCB independently audited consolidated FY2025, inspect B02 and B04 notes for restatement and compare closing cash/equity; maintain both source versions. No re-run old PASS unless proven error.",
+      "next_evidence_step": "R16: current source search closed; accept published figures within their disclosed basis. No repeat or redundant confirmation. Reopen only on specific new official evidence or material new error.",
       "user_visibility": "only_if_user_explicitly_asks_for_missing_ticker_or_periods",
-      "latest_threshold_0_1pct_cannot_justify_bank_cash_opening_plug": true
+      "latest_threshold_0_1pct_cannot_justify_bank_cash_opening_plug": true,
+      "r16_disposition": {
+        "status": "accepted_published_source_note_only",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "no new values added",
+        "prior_next_evidence_step": "Recover VCB independently audited consolidated FY2025, inspect B02 and B04 notes for restatement and compare closing cash/equity; maintain both source versions. No re-run old PASS unless proven error."
+      },
+      "resume_only_with_new_source_evidence": true
     },
     {
       "id": "VCB-2026Q3-2025FY-comparative-trinh-bay-lai-vs-2026H1",
@@ -134,8 +178,17 @@
       "production_eligible": true,
       "blocks_sequential_processing": false,
       "private_only": true,
-      "next_evidence_step": "Read FY2025 audited source and Q3 2026 accounting note on presentation changes only with new relevant evidence.",
-      "user_visibility": "only_if_user_explicitly_asks_for_missing_ticker_or_period_list"
+      "next_evidence_step": "R16: current source search closed; accept published figures within their disclosed basis. No repeat or redundant confirmation. Reopen only on specific new official evidence or material new error.",
+      "user_visibility": "only_if_user_explicitly_asks_for_missing_ticker_or_period_list",
+      "r16_disposition": {
+        "status": "accepted_published_source_note_only",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "no new values added",
+        "prior_next_evidence_step": "Read FY2025 audited source and Q3 2026 accounting note on presentation changes only with new relevant evidence."
+      },
+      "resume_only_with_new_source_evidence": true
     },
     {
       "id": "TCX-2026Q3-B03-gross-receipt-vintage",
@@ -147,7 +200,7 @@
       "resume_only_with_new_source_evidence": true,
       "evidence_ledger": "reports/source-audits/TCX-2026Q3-original-reviewed-H1-exact-vnd.json",
       "reason": "Code71 numeric cause established by saved visually verified convertible-option ledger: Q3 ESOP +5,565,220,000 less option 9,962,663,607 equals -4,397,443,607 VND. Actual comparable gross cash still unconfirmed. Code62 -344,930,919 VND remains unexplained; retain YTD and totals.",
-      "next_evidence_step": "33 current-year detail fields and 48 historical checks live. Keep Q2/Q3 code71 and Q3 code62 quarter null. Reopen only on signed comparable cash reconciliation.",
+      "next_evidence_step": "R16: current source search closed; accept published figures within their disclosed basis. No repeat or redundant confirmation. Reopen only on specific new official evidence or material new error.",
       "private_only": true,
       "hose_crosscheck": {
         "date": "2026-12-16",
@@ -190,7 +243,15 @@
       },
       "release_commit": "7a12052b8d7815bd92993b570f5efa2dad5d7d2a",
       "validation_run": 49832159216,
-      "production_run": 49832159412
+      "production_run": 49832159412,
+      "r16_disposition": {
+        "status": "closed_current_source_search_nonblocking",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "retain previously withheld fields; do not invent or infer across bases",
+        "prior_next_evidence_step": "33 current-year detail fields and 48 historical checks live. Keep Q2/Q3 code71 and Q3 code62 quarter null. Reopen only on signed comparable cash reconciliation."
+      }
     },
     {
       "id": "HCM-2026Q3-quarter-cash-term-deposit-basis",
@@ -263,7 +324,7 @@
       "private_only": true,
       "evidence_ledger": "reports/source-audits/BSR-2026Q3-visual-vnd-pending-H1.json",
       "reason": "Official HOSE Note 14 five-bank debt movements reconcile 9M net borrowing exactly. Q3 net +758706846299 VND and CFF -745585486801 VND verified. Gross cash flows cannot be inferred from debt increases/decreases. Signed document 6199/BSR-TCKT confirms reviewed H1 rounded PAT but does not explain before/after review delta.",
-      "next_evidence_step": "BSR release commit CI passed; initial production check cancelled, subsequent main production SHA256 passed including BSR app and JSON. No repeat note14; reopen gross only with signed gross cash disclosure or FY2026 audit.",
+      "next_evidence_step": "R16: current source search closed; accept published figures within their disclosed basis. No repeat or redundant confirmation. Reopen only on specific new official evidence or material new error.",
       "new_evidence_ledger": "reports/source-audits/BSR-2026Q3-note14-net-borrowing.json",
       "pending_release_fields": [],
       "withheld_fields": [
@@ -275,7 +336,15 @@
       ],
       "release_commit": "a12a40b2f2316bc2ee2fb4a81024b8a0f0757eb6",
       "production_run": 49808111944,
-      "validation_run": 49791259975
+      "validation_run": 49791259975,
+      "r16_disposition": {
+        "status": "closed_current_source_search_nonblocking",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "retain previously withheld fields; do not invent or infer across bases",
+        "prior_next_evidence_step": "BSR release commit CI passed; initial production check cancelled, subsequent main production SHA256 passed including BSR app and JSON. No repeat note14; reopen gross only with signed gross cash disclosure or FY2026 audit."
+      }
     },
     {
       "id": "NLG-2026Q3-gross-borrowing-vintage",
@@ -378,7 +447,7 @@
       "private_only": true,
       "evidence_ledger": "reports/source-audits/VHM-2026Q3-visual-million-vnd-reviewed-H1.json",
       "reason": "B03 code22 original 9M923246 vs corrected reviewed H11387835 million VND, negative quarter delta -464589 million. Keep YTD as printed, quarter gross disposal proceeds null, total CFI and exact cash bridge independently verified. Six printed B02 residuals +/-1 million retained; no claim of unrounded VND precision.",
-      "next_evidence_step": "Only new issuer correction or explanatory source; no repeat visual verification of the two PDFs.",
+      "next_evidence_step": "R16: current source search closed; accept published figures within their disclosed basis. No repeat or redundant confirmation. Reopen only on specific new official evidence or material new error.",
       "new_evidence": {
         "unit": "million VND",
         "h1_corrected": {
@@ -393,6 +462,14 @@
         },
         "quarter_delta": -464589,
         "production_eligible": false
+      },
+      "r16_disposition": {
+        "status": "closed_current_source_search_nonblocking",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "retain previously withheld fields; do not invent or infer across bases",
+        "prior_next_evidence_step": "Only new issuer correction or explanatory source; no repeat visual verification of the two PDFs."
       }
     },
     {
@@ -406,7 +483,7 @@
       "private_only": true,
       "evidence_ledger": "reports/source-audits/KBC-2026Q3-visual-vnd-reviewed-H1.json",
       "reason": "Signed 9M code22 zero vs reviewed H1 +6000000000 VND, code25 -712000000000 vs H1 -715900178082 VND. Quarter subtraction produces negative receipt -6000000000 and positive signed expenditure +3900178082; retain signed YTD and exact quarterly CFI, hold both gross quarter fields null.",
-      "next_evidence_step": "Do not repeat original comparison. Reopen only reviewed-basis gross if signed amendment or explanation exists.",
+      "next_evidence_step": "R16: current source search closed; accept published figures within their disclosed basis. No repeat or redundant confirmation. Reopen only on specific new official evidence or material new error.",
       "new_visual_evidence": {
         "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2484571/20260730%20-%20KBC%20-%20Bao%20cao%20tai%20chinh%20Q2.2026%20-%20Hop%20nhat.pdf",
         "pdf_pages": [
@@ -472,6 +549,14 @@
         "release_commit": "07bbff381f725bfc25424b70dd5cb1d8754c32b0",
         "validation_run": 49819145957,
         "production_run": 49819145937
+      },
+      "r16_disposition": {
+        "status": "closed_current_source_search_nonblocking",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "retain previously withheld fields; do not invent or infer across bases",
+        "prior_next_evidence_step": "Do not repeat original comparison. Reopen only reviewed-basis gross if signed amendment or explanation exists."
       }
     },
     {
@@ -490,7 +575,7 @@
         "dividends_paid": 987282
       },
       "reason": "Quarter subtraction of signed cumulative gross cash flow lines yields reversed economic signs. Keep original YTD and verified aggregate cash flow; withhold only affected quarter gross fields, without inferring causes.",
-      "next_evidence_step": "Detail display live; Note41 already verified. Only reopen on comparable signed 9M restatement or explicit gross classification bridge.",
+      "next_evidence_step": "R16: current source search closed; accept published figures within their disclosed basis. No repeat or redundant confirmation. Reopen only on specific new official evidence or material new error.",
       "new_evidence": {
         "unit": "million VND",
         "h1_2025_restated_in_corrected_h1_2026": {
@@ -557,6 +642,14 @@
         "production_run": 49958074194,
         "approved_cells": 119,
         "withheld_cells": 7
+      },
+      "r16_disposition": {
+        "status": "closed_current_source_search_nonblocking",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "retain previously withheld fields; do not invent or infer across bases",
+        "prior_next_evidence_step": "Detail display live; Note41 already verified. Only reopen on comparable signed 9M restatement or explicit gross classification bridge."
       }
     },
     {
@@ -619,7 +712,14 @@
       ],
       "resolved_commit": "fd427ddc269d4acab478501d6c8cedb093d3a59a",
       "production_run": 49787298732,
-      "validation_run": 49787298531
+      "validation_run": 49787298531,
+      "r16_disposition": {
+        "status": "resolved_existing_evidence_preserved",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "no new values added"
+      }
     },
     {
       "id": "VHM-2025Q4-audited-financing-gross-vintage",
@@ -639,12 +739,20 @@
       ],
       "reason": "Audited FY share issue proceeds zero vs signed 9M 3899 million VND; full financing gross group withheld in audited-derived quarter view to avoid mixing bases. Total CFF -1802935 million VND and audited annual detail verified and live.",
       "evidence_ledger": "reports/source-audits/VHM-2025Q4-audited-B03-two-signed-sources.json",
-      "next_evidence_step": "Reopen only on comparable signed 9M financing restatement or issuer explanation. Do not repeat recovered FY2025 source.",
+      "next_evidence_step": "R16: current source search closed; accept published figures within their disclosed basis. No repeat or redundant confirmation. Reopen only on specific new official evidence or material new error.",
       "released_fields": [
         "financing_cash_flow"
       ],
       "release_commit": "fd427ddc269d4acab478501d6c8cedb093d3a59a",
-      "production_run": 49787298732
+      "production_run": 49787298732,
+      "r16_disposition": {
+        "status": "closed_current_source_search_nonblocking",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "retain previously withheld fields; do not invent or infer across bases",
+        "prior_next_evidence_step": "Reopen only on comparable signed 9M financing restatement or issuer explanation. Do not repeat recovered FY2025 source."
+      }
     },
     {
       "id": "VHM-2026Q2-gross-vintage",
@@ -660,7 +768,15 @@
         "investment_disbursements": 6229181
       },
       "reason": "Quarter subtraction of signed cumulative gross cash flow lines yields reversed economic signs. Keep original YTD and verified aggregate cash flow; withhold only affected quarter gross fields, without inferring causes.",
-      "next_evidence_step": "Seek issuer explanation or corrected same-vintage comparison; inspect next audited statements if relevant; do not rerun identical verified sources."
+      "next_evidence_step": "R16: current source search closed; accept published figures within their disclosed basis. No repeat or redundant confirmation. Reopen only on specific new official evidence or material new error.",
+      "r16_disposition": {
+        "status": "closed_current_source_search_nonblocking",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "retain previously withheld fields; do not invent or infer across bases",
+        "prior_next_evidence_step": "Seek issuer explanation or corrected same-vintage comparison; inspect next audited statements if relevant; do not rerun identical verified sources."
+      }
     },
     {
       "id": "ACB-2026Q1-primary-handover-gap",
@@ -681,7 +797,14 @@
       "evidence_ledger": "reports/source-audits/ACB-2026Q1-Q2-HSX-signed-cash-income.json",
       "next_evidence_step": "No reprocessing absent new source contradiction.",
       "resolved_commit": "39d7daabbb0834d6e7e1942e96a90a0bc45f2487",
-      "production_run": 49591262404
+      "production_run": 49591262404,
+      "r16_disposition": {
+        "status": "resolved_existing_evidence_preserved",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "no new values added"
+      }
     },
     {
       "id": "ACB-2026Q2-primary-handover-gap",
@@ -703,7 +826,14 @@
       "evidence_ledger": "reports/source-audits/ACB-2026Q1-Q2-HSX-signed-cash-income.json",
       "next_evidence_step": "No reprocessing absent new source contradiction.",
       "resolved_commit": "39d7daabbb0834d6e7e1942e96a90a0bc45f2487",
-      "production_run": 49591262404
+      "production_run": 49591262404,
+      "r16_disposition": {
+        "status": "resolved_existing_evidence_preserved",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "no new values added"
+      }
     },
     {
       "id": "DPG-2026Q2-primary-handover-gap",
@@ -1183,6 +1313,14 @@
         "reopen_only": "new specific official comparable Q1 or quantified official reconciliation",
         "do_not_repeat": true,
         "next_ticker": "NLG"
+      },
+      "r16_canonical_h1_b03": {
+        "status": "candidate_pending_CI_production",
+        "verified_fields": 9,
+        "source": "data/financials-HHV.json#source_validation.reviewed_h1",
+        "source_pdf_sha256": "306ffee5fefbe622999437bae77202ac597e349b21a6baa9bbeabf980ac78301",
+        "quarter_release": false,
+        "original_immutable": true
       }
     },
     {
@@ -1383,7 +1521,14 @@
       "release_basis": "audited FY minus signed 9M, derived not separately audited",
       "validation_run": 49769576967,
       "production_run": 49769577130,
-      "verified_at_commit": "bb628b6f9840dd0130136b0628e08665c28afef4"
+      "verified_at_commit": "bb628b6f9840dd0130136b0628e08665c28afef4",
+      "r16_disposition": {
+        "status": "resolved_existing_evidence_preserved",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "no new values added"
+      }
     },
     {
       "id": "PLX-2026Q3-parent-handover-gap",
@@ -1425,12 +1570,14 @@
         "do_not_repeat": true
       },
       "r16_b03_release": {
-        "status": "candidate_pending_CI_production",
+        "status": "CI_PR_passed_merged_main_production_unconfirmed",
         "consolidated_H1_reviewed_fields": 7,
         "parent_original_printed_ytd_fields": 5,
         "source_residual_vnd": -87654015000,
         "quarter_release": false,
-        "raw_preserved": true
+        "raw_preserved": true,
+        "release_commit": "8396ae797a58a9fe36d7549c581e92442dde1712",
+        "pr": 339
       }
     },
     {
@@ -1451,7 +1598,14 @@
       "evidence_ledger": "reports/source-audits/GEG-2026Q3-parent-ratios-HSX-Q2.json",
       "next_evidence_step": "No repeat absent new source contradiction.",
       "resolved_commit": "66433f582435269a60dd14cb81308464b0e60aaf",
-      "production_run": 49592208936
+      "production_run": 49592208936,
+      "r16_disposition": {
+        "status": "resolved_existing_evidence_preserved",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "no new values added"
+      }
     },
     {
       "id": "KBC-2026Q2-capital-expenditure-vintage",
@@ -1468,12 +1622,20 @@
       ],
       "reason": "Signed original Q1 code21 -167354364204 VND, signed original H1 -162262213291 VND: arithmetic quarter delta +5092150913 VND reverses expenditure sign. Keep exact CFI and annual YTD; withhold Q2 gross capex.",
       "evidence_ledger": "reports/source-audits/KBC-2026Q1-Q2-original-visual-vnd.json",
-      "next_evidence_step": "Reopen only with comparable Q1 restatement or issuer explanation of code21; no repeat identical original PDFs.",
+      "next_evidence_step": "R16: current source search closed; accept published figures within their disclosed basis. No repeat or redundant confirmation. Reopen only on specific new official evidence or material new error.",
       "verified_aggregate_release": {
         "commit": "bad593ce66a7fe8abd9a884380814359573a9011",
         "validation_run": 49808111919,
         "production_run": 49808111944,
         "scope": "Original signed Q1/Q2 totals; Q2 gross capex remains null"
+      },
+      "r16_disposition": {
+        "status": "closed_current_source_search_nonblocking",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "retain previously withheld fields; do not invent or infer across bases",
+        "prior_next_evidence_step": "Reopen only with comparable Q1 restatement or issuer explanation of code21; no repeat identical original PDFs."
       }
     },
     {
@@ -1536,7 +1698,15 @@
         "json_files": 41,
         "financial_files": 32,
         "pr_checks_passed": 25
-      }
+      },
+      "r16_disposition": {
+        "status": "resolved_existing_evidence_preserved",
+        "do_not_repeat": true,
+        "reopen_only": "specific new official evidence or material newly discovered error",
+        "source_and_release_status_preserved": true,
+        "missing_fields": "no new values added"
+      },
+      "resume_only_with_new_source_evidence": true
     }
   ],
   "source_routing_policy": {
@@ -1547,5 +1717,13 @@
     "status": "merged_R14",
     "note": "Source eligibility unchanged for all unresolved items. Public catalog reachability is separate from document verification.",
     "merge_commit": "4d1a037694559b12075b2f17b82a6590de6bfe1c"
+  },
+  "r16_closure_summary": {
+    "status": "all_28_items_disposition_recorded_not_all_fields_verified",
+    "total": 28,
+    "source_search_blockers": 0,
+    "remaining_unknown_values": "retain prior explicit null or withheld display; do not fabricate",
+    "pending_release": "HHV reviewed H1 CI/production; PLX main/production check",
+    "policy": "No repeat source searches; retain original source values and existing validated release status."
   }
 }
