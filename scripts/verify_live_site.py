@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from hashlib import sha256
 import json
 import os
+import re
 from pathlib import Path
 import time
 from urllib.error import HTTPError, URLError
@@ -31,7 +32,9 @@ def validate_checkout():
             if obj.get("symbol") != expected_symbol or not isinstance(obj.get("items"), list):
                 raise ValueError("Invalid symbol/items in " + path.name)
             rows = obj["items"]
-            if len(rows) > 20 or any(str(x.get("period", "")) < "2025-Q1" for x in rows):
+            # Retention applies to distinct quarters, not parent/consolidated rows.
+            periods = {str(x.get("period", "")) for x in rows}
+            if len(periods) > 20 or any(not re.fullmatch(r"20\d\d-Q[1-4]", p) or p < "2025-Q1" for p in periods):
                 raise ValueError("Period scope violates 2025-Q1 cutoff or 20-period limit: " + path.name)
     js = Path("assets/app.js").read_text(encoding="utf-8")
     if js.find("{ url: 'data/'") == -1 or "kiemtimem123/so-lieu" in js:
