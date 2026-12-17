@@ -2447,7 +2447,7 @@
           { label: 'Chi cho vay, mua công cụ nợ', key: 'signed_ytd_detail_loans_out', level: 1 },
           { label: 'Thu hồi cho vay, công cụ nợ', key: 'signed_ytd_detail_loans_in', level: 1 },
           { label: 'Chi đầu tư góp vốn', key: 'signed_ytd_detail_equity_investment', level: 1 },
-          { label: 'Thu hồi đầu tư góp vốn', key: 'signed_ytd_detail_equity_divestment', level: 1 },
+          ...(basisSelect?.value === 'separate' ? [{ label: 'Thu hồi đầu tư góp vốn', key: 'signed_ytd_detail_equity_divestment', level: 1 }] : []),
         ] : []),
         ...(activeTicker === 'IDC' && cashflowBasisSelect?.value === 'ytd' ? [
           { label: 'Chi tiền gửi có kỳ hạn', key: 'signed_ytd_detail_placements_out', level: 1 },
