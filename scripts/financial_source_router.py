@@ -43,6 +43,33 @@ def evidence_gate(*, new_document, signed_source, matching_scope, matching_perio
         return "candidate_ready_for_CI"
     return "keep_quarantined"
 
+def select_canonical_report(candidates, cfg, *, ticker, period, scope, accounting_basis):
+    """Select an evidence-qualified report for the exact requested reporting basis.
+
+    No publication side effects. Same-ranked conflicting sources fail closed;
+    a signed amendment must explicitly identify the superseded report.
+    """
+    policy = cfg["canonical_report_policy"]
+    priority = policy["version_priority"]
+    eligible = []
+    for c in candidates:
+        if (c.get("ticker"), c.get("period"), c.get("scope"), c.get("accounting_basis")) != (ticker, period, scope, accounting_basis):
+            continue
+        if c.get("version") not in priority or c.get("disclosure_channel") not in policy["official_disclosure_channels"]:
+            continue
+        if not all(c.get(k) is True for k in ("signed_source", "official_filing_verified", "visual_verified", "affected_fields_reconciled", "opinion_affected_fields_cleared")):
+            continue
+        if not c.get("source_identity") or (c["version"] == "verified_signed_amendment" and c.get("supersession_verified") is not True):
+            continue
+        eligible.append(c)
+    if not eligible:
+        return None
+    best = min(priority.index(c["version"]) for c in eligible)
+    winners = [c for c in eligible if priority.index(c["version"]) == best]
+    if len({c["source_identity"] for c in winners}) != 1:
+        return None
+    return winners[0]
+
 def plan(queue, cfg, health=None):
     rows = []
     for item in queue["items"]:
@@ -53,7 +80,7 @@ def plan(queue, cfg, health=None):
         route = route_for(venue, cfg, health)
         year = item["period"].split("-")[0]
         discovery_queries = [
-            {"channel": channel, "query": f'site:{cfg["discovery_domains"][channel]} "{ticker}" "{year}" ("đính chính" OR "trình bày lại" OR "giải trình") "báo cáo tài chính"'}
+            {"channel": channel, "query": f'site:{cfg["discovery_domains"][channel]} "{ticker}" "{year}" ("đính chính" OR "trình bày lại" OR "giải trình" OR "soát xét" OR "kiểm toán") "báo cáo tài chính"'}
             for channel in route["active"] + route["deferred"]
             if channel in cfg.get("discovery_domains", {})
         ]
@@ -65,6 +92,7 @@ def plan(queue, cfg, health=None):
             "action": "catalog_new_evidence_only" if item.get("resume_only_with_new_source_evidence")
                       else "inspect_missing_fields_only",
             "next_evidence_step": item.get("next_evidence_step"),
+            "canonical_version_priority": cfg["canonical_report_policy"]["version_priority"],
             "production_eligible": False,
         })
     return rows
