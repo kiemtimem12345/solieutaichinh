@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-17",
+  "snapshot_commit": "5e741d88c05cfbed796afaf9cacef40deee08591",
+  "production_verified_commit": "d0c83ded2ab6c4db6305c92ea4ba578be299a8e3",
+  "method": "Read-only presence and numeric finiteness scan of all 32 tracked financial JSON snapshots, 11 core fields per row. This does not revalidate signed source or every detailed row. Nulls classified using existing queue and listing evidence, not overwritten.",
+  "tickers": 32,
+  "rows": 227,
+  "fields": [
+    "total_assets",
+    "total_liabilities",
+    "equity",
+    "revenue",
+    "net_profit",
+    "operating_cash_flow",
+    "investing_cash_flow",
+    "financing_cash_flow",
+    "roa",
+    "roe",
+    "pb"
+  ],
+  "checked_cells": 2497,
+  "present_cells": 2469,
+  "raw_missing_cells": 28,
+  "classification_counts": {
+    "prelisting_pb": 6,
+    "parent_pb": 3,
+    "already_verified_audited_alternative_raw_null": 3,
+    "existing_source_hold_b03": 16
+  },
+  "gaps": [
+    {
+      "ticker": "TCX",
+      "periods": [
+        "2025-Q1",
+        "2025-Q2",
+        "2025-Q3"
+      ],
+      "fields": [
+        "pb"
+      ],
+      "classification": "not_applicable_before_first_HOSE_trade",
+      "first_trade": "2025-10-21",
+      "source": "https://baochinhphu.vn/hon-231-ty-co-phieu-tcx-chinh-thuc-giao-dich-tcbs-mo-chuong-moi-tang-truong-102251021170846442.htm"
+    },
+    {
+      "ticker": "VCK",
+      "periods": [
+        "2025-Q1",
+        "2025-Q2",
+        "2025-Q3"
+      ],
+      "fields": [
+        "pb"
+      ],
+      "classification": "not_applicable_before_first_HOSE_trade",
+      "first_trade": "2025-12-16",
+      "source": "https://www.vps.com.vn/bai-viet/co-phieu-vck-cua-chung-khoan-vps-chinh-thuc-niem-yet-tren-hose"
+    },
+    {
+      "ticker": "HCM",
+      "periods": [
+        "2026-Q3"
+      ],
+      "fields": [
+        "operating_cash_flow"
+      ],
+      "classification": "source_hold_existing_analytical_presentation"
+    },
+    {
+      "ticker": "NLG",
+      "periods": [
+        "2026-Q2"
+      ],
+      "fields": [
+        "operating_cash_flow"
+      ],
+      "classification": "existing_source_hold"
+    },
+    {
+      "ticker": "HHV",
+      "periods": [
+        "2026-Q2"
+      ],
+      "fields": [
+        "operating_cash_flow",
+        "investing_cash_flow"
+      ],
+      "classification": "existing_source_hold"
+    },
+    {
+      "ticker": "DPG",
+      "periods": [
+        "2026-Q2"
+      ],
+      "fields": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow"
+      ],
+      "classification": "existing_source_hold_new_secondary_crosscheck"
+    },
+    {
+      "ticker": "GAS",
+      "periods": [
+        "2026-Q3"
+      ],
+      "scope": "parent",
+      "fields": [
+        "pb"
+      ],
+      "classification": "not_applicable_parent_scope_policy"
+    },
+    {
+      "ticker": "PLX",
+      "periods": [
+        "2025-Q4"
+      ],
+      "scope": "consolidated",
+      "fields": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow"
+      ],
+      "classification": "raw_null_intentional_audited_alternative_production_verified"
+    },
+    {
+      "ticker": "PLX",
+      "periods": [
+        "2026-Q3"
+      ],
+      "scope": "parent",
+      "fields": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow"
+      ],
+      "classification": "existing_source_hold"
+    },
+    {
+      "ticker": "PLX",
+      "periods": [
+        "2026-Q3"
+      ],
+      "scope": "parent",
+      "fields": [
+        "pb"
+      ],
+      "classification": "not_applicable_parent_scope_policy"
+    },
+    {
+      "ticker": "IDC",
+      "periods": [
+        "2026-Q2"
+      ],
+      "fields": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow"
+      ],
+      "classification": "existing_source_hold"
+    },
+    {
+      "ticker": "GEG",
+      "periods": [
+        "2026-Q2"
+      ],
+      "fields": [
+        "operating_cash_flow",
+        "investing_cash_flow",
+        "financing_cash_flow"
+      ],
+      "classification": "existing_source_hold"
+    },
+    {
+      "ticker": "GEG",
+      "periods": [
+        "2026-Q3"
+      ],
+      "scope": "parent",
+      "fields": [
+        "pb"
+      ],
+      "classification": "not_applicable_parent_scope_policy"
+    }
+  ],
+  "next": "Only reopen existing source holds with new evidence. Expand future audits to detailed B01/B02/B03 lines and scope-aware identity checks. Do not reprocess completed source reports.",
+  "production_gate": {
+    "run": 49970505750,
+    "exact_sha256_urls": 45,
+    "json": 41
+  }
+}
