@@ -48,6 +48,12 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  await page.locator('#stockCashflowBasis').selectOption('ytd');
  assert.equal(await page.locator('#stockTableBody .statement-analytical-bridge').count(),0);
  for(const [i,n] of [10118897.707838,-16803.923776,-9297518.581534].entries())await check(labels[i],n);
+ for(const [label,n] of [[labels[0],4054514.912070],[labels[1],-5315.262088],[labels[2],-5227873.586061],[/^Lưu chuyển tiền thuần trong kỳ$/,-1178673.936079],[/^Tiền và tương đương tiền đầu kỳ$/,3381062.619328],[/^Tiền và tương đương tiền cuối kỳ$/,2202388.683249]]){
+  const raw=await cell(label,'Q2/2026');assert.notEqual(raw,'—',String(label));assert.ok(Math.abs(number(raw)-n/scale)<=tol,String(label)+': '+raw);
+ }
+ await page.locator('#stockCashflowBasis').selectOption('quarter');
+ assert.equal(await cell(labels[0],'Q2/2026'),'—');
+ assert.equal(await cell(/^Lưu chuyển tiền thuần trong kỳ$/,'Q2/2026'),'—');
  await page.locator('[data-statement="ratios"]').click();
  assert.match(await cell(/^P\/B/i,'Q3/2026'),/^1\.77 lần \(theo vốn đã ghi nhận\)$/);
  for(const [label,n] of [[/^ROA \(%\)$/i,2.82],[/^ROE \(%\)$/i,8.16]]){
