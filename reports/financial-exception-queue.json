@@ -794,6 +794,27 @@
           "reviewed_bridge": 0
         },
         "decision": "Exact net CFF revision now decomposed: code32 +38,874,000,000; code33 -68,533,879,522. Reviewed H1 code24 positive in indexed text, unlike original. Cause and Q1 comparative basis remain unproven; no quarterly release."
+      },
+      "additional_secondary_crosscheck": {
+        "date": "2026-12-17",
+        "source_url": "https://newninh.vn/reports/dpg-khoi-dau-theo-doi",
+        "reported_q2_cfi_billion": -394.13,
+        "reported_q2_borrowings_billion": 923.57,
+        "reported_q2_repayments_billion": -418.42,
+        "expected_from_reviewed_H1_minus_original_Q1_vnd": {
+          "investing_cash_flow": -394132611765,
+          "borrowing_proceeds": 923572406448,
+          "borrowing_repayments": -418420581023
+        },
+        "decision": "Rounded secondary CFI and borrowing components corroborate candidate subtraction but do not prove restated Q1, source independence, or cash-opening allocation. Keep primary quarter hold.",
+        "production_eligible": false
+      },
+      "latest_catalog_crosscheck": {
+        "date": "2026-12-17",
+        "issuer": "https://www.datphuong.com.vn/documents/tap-doan-dat-phuong/bao-cao-tai-chinh?year=2026",
+        "hose_index_mirror": "https://stock.hoana.vn/bao-cao-tai-chinh/DPG",
+        "finding": "No restated Q1 identified in visible official 2026 catalog; original Q1 and reviewed H1 listed. HOSE reviewed PDF indexed text readable, screenshots unavailable; no new visual proof.",
+        "resume_only_on_new_signed_source": true
       }
     },
     {
@@ -1079,9 +1100,9 @@
       "ticker": "GEG",
       "period": "2026-Q3",
       "scope": "parent_only_B03a-DN",
-      "status": "signed_visual_source_verified_data_branch_pending_CI",
+      "status": "resolved_source_CI_production_verified",
       "priority": "targeted_source_recovery",
-      "production_eligible": false,
+      "production_eligible": true,
       "blocks_sequential_processing": false,
       "source_signed_original": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2509731/20261030%20-%20GEG%20-%20BCTC%20rieng%20le%20Q3.2026%20%2B%20giai%20trinh.pdf",
       "secondary_text_candidate": "https://financialfilings.com/filings/cong-ty-co-phan-ien-gia-lai/interim-quarterly-report/2026/76054027/",
@@ -1098,7 +1119,7 @@
         "three_section_residual_vnd": 0,
         "cash_bridge_residual_vnd": 0
       },
-      "next_evidence_step": "No repeat source retrieval. Complete scoped renderer/CI and production validation; retain existing verified standalone Q3 values. No promotion of consolidated or quarter details from parent YTD.",
+      "next_evidence_step": "No reprocessing absent new signed source contradiction. Preserve verified Q3 parent original YTD and standalone values.",
       "resume_only_with_new_evidence": true,
       "exclude_from_automatic_retry_without_new_source": true,
       "user_visibility": "only_if_user_asks_which_tickers_or_periods_remain",
@@ -1125,6 +1146,15 @@
         "scope": "parent",
         "b02_interest_expense_correction_vnd": 35564312569,
         "data_commit": "2269ed1788eba1b9d40214a6db6ddd7d701854d5"
+      },
+      "resolved_commit": "d0c83ded2ab6c4db6305c92ea4ba578be299a8e3",
+      "validation_run": 49970505756,
+      "production_run": 49970505750,
+      "production_verification": {
+        "https_urls_exact_sha256": 45,
+        "json_files": 41,
+        "financial_files": 32,
+        "pr_checks_passed": 25
       }
     }
   ],
