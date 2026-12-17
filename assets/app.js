@@ -1427,6 +1427,45 @@
       const mode = cashflowBasisSelect?.value || 'quarter';
       // DPG reviewed H1 is a separate comparison, never a replacement of original
       // B03 or a standalone Q2. The verified archived source is already stored.
+      if (field.startsWith('dpg_verified_h1_')) {
+        const k=field.slice('dpg_verified_h1_'.length);
+        const p=item?.source_validation?.reviewed_h1_verified_detail, x=item?.source_validation?.reviewed_h1?.values_vnd_except_eps;
+        if (cashflowValue(item,'dpg_canonical_h1_total_assets',rows,ticker)===null ||
+            p?.status!=='source_verified' || p.scope!=='consolidated' || p.period!=='2026-H1' ||
+            p.version!=='reviewed' || p.unit!=='VND' || p.quarter_release!==false ||
+            p.visual_proof?.pdf_sha256!=='8230f3a86b9035206f543cda448c7121d6ea449a6cd5595362eecb2fbf7990c1' ||
+            p.visual_proof?.pages_1_based?.join(',')!=='8,9,11,12,42' ||
+            p.visual_proof?.all_28_fields_match!==true || p.visual_proof?.opening_balance_and_ownership_verified!==true) return null;
+        const b=p.b01_vnd, i=p.b02_ytd_vnd, v=p.valuation, h=p.half_year_ratios;
+        const B=['short_term_investments','short_term_receivables','inventory','other_current_assets','long_term_receivables','fixed_assets','long_term_construction_in_progress','long_term_investments','other_non_current_assets','retained_earnings','nci_equity','ordinary_share_capital','share_premium','development_reserve'];
+        const I=['cost_of_goods_sold','gross_profit','financial_income','financial_expense','interest_expense','selling_expense','admin_expense','share_of_profit_in_associates','operating_profit','other_income','other_expense','other_profit','income_tax_current','income_tax_deferred'];
+        if (!b||!i||!B.every(z=>Number.isSafeInteger(b[z]))||!I.every(z=>Number.isSafeInteger(i[z]))||
+            !['current_assets','non_current_assets','equity','gross','operating_profit','other_profit','pretax','pat'].every(z=>p.checks_vnd?.[z]===0)||
+            x.cash_ending+b.short_term_investments+b.short_term_receivables+b.inventory+b.other_current_assets!==x.current_assets ||
+            b.long_term_receivables+b.fixed_assets+b.long_term_construction_in_progress+b.long_term_investments+b.other_non_current_assets!==x.non_current_assets ||
+            b.ordinary_share_capital+b.share_premium+b.development_reserve+b.retained_earnings+b.nci_equity!==x.equity ||
+            x.revenue_ytd-i.cost_of_goods_sold!==i.gross_profit ||
+            i.gross_profit+i.financial_income-i.financial_expense-i.selling_expense-i.admin_expense+i.share_of_profit_in_associates!==i.operating_profit ||
+            i.other_income-i.other_expense!==i.other_profit || i.operating_profit+i.other_profit!==x.pretax_profit_ytd ||
+            x.pretax_profit_ytd-i.income_tax_current-i.income_tax_deferred!==x.net_profit_ytd ||
+            i.interest_expense<0 || i.interest_expense>i.financial_expense) return null;
+        if(B.includes(k)) return b[k]/1000000;
+        if(I.includes(k)) return i[k]/1000000;
+        if(k==='pb'||k==='bvps'){
+          if(v?.total_equity_vnd!==x.equity || v.nci_vnd!==b.nci_equity || v.parent_equity_vnd!==x.equity-b.nci_equity ||
+             v.shares_outstanding!==118587096 || b.ordinary_share_capital!==v.shares_outstanding*10000 ||
+             v.price_vnd!==38100 || v.price_date!=='2026-06-30' || Number(item.price)!==v.price_vnd ||
+             v.parent_equity_vnd<=0) return null;
+          return k==='pb'?v.price_vnd*v.shares_outstanding/v.parent_equity_vnd:v.parent_equity_vnd/v.shares_outstanding;
+        }
+        if(k==='roa'||k==='roe'){
+          if(h?.opening_assets_vnd!==8127916614037 || h.opening_equity_vnd!==2924532806540 ||
+             h.closing_assets_vnd!==x.total_assets || h.closing_equity_vnd!==x.equity || h.pat_vnd!==x.net_profit_ytd ||
+             h.annualization_factor!==2) return null;
+          return h.pat_vnd*400/(k==='roa'?h.opening_assets_vnd+h.closing_assets_vnd:h.opening_equity_vnd+h.closing_equity_vnd);
+        }
+        return null;
+      }
       if (field.startsWith('dpg_reviewed_h1_') || field.startsWith('dpg_canonical_h1_')) {
         const canonical = field.startsWith('dpg_canonical_h1_');
         const key = field.slice(canonical ? 'dpg_canonical_h1_'.length : 'dpg_reviewed_h1_'.length);
@@ -2328,6 +2367,7 @@
         { label: 'TỔNG NỢ VÀ VỐN CHỦ SỞ HỮU', formula: 'total_sources', strong: true },
         ...(activeTicker === 'DPG' ? [
           {label:'B01 — BẢN CHUẨN SOÁT XÉT 30/06/2026 (CHỈ TIÊU ĐÃ XÁC MINH)',type:'section'},
+          ...[['Đầu tư tài chính ngắn hạn','short_term_investments'],['Phải thu ngắn hạn','short_term_receivables'],['Hàng tồn kho','inventory'],['Tài sản ngắn hạn khác','other_current_assets'],['Phải thu dài hạn','long_term_receivables'],['Tài sản cố định','fixed_assets'],['Xây dựng cơ bản dở dang','long_term_construction_in_progress'],['Đầu tư tài chính dài hạn','long_term_investments'],['Tài sản dài hạn khác','other_non_current_assets'],['LNST chưa phân phối','retained_earnings'],['Lợi ích CĐ không kiểm soát','nci_equity'],['Vốn cổ phần phổ thông','ordinary_share_capital'],['Thặng dư vốn','share_premium'],['Quỹ đầu tư phát triển','development_reserve']].map(([label,key])=>({label:label+' — soát xét',key:'dpg_verified_h1_'+key,level:1})),
           ...[['Tài sản ngắn hạn','current_assets'],['Tài sản dài hạn','non_current_assets'],
             ['Tổng tài sản','total_assets'],['Tiền và tương đương tiền','cash_ending'],
             ['Nợ ngắn hạn','current_liabilities'],['Nợ dài hạn','long_term_liabilities'],
@@ -2435,6 +2475,7 @@
         }
         if (activeTicker === 'DPG') genericIncomeRows.push(
           {label:'B02 — BẢN CHUẨN SOÁT XÉT LŨY KẾ 6T/2026 (KHÔNG PHẢI RIÊNG QUÝ II)',type:'section'},
+          ...[['Giá vốn hàng bán','cost_of_goods_sold'],['Lợi nhuận gộp','gross_profit'],['Doanh thu tài chính','financial_income'],['Chi phí tài chính','financial_expense'],['Chi phí lãi vay','interest_expense'],['Chi phí bán hàng','selling_expense'],['Chi phí quản lý','admin_expense'],['Lãi công ty liên kết','share_of_profit_in_associates'],['Lợi nhuận hoạt động','operating_profit'],['Thu nhập khác','other_income'],['Chi phí khác','other_expense'],['Lợi nhuận khác','other_profit'],['Thuế hiện hành','income_tax_current'],['Thuế hoãn lại','income_tax_deferred']].map(([label,key])=>({label:label+' — 6T soát xét',key:'dpg_verified_h1_'+key,level:1})),
           ...[['Doanh thu','revenue_ytd'],['Lợi nhuận trước thuế','pretax_profit_ytd'],
             ['Lợi nhuận sau thuế','net_profit_ytd'],['LNST cổ đông mẹ','net_profit_attributable_ytd'],
             ['LNST cổ đông không kiểm soát','net_profit_non_controlling_interests_ytd'],
@@ -2602,7 +2643,11 @@
         { label: 'Cơ sở tính ROE', key: 'roe_formula', text: true },
         { label: 'Đơn vị tỷ số', key: 'ratio_unit', text: true },
         { label: 'ĐỊNH GIÁ THEO GIÁ CUỐI KỲ', type: 'section' },
-        { label: 'P/B (lần)', key: 'pb', ratio: true, level: 1 }
+        { label: 'P/B (lần)', key: 'pb', ratio: true, level: 1 },
+        ...(activeTicker==='DPG'?[
+          {label:'CHỈ SỐ BẢN CHUẨN SOÁT XÉT 6T/2026 (KHÔNG PHẢI RIÊNG QUÝ II)',type:'section'},
+          ...[['P/B (lần) — soát xét','pb'],['BVPS (đồng/cp) — soát xét','bvps'],['ROA bán niên thường niên hóa (%)','roa'],['ROE bán niên thường niên hóa (%)','roe']].map(([label,key])=>({label,key:'dpg_verified_h1_'+key,ratio:true,level:1}))
+        ]:[])
       ];
       if (activeStatement === 'valuation') return [
         { label: 'CHỈ SỐ ĐỊNH GIÁ', type: 'section' },
@@ -2796,6 +2841,11 @@
               const rendered = validComputed ? new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 }).format(computed) : '—';
               const suffix = ['liabilities_to_equity','current_ratio','quick_ratio'].includes(def.formula) ? ' lần' : '%';
               return '<td>' + rendered + (validComputed ? suffix : '') + '</td>';
+            }
+            if (def.key?.startsWith('dpg_verified_h1_')) {
+              const amount=cashflowValue(item,def.key,sourceRows,ticker);
+              const note='Nguồn HOSE BCTC hợp nhất bán niên soát xét ký 25/08/2026; 5 trang đã xác minh trực quan. Chi phí giữ dấu theo nguồn. Chỉ tiêu 6T, không thay riêng quý.';
+              return '<td title="'+escapeHtml(note)+'">'+(validNumber(amount)?statementNumber(amount,item,def.ratio===true):'—')+'</td>';
             }
             if (def.key?.startsWith('dpg_canonical_h1_')) {
               const amount = cashflowValue(item,def.key,sourceRows,ticker);
