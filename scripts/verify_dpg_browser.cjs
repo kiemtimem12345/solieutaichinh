@@ -78,7 +78,7 @@ for(const [tab,entries] of Object.entries(standardRows)){
   await page.locator('#stockUnit').selectOption(unit);
   for(const [label,n,isEPS] of entries){
    const full=label+(tab==='income'?' — 6T soát xét':' — soát xét');
-   const matcher=new RegExp('^'+full.replace(/[.*+?^${}()|[\]\\]/g,'\\await page.locator('[data-statement="ratios"]').click();')+'
+   const matcher=full;
 assert.match(await cell(/^ROA/,'Q3/2026'),/^4(?:[.,]0)?%?$/);
 assert.match(await cell(/^ROE/,'Q3/2026'),/11[.,]3/);
 assert.deepEqual(errors,[]);
