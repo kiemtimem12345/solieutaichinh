@@ -696,7 +696,7 @@
       ],
       "reason": "HOSE signed reviewed H1 Note VIII.3 comparative table (printed p47, PDF p50) explicitly confirms TT99 reclassification of restricted term deposits and accrued deposit interest. Opening difference exact, no authority to allocate Q1/Q2 flows. Secondary rounded CFO supports reviewed-H1-minus-original-Q1 candidate only.",
       "evidence_ledger": "data/financials-DPG.json",
-      "next_evidence_step": "Recover visual reviewed H1 pages 13-14 or issuer equivalent; obtain comparable signed Q1 or explicit classification of CFF changes. Do not repeat original pages or opening bridge. Keep mixed-basis quarter holds.",
+      "next_evidence_step": "Apply R15 reviewed H1 standard: verify direct SSC entry when available and review opinion; use existing verified H1 source values, recover only remaining B01/B02 details and comparable signed Q1 or explicit quarterly bridge. Do not repeat verified original pages.",
       "opening_reclassification_evidence": {
         "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2492921/20260827%20-%20DPG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%2006%20thang%20dau%20nam%202026_signed.pdf#page=50",
         "access": "indexed PDF text retrieved; screenshot failed, visual verification not claimed",
@@ -815,6 +815,25 @@
         "hose_index_mirror": "https://stock.hoana.vn/bao-cao-tai-chinh/DPG",
         "finding": "No restated Q1 identified in visible official 2026 catalog; original Q1 and reviewed H1 listed. HOSE reviewed PDF indexed text readable, screenshots unavailable; no new visual proof.",
         "resume_only_on_new_signed_source": true
+      },
+      "canonical_report_selection": {
+        "policy": "R15-2026-12-17",
+        "period": "2026-H1",
+        "scope": "consolidated",
+        "version": "reviewed",
+        "signed_date": "2026-08-25",
+        "official_disclosure_date": "2026-08-27",
+        "official_channel": "HOSE",
+        "official_filing_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2492921/20260827%20-%20DPG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%2006%20thang%20dau%20nam%202026_signed.pdf",
+        "direct_ssc_filing_verified": false,
+        "issuer_catalog": "https://www.datphuong.com.vn/documents/tap-doan-dat-phuong/bao-cao-tai-chinh?year=2026",
+        "archived_issuer_pdf_sha256": "28fbe9c0bd398cc1f450c28351b37c47fcc49eb71d573d55a4ba8e6c709629fc",
+        "source_data": "data/financials-DPG.json#items.2026-Q2.source_validation.reviewed_h1",
+        "status": "preferred_H1_reference_existing_verified_aggregates",
+        "b03_reviewed_comparison_commit": "a2225c135d57970022a246f5e82d525e62966685",
+        "standalone_quarter_release": false,
+        "canonical_full_statement_view_complete": false,
+        "policy_note": "Use reviewed H1 as preferred standard. No claim SSC independently approved figures; verify direct SSC listing, review opinion, and missing fields before full canonical presentation. Original raw remains immutable; do not derive Q2 without comparable Q1."
       }
     },
     {
