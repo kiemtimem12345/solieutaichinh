@@ -54,6 +54,26 @@ await page.locator('#stockCashflowBasis').selectOption('ytd');
 for(const [i,n] of [-5019.03791,412225.133057,-352471.108238].entries()){
  const raw=await cell(cashLabels[i],'Q2/2026');assert.notEqual(raw,'—');assert.ok(Math.abs(Number(raw.replace(/,/g,''))-n/1000)<=0.051,raw);
 }
+const ytdDetails=[
+ [/^Lợi nhuận kế toán trước thuế$/i,'Q2/2026',1253232.495504],
+ [/^Chi tiền gửi có kỳ hạn$/i,'Q2/2026',-4964858.845159],
+ [/^Thu hồi tiền gửi có kỳ hạn$/i,'Q2/2026',5291471.508571],
+ [/^Thu từ đi vay$/i,'Q2/2026',1926326.343008],
+ [/^Trả nợ gốc vay$/i,'Q2/2026',-2493677.418821],
+ [/^Thu từ đi vay$/i,'Q3/2026',3207584.664005]
+];
+for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
+ await page.locator('#stockUnit').selectOption(unit);
+ for(const [label,period,n] of ytdDetails){
+  const raw=await cell(label,period);
+  assert.notEqual(raw,'—',period+' '+label);
+  assert.ok(Math.abs(Number(raw.replace(/,/g,''))-n/scale)<=tol,period+' '+label+': '+raw);
+ }
+}
+await page.locator('#stockCashflowBasis').selectOption('quarter');
+assert.equal(await page.locator('#stockTableBody td.statement-row-label').filter({hasText:/^Thu từ đi vay$/i}).count(),0,'YTD-only rows cannot appear in quarter mode');
+for(const label of cashLabels)assert.match(await cell(label,'Q2/2026'),/^[-—–]$/);
+await page.locator('#stockUnit').selectOption('billion');
 await page.locator('#stockCashflowBasis').selectOption('quarter');
 await page.screenshot({path:'idc-quarter-browser.png',fullPage:true});
 assert.deepEqual(errors,[]);
