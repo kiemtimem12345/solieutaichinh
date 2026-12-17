@@ -1449,6 +1449,16 @@
         const v = item?.source_validation;
         const proof = v?.signed_b03_ytd_detail;
         const hash = v?.original_pdf_sha256 || v?.issuer_pdf_sha256;
+        const hashVerified = /^[a-f0-9]{64}$/.test(String(hash || '')) && proof?.source_pdf_sha256 === hash;
+        const visual = v?.geg_q3_b03_visual_recovery?.source;
+        const visualVerified = proof?.source_identity_kind === 'official_visual_pages' &&
+          ticker === 'GEG' && item?.period === '2026-Q3' &&
+          v?.company_parent_or_consolidated === 'consolidated' &&
+          visual?.visual_verified === true && visual?.full_pdf_hash_verified === false &&
+          /^https:\/\/staticfile\.hsx\.vn\/Uploads\/UploadDocuments\//.test(String(item?.source_url || '')) &&
+          proof?.source_document_url === item.source_url && visual.url === item.source_url &&
+          Array.isArray(visual.pdf_pages_1_based) && visual.pdf_pages_1_based.join(',') === '9,10';
+
         if (mode !== 'ytd' || !['GEG','IDC'].includes(ticker) ||
             hasUnverifiedReportScope(item) || !/^BCTC hợp nhất\b/i.test(String(item?.report_type || '')) ||
             v?.manually_visual_reviewed !== true || v?.source_scope_verified === false ||
@@ -1456,7 +1466,7 @@
             proof?.status !== 'source_verified_original_ytd_detail' || proof?.scope !== 'consolidated' ||
             proof?.unit !== 'VND' || proof?.ticker !== ticker || proof?.period !== item?.period ||
             proof?.source_audit !== 'reports/source-audits/GEG-IDC-2026-signed-ytd-detail-R14.json' ||
-            !/^[a-f0-9]{64}$/.test(String(hash || '')) || proof?.source_pdf_sha256 !== hash) return null;
+            !(hashVerified || visualVerified)) return null;
         const exact = (key,amount) => typeof key === 'string' && key.endsWith('_ytd') &&
           Number.isSafeInteger(amount) && item.financial_line_items_manually_verified_fields?.includes(key) &&
           !item.financial_line_items_rejected_fields?.includes(key) &&
@@ -1467,6 +1477,7 @@
         if (!entries.length || !entries.every(e => exact(e.key,e.vnd)) ||
             entries.reduce((sum,e)=>sum+e.vnd,0) !== group.total_vnd) return null;
         const amount = group.fields[concept].vnd;
+        if (visualVerified && !entries.every(e => v.geg_q3_b03_visual_recovery.values_vnd?.[e.key] === e.vnd)) return null;
         const out = ['capex','loans_out','placements_out','equity_investment','repayments','lease_repayments','dividends','interest_paid','taxes_paid','other_operating_paid'];
         const into = ['disposal','loans_in','placements_in','interest_dividends_received','share_issue','borrowings'];
         if ((out.includes(concept)&&amount>0)||(into.includes(concept)&&amount<0)) return null;
