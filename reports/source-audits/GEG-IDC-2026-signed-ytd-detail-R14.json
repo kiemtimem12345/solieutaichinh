@@ -2,7 +2,7 @@
   "status": "source_verified_existing_original_YTD_detail_pending_CI",
   "unit": "VND",
   "scope": "consolidated",
-  "basis": "Direct signed original B03 YTD values only; no subtraction, no substitution for separate quarter or reviewed version. Reuse already verified source snapshots and source regression scripts, not a fresh PDF retrieval.",
+  "basis": "Direct signed original B03 YTD only. Prior five verified snapshots reused; GEG Q3 2026 recovered visually from HOSE signed original and matching Vietstock mirror. No subtraction to fill standalone Q2.",
   "entries": [
     {
       "status": "source_verified_original_ytd_detail",
@@ -698,9 +698,222 @@
         "investing": 0,
         "financing": 0
       }
+    },
+    {
+      "status": "source_verified_original_ytd_detail",
+      "ticker": "GEG",
+      "period": "2026-Q3",
+      "scope": "consolidated",
+      "unit": "VND",
+      "source_pdf_sha256": null,
+      "source_identity_kind": "official_visual_pages",
+      "source_document_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2509731/20261030%20-%20GEG%20-%20BCTC%20hop%20nhat%20Q3.2026%20%2B%20giai%20trinh.pdf",
+      "source_audit": "reports/source-audits/GEG-IDC-2026-signed-ytd-detail-R14.json",
+      "source_regression": "scripts/verify_geg_2026q3_reviewed_h1_bridge.py",
+      "groups": {
+        "adjustments": {
+          "total_key": "cf_cash_before_wc_ytd",
+          "total_vnd": 1561822094169,
+          "fields": {
+            "pretax": {
+              "key": "cf_pretax_ytd",
+              "vnd": 419488444993
+            },
+            "depreciation": {
+              "key": "cf_depreciation_ytd",
+              "vnd": 615113005539
+            },
+            "provisions": {
+              "key": "cf_provisions_ytd",
+              "vnd": 1138686671
+            },
+            "fx_revaluation": {
+              "key": "cf_fx_revaluation_ytd",
+              "vnd": -1265085497
+            },
+            "investment_gains": {
+              "key": "cf_investment_gains_ytd",
+              "vnd": -17223099631
+            },
+            "interest_expense": {
+              "key": "cf_interest_expense_ytd",
+              "vnd": 544570142094
+            },
+            "other_adjustments": {
+              "key": "cf_other_adjustments_ytd",
+              "vnd": 0
+            }
+          }
+        },
+        "operating": {
+          "total_key": "operating_cash_flow_ytd",
+          "total_vnd": 1156568657472,
+          "fields": {
+            "before_wc": {
+              "key": "cf_cash_before_wc_ytd",
+              "vnd": 1561822094169
+            },
+            "receivables": {
+              "key": "cf_receivables_change_ytd",
+              "vnd": 245789856621
+            },
+            "inventory": {
+              "key": "cf_inventory_change_ytd",
+              "vnd": -23346514163
+            },
+            "payables": {
+              "key": "cf_payables_change_ytd",
+              "vnd": -19049434437
+            },
+            "prepaid": {
+              "key": "cf_prepaid_change_ytd",
+              "vnd": 8704622388
+            },
+            "interest_paid": {
+              "key": "cf_interest_paid_ytd",
+              "vnd": -510533903837
+            },
+            "taxes_paid": {
+              "key": "cf_taxes_paid_ytd",
+              "vnd": -69543274977
+            },
+            "other_operating_paid": {
+              "key": "cf_other_operating_paid_ytd",
+              "vnd": -37274788292
+            }
+          }
+        },
+        "investing": {
+          "total_key": "investing_cash_flow_ytd",
+          "total_vnd": -1374338221742,
+          "fields": {
+            "capex": {
+              "key": "capital_expenditure_ytd",
+              "vnd": -1258013980158
+            },
+            "disposal": {
+              "key": "cf_fixed_asset_disposal_proceeds_ytd",
+              "vnd": 0
+            },
+            "loans_out": {
+              "key": "cf_loans_issued_ytd",
+              "vnd": -168752319115
+            },
+            "loans_in": {
+              "key": "cf_loans_recovered_ytd",
+              "vnd": 102562972208
+            },
+            "equity_investment": {
+              "key": "cf_equity_investment_ytd",
+              "vnd": -66364596131
+            },
+            "interest_dividends_received": {
+              "key": "cf_interest_dividends_received_ytd",
+              "vnd": 16229701454
+            }
+          }
+        },
+        "financing": {
+          "total_key": "financing_cash_flow_ytd",
+          "total_vnd": 238886926705,
+          "fields": {
+            "share_issue": {
+              "key": "cf_share_issue_ytd",
+              "vnd": 40000000
+            },
+            "borrowings": {
+              "key": "cf_borrowing_proceeds_ytd",
+              "vnd": 1234266196433
+            },
+            "repayments": {
+              "key": "cf_borrowing_repayments_ytd",
+              "vnd": -987919340348
+            },
+            "lease_repayments": {
+              "key": "cf_finance_lease_repayments_ytd",
+              "vnd": -7422415980
+            },
+            "dividends": {
+              "key": "dividends_paid_ytd",
+              "vnd": -77513400
+            }
+          }
+        }
+      },
+      "approved_fields_count": 26,
+      "visual_source": {
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2509731/20261030%20-%20GEG%20-%20BCTC%20hop%20nhat%20Q3.2026%20%2B%20giai%20trinh.pdf",
+        "mirror": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/GEG_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+        "pdf_pages_1_based": [
+          9,
+          10
+        ],
+        "printed_pages": [
+          4,
+          5
+        ],
+        "signed_date": "2026-10-27",
+        "visual_verified": true,
+        "full_pdf_hash_verified": false,
+        "b01_mirror_pdf_page": 6
+      },
+      "checks_vnd": {
+        "adjustments": 0,
+        "operating": 0,
+        "investing": 0,
+        "financing": 0
+      },
+      "additional_checks_vnd": {
+        "sections": 0,
+        "cash_bridge": 0,
+        "b01_cash": 0,
+        "same_opening": 0,
+        "quarter_operating_cash_flow": 0,
+        "quarter_investing_cash_flow": 0,
+        "quarter_financing_cash_flow": 0,
+        "quarter_capital_expenditure": 0,
+        "quarter_dividends_paid": 0,
+        "quarter_net_cash_change": 0,
+        "quarter_foreign_exchange_effect": 0
+      },
+      "exact_vnd": {
+        "cf_pretax_ytd": 419488444993,
+        "cf_depreciation_ytd": 615113005539,
+        "cf_provisions_ytd": 1138686671,
+        "cf_fx_revaluation_ytd": -1265085497,
+        "cf_investment_gains_ytd": -17223099631,
+        "cf_interest_expense_ytd": 544570142094,
+        "cf_other_adjustments_ytd": 0,
+        "cf_cash_before_wc_ytd": 1561822094169,
+        "cf_receivables_change_ytd": 245789856621,
+        "cf_inventory_change_ytd": -23346514163,
+        "cf_payables_change_ytd": -19049434437,
+        "cf_prepaid_change_ytd": 8704622388,
+        "cf_interest_paid_ytd": -510533903837,
+        "cf_taxes_paid_ytd": -69543274977,
+        "cf_other_operating_paid_ytd": -37274788292,
+        "operating_cash_flow_ytd": 1156568657472,
+        "capital_expenditure_ytd": -1258013980158,
+        "cf_fixed_asset_disposal_proceeds_ytd": 0,
+        "cf_loans_issued_ytd": -168752319115,
+        "cf_loans_recovered_ytd": 102562972208,
+        "cf_equity_investment_ytd": -66364596131,
+        "cf_interest_dividends_received_ytd": 16229701454,
+        "investing_cash_flow_ytd": -1374338221742,
+        "cf_share_issue_ytd": 40000000,
+        "cf_borrowing_proceeds_ytd": 1234266196433,
+        "cf_borrowing_repayments_ytd": -987919340348,
+        "cf_finance_lease_repayments_ytd": -7422415980,
+        "dividends_paid_ytd": -77513400,
+        "financing_cash_flow_ytd": 238886926705,
+        "net_cash_change_ytd": 21117362435,
+        "cash_beginning_reported_ytd": 74942444345,
+        "foreign_exchange_effect_ytd": -2682959,
+        "cash_ending_ytd": 96057123821
+      }
     }
   ],
-  "approved_fields_count": 119,
-  "checks_count": 20,
+  "approved_fields_count": 145,
+  "checks_count": 24,
   "policy": "Exact VND group component sum equals reported subtotal; absent source lines are omitted, not inferred as zero; unverified scope/rejected fields suppressed. Existing quarter exceptions unchanged."
 }
