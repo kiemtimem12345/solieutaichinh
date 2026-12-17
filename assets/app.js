@@ -1399,6 +1399,30 @@
       const value = comparison.quarter_vnd?.[field];
       return Number.isSafeInteger(value) ? value / 1000000 : null;
     };
+    // Source-approved VHM detail, with the same audited view as section totals.
+    const vhmVerifiedCashDetail = (item, ticker, field) => {
+      const allowed = ['asset_disposal_proceeds','investment_disbursements','investment_recoveries',
+        'equity_investment_disbursements','equity_investment_recoveries','investment_income_received',
+        'share_issue_proceeds','new_borrowings','borrowing_repayments'];
+      const outflows = ['investment_disbursements','equity_investment_disbursements','borrowing_repayments'];
+      const ytd = cashflowBasisSelect?.value === 'ytd';
+      const key = ytd ? field + '_ytd' : field;
+      if (ticker !== 'VHM' || !allowed.includes(field) || hasUnverifiedReportScope(item) ||
+          item?.source_validation?.source_scope !== 'consolidated' ||
+          item.source_validation.source_scope_verified !== true) return null;
+      const audit = vhmAuditedCashPresentation(item,ticker);
+      let value;
+      if (audit) {
+        if (!ytd && audit.withheld_quarter_fields?.includes(field)) return null;
+        value = (ytd ? audit.annual_million_vnd : audit.quarter_million_vnd)?.[field];
+      } else {
+        if (!item.financial_line_items_manually_verified_fields?.includes(key) ||
+            item.financial_line_items_rejected_fields?.includes(key) ||
+            (!ytd && quarterCashflowBlocked(item,field))) return null;
+        value = item[key];
+      }
+      return Number.isSafeInteger(value) && (outflows.includes(field) ? value <= 0 : value >= 0) ? value : null;
+    };
     const cashflowValue = (item, field, rows, ticker) => {
       const mode = cashflowBasisSelect?.value || 'quarter';
       // TCX detail is shown only from explicitly verified fields, never from
@@ -2290,7 +2314,14 @@
         ] : []),
         { label: 'Lưu chuyển tiền thuần từ hoạt động kinh doanh', key: 'operating_cash_flow', strong: true },
         { label: 'Chi đầu tư tài sản cố định', key: 'capital_expenditure', level: 1 },
-        ...(activeTicker === 'VHM' ? [{ label: 'Thu thanh lý, nhượng bán tài sản dài hạn', key: 'asset_disposal_proceeds', level: 1, vhmCashDetail: true }] : []),
+        ...(activeTicker === 'VHM' ? [
+          { label: 'Thu thanh lý, nhượng bán tài sản dài hạn', key: 'asset_disposal_proceeds', level: 1, vhmCashDetail: true },
+          { label: 'Chi cho vay, mua công cụ nợ', key: 'investment_disbursements', level: 1, vhmCashDetail: true },
+          { label: 'Thu hồi cho vay, công cụ nợ', key: 'investment_recoveries', level: 1, vhmCashDetail: true },
+          { label: 'Chi đầu tư góp vốn', key: 'equity_investment_disbursements', level: 1, vhmCashDetail: true },
+          { label: 'Thu hồi vốn đầu tư', key: 'equity_investment_recoveries', level: 1, vhmCashDetail: true },
+          { label: 'Thu lãi, cổ tức và lợi nhuận được chia', key: 'investment_income_received', level: 1, vhmCashDetail: true }
+        ] : []),
         ...(activeTicker === 'NVL' ? [
           { label: 'Thu thanh lý, nhượng bán tài sản dài hạn', key: 'asset_disposal_proceeds', level: 1, verifiedCashDetail: true },
           { label: 'Chi cho vay, mua công cụ nợ', key: 'investment_disbursements', level: 1, verifiedCashDetail: true },
@@ -2315,6 +2346,11 @@
           { label: 'Mã 71 theo BCTC (gồm quyền chuyển đổi nếu có)', key: 'tcx_detail_share_issue_proceeds', level: 1 },
           { label: 'Thu từ đi vay', key: 'tcx_detail_new_borrowings', level: 1 },
           { label: 'Trả nợ gốc vay', key: 'tcx_detail_borrowing_repayments', level: 1 }
+        ] : []),
+        ...(activeTicker === 'VHM' ? [
+          { label: 'Thu từ phát hành cổ phiếu, nhận vốn góp', key: 'share_issue_proceeds', level: 1, vhmCashDetail: true },
+          { label: 'Thu từ đi vay', key: 'new_borrowings', level: 1, vhmCashDetail: true },
+          { label: 'Trả nợ gốc vay', key: 'borrowing_repayments', level: 1, vhmCashDetail: true }
         ] : []),
         ...(activeTicker === 'BSR' ? [{ label: 'Tiền vay ròng (thu trừ trả nợ gốc)', key: 'net_borrowing_proceeds_reported', level: 1 }] : []),
         ...(activeTicker === 'NLG' ? [{ label: 'Vay ngân hàng ròng (đối chiếu mã 33/34)', key: 'nlg_net_bank_loan_movement', level: 1 }] : []),
@@ -2563,17 +2599,10 @@
               return '<td title="' + escapeHtml(note) + '">' + (validNumber(amount) ? statementNumber(amount, item) : '—') + '</td>';
             }
             if (def.vhmCashDetail) {
-              // Directly verified VHM detail only; never reconstruct a rejected
-              // gross receipt from cumulative values or an unrelated ticker.
-              const view = vhmAuditedCashPresentation(item, ticker);
-              const key = cashflowBasisSelect?.value === 'ytd' ? def.key + '_ytd' : def.key;
-              const approved = ticker === 'VHM' && !hasUnverifiedReportScope(item) &&
-                item?.source_validation?.source_scope === 'consolidated' &&
-                item.source_validation.source_scope_verified === true &&
-                !item.financial_line_items_rejected_fields?.includes(key);
-              const amount = view ? cashflowValue(item, def.key, sourceRows, ticker) : approved && validNumber(item[key]) ? Number(item[key]) : null;
-              const note = view ? 'Năm EY kiểm toán; riêng quý là chênh lệch năm kiểm toán và 9 tháng công bố ban đầu, không phải số riêng quý được kiểm toán.' : 'Giữ số đã xác minh; không suy ra dòng thu âm.';
-              return '<td title="' + escapeHtml(note) + '">' + (validNumber(amount) && amount >= 0 ? statementNumber(amount, item) : '—') + '</td>';
+              const audit = vhmAuditedCashPresentation(item,ticker);
+              const amount = vhmVerifiedCashDetail(item,ticker,def.key);
+              const note = audit ? 'B03 năm kiểm toán; riêng quý là chênh lệch năm kiểm toán và 9 tháng công bố ban đầu. Giữ trống chi tiết tài chính riêng quý khác cơ sở.' : 'Giữ số đã xác minh đúng kỳ và phạm vi; không suy diễn dòng thu/chi trái dấu.';
+              return '<td title="' + escapeHtml(note) + '">' + (validNumber(amount) ? statementNumber(amount,item) : '—') + '</td>';
             }
             if (def.verifiedCashDetail) {
               const field = cashflowBasisSelect?.value === 'ytd' ? def.key + '_ytd' : def.key;

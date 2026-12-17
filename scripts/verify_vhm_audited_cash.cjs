@@ -98,3 +98,32 @@ const synthetic={period:'2026-Q3',cashflow_period_basis:'year_to_date',source_va
 assert.equal(ctx.calc(synthetic,'operating_cash_flow',[{period:'2026-Q2',cashflow_period_basis:'year_to_date',operating_cash_flow_ytd:20}],'TEST'),null);
 ctx.cashflowBasisSelect.value='ytd';assert.equal(ctx.calc(synthetic,'operating_cash_flow',[],'TEST'),50);
 console.log('PASS '+assertions+' actual renderer quarter/YTD checks across all 15 open exception rows');
+
+const tt99=read('reports/source-audits/VHM-2025H1-note41-TT99-R14.json');
+assert.equal(tt99.rows.length,10);
+for(const [,before,adjustment,after] of tt99.rows)assert.equal(before+adjustment,after);
+assert.equal(tt99.rows.slice(0,4).reduce((s,r)=>s+r[2],0),-2250213);
+assert.equal(tt99.rows.slice(4,7).reduce((s,r)=>s+r[2],0),2267154);
+assert.equal(-2250213+2267154,16941);
+assert.equal(-709000+16941,-692059);
+vm.runInContext('globalThis.detail=vhmVerifiedCashDetail;',ctx);
+const detailKeys=['asset_disposal_proceeds','investment_disbursements','investment_recoveries','equity_investment_disbursements','equity_investment_recoveries','investment_income_received','share_issue_proceeds','new_borrowings','borrowing_repayments'];
+const hold=new Set(['2025-Q3:investment_disbursements','2025-Q3:investment_recoveries','2025-Q4:share_issue_proceeds','2025-Q4:new_borrowings','2025-Q4:borrowing_repayments','2026-Q2:investment_disbursements','2026-Q3:asset_disposal_proceeds']);
+let visible=0,withheld=0;
+for(const row of data.items)for(const basis of ['quarter','ytd']){
+ ctx.cashflowBasisSelect.value=basis;
+ for(const field of detailKeys){
+  const value=ctx.detail(row,'VHM',field);
+  const expected=basis==='quarter'&&hold.has(row.period+':'+field)?null:row.period==='2025-Q4'?(basis==='ytd'?ledger.annual_million_vnd:ledger.quarter_display_million_vnd)[field]:row[field+(basis==='ytd'?'_ytd':'')];
+  assert.equal(value,expected,row.period+' '+basis+' '+field);
+  if(value===null)withheld++;else visible++;
+ }
+}
+assert.equal(visible,119);assert.equal(withheld,7);
+ctx.cashflowBasisSelect.value='quarter';
+assert.equal(ctx.detail(q4,'PLX','asset_disposal_proceeds'),null);
+const invalid=structuredClone(q4);invalid.source_validation.source_scope='parent_company';
+assert.equal(ctx.detail(invalid,'VHM','asset_disposal_proceeds'),null);
+const badSign=structuredClone(q3);badSign.investment_disbursements=9183911;badSign.financial_line_items_rejected_fields=[];badSign.financial_line_items_manually_verified_fields.push('investment_disbursements');
+assert.equal(ctx.detail(badSign,'VHM','investment_disbursements'),null);
+console.log('PASS VHM Note41 10 rows and exact bridge; 119 approved detail cells, 7 withheld, audit basis and scope/sign guards');

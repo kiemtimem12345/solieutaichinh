@@ -141,13 +141,13 @@
       "id": "TCX-2026Q3-B03-gross-receipt-vintage",
       "ticker": "TCX",
       "period": "2026-Q3",
-      "status": "code71_numeric_cause_verified_code62_pending_detail_release_CI",
+      "status": "verified_detail_production_pass_code71_cause_known_gross_pending",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
       "evidence_ledger": "reports/source-audits/TCX-2026Q3-original-reviewed-H1-exact-vnd.json",
       "reason": "Code71 numeric cause established by saved visually verified convertible-option ledger: Q3 ESOP +5,565,220,000 less option 9,962,663,607 equals -4,397,443,607 VND. Actual comparable gross cash still unconfirmed. Code62 -344,930,919 VND remains unexplained; retain YTD and totals.",
-      "next_evidence_step": "Complete CI/production of signed detail display. Reopen gross quarterly code62/71 only with signed comparable amendment or issuer reconciliation; do not repeat visual source or numerical option explanation.",
+      "next_evidence_step": "33 current-year detail fields and 48 historical checks live. Keep Q2/Q3 code71 and Q3 code62 quarter null. Reopen only on signed comparable cash reconciliation.",
       "private_only": true,
       "hose_crosscheck": {
         "date": "2026-12-16",
@@ -187,7 +187,10 @@
         "approved_fields_count": 33,
         "code71_cause_ledger": "reports/source-audits/TCX-2026-convertible-option-code71-reconciliation.json",
         "quarter_gross_release": false
-      }
+      },
+      "release_commit": "7a12052b8d7815bd92993b570f5efa2dad5d7d2a",
+      "validation_run": 49832159216,
+      "production_run": 49832159412
     },
     {
       "id": "HCM-2026Q3-quarter-cash-term-deposit-basis",
@@ -260,14 +263,14 @@
       "id": "NLG-2026Q3-gross-borrowing-vintage",
       "ticker": "NLG",
       "period": "2026-Q3",
-      "status": "net_bank_loan_movement_verified_pending_CI",
+      "status": "net_bank_loan_movement_production_verified_gross_pending",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
       "private_only": true,
       "evidence_ledger": "reports/source-audits/NLG-2026Q3-visual-vnd-reviewed-H1.json",
       "reason": "9M code33 less than EY H1 by 22595489762 VND. Do not publish negative gross loan receipts or presume gross repayments comparable. Quarterly net CFF and cash bridge exact, 9M original retained. Other income and expense each cross-vintage delta -1523366756 VND, zero net profit impact; preserve direct columns.",
-      "next_evidence_step": "Complete net analytical row CI and production; keep gross quarter fields null; reopen only on signed corrected issuer disclosure or FY2026 audit. Do not repeat three signed debt notes or existing B03 sources.",
+      "next_evidence_step": "Net analytical row live; reopen only on signed comparable gross cash evidence; no repeat signed notes.",
       "new_visual_evidence": {
         "date": "2026-12-16",
         "sources": [
@@ -323,16 +326,20 @@
         "quarter_gross_repayment_delta_vnd": -123258233246,
         "gross_fields_release": false
       },
-      "pending_release_fields": [
-        "nlg_net_bank_loan_movement"
-      ],
+      "pending_release_fields": [],
       "net_comparison_evidence": {
         "ledger": "reports/source-audits/NLG-2026Q3-net-bank-loan-movement-R14.json",
         "checks_zero_vnd": 9,
         "quarter_vnd": -145853723008,
         "ytd_vnd": -482101217616,
         "gross_release": false
-      }
+      },
+      "released_fields": [
+        "nlg_net_bank_loan_movement"
+      ],
+      "release_commit": "1a65ee447b07e6f19dfd1f4f882547169c57aa6f",
+      "validation_run": 49829148751,
+      "production_run": 49829148592
     },
     {
       "id": "VHM-2026Q3-code22-vintage",
@@ -445,7 +452,7 @@
       "id": "VHM-2025Q3-gross-vintage",
       "ticker": "VHM",
       "period": "2025-Q3",
-      "status": "2026_signed_comparative_candidate_opening_mismatch",
+      "status": "TT99_note41_visual_explains_opening_mismatch_gross_pending",
       "production_eligible": false,
       "blocks_sequential_processing": false,
       "resume_only_with_new_source_evidence": true,
@@ -457,7 +464,7 @@
         "dividends_paid": 987282
       },
       "reason": "Quarter subtraction of signed cumulative gross cash flow lines yields reversed economic signs. Keep original YTD and verified aggregate cash flow; withhold only affected quarter gross fields, without inferring causes.",
-      "next_evidence_step": "Do not use 2026 comparative candidate: cash bridge differs by 709000 million and code36 label/scope differs; two gross lines still reverse signs. Seek matching restated H1 and 9M basis or explicit issuer explanation.",
+      "next_evidence_step": "No repeat Note41 or same 2026 comparative pages. Need restated comparable 9M or explicit gross classification bridge; original Q3 totals retained. Detail display CI pending.",
       "new_evidence": {
         "unit": "million VND",
         "h1_2025_restated_in_corrected_h1_2026": {
@@ -504,6 +511,18 @@
           "cash_bridge_residual": 709000,
           "production_eligible": false
         }
+      },
+      "note41_evidence": {
+        "ledger": "reports/source-audits/VHM-2025H1-note41-TT99-R14.json",
+        "source_printed_page": 106,
+        "source_pdf_page": 114,
+        "unit": "million VND",
+        "opening_adjustment": -709000,
+        "net_adjustment": 16941,
+        "closing_adjustment": -692059,
+        "cfo_adjustment": -2250213,
+        "cfi_adjustment": 2267154,
+        "visual_verified": true
       }
     },
     {
@@ -887,7 +906,16 @@
       "pending_ratio_fields": [],
       "ratio_evidence": "reports/source-audits/PLX-2026Q3-parent-ratios-original-reviewed-H1.json",
       "resolved_ratio_commit": "4e259af9a270c484c3a34468e729a9cf18e02617",
-      "ratio_production_run": 49594592221
+      "ratio_production_run": 49594592221,
+      "latest_R14_check": {
+        "date": "2026-12-17",
+        "channels": [
+          "HOSE indexed search",
+          "Petrolimex IR indexed catalog"
+        ],
+        "source": "https://w.petrolimex.com.vn/quan-he-nha-dau-tu.html",
+        "result": "No matching new signed amendment established; direct HOSE PDF unavailable in web environment. Existing signed original CFF inconsistency and explicit whole-parent-B03 hold retained. No claim independent CFO/CFI release proof."
+      }
     },
     {
       "id": "GEG-2026Q3-parent-handover-gap",

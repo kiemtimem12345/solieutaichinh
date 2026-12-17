@@ -1,0 +1,106 @@
+{
+  "ticker": "VHM",
+  "period": "2025-H1",
+  "scope": "consolidated",
+  "unit": "million VND as printed",
+  "source": {
+    "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2495045/20260904%20-%20VHM%20-%20Dinh%20Chinh%20Bao%20cao%20tai%20chinh%20hop%20nhat%20soat%20xet%20Q2%20nam%202026%20va%20giai%20trinh.pdf#page=114",
+    "pdf_page_1_based": 114,
+    "printed_page": 106,
+    "note": 41,
+    "visual_verified": true,
+    "verified_date": "2026-12-17"
+  },
+  "columns": [
+    "field",
+    "previous_presentation",
+    "adjustment",
+    "restated"
+  ],
+  "rows": [
+    [
+      "investment_gain_adjustment",
+      -13337376,
+      -835182,
+      -14172558
+    ],
+    [
+      "receivables",
+      -1142942,
+      -899024,
+      -2041966
+    ],
+    [
+      "inventory",
+      -16988557,
+      1641,
+      -16986916
+    ],
+    [
+      "payables",
+      64541150,
+      -517648,
+      64023502
+    ],
+    [
+      "capex",
+      -4360084,
+      -1641,
+      -4361725
+    ],
+    [
+      "debt_instrument_recoveries",
+      8285151,
+      517648,
+      8802799
+    ],
+    [
+      "equity_recoveries",
+      13533310,
+      1751147,
+      15284457
+    ],
+    [
+      "net_cash_change",
+      19891769,
+      16941,
+      19908710
+    ],
+    [
+      "cash_beginning",
+      28780123,
+      -709000,
+      28071123
+    ],
+    [
+      "cash_ending",
+      48671892,
+      -692059,
+      47979833
+    ]
+  ],
+  "derived_section_adjustments": {
+    "cfo": -2250213,
+    "cfi": 2267154,
+    "cff": 0,
+    "net": 16941
+  },
+  "checks": {
+    "row_residuals": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "net_adjustment": 0,
+    "closing_adjustment": 0
+  },
+  "decision": "Establish TT99 comparative opening and flow presentation changes, not proof of a comparable 9M 2025 restatement. Previous presentation H1 2025 closing 48671892 differs from original Q2 48672124 by -232 million. Do not mix periods or overwrite original Q3.",
+  "production_eligible": false
+}
