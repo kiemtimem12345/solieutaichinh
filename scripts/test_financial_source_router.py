@@ -1,8 +1,8 @@
 import json
 from financial_source_router import load_config, official_host, route_for, evidence_gate, plan, ROOT
 cfg = load_config()
-assert route_for("HOSE",cfg)["active"][:3] == ["HOSE","IR","SSC"]
-assert route_for("HNX",cfg)["active"][:3] == ["HNX","IR","SSC"]
+assert route_for("HOSE",cfg)["active"][:3] == ["HOSE","SSC","IR"]
+assert route_for("HNX",cfg)["active"][:3] == ["HNX","SSC","IR"]
 assert route_for("UPCOM",cfg)["active"][0] == "HNX"
 assert route_for("UNLISTED",cfg)["active"][0] == "SSC"
 assert route_for("UNKNOWN",cfg)["active"][0] == "SSC"
@@ -49,3 +49,27 @@ finally:
 assert any(q["channel"]=="HNX" and '"IDC"' in q["query"] for row in out if row["ticker"]=="IDC" for q in row["discovery_queries"])
 assert all(not row["production_eligible"] for row in out)
 print("PASS alternate official endpoints and targeted correction queries")
+
+# Same scope and period: an authenticated reviewed report wins over self-prepared.
+from financial_source_router import select_canonical_report
+target=dict(ticker="DPG",period="2026-H1",scope="consolidated",accounting_basis="2026")
+original=dict(target,version="issuer_original",source_identity="original",disclosure_channel="HOSE",
+    signed_source=True,official_filing_verified=True,visual_verified=True,
+    affected_fields_reconciled=True,opinion_affected_fields_cleared=True)
+reviewed=dict(original,version="reviewed",source_identity="reviewed")
+def choose(rows):
+    return select_canonical_report(rows,cfg,**target)
+assert choose([original,reviewed]) == reviewed
+assert choose([reviewed,original]) == reviewed
+for field in ("signed_source","official_filing_verified","visual_verified","affected_fields_reconciled","opinion_affected_fields_cleared"):
+    assert choose([original,dict(reviewed,**{field:False})]) == original
+for field,value in (("period","2026-Q2"),("scope","parent"),("ticker","HHV"),("accounting_basis","2025"),("disclosure_channel","WiData")):
+    assert choose([original,dict(reviewed,**{field:value})]) == original
+assert choose([reviewed,dict(reviewed,source_identity="conflicting")]) is None
+assert choose([reviewed,dict(reviewed)]) == reviewed
+amendment=dict(reviewed,version="verified_signed_amendment",source_identity="amended")
+assert choose([reviewed,amendment]) == reviewed
+assert choose([reviewed,dict(amendment,supersession_verified=True)])["version"] == "verified_signed_amendment"
+assert choose([reviewed,dict(reviewed,version="audited",source_identity="audited")])["version"] == "audited"
+assert all(row["canonical_version_priority"] == cfg["canonical_report_policy"]["version_priority"] for row in out)
+print("PASS R15 canonical report priority, source, scope, period, opinion and conflict gates")
