@@ -1452,7 +1452,7 @@
           const p = v?.geg_q3_parent_b03_visual_recovery;
           const src = p?.source;
           if (mode !== 'ytd' || ticker !== 'GEG' || item?.symbol !== 'GEG' || item?.period !== '2026-Q3' ||
-              hasUnverifiedReportScope(item) || !/^BCTC riêng lẻ\b/i.test(String(item?.report_type || '')) ||
+              hasUnverifiedReportScope(item) || !/^BCTC riêng lẻ(?:\s|$)/i.test(String(item?.report_type || '')) ||
               v?.manually_visual_reviewed !== true || v?.source_scope_verified === false ||
               (v?.source_scope && !/^parent\b/i.test(v.source_scope)) ||
               p?.scope !== 'parent' || p?.basis !== 'original_9m_ytd' || v?.source_unit !== 'VND' ||
