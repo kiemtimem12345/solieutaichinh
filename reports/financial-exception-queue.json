@@ -979,7 +979,7 @@
       ],
       "reason": "CFF Q2 -304155088578 VND verified by three signed sources, 25/25 PR CI and production SHA256 smoke. Original YTD retained. CFO/CFI still withheld: H1 original opening differs from Q1 by -15039808794 VND; reviewed H1 differs by -15027854887 VND.",
       "evidence_ledger": "reports/source-audits/HHV-2026Q2-financing-three-signed-sources.json",
-      "next_evidence_step": "Financing totals and eight detail cells live. Reopen only CFO/CFI with comparable signed Q1 or explicit cash-equivalent classification bridge; no repeat released financing sources.",
+      "next_evidence_step": "Recover SSC explanatory attachment or new signed comparable Q1 with quantified March 31 restricted deposits and accrual reclassifications. Do not repeat CFF or H1/Q1 indexed checks.",
       "pending_release_fields": [],
       "released_fields": [
         "financing_cash_flow"
@@ -1019,6 +1019,66 @@
         "date": "2026-12-17",
         "url": "https://hhv.com.vn/bao-cao-tai-chinh/",
         "finding": "Official issuer list shows original Q1 and Q2, reviewed H1; no revised current Q1 identified in visible 2026 list; not exhaustive."
+      },
+      "r15_targeted_comparability_evidence": {
+        "date": "2026-12-17",
+        "q1_mirror": {
+          "url": "https://financialfilings.com/filings/cong-ty-co-phan-au-tu-ha-tang-giao-thong-eo-ca/interim-quarterly-report/2026/76037574/",
+          "access": "indexed text mirror of issuer filing, no new page-image verification",
+          "note": "VII.2 states no unavailable funds; V.1 printed p39 bank breakdown does not quantify pledged subset at March 31. This statement is not independent confirmation that restricted balances were zero on comparable reviewed basis."
+        },
+        "reviewed_H1": {
+          "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2492641/20260827%20-%20HHV%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20ban%20nien%202026%20da%20soat%20xet.pdf",
+          "signed_date": "2026-08-25",
+          "review_report_number": "745/BCSX/TC/2026/AASCS",
+          "disclosed": "2026-08-27",
+          "access": "official indexed PDF text; screenshot attempt failed",
+          "notes_printed_pages": [
+            55,
+            77,
+            91
+          ],
+          "restricted_deposits_vnd": {
+            "opening": 15141268469,
+            "closing": 32544277261
+          },
+          "opening_cash_equivalent_reclassification_vnd": -15027854887,
+          "accrued_interest_offset_implied_vnd": 113413582,
+          "interpretation": "Opening difference is consistent with pledged deposit exclusion partly offset by accrued interest reclassification; no allocation to standalone CFO/CFI."
+        },
+        "ssc_disclosure_index": {
+          "url": "https://nmquan.vn/data/ma/HHV/cong-bo/50924769-giai-trinh-lien-quan-den-bao-cao-tai-chinh-ban-nien-cong-ty-co-phan-dau-tu-ha-ta",
+          "original_link": "https://nmquan.vn/static/ssc/2026-08/20260827_HHV_giai-trinh-lien-quan-den-bao-cao-tai-chinh-ban-nien_06dada08.pdf",
+          "access": "index identifies SSC as origin; linked original PDF inaccessible; contents not established"
+        },
+        "comparison_vnd": {
+          "q1": {
+            "cfo": 415266432734,
+            "cfi": -17037407288,
+            "cff": 217218045306,
+            "net": 615447070752,
+            "opening": 586763423469,
+            "closing": 1202210494221
+          },
+          "h1": {
+            "cfo": 621021245868,
+            "cfi": -612012459808,
+            "cff": -86937043272,
+            "net": -77928257212,
+            "opening": 571735568582,
+            "closing": 493807311370
+          },
+          "delta": {
+            "cfo": 205754813134,
+            "cfi": -594975052520,
+            "cff": -304155088578,
+            "net": -693375327964
+          },
+          "opening_basis_difference": -15027854887,
+          "observed_balance_change": -708403182851,
+          "arithmetic_residual": 0
+        },
+        "decision": "Retain reviewed H1 as preferred reference. Do not release standalone CFO or CFI based on subtraction across vintages. Existing CFF and detail already production verified, untouched."
       }
     },
     {
