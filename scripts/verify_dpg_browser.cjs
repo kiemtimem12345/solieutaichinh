@@ -40,6 +40,29 @@ await page.screenshot({path:'dpg-quarter-browser.png',fullPage:true});
 await page.locator('#stockCashflowBasis').selectOption('ytd');
 assert.equal(await cell(labels[0],'Q2/2026'),'100');
 assert.equal(await cell(labels[0],'Q3/2026'),'194.1');
+const reviewed=[
+ [/^CFO — 6T soát xét$/,-124238.063733],
+ [/^CFI — 6T soát xét$/,-1242516.188940],
+ [/^CFF — 6T soát xét$/,1547622.118511],
+ [/^Chi đầu tư TSCĐ — 6T soát xét$/,-902692.657518],
+ [/^Cổ tức đã trả — 6T soát xét$/,-59235.900000],
+ [/^Tiền đầu năm — 6T soát xét$/,711746.980692],
+ [/^Lưu chuyển tiền thuần — 6T soát xét$/,180867.865838],
+ [/^Ảnh hưởng tỷ giá — 6T soát xét$/,0],
+ [/^Tiền cuối kỳ — 6T soát xét$/,892614.846530]
+];
+for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
+ await page.locator('#stockUnit').selectOption(unit);
+ for(const [label,n] of reviewed){
+  const raw=await cell(label,'Q2/2026');assert.notEqual(raw,'—',String(label));
+  assert.ok(Math.abs(Number(raw.replace(/,/g,''))-n/scale)<=tol,String(label)+': '+raw);
+  assert.equal(await cell(label,'Q3/2026'),'—');
+ }
+}
+await page.locator('#stockUnit').selectOption('billion');
+await page.locator('#stockCashflowBasis').selectOption('quarter');
+assert.equal(await page.locator('#stockTableBody td.statement-row-label').filter({hasText:/^CFO — 6T soát xét$/}).count(),0);
+for(const label of labels)assert.match(await cell(label,'Q2/2026'),/^[-—–]$/);
 await page.locator('[data-statement="ratios"]').click();
 assert.match(await cell(/^ROA/,'Q3/2026'),/^4(?:[.,]0)?%?$/);
 assert.match(await cell(/^ROE/,'Q3/2026'),/11[.,]3/);
