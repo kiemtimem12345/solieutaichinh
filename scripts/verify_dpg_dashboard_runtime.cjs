@@ -76,3 +76,40 @@ for(const k of ['total_assets','equity','current_liabilities','net_profit_attrib
 }
 assert.equal(ctx.calc(q2,'dpg_canonical_h1_roa',rows,'DPG'),null);
 console.log('PASS R15 DPG canonical H1: 15 B01/B02 fields, both modes, exact source identities, scope isolation and tamper guards');
+
+const fsProof=JSON.parse(fs.readFileSync('reports/source-audits/DPG-2026H1-reviewed-detail-R15-indexed.json','utf8'));
+const proof=q2.source_validation.reviewed_h1_verified_detail;
+assert.equal(fsProof.source_visual_verified,true);
+assert.deepEqual(proof.b01_vnd,fsProof.b01_candidate_vnd);
+assert.deepEqual(proof.b02_ytd_vnd,fsProof.b02_ytd_candidate_vnd);
+assert.deepEqual(proof.visual_proof,fsProof.visual_proof);
+const exactDetail={...fsProof.b01_candidate_vnd,...fsProof.b02_ytd_candidate_vnd};
+assert.equal(Object.keys(exactDetail).length,28);
+for(const mode of ['quarter','ytd']){
+ ctx.cashflowBasisSelect.value=mode;
+ for(const [k,n] of Object.entries(exactDetail)){
+  const val=ctx.calc(q2,'dpg_verified_h1_'+k,rows,'DPG');
+  assert.notEqual(val,null,k);
+  assert.equal(vnd(val),n,k);
+  assert.equal(ctx.calc(q3,'dpg_verified_h1_'+k,rows,'DPG'),null,k);
+  assert.equal(ctx.calc(q2,'dpg_verified_h1_'+k,rows,'HHV'),null,k);
+ }
+ for(const [k,n] of Object.entries({pb:1.5284269035492866,bvps:24927.590525608284,roa:5.091321220689679,roe:13.774152170406097})){
+  const val=ctx.calc(q2,'dpg_verified_h1_'+k,rows,'DPG');
+  assert.notEqual(val,null,k);
+  assert.ok(Math.abs(val-n)<1e-8,k);
+ }
+}
+for(const modify of [
+ p=>p.visual_proof.pdf_sha256='0'.repeat(64),
+ p=>p.visual_proof.all_28_fields_match=false,
+ p=>p.b01_vnd.nci_equity++,
+ p=>p.b02_ytd_vnd.gross_profit++,
+ p=>p.quarter_release=true
+]){
+ const bad=structuredClone(q2);modify(bad.source_validation.reviewed_h1_verified_detail);
+ assert.equal(ctx.calc(bad,'dpg_verified_h1_gross_profit',rows,'DPG'),null);
+}
+ctx.cashflowBasisSelect.value='quarter';
+for(const k of fields)assert.equal(ctx.calc(q2,k,rows,'DPG'),null,k);
+console.log('PASS R15 28 visual verified detail and 4 reviewed H1 ratio measures, proof guards and unchanged standalone hold');
