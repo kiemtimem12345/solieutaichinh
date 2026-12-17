@@ -464,7 +464,7 @@
         "dividends_paid": 987282
       },
       "reason": "Quarter subtraction of signed cumulative gross cash flow lines yields reversed economic signs. Keep original YTD and verified aggregate cash flow; withhold only affected quarter gross fields, without inferring causes.",
-      "next_evidence_step": "No repeat Note41 or same 2026 comparative pages. Need restated comparable 9M or explicit gross classification bridge; original Q3 totals retained. Detail display CI pending.",
+      "next_evidence_step": "Detail display live; Note41 already verified. Only reopen on comparable signed 9M restatement or explicit gross classification bridge.",
       "new_evidence": {
         "unit": "million VND",
         "h1_2025_restated_in_corrected_h1_2026": {
@@ -523,6 +523,14 @@
         "cfo_adjustment": -2250213,
         "cfi_adjustment": 2267154,
         "visual_verified": true
+      },
+      "detail_display_release": {
+        "status": "CI_main_production_verified",
+        "commit": "3e42c911a1020c6eeae681fe4a6260444ff31ac3",
+        "validation_run": 49958074210,
+        "production_run": 49958074194,
+        "approved_cells": 119,
+        "withheld_cells": 7
       }
     },
     {
@@ -688,7 +696,7 @@
       ],
       "reason": "HOSE signed reviewed H1 Note VIII.3 comparative table (printed p47, PDF p50) explicitly confirms TT99 reclassification of restricted term deposits and accrued deposit interest. Opening difference exact, no authority to allocate Q1/Q2 flows. Secondary rounded CFO supports reviewed-H1-minus-original-Q1 candidate only.",
       "evidence_ledger": "data/financials-DPG.json",
-      "next_evidence_step": "Seek revised Q1 B03 or signed current-quarter cash bridge under TT99; do not repeat opening explanation or promote mixed-vintage candidates; recheck FY2026 audited notes.",
+      "next_evidence_step": "Target reviewed H1 financing rows and exact nature of 29,659,879,522 VND CFF revision or signed comparable Q1. Code24 negative printed in both originals; never infer positive gross receipt. Do not repeat issuer Q1/Q2 pages or opening bridge.",
       "opening_reclassification_evidence": {
         "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2492921/20260827%20-%20DPG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%2006%20thang%20dau%20nam%202026_signed.pdf#page=50",
         "access": "indexed PDF text retrieved; screenshot failed, visual verification not claimed",
@@ -725,6 +733,17 @@
         "url": "https://www.datphuong.com.vn/documents/tap-doan-dat-phuong/bao-cao-tai-chinh",
         "result": "Issuer index lists original Q1 dated 29 April, original Q2 dated 30 July, reviewed H1 dated 27 August and Q3 dated 29 October; no revised Q1 in visible 2026 list.",
         "checkpoint_validation_run": 49747971216
+      },
+      "new_original_financing_evidence": {
+        "ledger": "reports/source-audits/DPG-2026Q2-original-financing-R14.json",
+        "visual_verified": true,
+        "checks_zero_vnd": 7,
+        "original_quarter_cff_vnd": 573892374947,
+        "reviewed_quarter_cff_candidate_vnd": 544232495425,
+        "delta_vnd": 29659879522,
+        "code24_q1_vnd": -352360400000,
+        "code24_h1_vnd": -401103800000,
+        "production_eligible": false
       }
     },
     {
@@ -743,7 +762,7 @@
       ],
       "reason": "CFF Q2 -304155088578 VND verified by three signed sources, 25/25 PR CI and production SHA256 smoke. Original YTD retained. CFO/CFI still withheld: H1 original opening differs from Q1 by -15039808794 VND; reviewed H1 differs by -15027854887 VND.",
       "evidence_ledger": "reports/source-audits/HHV-2026Q2-financing-three-signed-sources.json",
-      "next_evidence_step": "Seek authenticated revised Q1 B03 or explicit cash-equivalent reclassification and CFO/CFI section bridge. Secondary CFO 190.7/191bn corroboration lacks vintage and exact components; no repeat of released CFF or exhausted retrieval.",
+      "next_evidence_step": "Verify detail PR and production; retain CFO/CFI hold. Only reopen these sections with comparable signed Q1 or explicit cash-equivalent classification bridge. No repeat financing sources.",
       "pending_release_fields": [],
       "released_fields": [
         "financing_cash_flow"
@@ -764,7 +783,23 @@
           "url": "https://chungkhoanhuynguyen.com/ma/HHV.html",
           "cfo_billion_rounded": 191
         }
-      ]
+      ],
+      "financing_detail_release": {
+        "status": "source_verified_runtime_pass_pending_CI",
+        "ledger": "reports/source-audits/HHV-2026Q2-financing-three-signed-sources.json",
+        "quarter_vnd": {
+          "31": 0,
+          "33": 105007465041,
+          "34": -405809002831,
+          "35": -3353550788
+        },
+        "verified_cells": 8
+      },
+      "latest_catalog_check": {
+        "date": "2026-12-17",
+        "url": "https://hhv.com.vn/bao-cao-tai-chinh/",
+        "finding": "Official issuer list shows original Q1 and Q2, reviewed H1; no revised current Q1 identified in visible 2026 list; not exhaustive."
+      }
     },
     {
       "id": "GEG-2026Q2-primary-handover-gap",
