@@ -1427,12 +1427,12 @@
       const mode = cashflowBasisSelect?.value || 'quarter';
       // R16 GEG: coherent signed reviewed H1, including the exact printed detail.
       // Retain original Q2 raw data, separate-quarter and parent scope unchanged.
-      if (mode === 'ytd' && ticker === 'GEG' && item?.symbol === 'GEG' && item?.period === '2026-Q2' && /^BCTC hợp nhất(?:\\s|$)/i.test(String(item.report_type||''))) {
+      if (mode === 'ytd' && ticker === 'GEG' && item?.symbol === 'GEG' && item?.period === '2026-Q2' && /^BCTC hợp nhất(?:\s|$)/i.test(String(item.report_type||''))) {
         const p=item.source_validation?.r16_reviewed_h1_b03, x=p?.values_by_code_vnd;
         const v=item.source_validation;
         const required=["01","02","03","04","05","06","08","09","10","11","12","14","15","17","20","21","22","23","24","25","26","27","30","31","33","34","35","36","40","50","60","61","70"];
         const sum=ks=>ks.reduce((s,k)=>s+x[k],0);
-        if (hasUnverifiedReportScope(item) || v?.source_scope_verified===false || (v?.source_scope && !/^consolidated(?:\\s|$)/i.test(v.source_scope)) || v?.company_parent_or_consolidated==='parent' || item.unit!=='triệu VND' || v?.manually_visual_reviewed!==true ||
+        if (hasUnverifiedReportScope(item) || v?.source_scope_verified===false || (v?.source_scope && !/^consolidated(?:\s|$)/i.test(v.source_scope)) || v?.company_parent_or_consolidated==='parent' || item.unit!=='triệu VND' || v?.manually_visual_reviewed!==true ||
             p?.status!=='canonical_reviewed_ytd' || p.scope!=='consolidated' || p.unit!=='VND' || p.period!=='2026-H1' || p.quarter_release!==false || p.visual_verified!==true || p.pdf_pages?.join(',')!=='16,17' || p.uploaded_pdf_sha256!=='c5fcba1374cea2e2fc6e82eb66ccd4cf49320bd4a412c4c3f834d60c16ba700e' || p.source_audit!=='reports/source-audits/GEG-2026H1-user-uploaded-reviewed-note37-current-cashflow-version.json' || !x || !required.every(k=>Number.isSafeInteger(x[k]))) return null;
         const checks=[sum(['01','02','03','04','05','06'])-x['08'],sum(['08','09','10','11','12','14','15','17'])-x['20'],sum(['21','22','23','24','25','26','27'])-x['30'],sum(['31','33','34','35','36'])-x['40'],sum(['20','30','40'])-x['50'],sum(['50','60','61'])-x['70']];
         if (checks.join(',')!=='1,-1,0,0,0,0') return null;
