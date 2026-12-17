@@ -979,7 +979,7 @@
       ],
       "reason": "CFF Q2 -304155088578 VND verified by three signed sources, 25/25 PR CI and production SHA256 smoke. Original YTD retained. CFO/CFI still withheld: H1 original opening differs from Q1 by -15039808794 VND; reviewed H1 differs by -15027854887 VND.",
       "evidence_ledger": "reports/source-audits/HHV-2026Q2-financing-three-signed-sources.json",
-      "next_evidence_step": "Recover SSC explanatory attachment or new signed comparable Q1 with quantified March 31 restricted deposits and accrual reclassifications. Do not repeat CFF or H1/Q1 indexed checks.",
+      "next_evidence_step": "Do not repeat recovered 63/2026/CBTT-HHV / 722/2026/HHV letter or bank-loan collateral comparison. Only reopen on comparable signed Q1 or March 31 restricted deposit detail with quantified reclassification and affected B03 section allocation; continue next ticker if no new source.",
       "pending_release_fields": [],
       "released_fields": [
         "financing_cash_flow"
@@ -1079,6 +1079,57 @@
           "arithmetic_residual": 0
         },
         "decision": "Retain reviewed H1 as preferred reference. Do not release standalone CFO or CFI based on subtraction across vintages. Existing CFF and detail already production verified, untouched."
+      },
+      "r15_explanation_recovery": {
+        "date": "2026-12-17",
+        "official_issuer_url": "https://hhv.cdn.vccloud.vn/wp-content/uploads/2026/08/20260827-HHV-CV-giai-trinh-bien-dong-loi-nhuan-sau-thue-TNDN-cua-BCTC-ban-nien-2026-da-soat-xet.pdf",
+        "hose_mirror_url": "https://cafefnew.mediacdn.vn/download/270826/hhv-giai-trinh-bien-dong-lnst-ban-nien-soat-xet-nam-2026-so-voi-cung-ky-nam-truoc-0.pdf?v=1787827207409",
+        "disclosure_number": "63/2026/CBTT-HHV",
+        "letter_number": "722/2026/HHV",
+        "letter_date": "2026-08-27",
+        "recipients": [
+          "SSC",
+          "HOSE"
+        ],
+        "visual_pages_mirror": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "visual_pages_issuer": [
+          1
+        ],
+        "full_pdf_hash_verified": false,
+        "consolidated_h1_revenue_vnd": 1877233713820,
+        "consolidated_h1_pat_vnd": 389157817195,
+        "finding": "Signed and stamped letter explains year-on-year earnings only; no restated current Q1 or CFO/CFI allocation. Close this document retrieval task, no repeat."
+      },
+      "r15_pledged_deposit_scope_comparison": {
+        "date": "2026-12-17",
+        "q1_source": "https://hhv.cdn.vccloud.vn/wp-content/uploads/2026/04/20260429-HHV-Bao-cao-tai-chinh-hop-nhat-tu-lap-Quy-1-nam-2026.pdf#page=92",
+        "q1_printed_page": 89,
+        "q1_pdf_page": 92,
+        "q1_visual_verified": false,
+        "q1_access": "official indexed text matches FinancialFilings transcription; screenshot failed",
+        "h1_source": "https://financialfilings.com/filings/cong-ty-co-phan-au-tu-ha-tang-giao-thong-eo-ca/interim-quarterly-report/2026/76024308/",
+        "h1_visual_verified": false,
+        "h1_access": "indexed transcription of reviewed report",
+        "bank_loan_collateral_term_deposits_vnd": {
+          "opening": 41341747335,
+          "march31": 12000000000,
+          "june30": 22218678949
+        },
+        "restricted_deposits_note_V14_vnd": {
+          "opening": 15141268469,
+          "march31": null,
+          "june30": 32544277261
+        },
+        "scope_check_vnd": {
+          "opening_collateral_minus_restricted": 26200478866,
+          "june30_collateral_minus_restricted": -10325598312
+        },
+        "decision": "Collateral note is not equivalent to restricted cash: different balances at BOTH comparable dates, and reviewed V.14 includes construction contract guarantees as well as credit agreements, term <=3 months. Cannot use March 31 collateral amount as restricted-cash adjustment. No standalone CFO/CFI release."
       }
     },
     {
