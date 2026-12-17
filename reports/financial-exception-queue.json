@@ -696,7 +696,7 @@
       ],
       "reason": "HOSE signed reviewed H1 Note VIII.3 comparative table (printed p47, PDF p50) explicitly confirms TT99 reclassification of restricted term deposits and accrued deposit interest. Opening difference exact, no authority to allocate Q1/Q2 flows. Secondary rounded CFO supports reviewed-H1-minus-original-Q1 candidate only.",
       "evidence_ledger": "data/financials-DPG.json",
-      "next_evidence_step": "No repeat of 28 verified fields, five evidence pages, or 24 summary fields. Complete CI and production for verified detail/ratios. Only reopen standalone Q2 CFO/CFI/CFF with new comparable signed Q1 or quantified official bridge.",
+      "next_evidence_step": "DPG reviewed H1 verified presentation closed. Only reopen three standalone Q2 flows with newly identified comparable Q1 or official quantified reconciliation. Do not repeat alternate sources already checked; continue HHV under R15.",
       "opening_reclassification_evidence": {
         "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2492921/20260827%20-%20DPG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%2006%20thang%20dau%20nam%202026_signed.pdf#page=50",
         "access": "indexed PDF text retrieved; screenshot failed, visual verification not claimed",
@@ -829,7 +829,7 @@
         "issuer_catalog": "https://www.datphuong.com.vn/documents/tap-doan-dat-phuong/bao-cao-tai-chinh?year=2026",
         "archived_issuer_pdf_sha256": "28fbe9c0bd398cc1f450c28351b37c47fcc49eb71d573d55a4ba8e6c709629fc",
         "source_data": "data/financials-DPG.json#items.2026-Q2.source_validation.reviewed_h1",
-        "status": "preferred_H1_reference_existing_verified_aggregates",
+        "status": "56_reviewed_summary_detail_and_ratio_rows_production_verified",
         "b03_reviewed_comparison_commit": "a2225c135d57970022a246f5e82d525e62966685",
         "standalone_quarter_release": false,
         "canonical_full_statement_view_complete": false,
@@ -857,7 +857,7 @@
           "production_run": 49988173721
         },
         "verified_detail": {
-          "status": "source_verified_pending_CI",
+          "status": "source_CI_production_verified",
           "fields": 28,
           "ratios": 4,
           "source_audit": "reports/source-audits/DPG-2026H1-reviewed-detail-R15-indexed.json",
@@ -865,8 +865,66 @@
           "artifact_id": 17099268260,
           "pdf_sha256": "8230f3a86b9035206f543cda448c7121d6ea449a6cd5595362eecb2fbf7990c1",
           "render_commit": "f51d8071baa5f5a2652ecb468c98dc87d791409b",
-          "quarter_release": false
+          "quarter_release": false,
+          "resolved_commit": "a56af933903cda11de7034c552ff9588713a4222",
+          "validation_run": 50021810341,
+          "production_run": 50021810365,
+          "pr_passed": 25
         }
+      },
+      "latest_alternate_source_review": {
+        "date": "2026-12-17",
+        "scope": "consolidated standalone Q2 only",
+        "checks": [
+          {
+            "url": "https://vnmarketcap.com/co-phieu/DPG/",
+            "finding": "Q2 reviewed balance totals corroborated; quarterly CFO CFI CFF blank; detailed cashflow annual only."
+          },
+          {
+            "url": "https://taichinh.com/chung-khoan/dpg",
+            "finding": "Cashflow table annual through 2025, no Q2 2026."
+          },
+          {
+            "url": "https://cophieu68.vn/quote/financial_detail.php?id=dpg&less=0",
+            "finding": "Quarter B01 B02 available, no comparable Q1 or standalone B03 proof."
+          },
+          {
+            "url": "https://ishareinvest.com/vi/insights/stocks/dpg/",
+            "finding": "Cashflow discussion explicitly 2025 annual/TTM, not Q2 standalone."
+          },
+          {
+            "url": "https://index.vn/en/stocks/DPG/financials",
+            "finding": "Indexed B02 quarterly; cashflow tab inaccessible to web tool."
+          },
+          {
+            "url": "https://widata.vn/DPG?tab=financial-reports",
+            "finding": "Web access failed; not evidence of absent report."
+          },
+          {
+            "url": "https://24hmoney.vn/stock/dpg",
+            "finding": "No accessible standalone cashflow table."
+          },
+          {
+            "url": "https://nmquan.vn/data/ket-qua-kinh-doanh/quy-2-2026",
+            "finding": "Income summary only."
+          }
+        ],
+        "existing_corroboration": {
+          "CFO_billion": -7.14,
+          "CFI_billion": -394.13,
+          "source": "https://newninh.vn/reports/dpg-khoi-dau-theo-doi",
+          "independence_verified": false
+        },
+        "cash_bridge_vnd": {
+          "reviewed_h1_closing": 892614846530,
+          "original_q1_closing": 834166280417,
+          "observed_balance_delta": 58448566113,
+          "candidate_flow_net": 142958044976,
+          "residual": -84509478863,
+          "decision": "Exact residual equals opening basis difference, but no proof of Q1 restated cash or section allocation; do not treat as cash movement or publish as verified."
+        },
+        "official_new_correction_found": false,
+        "production_eligible": false
       }
     },
     {
