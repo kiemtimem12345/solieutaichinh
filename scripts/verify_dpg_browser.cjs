@@ -90,6 +90,33 @@ await page.locator('#stockUnit').selectOption('billion');
 await page.locator('[data-statement="ratios"]').click();
 assert.match(await cell(/^ROA/,'Q3/2026'),/^4(?:[.,]0)?%?$/);
 assert.match(await cell(/^ROE/,'Q3/2026'),/11[.,]3/);
+const visualDetails={
+ balance:[['Đầu tư tài chính ngắn hạn',452010883595],['Phải thu ngắn hạn',1172212650708],['Hàng tồn kho',2316374349333],['Tài sản ngắn hạn khác',268829116295],['Phải thu dài hạn',3369238854],['Tài sản cố định',2050508576171],['Xây dựng cơ bản dở dang',2299208207302],['Đầu tư tài chính dài hạn',82081937208],['Tài sản dài hạn khác',175913997467],['LNST chưa phân phối',1249133912589],['Lợi ích CĐ không kiểm soát',713936240871],['Vốn cổ phần phổ thông',1185870960000],['Thặng dư vốn',474100133126],['Quỹ đầu tư phát triển',46985564994]],
+ income:[['Giá vốn hàng bán',2024436678265],['Lợi nhuận gộp',330968300767],['Doanh thu tài chính',11412758601],['Chi phí tài chính',71250803399],['Chi phí lãi vay',68622896156],['Chi phí bán hàng',530831737],['Chi phí quản lý',32997715023],['Lãi công ty liên kết',14069999075],['Lợi nhuận hoạt động',251671708284],['Thu nhập khác',1141624545],['Chi phí khác',1002081281],['Lợi nhuận khác',139543264],['Thuế hiện hành',26326088801],['Thuế hoãn lại',-1601006445]]
+};
+for(const [tab,entries] of Object.entries(visualDetails)){
+ await page.locator('[data-statement="'+tab+'"]').click();
+ for(const [unit,scale,tol] of [['billion',1e9,0.051],['million',1e6,0.501]]){
+  await page.locator('#stockUnit').selectOption(unit);
+  for(const [label,n] of entries){
+   const full=label+(tab==='income'?' — 6T soát xét':' — soát xét');
+   const raw=await cell(full,'Q2/2026');
+   assert.notEqual(raw,'—',full);
+   assert.ok(Math.abs(Number(raw.replace(/,/g,''))-n/scale)<=tol,full+': '+raw);
+   assert.equal(await cell(full,'Q3/2026'),'—');
+  }
+ }
+}
+await page.locator('[data-statement="ratios"]').click();
+for(const unit of ['billion','million']){
+ await page.locator('#stockUnit').selectOption(unit);
+ for(const [label,n] of [['P/B (lần) — soát xét',1.5284269],['BVPS (đồng/cp) — soát xét',24927.5905256],['ROA bán niên thường niên hóa (%)',5.0913212],['ROE bán niên thường niên hóa (%)',13.7741522]]){
+  const raw=await cell(label,'Q2/2026');
+  assert.notEqual(raw,'—',label);
+  assert.ok(Math.abs(Number(raw.replace(/,/g,''))-n)<=0.051,label+': '+raw);
+  assert.equal(await cell(label,'Q3/2026'),'—');
+ }
+}
 assert.deepEqual(errors,[]);
 console.log('DPG browser acceptance checks passed');
 }catch(e){

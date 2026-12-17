@@ -2354,6 +2354,114 @@
           "method": "Signed original B01 code 400 less code 429; code 411a / nominal 10000 VND; no reported preferred or treasury shares; two-provider raw close match.",
           "vintage": "original signed quarter",
           "share_visual_verified": true
+        },
+        "reviewed_h1_verified_detail": {
+          "status": "source_verified",
+          "scope": "consolidated",
+          "period": "2026-H1",
+          "version": "reviewed",
+          "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2492921/20260827%20-%20DPG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%2006%20thang%20dau%20nam%202026_signed.pdf",
+          "source_audit": "reports/source-audits/DPG-2026H1-reviewed-detail-R15-indexed.json",
+          "visual_proof": {
+            "run": 50018448986,
+            "artifact": 17099268260,
+            "artifact_sha256": "32b29d141251700527a5cd2625aab83819729eae9b07b5ad94cf0f8238bce786",
+            "pdf_sha256": "8230f3a86b9035206f543cda448c7121d6ea449a6cd5595362eecb2fbf7990c1",
+            "pdf_bytes": 13554353,
+            "pdf_page_count": 54,
+            "pages_1_based": [
+              8,
+              9,
+              11,
+              12,
+              42
+            ],
+            "printed_pages": [
+              5,
+              6,
+              8,
+              9,
+              39
+            ],
+            "page_sha256": {
+              "8": "bbf5e4cc8e48b239bb8eef3b9b2200516b59a762fd9a6b54d40c2ee6724cf2f3",
+              "9": "5c63e0fc43772909d51e8baacc4e40fb2c85df8d9a43e3a8a313239331053490",
+              "11": "431a7beb7edeba83dc45a809db35946603b7d314926b4814de71ef8fd1d05f77",
+              "12": "e89dc221000ac47453cf6753de29f377157accc65c9ae51fcb3f3d8179b52ac2",
+              "42": "49a36960523f97868c8df493ea5f7931817d7ca3256721cb95db35e93cf2ab9d"
+            },
+            "signed_date_visually_confirmed": "2026-08-25",
+            "all_28_fields_match": true,
+            "opening_balance_and_ownership_verified": true
+          },
+          "b01_vnd": {
+            "short_term_investments": 452010883595,
+            "short_term_receivables": 1172212650708,
+            "inventory": 2316374349333,
+            "other_current_assets": 268829116295,
+            "long_term_receivables": 3369238854,
+            "fixed_assets": 2050508576171,
+            "long_term_construction_in_progress": 2299208207302,
+            "long_term_investments": 82081937208,
+            "other_non_current_assets": 175913997467,
+            "retained_earnings": 1249133912589,
+            "nci_equity": 713936240871,
+            "ordinary_share_capital": 1185870960000,
+            "share_premium": 474100133126,
+            "development_reserve": 46985564994
+          },
+          "b02_ytd_vnd": {
+            "cost_of_goods_sold": 2024436678265,
+            "gross_profit": 330968300767,
+            "financial_income": 11412758601,
+            "financial_expense": 71250803399,
+            "interest_expense": 68622896156,
+            "selling_expense": 530831737,
+            "admin_expense": 32997715023,
+            "share_of_profit_in_associates": 14069999075,
+            "operating_profit": 251671708284,
+            "other_income": 1141624545,
+            "other_expense": 1002081281,
+            "other_profit": 139543264,
+            "income_tax_current": 26326088801,
+            "income_tax_deferred": -1601006445
+          },
+          "checks_vnd": {
+            "current_assets": 0,
+            "non_current_assets": 0,
+            "equity": 0,
+            "gross": 0,
+            "operating_profit": 0,
+            "other_profit": 0,
+            "pretax": 0,
+            "pat": 0
+          },
+          "valuation": {
+            "total_equity_vnd": 3670026811580,
+            "nci_vnd": 713936240871,
+            "parent_equity_vnd": 2956090570709,
+            "shares_outstanding": 118587096,
+            "share_note": "V.21b printed p39: ordinary outstanding, not weighted EPS shares; B01 411b and 415 nil",
+            "price_vnd": 38100,
+            "price_date": "2026-06-30",
+            "price_evidence": "Existing verified DPG Q2 price basis, no new price retrieval",
+            "bvps_vnd": 24927.590525608284,
+            "pb": 1.5284269035492866,
+            "original_pb_display": 1.53
+          },
+          "half_year_ratios": {
+            "opening_assets_vnd": 8127916614037,
+            "closing_assets_vnd": 9713123803463,
+            "opening_equity_vnd": 2924532806540,
+            "closing_equity_vnd": 3670026811580,
+            "pat_vnd": 227086169192,
+            "annualization_factor": 2,
+            "roa_percent": 5.091321220689679,
+            "roe_percent": 13.774152170406097,
+            "note": "Annualized H1 only, not standalone Q2, do not overwrite quarterly ROA/ROE."
+          },
+          "unit": "VND",
+          "quarter_release": false
         }
       },
       "published_at": "2026-07-31",
