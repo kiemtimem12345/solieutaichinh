@@ -37,7 +37,11 @@ await page.locator('#stockReportBasis').selectOption('separate');
 for(const [i,n] of [-3435.5,-2575.7,5966.1].entries())assert.equal(number(await cell(labels[i],'Q3/2026')),n);
 assert.match(await page.locator('#stockStatementHead').innerText(),/lệch CFF/);
 await page.locator('#stockCashflowBasis').selectOption('quarter');
-for(const label of labels)assert.equal(await cell(label,'Q3/2026'),'—');
+// Parent Q3 has no verified standalone cashflow, so the existing renderer
+// intentionally uses its no-data row rather than constructing empty cells.
+assert.equal(await page.locator('#stockTableBody .statement-no-data').count(),1);
+assert.equal(await page.locator('#stockTableBody td.statement-row-label').count(),0);
+assert.doesNotMatch(await page.locator('#stockStatementHead').innerText(),/lệch CFF/);
 await page.locator('#stockCashflowBasis').selectOption('ytd');
 assert.doesNotMatch(await page.locator('#stockStatementHead').innerText(),/Kiểm toán/);
 await page.locator('#stockReportBasis').selectOption('consolidated');
