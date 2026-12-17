@@ -696,7 +696,7 @@
       ],
       "reason": "HOSE signed reviewed H1 Note VIII.3 comparative table (printed p47, PDF p50) explicitly confirms TT99 reclassification of restricted term deposits and accrued deposit interest. Opening difference exact, no authority to allocate Q1/Q2 flows. Secondary rounded CFO supports reviewed-H1-minus-original-Q1 candidate only.",
       "evidence_ledger": "data/financials-DPG.json",
-      "next_evidence_step": "Target reviewed H1 financing rows and exact nature of 29,659,879,522 VND CFF revision or signed comparable Q1. Code24 negative printed in both originals; never infer positive gross receipt. Do not repeat issuer Q1/Q2 pages or opening bridge.",
+      "next_evidence_step": "Recover visual reviewed H1 pages 13-14 or issuer equivalent; obtain comparable signed Q1 or explicit classification of CFF changes. Do not repeat original pages or opening bridge. Keep mixed-basis quarter holds.",
       "opening_reclassification_evidence": {
         "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2492921/20260827%20-%20DPG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%2006%20thang%20dau%20nam%202026_signed.pdf#page=50",
         "access": "indexed PDF text retrieved; screenshot failed, visual verification not claimed",
@@ -745,6 +745,55 @@
         "code24_q1_vnd": -352360400000,
         "code24_h1_vnd": -401103800000,
         "production_eligible": false
+      },
+      "reviewed_H1_indexed_financing_evidence": {
+        "date": "2026-12-17",
+        "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2492921/20260827%20-%20DPG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%2006%20thang%20dau%20nam%202026_signed.pdf#page=12",
+        "pdf_pages_1_based": [
+          13,
+          14
+        ],
+        "printed_pages": [
+          10,
+          11
+        ],
+        "unit": "VND",
+        "visual_verified": false,
+        "access": "Indexed official PDF text accessible; page screenshots failed. No claim of visual verification.",
+        "original_h1_cff_components": {
+          "31": 655423693448,
+          "32": -38874000000,
+          "33": 1940473656174,
+          "34": -920505451589,
+          "35": 0,
+          "36": -59235900000
+        },
+        "reviewed_h1_cff_components_text": {
+          "31": 655423693448,
+          "32": 0,
+          "33": 1871939776652,
+          "34": -920505451589,
+          "35": 0,
+          "36": -59235900000
+        },
+        "reviewed_minus_original_components": {
+          "31": 0,
+          "32": 38874000000,
+          "33": -68533879522,
+          "34": 0,
+          "35": 0,
+          "36": 0
+        },
+        "reviewed_h1_code24_text_vnd": 42696600000,
+        "reviewed_h1_code23_text_vnd": -399400400000,
+        "checks_vnd": {
+          "reviewed_cff": 0,
+          "delta": 0,
+          "reviewed_cfi": 0,
+          "reviewed_sections": 0,
+          "reviewed_bridge": 0
+        },
+        "decision": "Exact net CFF revision now decomposed: code32 +38,874,000,000; code33 -68,533,879,522. Reviewed H1 code24 positive in indexed text, unlike original. Cause and Q1 comparative basis remain unproven; no quarterly release."
       }
     },
     {
@@ -1030,7 +1079,7 @@
       "ticker": "GEG",
       "period": "2026-Q3",
       "scope": "parent_only_B03a-DN",
-      "status": "text_candidate_pending_signed_visual_confirmation",
+      "status": "signed_visual_source_verified_data_branch_pending_CI",
       "priority": "targeted_source_recovery",
       "production_eligible": false,
       "blocks_sequential_processing": false,
@@ -1049,11 +1098,34 @@
         "three_section_residual_vnd": 0,
         "cash_bridge_residual_vnd": 0
       },
-      "next_evidence_step": "Retrieve official signed parent B03a-DN pages for nine months 2026 from HOSE/issuer or authorized mirror; visually verify every candidate field and scope before publication; preserve existing verified Q3 standalone values. Direct PDF retrieval failed in current session.",
+      "next_evidence_step": "No repeat source retrieval. Complete scoped renderer/CI and production validation; retain existing verified standalone Q3 values. No promotion of consolidated or quarter details from parent YTD.",
       "resume_only_with_new_evidence": true,
       "exclude_from_automatic_retry_without_new_source": true,
       "user_visibility": "only_if_user_asks_which_tickers_or_periods_remain",
-      "created_for_project_date": "2026-12-17"
+      "created_for_project_date": "2026-12-17",
+      "evidence_ledger": "data/financials-GEG.json",
+      "source_visual_proof": {
+        "pdf_pages_1_based": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "printed_pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "signed_date": "2026-10-27",
+        "visual_verified": true,
+        "full_pdf_hash_verified": false,
+        "exact_fields_recovered": 31,
+        "all_12_identity_residuals_vnd": 0,
+        "scope": "parent",
+        "b02_interest_expense_correction_vnd": 35564312569,
+        "data_commit": "2269ed1788eba1b9d40214a6db6ddd7d701854d5"
+      }
     }
   ],
   "source_routing_policy": {

@@ -54,3 +54,49 @@ for(const [k,v] of [['operating_cash_flow',1156568657472],['investing_cash_flow'
 const altered=structuredClone(geg);altered.source_validation.geg_q3_b03_visual_recovery.values_vnd.cf_borrowing_proceeds_ytd++;
 assert.equal(ctx.calc(altered,'signed_ytd_detail_borrowings',rows.GEG,'GEG'),null);
 console.log('PASS GEG/IDC 145 exact signed YTD cells (133 new detail display cells), 24 group checks, 145 quarter gates, 33 recovered GEG Q3 fields and scope guards');
+
+
+const parent=rows.GEG.find(r=>r.period==='2026-Q3'&&r.source_validation?.company_parent_or_consolidated==='parent');
+const pp=parent.source_validation.geg_q3_parent_b03_visual_recovery;
+assert.equal(Object.keys(pp.exact_vnd).length,31);
+assert.equal(Math.round(parent.interest_expense*1e6),35564312569);
+assert.ok(Object.values(pp.checks_vnd).every(x=>x===0));
+for(const [k,v] of Object.entries(pp.exact_vnd)) assert.equal(Math.round(parent[k]*1e6),v,k);
+let pc=0;
+for(const g of Object.values(pp.groups)){
+ assert.equal(Object.values(g.fields).reduce((s,f)=>s+f.vnd,0),g.total_vnd);
+ for(const [concept,f] of Object.entries(g.fields)){
+  mode.value='ytd';
+  const value=ctx.calc(parent,'signed_ytd_detail_'+concept,rows.GEG,'GEG');
+  assert.notEqual(value,null,concept);
+  assert.equal(Math.round(value*1e6),f.vnd,concept);
+  mode.value='quarter';
+  assert.equal(ctx.calc(parent,'signed_ytd_detail_'+concept,rows.GEG,'GEG'),null);pc++;
+ }
+}
+assert.equal(pc,24);
+mode.value='ytd';
+for(const [k,v] of [['operating_cash_flow',217593679877],['investing_cash_flow',41628463504],['financing_cash_flow',-244608566692],['cash_beginning',9335191789],['cash_ending',23939007782],['net_cash_change',14613576689],['foreign_exchange_effect',-9760696]]){
+ assert.equal(Math.round(ctx.calc(parent,k,rows.GEG,'GEG')*1e6),v,k);
+}
+for(const mutate of [
+ r=>r.report_type='BCTC hợp nhất',
+ r=>r.source_validation.company_parent_or_consolidated='consolidated',
+ r=>r.source_validation.scope_validation_required=true,
+ r=>r.source_validation.geg_q3_parent_b03_visual_recovery.scope='consolidated',
+ r=>r.source_validation.geg_q3_parent_b03_visual_recovery.source.visual_verified=false,
+ r=>r.source_validation.geg_q3_parent_b03_visual_recovery.source.pdf_pages_1_based=[9,10],
+ r=>r.cf_borrowing_proceeds_ytd+=0.000001,
+ r=>r.financial_line_items_rejected_fields=['cf_borrowing_proceeds_ytd'],
+ r=>r.source_validation.geg_q3_parent_b03_visual_recovery.exact_vnd.cf_borrowing_proceeds_ytd++
+]){
+ const bad=structuredClone(parent);mutate(bad);
+ assert.equal(ctx.calc(bad,'signed_ytd_detail_borrowings',rows.GEG,'GEG'),null);
+}
+assert.equal(ctx.calc(parent,'signed_ytd_detail_borrowings',rows.GEG,'IDC'),null);
+assert.equal(ctx.calc(geg,'signed_ytd_detail_equity_divestment',rows.GEG,'GEG'),null);
+mode.value='quarter';
+for(const [k,v] of [['operating_cash_flow',140337505286],['investing_cash_flow',-8242632242],['financing_cash_flow',-118432707785]]){
+ assert.equal(Math.round(parent[k]*1e6),v,k);
+}
+console.log('PASS GEG parent: 31 exact YTD fields, 24 detail cells with quarter isolation, 10 scope/source tamper guards and 3 unchanged quarter totals');
