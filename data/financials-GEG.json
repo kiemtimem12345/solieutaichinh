@@ -4014,7 +4014,129 @@
             "source_pdf_page": 8
           },
           "quarter_values_unchanged": true,
-          "detail_display_status": "source_verified_pending_scope_specific_renderer_and_CI"
+          "detail_display_status": "signed_parent_scope_verified_pending_CI",
+          "groups": {
+            "adjustments": {
+              "total_key": "cf_cash_before_wc_ytd",
+              "total_vnd": 253255274359,
+              "fields": {
+                "pretax": {
+                  "key": "cf_pretax_ytd",
+                  "vnd": 140259436990
+                },
+                "depreciation": {
+                  "key": "cf_depreciation_ytd",
+                  "vnd": 103952734966
+                },
+                "provisions": {
+                  "key": "cf_provisions_ytd",
+                  "vnd": 1255801345
+                },
+                "fx_revaluation": {
+                  "key": "cf_fx_revaluation_ytd",
+                  "vnd": 9760696
+                },
+                "investment_gains": {
+                  "key": "cf_investment_gains_ytd",
+                  "vnd": -93581965956
+                },
+                "interest_expense": {
+                  "key": "cf_interest_expense_ytd",
+                  "vnd": 101359506318
+                }
+              }
+            },
+            "operating": {
+              "total_key": "operating_cash_flow_ytd",
+              "total_vnd": 217593679877,
+              "fields": {
+                "before_wc": {
+                  "key": "cf_cash_before_wc_ytd",
+                  "vnd": 253255274359
+                },
+                "receivables": {
+                  "key": "cf_receivables_change_ytd",
+                  "vnd": 85023827597
+                },
+                "inventory": {
+                  "key": "cf_inventory_change_ytd",
+                  "vnd": -1717666068
+                },
+                "payables": {
+                  "key": "cf_payables_change_ytd",
+                  "vnd": 25382588384
+                },
+                "prepaid": {
+                  "key": "cf_prepaid_change_ytd",
+                  "vnd": 953506049
+                },
+                "interest_paid": {
+                  "key": "cf_interest_paid_ytd",
+                  "vnd": -88262131694
+                },
+                "taxes_paid": {
+                  "key": "cf_taxes_paid_ytd",
+                  "vnd": -35532866321
+                },
+                "other_operating_paid": {
+                  "key": "cf_other_operating_paid_ytd",
+                  "vnd": -21508852429
+                }
+              }
+            },
+            "investing": {
+              "total_key": "investing_cash_flow_ytd",
+              "total_vnd": 41628463504,
+              "fields": {
+                "capex": {
+                  "key": "capital_expenditure_ytd",
+                  "vnd": -1893223165
+                },
+                "disposal": {
+                  "key": "cf_fixed_asset_disposal_proceeds_ytd",
+                  "vnd": 0
+                },
+                "loans_out": {
+                  "key": "cf_loans_issued_ytd",
+                  "vnd": -23000000000
+                },
+                "loans_in": {
+                  "key": "cf_loans_recovered_ytd",
+                  "vnd": 23000000000
+                },
+                "equity_investment": {
+                  "key": "cf_equity_investment_ytd",
+                  "vnd": -49980000000
+                },
+                "equity_divestment": {
+                  "key": "cf_equity_divestment_ytd",
+                  "vnd": 0
+                },
+                "interest_dividends_received": {
+                  "key": "cf_interest_dividends_received_ytd",
+                  "vnd": 93501686669
+                }
+              }
+            },
+            "financing": {
+              "total_key": "financing_cash_flow_ytd",
+              "total_vnd": -244608566692,
+              "fields": {
+                "borrowings": {
+                  "key": "cf_borrowing_proceeds_ytd",
+                  "vnd": 220366309244
+                },
+                "repayments": {
+                  "key": "cf_borrowing_repayments_ytd",
+                  "vnd": -464974172536
+                },
+                "dividends": {
+                  "key": "dividends_paid_ytd",
+                  "vnd": -703400
+                }
+              }
+            }
+          }
         }
       },
       "financial_line_items_schema_version": "2026-11-17-manual-visual-B01-B02-B03Q3-v3",
@@ -4159,10 +4281,42 @@
       "roa_formula": "LNST riêng quý × 4 × 100 / bình quân tài sản công ty mẹ đầu-cuối quý",
       "roe_formula": "LNST riêng quý × 4 × 100 / bình quân vốn CSH công ty mẹ đầu-cuối quý",
       "financial_line_items_manually_verified_fields": [
-        "roa",
-        "roe",
+        "average_equity",
         "average_total_assets",
-        "average_equity"
+        "capital_expenditure_ytd",
+        "cash_beginning_reported_ytd",
+        "cash_ending_ytd",
+        "cf_borrowing_proceeds_ytd",
+        "cf_borrowing_repayments_ytd",
+        "cf_cash_before_wc_ytd",
+        "cf_depreciation_ytd",
+        "cf_equity_divestment_ytd",
+        "cf_equity_investment_ytd",
+        "cf_fixed_asset_disposal_proceeds_ytd",
+        "cf_fx_revaluation_ytd",
+        "cf_interest_dividends_received_ytd",
+        "cf_interest_expense_ytd",
+        "cf_interest_paid_ytd",
+        "cf_inventory_change_ytd",
+        "cf_investment_gains_ytd",
+        "cf_loans_issued_ytd",
+        "cf_loans_recovered_ytd",
+        "cf_other_operating_paid_ytd",
+        "cf_payables_change_ytd",
+        "cf_prepaid_change_ytd",
+        "cf_pretax_ytd",
+        "cf_provisions_ytd",
+        "cf_receivables_change_ytd",
+        "cf_taxes_paid_ytd",
+        "dividends_paid_ytd",
+        "financing_cash_flow_ytd",
+        "foreign_exchange_effect_ytd",
+        "interest_expense",
+        "investing_cash_flow_ytd",
+        "net_cash_change_ytd",
+        "operating_cash_flow_ytd",
+        "roa",
+        "roe"
       ],
       "cf_pretax_ytd": 140259.43699,
       "cf_depreciation_ytd": 103952.734966,
