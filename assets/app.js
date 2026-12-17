@@ -1427,22 +1427,26 @@
       const mode = cashflowBasisSelect?.value || 'quarter';
       // DPG reviewed H1 is a separate comparison, never a replacement of original
       // B03 or a standalone Q2. The verified archived source is already stored.
-      if (field.startsWith('dpg_reviewed_h1_')) {
-        const key = field.slice('dpg_reviewed_h1_'.length);
+      if (field.startsWith('dpg_reviewed_h1_') || field.startsWith('dpg_canonical_h1_')) {
+        const canonical = field.startsWith('dpg_canonical_h1_');
+        const key = field.slice(canonical ? 'dpg_canonical_h1_'.length : 'dpg_reviewed_h1_'.length);
         const v = item?.source_validation;
         const p = v?.reviewed_h1;
         const x = p?.values_vnd_except_eps;
         const fields = ['operating_cash_flow_ytd','investing_cash_flow_ytd','financing_cash_flow_ytd',
           'net_cash_change_ytd','cash_beginning','cash_ending','foreign_exchange_effect_ytd',
           'capital_expenditure_ytd','dividends_paid_ytd'];
-        if (mode !== 'ytd' || ticker !== 'DPG' || item?.symbol !== 'DPG' ||
+        const canonicalFields = ['total_assets','current_assets','non_current_assets','total_liabilities',
+          'current_liabilities','long_term_liabilities','equity','cash_ending','revenue_ytd','pretax_profit_ytd',
+          'net_profit_ytd','net_profit_attributable_ytd','net_profit_non_controlling_interests_ytd','eps_ytd','diluted_eps_ytd'];
+        if ((!canonical && mode !== 'ytd') || ticker !== 'DPG' || item?.symbol !== 'DPG' ||
             item?.period !== '2026-Q2' || !/^BCTC hợp nhất(?:\s|$)/i.test(String(item?.report_type || '')) ||
             v?.scope_validation_required === true || v?.source_scope_verified === false ||
             (v?.source_scope && !/^consolidated(?:\s|$)/i.test(v.source_scope)) ||
             v?.manually_visual_reviewed !== true || item?.unit !== 'triệu VND' ||
             p?.source_url !== 'https://www.datphuong.com.vn/storage/bctc/2026/bctc-hop-nhat-6t-dau-nam-2026-n.pdf' ||
             p?.sha256 !== '28fbe9c0bd398cc1f450c28351b37c47fcc49eb71d573d55a4ba8e6c709629fc' ||
-            p?.signed_date !== '2026-08-25' || !fields.includes(key) ||
+            p?.signed_date !== '2026-08-25' || !(canonical ? canonicalFields : fields).includes(key) ||
             !x || !fields.every(k => Number.isSafeInteger(x[k])) ||
             !['cfo','cfi','cff','net','cash'].every(k => p?.exact_checks_vnd?.[k] === 0) ||
             x.operating_cash_flow_ytd + x.investing_cash_flow_ytd + x.financing_cash_flow_ytd !== x.net_cash_change_ytd ||
@@ -1455,6 +1459,15 @@
         for (const k of ['operating_cash_flow','investing_cash_flow','financing_cash_flow']) {
           if (!validNumber(q3[k]) || !validNumber(q3[k+'_ytd']) ||
               Math.round(q3[k+'_ytd']*1000000)-Math.round(q3[k]*1000000) !== x[k+'_ytd']) return null;
+        }
+        if (canonical) {
+          if (!canonicalFields.every(k=>Number.isSafeInteger(x[k])) ||
+              !['assets','balance','debt','pat'].every(k=>p.exact_checks_vnd[k]===0) ||
+              x.current_assets+x.non_current_assets!==x.total_assets ||
+              x.total_liabilities+x.equity!==x.total_assets ||
+              x.current_liabilities+x.long_term_liabilities!==x.total_liabilities ||
+              x.net_profit_attributable_ytd+x.net_profit_non_controlling_interests_ytd!==x.net_profit_ytd) return null;
+          return key.endsWith('eps_ytd') ? x[key] : x[key]/1000000;
         }
         return x[key]/1000000;
       }
@@ -2312,7 +2325,14 @@
         { label: 'Tổng nợ phải trả', key: 'total_liabilities', strong: true },
         { label: 'III. Vốn chủ sở hữu', key: 'equity', level: 1 },
         { label: 'Lợi nhuận sau thuế chưa phân phối', key: 'retained_earnings', level: 1 },
-        { label: 'TỔNG NỢ VÀ VỐN CHỦ SỞ HỮU', formula: 'total_sources', strong: true }
+        { label: 'TỔNG NỢ VÀ VỐN CHỦ SỞ HỮU', formula: 'total_sources', strong: true },
+        ...(activeTicker === 'DPG' ? [
+          {label:'B01 — BẢN CHUẨN SOÁT XÉT 30/06/2026 (CHỈ TIÊU ĐÃ XÁC MINH)',type:'section'},
+          ...[['Tài sản ngắn hạn','current_assets'],['Tài sản dài hạn','non_current_assets'],
+            ['Tổng tài sản','total_assets'],['Tiền và tương đương tiền','cash_ending'],
+            ['Nợ ngắn hạn','current_liabilities'],['Nợ dài hạn','long_term_liabilities'],
+            ['Tổng nợ phải trả','total_liabilities'],['Vốn chủ sở hữu','equity']].map(([label,key])=>({label:label+' — soát xét',key:'dpg_canonical_h1_'+key,level:1}))
+        ] : [])
         ];
       }
       if (activeStatement === 'income') {
@@ -2413,6 +2433,13 @@
             key: 'investment_property_disposal_gain', level: 1
           });
         }
+        if (activeTicker === 'DPG') genericIncomeRows.push(
+          {label:'B02 — BẢN CHUẨN SOÁT XÉT LŨY KẾ 6T/2026 (KHÔNG PHẢI RIÊNG QUÝ II)',type:'section'},
+          ...[['Doanh thu','revenue_ytd'],['Lợi nhuận trước thuế','pretax_profit_ytd'],
+            ['Lợi nhuận sau thuế','net_profit_ytd'],['LNST cổ đông mẹ','net_profit_attributable_ytd'],
+            ['LNST cổ đông không kiểm soát','net_profit_non_controlling_interests_ytd'],
+            ['EPS cơ bản (đồng/cp)','eps_ytd'],['EPS suy giảm (đồng/cp)','diluted_eps_ytd']].map(([label,key])=>({label:label+' — 6T soát xét',key:'dpg_canonical_h1_'+key,ratio:key.endsWith('eps_ytd'),level:1}))
+        );
         return genericIncomeRows;
       }
       if (activeStatement === 'cashflow') return [
@@ -2527,7 +2554,7 @@
         { label: 'Điều chỉnh cơ sở trình bày (không phải dòng tiền)', key: 'cash_opening_basis_adjustment', level: 1 },
         { label: 'Tiền và tương đương tiền cuối kỳ', key: 'cash_ending', strong: true },
         ...(activeTicker === 'DPG' && cashflowBasisSelect?.value === 'ytd' ? [
-          { label: 'ĐỐI CHIẾU 6T/2026 — B03 HỢP NHẤT ĐÃ SOÁT XÉT (KHÔNG CỘNG VÀO BẢNG CHÍNH)', type: 'section' },
+          { label: 'B03 — BẢN CHUẨN SOÁT XÉT LŨY KẾ 6T/2026 (KHÔNG CỘNG VÀO BẢNG CHÍNH)', type: 'section' },
           { label: 'CFO — 6T soát xét', key: 'dpg_reviewed_h1_operating_cash_flow_ytd', level: 1 },
           { label: 'CFI — 6T soát xét', key: 'dpg_reviewed_h1_investing_cash_flow_ytd', level: 1 },
           { label: 'CFF — 6T soát xét', key: 'dpg_reviewed_h1_financing_cash_flow_ytd', level: 1 },
@@ -2770,9 +2797,14 @@
               const suffix = ['liabilities_to_equity','current_ratio','quick_ratio'].includes(def.formula) ? ' lần' : '%';
               return '<td>' + rendered + (validComputed ? suffix : '') + '</td>';
             }
+            if (def.key?.startsWith('dpg_canonical_h1_')) {
+              const amount = cashflowValue(item,def.key,sourceRows,ticker);
+              const note = 'Bản chuẩn ưu tiên R15: BCTC hợp nhất bán niên ký 25/08/2026, công bố HOSE 27/08/2026. B01 tại 30/06; B02 lũy kế 6 tháng. Chỉ các trường đã xác minh, không cộng vào số riêng quý.';
+              return '<td title="'+escapeHtml(note)+'">'+(validNumber(amount)?statementNumber(amount,item,def.ratio===true):'—')+'</td>';
+            }
             if (def.key?.startsWith('dpg_reviewed_h1_')) {
               const amount = cashflowValue(item, def.key, sourceRows, ticker);
-              const note = 'BCTC hợp nhất bán niên 2026 đã soát xét, ký 25/08/2026. Số lũy kế 6 tháng đối chiếu riêng; không phải số riêng quý II và không cộng vào bảng chính. B01/B02 chính giữ bản tự lập.';
+              const note = 'BCTC hợp nhất bán niên 2026 đã soát xét, ký 25/08/2026. Số lũy kế 6 tháng đối chiếu riêng; không phải số riêng quý II và không cộng vào bảng chính. B01/B02 có phần bản chuẩn soát xét riêng; bảng quý giữ nguyên bản tự lập.';
               return '<td title="' + escapeHtml(note) + '">' + (validNumber(amount) ? statementNumber(amount,item) : '—') + '</td>';
             }
             if (def.kbcOriginalField) {

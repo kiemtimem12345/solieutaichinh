@@ -696,7 +696,7 @@
       ],
       "reason": "HOSE signed reviewed H1 Note VIII.3 comparative table (printed p47, PDF p50) explicitly confirms TT99 reclassification of restricted term deposits and accrued deposit interest. Opening difference exact, no authority to allocate Q1/Q2 flows. Secondary rounded CFO supports reviewed-H1-minus-original-Q1 candidate only.",
       "evidence_ledger": "data/financials-DPG.json",
-      "next_evidence_step": "Apply R15 reviewed H1 standard: verify direct SSC entry when available and review opinion; use existing verified H1 source values, recover only remaining B01/B02 details and comparable signed Q1 or explicit quarterly bridge. Do not repeat verified original pages.",
+      "next_evidence_step": "Verify R15 24-field canonical H1 presentation CI and production. Review conclusion indexed from HOSE; only seek remaining detailed reviewed fields, actual reviewed NCI equity/share evidence for canonical valuation, or comparable Q1 bridge. Secondary September listing not official replacement. No repeat verified pages.",
       "opening_reclassification_evidence": {
         "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2492921/20260827%20-%20DPG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%2006%20thang%20dau%20nam%202026_signed.pdf#page=50",
         "access": "indexed PDF text retrieved; screenshot failed, visual verification not claimed",
@@ -833,7 +833,34 @@
         "b03_reviewed_comparison_commit": "a2225c135d57970022a246f5e82d525e62966685",
         "standalone_quarter_release": false,
         "canonical_full_statement_view_complete": false,
-        "policy_note": "Use reviewed H1 as preferred standard. No claim SSC independently approved figures; verify direct SSC listing, review opinion, and missing fields before full canonical presentation. Original raw remains immutable; do not derive Q2 without comparable Q1."
+        "policy_note": "Use reviewed H1 as preferred standard. No claim SSC independently approved figures; verify direct SSC listing, review opinion, and missing fields before full canonical presentation. Original raw remains immutable; do not derive Q2 without comparable Q1.",
+        "review_conclusion": {
+          "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2492921/20260827%20-%20DPG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%2006%20thang%20dau%20nam%202026_signed.pdf#page=7",
+          "report_number": "2.0585/26/TC-AC",
+          "review_firm": "Công ty TNHH Kiểm toán và Tư vấn A&C",
+          "signed_date": "2026-08-25",
+          "printed_page": 4,
+          "pdf_page_1_based": 7,
+          "standard": "VSRE 2410",
+          "conclusion": "No material issue identified in review conclusion; no audit opinion expressed.",
+          "access": "HOSE indexed page text, screenshot unavailable; no fresh visual signature verification claimed."
+        },
+        "secondary_later_listing": {
+          "url": "https://24hmoney.vn/report/71428/financialstatements",
+          "listed_date": "2026-09-08",
+          "label": "Báo cáo tài chính hợp nhất đã kiểm toán 6 tháng đầu năm 2026",
+          "decision": "Secondary label only; no matching new official audited document established. Do not infer supersession."
+        },
+        "canonical_summary_branch": {
+          "commit": "868472a736d8c38d03ef4798cc23d1dbcc002a5e",
+          "B01_fields": 8,
+          "B02_fields": 7,
+          "B03_fields": 9,
+          "period": "2026-H1",
+          "status": "pending_CI",
+          "original_raw_unchanged": true,
+          "quarter_release": false
+        }
       }
     },
     {

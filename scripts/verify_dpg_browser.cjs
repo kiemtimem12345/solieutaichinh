@@ -63,6 +63,30 @@ await page.locator('#stockUnit').selectOption('billion');
 await page.locator('#stockCashflowBasis').selectOption('quarter');
 assert.equal(await page.locator('#stockTableBody td.statement-row-label').filter({hasText:/^CFO — 6T soát xét$/}).count(),0);
 for(const label of labels)assert.match(await cell(label,'Q2/2026'),/^[-—–]$/);
+const standardRows={
+ balance:[['Tài sản ngắn hạn',5102041.846461],['Tài sản dài hạn',4611081.957002],
+ ['Tổng tài sản',9713123.803463],['Tiền và tương đương tiền',892614.846530],
+ ['Nợ ngắn hạn',4031942.215997],['Nợ dài hạn',2011154.775886],
+ ['Tổng nợ phải trả',6043096.991883],['Vốn chủ sở hữu',3670026.811580]],
+ income:[['Doanh thu',2355404.979032],['Lợi nhuận trước thuế',251811.251548],['Lợi nhuận sau thuế',227086.169192],
+ ['LNST cổ đông mẹ',175708.102144],['LNST cổ đông không kiểm soát',51378.067048],
+ ['EPS cơ bản (đồng/cp)',1549,true],['EPS suy giảm (đồng/cp)',1549,true]]
+};
+for(const [tab,entries] of Object.entries(standardRows)){
+ await page.locator('[data-statement="'+tab+'"]').click();
+ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
+  await page.locator('#stockUnit').selectOption(unit);
+  for(const [label,n,isEPS] of entries){
+   const full=label+(tab==='income'?' — 6T soát xét':' — soát xét');
+   const matcher=full;
+   const raw=await cell(matcher,'Q2/2026');
+   assert.notEqual(raw,'—',full);
+   assert.ok(Math.abs(Number(raw.replace(/,/g,''))-n/(isEPS?1:scale))<=tol,full+': '+raw);
+   assert.equal(await cell(matcher,'Q3/2026'),'—');
+  }
+ }
+}
+await page.locator('#stockUnit').selectOption('billion');
 await page.locator('[data-statement="ratios"]').click();
 assert.match(await cell(/^ROA/,'Q3/2026'),/^4(?:[.,]0)?%?$/);
 assert.match(await cell(/^ROE/,'Q3/2026'),/11[.,]3/);
