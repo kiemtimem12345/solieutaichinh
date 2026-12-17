@@ -270,7 +270,7 @@
       "private_only": true,
       "evidence_ledger": "reports/source-audits/NLG-2026Q3-visual-vnd-reviewed-H1.json",
       "reason": "9M code33 less than EY H1 by 22595489762 VND. Do not publish negative gross loan receipts or presume gross repayments comparable. Quarterly net CFF and cash bridge exact, 9M original retained. Other income and expense each cross-vintage delta -1523366756 VND, zero net profit impact; preserve direct columns.",
-      "next_evidence_step": "Net analytical row live; reopen only on signed comparable gross cash evidence; no repeat signed notes.",
+      "next_evidence_step": "R16: no repeat or wait for redundant confirmation. Retain verified fields, no unverified standalone CFO or gross borrowing. Proceed GEG after CI/production.",
       "new_visual_evidence": {
         "date": "2026-12-16",
         "sources": [
@@ -339,7 +339,15 @@
       ],
       "release_commit": "1a65ee447b07e6f19dfd1f4f882547169c57aa6f",
       "validation_run": 49829148751,
-      "production_run": 49829148592
+      "production_run": 49829148592,
+      "r16_disposition": {
+        "status": "closed_current_source_search_nonblocking",
+        "official_h1_reviewed_is_canonical": true,
+        "missing_fields": "retain_null_no_invention",
+        "reopen_only": "specific new official evidence",
+        "do_not_repeat": true,
+        "next_ticker": "GEG"
+      }
     },
     {
       "id": "VHM-2026Q3-code22-vintage",
@@ -1263,7 +1271,7 @@
       ],
       "reason": "Reviewed H1 note37 printed p63 confirms opening cash reduction 12,686,000,000 and equivalents reduction 22,446,056,810 VND. Exact Q1 to reviewed H1 opening reconciliation; no signed restatement of current-year Q1 CFO.",
       "evidence_ledger": "data/financials-NLG.json",
-      "next_evidence_step": "Seek comparable signed Q1 CFO or FY2026 audit; no repeat note37 or release mixed-vintage CFO. CFI/CFF already separately released.",
+      "next_evidence_step": "R16: no repeat or wait for redundant confirmation. Retain verified fields, no unverified standalone CFO or gross borrowing. Proceed GEG after CI/production.",
       "opening_evidence": {
         "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2491148/20260820%20-%20NLG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20soat%20xet%20ban%20nien%202026.pdf#page=65",
         "printed_page": 63,
@@ -1274,6 +1282,21 @@
         "h1_original_vnd": 6781220022525,
         "original_to_reviewed_delta_vnd": -2047336988,
         "residual_vnd": 0
+      },
+      "r16_disposition": {
+        "status": "closed_current_source_search_nonblocking",
+        "official_h1_reviewed_is_canonical": true,
+        "missing_fields": "retain_null_no_invention",
+        "reopen_only": "specific new official evidence",
+        "do_not_repeat": true,
+        "next_ticker": "GEG"
+      },
+      "r16_canonical_h1_b03": {
+        "status": "candidate_pending_CI_production",
+        "source_audit": "reports/source-audits/NLG-2026Q3-visual-vnd-reviewed-H1.json",
+        "verified_field_count": 16,
+        "original_immutable": true,
+        "quarter_release": false
       }
     },
     {
