@@ -133,3 +133,14 @@ assert.equal(ctx.detail(invalid,'VHM','asset_disposal_proceeds'),null);
 const badSign=structuredClone(q3);badSign.investment_disbursements=9183911;badSign.financial_line_items_rejected_fields=[];badSign.financial_line_items_manually_verified_fields.push('investment_disbursements');
 assert.equal(ctx.detail(badSign,'VHM','investment_disbursements'),null);
 console.log('PASS VHM Note41 10 rows and exact bridge; 119 approved detail cells, 7 withheld, audit basis and scope/sign guards');
+
+const hcmRowsR16=read('data/financials-HCM.json').items;
+const hcmQ2R16=hcmRowsR16.find(x=>x.period==='2026-Q2');
+const hcmH1R16=read('reports/source-audits/HCM-2026Q3-visual-exact-vnd-cash-vintage.json').h1_reviewed_exact_vnd;
+const hcmMapR16={"operating_cash_flow":"cfo","investing_cash_flow":"cfi","financing_cash_flow":"cff","net_cash_change":"net","cash_beginning":"opening","cash_ending":"closing"};
+ctx.cashflowBasisSelect.value='ytd';
+for(const [k,c] of Object.entries(hcmMapR16))assert.equal(Math.round(ctx.calc(hcmQ2R16,k,hcmRowsR16,'HCM')*1e6),hcmH1R16[c],k);
+assert.equal(hcmQ2R16.cash_beginning_reported_ytd,1208989);
+for(const mutate of [x=>x.source_validation.source_scope='consolidated',x=>x.report_type='BCTC hợp nhất',x=>x.source_validation.r16_reviewed_h1_b03.values_vnd.cash_ending++,x=>x.source_validation.r16_reviewed_h1_b03.source_pdf_sha256='invalid']){const bad=structuredClone(hcmQ2R16);mutate(bad);assert.equal(ctx.calc(bad,'operating_cash_flow',hcmRowsR16,'HCM'),null);}
+ctx.cashflowBasisSelect.value='quarter';for(const k of ["operating_cash_flow","net_cash_change","cash_beginning","cash_opening_basis_adjustment"])assert.equal(ctx.calc(hcmQ2R16,k,hcmRowsR16,'HCM'),null,k);
+console.log('PASS R16 HCM exact reviewed H1 B03, raw preserved, mixed-basis Q2 CFO/net/opening withheld');
