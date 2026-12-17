@@ -20,8 +20,8 @@
       42
     ]
   },
-  "access": "Official HOSE indexed PDF text, screenshots failed. No fresh page visual verification or HOSE PDF hash claimed. Previously archived issuer PDF is separate evidence.",
-  "source_visual_verified": false,
+  "access": "Full official HOSE PDF downloaded by bounded worker; five pending images visually inspected, all image hashes and artifact digest verified locally. Previously archived IR PDF is separate evidence.",
+  "source_visual_verified": true,
   "production_eligible": false,
   "unit": "VND",
   "b01_candidate_vnd": {
@@ -90,5 +90,38 @@
     "roe_percent": 13.774152170406097,
     "note": "Annualized H1 only, not standalone Q2, do not overwrite quarterly ROA/ROE."
   },
-  "next": "Obtain visual source evidence for new fields or verified archived page evidence; do not rerun previously verified 24 fields. Keep quarter hold and original data unchanged."
+  "next": "No repeat source retrieval. Attach exact verified detail and half-year ratios, CI and production; keep standalone Q2 B03 hold.",
+  "visual_proof": {
+    "run": 50018448986,
+    "artifact": 17099268260,
+    "artifact_sha256": "32b29d141251700527a5cd2625aab83819729eae9b07b5ad94cf0f8238bce786",
+    "pdf_sha256": "8230f3a86b9035206f543cda448c7121d6ea449a6cd5595362eecb2fbf7990c1",
+    "pdf_bytes": 13554353,
+    "pdf_page_count": 54,
+    "pages_1_based": [
+      8,
+      9,
+      11,
+      12,
+      42
+    ],
+    "printed_pages": [
+      5,
+      6,
+      8,
+      9,
+      39
+    ],
+    "page_sha256": {
+      "8": "bbf5e4cc8e48b239bb8eef3b9b2200516b59a762fd9a6b54d40c2ee6724cf2f3",
+      "9": "5c63e0fc43772909d51e8baacc4e40fb2c85df8d9a43e3a8a313239331053490",
+      "11": "431a7beb7edeba83dc45a809db35946603b7d314926b4814de71ef8fd1d05f77",
+      "12": "e89dc221000ac47453cf6753de29f377157accc65c9ae51fcb3f3d8179b52ac2",
+      "42": "49a36960523f97868c8df493ea5f7931817d7ca3256721cb95db35e93cf2ab9d"
+    },
+    "signed_date_visually_confirmed": "2026-08-25",
+    "all_28_fields_match": true,
+    "opening_balance_and_ownership_verified": true
+  },
+  "status": "source_verified_pending_CI"
 }
