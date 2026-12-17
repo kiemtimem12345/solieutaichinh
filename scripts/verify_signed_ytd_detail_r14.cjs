@@ -67,7 +67,9 @@ for(const g of Object.values(pp.groups)){
  assert.equal(Object.values(g.fields).reduce((s,f)=>s+f.vnd,0),g.total_vnd);
  for(const [concept,f] of Object.entries(g.fields)){
   mode.value='ytd';
-  assert.equal(Math.round(ctx.calc(parent,'signed_ytd_detail_'+concept,rows.GEG,'GEG')*1e6),f.vnd,concept);
+  const value=ctx.calc(parent,'signed_ytd_detail_'+concept,rows.GEG,'GEG');
+  assert.notEqual(value,null,concept);
+  assert.equal(Math.round(value*1e6),f.vnd,concept);
   mode.value='quarter';
   assert.equal(ctx.calc(parent,'signed_ytd_detail_'+concept,rows.GEG,'GEG'),null);pc++;
  }
