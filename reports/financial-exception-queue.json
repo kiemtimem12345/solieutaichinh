@@ -696,7 +696,7 @@
       ],
       "reason": "HOSE signed reviewed H1 Note VIII.3 comparative table (printed p47, PDF p50) explicitly confirms TT99 reclassification of restricted term deposits and accrued deposit interest. Opening difference exact, no authority to allocate Q1/Q2 flows. Secondary rounded CFO supports reviewed-H1-minus-original-Q1 candidate only.",
       "evidence_ledger": "data/financials-DPG.json",
-      "next_evidence_step": "DPG reviewed H1 verified presentation closed. Only reopen three standalone Q2 flows with newly identified comparable Q1 or official quantified reconciliation. Do not repeat alternate sources already checked; continue HHV under R15.",
+      "next_evidence_step": "R16: skip current exhausted search; do not wait or repeat. Retain official reviewed H1 and verified fields; missing standalone Q2 remains null. Reopen only on specific new official evidence; proceed to NLG.",
       "opening_reclassification_evidence": {
         "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2492921/20260827%20-%20DPG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%2006%20thang%20dau%20nam%202026_signed.pdf#page=50",
         "access": "indexed PDF text retrieved; screenshot failed, visual verification not claimed",
@@ -961,6 +961,20 @@
           "unexplained_arithmetic_residual_after_separate_basis_difference": 0
         },
         "decision": "Both are exact arithmetic differences of official reported cumulative totals, not verified standalone cash flows. Opening-basis differences are distinct noncash comparison adjustments, not allocated to CFO/CFI/CFF. Retain reviewed H1 standard and quarter quarantine. No code or public financial snapshot change."
+      },
+      "r16_disposition": {
+        "date": "2026-12-17",
+        "status": "closed_current_source_search_nonblocking",
+        "official_h1_reviewed_is_canonical": true,
+        "missing_standalone_quarter_fields": [
+          "operating_cash_flow",
+          "investing_cash_flow",
+          "financing_cash_flow"
+        ],
+        "missing_values": "retain_null_no_invention",
+        "reopen_only": "new specific official comparable Q1 or quantified official reconciliation",
+        "do_not_repeat": true,
+        "next_ticker": "NLG"
       }
     },
     {
@@ -979,7 +993,7 @@
       ],
       "reason": "CFF Q2 -304155088578 VND verified by three signed sources, 25/25 PR CI and production SHA256 smoke. Original YTD retained. CFO/CFI still withheld: H1 original opening differs from Q1 by -15039808794 VND; reviewed H1 differs by -15027854887 VND.",
       "evidence_ledger": "reports/source-audits/HHV-2026Q2-financing-three-signed-sources.json",
-      "next_evidence_step": "Do not repeat recovered 63/2026/CBTT-HHV / 722/2026/HHV letter or bank-loan collateral comparison. Only reopen on comparable signed Q1 or March 31 restricted deposit detail with quantified reclassification and affected B03 section allocation; continue next ticker if no new source.",
+      "next_evidence_step": "R16: skip current exhausted search; do not wait or repeat. Retain official reviewed H1 and verified fields; missing standalone Q2 remains null. Reopen only on specific new official evidence; proceed to NLG.",
       "pending_release_fields": [],
       "released_fields": [
         "financing_cash_flow"
@@ -1130,6 +1144,19 @@
           "june30_collateral_minus_restricted": -10325598312
         },
         "decision": "Collateral note is not equivalent to restricted cash: different balances at BOTH comparable dates, and reviewed V.14 includes construction contract guarantees as well as credit agreements, term <=3 months. Cannot use March 31 collateral amount as restricted-cash adjustment. No standalone CFO/CFI release."
+      },
+      "r16_disposition": {
+        "date": "2026-12-17",
+        "status": "closed_current_source_search_nonblocking",
+        "official_h1_reviewed_is_canonical": true,
+        "missing_standalone_quarter_fields": [
+          "operating_cash_flow",
+          "investing_cash_flow"
+        ],
+        "missing_values": "retain_null_no_invention",
+        "reopen_only": "new specific official comparable Q1 or quantified official reconciliation",
+        "do_not_repeat": true,
+        "next_ticker": "NLG"
       }
     },
     {
