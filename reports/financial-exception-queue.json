@@ -729,10 +729,11 @@
         }
       ],
       "latest_targeted_source_check": {
-        "date": "2026-12-16",
-        "url": "https://www.datphuong.com.vn/documents/tap-doan-dat-phuong/bao-cao-tai-chinh",
-        "result": "Issuer index lists original Q1 dated 29 April, original Q2 dated 30 July, reviewed H1 dated 27 August and Q3 dated 29 October; no revised Q1 in visible 2026 list.",
-        "checkpoint_validation_run": 49747971216
+        "date": "2026-12-17",
+        "catalog": "https://www.datphuong.com.vn/documents/tap-doan-dat-phuong/bao-cao-tai-chinh?year=2026",
+        "reviewed_H1_IR": "https://www.datphuong.com.vn/storage/bctc/2026/bctc-hop-nhat-6t-dau-nam-2026-n.pdf",
+        "reviewed_H1_HOSE": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2492921/20260827%20-%20DPG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%2006%20thang%20dau%20nam%202026_signed.pdf",
+        "finding": "Official 2026 index lists initial Q1/H1 and reviewed H1; no revised Q1 on visible page. Both reviewed H1 full PDF accesses failed in this web environment; no new visual proof of financing revision. Continue only on new document/targeted recovery, no repeat original."
       },
       "new_original_financing_evidence": {
         "ledger": "reports/source-audits/DPG-2026Q2-original-financing-R14.json",
@@ -762,7 +763,7 @@
       ],
       "reason": "CFF Q2 -304155088578 VND verified by three signed sources, 25/25 PR CI and production SHA256 smoke. Original YTD retained. CFO/CFI still withheld: H1 original opening differs from Q1 by -15039808794 VND; reviewed H1 differs by -15027854887 VND.",
       "evidence_ledger": "reports/source-audits/HHV-2026Q2-financing-three-signed-sources.json",
-      "next_evidence_step": "Verify detail PR and production; retain CFO/CFI hold. Only reopen these sections with comparable signed Q1 or explicit cash-equivalent classification bridge. No repeat financing sources.",
+      "next_evidence_step": "Financing totals and eight detail cells live. Reopen only CFO/CFI with comparable signed Q1 or explicit cash-equivalent classification bridge; no repeat released financing sources.",
       "pending_release_fields": [],
       "released_fields": [
         "financing_cash_flow"
@@ -785,7 +786,7 @@
         }
       ],
       "financing_detail_release": {
-        "status": "source_verified_runtime_pass_pending_CI",
+        "status": "CI_main_production_verified",
         "ledger": "reports/source-audits/HHV-2026Q2-financing-three-signed-sources.json",
         "quarter_vnd": {
           "31": 0,
@@ -793,7 +794,10 @@
           "34": -405809002831,
           "35": -3353550788
         },
-        "verified_cells": 8
+        "verified_cells": 8,
+        "commit": "1a7db85fb47b25d9ffe53445f283a4a7cd34a2a7",
+        "validation_run": 49959052986,
+        "production_run": 49959053094
       },
       "latest_catalog_check": {
         "date": "2026-12-17",
@@ -818,7 +822,7 @@
       ],
       "reason": "Previously accepted issuer YTD: signed Q2 Note 11 proves 11,422,218,903 VND pledged deposits transferred from B01 code112 to code165. Missing comparable 31 March pledged amount; independent quarterly B03 not verified.",
       "evidence_ledger": "data/financials-GEG.json",
-      "next_evidence_step": "Reopen only on signed 31 March pledged deposit balance with comparable B03 allocation, corrected Q1 or FY2026 audit; do not repeat Q1/Q2 original retrieval.",
+      "next_evidence_step": "After detail CI/production, no repeat original Q1/H1 or Q3. Reopen Q2 quarterly hold only for signed comparable March31 pledged amount plus B03 bridge, or FY2026 audited evidence.",
       "opening_reclassification_vnd": 11422218903,
       "accepted_ytd_source": true,
       "followup_period": "2026-FY",
@@ -828,7 +832,20 @@
           "url": "https://dulieu.nguoiquansat.vn/bao-cao-tai-chinh/GEG/cdkt",
           "observation": "Q2 cash equivalents 45,835.03 million differs from original 34,765.037349 million; source vintage/scope not established. No replacement."
         }
-      ]
+      ],
+      "processing_status": "accepted_original_ytd_processing_complete_source_exception_open",
+      "signed_ytd_detail_release": {
+        "status": "runtime_verified_pending_CI",
+        "ledger": "reports/source-audits/GEG-IDC-2026-signed-ytd-detail-R14.json",
+        "periods": [
+          "2026-Q1",
+          "2026-Q2",
+          "2026-Q3"
+        ],
+        "approved_detail_cells": 77,
+        "scope": "consolidated, original YTD only",
+        "quarter_release": false
+      }
     },
     {
       "id": "IDC-2026Q2-primary-handover-gap",
@@ -847,7 +864,7 @@
       ],
       "reason": "Previously accepted issuer YTD: signed reviewed H1 Note 41 proves +890,796,892 VND noncash opening reclassification. Prior-year comparative B03 does not establish restated current Q1 under TT43.",
       "evidence_ledger": "data/financials-IDC.json",
-      "next_evidence_step": "Reopen only on signed current-year Q1 TT43 restatement or explicit comparable quarterly B03 bridge, or FY2026 audit; no repeat opening note verification.",
+      "next_evidence_step": "After detail CI/production, no repeat Q1/H1 or Note41. Reopen Q2 standalone only with signed TT43 current Q1 or explicit comparable B03 bridge, or FY2026 audited evidence.",
       "opening_reclassification_vnd": 890796892,
       "accepted_ytd_source": true,
       "followup_period": "2026-FY",
@@ -862,6 +879,19 @@
         "reviewed_H1_listing": "https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-633716-1.html",
         "published": "2026-09-07",
         "finding": "Official HNX listing confirms Vietnamese and English consolidated reviewed H1 and profit explanation; visible recent list does not identify restated Q1. No new B03 comparable basis established."
+      },
+      "processing_status": "accepted_original_ytd_processing_complete_source_exception_open",
+      "signed_ytd_detail_release": {
+        "status": "runtime_verified_pending_CI",
+        "ledger": "reports/source-audits/GEG-IDC-2026-signed-ytd-detail-R14.json",
+        "periods": [
+          "2026-Q1",
+          "2026-Q2",
+          "2026-Q3"
+        ],
+        "approved_detail_cells": 68,
+        "scope": "consolidated, original YTD only",
+        "quarter_release": false
       }
     },
     {

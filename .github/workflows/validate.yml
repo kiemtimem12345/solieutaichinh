@@ -83,6 +83,8 @@ jobs:
         run: node scripts/verify_tcx_cash_detail.cjs
       - name: Verify HHV financing detail and DPG original arithmetic
         run: node scripts/verify_hhv_financing_detail_r14.cjs
+      - name: Verify reusable signed YTD detail and scope gates
+        run: node scripts/verify_signed_ytd_detail_r14.cjs
       - name: Verify 7 quarters MBB bank P&L against signed B03a current-quarter sources
         run: python scripts/verify_mbb_income.py
       - name: Audit report scope and distinguish missing from unconfirmed
