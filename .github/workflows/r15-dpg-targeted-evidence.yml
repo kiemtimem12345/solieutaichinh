@@ -1,0 +1,33 @@
+name: R15 DPG targeted pending evidence recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [r15-dpg-targeted-evidence-20261217]
+    paths: ['.github/workflows/r15-dpg-targeted-evidence.yml', 'scripts/recover_dpg_reviewed_pending_pages.py']
+permissions:
+  contents: read
+concurrency:
+  group: r15-dpg-targeted-evidence
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PDF renderer only
+        run: python -m pip install --disable-pip-version-check 'PyMuPDF==1.26.5'
+      - name: Offline bounded page regression
+        run: python scripts/recover_dpg_reviewed_pending_pages.py --self-test
+      - name: Recover pending pages only
+        run: python scripts/recover_dpg_reviewed_pending_pages.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dpg-reviewed-pending-page-evidence
+          path: evidence/dpg-targeted/
+          retention-days: 30
+          if-no-files-found: ignore
