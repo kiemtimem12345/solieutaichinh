@@ -1864,7 +1864,25 @@
           "financing_cash_flow": -304155088578
         },
         "quarter_cashflow_partial_method": "CFF only: Q1 signed vs identical signed original and reviewed H1 financing components; other sections withheld",
-        "quarter_cashflow_partial_audit": "reports/source-audits/HHV-2026Q2-financing-three-signed-sources.json"
+        "quarter_cashflow_partial_audit": "reports/source-audits/HHV-2026Q2-financing-three-signed-sources.json",
+        "hhv_financing_detail": {
+          "status": "source_verified_partial_financing",
+          "scope": "consolidated",
+          "unit": "VND",
+          "source_audit": "reports/source-audits/HHV-2026Q2-financing-three-signed-sources.json",
+          "quarter_vnd": {
+            "share_issue_proceeds": 0,
+            "new_borrowings": 105007465041,
+            "borrowing_repayments": -405809002831,
+            "finance_lease_principal_repayments": -3353550788
+          },
+          "ytd_vnd": {
+            "share_issue_proceeds": 497157030000,
+            "new_borrowings": 164031721806,
+            "borrowing_repayments": -742391176220,
+            "finance_lease_principal_repayments": -5734618858
+          }
+        }
       },
       "published_at": "2026-07-31",
       "source_archive_file": "reports/raw/HHV/auto-hhv-20261021/87f6b65a84fa3698.pdf",

@@ -1,0 +1,95 @@
+{
+  "ticker": "DPG",
+  "period": "2026-Q2",
+  "scope": "consolidated",
+  "unit": "VND",
+  "sources": [
+    {
+      "url": "https://www.datphuong.com.vn/storage/bctc/2026/bctc-hop-nhat-q1-2026.pdf",
+      "signed_date": "2026-04-29",
+      "pdf_pages": [
+        3,
+        9,
+        10,
+        11
+      ],
+      "visual_verified": true
+    },
+    {
+      "url": "https://www.datphuong.com.vn/storage/bctc/2026/bctc-hop-nhat-q2-2026.pdf",
+      "signed_date": "2026-07-29",
+      "pdf_pages": [
+        3,
+        9,
+        10,
+        11
+      ],
+      "visual_verified": true
+    }
+  ],
+  "original_q1": {
+    "cff": {
+      "31": 655217023448,
+      "32": -38874000000,
+      "33": 948367370204,
+      "34": -502084870566,
+      "35": 0,
+      "36": -59235900000
+    },
+    "cfi": {
+      "21": -505059960578,
+      "22": 0,
+      "23": 0,
+      "24": -352360400000,
+      "25": 0,
+      "26": 0,
+      "27": 9036783403
+    },
+    "cash_beginning": 796256459555,
+    "cash_ending": 834166280417
+  },
+  "original_h1": {
+    "cff": {
+      "31": 655423693448,
+      "32": -38874000000,
+      "33": 1940473656174,
+      "34": -920505451589,
+      "35": 0,
+      "36": -59235900000
+    },
+    "cfi": {
+      "21": -1187399206469,
+      "22": 800000000,
+      "23": 0,
+      "24": -401103800000,
+      "25": 0,
+      "26": 0,
+      "27": 14496165058
+    },
+    "cash_beginning": 711256459555,
+    "cash_ending": 815345394475
+  },
+  "quarter_financing_arithmetic": {
+    "31": 206670000,
+    "32": 0,
+    "33": 992106285970,
+    "34": -418420581023,
+    "35": 0,
+    "36": 0
+  },
+  "checks": {
+    "q1_cff": 0,
+    "h1_cff": 0,
+    "q2_cff": 0,
+    "q1_cfi": 0,
+    "h1_cfi": 0,
+    "q1_cash": 0,
+    "h1_cash": 0
+  },
+  "original_quarter_cff": 573892374947,
+  "reviewed_quarter_cff_candidate": 544232495425,
+  "reviewed_H1_access": "Issuer and HOSE reviewed PDF direct access failed this turn; no visual verification of reviewed financing rows claimed.",
+  "source_anomaly": "Code24 printed negative in both signed original investing statements. Preserve as printed; do not label as positive gross receipt or swap codes.",
+  "decision": "Original financing subtotal and components independently reconcile, but reviewed H1 CFF differs by 29,659,879,522 VND. No comparable reviewed component proof; keep all official Q2 aggregate holds. No repeat verified original pages.",
+  "production_eligible": false
+}
