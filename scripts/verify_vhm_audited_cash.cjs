@@ -144,3 +144,18 @@ assert.equal(hcmQ2R16.cash_beginning_reported_ytd,1208989);
 for(const mutate of [x=>x.source_validation.source_scope='consolidated',x=>x.report_type='BCTC hợp nhất',x=>x.source_validation.r16_reviewed_h1_b03.values_vnd.cash_ending++,x=>x.source_validation.r16_reviewed_h1_b03.source_pdf_sha256='invalid']){const bad=structuredClone(hcmQ2R16);mutate(bad);assert.equal(ctx.calc(bad,'operating_cash_flow',hcmRowsR16,'HCM'),null);}
 ctx.cashflowBasisSelect.value='quarter';for(const k of ["operating_cash_flow","net_cash_change","cash_beginning","cash_opening_basis_adjustment"])assert.equal(ctx.calc(hcmQ2R16,k,hcmRowsR16,'HCM'),null,k);
 console.log('PASS R16 HCM exact reviewed H1 B03, raw preserved, mixed-basis Q2 CFO/net/opening withheld');
+
+const plxRowsR16=read('data/financials-PLX.json').items;
+const plxH1R16=plxRowsR16.find(x=>x.period==='2026-Q2'&&x.source_validation.source_scope==='consolidated');
+const plxParentR16=plxRowsR16.find(x=>x.period==='2026-Q3'&&x.source_validation.scope==='parent_company');
+ctx.cashflowBasisSelect.value='ytd';
+for(const [k,n] of Object.entries({"operating_cash_flow":944543255439,"investing_cash_flow":5978833725139,"financing_cash_flow":-8177652997261,"net_cash_change":-1254276016683,"cash_beginning":7591431856806,"foreign_exchange_effect":8824959861,"cash_ending":6345980799984}))assert.equal(Math.round(ctx.calc(plxH1R16,k,plxRowsR16,'PLX')*1e6),n,k);
+for(const [k,n] of Object.entries({"operating_cash_flow":-3435516597061,"investing_cash_flow":-2575747123895,"financing_cash_flow":5966101543718,"net_cash_change":42491837762,"dividends_paid":-1393990271569}))assert.equal(Math.round(ctx.calc(plxParentR16,k,[plxParentR16],'PLX')*1e6),n,k);
+assert.equal(ctx.calc(plxParentR16,'cash_beginning',[plxParentR16],'PLX'),null);
+assert.equal(ctx.calc(plxH1R16,'capital_expenditure',plxRowsR16,'PLX'),null);
+const badPLX=structuredClone(plxParentR16);badPLX.source_validation.r16_as_printed_b03.values_vnd.financing_cash_flow=6053755558718;
+assert.equal(ctx.calc(badPLX,'financing_cash_flow',[badPLX],'PLX'),null);
+ctx.cashflowBasisSelect.value='quarter';
+for(const k of ['operating_cash_flow','investing_cash_flow','financing_cash_flow','net_cash_change'])assert.equal(ctx.calc(plxParentR16,k,[plxParentR16],'PLX'),null,k);
+assert.equal(Math.round(ctx.calc(plxH1R16,'operating_cash_flow',plxRowsR16,'PLX')*1e6),-8151521210218);
+console.log('PASS PLX R16 reviewed H1 and printed parent 9M, original quarter unchanged');

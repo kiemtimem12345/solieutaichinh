@@ -31,7 +31,18 @@ assert.match(await page.locator('#stockStatementHead').innerText(),/Kiểm toán
 await page.screenshot({path:'plx-quarter-browser.png',fullPage:true});
 await page.locator('#stockCashflowBasis').selectOption('ytd');
 for(const [i,n] of [3990.4,-7319,-928.9].entries())assert.equal(number(await cell(labels[i],'Q4/2025')),n);
+for(const [i,n] of [944.5,5978.8,-8177.7].entries())assert.equal(number(await cell(labels[i],'Q2/2026')),n);
+assert.match(await page.locator('#stockStatementHead').innerText(),/Soát xét 6T/);
 await page.locator('#stockReportBasis').selectOption('separate');
+for(const [i,n] of [-3435.5,-2575.7,5966.1].entries())assert.equal(number(await cell(labels[i],'Q3/2026')),n);
+assert.match(await page.locator('#stockStatementHead').innerText(),/lệch CFF/);
+await page.locator('#stockCashflowBasis').selectOption('quarter');
+// Parent Q3 has no verified standalone cashflow, so the existing renderer
+// intentionally uses its no-data row rather than constructing empty cells.
+assert.equal(await page.locator('#stockTableBody .statement-no-data').count(),1);
+assert.equal(await page.locator('#stockTableBody td.statement-row-label').count(),0);
+assert.doesNotMatch(await page.locator('#stockStatementHead').innerText(),/lệch CFF/);
+await page.locator('#stockCashflowBasis').selectOption('ytd');
 assert.doesNotMatch(await page.locator('#stockStatementHead').innerText(),/Kiểm toán/);
 await page.locator('#stockReportBasis').selectOption('consolidated');
 await page.locator('[data-statement="ratios"]').click();

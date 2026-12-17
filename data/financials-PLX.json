@@ -2847,7 +2847,31 @@
         },
         "KPMG_reviewed_H1_financial_data_must_not_be_mixed_for_Q2_cash_quarter": true,
         "KPMG_reviewed_H1_cashflow_independent_vnd_residual_zero": true,
-        "cashflow_review_note": "Original H1 CFO 1,224,204,547,047, CFI 5,536,623,100,159, CFF -8,019,953,358,007 net -1,259,125,710,801; Q2 standalone is difference with signed Q1 same opening; KPMG reviewed H1 CFO 944,543,255,439 CFI 5,978,833,725,139 CFF -8,177,652,997,261 alternative version, not treated Q2 current."
+        "cashflow_review_note": "Original H1 CFO 1,224,204,547,047, CFI 5,536,623,100,159, CFF -8,019,953,358,007 net -1,259,125,710,801; Q2 standalone is difference with signed Q1 same opening; KPMG reviewed H1 CFO 944,543,255,439 CFI 5,978,833,725,139 CFF -8,177,652,997,261 alternative version, not treated Q2 current.",
+        "r16_reviewed_h1_b03": {
+          "status": "canonical_reviewed_ytd",
+          "scope": "consolidated",
+          "unit": "VND",
+          "period": "2026-H1",
+          "source_url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/PLX_Baocaotaichinh_6T_2026_Soatxet_Hopnhat.pdf?ver=39c44c02",
+          "source_pdf_sha256": "e26c0d58e991895d3704c6b2417953b2fd962255af5197a33e24ed944bf3ccd6",
+          "source_pages": [
+            12,
+            13
+          ],
+          "source_audit": "reports/source-audits/PLX-2026Q2-consolidated-signed-original-vnd.txt",
+          "values_vnd": {
+            "operating_cash_flow": 944543255439,
+            "investing_cash_flow": 5978833725139,
+            "financing_cash_flow": -8177652997261,
+            "net_cash_change": -1254276016683,
+            "cash_beginning": 7591431856806,
+            "foreign_exchange_effect": 8824959861,
+            "cash_ending": 6345980799984
+          },
+          "quarter_release": false,
+          "raw_preserved": true
+        }
       },
       "published_at": "2026-07-31",
       "source_archive_file": "reports/raw/PLX/auto-plx-20261021/925339daf7038fe2.pdf",
@@ -4069,6 +4093,30 @@
             "roa": 8.22,
             "roe": 22.86
           }
+        },
+        "r16_as_printed_b03": {
+          "status": "official_as_printed_unreconciled_ytd",
+          "scope": "parent_company",
+          "unit": "VND",
+          "period": "2026-9M",
+          "source_url": "https://files.petrolimex.com.vn/files/6783dc1271ff449e95b74a9520964169/application%3Dpdf/5011693c3c5240a0833bfaea0e7983a5/20261030%20-%20PLX%20-%20Bao%20cao%20tai%20chinh%20Cong%20ty%20m%E1%BA%B9%20Q3%20nam%202026.pdf",
+          "source_pdf_sha256": "a8073e73803664a01601be8b4e416cb33ec90bfd3eca05560bbed454edcbefef",
+          "source_pages": [
+            7,
+            8
+          ],
+          "source_regression": "scripts/verify_plx_issuer_q3.py",
+          "values_vnd": {
+            "operating_cash_flow": -3435516597061,
+            "investing_cash_flow": -2575747123895,
+            "financing_cash_flow": 5966101543718,
+            "net_cash_change": 42491837762,
+            "dividends_paid": -1393990271569
+          },
+          "section_residual_vnd": -87654015000,
+          "quarter_release": false,
+          "raw_preserved": true,
+          "source_note": "Official printed figures only; no correction implied. Financing components sum 6,053,755,558,718; printed CFF 5,966,101,543,718; net change printed 42,491,837,762. No other fields added; no quarterization."
         }
       },
       "net_profit": 1315029.909162,

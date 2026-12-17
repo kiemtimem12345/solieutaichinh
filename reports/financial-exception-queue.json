@@ -241,12 +241,15 @@
         "next_ticker": "PLX"
       },
       "r16_canonical_h1_b03": {
-        "status": "candidate_pending_CI_production",
+        "status": "CI_main_production_verified",
         "source_audit": "reports/source-audits/HCM-2026Q3-visual-exact-vnd-cash-vintage.json",
         "verified_fields": 6,
         "quarter_release": false,
         "raw_preserved": true,
-        "additional_q2_issue": "original rounded Q2 mixed-opening CFO/net blocked in renderer; raw retained"
+        "additional_q2_issue": "original rounded Q2 mixed-opening CFO/net blocked in renderer; raw retained",
+        "release_commit": "53f5d7f47577390ad2d5580b67768ada6ca5b696",
+        "validation_run": 50113708613,
+        "production_run": 50113708716
       }
     },
     {
@@ -1399,7 +1402,7 @@
       ],
       "reason": "ROA/ROE live verified; B03 CFF signed subtotal discrepancy remains 87654015000 VND.",
       "evidence_ledger": "data/financials-PLX.json",
-      "next_evidence_step": "Authenticated issuer amendment or explicit explanation only.",
+      "next_evidence_step": "R16: retain exact official parent printed YTD with visible discrepancy, no corrected subtotal or derived quarter. No repeat current source search.",
       "pending_ratio_fields": [],
       "ratio_evidence": "reports/source-audits/PLX-2026Q3-parent-ratios-original-reviewed-H1.json",
       "resolved_ratio_commit": "4e259af9a270c484c3a34468e729a9cf18e02617",
@@ -1412,6 +1415,22 @@
         ],
         "source": "https://w.petrolimex.com.vn/quan-he-nha-dau-tu.html",
         "result": "No matching new signed amendment established; direct HOSE PDF unavailable in web environment. Existing signed original CFF inconsistency and explicit whole-parent-B03 hold retained. No claim independent CFO/CFI release proof."
+      },
+      "r16_disposition": {
+        "status": "closed_current_source_search_nonblocking",
+        "official_printed_ytd_preserved": true,
+        "official_H1_reviewed_is_canonical": true,
+        "missing_fields": "retain_null_no_invention",
+        "reopen_only": "specific new official evidence",
+        "do_not_repeat": true
+      },
+      "r16_b03_release": {
+        "status": "candidate_pending_CI_production",
+        "consolidated_H1_reviewed_fields": 7,
+        "parent_original_printed_ytd_fields": 5,
+        "source_residual_vnd": -87654015000,
+        "quarter_release": false,
+        "raw_preserved": true
       }
     },
     {
