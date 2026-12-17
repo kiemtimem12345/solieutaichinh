@@ -696,7 +696,7 @@
       ],
       "reason": "HOSE signed reviewed H1 Note VIII.3 comparative table (printed p47, PDF p50) explicitly confirms TT99 reclassification of restricted term deposits and accrued deposit interest. Opening difference exact, no authority to allocate Q1/Q2 flows. Secondary rounded CFO supports reviewed-H1-minus-original-Q1 candidate only.",
       "evidence_ledger": "data/financials-DPG.json",
-      "next_evidence_step": "Verify R15 24-field canonical H1 presentation CI and production. Review conclusion indexed from HOSE; only seek remaining detailed reviewed fields, actual reviewed NCI equity/share evidence for canonical valuation, or comparable Q1 bridge. Secondary September listing not official replacement. No repeat verified pages.",
+      "next_evidence_step": "No repeat of 28 verified fields, five evidence pages, or 24 summary fields. Complete CI and production for verified detail/ratios. Only reopen standalone Q2 CFO/CFI/CFF with new comparable signed Q1 or quantified official bridge.",
       "opening_reclassification_evidence": {
         "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2492921/20260827%20-%20DPG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%2006%20thang%20dau%20nam%202026_signed.pdf#page=50",
         "access": "indexed PDF text retrieved; screenshot failed, visual verification not claimed",
@@ -852,13 +852,19 @@
           "decision": "Secondary label only; no matching new official audited document established. Do not infer supersession."
         },
         "canonical_summary_branch": {
-          "commit": "868472a736d8c38d03ef4798cc23d1dbcc002a5e",
-          "B01_fields": 8,
-          "B02_fields": 7,
-          "B03_fields": 9,
-          "period": "2026-H1",
-          "status": "pending_CI",
-          "original_raw_unchanged": true,
+          "status": "24_field_summary_production_verified",
+          "resolved_commit": "c11fdd54e69d8fef64bb15979a40e66201e286b3",
+          "production_run": 49988173721
+        },
+        "verified_detail": {
+          "status": "source_verified_pending_CI",
+          "fields": 28,
+          "ratios": 4,
+          "source_audit": "reports/source-audits/DPG-2026H1-reviewed-detail-R15-indexed.json",
+          "evidence_run": 50018448986,
+          "artifact_id": 17099268260,
+          "pdf_sha256": "8230f3a86b9035206f543cda448c7121d6ea449a6cd5595362eecb2fbf7990c1",
+          "render_commit": "f51d8071baa5f5a2652ecb468c98dc87d791409b",
           "quarter_release": false
         }
       }
