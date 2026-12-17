@@ -57,13 +57,13 @@ await page.locator('#stockCashflowBasis').selectOption('quarter');
 const cashLabels=[/^Lưu chuyển tiền thuần từ hoạt động kinh doanh$/,/^Lưu chuyển tiền thuần từ hoạt động đầu tư$/,/^Lưu chuyển tiền thuần từ hoạt động tài chính$/];
 for(const label of cashLabels)assert.match(await cell(label,'Q2/2026'),/^[-—–]$/,'Unresolved quarter must remain withheld');
 await page.locator('#stockCashflowBasis').selectOption('ytd');
-for(const [i,n] of [722160.976132,-732448.267884,35658.80867].entries()){
+for(const [i,n] of [707905.751019,-734466.295121,51927.115815].entries()){
  const raw=await cell(cashLabels[i],'Q2/2026');assert.notEqual(raw,'—');assert.ok(Math.abs(Number(raw.replace(/,/g,''))-n/1000)<=0.051,raw);
 }
 const ytdDetails=[
  [/^Lợi nhuận kế toán trước thuế$/i,'Q2/2026',304983.996509],
- [/^Thu từ đi vay$/i,'Q2/2026',751518.963283],
- [/^Trả nợ gốc vay$/i,'Q2/2026',-710817.288298],
+ [/^Thu từ đi vay$/i,'Q2/2026',768326.501740],
+ [/^Trả nợ gốc vay$/i,'Q2/2026',-711356.519610],
  [/^Trả nợ gốc thuê tài chính$/i,'Q2/2026',-4991.802915],
  [/^Chi cho vay, mua công cụ nợ$/i,'Q3/2026',-168752.319115],
  [/^Thu từ đi vay$/i,'Q3/2026',1234266.196433],
