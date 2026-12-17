@@ -1024,6 +1024,36 @@
         "production_run": 49808111944,
         "scope": "Original signed Q1/Q2 totals; Q2 gross capex remains null"
       }
+    },
+    {
+      "id": "GEG-2026Q3-parent-ytd-coverage-gap",
+      "ticker": "GEG",
+      "period": "2026-Q3",
+      "scope": "parent_only_B03a-DN",
+      "status": "text_candidate_pending_signed_visual_confirmation",
+      "priority": "targeted_source_recovery",
+      "production_eligible": false,
+      "blocks_sequential_processing": false,
+      "source_signed_original": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2509731/20261030%20-%20GEG%20-%20BCTC%20rieng%20le%20Q3.2026%20%2B%20giai%20trinh.pdf",
+      "secondary_text_candidate": "https://financialfilings.com/filings/cong-ty-co-phan-ien-gia-lai/interim-quarterly-report/2026/76054027/",
+      "candidate_only_exact_vnd": {
+        "operating_cash_flow_ytd": 217593679877,
+        "investing_cash_flow_ytd": 41628463504,
+        "financing_cash_flow_ytd": -244608566692,
+        "net_cash_flow_ytd": 14613576689,
+        "cash_beginning_ytd": 9335191789,
+        "exchange_rate_effect_ytd": -9760696,
+        "cash_ending_ytd": 23939007782
+      },
+      "candidate_arithmetic": {
+        "three_section_residual_vnd": 0,
+        "cash_bridge_residual_vnd": 0
+      },
+      "next_evidence_step": "Retrieve official signed parent B03a-DN pages for nine months 2026 from HOSE/issuer or authorized mirror; visually verify every candidate field and scope before publication; preserve existing verified Q3 standalone values. Direct PDF retrieval failed in current session.",
+      "resume_only_with_new_evidence": true,
+      "exclude_from_automatic_retry_without_new_source": true,
+      "user_visibility": "only_if_user_asks_which_tickers_or_periods_remain",
+      "created_for_project_date": "2026-12-17"
     }
   ],
   "source_routing_policy": {
