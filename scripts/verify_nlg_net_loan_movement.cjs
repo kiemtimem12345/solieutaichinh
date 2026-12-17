@@ -32,3 +32,12 @@ mode.value='ytd';assert.equal(Math.round(ctx.calc(r,field,rows,'NLG')*1e6),a.nin
 assert.equal(Math.round(ctx.calc(r,'new_borrowings',rows,'NLG')*1e6),n[1]);
 assert.equal(Math.round(ctx.calc(r,'borrowing_repayments',rows,'NLG')*1e6),n[2]);
 console.log('PASS NLG 9 exact net bank loan checks, derived net display, scope and gross quarter quarantine');
+
+const q2=rows.find(x=>x.period==='2026-Q2');
+const h1=read('reports/source-audits/NLG-2026Q3-visual-vnd-reviewed-H1.json').h1_reviewed_exact_vnd;
+const p=q2.source_validation.r16_reviewed_h1_b03;
+for(const [k,n] of Object.entries(p.values_vnd)) {assert.equal(n,h1[k]);assert.equal(Math.round(ctx.calc(q2,k==='cash_beginning_reported_ytd'?'cash_beginning':k,rows,'NLG')*1e6),n,k);}
+assert.equal(Math.round(q2.operating_cash_flow_ytd*1e6),-1087390948867);
+for(const mutate of [x=>x.source_validation.source_scope='issuer_standalone',x=>x.source_validation.r16_reviewed_h1_b03.values_vnd.cash_ending++,x=>x.source_validation.r16_reviewed_h1_b03.verified_mirror_sha256='invalid']){const bad=structuredClone(q2);mutate(bad);assert.equal(ctx.calc(bad,'operating_cash_flow',rows,'NLG'),null);}
+mode.value='quarter';assert.equal(ctx.calc(q2,'operating_cash_flow',rows,'NLG'),null);assert.equal(Math.round(ctx.calc(q2,'investing_cash_flow',rows,'NLG')*1e6),-32836025177);assert.equal(Math.round(ctx.calc(q2,'financing_cash_flow',rows,'NLG')*1e6),-625861955809);
+console.log('PASS R16 NLG 16 reviewed H1 B03 fields, first-issued raw immutable, quarter quarantine and existing verified CFI/CFF intact');
