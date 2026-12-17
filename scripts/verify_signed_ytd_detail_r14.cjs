@@ -30,7 +30,7 @@ for(const e of proof.entries){
  }
  mode.value='ytd';
  const key='signed_ytd_detail_borrowings';
- for(const mutate of [r=>r.report_type='BCTC riêng lẻ',r=>r.source_validation.scope_validation_required=true,r=>r.source_validation.source_scope='parent_company',r=>r.source_validation.signed_b03_ytd_detail.unit='million VND',r=>{r.source_validation.signed_b03_ytd_detail.source_pdf_sha256='invalid';r.source_validation.signed_b03_ytd_detail.source_identity_kind='invalid';},r=>r.financial_line_items_rejected_fields.push(p.groups.financing.fields.borrowings.key),r=>r[p.groups.financing.fields.borrowings.key]+=0.000001,r=>r.source_validation.signed_b03_ytd_detail.groups.financing.fields.borrowings.vnd+=1]){
+ for(const mutate of [r=>r.report_type='BCTC riêng lẻ',r=>r.source_validation.scope_validation_required=true,r=>r.source_validation.source_scope='parent_company',r=>r.source_validation.signed_b03_ytd_detail.unit='million VND',r=>{r.source_validation.signed_b03_ytd_detail.source_pdf_sha256='invalid';r.source_validation.signed_b03_ytd_detail.source_identity_kind='invalid';},r=>{r.financial_line_items_rejected_fields=[...(r.financial_line_items_rejected_fields||[]),p.groups.financing.fields.borrowings.key];},r=>r[p.groups.financing.fields.borrowings.key]+=0.000001,r=>r.source_validation.signed_b03_ytd_detail.groups.financing.fields.borrowings.vnd+=1]){
   const bad=structuredClone(r);mutate(bad);assert.equal(ctx.calc(bad,key,rows[e.ticker],e.ticker),null);
  }
  assert.equal(ctx.calc(r,key,rows[e.ticker],e.ticker==='IDC'?'GEG':'IDC'),null);
