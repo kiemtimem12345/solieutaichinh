@@ -1473,7 +1473,42 @@
         "source_scope_verified": true,
         "scope_validation_required": false,
         "scope_evidence_audit": "reports/source-audits/HCM-2025Q1-2026Q3-pb-checkpoint.json",
-        "scope_review_method": "issuer B01 and two prospectus text disclosures, AGM proposal crosscheck; no new visual claim"
+        "scope_review_method": "issuer B01 and two prospectus text disclosures, AGM proposal crosscheck; no new visual claim",
+        "r16_reviewed_h1_b03": {
+          "status": "canonical_reviewed_ytd",
+          "scope": "issuer_standalone",
+          "unit": "VND",
+          "period": "2026-H1",
+          "source_audit": "reports/source-audits/HCM-2026Q3-visual-exact-vnd-cash-vintage.json",
+          "source_pdf_sha256": "b15b4a7c48009c332acc7806e3e5863e5164acc74c33a9514dd5a7c9566ac75f",
+          "source_pages": [
+            15,
+            16
+          ],
+          "values_vnd": {
+            "operating_cash_flow": 4054514912070,
+            "investing_cash_flow": -5315262088,
+            "financing_cash_flow": -5227873586061,
+            "net_cash_change": -1178673936079,
+            "cash_beginning": 3381062619328,
+            "cash_ending": 2202388683249
+          },
+          "quarter_release": false,
+          "raw_preserved": true,
+          "source_note": "Previously recorded signed reviewed H1 exact amounts; no new PDF retrieval claimed. Original H1 raw is rounded and opening field is prior quarter closing, not annual opening."
+        },
+        "quarter_cashflow_blocked_fields": [
+          "operating_cash_flow",
+          "net_cash_change",
+          "cash_beginning",
+          "cash_opening_basis_adjustment"
+        ],
+        "r16_q2_comparability": {
+          "status": "mixed_opening_basis_derived_values_withheld",
+          "raw_quarter_cash_bridge_residual_vnd": -320499000000,
+          "reviewed_opening_minus_original_q1_opening_approx_vnd": -320500380672,
+          "note": "Previously stored rounded quarter CFO and net do not reconcile to observed cash change; do not display as verified separate-quarter values. Original raw retained. Existing CFI/CFF not changed."
+        }
       },
       "current_assets": 41094101,
       "cash_and_equivalents": 2202389,
