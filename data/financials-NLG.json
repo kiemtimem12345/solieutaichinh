@@ -2733,6 +2733,35 @@
           "share_visual_verified": true,
           "audit": "reports/source-audits/NLG-2026Q2-original-and-reviewed-H1-cash-vintage.json",
           "volume_crosscheck_status": "matched"
+        },
+        "r16_reviewed_h1_b03": {
+          "status": "canonical_reviewed_ytd",
+          "scope": "consolidated",
+          "unit": "VND",
+          "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2491148/20260820%20-%20NLG%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20soat%20xet%20ban%20nien%202026.pdf",
+          "verified_mirror": "https://static2.vietstock.vn/vietstock/2026/8/21/20260820___nlg___bao_cao_tai_chinh_hop_nhat_soat_xet_ban_nien_2026.pdf",
+          "verified_mirror_sha256": "a97844569ffb3727f23d2adcb5ac121684c021a057e5ecab85db617679857274",
+          "source_audit": "reports/source-audits/NLG-2026Q3-visual-vnd-reviewed-H1.json",
+          "review_date": "2026-08-17",
+          "values_vnd": {
+            "operating_cash_flow": -1085343611879,
+            "investing_cash_flow": -1181784099843,
+            "financing_cash_flow": -744326150991,
+            "net_cash_change": -3011453862713,
+            "cash_beginning_reported_ytd": 6779172685537,
+            "cash_ending": 3767718822824,
+            "capital_expenditure": -1061117630,
+            "asset_disposal_proceeds": 0,
+            "investment_disbursements": -1832125389438,
+            "investment_recoveries": 820300221581,
+            "equity_investment_disbursements": -312425000000,
+            "investment_income_received": 143527185644,
+            "noncontrolling_capital_contributions": 63000000000,
+            "new_borrowings": 761581180107,
+            "borrowing_repayments": -1097828674715,
+            "dividends_paid": -471078656383
+          },
+          "quarter_release": false
         }
       },
       "current_assets": 17261031.552149,

@@ -56,8 +56,8 @@ for(const [label,val] of [[/^Lưu chuyển tiền thuần từ hoạt động đ
  const raw=await cell(label,'Q2/2026');assert.notEqual(raw,'—');assert.ok(Math.abs(number(raw)-val)<=0.501,raw);
 }
 await page.locator('#stockCashflowBasis').selectOption('ytd');
-assert.ok(Math.abs(number(await cell(cfo,'Q2/2026'))-(-1087390.948867))<=0.501);
-console.log('PASS seven P/B and Q2 original H1 CFO preserved, mixed-vintage quarter CFO withheld');
+for(const [label,val] of [[cfo,-1085343.611879],[/^Lưu chuyển tiền thuần từ hoạt động đầu tư$/,-1181784.099843],[/^Lưu chuyển tiền thuần từ hoạt động tài chính$/,-744326.150991],[/^Lưu chuyển tiền thuần trong kỳ$/,-3011453.862713],[/^Tiền và tương đương tiền đầu kỳ$/,6779172.685537],[/^Tiền và tương đương tiền cuối kỳ$/,3767718.822824]]) assert.ok(Math.abs(number(await cell(label,'Q2/2026'))-val)<=0.501,label);
+console.log('PASS seven P/B and Q2 reviewed H1 displayed, mixed-vintage quarter CFO withheld');
 
 await page.locator('#stockReportBasis').selectOption('separate');
 await page.waitForFunction(()=>!document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
