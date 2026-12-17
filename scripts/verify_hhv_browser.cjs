@@ -38,8 +38,10 @@ assert.equal(await cell(/^Lưu chuyển tiền thuần từ hoạt động đầ
 assert.equal(await cell(/^Lưu chuyển tiền thuần từ hoạt động tài chính$/,'Q3/2026'),'-180.1');
 await page.screenshot({path:'hhv-quarter-browser.png',fullPage:true});
 await page.locator('#stockCashflowBasis').selectOption('ytd');
-assert.equal(await cell(/^Lưu chuyển tiền thuần từ hoạt động kinh doanh$/,'Q2/2026'),'620.6');
+assert.equal(await cell(/^Lưu chuyển tiền thuần từ hoạt động kinh doanh$/,'Q2/2026'),'621');
 assert.equal(await cell(/^Lưu chuyển tiền thuần từ hoạt động tài chính$/,'Q2/2026'),'-86.9');
+assert.match(await page.locator('#stockStatementHead').innerText(),/Soát xét 6T/);
+for(const [label,n] of [[/^Lưu chuyển tiền thuần từ hoạt động kinh doanh$/,621.021245868],[/^Lưu chuyển tiền thuần từ hoạt động đầu tư$/,-612.012459808],[/^Tiền và tương đương tiền đầu kỳ$/,571.735568582],[/^Tiền và tương đương tiền cuối kỳ$/,493.807311370]])assert.ok(Math.abs(Number((await cell(label,'Q2/2026')).replace(/,/g,''))-n)<=0.051,String(label));
 await checkDetails(ytdDetail,1000,0.051);
 await page.locator('#stockUnit').selectOption('million');
 await checkDetails(ytdDetail,1,0.501);
