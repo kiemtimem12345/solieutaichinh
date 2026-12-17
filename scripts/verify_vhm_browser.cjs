@@ -40,6 +40,17 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  assert.match(await cell(disposal,'Q3/2026'),/^[-—–]$/);
  for(const [i,n] of [-1719228,4716440,-1802935].entries())await check(labels[i],n,'Q4/2025');
  await check(disposal,2157280,'Q4/2025');
+ const loanOut=/^Chi cho vay, mua công cụ nợ$/;
+ const loanIn=/^Thu hồi cho vay, công cụ nợ$/;
+ const borrowing=/^Thu từ đi vay$/;
+ assert.equal(await cell(loanOut,'Q3/2025'),'—');
+ assert.equal(await cell(loanIn,'Q3/2025'),'—');
+ assert.equal(await cell(loanOut,'Q2/2026'),'—');
+ assert.equal(await cell(borrowing,'Q4/2025'),'—');
+ await check(loanOut,-21198510,'Q4/2025');
+ await check(loanIn,37983551,'Q4/2025');
+ await check(loanOut,-3104080);
+
  await check(/^Tiền và tương đương tiền cuối kỳ$/i,49961891,'Q4/2025');
  const auditedHead=page.locator('#stockStatementHead th').filter({hasText:'Q4/2025'});
  assert.match(await auditedHead.innerText(),/Kiểm toán/);
@@ -47,6 +58,11 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
  await page.locator('#stockCashflowBasis').selectOption('ytd');
  for(const [i,n] of [41189141,-78087978,58080605].entries())await check(labels[i],n,'Q4/2025');
  await check(disposal,4660874,'Q4/2025');
+ await check(loanOut,-35399908,'Q4/2025');
+ await check(loanIn,46089440,'Q4/2025');
+ await check(borrowing,137179577,'Q4/2025');
+ await check(loanOut,-17136271);
+
  for(const [i,n] of [181069884,-259780979,69156052].entries())await check(labels[i],n);
  await page.locator('[data-statement="ratios"]').click();
  for(const [label,n] of [[/^ROA \(%\)$/i,7.51],[/^ROE \(%\)$/i,31.08]]){
