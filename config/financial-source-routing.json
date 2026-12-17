@@ -1,5 +1,5 @@
 {
-  "version": "R14-2026-12-16",
+  "version": "R15-2026-12-17",
   "purpose": "Route public document discovery by exchange, distinguish source authority from transport, and avoid repeat retrieval.",
   "catalogs": {
     "HOSE": "https://www.hsx.vn/",
@@ -13,24 +13,24 @@
   "priority": {
     "HOSE": [
       "HOSE",
-      "IR",
       "SSC",
+      "IR",
       "VietstockFinance",
       "WiData",
       "CafeF"
     ],
     "HNX": [
       "HNX",
-      "IR",
       "SSC",
+      "IR",
       "VietstockFinance",
       "WiData",
       "CafeF"
     ],
     "UPCOM": [
       "HNX",
-      "IR",
       "SSC",
+      "IR",
       "VietstockFinance",
       "WiData",
       "CafeF"
@@ -95,6 +95,11 @@
       "title": "SSC 2024 one-stop disclosure announcement",
       "url": "https://ssc.gov.vn/webcenter/portal/ubck/pages_r/l/chitit?dDocName=APPSSCGOVVN1620142366&dID=145854",
       "note": "HNX periodic and extraordinary submissions through HNX from 2024-03-08; do not treat IDS public access as mandatory for listed reports."
+    },
+    {
+      "title": "SSC one-stop disclosure system",
+      "url": "https://ssc.gov.vn/webcenter/portal/ubck/pages_r/l/chitit?dDocName=APPSSCGOVVN1620142296",
+      "note": "Public disclosure is not an audit or approval of figures by SSC."
     }
   ],
   "policy": {
@@ -122,5 +127,29 @@
     "WiData": "widata.vn",
     "CafeF": "cafef.vn"
   },
-  "reference_hnx_public_portal": "https://cbinfo.hnx.vn/vi-vn/cophieu-etfs/chi-tiet-chung-khoan-uc-gdh.html"
+  "reference_hnx_public_portal": "https://cbinfo.hnx.vn/vi-vn/cophieu-etfs/chi-tiet-chung-khoan-uc-gdh.html",
+  "canonical_report_policy": {
+    "applies_to": "same issuer, scope, period and accounting basis",
+    "version_priority": [
+      "verified_signed_amendment",
+      "audited",
+      "reviewed",
+      "issuer_original"
+    ],
+    "official_disclosure_channels": [
+      "SSC",
+      "HOSE",
+      "HNX"
+    ],
+    "require_signed_report": true,
+    "require_reconciled_affected_fields": true,
+    "require_version_scope_period_match": true,
+    "disclosure_is_not_regulator_audit_approval": true,
+    "retain_original_immutable": true,
+    "require_coherent_b01_b02_b03_basis": true,
+    "quarter_derivation": "Only comparable signed periods or explicit quantified reconciliation; otherwise retain null. Reviewed H1 is canonical for H1, not independently verified Q2.",
+    "secondary_sources": "discovery or crosscheck only",
+    "qualified_opinion": "inspect affected fields and withhold if not reconciled",
+    "reopen_completed": "Only specific new evidence or a higher-priority verified version; no wholesale historical rerun"
+  }
 }
