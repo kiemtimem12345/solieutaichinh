@@ -2588,6 +2588,146 @@
           "closing_equity_vnd": "6761059916446",
           "net_profit_vnd": "263653973396",
           "annualization_factor": 4
+        },
+        "signed_b03_ytd_detail": {
+          "status": "source_verified_original_ytd_detail",
+          "ticker": "GEG",
+          "period": "2026-Q1",
+          "scope": "consolidated",
+          "unit": "VND",
+          "source_pdf_sha256": "d8dade2f270452432a190bedddb46736523cc3a74b783ae1a2f82b76a5e74d5b",
+          "source_audit": "reports/source-audits/GEG-IDC-2026-signed-ytd-detail-R14.json",
+          "source_regression": "scripts/verify_geg_q1_2026_source.py",
+          "groups": {
+            "adjustments": {
+              "total_key": "cf_cash_before_wc_ytd",
+              "total_vnd": 647013283761,
+              "fields": {
+                "pretax": {
+                  "key": "cf_pretax_ytd",
+                  "vnd": 286415279000
+                },
+                "depreciation": {
+                  "key": "cf_depreciation_ytd",
+                  "vnd": 199422731526
+                },
+                "provisions": {
+                  "key": "cf_provisions_ytd",
+                  "vnd": 0
+                },
+                "fx_revaluation": {
+                  "key": "cf_fx_revaluation_ytd",
+                  "vnd": 0
+                },
+                "investment_gains": {
+                  "key": "cf_investment_gains_ytd",
+                  "vnd": -3941994609
+                },
+                "interest_expense": {
+                  "key": "cf_interest_expense_ytd",
+                  "vnd": 165232291642
+                },
+                "other_adjustments": {
+                  "key": "cf_other_adjustments_ytd",
+                  "vnd": -115023798
+                }
+              }
+            },
+            "operating": {
+              "total_key": "operating_cash_flow_ytd",
+              "total_vnd": 213327143465,
+              "fields": {
+                "before_wc": {
+                  "key": "cf_cash_before_wc_ytd",
+                  "vnd": 647013283761
+                },
+                "receivables": {
+                  "key": "cf_receivables_change_ytd",
+                  "vnd": -157716318870
+                },
+                "inventory": {
+                  "key": "cf_inventory_change_ytd",
+                  "vnd": -7238631260
+                },
+                "payables": {
+                  "key": "cf_payables_change_ytd",
+                  "vnd": -10170629906
+                },
+                "prepaid": {
+                  "key": "cf_prepaid_change_ytd",
+                  "vnd": -8580112979
+                },
+                "interest_paid": {
+                  "key": "cf_interest_paid_ytd",
+                  "vnd": -156360211979
+                },
+                "taxes_paid": {
+                  "key": "cf_taxes_paid_ytd",
+                  "vnd": -62003567915
+                },
+                "other_operating_paid": {
+                  "key": "cf_other_operating_paid_ytd",
+                  "vnd": -31616667387
+                }
+              }
+            },
+            "investing": {
+              "total_key": "investing_cash_flow_ytd",
+              "total_vnd": -26739175041,
+              "fields": {
+                "capex": {
+                  "key": "capital_expenditure_ytd",
+                  "vnd": -74740950292
+                },
+                "disposal": {
+                  "key": "cf_fixed_asset_disposal_proceeds_ytd",
+                  "vnd": 0
+                },
+                "loans_out": {
+                  "key": "cf_loans_issued_ytd",
+                  "vnd": 0
+                },
+                "loans_in": {
+                  "key": "cf_loans_recovered_ytd",
+                  "vnd": 47075000000
+                },
+                "equity_investment": {
+                  "key": "cf_equity_investment_ytd",
+                  "vnd": 0
+                },
+                "interest_dividends_received": {
+                  "key": "cf_interest_dividends_received_ytd",
+                  "vnd": 926775251
+                }
+              }
+            },
+            "financing": {
+              "total_key": "financing_cash_flow_ytd",
+              "total_vnd": -167121630611,
+              "fields": {
+                "share_issue": {
+                  "key": "cf_share_issue_ytd",
+                  "vnd": 0
+                },
+                "borrowings": {
+                  "key": "cf_borrowing_proceeds_ytd",
+                  "vnd": 118768900472
+                },
+                "repayments": {
+                  "key": "cf_borrowing_repayments_ytd",
+                  "vnd": -283300842033
+                },
+                "lease_repayments": {
+                  "key": "cf_finance_lease_repayments_ytd",
+                  "vnd": -2561189850
+                },
+                "dividends": {
+                  "key": "dividends_paid_ytd",
+                  "vnd": -28499200
+                }
+              }
+            }
+          }
         }
       },
       "published_at": "2026-05-04",
@@ -3175,6 +3315,142 @@
           "closing_equity_vnd": "6751029650784",
           "net_profit_vnd": "8152005814",
           "annualization_factor": 4
+        },
+        "signed_b03_ytd_detail": {
+          "status": "source_verified_original_ytd_detail",
+          "ticker": "GEG",
+          "period": "2026-Q2",
+          "scope": "consolidated",
+          "unit": "VND",
+          "source_pdf_sha256": "e5c84e9cb42b1698481b12f426544cfad517894d46d3d0f37a1e9e53575f00d5",
+          "source_audit": "reports/source-audits/GEG-IDC-2026-signed-ytd-detail-R14.json",
+          "source_regression": "scripts/verify_geg_q2_2026_source.py",
+          "groups": {
+            "adjustments": {
+              "total_key": "cf_cash_before_wc_ytd",
+              "total_vnd": 1048288344450,
+              "fields": {
+                "pretax": {
+                  "key": "cf_pretax_ytd",
+                  "vnd": 304983996509
+                },
+                "depreciation": {
+                  "key": "cf_depreciation_ytd",
+                  "vnd": 404404530469
+                },
+                "provisions": {
+                  "key": "cf_provisions_ytd",
+                  "vnd": 1156859171
+                },
+                "fx_revaluation": {
+                  "key": "cf_fx_revaluation_ytd",
+                  "vnd": -13217270
+                },
+                "investment_gains": {
+                  "key": "cf_investment_gains_ytd",
+                  "vnd": -10713097230
+                },
+                "interest_expense": {
+                  "key": "cf_interest_expense_ytd",
+                  "vnd": 348469272801
+                }
+              }
+            },
+            "operating": {
+              "total_key": "operating_cash_flow_ytd",
+              "total_vnd": 722160976132,
+              "fields": {
+                "before_wc": {
+                  "key": "cf_cash_before_wc_ytd",
+                  "vnd": 1048288344450
+                },
+                "receivables": {
+                  "key": "cf_receivables_change_ytd",
+                  "vnd": 87083031311
+                },
+                "inventory": {
+                  "key": "cf_inventory_change_ytd",
+                  "vnd": -13191184944
+                },
+                "payables": {
+                  "key": "cf_payables_change_ytd",
+                  "vnd": 36260498591
+                },
+                "prepaid": {
+                  "key": "cf_prepaid_change_ytd",
+                  "vnd": 9738268995
+                },
+                "interest_paid": {
+                  "key": "cf_interest_paid_ytd",
+                  "vnd": -341139349268
+                },
+                "taxes_paid": {
+                  "key": "cf_taxes_paid_ytd",
+                  "vnd": -68498499208
+                },
+                "other_operating_paid": {
+                  "key": "cf_other_operating_paid_ytd",
+                  "vnd": -36380133795
+                }
+              }
+            },
+            "investing": {
+              "total_key": "investing_cash_flow_ytd",
+              "total_vnd": -732448267884,
+              "fields": {
+                "capex": {
+                  "key": "capital_expenditure_ytd",
+                  "vnd": -653270670725
+                },
+                "disposal": {
+                  "key": "cf_fixed_asset_disposal_proceeds_ytd",
+                  "vnd": 0
+                },
+                "loans_out": {
+                  "key": "cf_loans_issued_ytd",
+                  "vnd": -115203030549
+                },
+                "loans_in": {
+                  "key": "cf_loans_recovered_ytd",
+                  "vnd": 98487676704
+                },
+                "equity_investment": {
+                  "key": "cf_equity_investment_ytd",
+                  "vnd": -66364596131
+                },
+                "interest_dividends_received": {
+                  "key": "cf_interest_dividends_received_ytd",
+                  "vnd": 3902352817
+                }
+              }
+            },
+            "financing": {
+              "total_key": "financing_cash_flow_ytd",
+              "total_vnd": 35658808670,
+              "fields": {
+                "share_issue": {
+                  "key": "cf_share_issue_ytd",
+                  "vnd": 20000000
+                },
+                "borrowings": {
+                  "key": "cf_borrowing_proceeds_ytd",
+                  "vnd": 751518963283
+                },
+                "repayments": {
+                  "key": "cf_borrowing_repayments_ytd",
+                  "vnd": -710817288298
+                },
+                "lease_repayments": {
+                  "key": "cf_finance_lease_repayments_ytd",
+                  "vnd": -4991802915
+                },
+                "dividends": {
+                  "key": "dividends_paid_ytd",
+                  "vnd": -71063400
+                }
+              }
+            }
+          }
         }
       },
       "published_at": "2026-07-30",
