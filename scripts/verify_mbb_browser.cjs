@@ -57,9 +57,22 @@ assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).en
 await page.locator('#hang-hoa [data-domestic-category="materials"]').click();
 await page.locator('#domesticProductSelect').selectOption('1');
 assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).endsWith('/gia-xi-mang-hom-nay'));
-await page.locator('#hang-hoa [data-domestic-category="overview"]').click();
-assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).endsWith('/gia-ca-thi-truong-viet-nam'));
+assert.equal(await page.locator('#hang-hoa [data-domestic-category="overview"]').count(),0);
+assert.equal(await page.locator('#hang-hoa [data-domestic-category]').count(),6);
+await page.locator('#hang-hoa [data-domestic-category="meat-seafood"]').click();
+assert.equal(await page.locator('#domesticProductSelect option').count(),4);
+for(const [value,slug] of [['0','heo-hoi'],['1','thit-trung'],['2','thuy-san'],['3','tom']]){
+ await page.locator('#domesticProductSelect').selectOption(value);
+ assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).endsWith('/gia-'+slug+'-hom-nay'));
+}
+await page.locator('#hang-hoa [data-domestic-category="other"]').click();
+assert.equal(await page.locator('#domesticProductSelect option').count(),2);
+for(const [value,slug] of [['0','trai-cay'],['1','rau-cu']]){
+ await page.locator('#domesticProductSelect').selectOption(value);
+ assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).endsWith('/gia-'+slug+'-hom-nay'));
+}
 await page.locator('#hang-hoa [data-domestic-category="agriculture"]').click();
+assert.equal(await page.locator('#domesticProductSelect option').count(),6);
 await page.locator('#domesticProductSelect').selectOption('1');
 assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-tieu-hom-nay'));
 await page.locator('#domesticProductSelect').selectOption('0');
