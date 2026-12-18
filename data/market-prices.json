@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "fetchedAt": "2026-12-18",
-  "sourceName": "EIA, Bộ Công Thương và các nguồn ghi riêng từng chuỗi; ngày quan sát khác thời điểm tải",
+  "sourceName": "EIA, Bộ Công Thương và các nguồn ghi riêng từng chuỗi; ngày quan sát khác thời điểm tải; World Bank Pink Sheet (giá bình quân tháng, công bố 02/12/2026)",
   "data": [
     {
       "id": 37827,
@@ -384,6 +384,1926 @@
         }
       ],
       "scope": "domestic"
+    },
+    {
+      "id": "wb-monthly-anglo-coal",
+      "name": "Than đá Australia",
+      "label": "Coal, Australia",
+      "group": "energy",
+      "unit": "USD/tấn",
+      "value": 146.4,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nang-luong",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 147.1
+        },
+        {
+          "date": "2026-10-31",
+          "value": 152.3
+        },
+        {
+          "date": "2026-11-30",
+          "value": 146.4
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-sa-coal",
+      "name": "Than đá Nam Phi",
+      "label": "Coal, South Africa",
+      "group": "energy",
+      "unit": "USD/tấn",
+      "value": 100.8,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nang-luong",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 98.2
+        },
+        {
+          "date": "2026-10-31",
+          "value": 100
+        },
+        {
+          "date": "2026-11-30",
+          "value": 100.8
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-brent",
+      "name": "Dầu thô Brent",
+      "label": "Crude oil, Brent",
+      "group": "energy",
+      "unit": "USD/thùng",
+      "value": 95.3,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nang-luong",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 116.8
+        },
+        {
+          "date": "2026-10-31",
+          "value": 125
+        },
+        {
+          "date": "2026-11-30",
+          "value": 95.3
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-dubai",
+      "name": "Dầu thô Dubai",
+      "label": "Crude oil, Dubai",
+      "group": "energy",
+      "unit": "USD/thùng",
+      "value": 90.2,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nang-luong",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 93.3
+        },
+        {
+          "date": "2026-10-31",
+          "value": 102.7
+        },
+        {
+          "date": "2026-11-30",
+          "value": 90.2
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-wti",
+      "name": "Dầu thô WTI",
+      "label": "Crude oil, WTI",
+      "group": "energy",
+      "unit": "USD/thùng",
+      "value": 86.9,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nang-luong",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 96.9
+        },
+        {
+          "date": "2026-10-31",
+          "value": 97.7
+        },
+        {
+          "date": "2026-11-30",
+          "value": 86.9
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-gas-eu",
+      "name": "Khí tự nhiên châu Âu",
+      "label": "Natural gas, Europe",
+      "group": "energy",
+      "unit": "USD/MMBtu",
+      "value": 28.37,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nang-luong",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 25.42
+        },
+        {
+          "date": "2026-10-31",
+          "value": 28.5
+        },
+        {
+          "date": "2026-11-30",
+          "value": 28.37
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-gas-us",
+      "name": "Khí tự nhiên Mỹ",
+      "label": "Natural gas, U.S.",
+      "group": "energy",
+      "unit": "USD/MMBtu",
+      "value": 2.94,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nang-luong",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 2.95
+        },
+        {
+          "date": "2026-10-31",
+          "value": 2.96
+        },
+        {
+          "date": "2026-11-30",
+          "value": 2.94
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-lng-japan",
+      "name": "LNG Nhật Bản",
+      "label": "Liquefied natural gas, Japan",
+      "group": "energy",
+      "unit": "USD/MMBtu",
+      "value": 16.66,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nang-luong",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 16.26
+        },
+        {
+          "date": "2026-10-31",
+          "value": 16.2
+        },
+        {
+          "date": "2026-11-30",
+          "value": 16.66
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-aluminum",
+      "name": "Nhôm",
+      "label": "Aluminum",
+      "group": "metals",
+      "unit": "USD/tấn",
+      "value": 3093,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-kim-loai",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 3283
+        },
+        {
+          "date": "2026-10-31",
+          "value": 3061
+        },
+        {
+          "date": "2026-11-30",
+          "value": 3093
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-copper",
+      "name": "Đồng",
+      "label": "Copper",
+      "group": "metals",
+      "unit": "USD/tấn",
+      "value": 13109,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-kim-loai",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 14474
+        },
+        {
+          "date": "2026-10-31",
+          "value": 14508
+        },
+        {
+          "date": "2026-11-30",
+          "value": 13109
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-iron-ore",
+      "name": "Quặng sắt",
+      "label": "Iron ore",
+      "group": "metals",
+      "unit": "USD/tấn khô",
+      "value": 90.6,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-kim-loai",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 97.7
+        },
+        {
+          "date": "2026-10-31",
+          "value": 90.8
+        },
+        {
+          "date": "2026-11-30",
+          "value": 90.6
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-lead",
+      "name": "Chì",
+      "label": "Lead",
+      "group": "metals",
+      "unit": "USD/tấn",
+      "value": 1837,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-kim-loai",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 1873
+        },
+        {
+          "date": "2026-10-31",
+          "value": 1860
+        },
+        {
+          "date": "2026-11-30",
+          "value": 1837
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-nickel",
+      "name": "Nickel",
+      "label": "Nickel",
+      "group": "metals",
+      "unit": "USD/tấn",
+      "value": 15646,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-kim-loai",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 16324
+        },
+        {
+          "date": "2026-10-31",
+          "value": 15436
+        },
+        {
+          "date": "2026-11-30",
+          "value": 15646
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-tin",
+      "name": "Thiếc",
+      "label": "Tin",
+      "group": "metals",
+      "unit": "USD/tấn",
+      "value": 44151,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-kim-loai",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 53712
+        },
+        {
+          "date": "2026-10-31",
+          "value": 51696
+        },
+        {
+          "date": "2026-11-30",
+          "value": 44151
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-zinc",
+      "name": "Kẽm",
+      "label": "Zinc",
+      "group": "metals",
+      "unit": "USD/tấn",
+      "value": 3735,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-kim-loai",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 4021
+        },
+        {
+          "date": "2026-10-31",
+          "value": 3818
+        },
+        {
+          "date": "2026-11-30",
+          "value": 3735
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-gold",
+      "name": "Vàng",
+      "label": "Gold",
+      "group": "metals",
+      "unit": "USD/ounce troy",
+      "value": 3821,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-kim-loai",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 4319
+        },
+        {
+          "date": "2026-10-31",
+          "value": 4105
+        },
+        {
+          "date": "2026-11-30",
+          "value": 3821
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-silver",
+      "name": "Bạc",
+      "label": "Silver",
+      "group": "metals",
+      "unit": "USD/ounce troy",
+      "value": 47.4,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-kim-loai",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 64.6
+        },
+        {
+          "date": "2026-10-31",
+          "value": 57
+        },
+        {
+          "date": "2026-11-30",
+          "value": 47.4
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-platinum",
+      "name": "Bạch kim",
+      "label": "Platinum",
+      "group": "metals",
+      "unit": "USD/ounce troy",
+      "value": 1421,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-kim-loai",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 1784
+        },
+        {
+          "date": "2026-10-31",
+          "value": 1621
+        },
+        {
+          "date": "2026-11-30",
+          "value": 1421
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-cocoa",
+      "name": "Cacao",
+      "label": "Cocoa",
+      "group": "agriculture",
+      "unit": "USD/kg",
+      "value": 5.34,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 5.92
+        },
+        {
+          "date": "2026-10-31",
+          "value": 5.75
+        },
+        {
+          "date": "2026-11-30",
+          "value": 5.34
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-arabica",
+      "name": "Cà phê Arabica",
+      "label": "Coffee, Arabica",
+      "group": "agriculture",
+      "unit": "USD/kg",
+      "value": 7.05,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 7.26
+        },
+        {
+          "date": "2026-10-31",
+          "value": 7.4
+        },
+        {
+          "date": "2026-11-30",
+          "value": 7.05
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-robusta",
+      "name": "Cà phê Robusta",
+      "label": "Coffee, Robusta",
+      "group": "agriculture",
+      "unit": "USD/kg",
+      "value": 3.32,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 3.69
+        },
+        {
+          "date": "2026-10-31",
+          "value": 3.63
+        },
+        {
+          "date": "2026-11-30",
+          "value": 3.32
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-tea",
+      "name": "Chè – bình quân",
+      "label": "Tea, average",
+      "group": "agriculture",
+      "unit": "USD/kg",
+      "value": 2.93,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 2.86
+        },
+        {
+          "date": "2026-10-31",
+          "value": 2.88
+        },
+        {
+          "date": "2026-11-30",
+          "value": 2.93
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-rubber-rss3",
+      "name": "Cao su RSS3",
+      "label": "Rubber, RSS3",
+      "group": "agriculture",
+      "unit": "USD/kg",
+      "value": 2.68,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 2.75
+        },
+        {
+          "date": "2026-10-31",
+          "value": 2.83
+        },
+        {
+          "date": "2026-11-30",
+          "value": 2.68
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-rubber-tsr20",
+      "name": "Cao su TSR20",
+      "label": "Rubber, TSR20",
+      "group": "agriculture",
+      "unit": "USD/kg",
+      "value": 2.42,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 2.41
+        },
+        {
+          "date": "2026-10-31",
+          "value": 2.55
+        },
+        {
+          "date": "2026-11-30",
+          "value": 2.42
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-cotton",
+      "name": "Bông",
+      "label": "Cotton",
+      "group": "agriculture",
+      "unit": "USD/kg",
+      "value": 1.99,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 2.1
+        },
+        {
+          "date": "2026-10-31",
+          "value": 2
+        },
+        {
+          "date": "2026-11-30",
+          "value": 1.99
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-maize",
+      "name": "Ngô",
+      "label": "Maize",
+      "group": "agriculture",
+      "unit": "USD/tấn",
+      "value": 211.8,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 239.6
+        },
+        {
+          "date": "2026-10-31",
+          "value": 220.3
+        },
+        {
+          "date": "2026-11-30",
+          "value": 211.8
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-wheat-hrw",
+      "name": "Lúa mì HRW Mỹ",
+      "label": "Wheat, U.S., HRW",
+      "group": "agriculture",
+      "unit": "USD/tấn",
+      "value": 281,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 347
+        },
+        {
+          "date": "2026-10-31",
+          "value": 317
+        },
+        {
+          "date": "2026-11-30",
+          "value": 281
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-wheat-srw",
+      "name": "Lúa mì SRW Mỹ",
+      "label": "Wheat, U.S., SRW",
+      "group": "agriculture",
+      "unit": "USD/tấn",
+      "value": 239.4,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 278.6
+        },
+        {
+          "date": "2026-10-31",
+          "value": 260.3
+        },
+        {
+          "date": "2026-11-30",
+          "value": 239.4
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-rice-vn5",
+      "name": "Gạo Việt Nam 5% tấm",
+      "label": "Rice, Vietnam 5%",
+      "group": "agriculture",
+      "unit": "USD/tấn",
+      "value": 437.1,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 418.5
+        },
+        {
+          "date": "2026-10-31",
+          "value": 413.9
+        },
+        {
+          "date": "2026-11-30",
+          "value": 437.1
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-rice-th5",
+      "name": "Gạo Thái Lan 5% tấm",
+      "label": "Rice, Thailand 5%",
+      "group": "agriculture",
+      "unit": "USD/tấn",
+      "value": 512,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 482
+        },
+        {
+          "date": "2026-10-31",
+          "value": 489
+        },
+        {
+          "date": "2026-11-30",
+          "value": 512
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-rice-th25",
+      "name": "Gạo Thái Lan 25% tấm",
+      "label": "Rice, Thailand 25%",
+      "group": "agriculture",
+      "unit": "USD/tấn",
+      "value": 496,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 461
+        },
+        {
+          "date": "2026-10-31",
+          "value": 472
+        },
+        {
+          "date": "2026-11-30",
+          "value": 496
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-rice-tha1",
+      "name": "Gạo Thái Lan A1",
+      "label": "Rice, Thailand A1",
+      "group": "agriculture",
+      "unit": "USD/tấn",
+      "value": 495.1,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 473.2
+        },
+        {
+          "date": "2026-10-31",
+          "value": 467.4
+        },
+        {
+          "date": "2026-11-30",
+          "value": 495.1
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-soybeans",
+      "name": "Đậu nành",
+      "label": "Soybeans",
+      "group": "agriculture",
+      "unit": "USD/tấn",
+      "value": 508,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 524
+        },
+        {
+          "date": "2026-10-31",
+          "value": 515
+        },
+        {
+          "date": "2026-11-30",
+          "value": 508
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-soymeal",
+      "name": "Bột đậu nành",
+      "label": "Soybean meal",
+      "group": "agriculture",
+      "unit": "USD/tấn",
+      "value": 450,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 447
+        },
+        {
+          "date": "2026-10-31",
+          "value": 453
+        },
+        {
+          "date": "2026-11-30",
+          "value": 450
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-soyoil",
+      "name": "Dầu đậu nành",
+      "label": "Soybean oil",
+      "group": "agriculture",
+      "unit": "USD/tấn",
+      "value": 1420,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 1615
+        },
+        {
+          "date": "2026-10-31",
+          "value": 1546
+        },
+        {
+          "date": "2026-11-30",
+          "value": 1420
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-palmoil",
+      "name": "Dầu cọ",
+      "label": "Palm oil",
+      "group": "agriculture",
+      "unit": "USD/tấn",
+      "value": 1086,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 1180
+        },
+        {
+          "date": "2026-10-31",
+          "value": 1125
+        },
+        {
+          "date": "2026-11-30",
+          "value": 1086
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-palmkernel",
+      "name": "Dầu hạt cọ",
+      "label": "Palmkernel oil",
+      "group": "agriculture",
+      "unit": "USD/tấn",
+      "value": 2630,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 2355
+        },
+        {
+          "date": "2026-10-31",
+          "value": 2287
+        },
+        {
+          "date": "2026-11-30",
+          "value": 2630
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-coconutoil",
+      "name": "Dầu dừa",
+      "label": "Coconut oil",
+      "group": "agriculture",
+      "unit": "USD/tấn",
+      "value": 2134,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 2079
+        },
+        {
+          "date": "2026-10-31",
+          "value": 2029
+        },
+        {
+          "date": "2026-11-30",
+          "value": 2134
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-groundnuts",
+      "name": "Lạc",
+      "label": "Groundnuts",
+      "group": "agriculture",
+      "unit": "USD/tấn",
+      "value": 1638,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 1563
+        },
+        {
+          "date": "2026-10-31",
+          "value": 1600
+        },
+        {
+          "date": "2026-11-30",
+          "value": 1638
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-groundnut-oil",
+      "name": "Dầu lạc",
+      "label": "Groundnut oil",
+      "group": "agriculture",
+      "unit": "USD/tấn",
+      "value": 1848,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 1860
+        },
+        {
+          "date": "2026-10-31",
+          "value": 1850
+        },
+        {
+          "date": "2026-11-30",
+          "value": 1848
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-fishmeal",
+      "name": "Bột cá",
+      "label": "Fish meal",
+      "group": "agriculture",
+      "unit": "USD/tấn",
+      "value": 2800,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 2916
+        },
+        {
+          "date": "2026-10-31",
+          "value": 2840
+        },
+        {
+          "date": "2026-11-30",
+          "value": 2800
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-sugar",
+      "name": "Đường thế giới",
+      "label": "Sugar, World",
+      "group": "agriculture",
+      "unit": "USD/kg",
+      "value": 0.39,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 0.41
+        },
+        {
+          "date": "2026-10-31",
+          "value": 0.43
+        },
+        {
+          "date": "2026-11-30",
+          "value": 0.39
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-sugar-eu",
+      "name": "Đường EU",
+      "label": "Sugar, EU",
+      "group": "agriculture",
+      "unit": "USD/kg",
+      "value": 0.36,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 0.38
+        },
+        {
+          "date": "2026-10-31",
+          "value": 0.37
+        },
+        {
+          "date": "2026-11-30",
+          "value": 0.36
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-sugar-us",
+      "name": "Đường Mỹ",
+      "label": "Sugar, U.S.",
+      "group": "agriculture",
+      "unit": "USD/kg",
+      "value": 0.9,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 0.85
+        },
+        {
+          "date": "2026-10-31",
+          "value": 0.92
+        },
+        {
+          "date": "2026-11-30",
+          "value": 0.9
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-banana-eu",
+      "name": "Chuối châu Âu",
+      "label": "Bananas, EU",
+      "group": "agriculture",
+      "unit": "USD/kg",
+      "value": 1.08,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 1.12
+        },
+        {
+          "date": "2026-10-31",
+          "value": 1.1
+        },
+        {
+          "date": "2026-11-30",
+          "value": 1.08
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-banana-us",
+      "name": "Chuối Mỹ",
+      "label": "Bananas, U.S.",
+      "group": "agriculture",
+      "unit": "USD/kg",
+      "value": 1.21,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 1.12
+        },
+        {
+          "date": "2026-10-31",
+          "value": 1.18
+        },
+        {
+          "date": "2026-11-30",
+          "value": 1.21
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-orange",
+      "name": "Cam",
+      "label": "Oranges",
+      "group": "agriculture",
+      "unit": "USD/kg",
+      "value": 0.72,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 0.79
+        },
+        {
+          "date": "2026-10-31",
+          "value": 0.75
+        },
+        {
+          "date": "2026-11-30",
+          "value": 0.72
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-urea",
+      "name": "Urê Đông Âu",
+      "label": "Urea, E. Europe",
+      "group": "materials",
+      "unit": "USD/tấn",
+      "value": 414.4,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 407.5
+        },
+        {
+          "date": "2026-10-31",
+          "value": 420
+        },
+        {
+          "date": "2026-11-30",
+          "value": 414.4
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-dap",
+      "name": "Phân DAP",
+      "label": "DAP",
+      "group": "materials",
+      "unit": "USD/tấn",
+      "value": 779.8,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 800.6
+        },
+        {
+          "date": "2026-10-31",
+          "value": 803.1
+        },
+        {
+          "date": "2026-11-30",
+          "value": 779.8
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-kcl",
+      "name": "Kali KCl",
+      "label": "Potassium chloride",
+      "group": "materials",
+      "unit": "USD/tấn",
+      "value": 354.3,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 367.5
+        },
+        {
+          "date": "2026-10-31",
+          "value": 357.5
+        },
+        {
+          "date": "2026-11-30",
+          "value": 354.3
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-tsp",
+      "name": "Phân lân TSP",
+      "label": "TSP",
+      "group": "materials",
+      "unit": "USD/tấn",
+      "value": 675.6,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 690
+        },
+        {
+          "date": "2026-10-31",
+          "value": 692
+        },
+        {
+          "date": "2026-11-30",
+          "value": 675.6
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-phosphate",
+      "name": "Quặng phốt phát",
+      "label": "Phosphate rock",
+      "group": "materials",
+      "unit": "USD/tấn",
+      "value": 130,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 170
+        },
+        {
+          "date": "2026-10-31",
+          "value": 170
+        },
+        {
+          "date": "2026-11-30",
+          "value": 130
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-logs-africa",
+      "name": "Gỗ tròn châu Phi",
+      "label": "Logs, Africa",
+      "group": "materials",
+      "unit": "USD/m³",
+      "value": 387.3,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 402.9
+        },
+        {
+          "date": "2026-10-31",
+          "value": 392.1
+        },
+        {
+          "date": "2026-11-30",
+          "value": 387.3
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-logs-asia",
+      "name": "Gỗ tròn Đông Nam Á",
+      "label": "Logs, S.E. Asia",
+      "group": "materials",
+      "unit": "USD/m³",
+      "value": 187.2,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 190.3
+        },
+        {
+          "date": "2026-10-31",
+          "value": 188.5
+        },
+        {
+          "date": "2026-11-30",
+          "value": 187.2
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-sawn-africa",
+      "name": "Gỗ xẻ châu Phi",
+      "label": "Sawnwood, Africa",
+      "group": "materials",
+      "unit": "USD/m³",
+      "value": 634.7,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 642.9
+        },
+        {
+          "date": "2026-10-31",
+          "value": 636.8
+        },
+        {
+          "date": "2026-11-30",
+          "value": 634.7
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-sawn-asia",
+      "name": "Gỗ xẻ Đông Nam Á",
+      "label": "Sawnwood, S.E. Asia",
+      "group": "materials",
+      "unit": "USD/m³",
+      "value": 722,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 731.3
+        },
+        {
+          "date": "2026-10-31",
+          "value": 724.3
+        },
+        {
+          "date": "2026-11-30",
+          "value": 722
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-plywood",
+      "name": "Ván ép",
+      "label": "Plywood",
+      "group": "materials",
+      "unit": "US cent/tấm",
+      "value": 343.4,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-nong-san",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 349.1
+        },
+        {
+          "date": "2026-10-31",
+          "value": 345.8
+        },
+        {
+          "date": "2026-11-30",
+          "value": 343.4
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-beef",
+      "name": "Thịt bò",
+      "label": "Beef",
+      "group": "meat-seafood",
+      "unit": "USD/kg",
+      "value": 7.02,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-thuc-pham",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 6.86
+        },
+        {
+          "date": "2026-10-31",
+          "value": 6.83
+        },
+        {
+          "date": "2026-11-30",
+          "value": 7.02
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-chicken",
+      "name": "Thịt gà",
+      "label": "Chicken",
+      "group": "meat-seafood",
+      "unit": "USD/kg",
+      "value": 1.69,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-thuc-pham",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 1.81
+        },
+        {
+          "date": "2026-10-31",
+          "value": 1.84
+        },
+        {
+          "date": "2026-11-30",
+          "value": 1.69
+        }
+      ]
+    },
+    {
+      "id": "wb-monthly-lamb",
+      "name": "Thịt cừu",
+      "label": "Lamb",
+      "group": "meat-seafood",
+      "unit": "USD/kg",
+      "value": 7.5,
+      "date": "2026-11-30",
+      "source": "World Bank Pink Sheet, công bố 02/12/2026",
+      "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "referenceUrl": "https://www.thitruonghanghoa.com/gia-thuc-pham",
+      "priceType": "monthly_average",
+      "frequency": "monthly",
+      "releaseDate": "2026-12-02",
+      "fetchedAt": "2026-12-18",
+      "scope": "global",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 7.26
+        },
+        {
+          "date": "2026-10-31",
+          "value": 7.49
+        },
+        {
+          "date": "2026-11-30",
+          "value": 7.5
+        }
+      ]
     }
   ]
 }
