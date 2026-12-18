@@ -1,0 +1,95 @@
+name: Monetary data automatic sync
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,37 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: monetary-data-automation
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      MONEY_NCB_ALLOWED: ${{ vars.MONEY_NCB_ALLOWED }}
+      MONEY_FEED_ALLOWED: ${{ vars.MONEY_FEED_ALLOWED }}
+      MONEY_FEED_URL: ${{ secrets.MONEY_FEED_URL }}
+      MONEY_FEED_TOKEN: ${{ secrets.MONEY_FEED_TOKEN }}
+      MONEY_SOURCE_HOSTS: ${{ vars.MONEY_SOURCE_HOSTS }}
+      MONEY_AUTO_PUBLISH: ${{ vars.MONEY_AUTO_PUBLISH }}
+      GH_TOKEN: ${{ secrets.MONEY_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate worker
+        run: python scripts/test_sync_money.py
+      - name: Check approved automatic PR
+        id: pending
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$MONEY_AUTO_PUBLISH" != true || -z "$GH_TOKEN" ]]; then
+            echo "pending=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head automation/money-latest --base main --state open --json number --jq '.[0].number // empty')
+          if [[ -n "$pr" ]]; then
+            python scripts/money_publish.py "$pr"
+            echo "pending=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "pending=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Collect authorized sources
+        if: steps.pending.outputs.pending == 'false'
+        run: python scripts/sync_money.py
+      - name: Verify changes and stage artifact
+        if: steps.pending.outputs.pending == 'false'
+        id: staged
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -c 'from scripts.verify_live_site import validate_checkout; validate_checkout()'
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          from scripts.sync_money import FILES
+          files=subprocess.check_output(["git","diff","--name-only"],text=True).splitlines()
+          allowed={"data/"+f for f in FILES}
+          if set(files)-allowed: raise SystemExit("Unexpected changed files")
+          if files:
+              out=Path("/tmp/money-candidate");out.mkdir(exist_ok=True)
+              for f in files: (out/Path(f).name).write_bytes(Path(f).read_bytes())
+          PY
+          if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-artifact@v4
+        if: steps.staged.outputs.changed == 'true'
+        with:
+          name: monetary-data-candidate
+          path: /tmp/money-candidate/
+          retention-days: 7
+      - name: Open data-only pull request
+        if: steps.staged.outputs.changed == 'true' && env.MONEY_AUTO_PUBLISH == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" ]]; then echo "MONEY_BOT_TOKEN missing; candidate only"; exit 0; fi
+          # New branch based on the exact tested main. Never force-push an existing branch.
+          if git ls-remote --exit-code --heads origin automation/money-latest >/dev/null 2>&1; then
+            echo "Old automation branch exists; remove merged branch before continuing."
+            exit 1
+          fi
+          git switch -c automation/money-latest
+          git config user.name 'monetary-data-automation'
+          git config user.email 'monetary-data-automation@users.noreply.github.com'
+          git add -- data/category-data.json data/financial-rates.json data/currency-rates.json data/omo-latest.json data/policy-rates.json data/credit-growth.json
+          git commit -m 'Update verified monetary observations'
+          gh auth setup-git
+          git push origin HEAD:refs/heads/automation/money-latest
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head automation/money-latest --title 'Automated monetary data update' --body 'Authorized feed; exact series definitions, dates, source and unit validated. Data-only change. All required CI must pass before automated merge.'
