@@ -1241,6 +1241,133 @@
       if (note) note.textContent = config.note || 'Chỉ hiển thị các kỳ có dữ liệu trong snapshot. Khoảng trống không được nội suy.';
     }
 
+    // Advanced chart builder: read the same scoped, gated presentation as the statement table.
+    // Chart configuration is local-only; no financial JSON or source values are mutated.
+    const advancedPalette=['#2563eb','#ea580c','#059669','#9333ea','#db2777','#0891b2','#ca8a04','#475569'];
+    const advancedMetrics={
+      revenue:['Doanh thu','money'],pretax_profit:['Lợi nhuận trước thuế','money'],net_profit:['Lợi nhuận sau thuế','money'],
+      gross_profit:['Lợi nhuận gộp','money'],operating_profit:['Lợi nhuận hoạt động','money'],
+      total_assets:['Tổng tài sản','money'],current_assets:['Tài sản ngắn hạn','money'],non_current_assets:['Tài sản dài hạn','money'],
+      total_liabilities:['Nợ phải trả','money'],equity:['Vốn chủ sở hữu','money'],current_liabilities:['Nợ ngắn hạn','money'],
+      inventory:['Hàng tồn kho','money'],cash_and_equivalents:['Tiền và tương đương tiền (B01)','money'],short_term_receivables:['Phải thu ngắn hạn','money'],
+      operating_cash_flow:['CFO','money','cash'],investing_cash_flow:['CFI','money','cash'],financing_cash_flow:['CFF','money','cash'],
+      net_cash_change:['Lưu chuyển tiền thuần','money','cash'],capital_expenditure:['CapEx','money','cash'],dividends_paid:['Cổ tức đã trả','money','cash'],
+      bank_net_interest_income:['Thu nhập lãi thuần','money'],bank_net_service_income:['Lãi thuần dịch vụ','money'],
+      roa:['ROA (%/năm)','percent'],roe:['ROE (%/năm)','percent'],pb:['P/B','multiple'],pe:['P/E','multiple'],eps:['EPS (đ/cp)','perShare']
+    };
+    const advancedPresets={
+      performance:[['revenue','bar'],['net_profit','line'],['roe','line']],
+      balance:[['total_assets','bar'],['total_liabilities','bar'],['equity','line']],
+      cash:[['operating_cash_flow','bar'],['investing_cash_flow','bar'],['financing_cash_flow','bar']],
+      valuation:[['pb','line'],['roa','line'],['roe','line']],
+      profit:[['revenue','bar'],['gross_profit','line'],['net_profit','line']],
+      capital:[['operating_cash_flow','bar'],['capital_expenditure','bar'],['dividends_paid','line']]
+    };
+    const advancedStorageKey='solieu-financial-chart-v1';
+    const advancedDefault=(preset='performance')=>({
+      preset,range:20,series:advancedPresets[preset].map(([metric,type],i)=>({ticker:'current',metric,type,color:advancedPalette[i],hidden:false}))
+    });
+    function cleanAdvancedConfig(raw) {
+      const fallback=advancedDefault();
+      if(!raw||!Array.isArray(raw.series))return fallback;
+      const series=raw.series.slice(0,8).filter(s=>s&&Object.hasOwn(advancedMetrics,s.metric)&&['bar','line','area'].includes(s.type)&&(s.ticker==='current'||symbols.includes(s.ticker))).map((s,i)=>({
+        ticker:s.ticker,metric:s.metric,type:s.type,color:/^#[0-9a-f]{6}$/i.test(s.color)?s.color:advancedPalette[i],hidden:s.hidden===true
+      }));
+      return {preset:Object.hasOwn(advancedPresets,raw.preset)?raw.preset:'performance',range:[4,8,12,20].includes(raw.range)?raw.range:20,series:series.length?series:fallback.series};
+    }
+    let advancedConfig=advancedDefault();
+    try{advancedConfig=cleanAdvancedConfig(JSON.parse(localStorage.getItem(advancedStorageKey)));}catch{}
+    let advancedChart=null;
+    const saveAdvanced=()=>{try{localStorage.setItem(advancedStorageKey,JSON.stringify(advancedConfig));}catch{}};
+    function advancedSeriesControls(){
+      const host=$('#advancedChartSeries');if(!host)return;
+      const select=(key,options,value,label)=>'<select data-advanced-field="'+key+'" aria-label="'+label+'">'+options.map(([v,t])=>'<option value="'+escapeHtml(v)+'"'+(value===v?' selected':'')+'>'+escapeHtml(t)+'</option>').join('')+'</select>';
+      host.innerHTML=advancedConfig.series.map((s,i)=>'<div class="advanced-chart-series-row" data-series-index="'+i+'">'+
+        '<span class="advanced-series-order">'+(i+1)+'</span>'+
+        select('ticker',[['current','Mã đang chọn'],...symbols.map(t=>[t,t])],s.ticker,'Mã cổ phiếu')+
+        select('metric',Object.entries(advancedMetrics).map(([k,v])=>[k,v[0]]),s.metric,'Chỉ tiêu')+
+        select('type',[['bar','Cột'],['line','Đường'],['area','Miền']],s.type,'Loại biểu đồ')+
+        '<input type="color" data-advanced-field="color" aria-label="Màu chuỗi '+(i+1)+'" value="'+s.color+'">'+
+        '<button type="button" data-series-action="up" aria-label="Đưa chuỗi lên" '+(i===0?'disabled':'')+'>↑</button>'+
+        '<button type="button" data-series-action="down" aria-label="Đưa chuỗi xuống" '+(i===advancedConfig.series.length-1?'disabled':'')+'>↓</button>'+
+        '<button type="button" data-series-action="remove" aria-label="Xóa chuỗi" '+(advancedConfig.series.length===1?'disabled':'')+'>×</button></div>').join('');
+      if($('#advancedChartAdd'))$('#advancedChartAdd').disabled=advancedConfig.series.length>=8;
+    }
+    function drawAdvancedChart(ticker){
+      const canvas=$('#advancedStockChart'),note=$('#advancedChartNote');if(!canvas||!note)return;
+      if(advancedChart){advancedChart.destroy();advancedChart=null;}
+      const cashMode=cashflowBasisSelect?.value==='ytd'?'ytd':'quarter';
+      if($('#advancedChartCashBasis'))$('#advancedChartCashBasis').value=cashMode;
+      const specs=advancedConfig.series.map(s=>({...s,symbol:s.ticker==='current'?ticker:s.ticker,meta:advancedMetrics[s.metric]}));
+      const byTicker=new Map([...new Set(specs.map(s=>s.symbol))].map(t=>[t,rowsForBasis(t).filter(row=>!hasUnverifiedReportScope(row))]));
+      const known=[...new Set([...byTicker.values()].flat().map(row=>row.period))].sort();
+      if(!known.length||!window.Chart){note.textContent=known.length?'Không tải được Chart.js.':'Chưa có dữ liệu đúng phạm vi cho các mã đã chọn.';return;}
+      // Include intervening quarters even when all series are absent, so lines do not bridge missing reports.
+      const quarterIndex=p=>Number(p.slice(0,4))*4+Number(p.slice(-1))-1;
+      const last=quarterIndex(known[known.length-1]), first=Math.max(quarterIndex(known[0]),last-advancedConfig.range+1);
+      const periods=Array.from({length:last-first+1},(_,i)=>Math.floor((first+i)/4)+'-Q'+((first+i)%4+1));
+      const moneyUnit=(unitSelect?.value||'billion')==='billion'?'tỷ đồng':'triệu đồng';
+      const units={money:moneyUnit,percent:'%',multiple:'lần',perShare:'đ/cp'};
+      const axes={x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:12}}};
+      const axisKeys=[...new Set(specs.map(s=>s.meta[1]))];
+      axisKeys.forEach((k,i)=>{axes['y_'+k]={type:'linear',axis:'y',position:i%2===0?'left':'right',display:'auto',beginAtZero:specs.some(s=>s.meta[1]===k&&s.type==='bar'),grid:{drawOnChartArea:i===0},title:{display:true,text:units[k]}};});
+      const datasets=specs.map((s,i)=>{
+        const rows=byTicker.get(s.symbol),index=new Map(rows.map(row=>[row.period,row]));
+        const details=periods.map(period=>{
+          const row=index.get(period);if(!row)return {value:null,note:''};
+          const isCash=s.meta[2]==='cash';
+          const resolved=isCash?{value:cashflowValue(row,s.metric,rows,s.symbol),formula:''}:resolveStatementValue(row,s.metric,rows,s.symbol);
+          if(s.meta[1]==='money'&&!/triệu|million|tỷ|billion|vnd|đồng/i.test(String(row.unit||'')))return {value:null,note:'Đơn vị nguồn chưa xác định'};
+          const value=statementNumericValue(resolved.value,row,s.meta[1]!=='money');
+          let provenance=resolved.formula||verificationBadge(row).label;
+          if(isCash&&cashMode==='ytd'&&row.source_validation?.r16_as_printed_b03)provenance='Số in 9T công ty mẹ; CFF lệch cấu phần 87.654.015.000 VND';
+          else if(isCash&&cashMode==='ytd'&&row.source_validation?.r16_reviewed_h1_b03)provenance='Bản bán niên soát xét (R16)';
+          else if(isCash&&(plxAuditedCashPresentation(row,s.symbol)||vhmAuditedCashPresentation(row,s.symbol)))provenance='B03 kiểm toán; riêng quý là số tính toán';
+          return {value,note:provenance};
+        });
+        const label=s.symbol+' · '+(s.metric==='revenue'?revenueLabelFor(s.symbol):s.meta[0])+(s.meta[2]==='cash'?(cashMode==='ytd'?' (lũy kế)':' (quý)'):'');
+        return {type:s.type==='area'?'line':s.type,label,data:details.map(d=>d.value),_notes:details.map(d=>d.note),_unit:units[s.meta[1]],yAxisID:'y_'+s.meta[1],
+          borderColor:s.color,backgroundColor:s.color+(s.type==='area'?'33':s.type==='bar'?'d9':'ff'),fill:s.type==='area'?'origin':false,borderWidth:2,tension:0,pointRadius:s.type==='bar'?0:3,spanGaps:false,order:i,hidden:s.hidden,maxBarThickness:42};
+      });
+      if(!datasets.some(d=>d.data.some(v=>v!==null))){note.textContent='Không có chỉ tiêu đủ căn cứ trong phạm vi và số kỳ đã chọn. Không điền 0 hoặc nội suy.';return;}
+      advancedChart=new Chart(canvas,{type:'bar',data:{labels:periods.map(displayPeriod),datasets},options:{
+        responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},scales:axes,
+        plugins:{legend:{position:'bottom',labels:{usePointStyle:true,generateLabels:chart=>Chart.defaults.plugins.legend.labels.generateLabels(chart).map(l=>({...l,pointStyle:specs[l.datasetIndex]?.type==='bar'?'rect':specs[l.datasetIndex]?.type==='area'?'rectRounded':'line'}))},
+          onClick:(e,item,legend)=>{const i=item.datasetIndex;advancedConfig.series[i].hidden=legend.chart.isDatasetVisible(i);legend.chart.setDatasetVisibility(i,!advancedConfig.series[i].hidden);legend.chart.update();saveAdvanced();}},
+          tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+fmt(ctx.parsed.y,2)+' '+ctx.dataset._unit,afterLabel:ctx=>ctx.dataset._notes[ctx.dataIndex]||''}}}
+      }});
+      const absent=datasets.filter(d=>d.data.every(v=>v===null)).map(d=>d.label);
+      const warning=specs.some(s=>s.meta[2]==='cash'&&cashMode==='ytd'&&byTicker.get(s.symbol).some(row=>row.source_validation?.r16_as_printed_b03));
+      note.textContent=(basisSelect?.value==='separate'?'Riêng lẻ':'Hợp nhất')+' · '+periods.length+' quý · '+datasets.length+' chuỗi · B03 '+(cashMode==='ytd'?'lũy kế':'riêng quý')+'. '+(warning?'Cảnh báo PLX: số in CFF 9T công ty mẹ lệch cấu phần 87.654.015.000 đồng. ':'')+(absent.length?'Chưa có dữ liệu: '+absent.join('; ')+'. ':'')+'Ô thiếu giữ trống; không nội suy. ';
+    }
+    function setupAdvancedChart(){
+      const host=$('#advancedChartSeries');if(!host)return;
+      const redraw=()=>{saveAdvanced();drawAdvancedChart(String(symbolSelect?.value||symbols[0]).toUpperCase());};
+      const reset=()=>{const preset=$('#advancedChartPreset').value;advancedConfig={...advancedDefault(preset),range:advancedConfig.range};advancedSeriesControls();redraw();};
+      $('#advancedChartPreset').value=advancedConfig.preset;
+      $('#advancedChartRange').value=String(advancedConfig.range);
+      advancedSeriesControls();
+      host.addEventListener('change',event=>{
+        const input=event.target,key=input.dataset.advancedField,i=Number(input.closest('[data-series-index]')?.dataset.seriesIndex);
+        if(!['ticker','metric','type','color'].includes(key)||!advancedConfig.series[i])return;
+        advancedConfig.series[i][key]=input.value;advancedConfig=cleanAdvancedConfig(advancedConfig);redraw();
+      });
+      host.addEventListener('click',event=>{
+        const button=event.target.closest('[data-series-action]');if(!button)return;
+        const i=Number(button.closest('[data-series-index]').dataset.seriesIndex),action=button.dataset.seriesAction,s=advancedConfig.series;
+        if(action==='remove'&&s.length>1)s.splice(i,1);
+        else if(action==='up'&&i>0)[s[i-1],s[i]]=[s[i],s[i-1]];
+        else if(action==='down'&&i<s.length-1)[s[i],s[i+1]]=[s[i+1],s[i]];
+        advancedSeriesControls();redraw();
+      });
+      $('#advancedChartAdd').addEventListener('click',()=>{if(advancedConfig.series.length>=8)return;advancedConfig.series.push({ticker:'current',metric:'pb',type:'line',color:advancedPalette[advancedConfig.series.length],hidden:false});advancedSeriesControls();redraw();});
+      $('#advancedChartPreset').addEventListener('change',reset);
+      $('#advancedChartReset').addEventListener('click',reset);
+      $('#advancedChartRange').addEventListener('change',event=>{advancedConfig.range=Number(event.target.value);redraw();});
+      $('#advancedChartCashBasis').addEventListener('change',event=>{if(cashflowBasisSelect){cashflowBasisSelect.value=event.target.value;cashflowBasisSelect.dispatchEvent(new Event('change'));}});
+      $('#advancedChartExport').addEventListener('click',()=>{if(!advancedChart)return;const link=document.createElement('a');link.href=advancedChart.toBase64Image();link.download='BCTC-'+String(symbolSelect?.value||'chart')+'.png';link.click();});
+    }
+
     function drawSelectedCharts(ticker) {
       // Charts must use the same report basis as the statement table and overview.
       const rows = rowsForBasis(ticker);
@@ -3026,6 +3153,7 @@
       }
       try {
         drawSelectedCharts(ticker);
+        drawAdvancedChart(ticker);
       } catch (error) {
         console.error('[financial-dashboard] chart render failed for ' + ticker, error);
         ['stockProfitNote','stockBalanceNote','stockRatiosNote'].forEach(id => {
@@ -3295,6 +3423,7 @@
       if (tableCompareMetric) tableCompareMetric.value = $('#stockCompareMetric').value;
       if (activeStatement === 'peers') renderSelected();
     });
+    setupAdvancedChart();
     loadAll();
   }
 
