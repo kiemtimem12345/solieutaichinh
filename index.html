@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Dữ liệu kinh tế Việt Nam, thị trường hàng hóa và báo cáo tài chính doanh nghiệp từ nguồn có thể kiểm chứng.">
   <title>Dữ Liệu Kinh Tế Việt Nam</title>
-  <link rel="stylesheet" href="assets/styles.css?v=market-freshness-20261218-v1">
+  <link rel="stylesheet" href="assets/styles.css?v=industry-charts-v2-20261218">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-  <script src="assets/app.js?v=compact-main-categories-20261218-v1" defer></script>
+  <script src="assets/app.js?v=industry-charts-v2-20261218" defer></script>
 </head>
 <body>
   <aside class="site-sidebar" id="siteSidebar">
@@ -199,6 +199,7 @@
             <select id="stockUnit" aria-label="Đơn vị hiển thị"><option value="billion">Tỷ đồng</option><option value="million">Triệu đồng</option></select></div></div>
   <div id="stockProfileCharts" role="tabpanel" aria-labelledby="stockProfileTabCharts">
     <div id="stockProfileGallery" class="company-chart-gallery">
+      <div class="stock-actual-chart-controls"><label>Khoảng thời gian <select id="stockActualChartRange" aria-label="Khoảng thời gian biểu đồ tài chính"><option value="20" selected>Tất cả (tối đa 20 quý)</option><option value="4">4 quý gần nhất</option><option value="7">7 quý gần nhất</option><option value="12">12 quý gần nhất</option></select></label><label>Nhóm biểu đồ <select id="stockActualChartGroup" aria-label="Nhóm biểu đồ tài chính"><option value="all">Tất cả chỉ tiêu đủ dữ liệu</option><option value="performance">Kết quả kinh doanh</option><option value="balance">Tài sản & nguồn vốn</option><option value="industry">Chỉ tiêu đặc thù ngành</option><option value="cash">Dòng tiền</option><option value="valuation">Hiệu quả & định giá</option></select></label><span id="stockActualChartCount" class="muted" role="status"></span></div>
       <div id="stockActualChartGrid" class="stock-actual-chart-grid" aria-label="Biểu đồ tài chính thực tế theo quý"></div>
       <p id="stockActualChartNote" class="muted company-chart-gallery-note" role="status"></p>
       <details class="stock-advanced-options"><summary>Tùy chỉnh biểu đồ / So sánh ngành</summary>

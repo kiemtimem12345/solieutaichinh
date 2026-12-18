@@ -1579,35 +1579,120 @@
     }
     // BEGIN actual quarterly chart definitions
     function buildActualFinancialCharts(periods, read, industry, revenueName, allowParentProfit){
-      const isNum=v=>typeof v==='number'&&Number.isFinite(v);
-      const series=k=>periods.map(p=>{const v=read(p,k);return isNum(v)?v:null;});
-      const available=a=>a.some(isNum);
-      const pct=(a,b)=>isNum(a)&&isNum(b)&&b>0?100*a/b:null;
-      const yoy=values=>periods.map((p,i)=>{
-        const last=periods.indexOf((Number(p.slice(0,4))-1)+p.slice(4));
-        const old=last>=0?values[last]:null,now=values[i];
-        return isNum(old)&&old>0&&isNum(now)?100*(now-old)/old:null;
+      const number=v=>typeof v==='number'&&Number.isFinite(v);
+      const complete=a=>a.length>=2&&a.every(number);
+      const series=k=>periods.map(p=>{const v=read(p,k);return number(v)?v:null;});
+      const magnitude=a=>a.map(v=>number(v)?Math.abs(v):null);
+      const pct=(a,b)=>number(a)&&number(b)&&b>0?100*a/b:null;
+      const ratio=(a,b)=>number(a)&&number(b)&&b>0?a/b:null;
+      const combine=(a,b,fn)=>a.map((x,i)=>number(x)&&number(b[i])?fn(x,b[i]):null);
+      const sum=(a,b)=>combine(a,b,(x,y)=>x+y);
+      const yoy=(key,values)=>periods.map((p,i)=>{
+        const old=read((Number(p.slice(0,4))-1)+p.slice(4),key);
+        return number(old)&&old>0&&number(values[i])?100*(values[i]-old)/old:null;
       });
-      const bars=(label,data,color,stack)=>({label,data,color,type:'bar',axis:'money',stack});
-      const line=(label,data,color)=>({label,data,color,type:'line',axis:'percent'});
+      const palette=['#69c9e8','#50579d','#e8c23c','#338b80','#e77d75','#9b75bc','#b1977d','#d97435'];
+      const bars=(label,data,color=palette[0],stack,key)=>({label,data,color,type:'bar',axis:'money',stack,key});
+      const line=(label,data,color=palette[1],axis='percent',key)=>({label,data,color,type:'line',axis,key});
       const result=[];
-      const add=(title,datasets,description)=>{const usable=datasets.filter(d=>available(d.data));if(usable.length)result.push({title,datasets:usable,description});};
+      const add=(title,datasets,description,group='performance',optional=[])=>{
+        if(!datasets.length||!datasets.every(d=>complete(d.data)))return false;
+        const growth=optional.filter(d=>d.data.filter(number).length>=2);
+        result.push({title,datasets:[...datasets,...growth],description,group});return true;
+      };
+      const one=(title,key,group='balance',label=title,color=palette[0])=>add(title,[bars(label,series(key),color,undefined,key)],'Số liệu BCTC cùng phạm vi, không nội suy.',group);
+      const groupFields=(title,fields,group,description,min=2,stack=false)=>{
+        const ds=fields.map(([key,label],i)=>bars(label,series(key),palette[i%palette.length],stack?'parts':undefined,key)).filter(d=>complete(d.data));
+        if(ds.length>=min)return add(title,ds,description,group);
+        // A single fully available component is still useful as a separate chart.
+        if(ds.length===1&&min===2)return add(ds[0].label,ds,'Chỉ tiêu riêng có đủ số liệu; không đại diện toàn bộ cơ cấu.',group);
+        return false;
+      };
+      if(periods.length<2)return result;
       const revenue=series('revenue');
-      const profit=allowParentProfit?series('net_profit_attributable'):series('net_profit');
-      if(available(revenue))add(revenueName,[bars(revenueName,revenue,'#69c9e8'),line('Tăng trưởng cùng kỳ (%)',yoy(revenue),'#c45151')],'Tăng trưởng so cùng quý năm trước; không tính khi cơ sở so sánh không dương.');
-      if(available(profit))add(allowParentProfit?'Lợi nhuận sau thuế công ty mẹ':'Lợi nhuận sau thuế',[bars(allowParentProfit?'LNST thuộc cổ đông công ty mẹ':'LNST',profit,'#70b9a9'),line('Tăng trưởng cùng kỳ (%)',yoy(profit),'#e9b841')],'Riêng quý; chỉ hiển thị tăng trưởng nếu đủ dữ liệu cùng kỳ.');
-      const pre=series('pretax_profit');
-      const core=series(industry==='banking'?'bank_pre_provision_operating_profit':'operating_profit');
-      const extra=series(industry==='banking'?'bank_provision_expense':'other_profit').map(x=>isNum(x)&&industry==='banking'?-Math.abs(x):x);
-      const coherent=periods.map((p,i)=>isNum(pre[i])&&isNum(core[i])&&isNum(extra[i])&&Math.abs(core[i]+extra[i]-pre[i])<=Math.max(0.001,Math.abs(pre[i])*0.001));
-      if(coherent.some(Boolean)){
-        const matched=a=>a.map((x,i)=>coherent[i]?x:null);
-        add('Cơ cấu lợi nhuận trước thuế',[bars(industry==='banking'?'LN trước dự phòng':'LN hoạt động',matched(core),'#50579d','parts'),bars(industry==='banking'?'Chi phí dự phòng (dấu trừ)':'LN khác',matched(extra),'#e8cf46','parts'),line('Tăng trưởng LNTT (%)',yoy(matched(pre)),'#d97435')],'Chỉ phân tách kỳ có đủ cấu phần khớp lợi nhuận trước thuế trong ngưỡng kiểm tra 0,1%; không tự tạo khoản bù.');
-      }else if(available(pre))add('Lợi nhuận trước thuế',[bars('Lợi nhuận trước thuế',pre,'#50579d'),line('Tăng trưởng cùng kỳ (%)',yoy(pre),'#d97435')],'Chưa đủ cấu phần để thể hiện cơ cấu; dùng số LNTT đã có.');
-      const costs=industry==='banking'?[['bank_operating_expenses','Chi phí hoạt động','#e77d75'],['bank_provision_expense','Chi phí dự phòng','#2a887f']]:industry==='securities'?[['broker_total_operating_expense','Chi phí hoạt động','#e77d75'],['admin_expense','Chi phí quản lý','#2a887f']]:[['cost_of_goods_sold','Giá vốn','#e77d75'],['selling_expense','Chi phí bán hàng','#2a887f'],['admin_expense','Chi phí quản lý','#50579d'],['financial_expense','Chi phí tài chính','#e2bd45']];
-      const costSeries=costs.map(([key,label,color])=>({label,color,data:series(key).map(x=>isNum(x)?Math.abs(x):null)})).filter(x=>available(x.data));
-      add('Bóc tách chi phí kinh doanh',costSeries.map(x=>bars(x.label,x.data,x.color)),'Độ lớn từng khoản chi phí đã có, không phải tổng chi phí; không cộng chi phí lãi vay lần nữa.');
-      add('Tỷ trọng chi phí',costSeries.map(x=>line(x.label+' / '+revenueName+' (%)',x.data.map((v,i)=>pct(v,revenue[i])),x.color)),'Độ lớn chi phí / doanh thu hoặc thu nhập hoạt động cùng quý; chỉ tính khi mẫu số dương.');
+      add(revenueName,[bars(revenueName,revenue,palette[0],undefined,'revenue')],'Tăng trưởng so cùng quý năm trước khi có cơ sở dương; kỳ chưa có số so sánh để trống.','performance',[line('Tăng trưởng cùng kỳ (%)',yoy('revenue',revenue),'#c45151')]);
+      const parent=allowParentProfit&&complete(series('net_profit_attributable'));
+      const profitKey=parent?'net_profit_attributable':'net_profit',profit=series(profitKey),profitTitle=parent?'Lợi nhuận sau thuế công ty mẹ':'Lợi nhuận sau thuế';
+      add(profitTitle,[bars(profitTitle,profit,'#70b9a9',undefined,profitKey)],'LNST riêng quý; đường tăng trưởng chỉ hiện khi có ít nhất hai kỳ so sánh hợp lệ.','performance',[line('Tăng trưởng cùng kỳ (%)',yoy(profitKey,profit),palette[2])]);
+      const pre=series('pretax_profit'),core=series(industry==='banking'?'bank_pre_provision_operating_profit':'operating_profit');
+      const extra=industry==='banking'?magnitude(series('bank_provision_expense')).map(v=>number(v)?-v:null):series('other_profit');
+      const coherent=complete(pre)&&complete(core)&&complete(extra)&&pre.every((v,i)=>Math.abs(core[i]+extra[i]-v)<=Math.max(1e-9,Math.abs(v)*0.001));
+      if(coherent)add('Cơ cấu lợi nhuận trước thuế',[bars(industry==='banking'?'LN trước dự phòng':'LN hoạt động',core,palette[1],'parts'),bars(industry==='banking'?'Dự phòng (dấu trừ)':'LN khác',extra,palette[2],'parts')],'Các cấu phần đủ tất cả kỳ, khớp LNTT trong ngưỡng 0,1%; không tạo số bù.','performance',[line('Tăng trưởng LNTT (%)',yoy('pretax_profit',pre),palette[7])]);
+      else add('Lợi nhuận trước thuế',[bars('Lợi nhuận trước thuế',pre,palette[1])],'Chỉ hiển thị tổng LNTT khi không đủ cấu phần khớp.','performance',[line('Tăng trưởng cùng kỳ (%)',yoy('pretax_profit',pre),palette[7])]);
+      const costs=industry==='banking'?[['bank_operating_expenses','Chi phí hoạt động'],['bank_provision_expense','Chi phí dự phòng']]:industry==='securities'?[['broker_total_operating_expenses','Chi phí hoạt động'],['broker_admin_expenses','Chi phí quản lý']]:[['cost_of_goods_sold','Giá vốn'],['selling_expense','Chi phí bán hàng'],['admin_expense','Chi phí quản lý'],['financial_expense','Chi phí tài chính']];
+      const costSeries=costs.map(([key,label],i)=>({key,label,color:[palette[4],palette[3],palette[1],palette[2]][i],data:magnitude(series(key))})).filter(x=>complete(x.data));
+      if(costSeries.length)add(costSeries.length>1?'Bóc tách chi phí kinh doanh':costSeries[0].label,costSeries.map(x=>bars(x.label,x.data,x.color,undefined,x.key)),'Các khoản chi phí có đủ số liệu (độ lớn); không cộng các dòng bao hàm nhau.','performance');
+      const ratios=costSeries.map(x=>line(x.label+' / '+revenueName,x.data.map((v,i)=>pct(v,revenue[i])),x.color)).filter(d=>complete(d.data));
+      if(ratios.length)add('Tỷ trọng chi phí',ratios,'Chi phí / doanh thu hoặc thu nhập hoạt động cùng quý, chỉ tính khi mẫu số dương.','performance');
+      if(!['banking','securities'].includes(industry)){
+        const gross=series('gross_profit');
+        add('Lợi nhuận gộp và biên gộp',[bars('Lợi nhuận gộp',gross,palette[3]),line('Biên lợi nhuận gộp',gross.map((v,i)=>pct(v,revenue[i])),palette[7])],'Biên gộp = lợi nhuận gộp / doanh thu thuần cùng quý.','performance')||one('Lợi nhuận gộp','gross_profit','performance');
+      }
+      const margin=profit.map((v,i)=>pct(v,revenue[i]));
+      if(!['banking','securities'].includes(industry))add('Biên lợi nhuận sau thuế',[line(parent?'Biên LNST công ty mẹ':'Biên LNST',margin,palette[3])],'LNST tương ứng / doanh thu thuần cùng quý.','performance');
+      const assets=series('total_assets'),liabs=series('total_liabilities'),equity=series('equity');
+      one('Tổng tài sản','total_assets');
+      if(complete(assets)&&complete(liabs)&&complete(equity)&&assets.every((v,i)=>Math.abs(liabs[i]+equity[i]-v)<=Math.max(1e-9,Math.abs(v)*0.001))){
+        add('Nguồn vốn',[bars('Nợ phải trả',liabs,palette[2],'fund'),bars('Vốn chủ sở hữu',equity,palette[3],'fund')],'Nợ phải trả + VCSH khớp tổng tài sản theo B01; số dư cuối quý.','balance');
+      }else groupFields('Nợ phải trả và vốn chủ sở hữu',[['total_liabilities','Nợ phải trả'],['equity','Vốn chủ sở hữu']],'balance','Các số dư cuối quý; không cộng thành tổng nếu chưa đối chiếu.');
+      if(industry!=='banking'){
+        groupFields('Tài sản ngắn hạn và dài hạn',[['current_assets','Tài sản ngắn hạn'],['non_current_assets','Tài sản dài hạn']],'balance','Số dư cuối quý, từng nhóm tài sản có đủ dữ liệu.');
+        groupFields('Nợ vay theo kỳ hạn',[['short_term_borrowings','Vay ngắn hạn'],['long_term_borrowings','Vay dài hạn']],'balance','Số dư vay, không phải toàn bộ nợ phải trả.');
+        const borrow=sum(series('short_term_borrowings'),series('long_term_borrowings'));
+        add('Nợ vay / vốn chủ sở hữu',[line('Nợ vay / VCSH',borrow.map((v,i)=>ratio(v,equity[i])),palette[1],'multiple')],'Tổng vay ngắn + dài hạn chia VCSH cuối quý; VCSH phải dương.','balance');
+        const liquid=series('current_assets'),shortLiabs=series('current_liabilities');
+        add('Khả năng thanh toán hiện hành',[line('TSNH / Nợ ngắn hạn',liquid.map((v,i)=>ratio(v,shortLiabs[i])),palette[3],'multiple')],'Tài sản ngắn hạn / nợ ngắn hạn cuối quý.','balance');
+      }
+      if(industry==='banking'){
+        const nii=series('bank_net_interest_income'),nsi=series('bank_net_service_income');
+        groupFields('Thu nhập lãi thuần và dịch vụ',[['bank_net_interest_income','Lãi thuần'],['bank_net_service_income','Dịch vụ thuần']],'industry','Hai nguồn thu nhập được công bố; không đại diện toàn bộ thu nhập hoạt động.');
+        groupFields('Thu nhập ngoài lãi',[['bank_net_service_income','Dịch vụ'],['bank_fx_net_income','Ngoại hối'],['bank_trading_securities_net','CK kinh doanh'],['bank_investment_securities_net','CK đầu tư'],['bank_other_operating_net','Hoạt động khác'],['bank_dividend_and_capital_income','Góp vốn / cổ tức']],'industry','Chỉ các cấu phần đủ dữ liệu; không tính tổng thu nhập ngoài lãi từ nhóm thiếu.');
+        const cir=magnitude(series('bank_operating_expenses')).map((v,i)=>pct(v,revenue[i]));
+        add('Tỷ lệ chi phí / thu nhập (CIR)',[line('CIR',cir,palette[7])],'Chi phí hoạt động / tổng thu nhập hoạt động riêng quý.','industry');
+        groupFields('Các khoản tài sản ngân hàng',[['bank_customer_loans','Cho vay khách hàng (thuần)'],['bank_deposits_and_loans_to_credit_institutions','Tiền gửi và cho vay TCTD'],['bank_trading_securities','CK kinh doanh'],['bank_investment_securities','CK đầu tư'],['bank_deposits_at_state_bank','Tiền gửi NHNN']],'industry','Các khoản mục B01 có đủ số liệu; không gọi tổng là tài sản sinh lãi.');
+        const loans=series('bank_customer_loans'),deposits=series('bank_customer_deposits');
+        add('Cho vay và tiền gửi khách hàng',[bars('Cho vay khách hàng (thuần)',loans,palette[0]),bars('Tiền gửi khách hàng',deposits,palette[2]),line('Cho vay thuần / tiền gửi',loans.map((v,i)=>pct(v,deposits[i])),palette[7])],'Tỷ lệ đơn giản trên số dư B01, không phải LDR theo quy định NHNN.','industry')||groupFields('Cho vay và tiền gửi khách hàng',[['bank_customer_loans','Cho vay khách hàng'],['bank_customer_deposits','Tiền gửi khách hàng']],'industry','Số dư B01 cuối quý.');
+        groupFields('Các nguồn huy động',[['bank_customer_deposits','Tiền gửi khách hàng'],['bank_deposits_and_borrowings_from_credit_institutions','Tiền gửi và vay TCTD'],['bank_valuable_papers','Giấy tờ có giá']],'industry','Các khoản huy động riêng biệt đủ dữ liệu, không phải toàn bộ nguồn vốn.');
+        one('Phát hành giấy tờ có giá (số dư)','bank_valuable_papers','industry','Giấy tờ có giá cuối kỳ',palette[2]);
+        const grossLoan=series('bank_customer_loans_gross'),allowance=magnitude(series('bank_customer_loan_loss_allowance'));
+        add('Dự phòng cho vay khách hàng',[bars('Dự phòng cho vay',allowance,palette[1]),line('Dự phòng / dư nợ gốc',allowance.map((v,i)=>pct(v,grossLoan[i])),palette[2])],'Số dư dự phòng / dư nợ gốc cuối quý; không phải tỷ lệ bao phủ nợ xấu.','industry')||add('Dự phòng cho vay khách hàng',[bars('Dự phòng cho vay',allowance,palette[1])],'Số dư dự phòng đã công bố; không suy ra nợ xấu.','industry');
+        one('Chi phí dự phòng tín dụng','bank_provision_expense','industry');
+      }else if(industry==='securities'){
+        groupFields('Doanh thu nghiệp vụ chứng khoán',[['broker_brokerage_revenue','Môi giới'],['broker_lending_income','Cho vay'],['broker_fvtpl_gain','Lãi FVTPL'],['broker_held_to_maturity_income','Thu nhập HTM'],['broker_afs_income','Thu nhập AFS'],['broker_custody_revenue','Lưu ký'],['broker_underwriting_revenue','Bảo lãnh'],['broker_financial_advisory_revenue','Tư vấn tài chính']],'industry','Các dòng doanh thu riêng đủ dữ liệu; lãi FVTPL không phải lãi tự doanh thuần.');
+        groupFields('Danh mục tài sản tài chính',[['broker_fvtpl_assets','FVTPL'],['broker_held_to_maturity_assets','HTM'],['broker_afs_assets','AFS'],['broker_lending_assets','Các khoản cho vay']],'industry','Giá trị ghi sổ các khoản mục cuối quý, không suy ra toàn bộ tài sản tài chính.');
+        one('Dư nợ cho vay chứng khoán','broker_lending_assets','industry','Các khoản cho vay (không đồng nhất margin)');
+        one('Doanh thu môi giới','broker_brokerage_revenue','industry');
+        const gains=series('broker_fvtpl_gain'),loss=magnitude(series('broker_fvtpl_loss'));
+        add('Lãi / lỗ tài sản FVTPL',[bars('Lãi FVTPL',gains,palette[0]),bars('Lỗ FVTPL (dấu trừ)',loss.map(v=>number(v)?-v:null),palette[4])],'Lãi và lỗ FVTPL theo B02; chưa bao gồm mọi chi phí tự doanh.','industry');
+        groupFields('Chi phí nghiệp vụ chứng khoán',[['broker_brokerage_expense','Chi phí môi giới'],['broker_trading_expense','Chi phí giao dịch'],['broker_custody_expense','Chi phí lưu ký']],'industry','Các khoản chi phí theo dấu lưu trong BCTC.');
+      }else if(industry==='real_estate'){
+        groupFields('Tồn kho và phải thu',[['inventory','Hàng tồn kho'],['short_term_receivables','Phải thu ngắn hạn'],['long_term_receivables','Phải thu dài hạn']],'industry','Số dư cuối quý; không suy ra doanh thu dự án.');
+        one('Người mua trả tiền trước','customer_advances','industry');
+        groupFields('Tài sản đầu tư dự án',[['investment_property','BĐS đầu tư'],['long_term_construction_in_progress','Xây dựng dở dang dài hạn']],'industry','Khoản mục B01, không phải giá trị toàn bộ quỹ đất.');
+      }else if(['oil_gas','energy','construction','technology'].includes(industry)){
+        groupFields(industry==='construction'?'Tài sản xây dựng và công trình dở dang':'Tài sản cố định và đầu tư dở dang',[['fixed_assets','Tài sản cố định'],['long_term_construction_in_progress','Xây dựng dở dang dài hạn']],'industry','Số dư ghi sổ B01 cuối quý.');
+        if(industry==='oil_gas'||industry==='construction')groupFields('Tồn kho và phải thu',[['inventory','Hàng tồn kho'],['short_term_receivables','Phải thu ngắn hạn']],'industry','Các khoản mục vốn lưu động cuối quý.');
+        else one('Phải thu ngắn hạn','short_term_receivables','industry');
+        if(industry==='construction')one('Người mua trả tiền trước','customer_advances','industry');
+      }
+      const flows=[['operating_cash_flow','CFO'],['investing_cash_flow','CFI'],['financing_cash_flow','CFF']];
+      const quarterly=flows.map(([k,l],i)=>bars(l,series(k),palette[i],undefined,k));
+      if(!add('Lưu chuyển tiền tệ riêng quý',quarterly,'CFO, CFI, CFF riêng quý; giữ nguyên dấu nguồn.','cash')){
+        const ytd=flows.map(([k,l],i)=>bars(l+' lũy kế',series(k+'_ytd'),palette[i],undefined,k+'_ytd'));
+        add('Lưu chuyển tiền tệ lũy kế',ytd,'Lũy kế từ đầu năm theo B03; không thay thế số riêng quý.','cash');
+        for(const d of quarterly)if(complete(d.data))add(d.label+' riêng quý',[d],'Chỉ dòng tiền riêng quý đủ dữ liệu; giữ dấu nguồn.','cash');
+      }
+      if(!['banking','securities'].includes(industry)){
+        const cap=magnitude(series('capital_expenditure'));
+        add('Chi đầu tư tài sản cố định (CapEx)',[bars('CapEx',cap,palette[4])],'Độ lớn chi đầu tư riêng quý; không suy ra CapEx từ biến động tài sản cố định.','cash')||add('Chi đầu tư tài sản cố định lũy kế',[bars('CapEx lũy kế',magnitude(series('capital_expenditure_ytd')),palette[4])],'Lũy kế từ đầu năm, không phải số riêng quý.','cash');
+      }
+      const returns=[line('ROA (%/năm)',series('roa'),palette[2],'percent','roa'),line('ROE (%/năm)',series('roe'),palette[0],'percent','roe')].filter(d=>complete(d.data));
+      const ae=assets.map((v,i)=>ratio(v,equity[i]));
+      if(returns.length===2&&complete(ae))add('ROA, ROE & A/E',[...returns.map(d=>({...d,type:'bar'})),line('A/E',ae,palette[4],'multiple')],'ROA/ROE đã chuẩn hóa; A/E = tổng tài sản / VCSH cuối quý.','valuation');
+      else if(returns.length)add(returns.map(d=>d.key.toUpperCase()).join(' & '),returns,'Chỉ số thường niên hóa đã chuẩn hóa trong dự án.','valuation');
+      const valuation=[line('P/B cuối kỳ',series('pb'),palette[1],'multiple','pb'),line('P/E cuối kỳ',series('pe'),palette[0],'multiple','pe')].filter(d=>complete(d.data));
+      if(valuation.length)add('Định giá '+valuation.map(d=>d.key.toUpperCase().replace('PB','P/B').replace('PE','P/E')).join(' & '),valuation,'Định giá lịch sử cuối quý; xem tooltip cơ sở P/B đặc biệt từng kỳ. Không phải giá hiện tại.','valuation');
+      add('Giá đóng cửa cuối quý',[line('Giá (đ/cp)',series('price'),palette[0],'perShare','price')],'Giá gốc cuối kỳ đã lưu, không phải giá realtime.','valuation');
       return result;
     }
     // END actual quarterly chart definitions
@@ -1623,22 +1708,30 @@
       host.replaceChildren();
       const byPeriod=new Map();
       for(const row of rows){
-        if(!validPeriod(row.period)||row.period<'2025-Q1'||hasUnverifiedReportScope(row))continue;
+        if(!validPeriod(row.period)||row.period<'2025-Q1')continue;
         // Ambiguous duplicate reporting vintages must not be chosen arbitrarily.
-        byPeriod.set(row.period,byPeriod.has(row.period)?null:row);
+        byPeriod.set(row.period,byPeriod.has(row.period)||hasUnverifiedReportScope(row)?null:row);
       }
       const known=[...byPeriod.keys()].sort();
       const qIndex=p=>Number(p.slice(0,4))*4+Number(p.slice(-1))-1;
-      const last=known.length?qIndex(known.at(-1)):0,first=known.length?Math.max(qIndex(known[0]),last-19):1;
+      const range=Number($('#stockActualChartRange')?.value)||20;
+      const last=known.length?qIndex(known.at(-1)):0,first=known.length?Math.max(qIndex(known[0]),last-Math.min(20,Math.max(2,range))+1):1;
       const periods=Array.from({length:Math.max(0,last-first+1)},(_,i)=>Math.floor((first+i)/4)+'-Q'+((first+i)%4+1));
       const read=(p,key)=>{
         const row=byPeriod.get(p);
         if(!row||!/triệu|million|tỷ|billion|vnd|đồng/i.test(String(row.unit||'')))return null;
-        return statementNumericValue(resolveStatementValue(row,key,rows,ticker).value,row);
+        const selectedKey=industryFor(ticker)==='securities'&&key==='revenue'?'broker_total_operating_revenue':key;
+        const resolved=resolveStatementValue(row,selectedKey,rows,ticker);
+        // Use existing source values only; no residual-derived components or cross-vintage reconstruction.
+        if(!validNumber(row[selectedKey])||!validNumber(resolved.value))return null;
+        return statementNumericValue(resolved.value,row,['roa','roe','pb','pe','price','eps'].includes(key));
       };
       const consolidated=(basisSelect?.value||'consolidated')!=='separate';
-      const specs=buildActualFinancialCharts(periods,read,industryFor(ticker),revenueLabelFor(ticker),consolidated);
-      if(!specs.length){note.textContent='Không có chỉ tiêu tài chính đủ căn cứ trong phạm vi đã chọn.';return;}
+      const allSpecs=buildActualFinancialCharts(periods,read,industryFor(ticker),revenueLabelFor(ticker),consolidated);
+      const category=$('#stockActualChartGroup')?.value||'all';
+      const specs=allSpecs.filter(spec=>category==='all'||spec.group===category);
+      const count=$('#stockActualChartCount');if(count)count.textContent=specs.length+' / '+allSpecs.length+' biểu đồ';
+      if(!specs.length){note.textContent='Không có biểu đồ đủ dữ liệu cho tất cả quý trong khoảng và nhóm đang chọn. Có thể chọn khoảng ngắn hơn.';return;}
       if(!window.Chart){note.textContent='Không tải được thư viện biểu đồ. Xem số liệu trong tab Tài chính.';return;}
       const unit=(unitSelect?.value||'billion')==='billion'?'tỷ đồng':'triệu đồng';
       const scope=consolidated?'Hợp nhất':'Riêng lẻ';
@@ -1650,13 +1743,16 @@
         const caption=document.createElement('p');caption.className='stock-actual-chart-caption';caption.textContent=spec.description;card.append(caption);host.append(card);
         const hasMoney=spec.datasets.some(d=>d.axis==='money'),hasPercent=spec.datasets.some(d=>d.axis==='percent');
         const stacked=spec.datasets.some(d=>d.stack);
+        const hasMultiple=spec.datasets.some(d=>d.axis==='multiple'),hasPerShare=spec.datasets.some(d=>d.axis==='perShare');
         const scales={x:{stacked,grid:{display:false},ticks:{maxRotation:0,maxTicksLimit:5,font:{size:10}}}};
         if(hasMoney)scales.money={type:'linear',axis:'y',position:'left',stacked,ticks:{maxTicksLimit:5,font:{size:10}},grid:{color:'#eef0f2'}};
         if(hasPercent)scales.percent={type:'linear',axis:'y',position:hasMoney?'right':'left',ticks:{maxTicksLimit:5,font:{size:10},callback:v=>fmt(v,1)+'%'},grid:{drawOnChartArea:!hasMoney}};
-        const datasets=spec.datasets.map(d=>({type:d.type,label:d.label,data:d.data,yAxisID:d.axis,stack:d.stack,borderColor:d.color,backgroundColor:d.color,borderWidth:d.type==='line'?1.6:0,pointRadius:d.type==='line'?2:0,maxBarThickness:30,spanGaps:false,tension:0,order:d.type==='line'?0:1}));
-        actualFinancialCharts.push(new Chart(canvas,{type:'bar',data:{labels:periods.map(displayPeriod),datasets},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},scales,plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:7,font:{size:10},usePointStyle:true,padding:8}},tooltip:{callbacks:{label:ctx=>ticker+' · '+ctx.dataset.label+': '+fmt(ctx.parsed.y,2)+' '+(ctx.dataset.yAxisID==='percent'?'%':unit)}}}}}));
+        if(hasMultiple)scales.multiple={type:'linear',axis:'y',position:hasMoney||hasPercent?'right':'left',ticks:{maxTicksLimit:5,font:{size:10},callback:v=>fmt(v,2)+'x'},grid:{drawOnChartArea:!hasMoney&&!hasPercent}};
+        if(hasPerShare)scales.perShare={type:'linear',axis:'y',position:'left',ticks:{maxTicksLimit:5,font:{size:10}}};
+        const datasets=spec.datasets.map(d=>({type:d.type,label:d.label,data:d.data,sourceKey:d.key,yAxisID:d.axis,stack:d.stack,borderColor:d.color,backgroundColor:d.color,borderWidth:d.type==='line'?1.6:0,pointRadius:d.type==='line'?2:0,maxBarThickness:30,spanGaps:false,tension:0,order:d.type==='line'?0:1}));
+        actualFinancialCharts.push(new Chart(canvas,{type:'bar',data:{labels:periods.map(displayPeriod),datasets},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},scales,plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:7,font:{size:10},usePointStyle:true,padding:8}},tooltip:{callbacks:{label:ctx=>ticker+' · '+ctx.dataset.label+': '+fmt(ctx.parsed.y,2)+' '+({percent:'%',multiple:'lần',perShare:'đ/cp',money:unit}[ctx.dataset.yAxisID]||''),afterLabel:ctx=>ctx.dataset.sourceKey==='pb'?(resolveStatementValue(byPeriod.get(periods[ctx.dataIndex]),'pb',rows,ticker).formula||'P/B cuối kỳ đã xác minh'):''}}}}}));
       }
-      note.textContent=ticker+' · '+scope+' · '+unit+' / % · '+periods.length+' quý (từ '+displayPeriod(periods[0])+' đến '+displayPeriod(periods.at(-1))+') · Nguồn BCTC trong dự án. Không dự phóng, không nội suy kỳ thiếu.';
+      note.textContent=ticker+' · '+scope+' · '+unit+' / % · '+periods.length+' quý (từ '+displayPeriod(periods[0])+' đến '+displayPeriod(periods.at(-1))+') · Nguồn BCTC trong dự án. Chỉ hiện các chuỗi đủ mọi quý đã chọn; tăng trưởng cùng kỳ có thể trống nếu thiếu kỳ so sánh. Không dự phóng.';
     }
     function renderProfile(ticker){
       if(!$('#stockCompanyProfile'))return;
@@ -1676,7 +1772,7 @@
       profileWatchRender(ticker);
       syncTechnicalFrame(ticker);
       if(profileTab!=='charts'||$('#stockProfileGallery')?.hidden){clearActualFinancialCharts();return;}
-      drawActualFinancialCharts(ticker,rows);
+      drawActualFinancialCharts(ticker,rowsForBasis(ticker));
       const defs=[['revenue',revenueLabelFor(ticker),'bar'],['net_profit','LNST','bar'],['roe','ROE','line'],['operating_cash_flow','CFO','bar'],['pb','P/B','line'],['equity','Vốn chủ sở hữu','bar']];
       const known=[...new Set(rows.map(r=>r.period))].sort(),index=new Map(rows.map(r=>[r.period,r]));
       const qIndex=p=>Number(p.slice(0,4))*4+Number(p.slice(-1))-1;
@@ -3728,6 +3824,8 @@
     basisSelect?.addEventListener('change', () => { periodOffset = 0; renderSelected(); drawComparison(); populateComparePeriods(); });
     cashflowBasisSelect?.addEventListener('change', renderSelected);
     unitSelect?.addEventListener('change', () => { renderSelected(); drawComparison(); });
+    $('#stockActualChartRange')?.addEventListener('change',()=>renderProfile(currentTicker()));
+    $('#stockActualChartGroup')?.addEventListener('change',()=>renderProfile(currentTicker()));
     tableCompareMetric?.addEventListener('change',renderSelected);
     $('#stockPeerIndustry')?.addEventListener('change',renderSelected);
     $('#stockCompareIndustry')?.addEventListener('change',drawComparison);

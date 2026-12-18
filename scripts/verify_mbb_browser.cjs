@@ -27,6 +27,15 @@ for(const [period,pb] of Object.entries({'Q1/2025':1.24,'Q2/2025':1.28,'Q3/2025'
  const raw=await cell(/^P\/B \(lần\)$/i,period);
  assert.equal(parseFloat(raw.replace(/,/g,'')),pb,period+': '+raw);
 }
+await page.locator('#stockProfileTabCharts').click();
+await page.waitForFunction(()=>document.querySelectorAll('#stockActualChartGrid canvas').length>2);
+const titles=await page.locator('#stockActualChartGrid h3').allTextContents();
+assert.ok(titles.some(t=>t.includes('ROA')));
+assert.ok(titles.some(t=>t.includes('CHO VAY')||t.includes('THU NHẬP LÃI')));
+await page.locator('#stockActualChartGroup').selectOption('valuation');
+assert.ok(await page.locator('#stockActualChartGrid canvas').count()>0);
+assert.ok((await page.locator('#stockActualChartGrid h3').allTextContents()).every(t=>/ROA|ROE|ĐỊNH GIÁ|GIÁ ĐÓNG CỬA/.test(t)));
+await page.locator('#stockActualChartGroup').selectOption('all');
 await page.screenshot({path:'mbb-quarter-browser.png',fullPage:true});
 assert.deepEqual(errors,[]);
 console.log('MBB browser acceptance checks passed');
