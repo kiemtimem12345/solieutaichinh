@@ -26,3 +26,11 @@ for(const id of ['globalOnlineQuotes','domesticCommodityFrame','domesticCommodit
 assert.ok(!js.includes('function renderCommodities('));
 assert.ok(js.includes('renderDomesticCommodityHistory();'));
 assert.ok(js.includes('updateBrentHighlight();'));
+
+// The obsolete daily movers banner was removed at user request; retain underlying snapshot.
+for(const id of ['bien-dong-manh','category-title-bien-dong-manh','trendingCommodityCards','trendingCommodityStatus'])assert.ok(!html.includes('id="'+id+'"'),id+' removed');
+assert.ok(!html.includes('href="#bien-dong-manh"'));
+assert.ok(!js.includes('loadTrendingCommodities'));
+assert.ok(!js.includes("fetchDataFile('trending-commodities.json')"));
+assert.ok(fs.existsSync('data/trending-commodities.json'),'historical snapshot retained');
+assert.ok(html.includes('id="globalOnlineQuotes"')&&html.includes('id="domesticCommodityFrame"'));
