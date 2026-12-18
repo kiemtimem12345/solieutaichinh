@@ -22,7 +22,7 @@ for(const id of ['commoditySearch','commodityGroup','commodityList','commodityDe
  assert.ok(!js.includes("'#"+id+"'"),id+' no obsolete selector');
 }
 assert.ok(!html.includes('commodity-history-title'));
-for(const id of ['globalOnlineQuotes','domesticCommodityFrame','domesticCommodityHistory','goldDataContent','forexOnlineQuotes','stockActualChartGrid'])assert.ok(html.includes('id="'+id+'"'),id+' retained');
+for(const id of ['globalOnlineQuotes','domesticCommodityFrame','domesticCommodityHistory','forexOnlineQuotes','stockActualChartGrid'])assert.ok(html.includes('id="'+id+'"'),id+' retained');
 assert.ok(!js.includes('function renderCommodities('));
 assert.ok(js.includes('renderDomesticCommodityHistory();'));
 assert.ok(js.includes('updateBrentHighlight();'));
@@ -44,3 +44,15 @@ assert.ok(css.includes('max-width:none;height:560px'));
 assert.ok(html.includes('class="commodity-supplemental"'));
 assert.ok(html.includes('https://www.thitruonghanghoa.com/nhung/gia-ca-thi-truong-viet-nam'));
 assert.ok(js.includes("https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js"));
+
+// Remove the old gold history panel only; retain gold data and provider quotes.
+for(const id of ['gold-finance','goldDataContent','goldDataUpdated']){
+ assert.ok(!html.includes('id="'+id+'"'),id+' removed');
+ assert.ok(!html.includes('href="#'+id+'"'),id+' no stale link');
+ assert.ok(!js.includes("'#"+id+"'"),id+' no obsolete selector');
+}
+assert.ok(!html.includes('Vàng và tài chính liên quan'));
+assert.ok(html.includes('Xem thêm giá xăng dầu điều hành và xuất nhập khẩu'));
+const historicalCategories=JSON.parse(fs.readFileSync('data/category-data.json','utf8')).data;
+for(const category of ['gold-doji-buy','gold-btmc-buy','gold-btmc-sell'])assert.ok(historicalCategories.some(row=>row.category===category),category+' retained');
+assert.ok(js.includes('CMCMARKETS:GOLD'),'online gold retained');

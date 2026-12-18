@@ -802,8 +802,7 @@
   async function loadDLKTEconomicPanels() {
     const groups = {
       m2: { content: '#m2DataContent', updated: '#m2DataUpdated', categories: ['m2', 'household-deposits', 'corporate-deposits'], staleDays: 75 },
-      deposits: { content: '#depositRatesContent', updated: '#depositRatesUpdated', categories: ['deposit-mb-12m'], staleDays: 45 },
-      gold: { content: '#goldDataContent', updated: '#goldDataUpdated', categories: ['gold-doji-buy', 'gold-btmc-buy', 'gold-btmc-sell'], staleDays: 14 }
+      deposits: { content: '#depositRatesContent', updated: '#depositRatesUpdated', categories: ['deposit-mb-12m'], staleDays: 45 }
     };
     try {
       const response = await fetchDataFile('category-data.json');
