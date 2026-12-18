@@ -11,6 +11,7 @@ await page.route('https://**/*',async route=>{
 });
 await page.goto('http://127.0.0.1:8765/#co-phieu',{waitUntil:'domcontentloaded'});
 await page.locator('#stockSymbol').selectOption('HHV');
+await page.locator('#stockProfileTabFinance').click();
 await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026')&&document.querySelector('#stockStatementHead')?.textContent.includes('Q1/2025'));
 await page.locator('#stockUnit').selectOption('billion');
 const cell=async(label,period)=>{
