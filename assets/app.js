@@ -230,9 +230,9 @@
         updated.textContent = (stale ? 'Cảnh báo tỷ giá cũ · ' : 'Nguồn cập nhật: ') + dateFmt(snapshot.lastUpdatedUtc);
         updated.className = 'status-pill ' + (stale ? 'warning' : 'positive');
       }
-      if (status) status.innerHTML = 'Nguồn: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">ExchangeRate-API Open Access</a> · tỷ giá tham khảo, cập nhật khoảng mỗi 24 giờ';
+      if (status) status.innerHTML = 'Nguồn: <a href="' + escapeHtml(snapshot.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(snapshot.sourceName) + '</a> · ' + escapeHtml(snapshot.rateType || 'Tỷ giá tham khảo');
       const disclaimer = $('#currencyDisclaimer');
-      if (disclaimer) disclaimer.textContent = (snapshot.rateType || 'Tỷ giá tham khảo') + '. Thời điểm cập nhật theo nhà cung cấp: ' + snapshot.lastUpdatedUtc + '. Tỷ giá ngoài USD được tính chéo từ cùng nguồn. ' + (stale ? 'CẢNH BÁO: dữ liệu đã cũ ' + ageDays + ' ngày.' : '') + ' Không dùng thay tỷ giá mua/bán ngân hàng hoặc tỷ giá trung tâm NHNN.';
+      if (disclaimer) disclaimer.textContent = (snapshot.rateType || 'Tỷ giá tham khảo') + ' Ngày hiệu lực: ' + dateFmt(snapshot.effectiveDate || snapshot.lastUpdatedUtc) + '. ' + (stale ? 'CẢNH BÁO: dữ liệu đã cũ ' + ageDays + ' ngày. ' : '') + ' Không phải tỷ giá trung tâm NHNN.';
     } catch (error) {
       table.innerHTML = '<div class="empty-state"><h3>Chưa tải được tỷ giá</h3><p>Kiểm tra file data/currency-rates.json và GitHub Actions đã chạy thành công chưa.</p></div>';
       if (updated) { updated.textContent = 'Chưa có dữ liệu'; updated.className = 'status-pill neutral'; }
@@ -362,7 +362,7 @@
       }
       const rows = snapshot.data.filter(item => item.name && Number.isFinite(Number(item.value)) && item.unit === '%/năm' && item.effectiveDate);
       if (!rows.length) throw new Error('Không có mức lãi suất hợp lệ');
-      content.innerHTML = `<table><thead><tr><th>Chỉ tiêu</th><th>Mức lãi suất</th><th>Đơn vị</th><th>Ngày hiệu lực</th></tr></thead><tbody>${rows.map(item => `<tr><td><strong>${escapeHtml(item.name)}</strong></td><td>${fmt(item.value, 2)}</td><td>${escapeHtml(item.unit)}</td><td>${escapeHtml(dateFmt(item.effectiveDate))}</td></tr>`).join('')}</tbody></table><p class="muted">Đối chiếu trạng thái đến ${escapeHtml(dateFmt(snapshot.confirmedThrough))}. <a href="${escapeHtml(snapshot.sourceUrl)}" target="_blank" rel="noopener noreferrer">Xem nguồn chính</a></p>`;
+      content.innerHTML = `<table><thead><tr><th>Chỉ tiêu</th><th>Mức lãi suất</th><th>Đơn vị</th><th>Ngày đối chiếu</th></tr></thead><tbody>${rows.map(item => `<tr><td><strong>${escapeHtml(item.name)}</strong></td><td>${fmt(item.value, 2)}</td><td>${escapeHtml(item.unit)}</td><td>${escapeHtml(dateFmt(item.observedOn || snapshot.confirmedThrough))}</td></tr>`).join('')}</tbody></table><p class="muted">Đối chiếu trạng thái đến ${escapeHtml(dateFmt(snapshot.confirmedThrough))}. <a href="${escapeHtml(snapshot.sourceUrl)}" target="_blank" rel="noopener noreferrer">Xem nguồn chính</a></p>`;
       const policyChartBox = document.createElement('div');
       policyChartBox.className = 'extra-money-series';
       policyChartBox.innerHTML = '<div class="data-view-toolbar"><div class="view-switch"><button type="button" data-view="chart" class="is-active">Biểu đồ</button><button type="button" data-view="table">Bảng số liệu</button></div><label class="chart-type-label">Kiểu biểu đồ <select class="extra-chart-type"><option value="line">Đường</option><option value="bar">Cột</option></select></label></div><div class="chart-canvas-wrap"><canvas role="img" aria-label="Biểu đồ lãi suất điều hành NHNN"></canvas></div><p class="muted extra-chart-note">Mức lãi suất hiện hành; không phải chuỗi lịch sử theo ngày.</p>';
@@ -403,7 +403,7 @@
       }
       const rows = snapshot.data.filter(item => item && item.name && item.unit && Number.isFinite(Number(item.value)));
       if (!rows.length) throw new Error('Không có chỉ tiêu hợp lệ');
-      content.innerHTML = `<table><thead><tr><th>Chỉ tiêu</th><th>Giá trị</th><th>Đơn vị</th><th>Ngày dữ liệu</th></tr></thead><tbody>${rows.map(item => `<tr><td><strong>${escapeHtml(item.name)}</strong></td><td>${fmt(item.value, 2)}</td><td>${escapeHtml(item.unit)}</td><td>${escapeHtml(dateFmt(snapshot.observationDate))}</td></tr>`).join('')}</tbody></table><p class="muted">Công bố ngày ${escapeHtml(dateFmt(snapshot.publishedDate))}. <a href="${escapeHtml(snapshot.sourceUrl)}" target="_blank" rel="noopener noreferrer">Xem nguồn gốc</a></p>`;
+      content.innerHTML = `<table><thead><tr><th>Chỉ tiêu</th><th>Giá trị</th><th>Đơn vị</th><th>Ngày dữ liệu</th></tr></thead><tbody>${rows.map(item => `<tr><td><strong>${escapeHtml(item.name)}</strong></td><td>${fmt(item.value, 2)}</td><td>${escapeHtml(item.unit)}</td><td>${escapeHtml(dateFmt(snapshot.observationDate))}</td></tr>`).join('')}</tbody></table><p class="muted">Công bố ngày ${escapeHtml(dateFmt(snapshot.publishedDate || snapshot.sourceUpdatedDate))}. <a href="${escapeHtml(snapshot.sourceUrl)}" target="_blank" rel="noopener noreferrer">Xem nguồn gốc</a></p>`;
       if (updated) { updated.textContent = 'Ngày dữ liệu: ' + dateFmt(snapshot.observationDate); updated.className = 'status-pill neutral'; }
     } catch (error) {
       content.innerHTML = '<div class="empty-state"><h3>Chưa tải được dữ liệu</h3><p>Snapshot thiếu hoặc không hợp lệ; không hiển thị số liệu thay thế.</p></div>';
@@ -424,7 +424,7 @@
       const points = (series?.observations || []).filter(p => p && /^\d{4}-\d{2}-\d{2}$/.test(p.date) && Number.isFinite(Number(p.value))).sort((a,b)=>a.date.localeCompare(b.date));
       if (!points.length) throw new Error('Không có chuỗi lịch sử tăng trưởng tín dụng');
       new Chart(canvas, { type:'line', data:{labels:points.map(p=>dateFmt(p.date)),datasets:[{label:series.name || 'Tăng trưởng tín dụng so đầu năm',data:points.map(p=>Number(p.value)),borderWidth:2,tension:.2,pointRadius:2,spanGaps:false}]}, options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,position:'bottom'}},scales:{x:{ticks:{maxTicksLimit:8,maxRotation:0},grid:{display:false}},y:{title:{display:true,text:'%'},beginAtZero:false}}}});
-      if(note) note.textContent = 'Nguồn: NHNN qua Dữ Liệu Kinh Tế · Cập nhật đến ' + dateFmt(points[points.length-1].date) + '. Đây là chuỗi tăng trưởng lũy kế từ đầu năm, khác với số tăng so cùng kỳ trong bảng trên.';
+      if(note) note.textContent = 'Nguồn: NHNN qua các nguồn ghi theo từng quan sát · Cập nhật đến ' + dateFmt(points[points.length-1].date) + '. Đây là chuỗi tăng trưởng lũy kế từ đầu năm, khác với số tăng so cùng kỳ trong bảng trên.';
     } catch(error) { if(note) note.textContent='Chưa có chuỗi lịch sử biểu đồ; bảng số liệu công bố vẫn được giữ riêng.'; console.error('[credit-growth-chart]',error); }
   }
 
@@ -476,17 +476,17 @@
       if (!usd || !Number.isFinite(Number(usd.vndPerUnit)) || Number(usd.vndPerUnit) <= 0 || !snapshot.lastUpdatedUtc) {
         throw new Error('Snapshot không có tỷ giá USD/VND tham khảo hợp lệ');
       }
-      content.innerHTML = `<table><thead><tr><th>Chỉ tiêu</th><th>Giá trị</th><th>Đơn vị</th><th>Thời điểm nguồn cập nhật</th></tr></thead><tbody><tr><td><strong>USD/VND tham khảo</strong></td><td>${fmt(usd.vndPerUnit, 2)}</td><td>VND / 1 USD</td><td>${escapeHtml(dateFmt(snapshot.lastUpdatedUtc))}</td></tr></tbody></table>`;
+      content.innerHTML = `<table><thead><tr><th>Chỉ tiêu</th><th>Giá trị</th><th>Đơn vị</th><th>Thời điểm nguồn cập nhật</th></tr></thead><tbody><tr><td><strong>${escapeHtml(snapshot.usdReferenceLabel || 'USD/VND tham khảo')}</strong></td><td>${fmt(usd.vndPerUnit, 2)}</td><td>VND / 1 USD</td><td>${escapeHtml(dateFmt(snapshot.effectiveDate || snapshot.lastUpdatedUtc))}</td></tr>${snapshot.centralRate ? '<tr><td><strong>Tỷ giá trung tâm NHNN</strong></td><td>'+fmt(snapshot.centralRate.value,2)+'</td><td>VND / 1 USD</td><td>'+escapeHtml(dateFmt(snapshot.centralRate.date))+' · <a href="'+escapeHtml(snapshot.centralRate.url)+'" target="_blank" rel="noopener noreferrer">Nguồn</a></td></tr>' : ''}</tbody></table>`;
       const usdChartBox = document.createElement('div');
       usdChartBox.className = 'extra-money-series';
-      usdChartBox.innerHTML = '<div class="data-view-toolbar"><div class="view-switch"><button type="button" data-view="chart" class="is-active">Biểu đồ</button><button type="button" data-view="table">Bảng số liệu</button></div><label class="chart-type-label">Kiểu biểu đồ <select class="extra-chart-type"><option value="line">Đường</option><option value="bar">Cột</option></select></label></div><div class="chart-canvas-wrap"><canvas role="img" aria-label="Tỷ giá USD/VND tham khảo"></canvas></div><p class="muted extra-chart-note">Snapshot hiện chỉ có một mốc tỷ giá; cần tích lũy lịch sử qua các lần đồng bộ để thể hiện xu hướng theo thời gian.</p>';
+      usdChartBox.innerHTML = '<div class="data-view-toolbar"><div class="view-switch"><button type="button" data-view="chart" class="is-active">Biểu đồ</button><button type="button" data-view="table">Bảng số liệu</button></div><label class="chart-type-label">Kiểu biểu đồ <select class="extra-chart-type"><option value="line">Đường</option><option value="bar">Cột</option></select></label></div><div class="chart-canvas-wrap"><canvas role="img" aria-label="Tỷ giá USD/VND tham khảo"></canvas></div><p class="muted extra-chart-note">Lịch sử tỷ giá bán chuyển khoản NCB; chỉ hiển thị các ngày đã xác minh.</p>';
       content.insertAdjacentElement('afterend', usdChartBox);
       const usdCanvas = usdChartBox.querySelector('canvas');
       let usdChart = null;
       const drawUsdChart = () => {
         if (usdChart) usdChart.destroy();
         if (!window.Chart) return;
-        usdChart = new Chart(usdCanvas, { type: usdChartBox.querySelector('.extra-chart-type').value, data: { labels: [dateFmt(snapshot.lastUpdatedUtc)], datasets: [{ label: 'VND / 1 USD', data: [Number(usd.vndPerUnit)], borderWidth: 2 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: false } } } });
+        usdChart = new Chart(usdCanvas, { type: usdChartBox.querySelector('.extra-chart-type').value, data: { labels: (snapshot.usdHistory || [{date:snapshot.effectiveDate || snapshot.lastUpdatedUtc,value:usd.vndPerUnit}]).map(p=>dateFmt(p.date)), datasets: [{ label: snapshot.usdHistoryType || 'VND / 1 USD', data: (snapshot.usdHistory || [{value:usd.vndPerUnit}]).map(p=>Number(p.value)), borderWidth: 2 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: false } } } });
       };
       usdChartBox.querySelector('.extra-chart-type').addEventListener('change', drawUsdChart);
       usdChartBox.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
@@ -532,8 +532,8 @@
       if (bondTable) bondTable.innerHTML = renderTable(bonds);
       if (interestTable) interestTable.innerHTML = renderTable(rates);
       const updatedText = 'Snapshot: ' + dateFmt(snapshot.fetchedAt);
-      if (bondUpdated) { bondUpdated.textContent = updatedText; bondUpdated.className = 'status-pill positive'; }
-      if (interestUpdated) { interestUpdated.textContent = updatedText; interestUpdated.className = 'status-pill positive'; }
+      if (bondUpdated) { bondUpdated.textContent = 'Kỳ dữ liệu: ' + dateFmt(bonds.map(x=>x.date).sort().at(-1)); bondUpdated.className = 'status-pill neutral'; }
+      if (interestUpdated) { const d=rates.map(x=>x.date).sort().at(-1); interestUpdated.textContent = 'Kỳ dữ liệu: ' + dateFmt(d); interestUpdated.className = 'status-pill ' + (Date.now()-Date.parse(d)>7*86400000?'warning':'neutral'); }
 
       const chartState = { bond: null, interest: null };
       const renderHistoryChart = (category, rows, canvasId, rangeId, noteId) => {

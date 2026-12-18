@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0",
-  "fetchedAt": "2026-11-17T13:00:00+07:00",
+  "fetchedAt": "2026-12-18",
   "sourceName": "NHNN qua Dữ Liệu Kinh Tế; HNX kết quả đấu thầu TPCP",
   "data": [
     {
       "category": "interest",
       "id": 1,
       "name": "Lãi suất liên ngân hàng qua đêm",
-      "date": "2026-11-13",
-      "value": 5.54,
+      "date": "2026-12-16",
+      "value": 3.43,
       "unit": "%/năm",
-      "source": "Ngân hàng Nhà nước Việt Nam (NHNN)",
-      "sourceUrl": "https://dulieukinhte.com/du-lieu-dong/lai-suat-thi-truong-lien-ngan-hang-qua-dem-34248",
+      "source": "NHNN qua Dữ Liệu Kinh Tế",
+      "sourceUrl": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
       "observations": [
         {
           "date": "2026-11-02",
@@ -52,18 +52,79 @@
         {
           "date": "2026-11-13",
           "value": 5.54
+        },
+        {
+          "date": "2026-12-03",
+          "value": 5.24,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-04",
+          "value": 4.59,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-07",
+          "value": 4.05,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-08",
+          "value": 4.08,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-09",
+          "value": 4.52,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-10",
+          "value": 4.63,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-11",
+          "value": 5.11,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-14",
+          "value": 5.29,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-15",
+          "value": 4.34,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-16",
+          "value": 3.43,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
         }
-      ]
+      ],
+      "source_updated_at": "2026-12-17"
     },
     {
       "category": "interest",
       "id": 2,
       "name": "Lãi suất liên ngân hàng 1 tuần",
-      "date": "2026-11-13",
-      "value": 5.29,
+      "date": "2026-12-16",
+      "value": 4.16,
       "unit": "%/năm",
-      "source": "Ngân hàng Nhà nước Việt Nam (NHNN)",
-      "sourceUrl": "https://dulieukinhte.com/du-lieu-dong/lai-suat-thi-truong-lien-ngan-hang-1-tuan-34249",
+      "source": "NHNN qua Dữ Liệu Kinh Tế",
+      "sourceUrl": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
       "observations": [
         {
           "date": "2026-11-02",
@@ -79,7 +140,7 @@
         },
         {
           "date": "2026-11-05",
-          "value": 5.0
+          "value": 5
         },
         {
           "date": "2026-11-06",
@@ -104,18 +165,79 @@
         {
           "date": "2026-11-13",
           "value": 5.29
+        },
+        {
+          "date": "2026-12-03",
+          "value": 5.16,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-04",
+          "value": 4.87,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-07",
+          "value": 4.4,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-08",
+          "value": 4.32,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-09",
+          "value": 4.67,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-10",
+          "value": 4.83,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-11",
+          "value": 5.12,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-14",
+          "value": 5.29,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-15",
+          "value": 4.76,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-16",
+          "value": 4.16,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
         }
-      ]
+      ],
+      "source_updated_at": "2026-12-17"
     },
     {
       "category": "interest",
       "id": 3,
       "name": "Lãi suất liên ngân hàng 2 tuần",
-      "date": "2026-11-13",
-      "value": 4.41,
+      "date": "2026-12-16",
+      "value": 6.04,
       "unit": "%/năm",
-      "source": "Ngân hàng Nhà nước Việt Nam (NHNN)",
-      "sourceUrl": "https://dulieukinhte.com/du-lieu-dong/lai-suat-thi-truong-lien-ngan-hang-2-tuan-34250",
+      "source": "NHNN qua Dữ Liệu Kinh Tế",
+      "sourceUrl": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
       "observations": [
         {
           "date": "2026-11-02",
@@ -156,18 +278,79 @@
         {
           "date": "2026-11-13",
           "value": 4.41
+        },
+        {
+          "date": "2026-12-03",
+          "value": 5.67,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-04",
+          "value": 5.28,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-07",
+          "value": 4.82,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-08",
+          "value": 4.62,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-09",
+          "value": 5.04,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-10",
+          "value": 4.96,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-11",
+          "value": 5.37,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-14",
+          "value": 5.57,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-15",
+          "value": 5.25,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-16",
+          "value": 6.04,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
         }
-      ]
+      ],
+      "source_updated_at": "2026-12-17"
     },
     {
       "category": "interest",
       "id": 4,
       "name": "Lãi suất liên ngân hàng 1 tháng",
-      "date": "2026-11-13",
-      "value": 5.31,
+      "date": "2026-12-16",
+      "value": 7.62,
       "unit": "%/năm",
-      "source": "Ngân hàng Nhà nước Việt Nam (NHNN)",
-      "sourceUrl": "https://dulieukinhte.com/du-lieu-dong/lai-suat-thi-truong-lien-ngan-hang-1-thang-34251",
+      "source": "NHNN qua Dữ Liệu Kinh Tế",
+      "sourceUrl": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
       "observations": [
         {
           "date": "2026-11-02",
@@ -208,8 +391,69 @@
         {
           "date": "2026-11-13",
           "value": 5.31
+        },
+        {
+          "date": "2026-12-03",
+          "value": 6.61,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-04",
+          "value": 6.13,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-07",
+          "value": 7.1,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-08",
+          "value": 7.36,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-09",
+          "value": 7.28,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-10",
+          "value": 7.65,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-11",
+          "value": 7.76,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-14",
+          "value": 8.1,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-15",
+          "value": 8.36,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-16",
+          "value": 7.62,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-17"
         }
-      ]
+      ],
+      "source_updated_at": "2026-12-17"
     },
     {
       "category": "bond",
@@ -264,7 +508,7 @@
     }
   ],
   "notes": [
-    "Lãi suất liên ngân hàng: ngày quan sát gần nhất 13/11/2026, nguồn ghi cập nhật bảng 16/11/2026.",
+    "Lãi suất liên ngân hàng đến 16/12/2026; bảng nguồn NHNN qua Dữ Liệu Kinh Tế. Giữ các kỳ đã lưu, bổ sung 10 phiên mới.",
     "Lợi suất trái phiếu: mức lãi suất trúng thầu tại phiên cuối tháng 10/2026, công bố HNX ngày 06/11/2026; không ghép với lợi suất thứ cấp."
   ]
 }
