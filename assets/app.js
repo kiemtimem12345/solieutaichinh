@@ -936,16 +936,6 @@
         "label": "Hạt điều",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-hat-dieu-hom-nay",
         "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-hat-dieu-hom-nay"
-      },
-      {
-        "label": "Heo hơi",
-        "embed": "https://www.thitruonghanghoa.com/nhung/gia-heo-hoi-hom-nay",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-heo-hoi-hom-nay"
-      },
-      {
-        "label": "Thủy sản",
-        "embed": "https://www.thitruonghanghoa.com/nhung/gia-thuy-san-hom-nay",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thuy-san-hom-nay"
       }
     ],
     "links": [
@@ -1034,13 +1024,45 @@
     ]
   },
   {
-    "id": "overview",
-    "name": "Tổng hợp",
+    "id": "meat-seafood",
+    "name": "Chăn nuôi – thủy sản",
     "items": [
       {
-        "label": "Tất cả mặt hàng",
-        "embed": "https://www.thitruonghanghoa.com/nhung/gia-ca-thi-truong-viet-nam",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam"
+        "label": "Heo hơi",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-heo-hoi-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-heo-hoi-hom-nay"
+      },
+      {
+        "label": "Thịt và trứng",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-thit-trung-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thit-trung-hom-nay"
+      },
+      {
+        "label": "Thủy sản",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-thuy-san-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thuy-san-hom-nay"
+      },
+      {
+        "label": "Tôm",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-tom-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-tom-hom-nay"
+      }
+    ],
+    "links": []
+  },
+  {
+    "id": "other",
+    "name": "Ngành nghề khác",
+    "items": [
+      {
+        "label": "Trái cây bán lẻ",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-trai-cay-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-trai-cay-hom-nay"
+      },
+      {
+        "label": "Rau củ bán lẻ",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-rau-cu-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-rau-cu-hom-nay"
       }
     ],
     "links": []
@@ -1069,7 +1091,7 @@
       links.replaceChildren();
       group.links.forEach(([label,url])=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';links.append(a);});
       links.hidden=!group.links.length;
-      note.textContent=id==='metals'?'Thép hiển thị khi nguồn có giá; vàng, bạc và phế liệu mở bảng nguồn riêng. Không dùng giá thế giới thay giá Việt Nam.':id==='materials'?'Giá vật liệu có thể theo tháng hoặc địa phương. Hóa chất hiện có phân bón; không tự tạo giá hóa chất công nghiệp.':id==='energy'?'Giá bán theo địa phương và kỳ điều hành; xem thêm bảng giá điều hành chính thức bên dưới.':'Chọn mặt hàng để xem bảng giá theo khu vực và ngày công bố.';
+      note.textContent=id==='metals'?'Thép hiển thị khi nguồn có giá; vàng, bạc và phế liệu mở bảng nguồn riêng. Không dùng giá thế giới thay giá Việt Nam.':id==='materials'?'Giá vật liệu có thể theo tháng hoặc địa phương. Hóa chất hiện có phân bón; không tự tạo giá hóa chất công nghiệp.':id==='energy'?'Giá bán theo địa phương và kỳ điều hành; xem thêm bảng giá điều hành chính thức bên dưới.':id==='meat-seafood'?'Giá chăn nuôi và thực phẩm theo khu vực, quy cách và ngày công bố. Giá tôm có thể chưa được cập nhật.':id==='other'?'Giá trái cây, rau củ bán lẻ tại chợ; phân biệt với giá thu mua nông sản nguyên liệu.':'Chọn mặt hàng để xem bảng giá theo khu vực và ngày công bố.';
       selectProduct();
     }
     buttons.forEach(button=>button.addEventListener('click',()=>selectGroup(button.dataset.domesticCategory)));

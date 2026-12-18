@@ -275,16 +275,6 @@
               "label": "Hạt điều",
               "embed": "https://www.thitruonghanghoa.com/nhung/gia-hat-dieu-hom-nay",
               "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-hat-dieu-hom-nay"
-            },
-            {
-              "label": "Heo hơi",
-              "embed": "https://www.thitruonghanghoa.com/nhung/gia-heo-hoi-hom-nay",
-              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-heo-hoi-hom-nay"
-            },
-            {
-              "label": "Thủy sản",
-              "embed": "https://www.thitruonghanghoa.com/nhung/gia-thuy-san-hom-nay",
-              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thuy-san-hom-nay"
             }
           ],
           "links": [
@@ -373,19 +363,57 @@
           ]
         },
         {
-          "id": "overview",
-          "name": "Tổng hợp",
+          "id": "meat-seafood",
+          "name": "Chăn nuôi – thủy sản",
           "items": [
             {
-              "label": "Tất cả mặt hàng",
-              "embed": "https://www.thitruonghanghoa.com/nhung/gia-ca-thi-truong-viet-nam",
-              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam"
+              "label": "Heo hơi",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-heo-hoi-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-heo-hoi-hom-nay"
+            },
+            {
+              "label": "Thịt và trứng",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-thit-trung-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thit-trung-hom-nay"
+            },
+            {
+              "label": "Thủy sản",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-thuy-san-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thuy-san-hom-nay"
+            },
+            {
+              "label": "Tôm",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-tom-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-tom-hom-nay"
+            }
+          ],
+          "links": []
+        },
+        {
+          "id": "other",
+          "name": "Ngành nghề khác",
+          "items": [
+            {
+              "label": "Trái cây bán lẻ",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-trai-cay-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-trai-cay-hom-nay"
+            },
+            {
+              "label": "Rau củ bán lẻ",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-rau-cu-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-rau-cu-hom-nay"
             }
           ],
           "links": []
         }
       ],
-      "limitations": "Steel/building materials may return no data. Domestic gold/silver/scrap are reference links only; industrial chemical prices not verified. Never substitute world prices."
+      "limitations": "Steel/building materials may return no data. Domestic gold/silver/scrap are reference links only; industrial chemical prices not verified. Never substitute world prices.",
+      "coverage": {
+        "total": 19,
+        "reviewed_on": "2026-12-18",
+        "source_index": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam",
+        "note": "All 19 source categories assigned once. Retail fruit/vegetables separate from primary agricultural products. Shrimp may be missing/stale, no synthetic price."
+      }
     }
   },
   "freshness_audit": {

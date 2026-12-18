@@ -7,7 +7,7 @@
   <title>Dữ Liệu Kinh Tế Việt Nam</title>
   <link rel="stylesheet" href="assets/styles.css?v=domestic-categories-v1">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-  <script src="assets/app.js?v=domestic-categories-v1" defer></script>
+  <script src="assets/app.js?v=domestic-categories-v3" defer></script>
 </head>
 <body>
   <aside class="site-sidebar" id="siteSidebar">
@@ -131,8 +131,8 @@
         <div class="currency-panel-heading"><div><h3>Bảng giá trong nước</h3><p class="muted">Bảng giá tự cập nhật theo nguồn; mỗi mặt hàng có ngày và đơn vị riêng.</p></div><a href="https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam" target="_blank" rel="noopener noreferrer">Mở bảng giá gốc ↗</a></div>
         <div class="commodity-daily-layout">
           <div class="domestic-category-browser">
-            <div class="domestic-category-nav" role="group" aria-label="Danh mục con hàng hóa Việt Nam"><button type="button" data-domestic-category="agriculture" aria-pressed="true">Nông sản</button><button type="button" data-domestic-category="metals" aria-pressed="false">Kim loại</button><button type="button" data-domestic-category="energy" aria-pressed="false">Năng lượng</button><button type="button" data-domestic-category="materials" aria-pressed="false">Vật liệu xây dựng – hóa chất</button><button type="button" data-domestic-category="overview" aria-pressed="false">Tổng hợp</button></div>
-            <div class="domestic-category-controls"><h4 id="domesticCategoryTitle">Nông sản</h4><label for="domesticProductSelect">Mặt hàng <select id="domesticProductSelect"><option value="0">Cà phê</option><option value="1">Hồ tiêu</option><option value="2">Lúa gạo</option><option value="3">Sầu riêng</option><option value="4">Cao su</option><option value="5">Hạt điều</option><option value="6">Heo hơi</option><option value="7">Thủy sản</option></select></label></div>
+            <div class="domestic-category-nav" role="group" aria-label="Danh mục con hàng hóa Việt Nam"><button type="button" data-domestic-category="agriculture" aria-pressed="true">Nông sản</button><button type="button" data-domestic-category="metals" aria-pressed="false">Kim loại</button><button type="button" data-domestic-category="energy" aria-pressed="false">Năng lượng</button><button type="button" data-domestic-category="materials" aria-pressed="false">Vật liệu xây dựng – hóa chất</button><button type="button" data-domestic-category="meat-seafood" aria-pressed="false">Chăn nuôi – thủy sản</button><button type="button" data-domestic-category="other" aria-pressed="false">Ngành nghề khác</button></div>
+            <div class="domestic-category-controls"><h4 id="domesticCategoryTitle">Nông sản</h4><label for="domesticProductSelect">Mặt hàng <select id="domesticProductSelect"><option value="0">Cà phê</option><option value="1">Hồ tiêu</option><option value="2">Lúa gạo</option><option value="3">Sầu riêng</option><option value="4">Cao su</option><option value="5">Hạt điều</option></select></label></div>
             <iframe id="domesticCommodityFrame" src="https://www.thitruonghanghoa.com/nhung/gia-ca-phe-hom-nay" title="Cà phê – bảng giá Việt Nam" width="100%" height="560" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             <p class="small muted">Nguồn: <a id="domesticProductSource" href="https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-ca-phe-hom-nay" target="_blank" rel="noopener noreferrer">Cà phê – Thị Trường Hàng Hóa</a>. Ngày và đơn vị theo bảng nguồn; không nội suy khi thiếu giá.</p>
             <div id="domesticCategoryLinks" class="domestic-category-links"><a href="https://thitruongnongsan.gov.vn/vn/nguonwmy.aspx" target="_blank" rel="noopener noreferrer">Thị trường nông sản ↗</a><a href="https://banggianongsan.com/" target="_blank" rel="noopener noreferrer">Bảng giá nông sản ↗</a></div>
