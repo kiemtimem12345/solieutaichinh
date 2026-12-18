@@ -602,3 +602,58 @@ body,button,input,select,textarea{font-family:Arial,"Segoe UI",Tahoma,sans-serif
 #co-phieu .advanced-chart-plot{height:420px;position:relative;min-width:0;margin:12px 0}
 #co-phieu .advanced-chart-help{font-size:11px;line-height:1.5}
 @media(max-width:760px){#co-phieu .advanced-chart-series-row{grid-template-columns:20px minmax(80px,1fr) minmax(105px,1.4fr) minmax(62px,.7fr);gap:4px}#co-phieu .advanced-chart-plot{height:330px}#co-phieu .financial-chart-builder{padding:10px}#co-phieu .advanced-chart-toolbar label{flex:1 1 100px}#co-phieu .advanced-chart-toolbar select{width:100%}}
+
+/* Company profile navigation: first view after selecting a ticker is its chart gallery. */
+#co-phieu .section-heading{display:none}
+#co-phieu [hidden]{display:none!important}
+#co-phieu .company-profile{background:#fff;border:1px solid #e1e6ed;border-radius:6px;overflow:hidden;margin-bottom:12px;color:#24364a}
+#co-phieu .company-profile-top{display:grid;grid-template-columns:1.15fr .75fr 1.05fr;min-width:0;padding:14px 18px 12px;gap:18px;align-items:start}
+#co-phieu .company-profile-identity,#co-phieu .company-profile-market,#co-phieu .company-profile-valuations{min-width:0}
+#co-phieu .company-profile-market,#co-phieu .company-profile-valuations{border-left:1px solid #e5e9ef;padding-left:18px}
+#co-phieu .company-profile-search{display:flex;gap:5px;margin-bottom:9px;max-width:330px}
+#co-phieu .company-profile-search input{width:100%;min-width:0;min-height:31px;border:1px solid #dce3eb;border-radius:4px;padding:5px 8px;font:inherit;font-size:12px}
+#co-phieu .company-profile button,#co-phieu .company-profile select{font:inherit;font-size:12px;border:1px solid #dce3eb;background:#fff;border-radius:4px;color:#34485e;padding:5px 8px;cursor:pointer}
+#co-phieu .company-profile-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#co-phieu .company-profile-title strong{font-size:23px;color:#12304a;line-height:1}
+#co-phieu .company-profile-title a{font-size:11px;color:#2860a2}
+#co-phieu .company-profile-identity h3{font-size:14px;margin:8px 0 4px}
+#co-phieu .company-profile-identity .muted,#co-phieu .company-profile-market .muted{font-size:11px}
+#co-phieu .company-profile-watch{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:#6b7889;margin-top:12px}
+#co-phieu #stockProfileWatchList{display:flex;gap:4px;flex-wrap:wrap}
+#co-phieu .company-profile-price{font-size:25px;font-weight:750;color:#17324c;line-height:1.3}
+#co-phieu .company-profile-market-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#co-phieu .company-profile-market-grid>div,#co-phieu .company-profile-kpi{display:grid;gap:3px;font-size:11px}
+#co-phieu .company-profile-market-grid span,#co-phieu .company-profile-kpi span{color:#6b7889}
+#co-phieu .company-profile-market-grid strong,#co-phieu .company-profile-kpi strong{font-size:12px;font-variant-numeric:tabular-nums;color:#18334d;overflow-wrap:anywhere}
+#co-phieu .company-profile-valuations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 9px}
+#co-phieu .company-profile-nav{border-top:1px solid #e4e9ef;border-bottom:1px solid #e4e9ef;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 12px}
+#co-phieu #stockProfileTabs{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#co-phieu #stockProfileTabs button{border:0;border-radius:0;border-bottom:2px solid transparent;text-transform:uppercase;font-size:11px;padding:12px 10px;color:#526275;font-weight:600}
+#co-phieu #stockProfileTabs button.is-active{border-bottom-color:#173c60;color:#163b61;font-weight:750}
+#co-phieu .company-profile-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#co-phieu .company-profile-filters label{font-size:11px;display:flex;align-items:center;gap:5px}
+#co-phieu .company-profile-filters select{height:29px;font-size:11px}
+#co-phieu .company-chart-gallery{min-height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:36px 18px 28px}
+#co-phieu .company-chart-card-grid{display:grid;grid-template-columns:1fr 1fr .51fr;gap:10px;width:min(920px,100%);align-items:stretch}
+#co-phieu .company-chart-card{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:10px;padding:12px;min-width:0;min-height:228px;border:1px solid #dfe4eb;border-radius:4px;background:#fff;box-shadow:0 1px 2px #162b4510}
+#co-phieu .company-chart-card:hover,#co-phieu .company-chart-card:focus-visible{border-color:#527cad;background:#f9fbff}
+#co-phieu .company-chart-card>strong{font-size:13px;color:#18334d}
+#co-phieu .company-chart-thumbnails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 5px;flex:1}
+#co-phieu .company-mini-chart{min-width:0;height:76px;display:flex;flex-direction:column;gap:3px;justify-content:start;overflow:hidden}
+#co-phieu .company-mini-chart span{font-size:8px;color:#536578;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#co-phieu .company-mini-chart svg{width:100%;height:57px;display:block}
+#co-phieu .company-mini-chart small{font-size:9px;color:#a1aab6;margin:auto;text-align:center}
+#co-phieu .company-chart-badge{align-self:start;border-radius:12px;padding:4px 7px;background:#edf3f8;color:#2863a3;font-size:10px}
+#co-phieu .company-chart-caption{font-size:10px;color:#67798a;margin-top:auto}
+#co-phieu .company-chart-library{align-items:center;justify-content:center;color:#657386;gap:10px}
+#co-phieu .company-chart-library svg{color:#718096}
+#co-phieu .company-chart-blank{width:min(360px,100%);background:#f5f6f8!important;height:36px}
+#co-phieu .company-chart-gallery-note{margin:0;text-align:center;font-size:10px}
+#co-phieu .company-chart-library-options{width:min(920px,100%);background:#f9fbfd;border:1px solid #e0e6ed;padding:12px;border-radius:5px}
+#co-phieu .company-chart-library-options h4{margin:0 0 8px}
+#co-phieu #stockProfileLibraryTemplates{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+#co-phieu .company-chart-editor-bar{padding:12px;display:flex;align-items:center;gap:12px}
+#co-phieu #stockChartBuilder{margin:0 12px 12px}
+#co-phieu .company-profile-unavailable{padding:45px 18px;text-align:center;color:#64748b;font-size:13px}
+@media(max-width:950px){#co-phieu .company-profile-top{grid-template-columns:1fr 1fr}#co-phieu .company-profile-valuations{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid #e4e9ef;padding-top:12px;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#co-phieu .company-profile-top{grid-template-columns:1fr;padding:12px;gap:12px}#co-phieu .company-profile-market{border-left:0;padding-left:0;border-top:1px solid #e4e9ef;padding-top:8px}#co-phieu .company-profile-nav{padding:0 7px}#co-phieu #stockProfileTabs button{padding:9px 6px;font-size:10px}#co-phieu .company-profile-filters{padding:6px 0}#co-phieu .company-chart-gallery{padding:20px 9px;min-height:0}#co-phieu .company-chart-card-grid{grid-template-columns:1fr}#co-phieu .company-chart-library{min-height:95px}#co-phieu .company-chart-card{min-height:205px}}
