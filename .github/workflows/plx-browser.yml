@@ -32,6 +32,9 @@ jobs:
         if: always()
         with:
           name: plx-browser-evidence
-          path: plx-quarter-browser.png
+          path: |
+            plx-company-profile.png
+            plx-advanced-chart.png
+            plx-quarter-browser.png
           retention-days: 3
           if-no-files-found: ignore

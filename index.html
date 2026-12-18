@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Dữ liệu kinh tế Việt Nam, thị trường hàng hóa và báo cáo tài chính doanh nghiệp từ nguồn có thể kiểm chứng.">
   <title>Dữ Liệu Kinh Tế Việt Nam</title>
-  <link rel="stylesheet" href="assets/styles.css?v=20261030-financial-report-coverage-v1">
+  <link rel="stylesheet" href="assets/styles.css?v=company-profile-v2">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-  <script src="assets/app.js?v=local-financial-json-20261119-v1" defer></script>
+  <script src="assets/app.js?v=company-profile-v2" defer></script>
 </head>
 <body>
   <aside class="site-sidebar" id="siteSidebar">
@@ -222,14 +222,67 @@
         <div><p class="eyebrow">DOANH NGHIỆP NIÊM YẾT</p><h2>Báo cáo tài chính theo quý</h2><p class="muted">Theo dõi các kỳ có số liệu từ VietstockFinance. Kỳ mới tự xuất hiện sau khi đồng bộ; kỳ chưa trích xuất đủ sẽ được đánh dấu chờ.</p></div>
         <span class="section-index">02 / COMPANY</span>
       </div>
-      <div class="financial-terminal" id="financialTerminal">
-        <div class="statement-topbar">
-          <label class="statement-basis-label" aria-label="Loại báo cáo">
+      <section class="company-profile" id="stockCompanyProfile" aria-label="Hồ sơ doanh nghiệp">
+  <div class="company-profile-top">
+    <div class="company-profile-identity">
+      <form id="stockProfileSearchForm" class="company-profile-search" role="search"><label class="visually-hidden" for="stockProfileSearch">Tìm mã chứng khoán</label><input id="stockProfileSearch" type="search" placeholder="Tìm mã chứng khoán..." list="stockProfileSymbols" autocomplete="off"><datalist id="stockProfileSymbols"></datalist><button type="submit">Tìm</button></form>
+      <div class="company-profile-title"><strong id="stockProfileTicker">MBB</strong><span id="stockProfileIndustry" class="muted"></span><button type="button" id="stockProfileDetails">Hồ sơ</button><a id="stockProfileSource" href="#" target="_blank" rel="noopener noreferrer" hidden>BCTC gốc ↗</a></div>
+      <h3 id="stockProfileName">Đang tải doanh nghiệp...</h3>
+      <p id="stockProfileSearchMessage" class="muted" role="status"></p>
+      <div class="company-profile-watch"><span>Danh mục theo dõi</span><button type="button" id="stockProfileWatch">+ Thêm</button><div id="stockProfileWatchList"></div></div>
+    </div>
+    <div class="company-profile-market">
+      <div class="company-profile-price" id="stockProfilePrice">—</div><span id="stockProfilePriceDate" class="muted">Giá theo snapshot, không phải giá trực tuyến</span>
+      <div class="company-profile-market-grid"><div><span>ROA</span><strong id="stockProfileRoa">—</strong></div><div><span>ROE</span><strong id="stockProfileRoe">—</strong></div><div><span>LNST kỳ gần nhất</span><strong id="stockProfileProfit">—</strong></div><div><span>Doanh thu kỳ gần nhất</span><strong id="stockProfileRevenue">—</strong></div></div>
+    </div>
+    <div class="company-profile-valuations">
+      <div class="company-profile-kpi"><span>Vốn hóa</span><strong id="stockProfileMarketCap">—</strong></div><div class="company-profile-kpi"><span>Vốn chủ sở hữu</span><strong id="stockProfileEquity">—</strong></div><div class="company-profile-kpi"><span>P/E</span><strong id="stockProfilePe">—</strong></div>
+      <div class="company-profile-kpi"><span>Tổng tài sản</span><strong id="stockProfileAssets">—</strong></div><div class="company-profile-kpi"><span>EPS</span><strong id="stockProfileEps">—</strong></div><div class="company-profile-kpi"><span>P/B</span><strong id="stockProfilePb">—</strong></div>
+      <div class="company-profile-kpi"><span>Nợ phải trả</span><strong id="stockProfileDebt">—</strong></div><div class="company-profile-kpi"><span>EV/EBITDA</span><strong id="stockProfileEv">—</strong></div><div class="company-profile-kpi"><span>Kỳ báo cáo</span><strong id="stockProfilePeriod">—</strong></div>
+    </div>
+  </div>
+  <div class="company-profile-nav"><nav id="stockProfileTabs" role="tablist" aria-label="Nội dung hồ sơ"><button type="button" role="tab" id="stockProfileTabCharts" data-profile-tab="charts" aria-selected="true" class="is-active">Biểu đồ</button><button type="button" role="tab" id="stockProfileTabFinance" data-profile-tab="finance" aria-selected="false">Tài chính</button><button type="button" role="tab" data-profile-tab="technical" aria-selected="false">Kỹ thuật</button><button type="button" role="tab" data-profile-tab="analysis" aria-selected="false">Phân tích</button><button type="button" role="tab" data-profile-tab="governance" aria-selected="false">Quản trị</button><button type="button" role="tab" data-profile-tab="documents" aria-selected="false">Tài liệu</button></nav><div class="company-profile-filters"><label class="statement-symbol-select" for="stockSymbol">Mã<select id="stockSymbol">
+              <option value="MBB">MBB</option><option value="ACB">ACB</option><option value="FPT">FPT</option><option value="SHB">SHB</option><option value="TCX">TCX</option><option value="HCM">HCM</option><option value="VND">VND</option><option value="SHS">SHS</option><option value="NLG">NLG</option><option value="BSR">BSR</option><option value="TCB">TCB</option><option value="VHM">VHM</option>
+            <option value="TPB">TPB</option><option value="VPB">VPB</option><option value="STB">STB</option><option value="VCB">VCB</option><option value="CTG">CTG</option><option value="BID">BID</option><option value="VCI">VCI</option><option value="VCK">VCK</option><option value="VIX">VIX</option><option value="SSI">SSI</option><option value="VDS">VDS</option><option value="KDH">KDH</option><option value="NVL">NVL</option><option value="HHV">HHV</option><option value="DPG">DPG</option><option value="GAS">GAS</option><option value="PLX">PLX</option><option value="IDC">IDC</option><option value="KBC">KBC</option><option value="GEG">GEG</option></select></label><label class="statement-basis-label" aria-label="Loại báo cáo">
             <select id="stockReportBasis">
               <option value="consolidated">Báo cáo hợp nhất</option>
               <option value="separate">Báo cáo riêng lẻ</option>
             </select>
-          </label>
+          </label><label class="visually-hidden" for="stockUnit">Đơn vị</label>
+            <select id="stockUnit" aria-label="Đơn vị hiển thị"><option value="billion">Tỷ đồng</option><option value="million">Triệu đồng</option></select></div></div>
+  <div id="stockProfileCharts" role="tabpanel" aria-labelledby="stockProfileTabCharts">
+    <div id="stockProfileGallery" class="company-chart-gallery">
+      <div class="company-chart-card-grid">
+        <button type="button" class="company-chart-card" id="stockProfileCompanyDashboard"><strong id="stockProfileCompanyTitle">Phân tích MBB</strong><div class="company-chart-thumbnails" id="stockProfileCompanyPreviews"></div><span class="company-chart-badge">Đề xuất</span></button>
+        <button type="button" class="company-chart-card" id="stockProfileIndustryDashboard"><strong id="stockProfileIndustryTitle">Phân tích ngành</strong><div class="company-chart-thumbnails" id="stockProfileIndustryPreviews"></div><span class="company-chart-caption">So sánh doanh nghiệp cùng ngành</span></button>
+        <button type="button" class="company-chart-card company-chart-library" id="stockProfileLibraryButton"><svg width="38" height="38" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="23" height="22" rx="3"/><path d="m7 21 6-7 5 4 5-7"/><circle cx="25" cy="25" r="4"/><path d="m28 28 3 3"/></svg><span>Thư viện</span></button>
+      </div>
+      <div class="company-chart-library-options" id="stockProfileLibrary" hidden><h4>Thư viện mẫu phân tích</h4><div id="stockProfileLibraryTemplates"></div><button type="button" id="stockProfileSaved">Mở cấu hình đã lưu</button></div>
+      <button type="button" id="stockProfileBlank" class="company-chart-blank">Tạo Dashboard phân tích trống</button>
+      <p class="muted company-chart-gallery-note">Xem trước từ dữ liệu đang có · cùng phạm vi báo cáo · ô thiếu không nội suy.</p>
+    </div>
+    <div id="stockProfileEditorBar" class="company-chart-editor-bar" hidden><button type="button" id="stockProfileBack">‹ Thư viện Dashboard</button><strong id="stockProfileEditorTitle"></strong></div>
+    <section class="currency-panel financial-chart-builder" id="stockChartBuilder" hidden aria-label="Biểu đồ tài chính nâng cao">
+        <div class="currency-panel-heading"><div><h3>Biểu đồ tài chính nâng cao</h3><p class="muted">Kết hợp nhiều mã, nhiều chỉ tiêu; tùy chọn cột, đường, miền, màu và thứ tự lớp.</p></div><button type="button" id="advancedChartReset">Khôi phục mẫu</button></div>
+        <div class="advanced-chart-toolbar">
+          <label>Mẫu phân tích<select id="advancedChartPreset"><option value="performance">Doanh thu · lợi nhuận · ROE</option><option value="balance">Tài sản · nợ · vốn chủ</option><option value="cash">Dòng tiền CFO · CFI · CFF</option><option value="valuation">P/B · ROA · ROE</option><option value="profit">Doanh thu · lợi nhuận gộp · LNST</option><option value="capital">CFO · CapEx · cổ tức</option></select></label>
+          <label>Số quý<select id="advancedChartRange"><option value="4">4 quý</option><option value="8">8 quý</option><option value="12">12 quý</option><option value="20" selected>20 quý</option></select></label>
+          <label>Cơ sở B03<select id="advancedChartCashBasis"><option value="quarter">Riêng quý</option><option value="ytd">Lũy kế từ đầu năm</option></select></label>
+          <button type="button" id="advancedChartAdd">+ Thêm chỉ tiêu</button>
+          <button type="button" id="advancedChartExport">Tải ảnh PNG</button>
+        </div>
+        <div class="advanced-chart-series" id="advancedChartSeries" aria-label="Cấu hình từng chuỗi"></div>
+        <div class="advanced-chart-plot"><canvas id="advancedStockChart" role="img" aria-label="Biểu đồ nhiều chỉ tiêu tài chính"></canvas></div>
+        <p class="muted" id="advancedChartNote" role="status">Đang tải số liệu...</p>
+        <p class="muted advanced-chart-help">Sử dụng phạm vi hợp nhất/riêng lẻ và đơn vị đang chọn ở bảng tài chính. B01 là số cuối kỳ; B02 và ROA/ROE theo quý; B03 theo bộ chọn riêng quý/lũy kế. Thứ tự lớp từ trên xuống dưới; nhấn chú giải để ẩn/hiện. Cấu hình được lưu trong trình duyệt này.</p>
+      </section>
+  </div>
+  <div id="stockProfileUnavailable" class="company-profile-unavailable" hidden></div>
+</section>
+
+      <div class="financial-terminal" id="financialTerminal" hidden>
+        <div class="statement-topbar">
+          
           <nav class="statement-tabs" id="stockStatementTabs" aria-label="Loại báo cáo tài chính" role="tablist">
             <button type="button" role="tab" aria-selected="true" class="is-active" data-statement="balance">Cân đối kế toán</button>
             <button type="button" role="tab" aria-selected="false" data-statement="income">Kết quả kinh doanh</button>
@@ -249,14 +302,11 @@
             <button type="button" id="stockPeriodLast" aria-label="Đến các kỳ cũ nhất" title="Các kỳ cũ nhất">≫</button>
           </div>
           <div class="statement-filters">
-            <label class="visually-hidden" for="stockUnit">Đơn vị</label>
-            <select id="stockUnit" aria-label="Đơn vị hiển thị"><option value="billion">Tỷ đồng</option><option value="million">Triệu đồng</option></select>
+            
             <label class="visually-hidden" for="stockFrequency">Chu kỳ</label>
             <select id="stockFrequency" aria-label="Chu kỳ"><option value="quarter">Quý</option><option value="year" disabled>Năm (chưa có bảng năm)</option></select>
             <label class="statement-cashflow-basis" id="stockCashflowBasisLabel" for="stockCashflowBasis" hidden>Cơ sở dòng tiền<select id="stockCashflowBasis" aria-label="Cơ sở số liệu lưu chuyển tiền tệ"><option value="quarter">Phát sinh trong quý</option><option value="ytd">Lũy kế từ đầu năm</option></select></label>
-            <label class="statement-symbol-select" for="stockSymbol">Mã<select id="stockSymbol">
-              <option value="MBB">MBB</option><option value="ACB">ACB</option><option value="FPT">FPT</option><option value="SHB">SHB</option><option value="TCX">TCX</option><option value="HCM">HCM</option><option value="VND">VND</option><option value="SHS">SHS</option><option value="NLG">NLG</option><option value="BSR">BSR</option><option value="TCB">TCB</option><option value="VHM">VHM</option>
-            <option value="TPB">TPB</option><option value="VPB">VPB</option><option value="STB">STB</option><option value="VCB">VCB</option><option value="CTG">CTG</option><option value="BID">BID</option><option value="VCI">VCI</option><option value="VCK">VCK</option><option value="VIX">VIX</option><option value="SSI">SSI</option><option value="VDS">VDS</option><option value="KDH">KDH</option><option value="NVL">NVL</option><option value="HHV">HHV</option><option value="DPG">DPG</option><option value="GAS">GAS</option><option value="PLX">PLX</option><option value="IDC">IDC</option><option value="KBC">KBC</option><option value="GEG">GEG</option></select></label>
+            
             <button class="statement-export" id="stockExportExcel" type="button">▧ Xuất Excel</button>
             <button class="statement-refresh" id="loadStock" type="button" title="Tải lại dữ liệu" aria-label="Tải lại dữ liệu">↻</button>
           </div>
@@ -371,13 +421,14 @@
           </div>
           <div class="financial-overview-source"><span id="stockStatsSourceNote">Nguồn và trạng thái kiểm chứng sẽ hiển thị sau khi tải dữ liệu.</span><a id="stockStatsSource" href="#" target="_blank" rel="noopener noreferrer" hidden>Mở báo cáo gốc ↗</a></div>
         </section>
+      
       <div class="stock-charts-grid" aria-label="Biểu đồ phân tích tài chính">
       <div class="currency-panel stock-chart-panel"><div class="currency-panel-heading"><div><h3>Doanh thu và lợi nhuận theo quý</h3><p class="muted">Chuỗi quý từ snapshot VietstockFinance; các kỳ cần rà soát được ghi trạng thái trong bảng.</p></div></div><div class="chart-canvas-wrap"><canvas id="stockProfitChart" role="img" aria-label="Biểu đồ doanh thu và lợi nhuận theo quý"></canvas></div><p class="muted data-chart-note" id="stockProfitNote">Đang kiểm tra dữ liệu offline.</p></div>
       <div class="currency-panel stock-chart-panel"><div class="currency-panel-heading"><div><h3>Tài sản, nợ và vốn chủ sở hữu</h3><p class="muted">Theo dõi quy mô và cơ cấu nguồn vốn theo từng quý.</p></div></div><div class="chart-canvas-wrap"><canvas id="stockBalanceChart" role="img" aria-label="Biểu đồ tài sản, nợ và vốn chủ sở hữu"></canvas></div><p class="muted data-chart-note" id="stockBalanceNote">Đang kiểm tra dữ liệu offline.</p></div>
       <div class="currency-panel stock-chart-panel"><div class="currency-panel-heading"><div><h3>ROA và ROE theo quý</h3><p class="muted">Tỷ số chỉ hiển thị nếu có trong snapshot và có cơ sở tính được kiểm chứng.</p></div></div><div class="chart-canvas-wrap"><canvas id="stockRatiosChart" role="img" aria-label="Biểu đồ ROA và ROE"></canvas></div><p class="muted data-chart-note" id="stockRatiosNote">Đang kiểm tra dữ liệu offline.</p></div>
       <div class="currency-panel stock-chart-panel"><div class="currency-panel-heading"><div><h3>So sánh các mã cổ phiếu</h3><p class="muted">So sánh cùng kỳ và cùng chỉ tiêu; mã không có dữ liệu sẽ không được tự điền.</p></div></div><div class="stock-controls stock-compare-controls"><label>Chỉ tiêu<select id="stockCompareMetric"><option value="net_profit">Lợi nhuận sau thuế</option><option value="pretax_profit">Lợi nhuận trước thuế</option><option value="revenue">Doanh thu</option><option value="total_assets">Tổng tài sản</option><option value="total_liabilities">Nợ phải trả</option><option value="equity">Vốn chủ sở hữu</option><option value="roa">ROA (%)</option><option value="roe">ROE (%)</option><option value="pb">P/B (lần)</option></select></label><label>Phạm vi ngành<select id="stockCompareIndustry"><option value="all">Tất cả ngành</option><option value="same">Cùng ngành với mã đang chọn</option></select></label><label>Kỳ so sánh<select id="stockComparePeriod"><option value="">Đang tìm kỳ có dữ liệu…</option></select></label></div><div class="chart-canvas-wrap"><canvas id="stockCompareChart" role="img" aria-label="Biểu đồ so sánh các mã cổ phiếu"></canvas></div><p class="muted data-chart-note" id="stockCompareNote">Đang kiểm tra dữ liệu offline.</p><div id="stockCompareTable" class="table-scroll"></div></div>
       </div>
-      <div class="currency-panel research-panel" id="stockResearchPanel">
+      <div class="currency-panel research-panel" id="stockResearchPanel" hidden>
         <div class="currency-panel-heading"><div><h3>Thư viện báo cáo phân tích &amp; dự báo</h3><p class="muted">Danh mục nghiên cứu riêng biệt; không trộn dự phóng với báo cáo tài chính thực tế.</p></div><span class="status-pill neutral" id="researchStatus">Đang tải danh mục…</span></div>
         <div class="stock-controls research-filters">
           <label>Mã chứng khoán<select id="researchSymbol"><option value="">Tất cả mã</option><option>MBB</option><option>ACB</option><option>FPT</option><option>SHB</option><option>TCX</option><option>HCM</option><option>VND</option><option>SHS</option><option>NLG</option><option>BSR</option><option>TCB</option><option>VHM</option></select></label>
