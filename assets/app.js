@@ -32,6 +32,34 @@
   // Some shared-hosting configurations return index.html with HTTP 200 for a
   // missing JSON file. Validate the body, not only the status/content-type,
   // before accepting a same-origin snapshot. Then try two public repo mirrors.
+  const MONEY_REFRESH_FILES = new Set(['category-data.json','financial-rates.json','currency-rates.json','omo-latest.json','policy-rates.json','credit-growth.json']);
+  const moneyLoadedVersions = new Map();
+  let moneyRefreshBusy = false;
+  function moneyCanRefresh() {
+    const panel = document.getElementById('tien-te');
+    if (!panel || document.visibilityState !== 'visible') return false;
+    const rect = panel.getBoundingClientRect();
+    return rect.top < window.innerHeight && rect.bottom > 0 &&
+      !document.activeElement?.closest('input,select,textarea,button,[contenteditable=true]') &&
+      !window.getSelection()?.toString();
+  }
+  async function pollMoneySnapshot() {
+    if (moneyRefreshBusy || !moneyCanRefresh() || !moneyLoadedVersions.size) return;
+    moneyRefreshBusy = true;
+    try {
+      // Compare only same-origin validated snapshots, not potentially lagging mirror copies.
+      const checks = await Promise.all([...moneyLoadedVersions].map(async ([filename,previous]) => {
+        const response = await fetch('data/'+encodeURIComponent(filename)+'?v='+Date.now(),{cache:'no-store'});
+        if (!response.ok || (response.headers.get('content-type')||'').includes('text/html')) throw Error('Snapshot not available');
+        const payload = await response.json();
+        if (!payload || !Array.isArray(payload.data)) throw Error('Snapshot schema invalid');
+        return JSON.stringify(payload)!==previous;
+      }));
+      if (checks.some(Boolean) && moneyCanRefresh()) window.location.reload();
+    } catch (error) { console.info('[money-refresh] retaining last loaded snapshot'); }
+    finally { moneyRefreshBusy = false; }
+  }
+
   async function fetchDataFile(filename) {
     // The versioned same-origin /data snapshots are deployed from the same
     // Git commit as the frontend. Prefer them over third-party mirrors, which
@@ -54,6 +82,10 @@
         const looksLikeJson = trimmed.startsWith('{') || trimmed.startsWith('[');
         if (contentType.includes('text/html') || !looksLikeJson) {
           throw new Error('Phản hồi không phải JSON (' + (contentType || 'không rõ content-type') + ')');
+        }
+        if (candidate.label === 'website' && MONEY_REFRESH_FILES.has(filename) && !moneyLoadedVersions.has(filename)) {
+          const obj = JSON.parse(body);
+          if (Array.isArray(obj.data)) moneyLoadedVersions.set(filename,JSON.stringify(obj));
         }
         console.info('[data-loaded]', filename, 'from', candidate.label);
         return response;
@@ -3816,6 +3848,7 @@
     loadMarketSnapshot();
     loadTrendingCommodities();
     loadCurrencyRates();
+    window.setInterval(pollMoneySnapshot, 60000);
     loadUsdVndReference();
     loadCreditGrowth();
     loadCreditGrowthHistoryChart();
