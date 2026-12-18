@@ -265,8 +265,10 @@
     const title = $('h3', detail);
     if (title) title.textContent = item.name;
     const pill = $('.status-pill', detail);
-    if (pill) { const age = Math.floor((Date.now() - Date.parse(item.date + 'T00:00:00Z'))/86400000); const stale = age > (item.priceType === 'spot_daily' ? 7 : 14) && ![33392,33408].includes(Number(item.id)); pill.textContent = stale ? 'Dữ liệu cũ' : item.priceType === 'spot_daily' ? 'Giá giao ngay theo ngày' : 'Có dữ liệu theo kỳ'; pill.className = 'status-pill ' + (stale ? 'warning' : 'neutral'); }
-    const metrics = $$('.metric strong', detail);
+    if (pill) { const age = Math.floor((Date.now() - Date.parse(item.date + 'T00:00:00Z'))/86400000); const stale = age > (item.priceType === 'spot_daily' ? 7 : item.priceType === 'regulated_ceiling' ? 10 : 14) && ![33392,33408].includes(Number(item.id)); pill.textContent = stale ? 'Dữ liệu cũ' : item.priceType === 'spot_daily' ? 'Giá giao ngay theo ngày' : item.priceType === 'regulated_ceiling' ? 'Giá tối đa theo kỳ điều hành' : 'Có dữ liệu theo kỳ'; pill.className = 'status-pill ' + (stale ? 'warning' : 'neutral'); }
+    const valueLabel = $('#commodityValueLabel');
+    if(valueLabel) valueLabel.textContent = item.priceType === 'regulated_ceiling' ? 'Mức tối đa công bố' : item.priceType === 'spot_daily' ? 'Giá giao ngay gần nhất' : 'Giá gần nhất';
+    const metrics = $('.metric strong', detail);
     if (metrics.length >= 4) {
       metrics[0].textContent = '—';
       metrics[1].textContent = fmt(item.value) + ' ' + (item.unit || '');
@@ -276,7 +278,7 @@
     const source = $('#commoditySource');
     const timestamp = $('#commodityTimestamp');
     if (source) source.innerHTML = item.sourceUrl ? 'Nguồn: <a href="' + escapeHtml(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.source || 'Dữ Liệu Kinh Tế') + '</a>' : 'Nguồn: ' + escapeHtml(item.source || 'Dữ Liệu Kinh Tế API') + ' · giá trị gần nhất được đồng bộ';
-    if (timestamp) timestamp.textContent = 'Ngày dữ liệu: ' + dateFmt(item.date) + (item.priceType === 'spot_daily' ? ' · Không realtime' : '');
+    if (timestamp) timestamp.textContent = 'Ngày dữ liệu: ' + dateFmt(item.date) + (item.priceType === 'spot_daily' ? ' · Không realtime' : item.priceType === 'regulated_ceiling' ? ' · Kỳ điều hành, không phải giá khớp lệnh' : '');
     const empty = $('#chartEmpty');
     const history = (item.observations || []).filter(p => p && p.date && Number.isFinite(Number(p.value))).sort((a,b)=>a.date.localeCompare(b.date));
     if (state.chart) { state.chart.destroy(); state.chart = null; }

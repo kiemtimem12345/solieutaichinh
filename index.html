@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Dữ liệu kinh tế Việt Nam, thị trường hàng hóa và báo cáo tài chính doanh nghiệp từ nguồn có thể kiểm chứng.">
   <title>Dữ Liệu Kinh Tế Việt Nam</title>
-  <link rel="stylesheet" href="assets/styles.css?v=compact-titles-20261218-v3">
+  <link rel="stylesheet" href="assets/styles.css?v=daily-commodity-v1">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-  <script src="assets/app.js?v=money-auto-sync-v2" defer></script>
+  <script src="assets/app.js?v=daily-commodity-v1" defer></script>
 </head>
 <body>
   <aside class="site-sidebar" id="siteSidebar">
@@ -153,6 +153,14 @@
 
     <section class="section market-section" id="hang-hoa" aria-labelledby="category-title-hang-hoa">
       <h2 id="category-title-hang-hoa" class="category-section-label">HÀNG HÓA</h2>
+      <div class="currency-panel commodity-daily-panel">
+        <div class="currency-panel-heading"><div><h3>Giá hàng hóa trong nước hôm nay</h3><p class="muted">Bảng giá tự cập nhật theo nguồn; mỗi mặt hàng có ngày và đơn vị riêng.</p></div><a href="https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam" target="_blank" rel="noopener noreferrer">Mở bảng giá gốc ↗</a></div>
+        <div class="commodity-daily-layout">
+          <div><iframe id="domesticCommodityFrame" src="https://www.thitruonghanghoa.com/nhung/gia-ca-thi-truong-viet-nam" title="Giá cả thị trường Việt Nam hôm nay" width="100%" height="520" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <p class="small muted">Nguồn: <a href="https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam" target="_blank" rel="noopener noreferrer">Giá cả thị trường Việt Nam hôm nay – Thị Trường Hàng Hóa</a>. Dữ liệu tham khảo theo nguồn, không sao chép vào chuỗi lịch sử.</p></div>
+          <div class="commodity-source-links"><h4>Nguồn đối chiếu theo nhóm</h4><ul><li><a href="https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam" target="_blank" rel="noopener noreferrer">Thị Trường Hàng Hóa</a><small>Đa ngành trong nước</small></li><li><a href="https://thuongtruong.com.vn/chi-so-hang-hoa" target="_blank" rel="noopener noreferrer">Thương Trường</a><small>Nông sản, chỉ số MXV</small></li><li><a href="https://thitruongnongsan.gov.vn/vn/nguonwmy.aspx" target="_blank" rel="noopener noreferrer">Thị trường nông sản</a><small>Nông sản, lúa gạo theo thị trường</small></li><li><a href="https://banggianongsan.com/" target="_blank" rel="noopener noreferrer">Bảng Giá Nông Sản</a><small>Giá thu mua theo vùng</small></li><li><a href="https://24hmoney.vn/gia-vang" target="_blank" rel="noopener noreferrer">24HMoney</a><small>Vàng, thị trường</small></li><li><a href="https://www.24h.com.vn/gia-vang-hom-nay-c425.html" target="_blank" rel="noopener noreferrer">24h</a><small>Vàng, xăng dầu, tỷ giá</small></li><li><a href="https://cafef.vn/du-lieu/hang-hoa.chn" target="_blank" rel="noopener noreferrer">CafeF</a><small>Năng lượng, kim loại, nông sản quốc tế</small></li><li><a href="https://vn.investing.com/commodities/" target="_blank" rel="noopener noreferrer">Investing.com</a><small>Hợp đồng quốc tế, giá và biểu đồ</small></li></ul><p class="small muted">Các liên kết mở nguồn gốc; chưa tự nhập giá từ nguồn chưa cấp quyền.</p></div>
+        </div>
+      </div>
       <div class="toolbar">
         <label class="search-box"><span>⌕</span><input id="commoditySearch" type="search" placeholder="Tìm dầu Brent, đồng, bạc…"></label>
         <select id="commodityGroup" aria-label="Lọc nhóm hàng hóa"><option value="all">Tất cả nhóm</option><option value="energy">Năng lượng</option><option value="metals">Kim loại</option><option value="agriculture">Nông sản</option><option value="chemicals">Phân bón & hóa chất</option></select>
@@ -161,9 +169,9 @@
         <div class="commodity-list" id="commodityList"><div class="loading-card">Đang tải danh mục…</div></div>
         <article class="detail-card" id="commodityDetail">
           <div class="detail-top"><div><p class="eyebrow">CHI TIẾT MẶT HÀNG</p><h3>Chọn một mặt hàng</h3></div><span class="status-pill neutral">Chưa chọn</span></div>
-          <p class="muted">Giá chỉ xuất hiện khi API nguồn trả về dữ liệu thực tế và được xác thực.</p>
+          <p class="muted">Chuỗi giá có nguồn, ngày quan sát và loại giá đã xác minh.</p>
           <div class="metric-grid">
-            <div class="metric"><span>Giá mở cửa</span><strong>—</strong></div><div class="metric"><span>Giá đóng cửa gần nhất</span><strong>—</strong></div>
+            <div class="metric"><span>Giá mở cửa</span><strong>—</strong></div><div class="metric"><span id="commodityValueLabel">Giá gần nhất</span><strong>—</strong></div>
             <div class="metric"><span>Cao nhất phiên</span><strong>—</strong></div><div class="metric"><span>Thấp nhất phiên</span><strong>—</strong></div>
           </div>
           <div class="chart-wrap"><canvas id="commodityChart" aria-label="Biểu đồ lịch sử giá hàng hóa"></canvas><div class="chart-empty" id="chartEmpty">Chưa có lịch sử giá được xác minh.</div></div>
