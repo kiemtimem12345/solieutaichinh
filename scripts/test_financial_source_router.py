@@ -23,8 +23,25 @@ for field in good:
     bad=dict(good);bad[field]=False
     assert evidence_gate(**bad) == ("skip_identical_or_no_new_evidence" if field=="new_document" else "keep_quarantined")
 queue=json.loads((ROOT/"reports/financial-exception-queue.json").read_text(encoding="utf-8"))
-out=plan(queue,cfg,{"SSC":"unavailable"})
+# New, genuinely open cases may be added later without breaking this test.
+closed_queue={"items":[x for x in queue["items"] if x.get("r16_disposition", {}).get("do_not_repeat")]}
+assert closed_queue["items"]
+assert plan(closed_queue,cfg,{"SSC":"unavailable"}) == []
+active=plan(queue,cfg,{"SSC":"unavailable"})
+assert len(active)==sum(x.get("production_eligible") is not True and not x.get("r16_disposition", {}).get("do_not_repeat") for x in queue["items"])
+# Exercise legacy/open routes using synthetic copies; never reopen actual cases.
+from copy import deepcopy
+open_queue=deepcopy(queue)
+for x in open_queue["items"]:
+    x.pop("r16_disposition",None)
+out=plan(open_queue,cfg,{"SSC":"unavailable"})
 assert len(out)==sum(x.get("production_eligible") is not True for x in queue["items"])
+case=next(x for x in queue["items"] if x["ticker"]=="IDC")
+targeted=plan(closed_queue,cfg,new_evidence={case["id"]:"TEST ONLY: new signed amendment reference"})
+assert len(targeted)==1 and targeted[0]["id"]==case["id"]
+assert targeted[0]["action"]=="review_specific_new_evidence"
+assert targeted[0]["production_eligible"] is False
+assert plan(closed_queue,cfg,new_evidence={case["id"]:" "})==[]
 assert all(x["production_eligible"] is False and x["next_evidence_step"] for x in out)
 assert all("SSC" in x["deferred"] and "SSC" not in x["active"] for x in out)
 assert all(x["action"]=="catalog_new_evidence_only" for x in out if next(y for y in queue["items"] if y["id"]==x["id"]).get("resume_only_with_new_source_evidence"))
@@ -73,3 +90,21 @@ assert choose([reviewed,dict(amendment,supersession_verified=True)])["version"] 
 assert choose([reviewed,dict(reviewed,version="audited",source_identity="audited")])["version"] == "audited"
 assert all(row["canonical_version_priority"] == cfg["canonical_report_policy"]["version_priority"] for row in out)
 print("PASS R15 canonical report priority, source, scope, period, opinion and conflict gates")
+
+# R16 accepts a directly transcribed official figure with documented discrepancy,
+# but never relaxes the separate-quarter, identity, source or opinion gates.
+printed=dict(reviewed,value_basis="official_as_printed",source_identity_verified=True,
+    unit_verified=True,transcription_verified=True,visual_verified=False,
+    affected_fields_reconciled=False,discrepancy_note="Test: printed subtotal differs from components; retain printed value")
+assert choose([original,printed])==printed
+assert choose([original,dict(printed,affected_fields_reconciled=True,discrepancy_note="")])["source_identity"]=="reviewed"
+for k in ("signed_source","official_filing_verified","opinion_affected_fields_cleared",
+          "source_identity_verified","unit_verified","transcription_verified"):
+    assert choose([original,dict(printed,**{k:False})])==original,k
+for change in ({"discrepancy_note":""},{"value_basis":"derived_quarter"},
+               {"value_basis":"mixed_basis"},{"scope":"parent"},{"period":"2026-Q2"},
+               {"disclosure_channel":"WiData"}):
+    assert choose([original,dict(printed,**change)])==original,change
+assert choose([printed,dict(printed,source_identity="conflicting")]) is None
+assert choose([original,dict(printed,version="verified_signed_amendment")])==original
+print("PASS R16 closed queue produces zero repeat routes; targeted review only; clear official printed values with discrepancy note; derived values still gated")
