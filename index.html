@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Dữ liệu kinh tế Việt Nam, thị trường hàng hóa và báo cáo tài chính doanh nghiệp từ nguồn có thể kiểm chứng.">
   <title>Dữ Liệu Kinh Tế Việt Nam</title>
-  <link rel="stylesheet" href="assets/styles.css?v=compact-categories-20261218-v1">
+  <link rel="stylesheet" href="assets/styles.css?v=compact-content-20261218-v2">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
   <script src="assets/app.js?v=technical-workspace-v1" defer></script>
 </head>
@@ -64,37 +64,16 @@
         <article class="overview-kpi"><span>Lạm phát (CPI)</span><strong>Chưa có dữ liệu</strong><small>Chưa có kỳ cập nhật xác minh</small><div class="kpi-spark empty-spark">Chưa có chuỗi dữ liệu</div></article>
         <article class="overview-kpi"><span>Bán lẻ HH & DV</span><strong>Chưa có dữ liệu</strong><small>Chưa có kỳ cập nhật xác minh</small><div class="kpi-spark empty-spark">Chưa có chuỗi dữ liệu</div></article>
       </div>
-      <div class="home-categories" role="group" aria-label="Danh mục dữ liệu">
-        <div class="category-grid">
-          <a class="category-card" href="#vi-mo"><span class="cat-icon blue">▥</span><b>Kinh tế vĩ mô</b><small>GDP, CPI, bán lẻ, sản xuất, lao động, dân số...</small><em>→</em></a>
-          <a class="category-card" href="#xuat-nhap-khau"><span class="cat-icon purple">⇄</span><b>Xuất nhập khẩu</b><small>Kim ngạch, cán cân thương mại, thị trường...</small><em>→</em></a>
-          <a class="category-card" href="#hang-hoa"><span class="cat-icon orange">⚖</span><b>Hàng hóa</b><small>Dầu thô, Brent, phân bón, hóa chất, đồng, bạc...</small><em>→</em></a>
-          <a class="category-card" href="#co-phieu"><span class="cat-icon green">▤</span><b>Tài chính doanh nghiệp</b><small>Báo cáo quý, tài sản, nợ, lợi nhuận, ROA, ROE...</small><em>→</em></a>
-          <a class="category-card" href="#tien-te"><span class="cat-icon teal">◉</span><b>Tiền tệ & Ngân sách</b><small>Lãi suất, tỷ giá, tín dụng, thu chi ngân sách...</small><em>→</em></a>
-          <a class="category-card" href="#bat-dong-san"><span class="cat-icon red">⌂</span><b>Bất động sản</b><small>Thị trường, giá cả và các chỉ tiêu liên quan...</small><em>→</em></a>
-          <a class="category-card" href="#vi-mo"><span class="cat-icon indigo">⌁</span><b>Số liệu khác</b><small>PMI, FDI, lao động và các chỉ số bổ sung...</small><em>→</em></a>
-          <a class="category-card" href="#nguon"><span class="cat-icon blue">▣</span><b>Nguồn số liệu & Phương pháp</b><small>Nguồn gốc, phạm vi, đơn vị và cách tổng hợp...</small><em>→</em></a>
-        </div>
-      </div>
+      
     </section>
 
     
     <section class="section category-data-section" id="van-tai" aria-label="Dữ liệu vận tải">
-      <div class="data-card-grid">
-        <article class="data-info-card"><span class="cat-icon blue">↗</span><h3>Vận tải hàng hóa</h3><p>Sản lượng vận chuyển và luân chuyển hàng hóa theo đường bộ, đường sắt, đường thủy, hàng không.</p><small>Nguồn dự kiến: Cục Thống kê (NSO)</small></article>
-        <article class="data-info-card"><span class="cat-icon teal">♧</span><h3>Vận tải hành khách</h3><p>Lượt hành khách và luân chuyển hành khách, theo phương thức vận tải và kỳ thống kê.</p><small>Nguồn: Cục Thống kê · Có chuỗi tổng vận chuyển hành khách bên dưới</small></article>
-        <article class="data-info-card"><span class="cat-icon purple">▦</span><h3>Chỉ số logistics</h3><p>Các chỉ số chi phí, lưu lượng và hiệu quả chỉ hiển thị khi có nguồn, định nghĩa và chu kỳ rõ ràng.</p><small>Trạng thái: Chưa kết nối nguồn dữ liệu</small></article>
-      </div>
       <div class="currency-panel"><div class="currency-panel-heading"><div><h3>Chỉ tiêu vận tải hàng hóa</h3><p class="muted">Chuỗi lịch sử theo tháng từ nguồn thống kê.</p></div><span id="transportUpdated" class="status-pill neutral">Đang tải…</span></div><div id="transportDataTable" class="table-scroll"><div class="empty-state"><h3>Đang tải dữ liệu vận tải</h3><p>Đọc snapshot đã đồng bộ.</p></div></div><div class="chart-panel"><div class="currency-panel-heading"><div><h3>Biến động khối lượng vận chuyển hàng hóa</h3><p class="muted">Dữ liệu lịch sử theo kỳ công bố; không nội suy kỳ thiếu.</p></div></div><div class="chart-canvas-wrap"><canvas id="transportHistoryChart" role="img" aria-label="Biến động khối lượng vận chuyển hàng hóa"></canvas></div><p class="muted" id="transportChartNote">Biểu đồ sử dụng quan sát đã đồng bộ từ nguồn.</p></div></div>
     </section>
 
       <div class="currency-panel"><div class="currency-panel-heading"><div><h3>Tổng khối lượng vận chuyển hành khách</h3><p class="muted">Đơn vị theo nguồn công bố; số lượt hành khách, không phải số người duy nhất.</p></div><span id="passengersUpdated" class="status-pill neutral">Đang tải…</span></div><div id="passengersDataTable" class="table-scroll"><div class="empty-state"><h3>Đang tải dữ liệu hành khách</h3></div></div><div class="chart-panel"><div class="chart-canvas-wrap"><canvas id="passengersHistoryChart" role="img" aria-label="Biến động tổng khối lượng vận chuyển hành khách"></canvas></div><p class="muted" id="passengersChartNote">Nguồn: Cục Thống kê (NSO).</p></div></div>
     <section class="section alt-section category-data-section" id="tien-te" aria-label="Tiền tệ, lãi suất và ngân sách">
-      <div class="data-card-grid">
-        <article class="data-info-card"><span class="cat-icon teal">⇄</span><h3>Tỷ giá tham khảo</h3><p>Giá trị quy đổi tham khảo theo nguồn tỷ giá quốc tế; không phải tỷ giá mua/bán tại ngân hàng.</p><small id="currencySourceStatus">Đang chờ tải dữ liệu tỷ giá</small></article>
-        <article class="data-info-card"><span class="cat-icon blue">％</span><h3>Lãi suất liên ngân hàng</h3><p>Các kỳ hạn qua đêm, 1 tuần và 1 tháng từ chuỗi công bố của NHNN.</p><small>Nguồn: NHNN · Cập nhật theo dữ liệu nguồn</small></article>
-        <article class="data-info-card"><span class="cat-icon orange">▤</span><h3>Ngân sách & tín dụng</h3><p>Thu chi ngân sách, bội chi, tăng trưởng tín dụng chỉ được hiển thị khi có kỳ và đơn vị thống nhất.</p><small>Nguồn dự kiến: Bộ Tài chính, NHNN · Chưa kết nối</small></article>
-      </div>
       <div class="currency-panel">
         <div class="currency-panel-heading"><div><h3>Lãi suất liên ngân hàng</h3><p class="muted">Đơn vị %/năm; đây không phải lãi suất tiền gửi hoặc lãi suất cho vay khách hàng.</p></div><span id="interestRatesUpdated" class="status-pill neutral">Đang tải…</span></div>
         <div id="interestRatesTable" class="table-scroll"><div class="empty-state"><h3>Đang tải lãi suất</h3><p>Dữ liệu lấy từ snapshot đã đồng bộ.</p></div></div>
@@ -107,6 +86,7 @@
       <div class="currency-panel">
         <div class="currency-panel-heading"><div><h3 id="ty-gia">Tỷ giá tham khảo quy đổi sang VND</h3><p class="muted">Giá trị cho 1 đơn vị ngoại tệ, dùng để tham khảo và so sánh.</p></div><span id="currencyUpdated" class="status-pill neutral">Đang tải…</span></div>
         <div id="currencyRatesTable" class="table-scroll"><div class="empty-state"><h3>Đang tải tỷ giá</h3><p>Dữ liệu được đọc từ snapshot đồng bộ hằng ngày.</p></div></div>
+        <p class="small muted" id="currencySourceStatus" role="status">Đang chờ tải dữ liệu tỷ giá</p>
         <p class="notice" id="currencyDisclaimer">Tỷ giá tham khảo không thay thế tỷ giá niêm yết của ngân hàng hoặc tỷ giá trung tâm do NHNN công bố.</p>
       </div>
       <div class="currency-panel money-indicator-panel" id="sbv-bom-hut-tien"><div class="currency-panel-heading"><div><h3>SBV Bơm/Hút Tiền</h3><p class="muted">Khối lượng mua OMO trong ngày và chênh lệch lưu hành OMO − tín phiếu NHNN.</p></div><span id="omoDataUpdated" class="status-pill neutral">Đang tải…</span></div><div id="omoDataContent" class="table-scroll"><div class="empty-state"><h3>Đang tải dữ liệu OMO</h3><p>Đang đọc snapshot chuỗi số liệu có nguồn và ngày dữ liệu.</p></div></div><p class="notice">Lưu ý: khối lượng mua OMO là dòng giao dịch, còn chênh lệch lưu hành OMO − tín phiếu là chỉ tiêu tồn lưu; không được diễn giải thay cho bơm/hút ròng trong ngày. Dữ liệu được đồng bộ cùng chuỗi danh mục.</p></div>
@@ -122,39 +102,19 @@
     </section>
 
     <section class="section category-data-section" id="bat-dong-san" aria-label="Bất động sản">
-      <div class="data-card-grid">
-        <article class="data-info-card"><span class="cat-icon red">⌂</span><h3>Nhà ở & nguồn cung</h3><p>Số dự án, căn hộ, nhà ở xã hội và tình hình cấp phép theo báo cáo chính thức.</p><small>Nguồn dự kiến: Bộ Xây dựng</small></article>
-        <article class="data-info-card"><span class="cat-icon orange">▥</span><h3>Giao dịch & giá</h3><p>Giá rao bán, giá giao dịch và chỉ số giá không được gộp chung nếu khác phương pháp.</p><small>Giá giao dịch chưa có chuỗi xác minh; xem chỉ tiêu dự án bên dưới</small></article>
-        <article class="data-info-card"><span class="cat-icon purple">▤</span><h3>Tín dụng bất động sản</h3><p>Chỉ tiêu tín dụng cần ghi rõ thời điểm thống kê, phạm vi và cơ quan công bố.</p><small>Nguồn dự kiến: NHNN, báo cáo chính thức</small></article>
-      </div>
       <div class="currency-panel"><div class="currency-panel-heading"><div><h3>Chỉ tiêu thị trường bất động sản</h3><p class="muted">Số dự án nhà ở thương mại được chấp thuận chủ trương đầu tư.</p></div><span id="propertyUpdated" class="status-pill neutral">Đang tải…</span></div><div id="propertyDataTable" class="table-scroll"><div class="empty-state"><h3>Đang tải dữ liệu bất động sản</h3><p>Đọc snapshot đã đồng bộ.</p></div></div><div class="chart-panel"><div class="currency-panel-heading"><div><h3>Biến động số dự án nhà ở thương mại</h3><p class="muted">Dữ liệu lịch sử theo kỳ công bố; không nội suy kỳ thiếu.</p></div></div><div class="chart-canvas-wrap"><canvas id="propertyHistoryChart" role="img" aria-label="Biến động số dự án nhà ở thương mại"></canvas></div><p class="muted" id="propertyChartNote">Biểu đồ sử dụng quan sát đã đồng bộ từ nguồn.</p></div></div>
     </section>
 
     <section class="section alt-section category-data-section" id="nong-nghiep" aria-label="Nông nghiệp">
-      <div class="data-card-grid">
-        <article class="data-info-card"><span class="cat-icon green">♧</span><h3>Cây trồng & sản lượng</h3><p>Diện tích gieo trồng, năng suất và sản lượng theo vụ, năm và địa phương.</p><small>Nguồn dự kiến: NSO, Bộ Nông nghiệp và Môi trường</small></article>
-        <article class="data-info-card"><span class="cat-icon orange">◈</span><h3>Giá nông sản</h3><p>Giá tại nông trại, giá bán buôn, giá xuất khẩu cần được tách riêng theo thị trường.</p><small>Nguồn: Cục Thống kê · Chỉ số giá sản xuất được hiển thị bên dưới</small></article>
-        <article class="data-info-card"><span class="cat-icon teal">⇄</span><h3>Xuất khẩu nông sản</h3><p>Kim ngạch, khối lượng và thị trường xuất khẩu khi có số liệu chính thức.</p><small>Nguồn dự kiến: Hải quan, cơ quan chuyên ngành</small></article>
-      </div>
       <div class="currency-panel"><div class="currency-panel-heading"><div><h3>Chỉ tiêu nông nghiệp</h3><p class="muted">Diện tích lúa mùa miền Nam, đơn vị theo nguồn công bố.</p></div><span id="agricultureUpdated" class="status-pill neutral">Đang tải…</span></div><div id="agricultureDataTable" class="table-scroll"><div class="empty-state"><h3>Đang tải dữ liệu nông nghiệp</h3><p>Đọc snapshot đã đồng bộ.</p></div></div><div class="chart-panel"><div class="currency-panel-heading"><div><h3>Biến động chỉ tiêu nông nghiệp</h3><p class="muted">Dữ liệu lịch sử theo kỳ công bố; không nội suy kỳ thiếu.</p></div></div><div class="chart-canvas-wrap"><canvas id="agricultureHistoryChart" role="img" aria-label="Biến động chỉ tiêu nông nghiệp"></canvas></div><p class="muted" id="agricultureChartNote">Biểu đồ sử dụng quan sát đã đồng bộ từ nguồn.</p></div></div>
       <div class="currency-panel"><div class="currency-panel-heading"><div><h3>Chỉ số giá sản xuất nông, lâm nghiệp và thủy sản</h3><p class="muted">Biến động giá sản xuất so cùng kỳ; đây là chỉ số giá, không phải giá bán lẻ từng mặt hàng.</p></div><span id="agriPriceUpdated" class="status-pill neutral">Đang tải…</span></div><div id="agriPriceDataTable" class="table-scroll"><div class="empty-state"><h3>Đang tải chỉ số giá nông nghiệp</h3></div></div><div class="chart-panel"><div class="chart-canvas-wrap"><canvas id="agriPriceHistoryChart" role="img" aria-label="Biến động chỉ số giá sản xuất nông lâm nghiệp và thủy sản"></canvas></div><p class="muted" id="agriPriceChartNote">Nguồn: Cục Thống kê (NSO).</p></div></div>
     </section>
 
     <section class="section category-data-section" id="cang-vu" aria-label="Cảng vụ và vận tải biển">
-      <div class="data-card-grid">
-        <article class="data-info-card"><span class="cat-icon blue">⚓</span><h3>Sản lượng hàng hóa</h3><p>Sản lượng thông qua cảng theo tấn, nhóm hàng và kỳ báo cáo.</p><small>Nguồn dự kiến: Cục Hàng hải và Đường thủy Việt Nam</small></article>
-        <article class="data-info-card"><span class="cat-icon purple">▦</span><h3>Container</h3><p>Sản lượng container cần nêu rõ TEU, cảng, thời kỳ và loại hình hàng hóa nếu nguồn cung cấp.</p><small>Trạng thái: Chưa đồng bộ</small></article>
-        <article class="data-info-card"><span class="cat-icon teal">◷</span><h3>Hoạt động tàu</h3><p>Lượt tàu và các chỉ tiêu khai thác chỉ bổ sung khi có bộ dữ liệu được phép sử dụng.</p><small>Nguồn: Chờ xác minh</small></article>
-      </div>
       <div class="currency-panel"><div class="currency-panel-heading"><div><h3>Tổng DWT tàu vào cảng biển TP. Hồ Chí Minh</h3><p class="muted">Chỉ tiêu trọng tải toàn phần tàu vào cảng; không phải khối lượng hàng thực tế bốc dỡ.</p></div><span id="portsUpdated" class="status-pill neutral">Đang tải…</span></div><div id="portsDataTable" class="table-scroll"><div class="empty-state"><h3>Đang tải dữ liệu cảng vụ</h3><p>Đọc snapshot đã đồng bộ.</p></div></div><div class="chart-panel"><div class="currency-panel-heading"><div><h3>Biến động DWT tàu vào cảng</h3><p class="muted">Dữ liệu lịch sử theo kỳ công bố; không nội suy kỳ thiếu.</p></div></div><div class="chart-canvas-wrap"><canvas id="portsHistoryChart" role="img" aria-label="Biến động DWT tàu vào cảng"></canvas></div><p class="muted" id="portsChartNote">Biểu đồ sử dụng quan sát đã đồng bộ từ nguồn.</p></div></div>
     </section>
 
     <section class="section alt-section category-data-section" id="trai-phieu" aria-label="Trái phiếu">
-      <div class="data-card-grid">
-        <article class="data-info-card"><span class="cat-icon blue">％</span><h3>Lợi suất Trái phiếu Chính phủ</h3><p>Lợi suất thị trường thứ cấp theo kỳ hạn 1, 2, 10 và 20 năm.</p><small>Nguồn: Sở Giao dịch Chứng khoán Hà Nội (HNX)</small></article>
-        <article class="data-info-card"><span class="cat-icon purple">▤</span><h3>Phát hành trái phiếu</h3><p>Khối lượng gọi thầu, trúng thầu, lãi suất trúng thầu và kỳ hạn phát hành.</p><small>Nguồn dự kiến: HNX, Bộ Tài chính · Chưa kết nối</small></article>
-        <article class="data-info-card"><span class="cat-icon orange">⇄</span><h3>Thị trường trái phiếu doanh nghiệp</h3><p>Phát hành và đáo hạn phải được phân loại theo loại trái phiếu và nguồn báo cáo.</p><small>Chưa đồng bộ dữ liệu</small></article>
-      </div>
       <div class="currency-panel">
         <div class="currency-panel-heading"><div><h3>Lợi suất trái phiếu Chính phủ — thị trường thứ cấp</h3><p class="muted">Đơn vị %/năm; lợi suất không đồng nghĩa với lãi coupon của một trái phiếu cụ thể.</p></div><span id="bondYieldsUpdated" class="status-pill neutral">Đang tải…</span></div>
         <div id="bondYieldsTable" class="table-scroll"><div class="empty-state"><h3>Đang tải lợi suất</h3><p>Dữ liệu lấy từ snapshot đã đồng bộ.</p></div></div>
@@ -168,11 +128,6 @@
     </section>
 
     <section class="section category-data-section" id="lao-dong" aria-label="Lao động">
-      <div class="data-card-grid">
-        <article class="data-info-card"><span class="cat-icon teal">♙</span><h3>Lực lượng lao động</h3><p>Quy mô và cơ cấu lao động theo giới tính, độ tuổi, khu vực và trình độ khi nguồn có công bố.</p><small>Nguồn dự kiến: NSO</small></article>
-        <article class="data-info-card"><span class="cat-icon orange">％</span><h3>Việc làm & thất nghiệp</h3><p>Tỷ lệ thất nghiệp cần ghi rõ khu vực thành thị/nông thôn và nhóm tuổi nếu có.</p><small>Nguồn dự kiến: NSO</small></article>
-        <article class="data-info-card"><span class="cat-icon green">▥</span><h3>Thu nhập & năng suất</h3><p>Thu nhập bình quân và năng suất lao động phải kèm đơn vị, giá hiện hành/so sánh và kỳ dữ liệu.</p><small>Trạng thái: Chưa đồng bộ</small></article>
-      </div>
       <div class="currency-panel"><div class="currency-panel-heading"><div><h3>Lao động có việc làm</h3><p class="muted">Quy mô lao động có việc làm theo quý, đơn vị nghìn người.</p></div><span id="laborUpdated" class="status-pill neutral">Đang tải…</span></div><div id="laborDataTable" class="table-scroll"><div class="empty-state"><h3>Đang tải dữ liệu lao động</h3><p>Đọc snapshot đã đồng bộ.</p></div></div><div class="chart-panel"><div class="currency-panel-heading"><div><h3>Biến động lao động có việc làm</h3><p class="muted">Dữ liệu lịch sử theo kỳ công bố; không nội suy kỳ thiếu.</p></div></div><div class="chart-canvas-wrap"><canvas id="laborHistoryChart" role="img" aria-label="Biến động lao động có việc làm"></canvas></div><p class="muted" id="laborChartNote">Biểu đồ sử dụng quan sát đã đồng bộ từ nguồn.</p></div></div>
     </section>
 
@@ -204,7 +159,8 @@
       <p class="notice"><strong>Lưu ý:</strong> giá hợp đồng tương lai, giá giao ngay và giá bán nội địa có thể khác nhau. Mỗi mặt hàng phải được gắn đúng mã, loại giá, tiền tệ và đơn vị trước khi so sánh.</p>
     </section>
 
-    <section class="section alt-section" id="co-phieu" aria-label="Báo cáo tài chính theo quý">
+    <section class="section alt-section" id="co-phieu" aria-labelledby="stockSectionTitle">
+      <h2 id="stockSectionTitle" class="stock-section-title">CHỨNG KHOÁN</h2>
       <section class="company-profile" id="stockCompanyProfile" aria-label="Hồ sơ doanh nghiệp">
   <div class="company-profile-top">
     <div class="company-profile-identity">
@@ -423,20 +379,7 @@
         <p class="small muted">Lưu ý: danh mục là các liên kết báo cáo tìm thấy từ nguồn công khai. Trước khi sử dụng dự phóng hoặc khuyến nghị, hãy kiểm tra ngày phát hành, đơn vị phân tích và nội dung gốc.</p>
       </div>
       <p class="small muted">Lưu ý: doanh thu có thể chưa có trong snapshot hiện tại. P/E, P/B và tỷ suất sinh lời cổ đông cần thêm giá cổ phiếu theo ngày, số cổ phiếu lưu hành, cổ tức và quy ước tính thống nhất. Không hiển thị tỷ số khi thiếu dữ liệu đầu vào.</p>
-      <div class="currency-panel report-queue-panel" id="reportQueuePanel">
-        <div class="currency-panel-heading"><div><h3>Kho báo cáo &amp; hàng chờ</h3><p class="muted">Thêm mã chứng khoán và tạo yêu cầu thu thập báo cáo. Tệp hàng chờ cần được đưa vào repository để GitHub Actions xử lý.</p></div><span class="status-pill neutral" id="queueSummary">Đang tải hàng chờ…</span></div>
-        <form id="reportQueueForm" class="queue-form">
-          <label>Mã chứng khoán<input id="queueSymbol" name="symbol" required maxlength="10" pattern="[A-Za-z0-9]{3,10}" placeholder="Ví dụ: VNM"></label>
-          <label>Tên doanh nghiệp (tùy chọn)<input id="queueCompany" name="company" maxlength="120" placeholder="Tên công ty"></label>
-          <label>Tìm báo cáo từ năm<select id="queueStartYear" name="startYear"><option value="2022">2022</option><option value="2023">2023</option><option value="2024" selected>2024</option></select></label>
-          <label>Loại báo cáo<select id="queueReportType" name="reportType"><option value="consolidated">Hợp nhất</option><option value="separate">Riêng lẻ</option><option value="both">Cả hai</option></select></label>
-          <button class="button primary" type="submit">Tạo yêu cầu hàng chờ</button>
-        </form>
-        <div class="queue-actions"><button class="button" id="downloadQueue" type="button">Tải tệp hàng chờ JSON</button><span class="small muted" id="queueNotice">Chưa có yêu cầu mới trong phiên này.</span></div>
-        <div class="table-scroll"><table><thead><tr><th>Mã</th><th>Phạm vi</th><th>Trạng thái</th><th>Ngày tạo</th></tr></thead><tbody id="reportQueueBody"><tr><td colspan="4">Đang đọc danh sách…</td></tr></tbody></table></div>
-        <p class="small muted">Bảo mật: website tĩnh không lưu trực tiếp vào GitHub vì không được phép đặt GitHub token trong trình duyệt. Hãy tải JSON và commit vào <code>config/report-queue.json</code>; không có báo cáo nào được coi là đã tải hoặc xác minh chỉ vì đã tạo yêu cầu.</p>
-      </div>
-    </section>
+      </section>
 
     <section class="section" id="vi-mo" aria-label="Kinh tế vĩ mô Việt Nam">
       <div class="macro-grid" id="macroGrid">

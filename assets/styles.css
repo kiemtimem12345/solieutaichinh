@@ -662,3 +662,6 @@ body,button,input,select,textarea{font-family:Arial,"Segoe UI",Tahoma,sans-serif
 main > section.section{padding-block:16px 24px}
 .home-categories{margin-top:16px}
 @media(max-width:700px){main > section.section{padding-block:12px 18px}.home-categories{margin-top:12px}}
+
+/* Compact content-only dashboard: preserve real charts and navigation. */
+#co-phieu .stock-section-title{font-family:Arial,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.35;font-weight:700;margin:0 0 14px;color:var(--ink);letter-spacing:.1px}
