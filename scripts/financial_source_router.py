@@ -57,7 +57,22 @@ def select_canonical_report(candidates, cfg, *, ticker, period, scope, accountin
             continue
         if c.get("version") not in priority or c.get("disclosure_channel") not in policy["official_disclosure_channels"]:
             continue
-        if not all(c.get(k) is True for k in ("signed_source", "official_filing_verified", "visual_verified", "affected_fields_reconciled", "opinion_affected_fields_cleared")):
+        if not all(c.get(k) is True for k in ("signed_source", "official_filing_verified", "opinion_affected_fields_cleared")):
+            continue
+        # R16: clear, directly transcribed official numbers need no repeated
+        # visual confirmation or arithmetic repair. This exception is NOT
+        # available for derived or mixed-basis quarter values.
+        strict = c.get("visual_verified") is True and c.get("affected_fields_reconciled") is True
+        rule = policy.get("official_printed_value_policy", {})
+        printed = (rule.get("accept_clear_published_value_without_redundant_external_confirmation") is True
+                   and c.get("value_basis") == "official_as_printed"
+                   and all(c.get(k) is True for k in (
+                       "source_identity_verified", "unit_verified", "transcription_verified"))
+                   and (c.get("affected_fields_reconciled") is True or
+                        (rule.get("retain_as_printed_with_discrepancy_note") is True
+                         and isinstance(c.get("discrepancy_note"), str)
+                         and bool(c["discrepancy_note"].strip()))))
+        if not (strict or printed):
             continue
         if not c.get("source_identity") or (c["version"] == "verified_signed_amendment" and c.get("supersession_verified") is not True):
             continue
@@ -70,10 +85,18 @@ def select_canonical_report(candidates, cfg, *, ticker, period, scope, accountin
         return None
     return winners[0]
 
-def plan(queue, cfg, health=None):
+def plan(queue, cfg, health=None, *, new_evidence=None):
+    """Closed R16 routes are not search tasks. A caller may identify a case
+    with a specific newly discovered source reference; that is a review
+    trigger, not evidence approval or permission to publish.
+    """
+    new_evidence = new_evidence or {}
     rows = []
     for item in queue["items"]:
-        if item.get("production_eligible") is True:
+        reference = new_evidence.get(item["id"])
+        targeted = isinstance(reference, str) and bool(reference.strip())
+        if not targeted and (item.get("production_eligible") is True or
+                             item.get("r16_disposition", {}).get("do_not_repeat") is True):
             continue
         ticker = item["ticker"]
         venue = cfg["exchange_for_active_exceptions"].get(ticker, "UNKNOWN")
@@ -89,8 +112,10 @@ def plan(queue, cfg, health=None):
             "venue": venue, **route,
             "discovery_queries": discovery_queries,
             "status": item["status"],
-            "action": "catalog_new_evidence_only" if item.get("resume_only_with_new_source_evidence")
+            "action": "review_specific_new_evidence" if targeted else
+                      "catalog_new_evidence_only" if item.get("resume_only_with_new_source_evidence")
                       else "inspect_missing_fields_only",
+            "new_evidence_reference": reference if targeted else None,
             "next_evidence_step": item.get("next_evidence_step"),
             "canonical_version_priority": cfg["canonical_report_policy"]["version_priority"],
             "production_eligible": False,
@@ -153,14 +178,21 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--probe", action="store_true", help="Check only public official catalog reachability")
     ap.add_argument("--output", type=Path)
+    ap.add_argument("--new-evidence", nargs=2, action="append", default=[], metavar=("CASE_ID", "SOURCE_REFERENCE"),
+                    help="Review a closed case only for a specific newly discovered source or material error")
     args = ap.parse_args()
     cfg = load_config()
     queue = load_json(ROOT / "reports/financial-exception-queue.json")
+    new_evidence = dict(args.new_evidence)
+    unknown = set(new_evidence) - {item["id"] for item in queue["items"]}
+    if unknown or any(not value.strip() for value in new_evidence.values()):
+        ap.error("new evidence requires an existing case ID and a specific nonempty reference")
+    planned = plan(queue, cfg, new_evidence=new_evidence)
     probes = [probe_channel(name, cfg)
-              for name in ("HOSE", "HNX", "SSC")] if args.probe else []
+              for name in ("HOSE", "HNX", "SSC")] if args.probe and planned else []
     health = {p["channel"]: p["status"] for p in probes}
     result = {"policy_version": cfg["version"], "checked_at_utc": datetime.now(timezone.utc).isoformat(),
-              "catalog_probes": probes, "unresolved": plan(queue, cfg, health),
+              "catalog_probes": probes, "unresolved": plan(queue, cfg, health, new_evidence=new_evidence),
               "note": "HTTP reachability does not prove ticker coverage, report authenticity or absence of an amendment."}
     payload = json.dumps(result, ensure_ascii=False, indent=2)
     if args.output:
