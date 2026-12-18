@@ -1882,6 +1882,33 @@
             "borrowing_repayments": -742391176220,
             "finance_lease_principal_repayments": -5734618858
           }
+        },
+        "r16_reviewed_h1_b03": {
+          "status": "canonical_reviewed_ytd",
+          "scope": "consolidated",
+          "period": "2026-H1",
+          "unit": "VND",
+          "source_url": "https://hhv.cdn.vccloud.vn/wp-content/uploads/2026/08/20260827-HHV-Bao-cao-tai-chinh-hop-nhat-giua-nien-do-ket-thuc-ngay-30.6.2026-da-soat-xet.pdf",
+          "source_pdf_sha256": "306ffee5fefbe622999437bae77202ac597e349b21a6baa9bbeabf980ac78301",
+          "source_pages": [
+            17,
+            18,
+            19
+          ],
+          "values_vnd": {
+            "operating_cash_flow": 621021245868,
+            "investing_cash_flow": -612012459808,
+            "financing_cash_flow": -86937043272,
+            "net_cash_change": -77928257212,
+            "cash_beginning": 571735568582,
+            "cash_ending": 493807311370,
+            "foreign_exchange_effect": 0,
+            "capital_expenditure": -17459038367,
+            "dividends_paid": 0
+          },
+          "quarter_release": false,
+          "raw_preserved": true,
+          "source_note": "Reuse existing reviewed_h1 ledger, including the identical financing component amounts from the three signed reports. No new PDF retrieval or visual claim."
         }
       },
       "published_at": "2026-07-31",
