@@ -8,14 +8,21 @@ assert.ok(rows.filter(r=>[33392,33408].includes(r.id)).every(r=>r.scope==='domes
 assert.ok(html.indexOf('commodity-domestic-column')<html.indexOf('domesticCommodityFrame'));
 assert.ok(html.indexOf('commodity-global-column')<html.indexOf('globalOnlineQuotes'));
 assert.ok(html.includes('forexOnlineQuotes'));
-assert.ok(js.includes("item.scope === 'global'"));
+assert.ok(js.includes("item.scope==='domestic'"));
 assert.ok(js.includes("Đã tải mã nhúng · xem dữ liệu và độ trễ"));
 assert.ok(js.includes("Giá cuối kỳ lịch sử, không realtime"));
-assert.ok(js.includes("p.value !== null"));
+assert.ok(js.includes("item.value !== null"));
 console.log('Market scope and freshness controls PASS');
 
 assert.ok(js.includes("$$('#mainNav a').forEach"),'navigation uses a collection');
-assert.ok(js.includes("$$('[data-commodity-id]', list).forEach"),'commodity buttons use a collection');
 assert.ok(!js.includes("\n    $('#mainNav a').forEach"),'single-element selector cannot be iterated');
 
-assert.ok(js.includes("const metrics = $$('.metric strong', detail);"),'commodity detail uses metric collection');
+for(const id of ['commoditySearch','commodityGroup','commodityList','commodityDetail','commodityChart','commodityValueLabel','commoditySource','commodityTimestamp','chartEmpty']){
+ assert.ok(!html.includes('id="'+id+'"'),id+' removed');
+ assert.ok(!js.includes("'#"+id+"'"),id+' no obsolete selector');
+}
+assert.ok(!html.includes('commodity-history-title'));
+for(const id of ['globalOnlineQuotes','domesticCommodityFrame','domesticCommodityHistory','goldDataContent','forexOnlineQuotes','stockActualChartGrid'])assert.ok(html.includes('id="'+id+'"'),id+' retained');
+assert.ok(!js.includes('function renderCommodities('));
+assert.ok(js.includes('renderDomesticCommodityHistory();'));
+assert.ok(js.includes('updateBrentHighlight();'));
