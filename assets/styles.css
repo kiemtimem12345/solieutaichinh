@@ -669,3 +669,31 @@ main > section.section{padding-block:16px 24px}
 .category-section-label + .currency-panel{margin-top:0}
 .category-subsection-label{margin-top:24px;scroll-margin-top:24px}
 @media(max-width:700px){.category-section-label{font-size:13px;margin-bottom:8px}.category-subsection-label{margin-top:18px}}
+
+/* Actual financial charts: WiData-inspired compact data cards, not teaser dashboards. */
+#co-phieu .company-chart-gallery{min-height:0;display:flex;align-items:stretch;justify-content:flex-start;padding:12px;gap:10px}
+#co-phieu .stock-actual-chart-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+#co-phieu .stock-actual-chart-card{min-width:0;border:1px solid #dfe4eb;border-radius:4px;background:#fff;padding:10px 10px 8px;display:flex;flex-direction:column}
+#co-phieu .stock-actual-chart-card h3{font-size:11px;line-height:1.4;margin:0 0 7px;color:#18334d;font-weight:700}
+#co-phieu .stock-actual-chart-plot{position:relative;height:205px;min-width:0}
+#co-phieu .stock-actual-chart-caption{font-size:10px;line-height:1.35;margin:6px 0 0;color:var(--muted)}
+#co-phieu .stock-advanced-options{border-top:1px solid #e4e9ef;padding:8px 0 0;font-size:12px}
+#co-phieu .stock-advanced-options summary{cursor:pointer;color:var(--muted)}
+#co-phieu .stock-advanced-options[open] .company-chart-card-grid{margin:12px auto}
+@media(max-width:1100px){#co-phieu .stock-actual-chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#co-phieu .stock-actual-chart-grid{grid-template-columns:minmax(0,1fr)}#co-phieu .stock-actual-chart-plot{height:220px}}
+
+/* Daily source embed, kept separate from the native price-history charts. */
+.commodity-daily-panel{margin:0 0 16px}.commodity-daily-layout{display:grid;grid-template-columns:minmax(0,560px) minmax(180px,1fr);gap:18px;align-items:start}.commodity-daily-layout iframe{display:block;border:0;width:100%;max-width:560px;height:520px;border-radius:12px;background:#fff}.commodity-source-links h4{margin:0 0 8px;font-size:13px}.commodity-source-links ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.commodity-source-links li{border-bottom:1px solid var(--line);padding:5px 0}.commodity-source-links a{font-weight:600;font-size:12px}.commodity-source-links small{display:block;color:var(--muted);font-size:11px;margin-top:3px}@media(max-width:850px){.commodity-daily-layout{grid-template-columns:minmax(0,1fr);gap:10px}.commodity-daily-layout iframe{max-width:560px}.commodity-source-links ul{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}}
+
+/* Two market scopes; preserve compact desktop columns and stack on mobile. */
+.commodity-market-split{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:16px;align-items:start}
+.commodity-domestic-column,.commodity-global-column{min-width:0}
+.commodity-column-title,.commodity-history-title{font-size:13px;line-height:1.4;margin:0 0 8px;font-weight:700}
+.commodity-domestic-column .commodity-daily-layout{grid-template-columns:minmax(0,1fr)}
+.commodity-domestic-column .commodity-source-links ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.commodity-global-column .commodity-layout{grid-template-columns:minmax(0,1fr)}
+.commodity-global-column .commodity-list{max-height:240px;overflow:auto}
+.online-quote-host{min-width:0;overflow:hidden}.online-quote-panel{margin-bottom:12px}
+.market-cadence-note{font-size:11px;color:var(--muted);margin:0 0 8px;padding-left:2px}
+@media(max-width:850px){.commodity-market-split{grid-template-columns:minmax(0,1fr)}}

@@ -1,6 +1,6 @@
 {
   "reviewed_on": "2026-12-18",
-  "status": "discovery_only_not_connected",
+  "status": "mixed_snapshot_and_provider_widgets",
   "policy": {
     "no_public_redistribution_without_permission": true,
     "secrets_server_only": true,
@@ -68,8 +68,9 @@
       },
       {
         "provider": "Thị Trường Hàng Hóa",
-        "docs": "https://www.thitruonghanghoa.com/",
-        "authorization": "API and redistribution unverified"
+        "docs": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam",
+        "authorization": "Official free daily embed; bulk API/redistribution unverified",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-ca-thi-truong-viet-nam"
       },
       {
         "provider": "EIA",
@@ -81,6 +82,77 @@
         "provider": "World Bank",
         "docs": "https://www.worldbank.org/en/research/commodity-markets",
         "frequency": "monthly benchmark, not realtime"
+      },
+      {
+        "provider": "Thương Trường",
+        "docs": "https://thuongtruong.com.vn/chi-so-hang-hoa",
+        "group": "Nông sản, chỉ số MXV",
+        "mode": "reference_link",
+        "authorization": "Reference and cross-check; no automated numeric republication enabled"
+      },
+      {
+        "provider": "Thị trường nông sản",
+        "docs": "https://thitruongnongsan.gov.vn/vn/nguonwmy.aspx",
+        "group": "Nông sản, lúa gạo theo thị trường",
+        "mode": "reference_link",
+        "authorization": "Reference and cross-check; no automated numeric republication enabled"
+      },
+      {
+        "provider": "Bảng Giá Nông Sản",
+        "docs": "https://banggianongsan.com/",
+        "group": "Giá thu mua theo vùng",
+        "mode": "reference_link",
+        "authorization": "Reference and cross-check; no automated numeric republication enabled"
+      },
+      {
+        "provider": "24HMoney",
+        "docs": "https://24hmoney.vn/gia-vang",
+        "group": "Vàng, thị trường",
+        "mode": "reference_link",
+        "authorization": "Reference and cross-check; no automated numeric republication enabled"
+      },
+      {
+        "provider": "24h",
+        "docs": "https://www.24h.com.vn/gia-vang-hom-nay-c425.html",
+        "group": "Vàng, xăng dầu, tỷ giá",
+        "mode": "reference_link",
+        "authorization": "Reference and cross-check; no automated numeric republication enabled"
+      },
+      {
+        "provider": "CafeF",
+        "docs": "https://cafef.vn/du-lieu/hang-hoa.chn",
+        "group": "Năng lượng, kim loại, nông sản quốc tế",
+        "mode": "reference_link",
+        "authorization": "Reference and cross-check; no automated numeric republication enabled"
+      },
+      {
+        "provider": "Investing.com",
+        "docs": "https://vn.investing.com/commodities/",
+        "group": "Hợp đồng quốc tế, giá và biểu đồ",
+        "mode": "widget_terms_pending",
+        "authorization": "Use official widget after its terms/code are obtained; no automated extraction"
+      },
+      {
+        "provider": "Bộ Công Thương",
+        "docs": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "mode": "official_release_candidate",
+        "authorization": "Public official administrative price ceilings only",
+        "frequency": "check daily; update at new effective decision"
+      },
+      {
+        "provider": "TradingView",
+        "docs": "https://www.tradingview.com/widget-docs/widgets/watchlists/market-quotes/demos/futures/",
+        "authorization": "Official widget with branding; no extraction or redistribution of raw quotes",
+        "mode": "provider_widget",
+        "frequency": "provider per symbol; may be delayed; external rendering not yet verified"
+      }
+    ],
+    "forex": [
+      {
+        "provider": "TradingView",
+        "docs": "https://www.tradingview.com/widget-docs/widgets/watchlists/market-overview",
+        "authorization": "Official widget; international FX only",
+        "frequency": "Provider states Forex realtime; market may be closed"
       }
     ]
   },
@@ -154,5 +226,43 @@
       "passenger-transport"
     ],
     "historical_revision": "Older vintage retained; do not infer MoM from unrevised comparisons."
+  },
+  "commodity_daily": {
+    "reviewed_on": "2026-12-18",
+    "priority": [
+      "official release",
+      "permitted provider embed",
+      "authorized API",
+      "reference link"
+    ],
+    "embed_update": "provider daily",
+    "native_update": "candidate workflow daily",
+    "investing_widget": "https://vn.investing.com/webmaster-tools/"
+  },
+  "freshness_audit": {
+    "reviewed_on": "2026-12-18",
+    "native_realtime_verified": false,
+    "native_snapshot_policy": "Never label native stored data realtime",
+    "pending": [
+      "DNSE/SSI credentials and public display rights",
+      "Authorized monetary feeds",
+      "Automatic publication of EIA/MOIT candidates",
+      "Latest periodic releases and official adapters"
+    ],
+    "external_widget_status": "Live browser verification pending",
+    "snapshot_periods": {
+      "stocks": "2026-Q3 historical",
+      "eia": "2026-12-15/16",
+      "moit": "2026-12-17",
+      "ncb": "2026-12-18",
+      "interbank": "2026-12-16",
+      "omo": "2026-12-16/17",
+      "m2": "2026-09",
+      "deposits": "2026-08",
+      "cpi_trade_transport": "2026-11",
+      "ports": "2026-11-15",
+      "government_bond_yields": "2026-11-06/16",
+      "labor_property": "2026-Q3"
+    }
   }
 }

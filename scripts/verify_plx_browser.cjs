@@ -29,6 +29,9 @@ await page.waitForFunction(()=>document.querySelector('#stockProfileTicker')?.te
 await page.locator('#stockProfileWatch').click();
 assert.equal(await page.locator('#stockProfileWatch').getAttribute('aria-pressed'),'true');
 await page.locator('#stockProfileWatch').click();
+assert.ok(await page.locator('#stockActualChartGrid canvas').count()>0);
+assert.equal(await page.locator('#stockProfileTabs [data-profile-tab]').count(),3);
+await page.locator('.stock-advanced-options > summary').click();
 await page.locator('#stockProfileLibraryButton').click();
 assert.ok(await page.locator('#stockProfileLibrary').isVisible());
 await page.locator('#stockProfileLibraryButton').click();
@@ -99,6 +102,7 @@ assert.equal(await cell(/^P\/B \(lần\)$/i,'Q3/2026'),'—');
 console.log('PLX Q3 consolidated ratios in both units; parent isolated');
 // Advanced chart: verify actual Chart.js instance, R16 values, units and persistent preferences.
 await page.locator('#stockProfileTabCharts').click();
+if(!await page.locator('.stock-advanced-options').evaluate(el=>el.open))await page.locator('.stock-advanced-options > summary').click();
 await page.locator('#stockProfileCompanyDashboard').click();
 assert.ok(await page.locator('#stockChartBuilder').isVisible());
 

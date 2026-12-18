@@ -35,6 +35,16 @@ jobs:
         run: python scripts/test_sync_money.py
       - name: Verify reference FX parser and negative controls
         run: node scripts/test_reference_fx.cjs
+      - name: Verify actual quarterly chart calculations and missing data
+        run: node scripts/test_actual_financial_charts.cjs
+      - name: Verify remaining stock profile tabs
+        run: node scripts/test_stock_profile_tabs.cjs
+      - name: Verify official domestic fuel parser and negative controls
+        run: python scripts/test_sync_moit_fuel.py
+      - name: Verify market source scope and no false realtime claims
+        run: node scripts/test_market_freshness.cjs
+      - name: Verify compact main categories and preserved data
+        run: node scripts/test_compact_categories.cjs
       - name: Verify source routing and exception evidence gates
         run: python scripts/test_financial_source_router.py
       - name: Validate original dashboard JS and 41 tracked JSON files

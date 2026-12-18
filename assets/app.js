@@ -217,12 +217,14 @@
       const snapshot = await response.json();
       if (!Array.isArray(snapshot.data)) throw new Error('Cấu trúc dữ liệu không hợp lệ');
       state.commodities = snapshot.data
-        .filter(item => Number.isFinite(Number(item.value)) && item.date && item.name)
+        .filter(item => item.value !== null && item.value !== undefined && item.value !== '' && Number.isFinite(Number(item.value)) && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && item.date <= new Date(Date.now()+7*3600000).toISOString().slice(0,10) && item.name)
         .map(item => ({ ...item, group: item.group || GROUPS[item.id] || 'other' }))
         .sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+      renderDomesticCommodityHistory();
       renderCommodities();
       updateMarketSource(snapshot);
-      if (state.commodities.length) selectCommodity(state.commodities[0].id);
+      const firstGlobal = state.commodities.find(item=>item.scope==='global');
+      if (firstGlobal) selectCommodity(firstGlobal.id);
       else if (list) list.innerHTML = '<div class="empty-state"><h3>Chưa có dữ liệu hàng hóa</h3><p>Snapshot hiện chưa có giá hợp lệ.</p></div>';
       updateBrentHighlight();
     } catch (error) {
@@ -233,13 +235,19 @@
     }
   }
 
+  function renderDomesticCommodityHistory() {
+    const host=$('#domesticCommodityHistory');if(!host)return;
+    const rows=state.commodities.filter(item=>item.scope==='domestic');
+    host.innerHTML=rows.length?'<table><thead><tr><th>Mặt hàng</th><th>Giá / đơn vị</th><th>Kỳ dữ liệu</th></tr></thead><tbody>'+rows.map(item=>'<tr><td><a href="'+escapeHtml(item.sourceUrl||'https://www.customs.gov.vn/')+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(item.name)+'</a></td><td>'+fmt(item.value)+' '+escapeHtml(item.unit)+'</td><td>'+escapeHtml(dateFmt(item.date))+'</td></tr>').join('')+'</tbody></table>':'<p class="muted">Chưa có chuỗi giá hợp lệ.</p>';
+  }
+
   function renderCommodities() {
     const list = $('#commodityList');
     if (!list) return;
     const query = ($('#commoditySearch')?.value || '').trim().toLocaleLowerCase('vi');
     const group = $('#commodityGroup')?.value || 'all';
     const filtered = state.commodities.filter(item =>
-      (group === 'all' || item.group === group) &&
+      item.scope === 'global' && (group === 'all' || item.group === group) &&
       (item.name.toLocaleLowerCase('vi').includes(query) || String(item.id).includes(query))
     );
     if (!filtered.length) {
@@ -266,6 +274,8 @@
     if (title) title.textContent = item.name;
     const pill = $('.status-pill', detail);
     if (pill) { const age = Math.floor((Date.now() - Date.parse(item.date + 'T00:00:00Z'))/86400000); const stale = age > (item.priceType === 'spot_daily' ? 7 : 14) && ![33392,33408].includes(Number(item.id)); pill.textContent = stale ? 'Dữ liệu cũ' : item.priceType === 'spot_daily' ? 'Giá giao ngay theo ngày' : 'Có dữ liệu theo kỳ'; pill.className = 'status-pill ' + (stale ? 'warning' : 'neutral'); }
+    const valueLabel = $('#commodityValueLabel');
+    if(valueLabel) valueLabel.textContent = item.priceType === 'regulated_ceiling' ? 'Mức tối đa công bố' : item.priceType === 'spot_daily' ? 'Giá giao ngay gần nhất' : 'Giá gần nhất';
     const metrics = $$('.metric strong', detail);
     if (metrics.length >= 4) {
       metrics[0].textContent = '—';
@@ -278,7 +288,7 @@
     if (source) source.innerHTML = item.sourceUrl ? 'Nguồn: <a href="' + escapeHtml(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.source || 'Dữ Liệu Kinh Tế') + '</a>' : 'Nguồn: ' + escapeHtml(item.source || 'Dữ Liệu Kinh Tế API') + ' · giá trị gần nhất được đồng bộ';
     if (timestamp) timestamp.textContent = 'Ngày dữ liệu: ' + dateFmt(item.date) + (item.priceType === 'spot_daily' ? ' · Không realtime' : '');
     const empty = $('#chartEmpty');
-    const history = (item.observations || []).filter(p => p && p.date && Number.isFinite(Number(p.value))).sort((a,b)=>a.date.localeCompare(b.date));
+    const history = (item.observations || []).filter(p => p && p.date && p.value !== null && p.value !== undefined && p.value !== '' && Number.isFinite(Number(p.value))).sort((a,b)=>a.date.localeCompare(b.date));
     if (state.chart) { state.chart.destroy(); state.chart = null; }
     const canvas = $('#commodityChart');
     if (history.length && canvas && window.Chart) {
@@ -718,31 +728,20 @@
   const categoryCharts = {};
   async function loadCategoryData() {
     const targets = {
-      transport: { table: '#transportDataTable', updated: '#transportUpdated', canvas: '#transportHistoryChart', note: '#transportChartNote' },
-      agriculture: { table: '#agricultureDataTable', updated: '#agricultureUpdated', canvas: '#agricultureHistoryChart', note: '#agricultureChartNote' },
-      ports: { table: '#portsDataTable', updated: '#portsUpdated', canvas: '#portsHistoryChart', note: '#portsChartNote' },
       property: { table: '#propertyDataTable', updated: '#propertyUpdated', canvas: '#propertyHistoryChart', note: '#propertyChartNote' },
-      labor: { table: '#laborDataTable', updated: '#laborUpdated', canvas: '#laborHistoryChart', note: '#laborChartNote' },
-      passengers: { table: '#passengersDataTable', updated: '#passengersUpdated', canvas: '#passengersHistoryChart', note: '#passengersChartNote' },
-      'passenger-transport': { table: '#passengerTransportDataTable', updated: '#passengerTransportUpdated', canvas: '#passengerTransportHistoryChart', note: '#passengerTransportChartNote' },
-      'agri-price': { table: '#agriPriceDataTable', updated: '#agriPriceUpdated', canvas: '#agriPriceHistoryChart', note: '#agriPriceChartNote' },
       retail: { table: '#retailDataTable', updated: '#retailUpdated', canvas: '#retailHistoryChart', note: '#retailChartNote' },
       exports: { table: '#exportsDataTable', updated: '#exportsUpdated', canvas: '#exportsHistoryChart', note: '#exportsChartNote' },
       imports: { table: '#importsDataTable', updated: '#importsUpdated', canvas: '#importsHistoryChart', note: '#importsChartNote' },
       cpi: { table: '#cpiDataTable', updated: '#cpiUpdated', canvas: '#cpiHistoryChart', note: '#cpiChartNote' },
-      'logistics-index': { table: '#logisticsIndexTable', updated: '#logisticsIndexUpdated', canvas: '#logisticsIndexChart', note: '#logisticsIndexNote' },
-      'sea-freight': { table: '#seaFreightTable', updated: '#seaFreightUpdated', canvas: '#seaFreightChart', note: '#seaFreightNote' },
       'corporate-bonds-property': { table: '#propertyBondsTable', updated: '#propertyBondsUpdated', canvas: '#propertyBondsChart', note: '#propertyBondsNote' },
       'agri-exports-rubber': { table: '#rubberExportsTable', updated: '#rubberExportsUpdated', canvas: '#rubberExportsChart', note: '#rubberExportsNote' },
       'agri-imports-rubber': { table: '#rubberImportsTable', updated: '#rubberImportsUpdated', canvas: '#rubberImportsChart', note: '#rubberImportsNote' },
       'credit-balance': { table: '#creditBalanceTable', updated: '#creditBalanceUpdated', canvas: '#creditBalanceChart', note: '#creditBalanceNote' },
       'credit-growth': { table: '#creditGrowthTable', updated: '#creditGrowthUpdated', canvas: '#creditGrowthChart', note: '#creditGrowthNote' },
-      'labor-force': { table: '#laborForceTable', updated: '#laborForceUpdated', canvas: '#laborForceChart', note: '#laborForceNote' },
       'global-rice': { table: '#globalRiceTable', updated: '#globalRiceUpdated', canvas: '#globalRiceChart', note: '#globalRiceNote' },
       'global-rubber': { table: '#globalRubberTable', updated: '#globalRubberUpdated', canvas: '#globalRubberChart', note: '#globalRubberNote' },
       'global-steel': { table: '#globalSteelTable', updated: '#globalSteelUpdated', canvas: '#globalSteelChart', note: '#globalSteelNote' },
       'housing-cpi': { table: '#housingCpiTable', updated: '#housingCpiUpdated', canvas: '#housingCpiChart', note: '#housingCpiNote' },
-      'coastal-shipping-index': { table: '#coastalShippingTable', updated: '#coastalShippingUpdated', canvas: '#coastalShippingChart', note: '#coastalShippingNote' }
 
     };
     try {
@@ -759,7 +758,7 @@
         const item = snapshot.data.find(row => row.category === category);
         const observations = (item?.observations || []).filter(point =>
           point && /^\d{4}-\d{2}-\d{2}$/.test(point.date) &&
-          Number.isFinite(Number(point.value)) && point.date <= new Date().toISOString().slice(0, 10)
+          point.value !== null && point.value !== undefined && point.value !== '' && Number.isFinite(Number(point.value)) && point.date <= new Date(Date.now()+7*3600000).toISOString().slice(0, 10)
         ).sort((a, b) => a.date.localeCompare(b.date));
         if (!item || !observations.length) {
           table.innerHTML = '<div class="empty-state"><h3>Chưa có dữ liệu hợp lệ</h3><p>Nguồn chưa trả về quan sát đã xác minh cho danh mục này.</p></div>';
@@ -947,11 +946,12 @@
           drawEconomicPanelChart(panel, items, toolbar.querySelector('.data-chart-type').value);
         }
         const latest = items.map(item => item.date).sort().pop();
+        const oldest = items.map(item => item.date).sort()[0];
         const latestTime = new Date(latest.length === 10 ? latest + 'T00:00:00' : latest).getTime();
         const ageDays = Number.isFinite(latestTime) ? Math.floor((Date.now() - latestTime) / 86400000) : Infinity;
-        const stale = ageDays > group.staleDays;
+        const stale = items.some(item=>Date.now()-Date.parse(item.date)>group.staleDays*86400000);
         if (updated) {
-          updated.textContent = (stale ? 'Dữ liệu cũ · ' : 'Kỳ mới nhất: ') + dateFmt(latest);
+          updated.textContent = (stale ? 'Có chuỗi cũ · ' : 'Theo kỳ · ') + (oldest===latest?dateFmt(latest):dateFmt(oldest)+' – '+dateFmt(latest));
           updated.className = 'status-pill ' + (stale ? 'neutral' : 'positive');
           updated.title = stale ? 'Dữ liệu đã quá ' + group.staleDays + ' ngày; kiểm tra nguồn trước khi sử dụng.' : 'Ngày quan sát mới nhất trong snapshot.';
         }
@@ -992,6 +992,39 @@
       }
     });
   }
+
+  // BEGIN online provider quotes
+  const ONLINE_QUOTE_GROUPS={
+    globalOnlineQuotes:[
+      {name:'Năng lượng',symbols:[{name:'TVC:USOIL',displayName:'WTI – tham chiếu'},{name:'BMFBOVESPA:ETH1!',displayName:'Ethanol – futures'}]},
+      {name:'Kim loại',symbols:[{name:'CMCMARKETS:GOLD',displayName:'Vàng – CMC'},{name:'CMCMARKETS:SILVER',displayName:'Bạc – CMC'},{name:'CMCMARKETS:PLATINUM',displayName:'Bạch kim – CMC'},{name:'CMCMARKETS:COPPER',displayName:'Đồng – CMC'}]},
+      {name:'Nông sản',symbols:[{name:'BMFBOVESPA:ICF1!',displayName:'Cà phê – futures'},{name:'CMCMARKETS:COTTON',displayName:'Bông – CMC'}]}
+    ],
+    forexOnlineQuotes:[{name:'Ngoại hối quốc tế',symbols:['EURUSD','GBPUSD','USDJPY','USDCHF','AUDUSD','USDCAD'].map(symbol=>({name:'FX:'+symbol,displayName:symbol.slice(0,3)+'/'+symbol.slice(3)}))}]
+  };
+  function setupOnlineQuotes(){
+    for(const [id,symbolsGroups] of Object.entries(ONLINE_QUOTE_GROUPS)){
+      const host=document.getElementById(id),status=document.getElementById(id+'Status');
+      if(!host||!status)continue;
+      let started=false;
+      const mount=()=>{
+        if(started)return;started=true;
+        const root=document.createElement('div');root.className='tradingview-widget-container';root.style.height='100%';
+        const body=document.createElement('div');body.className='tradingview-widget-container__widget';root.append(body);
+        const branding=document.createElement('div');branding.className='tradingview-widget-copyright';
+        const link=document.createElement('a');link.href='https://www.tradingview.com/markets/';link.target='_blank';link.rel='noopener nofollow';link.textContent='Market data by TradingView';branding.append(link);root.append(branding);
+        const script=document.createElement('script');script.type='text/javascript';script.src='https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js';script.async=true;
+        script.textContent=JSON.stringify({title:id==='globalOnlineQuotes'?'Commodities':'Forex',width:'100%',height:'320',locale:'vi',showSymbolLogo:true,colorTheme:'light',symbolsGroups});
+        script.onload=()=>{status.textContent='Đã tải mã nhúng · xem dữ liệu và độ trễ';status.className='status-pill neutral';};
+        script.onerror=()=>{status.textContent='Nguồn tạm lỗi · mở nguồn gốc';status.className='status-pill warning';};
+        status.textContent='Đang kết nối nguồn';
+        root.append(script);host.append(root);
+      };
+      if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();mount();}},{rootMargin:'150px'});observer.observe(host);}
+      else mount();
+    }
+  }
+  // END online provider quotes
 
   function setupCommodityFilters() {
     $('#commoditySearch')?.addEventListener('input', renderCommodities);
@@ -1494,17 +1527,18 @@
       if(!frame.hidden&&/^[A-Z0-9]{3,10}$/.test(ticker)&&frame.dataset.symbol!==ticker){frame.dataset.symbol=ticker;frame.src='assets/technical.html?symbol='+encodeURIComponent(ticker);}
     }
     function profilePickTab(tab){
+      if(!['charts','finance','technical'].includes(tab))return;
       profileTab=tab;
       syncTechnicalFrame(currentTicker());
       $('#stockProfileTabs')?.querySelectorAll('[data-profile-tab]').forEach(b=>{const active=b.dataset.profileTab===tab;b.classList.toggle('is-active',active);b.setAttribute('aria-selected',String(active));});
       const chartsView=$('#stockProfileCharts'),finance=$('#financialTerminal'),documents=$('#stockResearchPanel'),empty=$('#stockProfileUnavailable');
       if(chartsView)chartsView.hidden=tab!=='charts';
-      if(finance)finance.hidden=!['finance','analysis'].includes(tab);
-      if(documents)documents.hidden=tab!=='documents';
-      if(empty){empty.hidden=tab!=='governance';empty.textContent=tab==='technical'?'Chưa có chuỗi giá giao dịch theo ngày đã xác minh để phân tích kỹ thuật.':'Chưa có bộ dữ liệu quản trị doanh nghiệp đã xác minh trong dự án.';}
+      if(finance)finance.hidden=tab!=='finance';
+      if(documents)documents.hidden=true;
+      if(empty)empty.hidden=true;
       if(tab!=='charts'&&advancedChart){advancedChart.destroy();advancedChart=null;}
+      if(tab!=='charts')clearActualFinancialCharts();
       if(tab==='charts'){renderProfile(currentTicker());drawAdvancedChart(currentTicker());}
-      if(tab==='analysis')$('#stockStatementTabs [data-statement="peers"]')?.click();
     }
     function profileHome(){
       const gallery=$('#stockProfileGallery'),builder=$('#stockChartBuilder'),bar=$('#stockProfileEditorBar'),lib=$('#stockProfileLibrary');
@@ -1543,6 +1577,87 @@
       }
       return '<div class="company-mini-chart"><span>'+escapeHtml(label)+'</span><svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+escapeHtml(label)+': '+valid.length+' quan sát có dữ liệu">'+marks+'</svg></div>';
     }
+    // BEGIN actual quarterly chart definitions
+    function buildActualFinancialCharts(periods, read, industry, revenueName, allowParentProfit){
+      const isNum=v=>typeof v==='number'&&Number.isFinite(v);
+      const series=k=>periods.map(p=>{const v=read(p,k);return isNum(v)?v:null;});
+      const available=a=>a.some(isNum);
+      const pct=(a,b)=>isNum(a)&&isNum(b)&&b>0?100*a/b:null;
+      const yoy=values=>periods.map((p,i)=>{
+        const last=periods.indexOf((Number(p.slice(0,4))-1)+p.slice(4));
+        const old=last>=0?values[last]:null,now=values[i];
+        return isNum(old)&&old>0&&isNum(now)?100*(now-old)/old:null;
+      });
+      const bars=(label,data,color,stack)=>({label,data,color,type:'bar',axis:'money',stack});
+      const line=(label,data,color)=>({label,data,color,type:'line',axis:'percent'});
+      const result=[];
+      const add=(title,datasets,description)=>{const usable=datasets.filter(d=>available(d.data));if(usable.length)result.push({title,datasets:usable,description});};
+      const revenue=series('revenue');
+      const profit=allowParentProfit?series('net_profit_attributable'):series('net_profit');
+      if(available(revenue))add(revenueName,[bars(revenueName,revenue,'#69c9e8'),line('Tăng trưởng cùng kỳ (%)',yoy(revenue),'#c45151')],'Tăng trưởng so cùng quý năm trước; không tính khi cơ sở so sánh không dương.');
+      if(available(profit))add(allowParentProfit?'Lợi nhuận sau thuế công ty mẹ':'Lợi nhuận sau thuế',[bars(allowParentProfit?'LNST thuộc cổ đông công ty mẹ':'LNST',profit,'#70b9a9'),line('Tăng trưởng cùng kỳ (%)',yoy(profit),'#e9b841')],'Riêng quý; chỉ hiển thị tăng trưởng nếu đủ dữ liệu cùng kỳ.');
+      const pre=series('pretax_profit');
+      const core=series(industry==='banking'?'bank_pre_provision_operating_profit':'operating_profit');
+      const extra=series(industry==='banking'?'bank_provision_expense':'other_profit').map(x=>isNum(x)&&industry==='banking'?-Math.abs(x):x);
+      const coherent=periods.map((p,i)=>isNum(pre[i])&&isNum(core[i])&&isNum(extra[i])&&Math.abs(core[i]+extra[i]-pre[i])<=Math.max(0.001,Math.abs(pre[i])*0.001));
+      if(coherent.some(Boolean)){
+        const matched=a=>a.map((x,i)=>coherent[i]?x:null);
+        add('Cơ cấu lợi nhuận trước thuế',[bars(industry==='banking'?'LN trước dự phòng':'LN hoạt động',matched(core),'#50579d','parts'),bars(industry==='banking'?'Chi phí dự phòng (dấu trừ)':'LN khác',matched(extra),'#e8cf46','parts'),line('Tăng trưởng LNTT (%)',yoy(matched(pre)),'#d97435')],'Chỉ phân tách kỳ có đủ cấu phần khớp lợi nhuận trước thuế trong ngưỡng kiểm tra 0,1%; không tự tạo khoản bù.');
+      }else if(available(pre))add('Lợi nhuận trước thuế',[bars('Lợi nhuận trước thuế',pre,'#50579d'),line('Tăng trưởng cùng kỳ (%)',yoy(pre),'#d97435')],'Chưa đủ cấu phần để thể hiện cơ cấu; dùng số LNTT đã có.');
+      const costs=industry==='banking'?[['bank_operating_expenses','Chi phí hoạt động','#e77d75'],['bank_provision_expense','Chi phí dự phòng','#2a887f']]:industry==='securities'?[['broker_total_operating_expense','Chi phí hoạt động','#e77d75'],['admin_expense','Chi phí quản lý','#2a887f']]:[['cost_of_goods_sold','Giá vốn','#e77d75'],['selling_expense','Chi phí bán hàng','#2a887f'],['admin_expense','Chi phí quản lý','#50579d'],['financial_expense','Chi phí tài chính','#e2bd45']];
+      const costSeries=costs.map(([key,label,color])=>({label,color,data:series(key).map(x=>isNum(x)?Math.abs(x):null)})).filter(x=>available(x.data));
+      add('Bóc tách chi phí kinh doanh',costSeries.map(x=>bars(x.label,x.data,x.color)),'Độ lớn từng khoản chi phí đã có, không phải tổng chi phí; không cộng chi phí lãi vay lần nữa.');
+      add('Tỷ trọng chi phí',costSeries.map(x=>line(x.label+' / '+revenueName+' (%)',x.data.map((v,i)=>pct(v,revenue[i])),x.color)),'Độ lớn chi phí / doanh thu hoặc thu nhập hoạt động cùng quý; chỉ tính khi mẫu số dương.');
+      return result;
+    }
+    // END actual quarterly chart definitions
+    let actualFinancialCharts=[];
+    function clearActualFinancialCharts(){
+      actualFinancialCharts.forEach(chart=>chart.destroy());
+      actualFinancialCharts=[];
+    }
+    function drawActualFinancialCharts(ticker,rows){
+      const host=$('#stockActualChartGrid'),note=$('#stockActualChartNote');
+      if(!host||!note)return;
+      clearActualFinancialCharts();
+      host.replaceChildren();
+      const byPeriod=new Map();
+      for(const row of rows){
+        if(!validPeriod(row.period)||row.period<'2025-Q1'||hasUnverifiedReportScope(row))continue;
+        // Ambiguous duplicate reporting vintages must not be chosen arbitrarily.
+        byPeriod.set(row.period,byPeriod.has(row.period)?null:row);
+      }
+      const known=[...byPeriod.keys()].sort();
+      const qIndex=p=>Number(p.slice(0,4))*4+Number(p.slice(-1))-1;
+      const last=known.length?qIndex(known.at(-1)):0,first=known.length?Math.max(qIndex(known[0]),last-19):1;
+      const periods=Array.from({length:Math.max(0,last-first+1)},(_,i)=>Math.floor((first+i)/4)+'-Q'+((first+i)%4+1));
+      const read=(p,key)=>{
+        const row=byPeriod.get(p);
+        if(!row||!/triệu|million|tỷ|billion|vnd|đồng/i.test(String(row.unit||'')))return null;
+        return statementNumericValue(resolveStatementValue(row,key,rows,ticker).value,row);
+      };
+      const consolidated=(basisSelect?.value||'consolidated')!=='separate';
+      const specs=buildActualFinancialCharts(periods,read,industryFor(ticker),revenueLabelFor(ticker),consolidated);
+      if(!specs.length){note.textContent='Không có chỉ tiêu tài chính đủ căn cứ trong phạm vi đã chọn.';return;}
+      if(!window.Chart){note.textContent='Không tải được thư viện biểu đồ. Xem số liệu trong tab Tài chính.';return;}
+      const unit=(unitSelect?.value||'billion')==='billion'?'tỷ đồng':'triệu đồng';
+      const scope=consolidated?'Hợp nhất':'Riêng lẻ';
+      for(const spec of specs){
+        const card=document.createElement('article');card.className='stock-actual-chart-card';
+        const title=document.createElement('h3');title.textContent=spec.title.toUpperCase();card.append(title);
+        const plot=document.createElement('div');plot.className='stock-actual-chart-plot';const canvas=document.createElement('canvas');
+        canvas.setAttribute('role','img');canvas.setAttribute('aria-label',ticker+' · '+spec.title);plot.append(canvas);card.append(plot);
+        const caption=document.createElement('p');caption.className='stock-actual-chart-caption';caption.textContent=spec.description;card.append(caption);host.append(card);
+        const hasMoney=spec.datasets.some(d=>d.axis==='money'),hasPercent=spec.datasets.some(d=>d.axis==='percent');
+        const stacked=spec.datasets.some(d=>d.stack);
+        const scales={x:{stacked,grid:{display:false},ticks:{maxRotation:0,maxTicksLimit:5,font:{size:10}}}};
+        if(hasMoney)scales.money={type:'linear',axis:'y',position:'left',stacked,ticks:{maxTicksLimit:5,font:{size:10}},grid:{color:'#eef0f2'}};
+        if(hasPercent)scales.percent={type:'linear',axis:'y',position:hasMoney?'right':'left',ticks:{maxTicksLimit:5,font:{size:10},callback:v=>fmt(v,1)+'%'},grid:{drawOnChartArea:!hasMoney}};
+        const datasets=spec.datasets.map(d=>({type:d.type,label:d.label,data:d.data,yAxisID:d.axis,stack:d.stack,borderColor:d.color,backgroundColor:d.color,borderWidth:d.type==='line'?1.6:0,pointRadius:d.type==='line'?2:0,maxBarThickness:30,spanGaps:false,tension:0,order:d.type==='line'?0:1}));
+        actualFinancialCharts.push(new Chart(canvas,{type:'bar',data:{labels:periods.map(displayPeriod),datasets},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},scales,plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:7,font:{size:10},usePointStyle:true,padding:8}},tooltip:{callbacks:{label:ctx=>ticker+' · '+ctx.dataset.label+': '+fmt(ctx.parsed.y,2)+' '+(ctx.dataset.yAxisID==='percent'?'%':unit)}}}}}));
+      }
+      note.textContent=ticker+' · '+scope+' · '+unit+' / % · '+periods.length+' quý (từ '+displayPeriod(periods[0])+' đến '+displayPeriod(periods.at(-1))+') · Nguồn BCTC trong dự án. Không dự phóng, không nội suy kỳ thiếu.';
+    }
     function renderProfile(ticker){
       if(!$('#stockCompanyProfile'))return;
       const rows=rowsForBasis(ticker).filter(r=>!hasUnverifiedReportScope(r)),latest=rows.slice().reverse().find(hasCoreFinancialData);
@@ -1553,14 +1668,15 @@
       const get=(row,key,t=ticker,rr=rows)=>row?resolveStatementValue(row,key,rr,t).value:null;
       const fmtMoney=k=>latest&&validNumber(get(latest,k))?statementNumber(get(latest,k),latest)+' '+(unitSelect?.value==='million'?'triệu':'tỷ'):'—';
       const fmtRatio=(k,u)=>latest&&validNumber(get(latest,k))?fmt(get(latest,k),2)+' '+u:'—';
-      set('stockProfilePrice',fmtRatio('price','đ'));set('stockProfilePriceDate',latest?displayPeriod(latest.period)+' · Giá theo snapshot, không phải giá trực tuyến':'Chưa có giá theo snapshot');
+      set('stockProfilePrice',fmtRatio('price','đ'));set('stockProfilePriceDate',latest?displayPeriod(latest.period)+' · Giá cuối kỳ lịch sử, không realtime':'Chưa có giá theo snapshot');
       set('stockProfilePeriod',latest?displayPeriod(latest.period):'—');
       for(const [id,k] of [['stockProfileAssets','total_assets'],['stockProfileEquity','equity'],['stockProfileDebt','total_liabilities'],['stockProfileMarketCap','market_cap'],['stockProfileProfit','net_profit'],['stockProfileRevenue','revenue']])set(id,fmtMoney(k));
       for(const [id,k,u] of [['stockProfilePb','pb','lần'],['stockProfilePe','pe','lần'],['stockProfileEv','ev_ebitda','lần'],['stockProfileEps','eps','đ/cp'],['stockProfileRoa','roa','%'],['stockProfileRoe','roe','%']])set(id,fmtRatio(k,u));
       const source=$('#stockProfileSource');if(source){const url=latest?.source_url;source.hidden=!(typeof url==='string'&&/^https?:\/\//i.test(url));if(!source.hidden)source.href=url;else source.removeAttribute('href');}
       profileWatchRender(ticker);
       syncTechnicalFrame(ticker);
-      if(profileTab!=='charts'||$('#stockProfileGallery')?.hidden)return;
+      if(profileTab!=='charts'||$('#stockProfileGallery')?.hidden){clearActualFinancialCharts();return;}
+      drawActualFinancialCharts(ticker,rows);
       const defs=[['revenue',revenueLabelFor(ticker),'bar'],['net_profit','LNST','bar'],['roe','ROE','line'],['operating_cash_flow','CFO','bar'],['pb','P/B','line'],['equity','Vốn chủ sở hữu','bar']];
       const known=[...new Set(rows.map(r=>r.period))].sort(),index=new Map(rows.map(r=>[r.period,r]));
       const qIndex=p=>Number(p.slice(0,4))*4+Number(p.slice(-1))-1;
@@ -3917,6 +4033,7 @@
     setupNavigation();
     loadOverviewKpis();
     setupCommodityFilters();
+    setupOnlineQuotes();
     setupFinancials();
     setupReportQueue();
     setupResearchLibrary();
