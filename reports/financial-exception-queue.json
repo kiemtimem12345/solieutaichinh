@@ -1315,12 +1315,17 @@
         "next_ticker": "NLG"
       },
       "r16_canonical_h1_b03": {
-        "status": "candidate_pending_CI_production",
+        "status": "CI_main_production_verified",
         "verified_fields": 9,
         "source": "data/financials-HHV.json#source_validation.reviewed_h1",
         "source_pdf_sha256": "306ffee5fefbe622999437bae77202ac597e349b21a6baa9bbeabf980ac78301",
         "quarter_release": false,
-        "original_immutable": true
+        "original_immutable": true,
+        "release_commit": "2763453d4ce8972024a046b6005c5054ee5c97b7",
+        "pr": 340,
+        "pr_checks_passed": 25,
+        "validation_run": 50221623648,
+        "production_run": 50221623718
       }
     },
     {
@@ -1570,14 +1575,16 @@
         "do_not_repeat": true
       },
       "r16_b03_release": {
-        "status": "CI_PR_passed_merged_main_production_unconfirmed",
+        "status": "CI_main_production_verified",
         "consolidated_H1_reviewed_fields": 7,
         "parent_original_printed_ytd_fields": 5,
         "source_residual_vnd": -87654015000,
         "quarter_release": false,
         "raw_preserved": true,
         "release_commit": "8396ae797a58a9fe36d7549c581e92442dde1712",
-        "pr": 339
+        "pr": 339,
+        "validation_run": 50139230468,
+        "production_run": 50139230378
       }
     },
     {
@@ -1719,11 +1726,26 @@
     "merge_commit": "4d1a037694559b12075b2f17b82a6590de6bfe1c"
   },
   "r16_closure_summary": {
-    "status": "all_28_items_disposition_recorded_not_all_fields_verified",
+    "status": "current_R16_exception_processing_closed_CI_and_production_verified",
     "total": 28,
     "source_search_blockers": 0,
     "remaining_unknown_values": "retain prior explicit null or withheld display; do not fabricate",
-    "pending_release": "HHV reviewed H1 CI/production; PLX main/production check",
-    "policy": "No repeat source searches; retain original source values and existing validated release status."
+    "pending_release": null,
+    "policy": "No repeat source searches; retain original source values and existing validated release status.",
+    "completed_date": "2026-12-18",
+    "verified_release_commit": "2763453d4ce8972024a046b6005c5054ee5c97b7",
+    "pr": 340,
+    "pr_checks_passed": 25,
+    "main_validation_run": 50221623648,
+    "production_run": 50221623718,
+    "production_exact_url_count": 45,
+    "production_json_count": 41,
+    "financial_json_count": 32,
+    "disposition_counts": {
+      "resolved_existing_evidence_preserved": 7,
+      "accepted_published_source_note_only": 5,
+      "closed_current_source_search_nonblocking": 16
+    },
+    "checkpoint_policy": "Resume from this closure on a later request; no repeated source searches or completed ticker work. Reopen only on specific new official evidence or material new error. Unknown fields remain withheld; no claim of 100% financial field coverage."
   }
 }
