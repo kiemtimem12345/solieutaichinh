@@ -1494,18 +1494,18 @@
       if(!frame.hidden&&/^[A-Z0-9]{3,10}$/.test(ticker)&&frame.dataset.symbol!==ticker){frame.dataset.symbol=ticker;frame.src='assets/technical.html?symbol='+encodeURIComponent(ticker);}
     }
     function profilePickTab(tab){
+      if(!['charts','finance','technical'].includes(tab))return;
       profileTab=tab;
       syncTechnicalFrame(currentTicker());
       $('#stockProfileTabs')?.querySelectorAll('[data-profile-tab]').forEach(b=>{const active=b.dataset.profileTab===tab;b.classList.toggle('is-active',active);b.setAttribute('aria-selected',String(active));});
       const chartsView=$('#stockProfileCharts'),finance=$('#financialTerminal'),documents=$('#stockResearchPanel'),empty=$('#stockProfileUnavailable');
       if(chartsView)chartsView.hidden=tab!=='charts';
-      if(finance)finance.hidden=!['finance','analysis'].includes(tab);
-      if(documents)documents.hidden=tab!=='documents';
-      if(empty){empty.hidden=tab!=='governance';empty.textContent=tab==='technical'?'Chưa có chuỗi giá giao dịch theo ngày đã xác minh để phân tích kỹ thuật.':'Chưa có bộ dữ liệu quản trị doanh nghiệp đã xác minh trong dự án.';}
+      if(finance)finance.hidden=tab!=='finance';
+      if(documents)documents.hidden=true;
+      if(empty)empty.hidden=true;
       if(tab!=='charts'&&advancedChart){advancedChart.destroy();advancedChart=null;}
       if(tab!=='charts')clearActualFinancialCharts();
       if(tab==='charts'){renderProfile(currentTicker());drawAdvancedChart(currentTicker());}
-      if(tab==='analysis')$('#stockStatementTabs [data-statement="peers"]')?.click();
     }
     function profileHome(){
       const gallery=$('#stockProfileGallery'),builder=$('#stockChartBuilder'),bar=$('#stockProfileEditorBar'),lib=$('#stockProfileLibrary');

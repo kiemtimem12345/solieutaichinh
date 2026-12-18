@@ -37,6 +37,8 @@ jobs:
         run: node scripts/test_reference_fx.cjs
       - name: Verify actual quarterly chart calculations and missing data
         run: node scripts/test_actual_financial_charts.cjs
+      - name: Verify remaining stock profile tabs
+        run: node scripts/test_stock_profile_tabs.cjs
       - name: Verify source routing and exception evidence gates
         run: python scripts/test_financial_source_router.py
       - name: Validate original dashboard JS and 41 tracked JSON files
