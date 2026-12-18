@@ -1,0 +1,29 @@
+name: Domestic commodity official daily candidate
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 10 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: domestic-commodity-candidate
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/test_sync_moit_fuel.py
+      - run: python scripts/sync_moit_fuel.py --output /tmp/domestic-commodity/market-prices.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: domestic-commodity-candidate
+          path: /tmp/domestic-commodity/market-prices.json
+          if-no-files-found: ignore
+          retention-days: 7

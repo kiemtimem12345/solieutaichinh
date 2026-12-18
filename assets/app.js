@@ -217,12 +217,14 @@
       const snapshot = await response.json();
       if (!Array.isArray(snapshot.data)) throw new Error('Cấu trúc dữ liệu không hợp lệ');
       state.commodities = snapshot.data
-        .filter(item => Number.isFinite(Number(item.value)) && item.date && item.name)
+        .filter(item => item.value !== null && item.value !== undefined && item.value !== '' && Number.isFinite(Number(item.value)) && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && item.date <= new Date(Date.now()+7*3600000).toISOString().slice(0,10) && item.name)
         .map(item => ({ ...item, group: item.group || GROUPS[item.id] || 'other' }))
         .sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+      renderDomesticCommodityHistory();
       renderCommodities();
       updateMarketSource(snapshot);
-      if (state.commodities.length) selectCommodity(state.commodities[0].id);
+      const firstGlobal = state.commodities.find(item=>item.scope==='global');
+      if (firstGlobal) selectCommodity(firstGlobal.id);
       else if (list) list.innerHTML = '<div class="empty-state"><h3>Chưa có dữ liệu hàng hóa</h3><p>Snapshot hiện chưa có giá hợp lệ.</p></div>';
       updateBrentHighlight();
     } catch (error) {
@@ -233,13 +235,19 @@
     }
   }
 
+  function renderDomesticCommodityHistory() {
+    const host=$('#domesticCommodityHistory');if(!host)return;
+    const rows=state.commodities.filter(item=>item.scope==='domestic');
+    host.innerHTML=rows.length?'<table><thead><tr><th>Mặt hàng</th><th>Giá / đơn vị</th><th>Kỳ dữ liệu</th></tr></thead><tbody>'+rows.map(item=>'<tr><td><a href="'+escapeHtml(item.sourceUrl||'https://www.customs.gov.vn/')+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(item.name)+'</a></td><td>'+fmt(item.value)+' '+escapeHtml(item.unit)+'</td><td>'+escapeHtml(dateFmt(item.date))+'</td></tr>').join('')+'</tbody></table>':'<p class="muted">Chưa có chuỗi giá hợp lệ.</p>';
+  }
+
   function renderCommodities() {
     const list = $('#commodityList');
     if (!list) return;
     const query = ($('#commoditySearch')?.value || '').trim().toLocaleLowerCase('vi');
     const group = $('#commodityGroup')?.value || 'all';
     const filtered = state.commodities.filter(item =>
-      (group === 'all' || item.group === group) &&
+      item.scope === 'global' && (group === 'all' || item.group === group) &&
       (item.name.toLocaleLowerCase('vi').includes(query) || String(item.id).includes(query))
     );
     if (!filtered.length) {
@@ -252,7 +260,7 @@
         <span class="commodity-info"><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.unit || 'Đơn vị chưa xác định')} · ${escapeHtml(dateFmt(item.date))}</small></span>
         <span class="commodity-price"><strong>${escapeHtml(fmt(item.value))}</strong><small>${escapeHtml(item.unit || '')}</small></span>
       </button>`).join('');
-    $$('[data-commodity-id]', list).forEach(button => button.addEventListener('click', () => selectCommodity(button.dataset.commodityId)));
+    $('[data-commodity-id]', list).forEach(button => button.addEventListener('click', () => selectCommodity(button.dataset.commodityId)));
   }
 
   function selectCommodity(id) {
@@ -265,8 +273,10 @@
     const title = $('h3', detail);
     if (title) title.textContent = item.name;
     const pill = $('.status-pill', detail);
-    if (pill) { const age = Math.floor((Date.now() - Date.parse(item.date + 'T00:00:00Z'))/86400000); const stale = age > (item.priceType === 'spot_daily' ? 7 : 14) && ![33392,33408].includes(Number(item.id)); pill.textContent = stale ? 'Dữ liệu cũ' : item.priceType === 'spot_daily' ? 'Giá giao ngay theo ngày' : 'Có dữ liệu theo kỳ'; pill.className = 'status-pill ' + (stale ? 'warning' : 'neutral'); }
-    const metrics = $$('.metric strong', detail);
+    if (pill) { const age = Math.floor((Date.now() - Date.parse(item.date + 'T00:00:00Z'))/86400000); const stale = age > (item.priceType === 'spot_daily' ? 7 : item.priceType === 'regulated_ceiling' ? 10 : 14) && ![33392,33408].includes(Number(item.id)); pill.textContent = stale ? 'Dữ liệu cũ' : item.priceType === 'spot_daily' ? 'Giá giao ngay theo ngày' : item.priceType === 'regulated_ceiling' ? 'Giá tối đa theo kỳ điều hành' : 'Có dữ liệu theo kỳ'; pill.className = 'status-pill ' + (stale ? 'warning' : 'neutral'); }
+    const valueLabel = $('#commodityValueLabel');
+    if(valueLabel) valueLabel.textContent = item.priceType === 'regulated_ceiling' ? 'Mức tối đa công bố' : item.priceType === 'spot_daily' ? 'Giá giao ngay gần nhất' : 'Giá gần nhất';
+    const metrics = $('.metric strong', detail);
     if (metrics.length >= 4) {
       metrics[0].textContent = '—';
       metrics[1].textContent = fmt(item.value) + ' ' + (item.unit || '');
@@ -276,9 +286,9 @@
     const source = $('#commoditySource');
     const timestamp = $('#commodityTimestamp');
     if (source) source.innerHTML = item.sourceUrl ? 'Nguồn: <a href="' + escapeHtml(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.source || 'Dữ Liệu Kinh Tế') + '</a>' : 'Nguồn: ' + escapeHtml(item.source || 'Dữ Liệu Kinh Tế API') + ' · giá trị gần nhất được đồng bộ';
-    if (timestamp) timestamp.textContent = 'Ngày dữ liệu: ' + dateFmt(item.date) + (item.priceType === 'spot_daily' ? ' · Không realtime' : '');
+    if (timestamp) timestamp.textContent = 'Ngày dữ liệu: ' + dateFmt(item.date) + (item.priceType === 'spot_daily' ? ' · Không realtime' : item.priceType === 'regulated_ceiling' ? ' · Kỳ điều hành, không phải giá khớp lệnh' : '');
     const empty = $('#chartEmpty');
-    const history = (item.observations || []).filter(p => p && p.date && Number.isFinite(Number(p.value))).sort((a,b)=>a.date.localeCompare(b.date));
+    const history = (item.observations || []).filter(p => p && p.date && p.value !== null && p.value !== undefined && p.value !== '' && Number.isFinite(Number(p.value))).sort((a,b)=>a.date.localeCompare(b.date));
     if (state.chart) { state.chart.destroy(); state.chart = null; }
     const canvas = $('#commodityChart');
     if (history.length && canvas && window.Chart) {
@@ -303,7 +313,7 @@
   function updateBrentHighlight() {
     const brent = state.commodities.find(item => item.id === 'eia-brent-spot') || state.commodities.find(item => Number(item.id) === 37827);
     if (!brent) return;
-    const highlight = $$('.highlight-grid article').find(card => /Dầu Brent/i.test(card.textContent));
+    const highlight = $('.highlight-grid article').find(card => /Dầu Brent/i.test(card.textContent));
     if (highlight) {
       const strong = $('strong', highlight);
       const em = $('em', highlight);
@@ -759,7 +769,7 @@
         const item = snapshot.data.find(row => row.category === category);
         const observations = (item?.observations || []).filter(point =>
           point && /^\d{4}-\d{2}-\d{2}$/.test(point.date) &&
-          Number.isFinite(Number(point.value)) && point.date <= new Date().toISOString().slice(0, 10)
+          point.value !== null && point.value !== undefined && point.value !== '' && Number.isFinite(Number(point.value)) && point.date <= new Date(Date.now()+7*3600000).toISOString().slice(0, 10)
         ).sort((a, b) => a.date.localeCompare(b.date));
         if (!item || !observations.length) {
           table.innerHTML = '<div class="empty-state"><h3>Chưa có dữ liệu hợp lệ</h3><p>Nguồn chưa trả về quan sát đã xác minh cho danh mục này.</p></div>';
@@ -947,11 +957,12 @@
           drawEconomicPanelChart(panel, items, toolbar.querySelector('.data-chart-type').value);
         }
         const latest = items.map(item => item.date).sort().pop();
+        const oldest = items.map(item => item.date).sort()[0];
         const latestTime = new Date(latest.length === 10 ? latest + 'T00:00:00' : latest).getTime();
         const ageDays = Number.isFinite(latestTime) ? Math.floor((Date.now() - latestTime) / 86400000) : Infinity;
-        const stale = ageDays > group.staleDays;
+        const stale = items.some(item=>Date.now()-Date.parse(item.date)>group.staleDays*86400000);
         if (updated) {
-          updated.textContent = (stale ? 'Dữ liệu cũ · ' : 'Kỳ mới nhất: ') + dateFmt(latest);
+          updated.textContent = (stale ? 'Có chuỗi cũ · ' : 'Theo kỳ · ') + (oldest===latest?dateFmt(latest):dateFmt(oldest)+' – '+dateFmt(latest));
           updated.className = 'status-pill ' + (stale ? 'neutral' : 'positive');
           updated.title = stale ? 'Dữ liệu đã quá ' + group.staleDays + ' ngày; kiểm tra nguồn trước khi sử dụng.' : 'Ngày quan sát mới nhất trong snapshot.';
         }
@@ -969,7 +980,7 @@
   function setupNavigation() {
     const sidebar = $('#siteSidebar');
     $('#mobileMenu')?.addEventListener('click', () => sidebar?.classList.toggle('sidebar-open'));
-    $$('#mainNav a').forEach(link => link.addEventListener('click', () => sidebar?.classList.remove('sidebar-open')));
+    $('#mainNav a').forEach(link => link.addEventListener('click', () => sidebar?.classList.remove('sidebar-open')));
     $('#siteSearch')?.addEventListener('keydown', event => {
       if (event.key === 'Enter') {
         const query = event.currentTarget.value.trim().toLocaleLowerCase('vi');
@@ -992,6 +1003,39 @@
       }
     });
   }
+
+  // BEGIN online provider quotes
+  const ONLINE_QUOTE_GROUPS={
+    globalOnlineQuotes:[
+      {name:'Năng lượng',symbols:[{name:'TVC:USOIL',displayName:'WTI – tham chiếu'},{name:'BMFBOVESPA:ETH1!',displayName:'Ethanol – futures'}]},
+      {name:'Kim loại',symbols:[{name:'CMCMARKETS:GOLD',displayName:'Vàng – CMC'},{name:'CMCMARKETS:SILVER',displayName:'Bạc – CMC'},{name:'CMCMARKETS:PLATINUM',displayName:'Bạch kim – CMC'},{name:'CMCMARKETS:COPPER',displayName:'Đồng – CMC'}]},
+      {name:'Nông sản',symbols:[{name:'BMFBOVESPA:ICF1!',displayName:'Cà phê – futures'},{name:'CMCMARKETS:COTTON',displayName:'Bông – CMC'}]}
+    ],
+    forexOnlineQuotes:[{name:'Ngoại hối quốc tế',symbols:['EURUSD','GBPUSD','USDJPY','USDCHF','AUDUSD','USDCAD'].map(symbol=>({name:'FX:'+symbol,displayName:symbol.slice(0,3)+'/'+symbol.slice(3)}))}]
+  };
+  function setupOnlineQuotes(){
+    for(const [id,symbolsGroups] of Object.entries(ONLINE_QUOTE_GROUPS)){
+      const host=document.getElementById(id),status=document.getElementById(id+'Status');
+      if(!host||!status)continue;
+      let started=false;
+      const mount=()=>{
+        if(started)return;started=true;
+        const root=document.createElement('div');root.className='tradingview-widget-container';root.style.height='100%';
+        const body=document.createElement('div');body.className='tradingview-widget-container__widget';root.append(body);
+        const branding=document.createElement('div');branding.className='tradingview-widget-copyright';
+        const link=document.createElement('a');link.href='https://www.tradingview.com/markets/';link.target='_blank';link.rel='noopener nofollow';link.textContent='Market data by TradingView';branding.append(link);root.append(branding);
+        const script=document.createElement('script');script.type='text/javascript';script.src='https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js';script.async=true;
+        script.textContent=JSON.stringify({title:id==='globalOnlineQuotes'?'Commodities':'Forex',width:'100%',height:'320',locale:'vi',showSymbolLogo:true,colorTheme:'light',symbolsGroups});
+        script.onload=()=>{status.textContent='Nguồn trực tuyến · xem độ trễ trong bảng';status.className='status-pill neutral';};
+        script.onerror=()=>{status.textContent='Nguồn tạm lỗi · mở nguồn gốc';status.className='status-pill warning';};
+        status.textContent='Đang kết nối nguồn';
+        root.append(script);host.append(root);
+      };
+      if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();mount();}},{rootMargin:'150px'});observer.observe(host);}
+      else mount();
+    }
+  }
+  // END online provider quotes
 
   function setupCommodityFilters() {
     $('#commoditySearch')?.addEventListener('input', renderCommodities);
@@ -1635,7 +1679,7 @@
       const get=(row,key,t=ticker,rr=rows)=>row?resolveStatementValue(row,key,rr,t).value:null;
       const fmtMoney=k=>latest&&validNumber(get(latest,k))?statementNumber(get(latest,k),latest)+' '+(unitSelect?.value==='million'?'triệu':'tỷ'):'—';
       const fmtRatio=(k,u)=>latest&&validNumber(get(latest,k))?fmt(get(latest,k),2)+' '+u:'—';
-      set('stockProfilePrice',fmtRatio('price','đ'));set('stockProfilePriceDate',latest?displayPeriod(latest.period)+' · Giá theo snapshot, không phải giá trực tuyến':'Chưa có giá theo snapshot');
+      set('stockProfilePrice',fmtRatio('price','đ'));set('stockProfilePriceDate',latest?displayPeriod(latest.period)+' · Giá cuối kỳ lịch sử, không realtime':'Chưa có giá theo snapshot');
       set('stockProfilePeriod',latest?displayPeriod(latest.period):'—');
       for(const [id,k] of [['stockProfileAssets','total_assets'],['stockProfileEquity','equity'],['stockProfileDebt','total_liabilities'],['stockProfileMarketCap','market_cap'],['stockProfileProfit','net_profit'],['stockProfileRevenue','revenue']])set(id,fmtMoney(k));
       for(const [id,k,u] of [['stockProfilePb','pb','lần'],['stockProfilePe','pe','lần'],['stockProfileEv','ev_ebitda','lần'],['stockProfileEps','eps','đ/cp'],['stockProfileRoa','roa','%'],['stockProfileRoe','roe','%']])set(id,fmtRatio(k,u));
@@ -4000,6 +4044,7 @@
     setupNavigation();
     loadOverviewKpis();
     setupCommodityFilters();
+    setupOnlineQuotes();
     setupFinancials();
     setupReportQueue();
     setupResearchLibrary();

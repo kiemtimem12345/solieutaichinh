@@ -39,6 +39,10 @@ jobs:
         run: node scripts/test_actual_financial_charts.cjs
       - name: Verify remaining stock profile tabs
         run: node scripts/test_stock_profile_tabs.cjs
+      - name: Verify official domestic fuel parser and negative controls
+        run: python scripts/test_sync_moit_fuel.py
+      - name: Verify market source scope and no false realtime claims
+        run: node scripts/test_market_freshness.cjs
       - name: Verify source routing and exception evidence gates
         run: python scripts/test_financial_source_router.py
       - name: Validate original dashboard JS and 41 tracked JSON files
