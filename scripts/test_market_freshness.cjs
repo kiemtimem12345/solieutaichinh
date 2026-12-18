@@ -26,3 +26,21 @@ for(const id of ['globalOnlineQuotes','domesticCommodityFrame','domesticCommodit
 assert.ok(!js.includes('function renderCommodities('));
 assert.ok(js.includes('renderDomesticCommodityHistory();'));
 assert.ok(js.includes('updateBrentHighlight();'));
+
+// The obsolete daily movers banner was removed at user request; retain underlying snapshot.
+for(const id of ['bien-dong-manh','category-title-bien-dong-manh','trendingCommodityCards','trendingCommodityStatus'])assert.ok(!html.includes('id="'+id+'"'),id+' removed');
+assert.ok(!html.includes('href="#bien-dong-manh"'));
+assert.ok(!js.includes('loadTrendingCommodities'));
+assert.ok(!js.includes("fetchDataFile('trending-commodities.json')"));
+assert.ok(fs.existsSync('data/trending-commodities.json'),'historical snapshot retained');
+assert.ok(html.includes('id="globalOnlineQuotes"')&&html.includes('id="domesticCommodityFrame"'));
+
+// Stacked full-width commodity sections with scoped theme and provider branding retained.
+const css=fs.readFileSync('assets/styles.css','utf8');
+assert.ok(html.indexOf('commodity-domestic-column')<html.indexOf('commodity-global-column'));
+assert.ok(css.includes('#hang-hoa .commodity-market-split{width:100%;grid-template-columns:minmax(0,1fr)'));
+assert.ok(css.includes('--commodity-header:#e8e5fb'));
+assert.ok(css.includes('max-width:none;height:560px'));
+assert.ok(html.includes('class="commodity-supplemental"'));
+assert.ok(html.includes('https://www.thitruonghanghoa.com/nhung/gia-ca-thi-truong-viet-nam'));
+assert.ok(js.includes("https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js"));
