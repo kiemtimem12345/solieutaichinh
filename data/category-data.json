@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "updated_at": "2026-12-18",
   "source_name": "Cục Thống kê, Hải quan và các nguồn đã ghi theo từng chuỗi/điểm",
-  "data_cutoff": "2026-11-17",
-  "coverage_note": "43 chuỗi. Bổ sung 7 quan sát tháng 11/2026 từ NSO; ngày quan sát và nguồn theo từng điểm; không thay các kỳ đã lưu, không nội suy. Các số ước/sơ bộ có thể được công bố lại.",
+  "data_cutoff": "2026-12-17",
+  "coverage_note": "43 chuỗi. Bổ sung 7 quan sát tháng 11/2026 từ NSO; ngày quan sát và nguồn theo từng điểm; không thay các kỳ đã lưu, không nội suy. Các số ước/sơ bộ có thể được công bố lại. Cập nhật tiền tệ tháng 9, tín dụng 30/11 và OMO 16–17/12/2026; bảo toàn các chuỗi khác.",
   "data": [
     {
       "category": "agri-exports-rubber",
@@ -397,12 +397,18 @@
         {
           "date": "2026-08-01",
           "value": 20489434
+        },
+        {
+          "date": "2026-09-01",
+          "value": 20769227,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/tong-du-no-tin-dung-doi-voi-nen-kinh-te-33265",
+          "source_updated_at": "2026-11-30"
         }
       ],
-      "note": "Dư nợ tín dụng toàn nền kinh tế; nguồn hiện cập nhật đến 08/2026.",
-      "source_updated_at": "2026-10-13",
-      "value": 20489434,
-      "date": "2026-08-01"
+      "note": "Số dư tháng 09/2026; ngày 01 là nhãn kỳ tháng, không phải ngày đo thực tế. Nguồn NHNN qua Dữ Liệu Kinh Tế.",
+      "source_updated_at": "2026-11-30",
+      "value": 20769227,
+      "date": "2026-09-01"
     },
     {
       "category": "credit-growth",
@@ -446,12 +452,20 @@
         {
           "date": "2026-10-31",
           "value": 12.27
+        },
+        {
+          "date": "2026-11-30",
+          "value": 14.67,
+          "source_url": "https://www.tinnhanhchungkhoan.vn/ngan-hang-truoc-suc-ep-giu-nhip-sinh-loi-post403177.html",
+          "source_updated_at": "2026-12-18"
         }
       ],
-      "note": "Thống đốc NHNN cho biết tăng trưởng tín dụng toàn hệ thống khoảng 12,27% tính đến 31/10/2026; đây là số ước tính lũy kế so đầu năm (YTD), không phải tốc độ tăng riêng tháng 10. Nguồn báo chí dẫn phát biểu của Thống đốc.",
-      "source_updated_at": "2026-10-31",
-      "date": "2026-10-31",
-      "value": 12.27
+      "note": "Tăng trưởng lũy kế so cuối 2025; kỳ mới nhất 30/11/2026, báo chí dẫn NHNN ngày 18/12. Không thay các kỳ trước.",
+      "source_updated_at": "2026-12-18",
+      "date": "2026-11-30",
+      "value": 14.67,
+      "latest_observation_url": "https://www.tinnhanhchungkhoan.vn/ngan-hang-truoc-suc-ep-giu-nhip-sinh-loi-post403177.html",
+      "latest_observation_source": "NHNN qua Tin nhanh Chứng khoán"
     },
     {
       "category": "exports",
@@ -1262,8 +1276,8 @@
       "unit": "Tỷ đồng",
       "source": "Ngân hàng Nhà nước Việt Nam (NHNN)",
       "url": "https://dulieukinhte.com/du-lieu-dong/tong-phuong-tien-thanh-toan-m2-33445",
-      "value": 20774696,
-      "date": "2026-08-01",
+      "value": 21069378,
+      "date": "2026-09-01",
       "observations": [
         {
           "date": "2025-11-01",
@@ -1304,10 +1318,16 @@
         {
           "date": "2026-08-01",
           "value": 20774696
+        },
+        {
+          "date": "2026-09-01",
+          "value": 21069378,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/tong-phuong-tien-thanh-toan-m2-33445",
+          "source_updated_at": "2026-12-07"
         }
       ],
-      "note": "Số dư M2 theo tháng; kỳ mới nhất hiện có là 08/2026. Không quy đổi thành tốc độ tăng trưởng.",
-      "source_updated_at": "2026-10-16"
+      "note": "Số dư tháng 09/2026; ngày 01 là nhãn kỳ tháng, không phải ngày đo thực tế. Nguồn NHNN qua Dữ Liệu Kinh Tế.",
+      "source_updated_at": "2026-12-07"
     },
     {
       "category": "household-deposits",
@@ -1645,8 +1665,8 @@
       "unit": "Tỷ đồng",
       "source": "Ngân hàng Nhà nước Việt Nam (NHNN)",
       "url": "https://dulieukinhte.com/du-lieu-dong/tong-mua-bom-tien-nghiep-vu-thi-truong-mo-omo-27690",
-      "value": 9679.81,
-      "date": "2026-11-16",
+      "value": 0,
+      "date": "2026-12-17",
       "observations": [
         {
           "date": "2026-11-03",
@@ -1683,10 +1703,70 @@
         {
           "date": "2026-11-16",
           "value": 9679.81
+        },
+        {
+          "date": "2026-12-04",
+          "value": 19345.24,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/tong-mua-bom-tien-nghiep-vu-thi-truong-mo-omo-27690",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-07",
+          "value": 2359.66,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/tong-mua-bom-tien-nghiep-vu-thi-truong-mo-omo-27690",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-08",
+          "value": 10602.15,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/tong-mua-bom-tien-nghiep-vu-thi-truong-mo-omo-27690",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-09",
+          "value": 4556.72,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/tong-mua-bom-tien-nghiep-vu-thi-truong-mo-omo-27690",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-10",
+          "value": 12240.17,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/tong-mua-bom-tien-nghiep-vu-thi-truong-mo-omo-27690",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-11",
+          "value": 16832.93,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/tong-mua-bom-tien-nghiep-vu-thi-truong-mo-omo-27690",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-14",
+          "value": 15541.79,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/tong-mua-bom-tien-nghiep-vu-thi-truong-mo-omo-27690",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-15",
+          "value": 4701.38,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/tong-mua-bom-tien-nghiep-vu-thi-truong-mo-omo-27690",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-16",
+          "value": 2137.58,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/tong-mua-bom-tien-nghiep-vu-thi-truong-mo-omo-27690",
+          "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-17",
+          "value": 0,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/tong-mua-bom-tien-nghiep-vu-thi-truong-mo-omo-27690",
+          "source_updated_at": "2026-12-17"
         }
       ],
       "note": "Tổng giá trị trúng thầu mua trong ngày; không phải bơm ròng sau khi trừ đáo hạn.",
-      "source_updated_at": "2026-11-16"
+      "source_updated_at": "2026-12-17"
     },
     {
       "category": "omo-net-outstanding",
@@ -1694,8 +1774,8 @@
       "unit": "Tỷ đồng",
       "source": "Ngân hàng Nhà nước Việt Nam (NHNN)",
       "url": "https://dulieukinhte.com/du-lieu-dong/chenh-lech-luu-hanh-omo-va-tin-phieu-nhnn-53631",
-      "value": 92914.44,
-      "date": "2026-11-16",
+      "value": 174858.55,
+      "date": "2026-12-16",
       "observations": [
         {
           "date": "2026-11-03",
@@ -1736,10 +1816,64 @@
         {
           "date": "2026-11-16",
           "value": 92914.44
+        },
+        {
+          "date": "2026-12-04",
+          "value": 192161.56,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/chenh-lech-luu-hanh-omo-va-tin-phieu-nhnn-53631",
+          "source_updated_at": "2026-12-16"
+        },
+        {
+          "date": "2026-12-07",
+          "value": 169931.79,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/chenh-lech-luu-hanh-omo-va-tin-phieu-nhnn-53631",
+          "source_updated_at": "2026-12-16"
+        },
+        {
+          "date": "2026-12-08",
+          "value": 178201.02,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/chenh-lech-luu-hanh-omo-va-tin-phieu-nhnn-53631",
+          "source_updated_at": "2026-12-16"
+        },
+        {
+          "date": "2026-12-09",
+          "value": 176402.36,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/chenh-lech-luu-hanh-omo-va-tin-phieu-nhnn-53631",
+          "source_updated_at": "2026-12-16"
+        },
+        {
+          "date": "2026-12-10",
+          "value": 179574.13,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/chenh-lech-luu-hanh-omo-va-tin-phieu-nhnn-53631",
+          "source_updated_at": "2026-12-16"
+        },
+        {
+          "date": "2026-12-11",
+          "value": 167022.69,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/chenh-lech-luu-hanh-omo-va-tin-phieu-nhnn-53631",
+          "source_updated_at": "2026-12-16"
+        },
+        {
+          "date": "2026-12-14",
+          "value": 176313.57,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/chenh-lech-luu-hanh-omo-va-tin-phieu-nhnn-53631",
+          "source_updated_at": "2026-12-16"
+        },
+        {
+          "date": "2026-12-15",
+          "value": 176036.94,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/chenh-lech-luu-hanh-omo-va-tin-phieu-nhnn-53631",
+          "source_updated_at": "2026-12-16"
+        },
+        {
+          "date": "2026-12-16",
+          "value": 174858.55,
+          "source_url": "https://dulieukinhte.com/du-lieu-dong/chenh-lech-luu-hanh-omo-va-tin-phieu-nhnn-53631",
+          "source_updated_at": "2026-12-16"
         }
       ],
       "note": "Chỉ tiêu tồn lượng = OMO đang lưu hành trừ tín phiếu NHNN đang lưu hành; không phải dòng bơm/hút ròng trong ngày.",
-      "source_updated_at": "2026-11-16"
+      "source_updated_at": "2026-12-16"
     },
     {
       "category": "gdp",

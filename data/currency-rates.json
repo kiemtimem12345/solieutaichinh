@@ -1,81 +1,107 @@
 {
   "schema_version": "1.0",
-  "lastUpdatedUtc": "2026-11-17T00:00:00+07:00",
+  "lastUpdatedUtc": "2026-12-18T00:00:00+07:00",
   "sourceName": "Ngân hàng TMCP Quốc Dân (NCB)",
-  "sourceUrl": "https://www.ncb-bank.vn/en/exchange-rates",
-  "rateType": "Tỷ giá bán chuyển khoản (Offer Rate – Transfer) do NCB niêm yết, hiệu lực 17/11/2026. Không phải tỷ giá trung tâm NHNN, tỷ giá liên ngân hàng hoặc tỷ giá mua vào.",
+  "sourceUrl": "https://www.ncb-bank.vn/vi/ty-gia-tien-te",
+  "rateType": "Tỷ giá bán chuyển khoản NCB, hiệu lực 18/12/2026. Nguồn không nêu giờ niêm yết; mốc 00:00 chỉ là đại diện ngày hiệu lực.",
   "usdReferenceLabel": "USD/VND bán chuyển khoản tại NCB",
   "data": [
     {
       "code": "USD",
       "name": "Đô la Mỹ",
-      "vndPerUnit": 26000,
+      "vndPerUnit": 26330,
       "method": "direct",
-      "effectiveDate": "2026-11-17"
+      "effectiveDate": "2026-12-18"
     },
     {
       "code": "EUR",
       "name": "Euro",
-      "vndPerUnit": 29503,
+      "vndPerUnit": 29158,
       "method": "direct",
-      "effectiveDate": "2026-11-17"
+      "effectiveDate": "2026-12-18"
     },
     {
       "code": "GBP",
       "name": "Bảng Anh",
-      "vndPerUnit": 34646,
+      "vndPerUnit": 34047,
       "method": "direct",
-      "effectiveDate": "2026-11-17"
+      "effectiveDate": "2026-12-18"
     },
     {
       "code": "JPY",
       "name": "Yên Nhật",
-      "vndPerUnit": 166.92,
+      "vndPerUnit": 166.97,
       "method": "direct",
-      "effectiveDate": "2026-11-17"
+      "effectiveDate": "2026-12-18"
     },
     {
       "code": "CHF",
       "name": "Franc Thụy Sĩ",
-      "vndPerUnit": 31333,
+      "vndPerUnit": 30775,
       "method": "direct",
-      "effectiveDate": "2026-11-17"
+      "effectiveDate": "2026-12-18"
     },
     {
       "code": "CAD",
       "name": "Đô la Canada",
-      "vndPerUnit": 18438,
+      "vndPerUnit": 18516,
       "method": "direct",
-      "effectiveDate": "2026-11-17"
+      "effectiveDate": "2026-12-18"
     },
     {
       "code": "AUD",
       "name": "Đô la Úc",
-      "vndPerUnit": 17807,
+      "vndPerUnit": 17268,
       "method": "direct",
-      "effectiveDate": "2026-11-17"
+      "effectiveDate": "2026-12-18"
     },
     {
       "code": "SGD",
       "name": "Đô la Singapore",
-      "vndPerUnit": 20403,
+      "vndPerUnit": 20471,
       "method": "direct",
-      "effectiveDate": "2026-11-17"
+      "effectiveDate": "2026-12-18"
     },
     {
       "code": "KRW",
       "name": "Won Hàn Quốc",
-      "vndPerUnit": 23.29,
+      "vndPerUnit": 23.54,
       "method": "direct",
-      "effectiveDate": "2026-11-17"
+      "effectiveDate": "2026-12-18"
     },
     {
       "code": "THB",
       "name": "Baht Thái Lan",
-      "vndPerUnit": 802.59,
+      "vndPerUnit": 807.4,
       "method": "direct",
-      "effectiveDate": "2026-11-17"
+      "effectiveDate": "2026-12-18"
     }
   ],
-  "effectiveDate": "2026-11-17"
+  "effectiveDate": "2026-12-18",
+  "centralRate": {
+    "value": 25725,
+    "unit": "VND/USD",
+    "date": "2026-12-18",
+    "source": "NHNN, dẫn VOV và bảng tỷ giá NCB",
+    "url": "https://vov.vn/thi-truong/ty-gia-usd-hom-nay-1812-ty-gia-trung-tam-tang-nhe-len-25725-dongusd-post1359389.vov"
+  },
+  "usdHistory": [
+    {
+      "date": "2026-11-17",
+      "value": 26000
+    },
+    {
+      "date": "2026-12-17",
+      "value": 26360
+    },
+    {
+      "date": "2026-12-18",
+      "value": 26330
+    }
+  ],
+  "usdHistoryType": "NCB bán chuyển khoản",
+  "usdHistorySources": {
+    "2026-12-17": "https://www.ncb-bank.vn/en/exchange-rates",
+    "2026-12-18": "https://www.ncb-bank.vn/vi/ty-gia-tien-te"
+  }
 }

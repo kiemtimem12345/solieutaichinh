@@ -1,15 +1,16 @@
 {
   "schema_version": "1.0",
-  "sourceName": "Ngân hàng Nhà nước Việt Nam (phát biểu Thống đốc, dẫn tin Nhân Dân/VNA)",
-  "sourceUrl": "https://en.nhandan.vn/minister-pledges-higher-capital-efficiency-sufficient-resources-for-growth-post168524.html",
-  "observationDate": "2026-10-31",
-  "sourceUpdatedDate": "2026-10-31",
+  "sourceName": "NHNN qua Tin nhanh Chứng khoán",
+  "sourceUrl": "https://www.tinnhanhchungkhoan.vn/ngan-hang-truoc-suc-ep-giu-nhip-sinh-loi-post403177.html",
+  "observationDate": "2026-11-30",
+  "sourceUpdatedDate": "2026-12-18",
   "data": [
     {
       "name": "Tăng trưởng tín dụng so đầu năm",
-      "value": 12.27,
+      "value": 14.67,
       "unit": "%"
     }
   ],
-  "note": "Khoảng 12,27% YTD tại 31/10/2026 theo phát biểu Thống đốc NHNN. Đây là mức tăng lũy kế so đầu năm, không phải mức tăng riêng trong tháng; số được nêu ở dạng khoảng."
+  "note": "Mức tăng lũy kế 14,67% theo bài báo dẫn NHNN. Chưa truy xuất bảng gốc NHNN; không tính lại từ dư nợ làm tròn.",
+  "publishedDate": "2026-12-18"
 }
