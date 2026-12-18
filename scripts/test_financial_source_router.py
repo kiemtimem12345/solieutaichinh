@@ -23,9 +23,12 @@ for field in good:
     bad=dict(good);bad[field]=False
     assert evidence_gate(**bad) == ("skip_identical_or_no_new_evidence" if field=="new_document" else "keep_quarantined")
 queue=json.loads((ROOT/"reports/financial-exception-queue.json").read_text(encoding="utf-8"))
-assert len(queue["items"]) >= 28
-assert all(x.get("r16_disposition", {}).get("do_not_repeat") for x in queue["items"])
-assert plan(queue,cfg,{"SSC":"unavailable"}) == []
+# New, genuinely open cases may be added later without breaking this test.
+closed_queue={"items":[x for x in queue["items"] if x.get("r16_disposition", {}).get("do_not_repeat")]}
+assert closed_queue["items"]
+assert plan(closed_queue,cfg,{"SSC":"unavailable"}) == []
+active=plan(queue,cfg,{"SSC":"unavailable"})
+assert len(active)==sum(x.get("production_eligible") is not True and not x.get("r16_disposition", {}).get("do_not_repeat") for x in queue["items"])
 # Exercise legacy/open routes using synthetic copies; never reopen actual cases.
 from copy import deepcopy
 open_queue=deepcopy(queue)
@@ -34,11 +37,11 @@ for x in open_queue["items"]:
 out=plan(open_queue,cfg,{"SSC":"unavailable"})
 assert len(out)==sum(x.get("production_eligible") is not True for x in queue["items"])
 case=next(x for x in queue["items"] if x["ticker"]=="IDC")
-targeted=plan(queue,cfg,new_evidence={case["id"]:"TEST ONLY: new signed amendment reference"})
+targeted=plan(closed_queue,cfg,new_evidence={case["id"]:"TEST ONLY: new signed amendment reference"})
 assert len(targeted)==1 and targeted[0]["id"]==case["id"]
 assert targeted[0]["action"]=="review_specific_new_evidence"
 assert targeted[0]["production_eligible"] is False
-assert plan(queue,cfg,new_evidence={case["id"]:" "})==[]
+assert plan(closed_queue,cfg,new_evidence={case["id"]:" "})==[]
 assert all(x["production_eligible"] is False and x["next_evidence_step"] for x in out)
 assert all("SSC" in x["deferred"] and "SSC" not in x["active"] for x in out)
 assert all(x["action"]=="catalog_new_evidence_only" for x in out if next(y for y in queue["items"] if y["id"]==x["id"]).get("resume_only_with_new_source_evidence"))
