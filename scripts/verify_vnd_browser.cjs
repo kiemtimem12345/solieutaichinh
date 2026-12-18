@@ -11,6 +11,7 @@ await page.route('https://**/*',async route=>{
 });
 await page.goto('http://127.0.0.1:8765/#co-phieu',{waitUntil:'domcontentloaded'});
 await page.locator('#stockSymbol').selectOption('VND');
+await page.locator('#stockProfileTabFinance').click();
 await page.locator('#stockReportBasis').selectOption('separate');
 await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026'));
 await page.locator('#stockUnit').selectOption('billion');
