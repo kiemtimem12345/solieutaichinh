@@ -38,6 +38,15 @@ for(const [unit,scale,tol] of [['billion',1000,0.051],['million',1,0.501]]){
   const raw=await cell(label,'Q3/2026');assert.match(raw,/^-?[\d,]+(?:\.\d+)?%$/);assert.ok(Math.abs(number(raw.slice(0,-1))-n)<=0.0500001,raw);
  }
 }
+await page.locator('#stockProfileTabCharts').click();
+await page.waitForFunction(()=>document.querySelectorAll('#stockActualChartGrid canvas').length>2);
+const titles=await page.locator('#stockActualChartGrid h3').allTextContents();
+assert.ok(titles.some(t=>t.includes('ROA')));
+assert.ok(titles.some(t=>t.includes('DOANH THU THUẦN')));assert.ok(!titles.some(t=>t.includes('CIR')));
+await page.locator('#stockActualChartGroup').selectOption('valuation');
+assert.ok(await page.locator('#stockActualChartGrid canvas').count()>0);
+assert.ok((await page.locator('#stockActualChartGrid h3').allTextContents()).every(t=>/ROA|ROE|ĐỊNH GIÁ|GIÁ ĐÓNG CỬA/.test(t)));
+await page.locator('#stockActualChartGroup').selectOption('all');
 await page.screenshot({path:'fpt-quarter-browser.png',fullPage:true});
 assert.deepEqual(errors,[]);
 console.log('FPT browser acceptance checks passed');
