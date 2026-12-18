@@ -257,16 +257,6 @@
               "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-tieu-hom-nay"
             },
             {
-              "label": "Lúa gạo",
-              "embed": "https://www.thitruonghanghoa.com/nhung/gia-lua-gao-hom-nay",
-              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-lua-gao-hom-nay"
-            },
-            {
-              "label": "Sầu riêng",
-              "embed": "https://www.thitruonghanghoa.com/nhung/gia-sau-rieng-hom-nay",
-              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-sau-rieng-hom-nay"
-            },
-            {
               "label": "Cao su",
               "embed": "https://www.thitruonghanghoa.com/nhung/gia-cao-su-hom-nay",
               "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-cao-su-hom-nay"
@@ -275,6 +265,11 @@
               "label": "Hạt điều",
               "embed": "https://www.thitruonghanghoa.com/nhung/gia-hat-dieu-hom-nay",
               "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-hat-dieu-hom-nay"
+            },
+            {
+              "label": "Sầu riêng",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-sau-rieng-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-sau-rieng-hom-nay"
             }
           ],
           "links": [
@@ -382,26 +377,49 @@
               "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thuy-san-hom-nay"
             },
             {
-              "label": "Tôm",
+              "label": "Tôm (giá tại ao)",
               "embed": "https://www.thitruonghanghoa.com/nhung/gia-tom-hom-nay",
-              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-tom-hom-nay"
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-tom-hom-nay",
+              "retailReference": true
             }
           ],
           "links": []
         },
         {
-          "id": "other",
-          "name": "Ngành nghề khác",
+          "id": "food",
+          "name": "Lương thực",
           "items": [
             {
-              "label": "Trái cây bán lẻ",
-              "embed": "https://www.thitruonghanghoa.com/nhung/gia-trai-cay-hom-nay",
-              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-trai-cay-hom-nay"
+              "label": "Lúa gạo",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-lua-gao-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-lua-gao-hom-nay"
             },
             {
               "label": "Rau củ bán lẻ",
               "embed": "https://www.thitruonghanghoa.com/nhung/gia-rau-cu-hom-nay",
               "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-rau-cu-hom-nay"
+            },
+            {
+              "label": "Đậu nành (đậu tương)",
+              "referenceId": "wb-monthly-soybeans",
+              "source": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-dau-nanh-the-gioi"
+            },
+            {
+              "label": "Ngô (bắp)",
+              "referenceId": "wb-monthly-maize",
+              "source": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-bap-ngo-the-gioi"
+            }
+          ],
+          "links": []
+        },
+        {
+          "id": "fruit",
+          "name": "Trái cây",
+          "items": [
+            {
+              "label": "Trái cây bán lẻ",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-trai-cay-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-trai-cay-hom-nay"
             }
           ],
           "links": []
@@ -412,7 +430,8 @@
         "total": 19,
         "reviewed_on": "2026-12-18",
         "source_index": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam",
-        "note": "All 19 source categories assigned once. Retail fruit/vegetables separate from primary agricultural products. Shrimp may be missing/stale, no synthetic price."
+        "note": "All 19 provider-published domestic embeds assigned once across seven categories. Food includes rice and retail vegetables, plus separately labeled international soybean and maize references (no domestic source table). Soybean/đậu tương is one product. Shrimp at farm remains source-controlled; retail seafood embed is separately labeled.",
+        "international_reference_count": 2
       }
     },
     "global_monthly_reference": {

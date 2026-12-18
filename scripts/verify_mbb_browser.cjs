@@ -49,34 +49,52 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
  assert.ok(layout.frameWidth>0);
 }
 await page.setViewportSize({width:1440,height:1000});
-await page.locator('#hang-hoa [data-domestic-category="metals"]').click();
-assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).endsWith('/gia-thep-hom-nay'));
-assert.equal(await page.locator('#domesticCategoryLinks a').count(),3);
-await page.locator('#hang-hoa [data-domestic-category="energy"]').click();
-assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).endsWith('/gia-xang-dau-hom-nay'));
-await page.locator('#hang-hoa [data-domestic-category="materials"]').click();
-await page.locator('#domesticProductSelect').selectOption('1');
-assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).endsWith('/gia-xi-mang-hom-nay'));
+const group=key=>page.locator('#hang-hoa [data-domestic-category="'+key+'"]').click();
+const product=i=>page.locator('#domesticProductButtons [data-domestic-product="'+i+'"]').click();
+const productCount=()=>page.locator('#domesticProductButtons button').count();
+const assertEmbed=async slug=>{
+ assert.ok(await page.locator('#domesticCommodityFrame').isVisible());
+ assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).endsWith('/gia-'+slug+'-hom-nay'));
+ assert.ok(await page.locator('#domesticFoodReference').isHidden());
+};
+await group('metals');await assertEmbed('thep');assert.equal(await page.locator('#domesticCategoryLinks a').count(),3);
+await group('energy');await assertEmbed('xang-dau');
+await group('materials');await product(1);await assertEmbed('xi-mang');
 assert.equal(await page.locator('#hang-hoa [data-domestic-category="overview"]').count(),0);
-assert.equal(await page.locator('#hang-hoa [data-domestic-category]').count(),6);
-await page.locator('#hang-hoa [data-domestic-category="meat-seafood"]').click();
+assert.equal(await page.locator('#hang-hoa [data-domestic-category]').count(),7);
+await group('meat-seafood');
 assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Chăn nuôi – thủy sản');
-assert.equal(await page.locator('#domesticProductSelect option').count(),4);
-for(const [value,slug] of [['0','heo-hoi'],['1','thit-trung'],['2','thuy-san'],['3','tom']]){
- await page.locator('#domesticProductSelect').selectOption(value);
- assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).endsWith('/gia-'+slug+'-hom-nay'));
+assert.equal(await productCount(),4);
+for(const [i,slug] of [[0,'heo-hoi'],[1,'thit-trung'],[2,'thuy-san'],[3,'tom']]){
+ await product(i);await assertEmbed(slug);
+ assert.equal(await page.locator('#domesticShrimpRetail').isVisible(),i===3);
 }
-await page.locator('#hang-hoa [data-domestic-category="other"]').click();
-assert.equal(await page.locator('#domesticProductSelect option').count(),2);
-for(const [value,slug] of [['0','trai-cay'],['1','rau-cu']]){
- await page.locator('#domesticProductSelect').selectOption(value);
- assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).endsWith('/gia-'+slug+'-hom-nay'));
+assert.ok((await page.locator('#domesticShrimpRetailFrame').getAttribute('src')).endsWith('/gia-thuy-san-hom-nay'));
+await group('food');
+assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Lương thực');
+assert.equal(await productCount(),4);
+await assertEmbed('lua-gao');await product(1);await assertEmbed('rau-cu');
+await product(2);
+assert.ok(await page.locator('#domesticCommodityFrame').isHidden());
+assert.ok(await page.locator('#domesticFoodReference').isVisible());
+await page.waitForFunction(()=>document.querySelector('#domesticFoodReferenceData')?.textContent.includes('508'));
+assert.ok((await page.locator('#domesticFoodReference').innerText()).includes('Không dùng giá thế giới thay giá nội địa.'));
+assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-dau-nanh-the-gioi'));
+await product(3);assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-bap-ngo-the-gioi'));
+assert.ok((await page.locator('#domesticFoodReferenceData').innerText()).includes('211,8'));
+await product(0);await assertEmbed('lua-gao');
+await group('fruit');assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Trái cây');
+assert.equal(await productCount(),1);await assertEmbed('trai-cay');
+await group('agriculture');assert.equal(await productCount(),5);
+for(const [i,slug] of [[0,'ca-phe'],[1,'tieu'],[2,'cao-su'],[3,'hat-dieu'],[4,'sau-rieng']]){
+ await product(i);await assertEmbed(slug);
+ assert.equal(await page.locator('#domesticProductButtons [data-domestic-product="'+i+'"]').getAttribute('aria-pressed'),'true');
 }
-await page.locator('#hang-hoa [data-domestic-category="agriculture"]').click();
-assert.equal(await page.locator('#domesticProductSelect option').count(),6);
-await page.locator('#domesticProductSelect').selectOption('1');
-assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-tieu-hom-nay'));
-await page.locator('#domesticProductSelect').selectOption('0');
+await page.setViewportSize({width:390,height:844});
+const within=await page.locator('#domesticProductButtons').evaluate(n=>n.scrollWidth<=n.clientWidth+1);
+assert.ok(within,'product controls do not overflow on mobile');
+await page.setViewportSize({width:1440,height:1000});
+await product(0);
 await page.waitForFunction(()=>document.querySelectorAll('#globalCommodityReference tbody tr').length===29);
 for(const [g,count,example] of [['metals',10,'Nickel'],['energy',8,'LNG Nhật Bản'],['materials',10,'Urê Đông Âu'],['meat-seafood',3,'Thịt bò'],['agriculture',29,'Cao su TSR20']]){
  await page.locator('[data-global-reference-group="'+g+'"]').click();

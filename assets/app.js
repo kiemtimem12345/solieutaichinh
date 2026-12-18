@@ -197,6 +197,7 @@
         .sort((a, b) => a.name.localeCompare(b.name, 'vi'));
       renderDomesticCommodityHistory();
       renderGlobalCommodityReference();
+      renderDomesticFoodReference();
       updateMarketSource(snapshot);
       updateBrentHighlight();
     } catch (error) {
@@ -957,16 +958,6 @@
         "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-tieu-hom-nay"
       },
       {
-        "label": "Lúa gạo",
-        "embed": "https://www.thitruonghanghoa.com/nhung/gia-lua-gao-hom-nay",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-lua-gao-hom-nay"
-      },
-      {
-        "label": "Sầu riêng",
-        "embed": "https://www.thitruonghanghoa.com/nhung/gia-sau-rieng-hom-nay",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-sau-rieng-hom-nay"
-      },
-      {
         "label": "Cao su",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-cao-su-hom-nay",
         "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-cao-su-hom-nay"
@@ -975,6 +966,11 @@
         "label": "Hạt điều",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-hat-dieu-hom-nay",
         "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-hat-dieu-hom-nay"
+      },
+      {
+        "label": "Sầu riêng",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-sau-rieng-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-sau-rieng-hom-nay"
       }
     ],
     "links": [
@@ -1082,59 +1078,110 @@
         "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thuy-san-hom-nay"
       },
       {
-        "label": "Tôm",
+        "label": "Tôm (giá tại ao)",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-tom-hom-nay",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-tom-hom-nay"
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-tom-hom-nay",
+        "retailReference": true
       }
     ],
     "links": []
   },
   {
-    "id": "other",
-    "name": "Ngành nghề khác",
+    "id": "food",
+    "name": "Lương thực",
     "items": [
       {
-        "label": "Trái cây bán lẻ",
-        "embed": "https://www.thitruonghanghoa.com/nhung/gia-trai-cay-hom-nay",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-trai-cay-hom-nay"
+        "label": "Lúa gạo",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-lua-gao-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-lua-gao-hom-nay"
       },
       {
         "label": "Rau củ bán lẻ",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-rau-cu-hom-nay",
         "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-rau-cu-hom-nay"
+      },
+      {
+        "label": "Đậu nành (đậu tương)",
+        "referenceId": "wb-monthly-soybeans",
+        "source": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-dau-nanh-the-gioi"
+      },
+      {
+        "label": "Ngô (bắp)",
+        "referenceId": "wb-monthly-maize",
+        "source": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-bap-ngo-the-gioi"
+      }
+    ],
+    "links": []
+  },
+  {
+    "id": "fruit",
+    "name": "Trái cây",
+    "items": [
+      {
+        "label": "Trái cây bán lẻ",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-trai-cay-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-trai-cay-hom-nay"
       }
     ],
     "links": []
   }
 ];
   // END domestic commodity category registry
+  // Food reference prices are clearly marked international; never treat them as Vietnam quotes.
+  function renderDomesticFoodReference(){
+    const host=$('#domesticFoodReference'),data=$('#domesticFoodReferenceData');
+    if(!host||!data||host.hidden)return;
+    const row=state.commodities.find(r=>r.id===host.dataset.referenceId&&r.scope==='global'&&r.priceType==='monthly_average'&&r.isRealtime===false);
+    if(!row){data.textContent='Chưa có giá tham chiếu bình quân tháng đã xác minh.';return;}
+    const obs=(row.observations||[]).filter(o=>/^\d{4}-\d{2}-\d{2}$/.test(o.date)&&o.value!==null&&Number.isFinite(Number(o.value))&&Number(o.value)>0).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
+    const sourceUrl=String(row.sourceUrl||'').startsWith('https://thedocs.worldbank.org/')?row.sourceUrl:'https://www.worldbank.org/en/research/commodity-markets';
+    data.innerHTML='<div class="table-scroll"><table><thead><tr><th scope="col">Kỳ bình quân</th><th scope="col">Giá thế giới</th><th scope="col">Đơn vị</th></tr></thead><tbody>'+obs.map(o=>'<tr><td>'+escapeHtml(o.date.slice(5,7)+'/'+o.date.slice(0,4))+'</td><td>'+fmt(Number(o.value),3)+'</td><td>'+escapeHtml(row.unit)+'</td></tr>').join('')+'</tbody></table></div><p class="small muted">Nguồn: <a href="'+escapeHtml(sourceUrl)+'" target="_blank" rel="noopener noreferrer">World Bank – Pink Sheet</a> · Công bố '+escapeHtml(dateFmt(row.releaseDate))+'.</p>';
+  }
+
   function setupDomesticCommodityCategories(){
     const host=document.querySelector('#hang-hoa .domestic-category-browser');
     if(!host)return;
-    const buttons=[...host.querySelectorAll('[data-domestic-category]')],select=$('#domesticProductSelect'),frame=$('#domesticCommodityFrame'),title=$('#domesticCategoryTitle'),source=$('#domesticProductSource'),links=$('#domesticCategoryLinks'),note=$('#domesticCategoryNote');
-    if(!select||!frame||!title||!source||!links||!note)return;
+    const buttons=[...host.querySelectorAll('[data-domestic-category]')],products=$('#domesticProductButtons'),frame=$('#domesticCommodityFrame'),title=$('#domesticCategoryTitle'),source=$('#domesticProductSource'),links=$('#domesticCategoryLinks'),note=$('#domesticCategoryNote'),ref=$('#domesticFoodReference'),retail=$('#domesticShrimpRetail'),retailFrame=$('#domesticShrimpRetailFrame'),sourceNote=$('#domesticProductScope');
+    if(!products||!frame||!title||!source||!links||!note||!ref||!retail||!retailFrame||!sourceNote)return;
     let group=DOMESTIC_COMMODITY_GROUPS[0];
-    function selectProduct(){
-      const item=group.items[Number(select.value)];
-      if(!item)return;
-      if(frame.getAttribute('src')!==item.embed)frame.src=item.embed;
-      frame.title=item.label+' – bảng giá Việt Nam';
-      source.href=item.source;source.textContent=item.label+' – Thị Trường Hàng Hóa';
+    function selectProduct(index){
+      const item=group.items[index];if(!item)return;
+      [...products.querySelectorAll('button')].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+      frame.hidden=!item.embed;
+      ref.hidden=!item.referenceId;
+      if(item.embed){
+        if(frame.getAttribute('src')!==item.embed)frame.src=item.embed;
+        frame.title=item.label+' – bảng giá Việt Nam';
+      }else{
+        frame.removeAttribute('src');
+        ref.dataset.referenceId=item.referenceId;
+        renderDomesticFoodReference();
+      }
+      retail.hidden=!item.retailReference;
+      if(item.retailReference&&!retailFrame.hasAttribute('src')){
+        retailFrame.src=retailFrame.dataset.src;
+      }
+      source.href=item.source;
+      source.textContent=item.label+(item.referenceId?' – giá thế giới trực tuyến tại nguồn':' – Thị Trường Hàng Hóa');
+      sourceNote.textContent=item.referenceId?'Mở bảng giá thế giới gốc; không phải giá tại Việt Nam.':'Ngày và đơn vị theo bảng nguồn; không nội suy khi thiếu giá.';
     }
     function selectGroup(id){
       const next=DOMESTIC_COMMODITY_GROUPS.find(g=>g.id===id);if(!next)return;group=next;
       buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.domesticCategory===id)));
-      title.textContent=group.name;select.replaceChildren();
-      group.items.forEach((item,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=item.label;select.append(option);});
-      select.value='0';
+      title.textContent=group.name;products.replaceChildren();
+      group.items.forEach((item,i)=>{
+        const button=document.createElement('button');button.type='button';
+        button.dataset.domesticProduct=String(i);button.textContent='Giá '+item.label;
+        button.setAttribute('aria-pressed','false');button.setAttribute('aria-controls','domesticCommodityFrame domesticFoodReference domesticShrimpRetail');
+        button.addEventListener('click',()=>selectProduct(i));products.append(button);
+      });
       links.replaceChildren();
       group.links.forEach(([label,url])=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';links.append(a);});
       links.hidden=!group.links.length;
-      note.textContent=id==='metals'?'Thép hiển thị khi nguồn có giá; vàng, bạc và phế liệu mở bảng nguồn riêng. Không dùng giá thế giới thay giá Việt Nam.':id==='materials'?'Giá vật liệu có thể theo tháng hoặc địa phương. Hóa chất hiện có phân bón; không tự tạo giá hóa chất công nghiệp.':id==='energy'?'Giá bán theo địa phương và kỳ điều hành; xem thêm bảng giá điều hành chính thức bên dưới.':id==='meat-seafood'?'Giá chăn nuôi và thực phẩm theo khu vực, quy cách và ngày công bố. Giá tôm có thể chưa được cập nhật.':id==='other'?'Giá trái cây, rau củ bán lẻ tại chợ; phân biệt với giá thu mua nông sản nguyên liệu.':'Chọn mặt hàng để xem bảng giá theo khu vực và ngày công bố.';
-      selectProduct();
+      note.textContent=id==='metals'?'Thép hiển thị khi nguồn có giá; vàng, bạc và phế liệu mở bảng nguồn riêng. Không dùng giá thế giới thay giá Việt Nam.':id==='materials'?'Giá vật liệu có thể theo tháng hoặc địa phương. Hóa chất hiện có phân bón; không tự tạo giá hóa chất công nghiệp.':id==='energy'?'Giá bán theo địa phương và kỳ điều hành; xem thêm bảng giá điều hành chính thức bên dưới.':id==='meat-seafood'?'Tôm tại ao và tôm bán tại chợ là hai loại giá khác nhau.':id==='fruit'?'Giá trái cây bán lẻ tại chợ; giá thu mua sầu riêng ở tab Nông sản.':id==='food'?'Lúa gạo và rau củ: giá Việt Nam. Đậu nành (đậu tương) và ngô: tham chiếu quốc tế khi chưa có bảng giá nội địa tại nguồn.':'Chọn mặt hàng để xem giá thu mua theo khu vực, quy cách và ngày công bố.';
+      selectProduct(0);
     }
     buttons.forEach(button=>button.addEventListener('click',()=>selectGroup(button.dataset.domesticCategory)));
-    select.addEventListener('change',selectProduct);
     selectGroup(group.id);
   }
 
