@@ -11,6 +11,38 @@ await page.route('https://**/*',async route=>{
 });
 await page.goto('http://127.0.0.1:8765/#co-phieu',{waitUntil:'domcontentloaded'});
 await page.locator('#stockSymbol').selectOption('PLX');
+await page.waitForFunction(()=>document.querySelector('#stockProfileTicker')?.textContent==='PLX'&&document.querySelectorAll('#stockProfileCompanyPreviews svg').length>=3);
+assert.ok(await page.locator('#stockProfileGallery').isVisible());
+assert.equal(await page.locator('#stockProfileTabCharts').getAttribute('aria-selected'),'true');
+assert.equal(await page.locator('#financialTerminal').isVisible(),false);
+await page.locator('#stockProfileSearch').fill('HPG');
+await page.locator('#stockProfileSearch').press('Enter');
+assert.match(await page.locator('#stockProfileSearchMessage').innerText(),/chưa có trong danh mục/);
+assert.equal(await page.locator('#stockSymbol').inputValue(),'PLX');
+await page.locator('#stockProfileSearch').fill('FPT');
+await page.locator('#stockProfileSearch').press('Enter');
+await page.waitForFunction(()=>document.querySelector('#stockProfileTicker')?.textContent==='FPT');
+assert.ok(await page.locator('#stockProfileGallery').isVisible());
+await page.locator('#stockProfileSearch').fill('PLX');
+await page.locator('#stockProfileSearch').press('Enter');
+await page.waitForFunction(()=>document.querySelector('#stockProfileTicker')?.textContent==='PLX'&&document.querySelectorAll('#stockProfileCompanyPreviews svg').length>=3);
+await page.locator('#stockProfileWatch').click();
+assert.equal(await page.locator('#stockProfileWatch').getAttribute('aria-pressed'),'true');
+await page.locator('#stockProfileWatch').click();
+await page.locator('#stockProfileLibraryButton').click();
+assert.ok(await page.locator('#stockProfileLibrary').isVisible());
+await page.locator('#stockProfileLibraryButton').click();
+await page.locator('#stockCompanyProfile').screenshot({path:'plx-company-profile.png'});
+await page.locator('#stockProfileBlank').click();
+assert.ok(await page.locator('#stockChartBuilder').isVisible());
+assert.equal(await page.locator('#advancedChartSeries [data-series-index]').count(),0);
+await page.locator('#advancedChartAdd').click();
+assert.equal(await page.locator('#advancedChartSeries [data-series-index]').count(),1);
+await page.locator('#stockProfileBack').click();
+assert.ok(await page.locator('#stockProfileGallery').isVisible());
+await page.locator('#stockProfileTabFinance').click();
+assert.ok(await page.locator('#financialTerminal').isVisible());
+
 await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026')&&document.querySelector('#stockStatementHead')?.textContent.includes('Q1/2025'));
 await page.locator('#stockUnit').selectOption('billion');
 const cell=async(label,period)=>{
@@ -66,6 +98,10 @@ assert.ok(Math.abs(percent(await cell(/^ROE \(%\)$/i,'Q3/2026'))-22.85)<=0.05000
 assert.equal(await cell(/^P\/B \(lần\)$/i,'Q3/2026'),'—');
 console.log('PLX Q3 consolidated ratios in both units; parent isolated');
 // Advanced chart: verify actual Chart.js instance, R16 values, units and persistent preferences.
+await page.locator('#stockProfileTabCharts').click();
+await page.locator('#stockProfileCompanyDashboard').click();
+assert.ok(await page.locator('#stockChartBuilder').isVisible());
+
 await page.locator('#stockReportBasis').selectOption('consolidated');
 await page.locator('#stockUnit').selectOption('billion');
 await page.locator('#advancedChartPreset').selectOption('cash');
