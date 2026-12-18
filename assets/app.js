@@ -1503,6 +1503,7 @@
       if(documents)documents.hidden=tab!=='documents';
       if(empty){empty.hidden=tab!=='governance';empty.textContent=tab==='technical'?'Chưa có chuỗi giá giao dịch theo ngày đã xác minh để phân tích kỹ thuật.':'Chưa có bộ dữ liệu quản trị doanh nghiệp đã xác minh trong dự án.';}
       if(tab!=='charts'&&advancedChart){advancedChart.destroy();advancedChart=null;}
+      if(tab!=='charts')clearActualFinancialCharts();
       if(tab==='charts'){renderProfile(currentTicker());drawAdvancedChart(currentTicker());}
       if(tab==='analysis')$('#stockStatementTabs [data-statement="peers"]')?.click();
     }
@@ -1543,6 +1544,87 @@
       }
       return '<div class="company-mini-chart"><span>'+escapeHtml(label)+'</span><svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+escapeHtml(label)+': '+valid.length+' quan sát có dữ liệu">'+marks+'</svg></div>';
     }
+    // BEGIN actual quarterly chart definitions
+    function buildActualFinancialCharts(periods, read, industry, revenueName, allowParentProfit){
+      const isNum=v=>typeof v==='number'&&Number.isFinite(v);
+      const series=k=>periods.map(p=>{const v=read(p,k);return isNum(v)?v:null;});
+      const available=a=>a.some(isNum);
+      const pct=(a,b)=>isNum(a)&&isNum(b)&&b>0?100*a/b:null;
+      const yoy=values=>periods.map((p,i)=>{
+        const last=periods.indexOf((Number(p.slice(0,4))-1)+p.slice(4));
+        const old=last>=0?values[last]:null,now=values[i];
+        return isNum(old)&&old>0&&isNum(now)?100*(now-old)/old:null;
+      });
+      const bars=(label,data,color,stack)=>({label,data,color,type:'bar',axis:'money',stack});
+      const line=(label,data,color)=>({label,data,color,type:'line',axis:'percent'});
+      const result=[];
+      const add=(title,datasets,description)=>{const usable=datasets.filter(d=>available(d.data));if(usable.length)result.push({title,datasets:usable,description});};
+      const revenue=series('revenue');
+      const profit=allowParentProfit?series('net_profit_attributable'):series('net_profit');
+      if(available(revenue))add(revenueName,[bars(revenueName,revenue,'#69c9e8'),line('Tăng trưởng cùng kỳ (%)',yoy(revenue),'#c45151')],'Tăng trưởng so cùng quý năm trước; không tính khi cơ sở so sánh không dương.');
+      if(available(profit))add(allowParentProfit?'Lợi nhuận sau thuế công ty mẹ':'Lợi nhuận sau thuế',[bars(allowParentProfit?'LNST thuộc cổ đông công ty mẹ':'LNST',profit,'#70b9a9'),line('Tăng trưởng cùng kỳ (%)',yoy(profit),'#e9b841')],'Riêng quý; chỉ hiển thị tăng trưởng nếu đủ dữ liệu cùng kỳ.');
+      const pre=series('pretax_profit');
+      const core=series(industry==='banking'?'bank_pre_provision_operating_profit':'operating_profit');
+      const extra=series(industry==='banking'?'bank_provision_expense':'other_profit').map(x=>isNum(x)&&industry==='banking'?-Math.abs(x):x);
+      const coherent=periods.map((p,i)=>isNum(pre[i])&&isNum(core[i])&&isNum(extra[i])&&Math.abs(core[i]+extra[i]-pre[i])<=Math.max(0.001,Math.abs(pre[i])*0.001));
+      if(coherent.some(Boolean)){
+        const matched=a=>a.map((x,i)=>coherent[i]?x:null);
+        add('Cơ cấu lợi nhuận trước thuế',[bars(industry==='banking'?'LN trước dự phòng':'LN hoạt động',matched(core),'#50579d','parts'),bars(industry==='banking'?'Chi phí dự phòng (dấu trừ)':'LN khác',matched(extra),'#e8cf46','parts'),line('Tăng trưởng LNTT (%)',yoy(matched(pre)),'#d97435')],'Chỉ phân tách kỳ có đủ cấu phần khớp lợi nhuận trước thuế trong ngưỡng kiểm tra 0,1%; không tự tạo khoản bù.');
+      }else if(available(pre))add('Lợi nhuận trước thuế',[bars('Lợi nhuận trước thuế',pre,'#50579d'),line('Tăng trưởng cùng kỳ (%)',yoy(pre),'#d97435')],'Chưa đủ cấu phần để thể hiện cơ cấu; dùng số LNTT đã có.');
+      const costs=industry==='banking'?[['bank_operating_expenses','Chi phí hoạt động','#e77d75'],['bank_provision_expense','Chi phí dự phòng','#2a887f']]:industry==='securities'?[['broker_total_operating_expense','Chi phí hoạt động','#e77d75'],['admin_expense','Chi phí quản lý','#2a887f']]:[['cost_of_goods_sold','Giá vốn','#e77d75'],['selling_expense','Chi phí bán hàng','#2a887f'],['admin_expense','Chi phí quản lý','#50579d'],['financial_expense','Chi phí tài chính','#e2bd45']];
+      const costSeries=costs.map(([key,label,color])=>({label,color,data:series(key).map(x=>isNum(x)?Math.abs(x):null)})).filter(x=>available(x.data));
+      add('Bóc tách chi phí kinh doanh',costSeries.map(x=>bars(x.label,x.data,x.color)),'Độ lớn từng khoản chi phí đã có, không phải tổng chi phí; không cộng chi phí lãi vay lần nữa.');
+      add('Tỷ trọng chi phí',costSeries.map(x=>line(x.label+' / '+revenueName+' (%)',x.data.map((v,i)=>pct(v,revenue[i])),x.color)),'Độ lớn chi phí / doanh thu hoặc thu nhập hoạt động cùng quý; chỉ tính khi mẫu số dương.');
+      return result;
+    }
+    // END actual quarterly chart definitions
+    let actualFinancialCharts=[];
+    function clearActualFinancialCharts(){
+      actualFinancialCharts.forEach(chart=>chart.destroy());
+      actualFinancialCharts=[];
+    }
+    function drawActualFinancialCharts(ticker,rows){
+      const host=$('#stockActualChartGrid'),note=$('#stockActualChartNote');
+      if(!host||!note)return;
+      clearActualFinancialCharts();
+      host.replaceChildren();
+      const byPeriod=new Map();
+      for(const row of rows){
+        if(!validPeriod(row.period)||row.period<'2025-Q1'||hasUnverifiedReportScope(row))continue;
+        // Ambiguous duplicate reporting vintages must not be chosen arbitrarily.
+        byPeriod.set(row.period,byPeriod.has(row.period)?null:row);
+      }
+      const known=[...byPeriod.keys()].sort();
+      const qIndex=p=>Number(p.slice(0,4))*4+Number(p.slice(-1))-1;
+      const last=known.length?qIndex(known.at(-1)):0,first=known.length?Math.max(qIndex(known[0]),last-19):1;
+      const periods=Array.from({length:Math.max(0,last-first+1)},(_,i)=>Math.floor((first+i)/4)+'-Q'+((first+i)%4+1));
+      const read=(p,key)=>{
+        const row=byPeriod.get(p);
+        if(!row||!/triệu|million|tỷ|billion|vnd|đồng/i.test(String(row.unit||'')))return null;
+        return statementNumericValue(resolveStatementValue(row,key,rows,ticker).value,row);
+      };
+      const consolidated=(basisSelect?.value||'consolidated')!=='separate';
+      const specs=buildActualFinancialCharts(periods,read,industryFor(ticker),revenueLabelFor(ticker),consolidated);
+      if(!specs.length){note.textContent='Không có chỉ tiêu tài chính đủ căn cứ trong phạm vi đã chọn.';return;}
+      if(!window.Chart){note.textContent='Không tải được thư viện biểu đồ. Xem số liệu trong tab Tài chính.';return;}
+      const unit=(unitSelect?.value||'billion')==='billion'?'tỷ đồng':'triệu đồng';
+      const scope=consolidated?'Hợp nhất':'Riêng lẻ';
+      for(const spec of specs){
+        const card=document.createElement('article');card.className='stock-actual-chart-card';
+        const title=document.createElement('h3');title.textContent=spec.title.toUpperCase();card.append(title);
+        const plot=document.createElement('div');plot.className='stock-actual-chart-plot';const canvas=document.createElement('canvas');
+        canvas.setAttribute('role','img');canvas.setAttribute('aria-label',ticker+' · '+spec.title);plot.append(canvas);card.append(plot);
+        const caption=document.createElement('p');caption.className='stock-actual-chart-caption';caption.textContent=spec.description;card.append(caption);host.append(card);
+        const hasMoney=spec.datasets.some(d=>d.axis==='money'),hasPercent=spec.datasets.some(d=>d.axis==='percent');
+        const stacked=spec.datasets.some(d=>d.stack);
+        const scales={x:{stacked,grid:{display:false},ticks:{maxRotation:0,maxTicksLimit:5,font:{size:10}}}};
+        if(hasMoney)scales.money={type:'linear',axis:'y',position:'left',stacked,ticks:{maxTicksLimit:5,font:{size:10}},grid:{color:'#eef0f2'}};
+        if(hasPercent)scales.percent={type:'linear',axis:'y',position:hasMoney?'right':'left',ticks:{maxTicksLimit:5,font:{size:10},callback:v=>fmt(v,1)+'%'},grid:{drawOnChartArea:!hasMoney}};
+        const datasets=spec.datasets.map(d=>({type:d.type,label:d.label,data:d.data,yAxisID:d.axis,stack:d.stack,borderColor:d.color,backgroundColor:d.color,borderWidth:d.type==='line'?1.6:0,pointRadius:d.type==='line'?2:0,maxBarThickness:30,spanGaps:false,tension:0,order:d.type==='line'?0:1}));
+        actualFinancialCharts.push(new Chart(canvas,{type:'bar',data:{labels:periods.map(displayPeriod),datasets},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},scales,plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:7,font:{size:10},usePointStyle:true,padding:8}},tooltip:{callbacks:{label:ctx=>ticker+' · '+ctx.dataset.label+': '+fmt(ctx.parsed.y,2)+' '+(ctx.dataset.yAxisID==='percent'?'%':unit)}}}}}));
+      }
+      note.textContent=ticker+' · '+scope+' · '+unit+' / % · '+periods.length+' quý (từ '+displayPeriod(periods[0])+' đến '+displayPeriod(periods.at(-1))+') · Nguồn BCTC trong dự án. Không dự phóng, không nội suy kỳ thiếu.';
+    }
     function renderProfile(ticker){
       if(!$('#stockCompanyProfile'))return;
       const rows=rowsForBasis(ticker).filter(r=>!hasUnverifiedReportScope(r)),latest=rows.slice().reverse().find(hasCoreFinancialData);
@@ -1560,7 +1642,8 @@
       const source=$('#stockProfileSource');if(source){const url=latest?.source_url;source.hidden=!(typeof url==='string'&&/^https?:\/\//i.test(url));if(!source.hidden)source.href=url;else source.removeAttribute('href');}
       profileWatchRender(ticker);
       syncTechnicalFrame(ticker);
-      if(profileTab!=='charts'||$('#stockProfileGallery')?.hidden)return;
+      if(profileTab!=='charts'||$('#stockProfileGallery')?.hidden){clearActualFinancialCharts();return;}
+      drawActualFinancialCharts(ticker,rows);
       const defs=[['revenue',revenueLabelFor(ticker),'bar'],['net_profit','LNST','bar'],['roe','ROE','line'],['operating_cash_flow','CFO','bar'],['pb','P/B','line'],['equity','Vốn chủ sở hữu','bar']];
       const known=[...new Set(rows.map(r=>r.period))].sort(),index=new Map(rows.map(r=>[r.period,r]));
       const qIndex=p=>Number(p.slice(0,4))*4+Number(p.slice(-1))-1;

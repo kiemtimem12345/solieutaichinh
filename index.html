@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Dữ liệu kinh tế Việt Nam, thị trường hàng hóa và báo cáo tài chính doanh nghiệp từ nguồn có thể kiểm chứng.">
   <title>Dữ Liệu Kinh Tế Việt Nam</title>
-  <link rel="stylesheet" href="assets/styles.css?v=compact-titles-20261218-v3">
+  <link rel="stylesheet" href="assets/styles.css?v=actual-chart-grid-20261218">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-  <script src="assets/app.js?v=money-auto-sync-v2" defer></script>
+  <script src="assets/app.js?v=actual-chart-grid-20261218" defer></script>
 </head>
 <body>
   <aside class="site-sidebar" id="siteSidebar">
@@ -206,6 +206,9 @@
             <select id="stockUnit" aria-label="Đơn vị hiển thị"><option value="billion">Tỷ đồng</option><option value="million">Triệu đồng</option></select></div></div>
   <div id="stockProfileCharts" role="tabpanel" aria-labelledby="stockProfileTabCharts">
     <div id="stockProfileGallery" class="company-chart-gallery">
+      <div id="stockActualChartGrid" class="stock-actual-chart-grid" aria-label="Biểu đồ tài chính thực tế theo quý"></div>
+      <p id="stockActualChartNote" class="muted company-chart-gallery-note" role="status"></p>
+      <details class="stock-advanced-options"><summary>Tùy chỉnh biểu đồ / So sánh ngành</summary>
       <div class="company-chart-card-grid">
         <button type="button" class="company-chart-card" id="stockProfileCompanyDashboard"><strong id="stockProfileCompanyTitle">Phân tích MBB</strong><div class="company-chart-thumbnails" id="stockProfileCompanyPreviews"></div><span class="company-chart-badge">Đề xuất</span></button>
         <button type="button" class="company-chart-card" id="stockProfileIndustryDashboard"><strong id="stockProfileIndustryTitle">Phân tích ngành</strong><div class="company-chart-thumbnails" id="stockProfileIndustryPreviews"></div><span class="company-chart-caption">So sánh doanh nghiệp cùng ngành</span></button>
@@ -214,6 +217,7 @@
       <div class="company-chart-library-options" id="stockProfileLibrary" hidden><h4>Thư viện mẫu phân tích</h4><div id="stockProfileLibraryTemplates"></div><button type="button" id="stockProfileSaved">Mở cấu hình đã lưu</button></div>
       <button type="button" id="stockProfileBlank" class="company-chart-blank">Tạo Dashboard phân tích trống</button>
       <p class="muted company-chart-gallery-note">Xem trước từ dữ liệu đang có · cùng phạm vi báo cáo · ô thiếu không nội suy.</p>
+      </details>
     </div>
     <div id="stockProfileEditorBar" class="company-chart-editor-bar" hidden><button type="button" id="stockProfileBack">‹ Thư viện Dashboard</button><strong id="stockProfileEditorTitle"></strong></div>
     <section class="currency-panel financial-chart-builder" id="stockChartBuilder" hidden aria-label="Biểu đồ tài chính nâng cao">
