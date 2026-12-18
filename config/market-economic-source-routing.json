@@ -1,0 +1,158 @@
+{
+  "reviewed_on": "2026-12-18",
+  "status": "discovery_only_not_connected",
+  "policy": {
+    "no_public_redistribution_without_permission": true,
+    "secrets_server_only": true,
+    "no_fake_live": true,
+    "keep_last_verified_on_failure": true,
+    "record": [
+      "observation_time_or_period",
+      "published_at",
+      "fetched_at",
+      "provider",
+      "source_url",
+      "unit",
+      "definition",
+      "revision_status",
+      "delay_seconds"
+    ],
+    "frequency_note": "Intervals are proposed checks, not guaranteed publication cadence."
+  },
+  "market": {
+    "equities": [
+      {
+        "provider": "DNSE",
+        "docs": "https://developers.dnse.com.vn/docs/guide/market-data/connect/",
+        "history": "https://developers.dnse.com.vn/docs/dnse/get-ohlc-history/",
+        "authorization": "API key/secret and public display rights pending",
+        "priority": 1
+      },
+      {
+        "provider": "SSI",
+        "docs": "https://developers.ssi.com.vn/docs/faq/market-data",
+        "authorization": "API credentials and public display rights pending",
+        "priority": 2
+      },
+      {
+        "provider": "Vietstock",
+        "docs": "https://datafeed.vietstock.vn/",
+        "authorization": "commercial terms pending"
+      },
+      {
+        "provider": "WiFeed",
+        "docs": "https://www.wigroup.vn/san-pham/wifeed",
+        "authorization": "commercial terms pending"
+      },
+      {
+        "provider": "FiinGroup",
+        "docs": "https://datafeed.fiingroup.vn/",
+        "authorization": "commercial terms pending"
+      }
+    ],
+    "commodities": [
+      {
+        "provider": "CME",
+        "docs": "https://www.cmegroup.com/market-data/real-time-futures-and-options-data-api.html",
+        "authorization": "licensed external display pending"
+      },
+      {
+        "provider": "ICE",
+        "docs": "https://www.ice.com/fixed-income-data-services/data-and-analytics/derivatives/commodity-energy",
+        "authorization": "licensed feed pending"
+      },
+      {
+        "provider": "Barchart",
+        "docs": "https://www.barchart.com/ondemand/api/getFuturesByExchange",
+        "authorization": "licensed feed pending"
+      },
+      {
+        "provider": "Thị Trường Hàng Hóa",
+        "docs": "https://www.thitruonghanghoa.com/",
+        "authorization": "API and redistribution unverified"
+      },
+      {
+        "provider": "EIA",
+        "docs": "https://www.eia.gov/opendata/",
+        "authorization": "register API key; check applicable terms",
+        "frequency": "daily spot, not futures"
+      },
+      {
+        "provider": "World Bank",
+        "docs": "https://www.worldbank.org/en/research/commodity-markets",
+        "frequency": "monthly benchmark, not realtime"
+      }
+    ]
+  },
+  "periodic": [
+    {
+      "group": "macro,transport,agriculture,labor",
+      "provider": "NSO",
+      "url": "https://www.nso.gov.vn/bao-cao-tinh-hinh-kinh-te-xa-hoi-hang-thang/",
+      "check": "daily publication discovery; monthly/quarterly observations"
+    },
+    {
+      "group": "trade",
+      "provider": "Cục Hải quan",
+      "url": "https://www.customs.gov.vn/",
+      "check": "daily discovery; half-month/month"
+    },
+    {
+      "group": "money",
+      "provider": "NHNN",
+      "url": "https://www.sbv.gov.vn/",
+      "check": "daily/each OMO session; M2 and credit monthly"
+    },
+    {
+      "group": "budget",
+      "provider": "Bộ Tài chính",
+      "url": "https://ckns.mof.gov.vn/",
+      "check": "daily discovery; monthly/quarterly"
+    },
+    {
+      "group": "property",
+      "provider": "Bộ Xây dựng",
+      "url": "https://moc.gov.vn/",
+      "check": "daily discovery; quarterly"
+    },
+    {
+      "group": "ports",
+      "provider": "Cục Hàng hải và Đường thủy",
+      "url": "https://vimawa.gov.vn/vi/thong-ke?field_pl_tk_tid=All",
+      "check": "daily discovery; monthly"
+    },
+    {
+      "group": "government-bonds",
+      "provider": "HNX",
+      "url": "https://www.gov.hnx.vn/vi-vn/trai-phieu/lich-dau-thau.html",
+      "check": "daily/auction"
+    },
+    {
+      "group": "corporate-bonds",
+      "provider": "HNX CBIS",
+      "url": "https://cbonds.hnx.vn/",
+      "check": "daily discovery"
+    },
+    {
+      "group": "secondary",
+      "provider": "Dữ Liệu Kinh Tế",
+      "url": "https://dulieukinhte.com/bang-gia",
+      "check": "API subscription or authorized embed; no scraping assumption"
+    }
+  ],
+  "verified_release": {
+    "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+    "published_at": "2026-12-03",
+    "period": "2026-11",
+    "updated_categories": [
+      "cpi",
+      "retail",
+      "exports",
+      "imports",
+      "transport",
+      "passengers",
+      "passenger-transport"
+    ],
+    "historical_revision": "Older vintage retained; do not infer MoM from unrevised comparisons."
+  }
+}

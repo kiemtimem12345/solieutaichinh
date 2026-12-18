@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-11-17T21:12:00+07:00",
-  "source_name": "Dữ Liệu Kinh Tế — nguồn dữ liệu từng chuỗi được ghi riêng tại source/url",
+  "updated_at": "2026-12-18",
+  "source_name": "Cục Thống kê, Hải quan và các nguồn đã ghi theo từng chuỗi/điểm",
   "data_cutoff": "2026-11-17",
-  "coverage_note": "42 chuỗi dữ liệu; ngày quan sát được giữ riêng theo từng chỉ tiêu, không nội suy. Một số chuỗi chỉ có giá trị mới nhất/quan sát ít do nguồn công khai.",
+  "coverage_note": "43 chuỗi. Bổ sung 7 quan sát tháng 11/2026 từ NSO; ngày quan sát và nguồn theo từng điểm; không thay các kỳ đã lưu, không nội suy. Các số ước/sơ bộ có thể được công bố lại.",
   "data": [
     {
       "category": "agri-exports-rubber",
@@ -341,12 +341,23 @@
         {
           "date": "2026-10-01",
           "value": 5.09
+        },
+        {
+          "date": "2026-11-01",
+          "value": 3.14,
+          "source": "Cục Thống kê (NSO)",
+          "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+          "published_at": "2026-12-03",
+          "status": "Công bố tháng",
+          "note": "CPI so cùng kỳ năm trước; không phải lũy kế."
         }
       ],
       "note": "Chỉ tiêu là tốc độ CPI so cùng kỳ (YoY), nên snapshot dùng đơn vị % theo định nghĩa chỉ tiêu; trang nguồn có metadata đơn vị chung “Điểm” của bảng CPI.",
-      "source_updated_at": "2026-11-03",
-      "value": 5.09,
-      "date": "2026-10-01"
+      "source_updated_at": "2026-12-03",
+      "value": 3.14,
+      "date": "2026-11-01",
+      "latest_observation_source": "Cục Thống kê (NSO)",
+      "latest_observation_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/"
     },
     {
       "category": "credit-balance",
@@ -488,12 +499,23 @@
         {
           "date": "2026-10-01",
           "value": 64670.43
+        },
+        {
+          "date": "2026-11-01",
+          "value": 65320,
+          "source": "Cục Hải quan qua NSO",
+          "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+          "published_at": "2026-12-03",
+          "status": "Sơ bộ",
+          "note": "Sơ bộ tháng; 65,32 tỷ USD × 1000; Hải quan cung cấp 01/12."
         }
       ],
       "note": "Tổng kim ngạch xuất khẩu hàng hóa theo tháng.",
-      "source_updated_at": "2026-11-05",
-      "value": 64670.43,
-      "date": "2026-10-01"
+      "source_updated_at": "2026-12-03",
+      "value": 65320,
+      "date": "2026-11-01",
+      "latest_observation_source": "Cục Hải quan qua NSO",
+      "latest_observation_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/"
     },
     {
       "category": "global-rice",
@@ -706,12 +728,23 @@
         {
           "date": "2026-10-01",
           "value": 57363.69
+        },
+        {
+          "date": "2026-11-01",
+          "value": 61080,
+          "source": "Cục Hải quan qua NSO",
+          "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+          "published_at": "2026-12-03",
+          "status": "Sơ bộ",
+          "note": "Sơ bộ tháng; 61,08 tỷ USD × 1000; Hải quan cung cấp 01/12."
         }
       ],
       "note": "Tổng kim ngạch nhập khẩu hàng hóa theo tháng.",
-      "source_updated_at": "2026-11-03",
-      "value": 57363.69,
-      "date": "2026-10-01"
+      "source_updated_at": "2026-12-03",
+      "value": 61080,
+      "date": "2026-11-01",
+      "latest_observation_source": "Cục Hải quan qua NSO",
+      "latest_observation_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/"
     },
     {
       "category": "labor",
@@ -942,12 +975,23 @@
         {
           "date": "2026-10-01",
           "value": 1854.68
+        },
+        {
+          "date": "2026-11-01",
+          "value": 2020,
+          "source": "Cục Thống kê (NSO)",
+          "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+          "published_at": "2026-12-03",
+          "status": "Công bố tháng",
+          "note": "Khách quốc tế đến Việt Nam; 2,02 triệu lượt × 1000; không phải vận chuyển hành khách."
         }
       ],
       "note": "Tổng lượt khách quốc tế theo tháng, đơn vị nghìn người.",
-      "source_updated_at": "2026-11-03",
-      "value": 1854.68,
-      "date": "2026-10-01"
+      "source_updated_at": "2026-12-03",
+      "value": 2020,
+      "date": "2026-11-01",
+      "latest_observation_source": "Cục Thống kê (NSO)",
+      "latest_observation_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/"
     },
     {
       "category": "ports",
@@ -1081,12 +1125,23 @@
         {
           "date": "2026-10-01",
           "value": 695471.88
+        },
+        {
+          "date": "2026-11-01",
+          "value": 718000,
+          "source": "Cục Thống kê (NSO)",
+          "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+          "published_at": "2026-12-03",
+          "status": "Ước tính",
+          "note": "Ước tính tháng; 718,0 nghìn tỷ đồng × 1000."
         }
       ],
       "note": "Giá trị tháng, đơn vị tỷ đồng.",
-      "source_updated_at": "2026-11-10",
-      "value": 695471.88,
-      "date": "2026-10-01"
+      "source_updated_at": "2026-12-03",
+      "value": 718000,
+      "date": "2026-11-01",
+      "latest_observation_source": "Cục Thống kê (NSO)",
+      "latest_observation_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/"
     },
     {
       "category": "sea-freight",
@@ -1183,12 +1238,23 @@
         {
           "date": "2026-10-01",
           "value": 313798.2
+        },
+        {
+          "date": "2026-11-01",
+          "value": 311300,
+          "source": "Cục Thống kê (NSO)",
+          "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+          "published_at": "2026-12-03",
+          "status": "Ước tính",
+          "note": "Ước tính tháng; 311,3 triệu tấn × 1000."
         }
       ],
       "note": "Số liệu tháng; chỉ tiêu tổng số vận chuyển hàng hóa toàn quốc.",
-      "source_updated_at": "2026-11-03",
-      "value": 313798.2,
-      "date": "2026-10-01"
+      "source_updated_at": "2026-12-03",
+      "value": 311300,
+      "date": "2026-11-01",
+      "latest_observation_source": "Cục Thống kê (NSO)",
+      "latest_observation_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/"
     },
     {
       "category": "m2",
@@ -1923,6 +1989,28 @@
       ],
       "note": "Lũy kế 10 tháng đầu năm 2026: 479.113 tỷ đồng (riêng lẻ 419.309 tỷ; công chúng 59.804 tỷ), theo bản tin VBMA tổng hợp HNX và SSC. Đây là số lũy kế 10 tháng, không phải phát hành riêng tháng 10. Số tháng 10 trong bản tin công bố ngày 30/10 là snapshot giữa kỳ, không dùng như số trọn tháng.",
       "source_updated_at": "2026-10-30"
+    },
+    {
+      "category": "passenger-transport",
+      "name": "Vận chuyển hành khách – tổng số",
+      "unit": "Nghìn lượt",
+      "source": "Cục Thống kê (NSO)",
+      "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+      "observations": [
+        {
+          "date": "2026-11-01",
+          "value": 658500,
+          "source": "Cục Thống kê (NSO)",
+          "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+          "published_at": "2026-12-03",
+          "status": "Ước tính",
+          "note": "658,5 triệu lượt × 1000; tổng vận chuyển hành khách trong tháng."
+        }
+      ],
+      "value": 658500,
+      "date": "2026-11-01",
+      "source_updated_at": "2026-12-03",
+      "note": "Chuỗi mới, không ghép khách quốc tế vào tổng lượt vận chuyển."
     }
   ],
   "summary_sync_count": 21,
