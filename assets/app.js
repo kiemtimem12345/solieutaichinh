@@ -914,7 +914,7 @@
         const branding=document.createElement('div');branding.className='tradingview-widget-copyright';
         const link=document.createElement('a');link.href='https://www.tradingview.com/markets/';link.target='_blank';link.rel='noopener nofollow';link.textContent='Market data by TradingView';branding.append(link);root.append(branding);
         const script=document.createElement('script');script.type='text/javascript';script.src='https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js';script.async=true;
-        script.textContent=JSON.stringify({title:id==='globalOnlineQuotes'?'Commodities':'Forex',width:'100%',height:'320',locale:'vi',showSymbolLogo:true,colorTheme:'light',symbolsGroups});
+        script.textContent=JSON.stringify({title:id==='globalOnlineQuotes'?'Commodities':'Forex',width:'100%',height:id==='globalOnlineQuotes'?'480':'320',locale:'vi',showSymbolLogo:true,colorTheme:'light',symbolsGroups});
         script.onload=()=>{status.textContent='Đã tải mã nhúng · xem dữ liệu và độ trễ';status.className='status-pill neutral';};
         script.onerror=()=>{status.textContent='Nguồn tạm lỗi · mở nguồn gốc';status.className='status-pill warning';};
         status.textContent='Đang kết nối nguồn';

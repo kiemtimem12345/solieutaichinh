@@ -36,6 +36,19 @@ await page.locator('#stockActualChartGroup').selectOption('valuation');
 assert.ok(await page.locator('#stockActualChartGrid canvas').count()>0);
 assert.ok((await page.locator('#stockActualChartGrid h3').allTextContents()).every(t=>/ROA|ROE|ĐỊNH GIÁ|GIÁ ĐÓNG CỬA/.test(t)));
 await page.locator('#stockActualChartGroup').selectOption('all');
+// Verify desktop/mobile stacked geometry without relying on third-party network responses.
+for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
+ await page.setViewportSize(viewport);
+ const layout=await page.evaluate(()=>{
+  const a=document.querySelector('#hang-hoa .commodity-domestic-column'),b=document.querySelector('#hang-hoa .commodity-global-column');
+  const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();
+  return {gap:y.top-x.bottom,left:Math.abs(x.left-y.left),width:Math.abs(x.width-y.width),header:getComputedStyle(a.querySelector('.commodity-column-title')).backgroundColor,frameWidth:a.querySelector('iframe').getBoundingClientRect().width};
+ });
+ assert.ok(layout.gap>=0&&layout.left<2&&layout.width<2,JSON.stringify(layout));
+ assert.equal(layout.header,'rgb(244, 242, 255)');
+ assert.ok(layout.frameWidth>0);
+}
+await page.setViewportSize({width:1440,height:1000});
 await page.screenshot({path:'mbb-quarter-browser.png',fullPage:true});
 assert.deepEqual(errors,[]);
 console.log('MBB browser acceptance checks passed');
