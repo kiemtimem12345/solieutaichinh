@@ -615,6 +615,7 @@
       property: { table: '#propertyDataTable', updated: '#propertyUpdated', canvas: '#propertyHistoryChart', note: '#propertyChartNote' },
       labor: { table: '#laborDataTable', updated: '#laborUpdated', canvas: '#laborHistoryChart', note: '#laborChartNote' },
       passengers: { table: '#passengersDataTable', updated: '#passengersUpdated', canvas: '#passengersHistoryChart', note: '#passengersChartNote' },
+      'passenger-transport': { table: '#passengerTransportDataTable', updated: '#passengerTransportUpdated', canvas: '#passengerTransportHistoryChart', note: '#passengerTransportChartNote' },
       'agri-price': { table: '#agriPriceDataTable', updated: '#agriPriceUpdated', canvas: '#agriPriceHistoryChart', note: '#agriPriceChartNote' },
       retail: { table: '#retailDataTable', updated: '#retailUpdated', canvas: '#retailHistoryChart', note: '#retailChartNote' },
       exports: { table: '#exportsDataTable', updated: '#exportsUpdated', canvas: '#exportsHistoryChart', note: '#exportsChartNote' },
@@ -660,7 +661,7 @@
         const latest = observations[observations.length - 1];
         const rows = observations.slice(-24).reverse();
         table.innerHTML = `<table><thead><tr><th>Chỉ tiêu</th><th>Giá trị</th><th>Đơn vị</th><th>Kỳ dữ liệu</th><th>Nguồn</th></tr></thead><tbody>${rows.map(point => `
-          <tr><td><strong>${escapeHtml(item.name)}</strong></td><td>${fmt(point.value, 3)}</td><td>${escapeHtml(item.unit || '—')}</td><td>${escapeHtml(dateFmt(point.date))}</td><td><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.source)}</a></td></tr>`).join('')}</tbody></table>`;
+          <tr><td><strong>${escapeHtml(item.name)}</strong></td><td>${fmt(point.value, 3)}</td><td>${escapeHtml(item.unit || '—')}</td><td>${escapeHtml(dateFmt(point.date))}</td><td><a href="${escapeHtml(point.url || item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(point.source || item.source)}</a>${point.status ? '<br><small>' + escapeHtml(point.status) + (point.published_at ? ' · Công bố ' + escapeHtml(dateFmt(point.published_at)) : '') + '</small>' : ''}</td></tr>`).join('')}</tbody></table>`;
         const ageDays = Math.max(0, Math.floor((Date.now() - new Date(latest.date + 'T00:00:00Z').getTime()) / 86400000));
         const staleAfterDays = ({
           'global-rice': 14, 'global-rubber': 14, 'global-steel': 14,
@@ -727,7 +728,7 @@
           const chartWrap = canvas.closest('.chart-panel, .data-chart-view');
           if (chartWrap) chartWrap.hidden = false;
           drawCategoryChart(toolbar.querySelector('.category-chart-type').value);
-          if (note) note.textContent = 'Nguồn: ' + item.source + ' · Đơn vị: ' + (item.unit || 'theo nguồn') + ' · ' + observations.length + ' quan sát. ' + (stale ? 'Cảnh báo: kỳ mới nhất đã cũ ' + ageDays + ' ngày.' : 'Các kỳ tương lai bị loại khỏi hiển thị.');
+          if (note) note.textContent = 'Nguồn kỳ mới nhất: ' + (latest.source || item.source) + (latest.status ? ' · ' + latest.status : '') + (latest.published_at ? ' · Công bố ' + dateFmt(latest.published_at) : '') + ' · Đơn vị: ' + (item.unit || 'theo nguồn') + ' · ' + observations.length + ' quan sát. ' + (stale ? 'Cảnh báo: kỳ mới nhất đã cũ ' + ageDays + ' ngày.' : 'Các kỳ tương lai bị loại khỏi hiển thị.');
         } else if (note) {
           note.textContent = 'Không tải được thư viện Chart.js; bảng số liệu vẫn hoạt động.';
         }
@@ -3599,7 +3600,7 @@
     if (!container) return;
     const definitions = [
       { category: 'gdp', title: 'GDP (giá hiện hành)', note: 'Tổng sản phẩm trong nước theo giá hiện hành.', target: '#vi-mo' },
-      { category: 'cpi', title: 'Lạm phát (CPI)', note: 'Chỉ số CPI theo chuỗi nguồn; không đồng nhất với lạm phát so cùng kỳ.', target: '#vi-mo' },
+      { category: 'cpi', title: 'Lạm phát (CPI)', note: 'CPI tháng so cùng kỳ năm trước (YoY).', target: '#vi-mo' },
       { category: 'retail', title: 'Bán lẻ HH & DV', note: 'Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng.', target: '#vi-mo' }
     ];
     try {
