@@ -57,26 +57,40 @@ const historicalCategories=JSON.parse(fs.readFileSync('data/category-data.json',
 for(const category of ['gold-doji-buy','gold-btmc-buy','gold-btmc-sell'])assert.ok(historicalCategories.some(row=>row.category===category),category+' retained');
 assert.ok(js.includes('CMCMARKETS:GOLD'),'online gold retained');
 
-// Six groups cover every source category exactly once; values rendered by provider embeds.
-const categoryRegistry=vm.runInNewContext(js.split('// BEGIN domestic commodity category registry (provider-published embeds only)')[1].split('// END domestic commodity category registry')[0]+'\nDOMESTIC_COMMODITY_GROUPS');
-assert.equal(categoryRegistry.map(g=>g.id).join(','),'agriculture,metals,energy,materials,meat-seafood,other');
-assert.equal(categoryRegistry.flatMap(g=>g.items).length,19);
-for(const g of categoryRegistry){assert.ok(html.includes('data-domestic-category="'+g.id+'"'));for(const item of g.items){assert.ok(item.embed.startsWith('https://www.thitruonghanghoa.com/nhung/'));assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam'));}}
-assert.ok(html.includes('id="domesticProductSelect"'));
+// Seven visible categories cover 19 provider domestic embeds and two distinctly labeled international references.
+const categoryRegistry=vm.runInNewContext(js.split('// BEGIN domestic commodity category registry')[1].split('// END domestic commodity category registry')[0].replace(/^.*?\n/,'')+'\nDOMESTIC_COMMODITY_GROUPS');
+assert.equal(categoryRegistry.map(g=>g.id).join(','),'agriculture,metals,energy,materials,meat-seafood,food,fruit');
+const items=categoryRegistry.flatMap(g=>g.items);
+const embeds=items.filter(i=>i.embed);
+const refs=items.filter(i=>i.referenceId);
+assert.equal(embeds.length,19);
+assert.equal(new Set(embeds.map(x=>x.embed)).size,19);
+assert.equal(refs.length,2);
+for(const g of categoryRegistry){assert.ok(html.includes('data-domestic-category="'+g.id+'"'));for(const item of g.items){if(item.embed){assert.ok(item.embed.startsWith('https://www.thitruonghanghoa.com/nhung/'));assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam'));assert.ok(!item.referenceId);}else{assert.ok(item.referenceId);assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-hang-hoa/'));const r=rows.find(r=>r.id===item.referenceId);assert.ok(r&&r.scope==='global'&&r.isRealtime===false&&r.priceType==='monthly_average');}}}
+assert.ok(html.includes('id="domesticProductButtons"'));
+assert.ok(!html.includes('id="domesticProductSelect"'));
 assert.ok(js.includes('setupDomesticCommodityCategories();'));
-
-const expectedDomesticGroups={"agriculture":["gia-ca-phe-hom-nay","gia-tieu-hom-nay","gia-lua-gao-hom-nay","gia-sau-rieng-hom-nay","gia-cao-su-hom-nay","gia-hat-dieu-hom-nay"],"metals":["gia-thep-hom-nay"],"energy":["gia-xang-dau-hom-nay"],"materials":["gia-phan-bon-hom-nay","gia-xi-mang-hom-nay","gia-cat-xay-dung-hom-nay","gia-da-xay-dung-hom-nay","gia-gach-xay-dung-hom-nay"],"meat-seafood":["gia-heo-hoi-hom-nay","gia-thit-trung-hom-nay","gia-thuy-san-hom-nay","gia-tom-hom-nay"],"other":["gia-trai-cay-hom-nay","gia-rau-cu-hom-nay"]};
-const allDomesticProducts=categoryRegistry.flatMap(g=>g.items.map(x=>x.embed));
-assert.equal(new Set(allDomesticProducts).size,19);
-assert.equal([...html.matchAll(/data-domestic-category="([^"]+)"/g)].map(m=>m[1]).join(','),'agriculture,metals,energy,materials,meat-seafood,other');
-for(const g of categoryRegistry)assert.equal(g.items.map(x=>x.embed.split('/').at(-1)).join(','),expectedDomesticGroups[g.id].join(','));
-assert.ok(!html.includes('data-domestic-category="overview"'));
-assert.ok(!html.includes('<option value="6">Heo hơi</option>'));
+const expectedDomesticGroups={"agriculture":["gia-ca-phe-hom-nay","gia-tieu-hom-nay","gia-cao-su-hom-nay","gia-hat-dieu-hom-nay","gia-sau-rieng-hom-nay"],"metals":["gia-thep-hom-nay"],"energy":["gia-xang-dau-hom-nay"],"materials":["gia-phan-bon-hom-nay","gia-xi-mang-hom-nay","gia-cat-xay-dung-hom-nay","gia-da-xay-dung-hom-nay","gia-gach-xay-dung-hom-nay"],"meat-seafood":["gia-heo-hoi-hom-nay","gia-thit-trung-hom-nay","gia-thuy-san-hom-nay","gia-tom-hom-nay"],"food":["gia-lua-gao-hom-nay","gia-rau-cu-hom-nay"],"fruit":["gia-trai-cay-hom-nay"]};
+assert.equal([...html.matchAll(/data-domestic-category="([^"]+)"/g)].map(m=>m[1]).join(','),'agriculture,metals,energy,materials,meat-seafood,food,fruit');
+for(const g of categoryRegistry)assert.equal(g.items.filter(x=>x.embed).map(x=>x.embed.split('/').at(-1)).join(','),expectedDomesticGroups[g.id].join(','));
+assert.ok(!html.includes('data-domestic-category="overview"')&&!html.includes('data-domestic-category="other"'));
 assert.equal(JSON.stringify(categoryRegistry),JSON.stringify(JSON.parse(fs.readFileSync('config/market-economic-source-routing.json','utf8')).commodity_daily.domestic_groups.groups));
-
 assert.equal(categoryRegistry.find(g=>g.id==='meat-seafood').name,'Chăn nuôi – thủy sản');
-assert.ok(html.includes('>Chăn nuôi – thủy sản</button>'));
-assert.ok(!html.includes('>Thịt – Thủy sản</button>'));
+assert.equal(categoryRegistry.find(g=>g.id==='food').items.map(i=>i.label).join(','),'Lúa gạo,Rau củ bán lẻ,Đậu nành (đậu tương),Ngô (bắp)');
+assert.equal(refs.map(i=>i.referenceId).join(','),'wb-monthly-soybeans,wb-monthly-maize');
+assert.ok(categoryRegistry.find(g=>g.id==='meat-seafood').items.find(i=>i.retailReference).embed.endsWith('gia-tom-hom-nay'));
+assert.ok(html.includes('>Chăn nuôi – thủy sản</button>')&&html.includes('>Lương thực</button>')&&html.includes('>Trái cây</button>'));
+assert.ok(html.includes('Không dùng giá thế giới thay giá nội địa.'));
+assert.ok(html.includes('id="domesticShrimpRetailFrame" data-src="https://www.thitruonghanghoa.com/nhung/gia-thuy-san-hom-nay"'));
+assert.ok(!html.includes('>Ngành nghề khác</button>')&&!html.includes('>Thịt – Thủy sản</button>'));
+// Verify actual reference renderer and rejection of domestic, mislabeled/live or missing data.
+const foodHost={hidden:false,dataset:{referenceId:'wb-monthly-soybeans'}},foodData={};
+const foodCode=js.split('  // Food reference prices')[1].split('  function setupDomesticCommodityCategories')[0].replace(/^.*?\n/,'');
+const renderFood=foodRows=>vm.runInNewContext(foodCode+'\nrenderDomesticFoodReference();',{state:{commodities:foodRows},$:key=>key==='#domesticFoodReference'?foodHost:foodData,escapeHtml:v=>String(v),fmt:v=>String(v),dateFmt:v=>v});
+renderFood(rows);assert.ok(foodData.innerHTML.includes('508')&&foodData.innerHTML.includes('11/2026')&&foodData.innerHTML.includes('Giá thế giới'));
+foodHost.dataset.referenceId='wb-monthly-maize';renderFood(rows);assert.ok(foodData.innerHTML.includes('211.8'));
+foodHost.dataset.referenceId='wb-monthly-soybeans';renderFood([{...rows.find(r=>r.id==='wb-monthly-soybeans'),scope:'domestic'}]);assert.ok(foodData.textContent.includes('Chưa có'));
+console.log('Visible domestic categories and food reference scope PASS');
 
 // Supplement missing global commodity products with source-backed monthly benchmarks, never live quotes.
 const wb=rows.filter(r=>String(r.id).startsWith('wb-monthly-'));
