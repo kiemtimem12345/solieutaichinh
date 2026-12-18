@@ -1025,7 +1025,7 @@
   },
   {
     "id": "meat-seafood",
-    "name": "Thịt – Thủy sản",
+    "name": "Chăn nuôi – thủy sản",
     "items": [
       {
         "label": "Heo hơi",

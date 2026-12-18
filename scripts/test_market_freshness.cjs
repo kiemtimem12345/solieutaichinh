@@ -73,3 +73,7 @@ for(const g of categoryRegistry)assert.equal(g.items.map(x=>x.embed.split('/').a
 assert.ok(!html.includes('data-domestic-category="overview"'));
 assert.ok(!html.includes('<option value="6">Heo hơi</option>'));
 assert.equal(JSON.stringify(categoryRegistry),JSON.stringify(JSON.parse(fs.readFileSync('config/market-economic-source-routing.json','utf8')).commodity_daily.domestic_groups.groups));
+
+assert.equal(categoryRegistry.find(g=>g.id==='meat-seafood').name,'Chăn nuôi – thủy sản');
+assert.ok(html.includes('>Chăn nuôi – thủy sản</button>'));
+assert.ok(!html.includes('>Thịt – Thủy sản</button>'));

@@ -60,6 +60,7 @@ assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).en
 assert.equal(await page.locator('#hang-hoa [data-domestic-category="overview"]').count(),0);
 assert.equal(await page.locator('#hang-hoa [data-domestic-category]').count(),6);
 await page.locator('#hang-hoa [data-domestic-category="meat-seafood"]').click();
+assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Chăn nuôi – thủy sản');
 assert.equal(await page.locator('#domesticProductSelect option').count(),4);
 for(const [value,slug] of [['0','heo-hoi'],['1','thit-trung'],['2','thuy-san'],['3','tom']]){
  await page.locator('#domesticProductSelect').selectOption(value);
