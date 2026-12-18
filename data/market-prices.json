@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "fetchedAt": "2026-12-18",
-  "sourceName": "EIA và các nguồn gốc ghi riêng theo từng chuỗi; ngày quan sát không phải thời điểm tải",
+  "sourceName": "EIA, Bộ Công Thương và các nguồn ghi riêng từng chuỗi; ngày quan sát khác thời điểm tải",
   "data": [
     {
       "id": 37827,
@@ -279,6 +279,94 @@
         {
           "date": "2026-12-15",
           "value": 3.29
+        }
+      ]
+    },
+    {
+      "id": "moit-e5ron92",
+      "name": "Xăng E5RON92 – giá tối đa công bố",
+      "group": "energy",
+      "unit": "VND/lít",
+      "value": 17342,
+      "date": "2026-12-17",
+      "effectiveAt": "2026-12-17T15:00:00+07:00",
+      "source": "Bộ Công Thương (liên Bộ Công Thương – Tài chính)",
+      "sourceUrl": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+      "priceType": "regulated_ceiling",
+      "isRealtime": false,
+      "frequency": "official_adjustment",
+      "observations": [
+        {
+          "date": "2026-12-17",
+          "value": 17342,
+          "source_url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+          "effective_at": "2026-12-17T15:00:00+07:00"
+        }
+      ]
+    },
+    {
+      "id": "moit-e10ron95",
+      "name": "Xăng E10RON95-III – giá tối đa công bố",
+      "group": "energy",
+      "unit": "VND/lít",
+      "value": 18044,
+      "date": "2026-12-17",
+      "effectiveAt": "2026-12-17T15:00:00+07:00",
+      "source": "Bộ Công Thương (liên Bộ Công Thương – Tài chính)",
+      "sourceUrl": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+      "priceType": "regulated_ceiling",
+      "isRealtime": false,
+      "frequency": "official_adjustment",
+      "observations": [
+        {
+          "date": "2026-12-17",
+          "value": 18044,
+          "source_url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+          "effective_at": "2026-12-17T15:00:00+07:00"
+        }
+      ]
+    },
+    {
+      "id": "moit-diesel005s",
+      "name": "Dầu điêzen 0,05S – giá tối đa công bố",
+      "group": "energy",
+      "unit": "VND/lít",
+      "value": 22188,
+      "date": "2026-12-17",
+      "effectiveAt": "2026-12-17T15:00:00+07:00",
+      "source": "Bộ Công Thương (liên Bộ Công Thương – Tài chính)",
+      "sourceUrl": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+      "priceType": "regulated_ceiling",
+      "isRealtime": false,
+      "frequency": "official_adjustment",
+      "observations": [
+        {
+          "date": "2026-12-17",
+          "value": 22188,
+          "source_url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+          "effective_at": "2026-12-17T15:00:00+07:00"
+        }
+      ]
+    },
+    {
+      "id": "moit-mazut180",
+      "name": "Dầu madút 180CST 3,5S – giá tối đa công bố",
+      "group": "energy",
+      "unit": "VND/kg",
+      "value": 17408,
+      "date": "2026-12-17",
+      "effectiveAt": "2026-12-17T15:00:00+07:00",
+      "source": "Bộ Công Thương (liên Bộ Công Thương – Tài chính)",
+      "sourceUrl": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+      "priceType": "regulated_ceiling",
+      "isRealtime": false,
+      "frequency": "official_adjustment",
+      "observations": [
+        {
+          "date": "2026-12-17",
+          "value": 17408,
+          "source_url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+          "effective_at": "2026-12-17T15:00:00+07:00"
         }
       ]
     }

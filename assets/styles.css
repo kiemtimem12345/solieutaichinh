@@ -669,3 +669,6 @@ main > section.section{padding-block:16px 24px}
 .category-section-label + .currency-panel{margin-top:0}
 .category-subsection-label{margin-top:24px;scroll-margin-top:24px}
 @media(max-width:700px){.category-section-label{font-size:13px;margin-bottom:8px}.category-subsection-label{margin-top:18px}}
+
+/* Daily source embed, kept separate from the native price-history charts. */
+.commodity-daily-panel{margin:0 0 16px}.commodity-daily-layout{display:grid;grid-template-columns:minmax(0,560px) minmax(180px,1fr);gap:18px;align-items:start}.commodity-daily-layout iframe{display:block;border:0;width:100%;max-width:560px;height:520px;border-radius:12px;background:#fff}.commodity-source-links h4{margin:0 0 8px;font-size:13px}.commodity-source-links ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.commodity-source-links li{border-bottom:1px solid var(--line);padding:5px 0}.commodity-source-links a{font-weight:600;font-size:12px}.commodity-source-links small{display:block;color:var(--muted);font-size:11px;margin-top:3px}@media(max-width:850px){.commodity-daily-layout{grid-template-columns:minmax(0,1fr);gap:10px}.commodity-daily-layout iframe{max-width:560px}.commodity-source-links ul{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}}
