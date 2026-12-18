@@ -65,6 +65,37 @@ assert.ok(Math.abs(percent(await cell(/^ROA \(%\)$/i,'Q3/2026'))-8.27)<=0.050000
 assert.ok(Math.abs(percent(await cell(/^ROE \(%\)$/i,'Q3/2026'))-22.85)<=0.0500001);
 assert.equal(await cell(/^P\/B \(lần\)$/i,'Q3/2026'),'—');
 console.log('PLX Q3 consolidated ratios in both units; parent isolated');
+// Advanced chart: verify actual Chart.js instance, R16 values, units and persistent preferences.
+await page.locator('#stockReportBasis').selectOption('consolidated');
+await page.locator('#stockUnit').selectOption('billion');
+await page.locator('#advancedChartPreset').selectOption('cash');
+await page.locator('#advancedChartCashBasis').selectOption('ytd');
+await page.waitForFunction(()=>window.Chart?.getChart(document.getElementById('advancedStockChart'))?.data.datasets.length===3);
+const chartData=()=>page.evaluate(()=>{const c=Chart.getChart(document.getElementById('advancedStockChart'));return {labels:c.data.labels,datasets:c.data.datasets.map(d=>({type:d.type,label:d.label,data:d.data,axis:d.yAxisID,color:d.borderColor,order:d.order,spanGaps:d.spanGaps,fill:d.fill}))};});
+let adv=await chartData(),q2index=adv.labels.indexOf('Q2/2026');assert.ok(q2index>=0);
+assert.ok(Math.abs(adv.datasets[0].data[q2index]-944.543255439)<1e-9);
+assert.ok(Math.abs(adv.datasets[2].data[q2index]+8177.652997261)<1e-9);
+await page.locator('#advancedChartAdd').click();
+await page.locator('#advancedChartSeries [data-series-index="3"] [data-advanced-field="type"]').selectOption('area');
+await page.locator('#advancedChartSeries [data-series-index="3"] [data-advanced-field="color"]').fill('#cc3366');
+adv=await chartData();assert.equal(adv.datasets.length,4);assert.equal(adv.datasets[3].axis,'y_multiple');assert.equal(adv.datasets[3].type,'line');assert.equal(adv.datasets[3].fill,'origin');assert.equal(adv.datasets[3].color,'#cc3366');assert.equal(adv.datasets[3].spanGaps,false);
+await page.locator('#advancedChartSeries [data-series-index="3"] [data-series-action="up"]').click();
+adv=await chartData();assert.equal(adv.datasets[2].color,'#cc3366');
+await page.locator('#advancedChartRange').selectOption('4');assert.equal((await chartData()).labels.length,4);
+assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('solieu-financial-chart-v1')).series[2].color),'#cc3366');
+await page.locator('#advancedChartPreset').selectOption('cash');
+await page.locator('#stockReportBasis').selectOption('separate');
+await page.locator('#advancedChartCashBasis').selectOption('ytd');
+adv=await chartData();assert.ok(Math.abs(adv.datasets[2].data[0]-5966.101543718)<1e-9);
+assert.match(await page.locator('#advancedChartNote').innerText(),/87\.654\.015\.000/);
+await page.locator('#advancedChartCashBasis').selectOption('quarter');
+assert.equal(await page.evaluate(()=>!!Chart.getChart(document.getElementById('advancedStockChart'))),false);
+await page.locator('#stockReportBasis').selectOption('consolidated');
+await page.locator('#advancedChartPreset').selectOption('performance');
+await page.locator('#advancedChartSeries [data-series-index="1"] [data-advanced-field="ticker"]').selectOption('PLX');
+adv=await chartData();assert.equal(adv.datasets[2].axis,'y_percent');assert.equal(adv.datasets[0].type,'bar');assert.equal(adv.datasets[1].type,'line');
+await page.locator('#stockChartBuilder').screenshot({path:'plx-advanced-chart.png'});
+console.log('PASS advanced chart mixed series, source-aware cashflow, color, order, axes, range, local preferences and missing-data gate');
 assert.deepEqual(errors,[]);
 console.log('PLX browser acceptance checks passed');
 }catch(e){
