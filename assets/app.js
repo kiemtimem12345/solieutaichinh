@@ -3,7 +3,7 @@
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-  const state = { commodities: [], selectedId: null, chart: null, stockChart: null };
+  const state = { commodities: [], stockChart: null };
 
   const GROUPS = {
     29387: 'metals',
@@ -210,7 +210,7 @@
   }
 
   async function loadMarketSnapshot() {
-    const list = $('#commodityList');
+    const domestic = $('#domesticCommodityHistory');
     try {
       const response = await fetchDataFile('market-prices.json');
       if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -221,16 +221,10 @@
         .map(item => ({ ...item, group: item.group || GROUPS[item.id] || 'other' }))
         .sort((a, b) => a.name.localeCompare(b.name, 'vi'));
       renderDomesticCommodityHistory();
-      renderCommodities();
       updateMarketSource(snapshot);
-      const firstGlobal = state.commodities.find(item=>item.scope==='global');
-      if (firstGlobal) selectCommodity(firstGlobal.id);
-      else if (list) list.innerHTML = '<div class="empty-state"><h3>Chưa có dữ liệu hàng hóa</h3><p>Snapshot hiện chưa có giá hợp lệ.</p></div>';
       updateBrentHighlight();
     } catch (error) {
-      if (list) list.innerHTML = '<div class="empty-state"><h3>Không tải được dữ liệu</h3><p>Không đọc được data/market-prices.json. Kiểm tra file đã được triển khai trên Hostinger chưa.</p></div>';
-      const source = $('#commoditySource');
-      if (source) source.textContent = 'Nguồn: chưa tải được snapshot';
+      if (domestic) domestic.innerHTML = '<p class="muted">Không tải được dữ liệu giá xăng dầu và xuất nhập khẩu.</p>';
       console.error('[market-prices]', error);
     }
   }
@@ -239,70 +233,6 @@
     const host=$('#domesticCommodityHistory');if(!host)return;
     const rows=state.commodities.filter(item=>item.scope==='domestic');
     host.innerHTML=rows.length?'<table><thead><tr><th>Mặt hàng</th><th>Giá / đơn vị</th><th>Kỳ dữ liệu</th></tr></thead><tbody>'+rows.map(item=>'<tr><td><a href="'+escapeHtml(item.sourceUrl||'https://www.customs.gov.vn/')+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(item.name)+'</a></td><td>'+fmt(item.value)+' '+escapeHtml(item.unit)+'</td><td>'+escapeHtml(dateFmt(item.date))+'</td></tr>').join('')+'</tbody></table>':'<p class="muted">Chưa có chuỗi giá hợp lệ.</p>';
-  }
-
-  function renderCommodities() {
-    const list = $('#commodityList');
-    if (!list) return;
-    const query = ($('#commoditySearch')?.value || '').trim().toLocaleLowerCase('vi');
-    const group = $('#commodityGroup')?.value || 'all';
-    const filtered = state.commodities.filter(item =>
-      item.scope === 'global' && (group === 'all' || item.group === group) &&
-      (item.name.toLocaleLowerCase('vi').includes(query) || String(item.id).includes(query))
-    );
-    if (!filtered.length) {
-      list.innerHTML = '<div class="empty-state"><h3>Không tìm thấy mặt hàng</h3><p>Thử từ khóa khác hoặc chọn tất cả nhóm.</p></div>';
-      return;
-    }
-    list.innerHTML = filtered.map(item => `
-      <button type="button" class="commodity-item ${String(item.id) === String(state.selectedId) ? 'selected' : ''}" data-commodity-id="${escapeHtml(item.id)}">
-        <span class="commodity-symbol">${item.group === 'energy' ? '◈' : '◇'}</span>
-        <span class="commodity-info"><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.unit || 'Đơn vị chưa xác định')} · ${escapeHtml(dateFmt(item.date))}</small></span>
-        <span class="commodity-price"><strong>${escapeHtml(fmt(item.value))}</strong><small>${escapeHtml(item.unit || '')}</small></span>
-      </button>`).join('');
-    $$('[data-commodity-id]', list).forEach(button => button.addEventListener('click', () => selectCommodity(button.dataset.commodityId)));
-  }
-
-  function selectCommodity(id) {
-    const item = state.commodities.find(entry => String(entry.id) === String(id));
-    if (!item) return;
-    state.selectedId = item.id;
-    renderCommodities();
-    const detail = $('#commodityDetail');
-    if (!detail) return;
-    const title = $('h3', detail);
-    if (title) title.textContent = item.name;
-    const pill = $('.status-pill', detail);
-    if (pill) { const age = Math.floor((Date.now() - Date.parse(item.date + 'T00:00:00Z'))/86400000); const stale = age > (item.priceType === 'spot_daily' ? 7 : 14) && ![33392,33408].includes(Number(item.id)); pill.textContent = stale ? 'Dữ liệu cũ' : item.priceType === 'spot_daily' ? 'Giá giao ngay theo ngày' : 'Có dữ liệu theo kỳ'; pill.className = 'status-pill ' + (stale ? 'warning' : 'neutral'); }
-    const valueLabel = $('#commodityValueLabel');
-    if(valueLabel) valueLabel.textContent = item.priceType === 'regulated_ceiling' ? 'Mức tối đa công bố' : item.priceType === 'spot_daily' ? 'Giá giao ngay gần nhất' : 'Giá gần nhất';
-    const metrics = $$('.metric strong', detail);
-    if (metrics.length >= 4) {
-      metrics[0].textContent = '—';
-      metrics[1].textContent = fmt(item.value) + ' ' + (item.unit || '');
-      metrics[2].textContent = '—';
-      metrics[3].textContent = '—';
-    }
-    const source = $('#commoditySource');
-    const timestamp = $('#commodityTimestamp');
-    if (source) source.innerHTML = item.sourceUrl ? 'Nguồn: <a href="' + escapeHtml(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.source || 'Dữ Liệu Kinh Tế') + '</a>' : 'Nguồn: ' + escapeHtml(item.source || 'Dữ Liệu Kinh Tế API') + ' · giá trị gần nhất được đồng bộ';
-    if (timestamp) timestamp.textContent = 'Ngày dữ liệu: ' + dateFmt(item.date) + (item.priceType === 'spot_daily' ? ' · Không realtime' : '');
-    const empty = $('#chartEmpty');
-    const history = (item.observations || []).filter(p => p && p.date && p.value !== null && p.value !== undefined && p.value !== '' && Number.isFinite(Number(p.value))).sort((a,b)=>a.date.localeCompare(b.date));
-    if (state.chart) { state.chart.destroy(); state.chart = null; }
-    const canvas = $('#commodityChart');
-    if (history.length && canvas && window.Chart) {
-      if (empty) empty.style.display = 'none';
-      state.chart = new Chart(canvas, {
-        type: 'line',
-        data: { labels: history.map(p => dateFmt(p.date)), datasets: [{ label: item.name, data: history.map(p => Number(p.value)), borderWidth: 2, tension: .18, pointRadius: history.length > 40 ? 0 : 2 }] },
-        options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: true, position: 'bottom' } }, scales: { x: { ticks: { maxTicksLimit: 8, maxRotation: 0 }, grid: { display: false } }, y: { beginAtZero: false } } }
-      });
-      if (source) source.innerHTML = (item.sourceUrl ? 'Nguồn: <a href="' + escapeHtml(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.source || 'Dữ Liệu Kinh Tế') + '</a>' : 'Nguồn: ' + escapeHtml(item.source || 'Dữ Liệu Kinh Tế API')) + ' · ' + history.length + ' quan sát';
-    } else if (empty) {
-      empty.style.display = 'grid';
-      empty.textContent = 'Chưa có đủ chuỗi lịch sử hợp lệ để vẽ biểu đồ. Chỉ giá mới nhất được hiển thị.';
-    }
   }
 
   function updateMarketSource(snapshot) {
@@ -981,13 +911,8 @@
           ['nguồn', '#nguon'], ['tỷ giá', '#tien-te'], ['bất động sản', '#bat-dong-san']
         ].find(([term]) => term.includes(query) || query.includes(term));
         if (target) document.querySelector(target[1])?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        else {
-          const commodityInput = $('#commoditySearch');
-          if (commodityInput) {
-            commodityInput.value = event.currentTarget.value;
-            renderCommodities();
-            $('#hang-hoa')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+        else if (state.commodities.some(item=>item.name.toLocaleLowerCase('vi').includes(query))) {
+          $('#hang-hoa')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
     });
@@ -1026,10 +951,6 @@
   }
   // END online provider quotes
 
-  function setupCommodityFilters() {
-    $('#commoditySearch')?.addEventListener('input', renderCommodities);
-    $('#commodityGroup')?.addEventListener('change', renderCommodities);
-  }
 
 
   function setupReportQueue() {
@@ -4130,7 +4051,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     setupNavigation();
     loadOverviewKpis();
-    setupCommodityFilters();
     setupOnlineQuotes();
     setupFinancials();
     setupReportQueue();

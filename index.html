@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Dữ liệu kinh tế Việt Nam, thị trường hàng hóa và báo cáo tài chính doanh nghiệp từ nguồn có thể kiểm chứng.">
   <title>Dữ Liệu Kinh Tế Việt Nam</title>
-  <link rel="stylesheet" href="assets/styles.css?v=industry-charts-v2-20261218">
+  <link rel="stylesheet" href="assets/styles.css?v=commodity-online-only-20261218">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-  <script src="assets/app.js?v=industry-charts-v2-20261218" defer></script>
+  <script src="assets/app.js?v=commodity-online-only-20261218" defer></script>
 </head>
 <body>
   <aside class="site-sidebar" id="siteSidebar">
@@ -144,24 +144,7 @@
 <div class="currency-panel"><div class="currency-panel-heading"><div><h3>Giá xăng dầu điều hành và giá xuất nhập khẩu</h3><p class="muted">Dữ liệu theo kỳ công bố; không phải báo giá realtime.</p></div></div><div id="domesticCommodityHistory" class="table-scroll"><p class="muted">Đang tải…</p></div></div>      <div class="currency-panel money-indicator-panel" id="gold-finance"><div class="currency-panel-heading"><div><h3>Vàng và tài chính liên quan</h3><p class="muted">Giá mua/bán vàng theo thương hiệu và ngày công bố từ Dữ Liệu Kinh Tế.</p></div><span id="goldDataUpdated" class="status-pill neutral">Đang tải…</span></div><div id="goldDataContent" class="table-scroll"><div class="empty-state"><h3>Đang tải giá vàng</h3><p>Chỉ hiển thị chỉ tiêu có nguồn và ngày dữ liệu.</p></div></div><p class="notice">Giá theo thương hiệu có thể khác nhau; đơn vị triệu đồng/lượng. Không dùng giá mua vào thay cho giá bán ra.</p></div>
         </div>
         <div class="commodity-global-column"><h3 class="commodity-column-title">Giá hàng hóa thế giới · trực tuyến</h3>
-<div class="currency-panel online-quote-panel"><div class="currency-panel-heading"><div><h3>Giá hàng hóa thế giới trực tuyến</h3><p class="muted">Giá tham chiếu, CFD hoặc hợp đồng theo mã nguồn; có thể trễ. Chỉ coi là realtime khi nguồn xác nhận.</p></div><span id="globalOnlineQuotesStatus" class="status-pill neutral" role="status">Chờ tải nguồn</span></div><div id="globalOnlineQuotes" class="online-quote-host" style="height:360px"></div><p class="small muted">Nguồn: <a href="https://www.tradingview.com/markets/futures/" target="_blank" rel="noopener noreferrer">TradingView – mở bảng giá gốc</a>. Xem trạng thái thị trường và độ trễ do nhà cung cấp hiển thị; không dùng làm chuỗi BCTC.</p></div><h4 class="commodity-history-title">Lịch sử giá đã xác minh (không realtime)</h4>
-      <div class="toolbar">
-        <label class="search-box"><span>⌕</span><input id="commoditySearch" type="search" placeholder="Tìm dầu Brent, đồng, bạc…"></label>
-        <select id="commodityGroup" aria-label="Lọc nhóm hàng hóa"><option value="all">Tất cả nhóm</option><option value="energy">Năng lượng</option><option value="metals">Kim loại</option><option value="agriculture">Nông sản</option><option value="chemicals">Phân bón & hóa chất</option></select>
-      </div>
-      <div class="commodity-layout">
-        <div class="commodity-list" id="commodityList"><div class="loading-card">Đang tải danh mục…</div></div>
-        <article class="detail-card" id="commodityDetail">
-          <div class="detail-top"><div><p class="eyebrow">CHI TIẾT MẶT HÀNG</p><h3>Chọn một mặt hàng</h3></div><span class="status-pill neutral">Chưa chọn</span></div>
-          <p class="muted">Chuỗi giá có nguồn, ngày quan sát và loại giá đã xác minh.</p>
-          <div class="metric-grid">
-            <div class="metric"><span>Giá mở cửa</span><strong>—</strong></div><div class="metric"><span id="commodityValueLabel">Giá gần nhất</span><strong>—</strong></div>
-            <div class="metric"><span>Cao nhất phiên</span><strong>—</strong></div><div class="metric"><span>Thấp nhất phiên</span><strong>—</strong></div>
-          </div>
-          <div class="chart-wrap"><canvas id="commodityChart" aria-label="Biểu đồ lịch sử giá hàng hóa"></canvas><div class="chart-empty" id="chartEmpty">Chưa có lịch sử giá được xác minh.</div></div>
-          <div class="detail-foot"><span id="commoditySource">Nguồn: chưa cấu hình</span><span id="commodityTimestamp">Thời điểm: —</span></div>
-        </article>
-      </div>
+<div class="currency-panel online-quote-panel"><div class="currency-panel-heading"><div><h3>Giá hàng hóa thế giới trực tuyến</h3><p class="muted">Giá tham chiếu, CFD hoặc hợp đồng theo mã nguồn; có thể trễ. Chỉ coi là realtime khi nguồn xác nhận.</p></div><span id="globalOnlineQuotesStatus" class="status-pill neutral" role="status">Chờ tải nguồn</span></div><div id="globalOnlineQuotes" class="online-quote-host" style="height:360px"></div><p class="small muted">Nguồn: <a href="https://www.tradingview.com/markets/futures/" target="_blank" rel="noopener noreferrer">TradingView – mở bảng giá gốc</a>. Xem trạng thái thị trường và độ trễ do nhà cung cấp hiển thị; không dùng làm chuỗi BCTC.</p></div>
         </div>
       </div>
       <p class="notice"><strong>Lưu ý:</strong> giá hợp đồng tương lai, giá giao ngay và giá bán nội địa có thể khác nhau. Mỗi mặt hàng phải được gắn đúng mã, loại giá, tiền tệ và đơn vị trước khi so sánh.</p>
