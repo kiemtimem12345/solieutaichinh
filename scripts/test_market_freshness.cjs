@@ -9,7 +9,11 @@ assert.ok(html.indexOf('commodity-domestic-column')<html.indexOf('domesticCommod
 assert.ok(html.indexOf('commodity-global-column')<html.indexOf('globalOnlineQuotes'));
 assert.ok(html.includes('forexOnlineQuotes'));
 assert.ok(js.includes("item.scope === 'global'"));
-assert.ok(js.includes("Nguồn trực tuyến · xem độ trễ trong bảng"));
+assert.ok(js.includes("Đã tải mã nhúng · xem dữ liệu và độ trễ"));
 assert.ok(js.includes("Giá cuối kỳ lịch sử, không realtime"));
 assert.ok(js.includes("p.value !== null"));
 console.log('Market scope and freshness controls PASS');
+
+assert.ok(js.includes("$$('#mainNav a').forEach"),'navigation uses a collection');
+assert.ok(js.includes("$$('[data-commodity-id]', list).forEach"),'commodity buttons use a collection');
+assert.ok(!js.includes("\n    $('#mainNav a').forEach"),'single-element selector cannot be iterated');
