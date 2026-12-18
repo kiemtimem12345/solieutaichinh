@@ -1445,8 +1445,17 @@
       profileWatchRender(ticker);
       if(profileTab!=='charts'||$('#stockProfileGallery')?.hidden)return;
       const defs=[['revenue',revenueLabelFor(ticker),'bar'],['net_profit','LNST','bar'],['roe','ROE','line'],['operating_cash_flow','CFO','bar'],['pb','P/B','line'],['equity','Vốn chủ sở hữu','bar']];
-      const periods=rows.map(r=>r.period).slice(-12),index=new Map(rows.map(r=>[r.period,r]));
-      const value=(row,k,rr,t)=>{if(!row)return null;const v=k==='operating_cash_flow'?cashflowValue(row,k,rr,t):get(row,k,t,rr);return validNumber(v)?Number(v):null;};
+      const known=[...new Set(rows.map(r=>r.period))].sort(),index=new Map(rows.map(r=>[r.period,r]));
+      const qIndex=p=>Number(p.slice(0,4))*4+Number(p.slice(-1))-1;
+      const last=known.length?qIndex(known.at(-1)):0,first=known.length?Math.max(qIndex(known[0]),last-11):1;
+      const periods=Array.from({length:Math.max(0,last-first+1)},(_,i)=>Math.floor((first+i)/4)+'-Q'+((first+i)%4+1));
+      const value=(row,k,rr,t)=>{
+        if(!row)return null;
+        const v=k==='operating_cash_flow'?cashflowValue(row,k,rr,t):get(row,k,t,rr);
+        const isRatio=['roe','pb'].includes(k);
+        if(!isRatio&&!/triệu|million|tỷ|billion|vnd|đồng/i.test(String(row.unit||'')))return null;
+        return statementNumericValue(v,row,isRatio);
+      };
       $('#stockProfileCompanyPreviews').innerHTML=defs.map(([k,n,type],i)=>profileMiniChart(n,periods.map(p=>value(index.get(p),k,rows,ticker)),advancedPalette[i],type)).join('');
       const peers=profilePeers(ticker),samePeriod=latest?.period;
       const peerRows=peers.map(t=>({t,rows:rowsForBasis(t).filter(r=>!hasUnverifiedReportScope(r))}));
@@ -1457,6 +1466,7 @@
       const datalist=$('#stockProfileSymbols');if(datalist)datalist.innerHTML=symbols.map(t=>'<option value="'+t+'">'+escapeHtml(profileCompanyNames[t]||t)+'</option>').join('');
       const choose=t=>{if(!symbols.includes(t)){$('#stockProfileSearchMessage').textContent='Mã '+t+' chưa có trong danh mục '+symbols.length+' mã của dự án.';return;}$('#stockProfileSearchMessage').textContent='';$('#stockProfileSearch').value=t;symbolSelect.value=t;symbolSelect.dispatchEvent(new Event('change'));};
       $('#stockProfileSearchForm').addEventListener('submit',e=>{e.preventDefault();const t=$('#stockProfileSearch').value.trim().toUpperCase();if(t)choose(t);});
+      $('#stockProfileSearch').addEventListener('change',e=>{const t=e.target.value.trim().toUpperCase();if(symbols.includes(t)&&t!==currentTicker())choose(t);});
       $('#stockProfileTabs').addEventListener('click',e=>{const b=e.target.closest('[data-profile-tab]');if(b)profilePickTab(b.dataset.profileTab);});
       $('#stockProfileDetails').addEventListener('click',()=>{profilePickTab('finance');$('#stockStatementTabs [data-statement="notes"]')?.click();});
       $('#stockProfileCompanyDashboard').addEventListener('click',()=>profileOpenEditor('company'));
