@@ -237,7 +237,156 @@
     ],
     "embed_update": "provider daily",
     "native_update": "candidate workflow daily",
-    "investing_widget": "https://vn.investing.com/webmaster-tools/"
+    "investing_widget": "https://vn.investing.com/webmaster-tools/",
+    "domestic_groups": {
+      "reviewed_on": "2026-12-18",
+      "source": "Provider-published individual iframe codes, no scrape or numeric copying",
+      "groups": [
+        {
+          "id": "agriculture",
+          "name": "Nông sản",
+          "items": [
+            {
+              "label": "Cà phê",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-ca-phe-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-ca-phe-hom-nay"
+            },
+            {
+              "label": "Hồ tiêu",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-tieu-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-tieu-hom-nay"
+            },
+            {
+              "label": "Lúa gạo",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-lua-gao-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-lua-gao-hom-nay"
+            },
+            {
+              "label": "Sầu riêng",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-sau-rieng-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-sau-rieng-hom-nay"
+            },
+            {
+              "label": "Cao su",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-cao-su-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-cao-su-hom-nay"
+            },
+            {
+              "label": "Hạt điều",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-hat-dieu-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-hat-dieu-hom-nay"
+            },
+            {
+              "label": "Heo hơi",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-heo-hoi-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-heo-hoi-hom-nay"
+            },
+            {
+              "label": "Thủy sản",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-thuy-san-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thuy-san-hom-nay"
+            }
+          ],
+          "links": [
+            [
+              "Thị trường nông sản",
+              "https://thitruongnongsan.gov.vn/vn/nguonwmy.aspx"
+            ],
+            [
+              "Bảng giá nông sản",
+              "https://banggianongsan.com/"
+            ]
+          ]
+        },
+        {
+          "id": "metals",
+          "name": "Kim loại",
+          "items": [
+            {
+              "label": "Thép xây dựng",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-thep-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thep-hom-nay"
+            }
+          ],
+          "links": [
+            [
+              "Vàng trong nước – giá niêm yết",
+              "https://www.thitruonghanghoa.com/ty-gia/danh-sach-ty-gia-vang-va-ngoai-te"
+            ],
+            [
+              "Bạc Phú Quý – giá niêm yết",
+              "https://giabac.phuquygroup.vn/"
+            ],
+            [
+              "Đồng, nhôm, sắt, inox – giá phế liệu tham khảo",
+              "https://www.thegioididong.com/hoi-dap/bang-gia-phe-lieu-1606808"
+            ]
+          ]
+        },
+        {
+          "id": "energy",
+          "name": "Năng lượng",
+          "items": [
+            {
+              "label": "Xăng dầu",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-xang-dau-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-xang-dau-hom-nay"
+            }
+          ],
+          "links": []
+        },
+        {
+          "id": "materials",
+          "name": "Vật liệu xây dựng – hóa chất",
+          "items": [
+            {
+              "label": "Phân bón (Urê, DAP, NPK, Kali)",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-phan-bon-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-phan-bon-hom-nay"
+            },
+            {
+              "label": "Xi măng",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-xi-mang-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-xi-mang-hom-nay"
+            },
+            {
+              "label": "Cát xây dựng",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-cat-xay-dung-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-cat-xay-dung-hom-nay"
+            },
+            {
+              "label": "Đá xây dựng",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-da-xay-dung-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-da-xay-dung-hom-nay"
+            },
+            {
+              "label": "Gạch xây dựng",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-gach-xay-dung-hom-nay",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-gach-xay-dung-hom-nay"
+            }
+          ],
+          "links": [
+            [
+              "Thông báo giá VLXD TP.HCM tháng 11/2026 (công bố 09/12)",
+              "https://dutoanf1.com.vn/ho-chi-minh-gia-vat-lieu-thang-11-nam-2026/"
+            ]
+          ]
+        },
+        {
+          "id": "overview",
+          "name": "Tổng hợp",
+          "items": [
+            {
+              "label": "Tất cả mặt hàng",
+              "embed": "https://www.thitruonghanghoa.com/nhung/gia-ca-thi-truong-viet-nam",
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam"
+            }
+          ],
+          "links": []
+        }
+      ],
+      "limitations": "Steel/building materials may return no data. Domestic gold/silver/scrap are reference links only; industrial chemical prices not verified. Never substitute world prices."
+    }
   },
   "freshness_audit": {
     "reviewed_on": "2026-12-18",
