@@ -60,6 +60,83 @@
     finally { moneyRefreshBusy = false; }
   }
 
+  // BEGIN independent FX reference adapter
+  const REFERENCE_FX_CODES = ['USD','EUR','GBP','JPY','CHF','CAD','AUD','SGD','KRW','THB'];
+  const REFERENCE_FX_URL = 'https://api.frankfurter.dev/v2/rates?base=VND&quotes='+REFERENCE_FX_CODES.join(',');
+  const REFERENCE_FX_CACHE = 'solieutaichinh.reference-fx.v1';
+  function parseReferenceFx(payload, today) {
+    if (!Array.isArray(payload) || payload.length > REFERENCE_FX_CODES.length) throw Error('Invalid FX response');
+    const seen = new Set();
+    const rows = [];
+    for (const p of payload) {
+      if (!p || p.base !== 'VND' || !REFERENCE_FX_CODES.includes(p.quote) || seen.has(p.quote) ||
+          typeof p.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(p.date) ||
+          !Number.isFinite(Date.parse(p.date)) || new Date(p.date).toISOString().slice(0,10) !== p.date ||
+          p.date > today || typeof p.rate !== 'number' || !Number.isFinite(p.rate) || p.rate <= 0) throw Error('Invalid FX observation');
+      const value = 1/p.rate;
+      if (!Number.isFinite(value) || value <= 0 || value > 1000000) throw Error('Invalid reciprocal FX');
+      seen.add(p.quote);
+      rows.push({code:p.quote,date:p.date,value});
+    }
+    if (!seen.has('USD')) throw Error('Missing USD reference');
+    return rows;
+  }
+  // END independent FX reference adapter
+  function setupReferenceFx() {
+    const root = $('#referenceFx');
+    const status = $('#referenceFxStatus');
+    const table = $('#referenceFxTable');
+    if (!root || !status || !table) return;
+    let busy=false, lastAttempt=0, latest=null;
+    const today=()=>new Date(Date.now()+7*3600000).toISOString().slice(0,10);
+    const render=()=>{
+      const rows=new Map(latest.rows.map(p=>[p.code,p]));
+      table.innerHTML='<table><thead><tr><th>Mã</th><th>VND / 1 đơn vị</th><th>Ngày dữ liệu</th></tr></thead><tbody>'+REFERENCE_FX_CODES.map(code=>{
+        const p=rows.get(code);
+        return '<tr><td><strong>'+code+'</strong></td><td>'+(p?fmt(p.value,4):'—')+'</td><td>'+(p?escapeHtml(dateFmt(p.date)):'Chưa có dữ liệu')+'</td></tr>';
+      }).join('')+'</tbody></table>';
+      const usd=rows.get('USD');
+      const stale=Date.now()-Date.parse(usd.date)>4*86400000;
+      status.textContent=(stale?'Dữ liệu cũ · USD: ':'Ngày tỷ giá USD: ')+dateFmt(usd.date);
+      status.className='status-pill '+(stale?'warning':'neutral');
+    };
+    try {
+      const cached=JSON.parse(localStorage.getItem(REFERENCE_FX_CACHE)||'null');
+      if (cached && Number.isFinite(cached.checkedAt) && cached.checkedAt<=Date.now()) {
+        latest={checkedAt:cached.checkedAt,rows:parseReferenceFx(cached.payload,today())};
+        lastAttempt=cached.checkedAt;render();
+      }
+    } catch (_) {}
+    const refresh=async()=>{
+      const rect=root.getBoundingClientRect();
+      if (busy || document.visibilityState!=='visible' || rect.bottom<0 || rect.top>window.innerHeight+200 || Date.now()-lastAttempt<30*60000) return;
+      busy=true;lastAttempt=Date.now();
+      try {
+        const response=await fetch(REFERENCE_FX_URL,{cache:'no-store',signal:AbortSignal.timeout(15000),credentials:'omit'});
+        if (!response.ok) throw Error('FX HTTP '+response.status);
+        const payload=await response.json();
+        const rows=parseReferenceFx(payload,today());
+        if(latest) {
+          const previous=new Map(latest.rows.map(p=>[p.code,p.date]));
+          if(rows.some(p=>previous.has(p.code)&&p.date<previous.get(p.code))) throw Error('Older FX observation');
+        }
+        latest={checkedAt:Date.now(),rows};
+        render();
+        try {localStorage.setItem(REFERENCE_FX_CACHE,JSON.stringify({checkedAt:latest.checkedAt,payload}));} catch (_) {}
+      } catch (_) {
+        status.textContent=latest?'Nguồn tạm lỗi · giữ kỳ gần nhất':'Chưa kết nối được nguồn';
+        status.className='status-pill warning';
+      } finally {busy=false;}
+    };
+    if ('IntersectionObserver' in window) {
+      const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)) refresh();},{rootMargin:'200px'});
+      observer.observe(root);
+    }
+    window.setInterval(refresh,60000);
+    document.addEventListener('visibilitychange',refresh);
+    refresh();
+  }
+
   async function fetchDataFile(filename) {
     // The versioned same-origin /data snapshots are deployed from the same
     // Git commit as the frontend. Prefer them over third-party mirrors, which
@@ -3848,6 +3925,7 @@
     loadMarketSnapshot();
     loadTrendingCommodities();
     loadCurrencyRates();
+    setupReferenceFx();
     window.setInterval(pollMoneySnapshot, 60000);
     loadUsdVndReference();
     loadCreditGrowth();
