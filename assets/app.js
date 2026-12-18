@@ -93,7 +93,7 @@
           '<strong class="trending-card-name">' + escapeHtml(item.name) + '</strong><span class="trending-card-en">' + escapeHtml(item.label || '') + '</span>' +
           '<span class="trending-card-bottom"><b class="trending-change">' + escapeHtml(pct) + '</b><b class="trending-price">' + escapeHtml(fmt(item.price, 3)) + (item.unit ? ' <small>' + escapeHtml(item.unit) + '</small>' : '') + '</b></span></a>';
       }).join('');
-      if (status) status.innerHTML = 'Nguồn duy nhất: <a href="https://www.thitruonghanghoa.com/" target="_blank" rel="noopener noreferrer">Thị Trường Hàng Hóa</a> · cập nhật snapshot ' + escapeHtml(dateFmt(snapshot.fetchedAt || '')) + '.';
+      if (status) status.innerHTML = 'Nguồn: <a href="https://www.thitruonghanghoa.com/" target="_blank" rel="noopener noreferrer">Thị Trường Hàng Hóa</a> · Snapshot ' + escapeHtml(dateFmt(snapshot.fetchedAt || '')) + ' · Không phải giá realtime.';
     } catch (error) {
       root.innerHTML = '<div class="empty-state"><h3>Chưa tải được biến động giá</h3><p>Chưa có snapshot hợp lệ từ Thị Trường Hàng Hóa. Không thay thế bằng nguồn khác.</p><a href="https://www.thitruonghanghoa.com/" target="_blank" rel="noopener noreferrer">Mở trang nguồn ↗</a></div>';
       console.error('[trending-commodities]', error);
@@ -156,7 +156,7 @@
     const title = $('h3', detail);
     if (title) title.textContent = item.name;
     const pill = $('.status-pill', detail);
-    if (pill) { pill.textContent = 'Có dữ liệu'; pill.className = 'status-pill positive'; }
+    if (pill) { const age = Math.floor((Date.now() - Date.parse(item.date + 'T00:00:00Z'))/86400000); const stale = age > (item.priceType === 'spot_daily' ? 7 : 14) && ![33392,33408].includes(Number(item.id)); pill.textContent = stale ? 'Dữ liệu cũ' : item.priceType === 'spot_daily' ? 'Giá giao ngay theo ngày' : 'Có dữ liệu theo kỳ'; pill.className = 'status-pill ' + (stale ? 'warning' : 'neutral'); }
     const metrics = $$('.metric strong', detail);
     if (metrics.length >= 4) {
       metrics[0].textContent = '—';
@@ -167,7 +167,7 @@
     const source = $('#commoditySource');
     const timestamp = $('#commodityTimestamp');
     if (source) source.innerHTML = item.sourceUrl ? 'Nguồn: <a href="' + escapeHtml(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.source || 'Dữ Liệu Kinh Tế') + '</a>' : 'Nguồn: ' + escapeHtml(item.source || 'Dữ Liệu Kinh Tế API') + ' · giá trị gần nhất được đồng bộ';
-    if (timestamp) timestamp.textContent = 'Ngày dữ liệu: ' + dateFmt(item.date);
+    if (timestamp) timestamp.textContent = 'Ngày dữ liệu: ' + dateFmt(item.date) + (item.priceType === 'spot_daily' ? ' · Không realtime' : '');
     const empty = $('#chartEmpty');
     const history = (item.observations || []).filter(p => p && p.date && Number.isFinite(Number(p.value))).sort((a,b)=>a.date.localeCompare(b.date));
     if (state.chart) { state.chart.destroy(); state.chart = null; }
@@ -192,14 +192,14 @@
   }
 
   function updateBrentHighlight() {
-    const brent = state.commodities.find(item => Number(item.id) === 37827);
+    const brent = state.commodities.find(item => item.id === 'eia-brent-spot') || state.commodities.find(item => Number(item.id) === 37827);
     if (!brent) return;
     const highlight = $$('.highlight-grid article').find(card => /Dầu Brent/i.test(card.textContent));
     if (highlight) {
       const strong = $('strong', highlight);
       const em = $('em', highlight);
       if (strong) strong.textContent = fmt(brent.value) + ' ' + brent.unit;
-      if (em) em.textContent = 'Dữ liệu ngày ' + dateFmt(brent.date);
+      if (em) em.textContent = (brent.priceType === 'spot_daily' ? 'Giao ngay EIA · ' : 'Dữ liệu ngày ') + dateFmt(brent.date);
     }
   }
 

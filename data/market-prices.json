@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "fetchedAt": "2026-11-17T21:12:00+07:00",
-  "sourceName": "Thị Trường Hàng Hóa và Dữ Liệu Kinh Tế; nguồn gốc từng chuỗi ghi tại mỗi dòng",
+  "fetchedAt": "2026-12-18",
+  "sourceName": "EIA và các nguồn gốc ghi riêng theo từng chuỗi; ngày quan sát không phải thời điểm tải",
   "data": [
     {
       "id": 37827,
@@ -157,6 +157,128 @@
         {
           "date": "2026-10-01",
           "value": 1948.49
+        }
+      ]
+    },
+    {
+      "id": "eia-brent-spot",
+      "name": "Dầu Brent – giao ngay EIA",
+      "label": "BRENT SPOT",
+      "group": "energy",
+      "unit": "USD/bbl",
+      "source": "U.S. Energy Information Administration (EIA)",
+      "sourceUrl": "https://www.eia.gov/petroleum/prices/table.php?period=D&show_by=12_series&table_key=PET_PRI_SPT_S1_D",
+      "priceType": "spot_daily",
+      "isRealtime": false,
+      "frequency": "daily_observation",
+      "fetchedAt": "2026-12-18",
+      "date": "2026-12-16",
+      "value": 85.39,
+      "changePct": 2.47,
+      "observations": [
+        {
+          "date": "2026-12-09",
+          "value": 95.7
+        },
+        {
+          "date": "2026-12-10",
+          "value": 90.83
+        },
+        {
+          "date": "2026-12-11",
+          "value": 84.37
+        },
+        {
+          "date": "2026-12-14",
+          "value": 84.28
+        },
+        {
+          "date": "2026-12-15",
+          "value": 83.33
+        },
+        {
+          "date": "2026-12-16",
+          "value": 85.39
+        }
+      ]
+    },
+    {
+      "id": "eia-wti-spot",
+      "name": "Dầu WTI – giao ngay EIA",
+      "label": "WTI SPOT",
+      "group": "energy",
+      "unit": "USD/bbl",
+      "source": "U.S. Energy Information Administration (EIA)",
+      "sourceUrl": "https://www.eia.gov/petroleum/prices/table.php?period=D&show_by=12_series&table_key=PET_PRI_SPT_S1_D",
+      "priceType": "spot_daily",
+      "isRealtime": false,
+      "frequency": "daily_observation",
+      "fetchedAt": "2026-12-18",
+      "date": "2026-12-16",
+      "value": 80.1,
+      "changePct": 3.05,
+      "observations": [
+        {
+          "date": "2026-12-09",
+          "value": 83.93
+        },
+        {
+          "date": "2026-12-10",
+          "value": 83.75
+        },
+        {
+          "date": "2026-12-11",
+          "value": 79
+        },
+        {
+          "date": "2026-12-14",
+          "value": 79.19
+        },
+        {
+          "date": "2026-12-15",
+          "value": 77.73
+        },
+        {
+          "date": "2026-12-16",
+          "value": 80.1
+        }
+      ]
+    },
+    {
+      "id": "eia-henry-hub-spot",
+      "name": "Khí tự nhiên Henry Hub – giao ngay EIA",
+      "label": "HENRY HUB SPOT",
+      "group": "energy",
+      "unit": "USD/MMBtu",
+      "source": "U.S. Energy Information Administration (EIA)",
+      "sourceUrl": "https://www.eia.gov/dnav/ng/hist/rngwhhdD.htm",
+      "priceType": "spot_daily",
+      "isRealtime": false,
+      "frequency": "daily_observation",
+      "fetchedAt": "2026-12-18",
+      "date": "2026-12-15",
+      "value": 3.29,
+      "changePct": 4.11,
+      "observations": [
+        {
+          "date": "2026-12-09",
+          "value": 2.9
+        },
+        {
+          "date": "2026-12-10",
+          "value": 2.95
+        },
+        {
+          "date": "2026-12-11",
+          "value": 2.87
+        },
+        {
+          "date": "2026-12-14",
+          "value": 3.16
+        },
+        {
+          "date": "2026-12-15",
+          "value": 3.29
         }
       ]
     }
