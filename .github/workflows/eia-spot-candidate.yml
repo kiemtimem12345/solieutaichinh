@@ -1,0 +1,30 @@
+name: EIA daily spot data candidate
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '32 1 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: eia-spot-candidate
+  cancel-in-progress: false
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test parser and conflict gates
+        run: python scripts/test_sync_eia_spot.py
+      - name: Fetch official public history and stage candidate
+        run: python scripts/sync_eia_spot.py --output /tmp/eia-candidate/market-prices.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eia-spot-candidate
+          path: /tmp/eia-candidate/market-prices.json
+          retention-days: 7
