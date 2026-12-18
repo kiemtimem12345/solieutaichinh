@@ -585,3 +585,20 @@ body,button,input,select,textarea{font-family:Arial,"Segoe UI",Tahoma,sans-serif
  #co-phieu .statement-table th:first-child,#co-phieu .statement-table td:first-child,#co-phieu .statement-table thead th:first-child{min-width:210px!important;max-width:240px!important}
  #co-phieu .statement-table th,#co-phieu .statement-table td{min-width:105px!important;padding:8px!important}
 }
+
+/* Financial chart builder: independent of the legacy hidden stock charts. */
+#co-phieu .financial-chart-builder{display:block!important;margin:16px 0;padding:16px;border:1px solid #dce5ef;border-radius:8px;background:#fff;min-width:0}
+#co-phieu .advanced-chart-toolbar{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}
+#co-phieu .advanced-chart-toolbar label{display:grid;gap:4px;font-size:12px;color:#475569}
+#co-phieu .financial-chart-builder select,#co-phieu .financial-chart-builder button{font:inherit;font-size:12px;min-height:34px;border:1px solid #d8e0ea;border-radius:5px;background:#fff;color:#334155;padding:5px 8px}
+#co-phieu .financial-chart-builder button{cursor:pointer}
+#co-phieu .financial-chart-builder button:disabled{opacity:.45;cursor:default}
+#co-phieu #advancedChartAdd{background:#2468b5;color:white;border-color:#2468b5}
+#co-phieu .advanced-chart-series{display:grid;gap:6px;margin:10px 0}
+#co-phieu .advanced-chart-series-row{display:grid;grid-template-columns:20px minmax(90px,1fr) minmax(150px,2.1fr) minmax(75px,1fr) 38px 30px 30px 30px;gap:6px;align-items:center;background:#f7f9fc;border:1px solid #e5ebf2;border-radius:6px;padding:5px}
+#co-phieu .advanced-chart-series-row select{width:100%;min-width:0}
+#co-phieu .advanced-chart-series-row input[type=color]{width:36px;height:32px;padding:2px;border:1px solid #d8e0ea;border-radius:5px;cursor:pointer}
+#co-phieu .advanced-series-order{font-size:11px;text-align:center;color:#64748b}
+#co-phieu .advanced-chart-plot{height:420px;position:relative;min-width:0;margin:12px 0}
+#co-phieu .advanced-chart-help{font-size:11px;line-height:1.5}
+@media(max-width:760px){#co-phieu .advanced-chart-series-row{grid-template-columns:20px minmax(80px,1fr) minmax(105px,1.4fr) minmax(62px,.7fr);gap:4px}#co-phieu .advanced-chart-plot{height:330px}#co-phieu .financial-chart-builder{padding:10px}#co-phieu .advanced-chart-toolbar label{flex:1 1 100px}#co-phieu .advanced-chart-toolbar select{width:100%}}
