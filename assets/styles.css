@@ -664,4 +664,8 @@ main > section.section{padding-block:16px 24px}
 @media(max-width:700px){main > section.section{padding-block:12px 18px}.home-categories{margin-top:12px}}
 
 /* Compact content-only dashboard: preserve real charts and navigation. */
-#co-phieu .stock-section-title{font-family:Arial,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.35;font-weight:700;margin:0 0 14px;color:var(--ink);letter-spacing:.1px}
+/* Shared compact category title. Keep all content cards and controls intact. */
+.category-section-label{display:block;font-family:Arial,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.4;font-weight:700;margin:0 0 10px;padding-left:2px;color:var(--ink);letter-spacing:.2px;text-transform:uppercase}
+.category-section-label + .currency-panel{margin-top:0}
+.category-subsection-label{margin-top:24px;scroll-margin-top:24px}
+@media(max-width:700px){.category-section-label{font-size:13px;margin-bottom:8px}.category-subsection-label{margin-top:18px}}
