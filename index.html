@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Dữ liệu kinh tế Việt Nam, thị trường hàng hóa và báo cáo tài chính doanh nghiệp từ nguồn có thể kiểm chứng.">
   <title>Dữ Liệu Kinh Tế Việt Nam</title>
-  <link rel="stylesheet" href="assets/styles.css?v=20261030-financial-report-coverage-v1">
+  <link rel="stylesheet" href="assets/styles.css?v=financial-chart-builder-v1">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-  <script src="assets/app.js?v=local-financial-json-20261119-v1" defer></script>
+  <script src="assets/app.js?v=financial-chart-builder-v1" defer></script>
 </head>
 <body>
   <aside class="site-sidebar" id="siteSidebar">
@@ -371,6 +371,20 @@
           </div>
           <div class="financial-overview-source"><span id="stockStatsSourceNote">Nguồn và trạng thái kiểm chứng sẽ hiển thị sau khi tải dữ liệu.</span><a id="stockStatsSource" href="#" target="_blank" rel="noopener noreferrer" hidden>Mở báo cáo gốc ↗</a></div>
         </section>
+      <section class="currency-panel financial-chart-builder" id="stockChartBuilder" aria-label="Biểu đồ tài chính nâng cao">
+        <div class="currency-panel-heading"><div><h3>Biểu đồ tài chính nâng cao</h3><p class="muted">Kết hợp nhiều mã, nhiều chỉ tiêu; tùy chọn cột, đường, miền, màu và thứ tự lớp.</p></div><button type="button" id="advancedChartReset">Khôi phục mẫu</button></div>
+        <div class="advanced-chart-toolbar">
+          <label>Mẫu phân tích<select id="advancedChartPreset"><option value="performance">Doanh thu · lợi nhuận · ROE</option><option value="balance">Tài sản · nợ · vốn chủ</option><option value="cash">Dòng tiền CFO · CFI · CFF</option><option value="valuation">P/B · ROA · ROE</option><option value="profit">Doanh thu · lợi nhuận gộp · LNST</option><option value="capital">CFO · CapEx · cổ tức</option></select></label>
+          <label>Số quý<select id="advancedChartRange"><option value="4">4 quý</option><option value="8">8 quý</option><option value="12">12 quý</option><option value="20" selected>20 quý</option></select></label>
+          <label>Cơ sở B03<select id="advancedChartCashBasis"><option value="quarter">Riêng quý</option><option value="ytd">Lũy kế từ đầu năm</option></select></label>
+          <button type="button" id="advancedChartAdd">+ Thêm chỉ tiêu</button>
+          <button type="button" id="advancedChartExport">Tải ảnh PNG</button>
+        </div>
+        <div class="advanced-chart-series" id="advancedChartSeries" aria-label="Cấu hình từng chuỗi"></div>
+        <div class="advanced-chart-plot"><canvas id="advancedStockChart" role="img" aria-label="Biểu đồ nhiều chỉ tiêu tài chính"></canvas></div>
+        <p class="muted" id="advancedChartNote" role="status">Đang tải số liệu...</p>
+        <p class="muted advanced-chart-help">Sử dụng phạm vi hợp nhất/riêng lẻ và đơn vị đang chọn ở bảng tài chính. B01 là số cuối kỳ; B02 và ROA/ROE theo quý; B03 theo bộ chọn riêng quý/lũy kế. Thứ tự lớp từ trên xuống dưới; nhấn chú giải để ẩn/hiện. Cấu hình được lưu trong trình duyệt này.</p>
+      </section>
       <div class="stock-charts-grid" aria-label="Biểu đồ phân tích tài chính">
       <div class="currency-panel stock-chart-panel"><div class="currency-panel-heading"><div><h3>Doanh thu và lợi nhuận theo quý</h3><p class="muted">Chuỗi quý từ snapshot VietstockFinance; các kỳ cần rà soát được ghi trạng thái trong bảng.</p></div></div><div class="chart-canvas-wrap"><canvas id="stockProfitChart" role="img" aria-label="Biểu đồ doanh thu và lợi nhuận theo quý"></canvas></div><p class="muted data-chart-note" id="stockProfitNote">Đang kiểm tra dữ liệu offline.</p></div>
       <div class="currency-panel stock-chart-panel"><div class="currency-panel-heading"><div><h3>Tài sản, nợ và vốn chủ sở hữu</h3><p class="muted">Theo dõi quy mô và cơ cấu nguồn vốn theo từng quý.</p></div></div><div class="chart-canvas-wrap"><canvas id="stockBalanceChart" role="img" aria-label="Biểu đồ tài sản, nợ và vốn chủ sở hữu"></canvas></div><p class="muted data-chart-note" id="stockBalanceNote">Đang kiểm tra dữ liệu offline.</p></div>
