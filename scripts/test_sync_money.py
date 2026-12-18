@@ -10,7 +10,8 @@ def fixture():
     codes=sorted(CURRENCIES)
     return '<table><tr><td>Hiệu lực từ: Ngày 19-12-2026</td><td>Tỷ giá bình quân liên Ngân hàng 25.725 VND/USD</td></tr><tr><th>TỶ GIÁ MUA</th><th>TỶ GIÁ BÁN</th></tr><tr><th>Tiền mặt</th><th>Chuyển khoản</th><th>Chuyển khoản</th><th>Tiền mặt</th></tr>'+''.join('<tr><td>Name</td><td>'+c+'</td><td>25.900</td><td>25.970</td><td>26.330</td><td>26.430</td></tr>' for c in codes)+'</table>'
 def snapshots():
-    return {f:json.loads((Path(__file__).resolve().parents[1]/"data"/f).read_text(encoding="utf-8")) for f in FILES}
+    row={"category":"omo-buy-total","name":"Tổng trúng thầu mua OMO (bơm tiền)","unit":"Tỷ đồng","date":"2026-12-18","value":3,"observations":[{"date":"2026-12-18","value":3}]}
+    return {"category-data.json":{"data":[row]},"financial-rates.json":{"data":[]},"currency-rates.json":{"sourceName":"Ngân hàng TMCP Quốc Dân (NCB)","sourceUrl":NCB,"effectiveDate":"2026-12-18","data":[{"code":c,"vndPerUnit":100,"effectiveDate":"2026-12-18"} for c in sorted(CURRENCIES)],"usdHistory":[{"date":"2026-12-18","value":100}]},"omo-latest.json":{"data":[{"category":"omo-buy-total","date":"2026-12-18","value":3}]},"policy-rates.json":{"data":[]},"credit-growth.json":{"data":[]}}
 class Tests(unittest.TestCase):
     def test_ncb_columns_and_units(self):
         day,p,c=parse_ncb(fixture(),NOW.date())

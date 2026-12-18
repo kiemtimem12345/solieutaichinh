@@ -31,7 +31,7 @@ def main():
         by_name[r["name"]]=r
     if not EXPECTED.issubset(by_name) or any(r["conclusion"]!="success" or r["status"]!="completed" for r in by_name.values()):
         print("CI incomplete or failed; no merge");return
-    result=subprocess.run(["gh","api","--method","PUT",f"repos/{REPO}/pulls/{number}/merge","-f","merge_method=merge","-f","sha="+sha],check=True,capture_output=True,text=True)
-    if not json.loads(result.stdout).get("merged"): raise SystemExit("Merge was not accepted")
+    subprocess.run(["gh","pr","merge",str(number),"--repo",REPO,"--merge","--match-head-commit",sha,"--delete-branch"],check=True,capture_output=True,text=True)
+    if not gh(f"repos/{REPO}/pulls/{number}")["merged"]: raise SystemExit("Merge was not accepted")
     print("Merged exact verified head "+sha)
 if __name__=="__main__": main()
