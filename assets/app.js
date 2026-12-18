@@ -1378,14 +1378,20 @@
     try{const saved=JSON.parse(localStorage.getItem('solieu-watchlist-v1'));if(Array.isArray(saved))profileWatch=[...new Set(saved.filter(t=>symbols.includes(t)))];}catch{}
     const currentTicker=()=>String(symbolSelect?.value||symbols[0]).toUpperCase();
     const profilePeers=t=>[t,...symbols.filter(s=>s!==t&&industryFor(s)===industryFor(t))].slice(0,8);
+    function syncTechnicalFrame(ticker){
+      const frame=$('#stockTechnicalFrame');if(!frame)return;
+      frame.hidden=profileTab!=='technical';frame.style.display=frame.hidden?'none':'block';
+      if(!frame.hidden&&/^[A-Z0-9]{3,10}$/.test(ticker)&&frame.dataset.symbol!==ticker){frame.dataset.symbol=ticker;frame.src='assets/technical.html?symbol='+encodeURIComponent(ticker);}
+    }
     function profilePickTab(tab){
       profileTab=tab;
+      syncTechnicalFrame(currentTicker());
       $('#stockProfileTabs')?.querySelectorAll('[data-profile-tab]').forEach(b=>{const active=b.dataset.profileTab===tab;b.classList.toggle('is-active',active);b.setAttribute('aria-selected',String(active));});
       const chartsView=$('#stockProfileCharts'),finance=$('#financialTerminal'),documents=$('#stockResearchPanel'),empty=$('#stockProfileUnavailable');
       if(chartsView)chartsView.hidden=tab!=='charts';
       if(finance)finance.hidden=!['finance','analysis'].includes(tab);
       if(documents)documents.hidden=tab!=='documents';
-      if(empty){empty.hidden=!['technical','governance'].includes(tab);empty.textContent=tab==='technical'?'Chưa có chuỗi giá giao dịch theo ngày đã xác minh để phân tích kỹ thuật.':'Chưa có bộ dữ liệu quản trị doanh nghiệp đã xác minh trong dự án.';}
+      if(empty){empty.hidden=tab!=='governance';empty.textContent=tab==='technical'?'Chưa có chuỗi giá giao dịch theo ngày đã xác minh để phân tích kỹ thuật.':'Chưa có bộ dữ liệu quản trị doanh nghiệp đã xác minh trong dự án.';}
       if(tab!=='charts'&&advancedChart){advancedChart.destroy();advancedChart=null;}
       if(tab==='charts'){renderProfile(currentTicker());drawAdvancedChart(currentTicker());}
       if(tab==='analysis')$('#stockStatementTabs [data-statement="peers"]')?.click();
@@ -1443,6 +1449,7 @@
       for(const [id,k,u] of [['stockProfilePb','pb','lần'],['stockProfilePe','pe','lần'],['stockProfileEv','ev_ebitda','lần'],['stockProfileEps','eps','đ/cp'],['stockProfileRoa','roa','%'],['stockProfileRoe','roe','%']])set(id,fmtRatio(k,u));
       const source=$('#stockProfileSource');if(source){const url=latest?.source_url;source.hidden=!(typeof url==='string'&&/^https?:\/\//i.test(url));if(!source.hidden)source.href=url;else source.removeAttribute('href');}
       profileWatchRender(ticker);
+      syncTechnicalFrame(ticker);
       if(profileTab!=='charts'||$('#stockProfileGallery')?.hidden)return;
       const defs=[['revenue',revenueLabelFor(ticker),'bar'],['net_profit','LNST','bar'],['roe','ROE','line'],['operating_cash_flow','CFO','bar'],['pb','P/B','line'],['equity','Vốn chủ sở hữu','bar']];
       const known=[...new Set(rows.map(r=>r.period))].sort(),index=new Map(rows.map(r=>[r.period,r]));
