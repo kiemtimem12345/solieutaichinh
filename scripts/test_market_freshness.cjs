@@ -17,3 +17,5 @@ console.log('Market scope and freshness controls PASS');
 assert.ok(js.includes("$$('#mainNav a').forEach"),'navigation uses a collection');
 assert.ok(js.includes("$$('[data-commodity-id]', list).forEach"),'commodity buttons use a collection');
 assert.ok(!js.includes("\n    $('#mainNav a').forEach"),'single-element selector cannot be iterated');
+
+assert.ok(js.includes("const metrics = $$('.metric strong', detail);"),'commodity detail uses metric collection');

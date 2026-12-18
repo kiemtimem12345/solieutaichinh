@@ -7,3 +7,5 @@ Macro: CPI/retail/trade/transport Nov; agriculture/labor/property Q3; ports Nov1
 CI PLX failure was collapsed advanced details not opened by old test. Revised test opens details before interacting; retain all existing financial assertions. Pending external rendering/CI/production separately.
 
 Post-merge-composition regression at dc56b3f: browser suite timed out before financial initialization; confirmed setupNavigation used a single selector for collection iteration. Restore all unrelated money/category/navigation code directly from prior 24/25-tested head 0e45540, retain only targeted freshness changes; static regression now checks collection selectors. Widget load label explicitly describes code load, not confirmed quotes.
+
+Follow-up 7d5abfc exposed JavaScript String.replace replacement-string escaping: $$ was reduced to $, affecting collection selectors. Use callback replacements for entire source blocks, restore native loaders directly from pre-composition revision, preserve literal $$, verify both navigation and commodity selectors before commit. No financial JSON changes.
