@@ -49,6 +49,20 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
  assert.ok(layout.frameWidth>0);
 }
 await page.setViewportSize({width:1440,height:1000});
+await page.locator('#hang-hoa [data-domestic-category="metals"]').click();
+assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).endsWith('/gia-thep-hom-nay'));
+assert.equal(await page.locator('#domesticCategoryLinks a').count(),3);
+await page.locator('#hang-hoa [data-domestic-category="energy"]').click();
+assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).endsWith('/gia-xang-dau-hom-nay'));
+await page.locator('#hang-hoa [data-domestic-category="materials"]').click();
+await page.locator('#domesticProductSelect').selectOption('1');
+assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).endsWith('/gia-xi-mang-hom-nay'));
+await page.locator('#hang-hoa [data-domestic-category="overview"]').click();
+assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).endsWith('/gia-ca-thi-truong-viet-nam'));
+await page.locator('#hang-hoa [data-domestic-category="agriculture"]').click();
+await page.locator('#domesticProductSelect').selectOption('1');
+assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-tieu-hom-nay'));
+await page.locator('#domesticProductSelect').selectOption('0');
 await page.screenshot({path:'mbb-quarter-browser.png',fullPage:true});
 assert.deepEqual(errors,[]);
 console.log('MBB browser acceptance checks passed');

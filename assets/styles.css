@@ -717,3 +717,19 @@ main > section.section{padding-block:16px 24px}
  #hang-hoa .commodity-supplemental{margin-left:12px;margin-right:12px}
  #hang-hoa .commodity-daily-layout iframe{height:560px}
 }
+
+/* Domestic commodity subcategories, scoped to the Vietnam price panel. */
+#hang-hoa .domestic-category-browser{min-width:0}
+#hang-hoa .domestic-category-nav{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0 13px;border-bottom:1px solid var(--commodity-border);margin-bottom:12px}
+#hang-hoa .domestic-category-nav button{padding:8px 13px;border:1px solid var(--commodity-border);border-radius:7px;background:var(--commodity-tint);color:var(--commodity-ink);font-size:12px;font-weight:650;min-height:36px}
+#hang-hoa .domestic-category-nav button[aria-pressed="true"]{color:white;background:var(--commodity-accent);border-color:var(--commodity-accent)}
+#hang-hoa .domestic-category-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+#hang-hoa .domestic-category-controls h4{margin:0;color:var(--commodity-ink);font-size:14px}
+#hang-hoa .domestic-category-controls label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--commodity-ink)}
+#hang-hoa .domestic-category-controls select{max-width:100%;padding:7px;border:1px solid var(--commodity-border);border-radius:6px;background:white;color:var(--commodity-ink)}
+#hang-hoa .domestic-category-links{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#hang-hoa .domestic-category-links[hidden]{display:none}
+#hang-hoa .domestic-category-links a{color:var(--commodity-accent);font-size:11px;border:1px solid var(--commodity-border);padding:6px 8px;border-radius:5px}
+#hang-hoa #domesticProductSource{color:var(--commodity-accent)}
+#hang-hoa #domesticCategoryNote{margin:8px 0 0}
+@media(max-width:540px){#hang-hoa .domestic-category-nav button{flex:1 1 42%;white-space:normal}#hang-hoa .domestic-category-controls label{max-width:100%;flex-wrap:wrap}}

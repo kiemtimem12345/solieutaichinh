@@ -42,7 +42,7 @@ assert.ok(css.includes('#hang-hoa .commodity-market-split{width:100%;grid-templa
 assert.ok(css.includes('--commodity-header:#e8e5fb'));
 assert.ok(css.includes('max-width:none;height:560px'));
 assert.ok(html.includes('class="commodity-supplemental"'));
-assert.ok(html.includes('https://www.thitruonghanghoa.com/nhung/gia-ca-thi-truong-viet-nam'));
+assert.ok(js.includes('https://www.thitruonghanghoa.com/nhung/gia-ca-thi-truong-viet-nam'));
 assert.ok(js.includes("https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js"));
 
 // Remove the old gold history panel only; retain gold data and provider quotes.
@@ -56,3 +56,11 @@ assert.ok(html.includes('Xem thêm giá xăng dầu điều hành và xuất nh�
 const historicalCategories=JSON.parse(fs.readFileSync('data/category-data.json','utf8')).data;
 for(const category of ['gold-doji-buy','gold-btmc-buy','gold-btmc-sell'])assert.ok(historicalCategories.some(row=>row.category===category),category+' retained');
 assert.ok(js.includes('CMCMARKETS:GOLD'),'online gold retained');
+
+// Four subcategories plus overview; all numeric values are rendered by authorized embeds.
+const categoryRegistry=vm.runInNewContext(js.split('// BEGIN domestic commodity category registry (provider-published embeds only)')[1].split('// END domestic commodity category registry')[0]+'\nDOMESTIC_COMMODITY_GROUPS');
+assert.equal(categoryRegistry.map(g=>g.id).join(','),'agriculture,metals,energy,materials,overview');
+assert.equal(categoryRegistry.flatMap(g=>g.items).length,16);
+for(const g of categoryRegistry){assert.ok(html.includes('data-domestic-category="'+g.id+'"'));for(const item of g.items){assert.ok(item.embed.startsWith('https://www.thitruonghanghoa.com/nhung/'));assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam'));}}
+assert.ok(html.includes('id="domesticProductSelect"'));
+assert.ok(js.includes('setupDomesticCommodityCategories();'));

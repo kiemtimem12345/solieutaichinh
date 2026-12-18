@@ -901,6 +901,182 @@
     ],
     forexOnlineQuotes:[{name:'Ngoại hối quốc tế',symbols:['EURUSD','GBPUSD','USDJPY','USDCHF','AUDUSD','USDCAD'].map(symbol=>({name:'FX:'+symbol,displayName:symbol.slice(0,3)+'/'+symbol.slice(3)}))}]
   };
+  // BEGIN domestic commodity category registry (provider-published embeds only)
+  const DOMESTIC_COMMODITY_GROUPS = [
+  {
+    "id": "agriculture",
+    "name": "Nông sản",
+    "items": [
+      {
+        "label": "Cà phê",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-ca-phe-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-ca-phe-hom-nay"
+      },
+      {
+        "label": "Hồ tiêu",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-tieu-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-tieu-hom-nay"
+      },
+      {
+        "label": "Lúa gạo",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-lua-gao-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-lua-gao-hom-nay"
+      },
+      {
+        "label": "Sầu riêng",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-sau-rieng-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-sau-rieng-hom-nay"
+      },
+      {
+        "label": "Cao su",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-cao-su-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-cao-su-hom-nay"
+      },
+      {
+        "label": "Hạt điều",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-hat-dieu-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-hat-dieu-hom-nay"
+      },
+      {
+        "label": "Heo hơi",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-heo-hoi-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-heo-hoi-hom-nay"
+      },
+      {
+        "label": "Thủy sản",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-thuy-san-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thuy-san-hom-nay"
+      }
+    ],
+    "links": [
+      [
+        "Thị trường nông sản",
+        "https://thitruongnongsan.gov.vn/vn/nguonwmy.aspx"
+      ],
+      [
+        "Bảng giá nông sản",
+        "https://banggianongsan.com/"
+      ]
+    ]
+  },
+  {
+    "id": "metals",
+    "name": "Kim loại",
+    "items": [
+      {
+        "label": "Thép xây dựng",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-thep-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thep-hom-nay"
+      }
+    ],
+    "links": [
+      [
+        "Vàng trong nước – giá niêm yết",
+        "https://www.thitruonghanghoa.com/ty-gia/danh-sach-ty-gia-vang-va-ngoai-te"
+      ],
+      [
+        "Bạc Phú Quý – giá niêm yết",
+        "https://giabac.phuquygroup.vn/"
+      ],
+      [
+        "Đồng, nhôm, sắt, inox – giá phế liệu tham khảo",
+        "https://www.thegioididong.com/hoi-dap/bang-gia-phe-lieu-1606808"
+      ]
+    ]
+  },
+  {
+    "id": "energy",
+    "name": "Năng lượng",
+    "items": [
+      {
+        "label": "Xăng dầu",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-xang-dau-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-xang-dau-hom-nay"
+      }
+    ],
+    "links": []
+  },
+  {
+    "id": "materials",
+    "name": "Vật liệu xây dựng – hóa chất",
+    "items": [
+      {
+        "label": "Phân bón (Urê, DAP, NPK, Kali)",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-phan-bon-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-phan-bon-hom-nay"
+      },
+      {
+        "label": "Xi măng",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-xi-mang-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-xi-mang-hom-nay"
+      },
+      {
+        "label": "Cát xây dựng",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-cat-xay-dung-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-cat-xay-dung-hom-nay"
+      },
+      {
+        "label": "Đá xây dựng",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-da-xay-dung-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-da-xay-dung-hom-nay"
+      },
+      {
+        "label": "Gạch xây dựng",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-gach-xay-dung-hom-nay",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-gach-xay-dung-hom-nay"
+      }
+    ],
+    "links": [
+      [
+        "Thông báo giá VLXD TP.HCM tháng 11/2026 (công bố 09/12)",
+        "https://dutoanf1.com.vn/ho-chi-minh-gia-vat-lieu-thang-11-nam-2026/"
+      ]
+    ]
+  },
+  {
+    "id": "overview",
+    "name": "Tổng hợp",
+    "items": [
+      {
+        "label": "Tất cả mặt hàng",
+        "embed": "https://www.thitruonghanghoa.com/nhung/gia-ca-thi-truong-viet-nam",
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam"
+      }
+    ],
+    "links": []
+  }
+];
+  // END domestic commodity category registry
+  function setupDomesticCommodityCategories(){
+    const host=document.querySelector('#hang-hoa .domestic-category-browser');
+    if(!host)return;
+    const buttons=[...host.querySelectorAll('[data-domestic-category]')],select=$('#domesticProductSelect'),frame=$('#domesticCommodityFrame'),title=$('#domesticCategoryTitle'),source=$('#domesticProductSource'),links=$('#domesticCategoryLinks'),note=$('#domesticCategoryNote');
+    if(!select||!frame||!title||!source||!links||!note)return;
+    let group=DOMESTIC_COMMODITY_GROUPS[0];
+    function selectProduct(){
+      const item=group.items[Number(select.value)];
+      if(!item)return;
+      if(frame.getAttribute('src')!==item.embed)frame.src=item.embed;
+      frame.title=item.label+' – bảng giá Việt Nam';
+      source.href=item.source;source.textContent=item.label+' – Thị Trường Hàng Hóa';
+    }
+    function selectGroup(id){
+      const next=DOMESTIC_COMMODITY_GROUPS.find(g=>g.id===id);if(!next)return;group=next;
+      buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.domesticCategory===id)));
+      title.textContent=group.name;select.replaceChildren();
+      group.items.forEach((item,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=item.label;select.append(option);});
+      select.value='0';
+      links.replaceChildren();
+      group.links.forEach(([label,url])=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';links.append(a);});
+      links.hidden=!group.links.length;
+      note.textContent=id==='metals'?'Thép hiển thị khi nguồn có giá; vàng, bạc và phế liệu mở bảng nguồn riêng. Không dùng giá thế giới thay giá Việt Nam.':id==='materials'?'Giá vật liệu có thể theo tháng hoặc địa phương. Hóa chất hiện có phân bón; không tự tạo giá hóa chất công nghiệp.':id==='energy'?'Giá bán theo địa phương và kỳ điều hành; xem thêm bảng giá điều hành chính thức bên dưới.':'Chọn mặt hàng để xem bảng giá theo khu vực và ngày công bố.';
+      selectProduct();
+    }
+    buttons.forEach(button=>button.addEventListener('click',()=>selectGroup(button.dataset.domesticCategory)));
+    select.addEventListener('change',selectProduct);
+    selectGroup(group.id);
+  }
+
   function setupOnlineQuotes(){
     for(const [id,symbolsGroups] of Object.entries(ONLINE_QUOTE_GROUPS)){
       const host=document.getElementById(id),status=document.getElementById(id+'Status');
@@ -4026,6 +4202,7 @@
     setupNavigation();
     loadOverviewKpis();
     setupOnlineQuotes();
+    setupDomesticCommodityCategories();
     setupFinancials();
     setupReportQueue();
     setupResearchLibrary();
