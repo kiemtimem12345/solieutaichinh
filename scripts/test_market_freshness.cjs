@@ -77,3 +77,24 @@ assert.equal(JSON.stringify(categoryRegistry),JSON.stringify(JSON.parse(fs.readF
 assert.equal(categoryRegistry.find(g=>g.id==='meat-seafood').name,'Chăn nuôi – thủy sản');
 assert.ok(html.includes('>Chăn nuôi – thủy sản</button>'));
 assert.ok(!html.includes('>Thịt – Thủy sản</button>'));
+
+// Supplement missing global commodity products with source-backed monthly benchmarks, never live quotes.
+const wb=rows.filter(r=>String(r.id).startsWith('wb-monthly-'));
+assert.equal(wb.length,60);
+assert.equal(new Set(wb.map(r=>r.id)).size,60);
+assert.deepEqual(Object.fromEntries(['agriculture','metals','energy','materials','meat-seafood'].map(g=>[g,wb.filter(r=>r.group===g).length])),{agriculture:29,metals:10,energy:8,materials:10,'meat-seafood':3});
+for(const r of wb){assert.equal(r.scope,'global');assert.equal(r.isRealtime,false);assert.equal(r.priceType,'monthly_average');assert.equal(r.frequency,'monthly');assert.ok(r.sourceUrl.startsWith('https://thedocs.worldbank.org/'));assert.ok(r.referenceUrl.startsWith('https://www.thitruonghanghoa.com/'));assert.equal(r.releaseDate,'2026-12-02');assert.deepEqual(r.observations.map(o=>o.date),['2026-09-30','2026-10-31','2026-11-30']);assert.ok(r.observations.every(o=>Number.isFinite(o.value)&&o.value>0));assert.equal(r.value,r.observations.at(-1).value);assert.equal(r.date,r.observations.at(-1).date);}
+for(const [id,value,unit] of [['urea',414.4,'USD/tấn'],['nickel',15646,'USD/tấn'],['gas-eu',28.37,'USD/MMBtu'],['rubber-tsr20',2.42,'USD/kg'],['plywood',343.4,'US cent/tấm']]){const r=wb.find(x=>x.id==='wb-monthly-'+id);assert.equal(r.value,value);assert.equal(r.unit,unit);}
+assert.equal([...html.matchAll(/data-global-reference-group="([^"]+)"/g)].map(m=>m[1]).join(','),'agriculture,metals,energy,materials,meat-seafood');
+assert.ok(html.includes('id="globalCommodityReference"')&&js.includes('renderGlobalCommodityReference();'));
+assert.ok(html.includes('World Bank – Pink Sheet')&&html.includes('Báo cáo đối chiếu Thị Trường Hàng Hóa'));
+
+// Render the real function with a minimal DOM to catch incorrect selectors or date/URL parsing.
+const viewNodes={'#globalCommodityReference':{},'#globalCommodityReferenceStatus':{},'#globalReferenceOfficialSource':{},'#globalReferenceRelease':{}};
+const viewButtons=['agriculture','metals','energy','materials','meat-seafood'].map(group=>({dataset:{globalReferenceGroup:group},getAttribute:()=>group==='metals'?'true':'false'}));
+const renderCode=js.split('  // World Bank published monthly averages')[1].split('  function updateMarketSource')[0].replace(/^.*?\n/,'');
+vm.runInNewContext(renderCode+'\nrenderGlobalCommodityReference();',{state:{commodities:rows},$:key=>viewNodes[key],$$:()=>viewButtons,escapeHtml:v=>String(v),fmt:v=>v===null?'—':String(v),dateFmt:v=>v});
+assert.equal((viewNodes['#globalCommodityReference'].innerHTML.match(/<tr>/g)||[]).length,11);
+assert.ok(viewNodes['#globalCommodityReference'].innerHTML.includes('11/2026'));
+assert.ok(viewNodes['#globalCommodityReference'].innerHTML.includes('Nickel'));
+assert.equal(viewNodes['#globalCommodityReferenceStatus'].textContent,'10 mặt hàng · 11/2026');

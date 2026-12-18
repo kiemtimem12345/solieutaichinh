@@ -733,3 +733,13 @@ main > section.section{padding-block:16px 24px}
 #hang-hoa #domesticProductSource{color:var(--commodity-accent)}
 #hang-hoa #domesticCategoryNote{margin:8px 0 0}
 @media(max-width:540px){#hang-hoa .domestic-category-nav button{flex:1 1 42%;white-space:normal}#hang-hoa .domestic-category-controls label{max-width:100%;flex-wrap:wrap}}
+
+/* Published monthly commodity reference, visually separate from live quotes. */
+#hang-hoa .global-reference-panel{margin:12px 0 16px;min-width:0}
+#hang-hoa .global-reference-scroll{max-height:460px;overflow:auto;overscroll-behavior:contain}
+#hang-hoa .global-reference-table{font-size:12px;white-space:nowrap}
+#hang-hoa .global-reference-table thead th{position:sticky;top:0;z-index:1;background:var(--commodity-header);color:var(--commodity-ink)}
+#hang-hoa .global-reference-table td:nth-child(2),#hang-hoa .global-reference-table th:nth-child(2){text-align:left;color:#626080}
+#hang-hoa .global-reference-table td a{color:var(--commodity-ink);text-decoration:underline;text-decoration-color:#c4bde3;text-underline-offset:2px}
+#hang-hoa .global-reference-table td.reference-up{color:#16804a}#hang-hoa .global-reference-table td.reference-down{color:#bd3b48}
+#hang-hoa .global-reference-panel p.small{margin:9px 0 0}

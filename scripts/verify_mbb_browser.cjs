@@ -77,6 +77,15 @@ assert.equal(await page.locator('#domesticProductSelect option').count(),6);
 await page.locator('#domesticProductSelect').selectOption('1');
 assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-tieu-hom-nay'));
 await page.locator('#domesticProductSelect').selectOption('0');
+await page.waitForFunction(()=>document.querySelectorAll('#globalCommodityReference tbody tr').length===29);
+for(const [g,count,example] of [['metals',10,'Nickel'],['energy',8,'LNG Nhật Bản'],['materials',10,'Urê Đông Âu'],['meat-seafood',3,'Thịt bò'],['agriculture',29,'Cao su TSR20']]){
+ await page.locator('[data-global-reference-group="'+g+'"]').click();
+ assert.equal(await page.locator('#globalCommodityReference tbody tr').count(),count);
+ assert.ok((await page.locator('#globalCommodityReference').innerText()).includes(example));
+ assert.ok((await page.locator('#globalCommodityReference thead').innerText()).includes('11/2026'));
+ assert.equal(await page.locator('[data-global-reference-group="'+g+'"]').getAttribute('aria-pressed'),'true');
+}
+assert.ok((await page.locator('#globalReferenceRelease').innerText()).includes('bình quân tháng'));
 await page.screenshot({path:'mbb-quarter-browser.png',fullPage:true});
 assert.deepEqual(errors,[]);
 console.log('MBB browser acceptance checks passed');

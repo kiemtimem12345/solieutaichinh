@@ -414,6 +414,56 @@
         "source_index": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam",
         "note": "All 19 source categories assigned once. Retail fruit/vegetables separate from primary agricultural products. Shrimp may be missing/stale, no synthetic price."
       }
+    },
+    "global_monthly_reference": {
+      "reviewed_on": "2026-12-18",
+      "source": "World Bank Pink Sheet (public monthly dataset), matched to commodity catalog and monthly report of Thị Trường Hàng Hóa",
+      "reference_url": "https://www.thitruonghanghoa.com/bao-cao-thi-truong-the-gioi/2026-11",
+      "source_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "license_terms": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+      "release_date": "2026-12-02",
+      "latest_period": "2026-11",
+      "series_count": 60,
+      "update": "monthly release, new verified snapshot required; no claim of automated updates",
+      "policy": "Use published monthly observations with units and period. Do not substitute daily prices or republish exchange feeds without permission; link unmatched commodities instead. Existing domestic embeds and live quote provider unchanged.",
+      "unmatched_source_links": [
+        {
+          "label": "Bột gỗ",
+          "url": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-bot-go-the-gioi"
+        },
+        {
+          "label": "Dầu hạt cải",
+          "url": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-dau-hat-cai-the-gioi"
+        },
+        {
+          "label": "Dầu hướng dương",
+          "url": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-dau-huong-duong-the-gioi"
+        },
+        {
+          "label": "Dừa khô",
+          "url": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-dua-kho-the-gioi"
+        },
+        {
+          "label": "Lúa mạch",
+          "url": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-lua-mach-the-gioi"
+        },
+        {
+          "label": "Thuốc lá",
+          "url": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-thuoc-la-nhap-khau-my"
+        },
+        {
+          "label": "Gạo giao dịch",
+          "url": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-gao-the-gioi"
+        },
+        {
+          "label": "Thịt heo",
+          "url": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-thit-heo-the-gioi"
+        },
+        {
+          "label": "Tôm Mexico",
+          "url": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-tom-mexico"
+        }
+      ]
     }
   },
   "freshness_audit": {
