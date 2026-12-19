@@ -1201,7 +1201,7 @@
 
   // BEGIN daily stock valuation — a separate verified session, never a quarterly row.
   function deriveDailyStockMetrics(symbol, quote, rows, event, today) {
-    const result = { price:null, date:null, stale:false, cap:null, pb:null, eps:null, pe:null, period:null, event:null };
+    const result = { price:null, date:null, stale:false, cap:null, pb:null, eps:null, pe:null, period:null, event:null, scope:null, pbBasis:null };
     const positive = v => typeof v === 'number' && Number.isFinite(v) && v > 0;
     const validDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0,10)===d;
     if (!quote || quote.symbol!==symbol || !validDay(quote.date) || !validDay(today) || quote.date>today ||
@@ -1215,15 +1215,20 @@
     const numberPeriod = p => /^\d{4}-Q[1-4]$/.test(p||'') ? Number(p.slice(0,4))*4+Number(p.slice(-1))-1 : -1;
     const safeRows=rows.filter(r=>r && r.symbol===symbol && numberPeriod(r.period)>=0 &&
       r.source_validation?.source_scope_verified!==false && r.source_validation?.scope_validation_required!==true &&
-      !/pending|unverified|manual_review_required/i.test(r.verification_status||''));
-    const latest=safeRows.slice().sort((a,b)=>numberPeriod(b.period)-numberPeriod(a.period))[0];
+      !/unverified|manual_review_required|auto_pending_extraction/i.test(r.verification_status||''));
+    const latest=safeRows.slice().sort((a,b)=>numberPeriod(b.period)-numberPeriod(a.period)).find(r=>r.source_validation?.pb_basis && positive(r.pb));
     if (!latest) return result;
     result.period=latest.period;
     const basis=latest.source_validation?.pb_basis;
+    result.scope=basis.scope || 'consolidated';
+    result.pbBasis=basis.basis_type||'standard';
     const shares=basis?.ordinary_shares_outstanding;
     const sharesVerified=Number.isSafeInteger(shares) && shares>0 && shares===latest.shares_outstanding;
     if (sharesVerified && positive(latest.market_cap)) result.cap=result.price*shares/1e6;
-    if (basis && positive(latest.bvps) && positive(latest.pb)) result.pb=result.price/latest.bvps;
+    let bvps=latest.bvps;
+    if (basis.basis_type==='ordinary_book_capital_less_reported_preferred_contribution') bvps=latest.bvps_common_book_vnd;
+    if (basis.basis_type==='reported_accounting_shares_capital_recognition_pending') bvps=latest.bvps_accounting_capital_vnd ?? latest.bvps;
+    if (sharesVerified && positive(bvps) && positive(latest.pb)) result.pb=result.price/bvps;
     if (sharesVerified && event?.symbol===symbol && event.report_period===latest.period &&
       validDay(event.event_date) && event.event_date<=quote.date &&
       event.verification==='issuer_confirmed_allocation_registration_unverified' &&
@@ -1233,17 +1238,23 @@
       result.cap=result.price*event.after_shares/1e6;result.event=event;
     }
     // TTM reference, not statutory EPS: four discrete quarters / latest reported shares.
-    if (sharesVerified) {
+    if (sharesVerified && !basis.pending_capital_recognition && !positive(basis.preferred_shares)) {
       let sum=0,complete=true;
       for (let i=0;i<4;i++) {
         const candidates=safeRows.filter(r=>numberPeriod(r.period)===numberPeriod(latest.period)-i);
         const r=candidates[0];
         const units=String(r?.unit||'').toLowerCase().trim();
         const factor=/^(triệu vnd|million vnd|triệu đồng)$/.test(units)?1e6:/^(tỷ vnd|billion vnd|tỷ đồng)$/.test(units)?1e9:/^(vnd|đồng)$/.test(units)?1:null;
-        if (candidates.length!==1 || !factor || typeof r.net_profit_attributable!=='number' || !Number.isFinite(r.net_profit_attributable) ||
-          !/verified|reconciled/.test(r.verification_status||'') ||
-          r.financial_line_items_rejected_fields?.includes('net_profit_attributable')) {complete=false;break;}
-        sum+=r.net_profit_attributable*factor;
+        const rb=r?.source_validation?.pb_basis;
+        const allowNet=rb?.nci_applicable===false || rb?.nci_million_vnd===0;
+        const parent=typeof r?.net_profit_attributable==='number';
+        const key=parent?'net_profit_attributable':'net_profit';
+        const profit=parent?r.net_profit_attributable:allowNet?r?.net_profit:null;
+        if (candidates.length!==1 || !factor || typeof profit!=='number' || !Number.isFinite(profit) ||
+          !/verified|reconciled|crosschecked|exact_vnd|issuer_signed/.test(r.verification_status||'') ||
+          /pending|unverified|manual_review_required/.test(r.verification_status||'') ||
+          r.financial_line_items_rejected_fields?.includes(key)) {complete=false;break;}
+        sum+=profit*factor;
       }
       if (complete) {result.eps=sum/shares; if(result.eps>0)result.pe=result.price/result.eps;}
     }
@@ -1934,7 +1945,15 @@
     }
     function applyDailyProfile(ticker) {
       const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-      const rows=rowsForBasis(ticker,'consolidated').filter(r=>!hasUnverifiedReportScope(r)&&hasCoreFinancialData(r));
+      // Valuation always uses the consolidated issuer basis where available,
+      // otherwise explicitly documented standalone/issuer-only basis.
+      const available=rowsFor(ticker).filter(r=>!hasUnverifiedReportScope(r)&&hasCoreFinancialData(r));
+      const declaredScope=r=>String(r.source_validation?.pb_basis?.scope||r.source_validation?.source_scope||'').toLowerCase();
+      const own=r=>/issuer_standalone|^separate$|parent_company/.test(declaredScope(r));
+      const group=r=>!own(r)&&(/consolidated|hợp nhất/.test(declaredScope(r))||/consolidated|hợp nhất/i.test(r.report_type||''));
+      const consolidated=available.filter(group);
+      const standalone=available.filter(r=>own(r)||(!group(r)&&/riêng|báo cáo doanh nghiệp/i.test(r.report_type||'')));
+      const rows=consolidated.some(r=>r.source_validation?.pb_basis)?consolidated:standalone.length?standalone:rowsForBasis(ticker,'consolidated').filter(r=>!hasUnverifiedReportScope(r)&&hasCoreFinancialData(r));
       const m=deriveDailyStockMetrics(ticker,dailyQuoteSnapshot?.quotes?.[ticker],rows,dailyQuoteSnapshot?.capital_events?.[ticker],today);
       const set=(id,value,title='')=>{const e=document.getElementById(id);if(e){e.textContent=value;e.title=title;}};
       const dateText=d=>d.split('-').reverse().join('/');
@@ -1947,9 +1966,11 @@
       }
       const when='Đóng cửa '+dateText(m.date)+(m.stale?' · Dữ liệu cũ':'')+' · VNDIRECT/CafeF';
       const period=m.period?displayPeriod(m.period):'chưa có BCTC đủ cơ sở';
-      let note='Định giá tham chiếu theo BCTC '+period+'; EPS 4 quý / số CP cuối kỳ, không phải EPS công bố.';
+      let note='Định giá tham chiếu theo BCTC '+period+(m.scope && /standalone|separate|parent_company/.test(m.scope)?' (riêng lẻ/doanh nghiệp)':'')+'; EPS 4 quý / số CP cuối kỳ, không phải EPS công bố.';
+      if(m.pbBasis==='reported_accounting_shares_capital_recognition_pending')note+=' P/B theo vốn đã ghi nhận, chưa phản ánh toàn bộ CP tăng vốn; không suy ra vốn hóa.';
+      if(m.pbBasis==='ordinary_book_capital_less_reported_preferred_contribution')note+=' P/B trên vốn kế toán cổ phần phổ thông; quyền ưu đãi ngoài vốn góp chưa định lượng.';
       if(m.event)note+=' Vốn hóa theo CP đã phân phối '+dateText(m.event.event_date)+' (chưa xác minh đăng ký); P/B và EPS theo BCTC trước phát hành.';
-      else note+=' Vốn hóa theo số CP BCTC.';
+      else if(m.cap!==null)note+=' Vốn hóa theo số CP BCTC.';
       set('stockProfilePrice',fmt(m.price,0)+' đ');set('stockProfilePriceDate',when);
       set('stockProfileDailyBasis',note,m.event?.source_url||'');
       set('stockStatMarketPeriod',when);

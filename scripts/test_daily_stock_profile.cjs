@@ -13,5 +13,7 @@ assert.equal(calc('MBB',q,mbb.slice(-3),null,today).eps,null);
 const loss=mbb.map(r=>({...r,net_profit_attributable:-1}));assert.equal(calc('MBB',q,loss,null,today).pe,null);
 assert.equal(calc('MBB',q,mbb,null,'2090-01-01').stale,true);
 assert.equal(calc('MBB',{...q,sources:[]},mbb,null,today).price,null);
+const special=mbb.map(r=>({...r}));const last=special.at(-1);special[special.length-1]={...last,bvps:null,bvps_accounting_capital_vnd:15000,market_cap:null,source_validation:{...last.source_validation,pb_basis:{...last.source_validation.pb_basis,basis_type:'reported_accounting_shares_capital_recognition_pending',pending_capital_recognition:true}}};
+const sh=calc('MBB',q,special,null,today);assert.equal(sh.cap,null);assert.equal(sh.pb,q.close_vnd/15000);assert.equal(sh.eps,null);
 assert.equal(Object.keys(data.quotes).length,32);
 console.log('PASS 32 verified quote rows, current price, MBB issuance, financial quarter preservation, TTM and negative controls');
