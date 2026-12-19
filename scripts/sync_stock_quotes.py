@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Read-only daily Vietnamese closing prices. Keep audited quarter snapshots untouched."""
+import argparse, concurrent.futures, hashlib, json, re
+from datetime import date, datetime, timedelta
+from decimal import Decimal
+from pathlib import Path
+from urllib.parse import urlencode, urlsplit
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+
+VN = ZoneInfo("Asia/Ho_Chi_Minh")
+PROVIDERS = ("vndirect", "cafef")
+
+def trading_cutoff(now):
+    local=now.astimezone(VN)
+    end=local.date() if (local.hour,local.minute)>=(16,15) else local.date()-timedelta(days=1)
+    while end.weekday()>=5: end-=timedelta(days=1)
+    return end
+
+def source_url(symbol, provider, end):
+    if provider=="vndirect":
+        return "https://api-finfo.vndirect.com.vn/v4/stock_prices?"+urlencode({"q":"code:"+symbol,"sort":"date:desc","size":15})
+    return "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?"+urlencode({"Symbol":symbol,"StartDate":(end-timedelta(days=14)).strftime("%m/%d/%Y"),"EndDate":end.strftime("%m/%d/%Y"),"PageIndex":1,"PageSize":20})
+
+def as_vnd(value):
+    n=Decimal(str(value))*1000
+    if not n.is_finite() or n<=0 or n!=n.to_integral_value() or n>10000000: raise ValueError("Invalid raw VND quote")
+    return int(n)
+
+def parse_response(body,symbol,provider,end):
+    doc=json.loads(body,parse_float=Decimal)
+    rows=doc["data"] if provider=="vndirect" else doc["Data"]["Data"]
+    if not isinstance(rows,list): raise ValueError("Invalid rows")
+    parsed={}
+    for row in rows:
+        if provider=="vndirect":
+            if row.get("code")!=symbol: raise ValueError("Unexpected symbol")
+            if row.get("floor") not in ("HOSE","HNX","UPCOM"): raise ValueError("Unexpected floor")
+            when=date.fromisoformat(row["date"])
+            fields=("close","open","high","low")
+        else:
+            if row.get("Symbol")!=symbol: raise ValueError("Unexpected symbol")
+            when=datetime.strptime(row["Ngay"],"%d/%m/%Y").date()
+            fields=("GiaDongCua","GiaMoCua","GiaCaoNhat","GiaThapNhat")
+        if when>end or when<end-timedelta(days=14) or when.weekday()>=5: continue
+        close=as_vnd(row[fields[0]])
+        prices={"close_vnd":close}
+        for field,key in zip(fields[1:],("open_vnd","high_vnd","low_vnd")):
+            if row.get(field) is not None:
+                try: prices[key]=as_vnd(row[field])
+                except (ValueError,ArithmeticError): pass
+        if "low_vnd" in prices and "high_vnd" in prices and not prices["low_vnd"]<=close<=prices["high_vnd"]: raise ValueError("Inconsistent OHLC")
+        d=when.isoformat()
+        if d in parsed and parsed[d]!=prices: raise ValueError("Conflicting duplicate day")
+        parsed[d]=prices
+    return parsed
+
+def retrieve(symbol,provider,end):
+    url=source_url(symbol,provider,end)
+    try:
+        req=Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"application/json"})
+        with urlopen(req,timeout=20) as resp:
+            if urlsplit(resp.url).scheme!="https" or urlsplit(resp.url).hostname not in ("api-finfo.vndirect.com.vn","cafef.vn","www.cafef.vn"): raise ValueError("Unexpected redirect")
+            body=resp.read(1000001)
+        if len(body)>1000000: raise ValueError("Response too large")
+        return {"provider":provider,"url":url,"sha256":hashlib.sha256(body).hexdigest(),"quotes":parse_response(body,symbol,provider,end)}
+    except Exception as exc:
+        return {"provider":provider,"url":url,"error":str(exc)[:180],"quotes":{}}
+
+def verified(symbol, results, end):
+    a,b=results
+    if not a["quotes"] or not b["quotes"]: return None
+    day=max(a["quotes"])
+    # Do not silently fall back to an older common day if one provider has a newer day.
+    if day!=max(b["quotes"]):return None
+    if date.fromisoformat(day)>end or (end-date.fromisoformat(day)).days>7:return None
+    av,bv=a["quotes"][day],b["quotes"][day]
+    if av["close_vnd"] != bv["close_vnd"]:return None
+    # Where both providers have an OHLC field, require agreement; price-only
+    # publication deliberately does not infer exchange/lot volume or adjusted prices.
+    if any(av[k]!=bv[k] for k in av.keys()&bv.keys()):return None
+    def evidence(src,price):return {"provider":src["provider"],"url":src["url"],"sha256":src["sha256"],"close_vnd":price}
+    return {"symbol":symbol,"date":day,"close_vnd":av["close_vnd"],"unit":"VND/cp","kind":"unadjusted_close","verification":"two_source_match","sources":[evidence(a,av["close_vnd"]),evidence(b,bv["close_vnd"])]}
+
+def validate_snapshot(doc,symbols,end):
+    if doc.get("schema_version")!=1 or not isinstance(doc.get("quotes"),dict) or set(doc["quotes"])-set(symbols):raise ValueError("Invalid snapshot schema or symbols")
+    for symbol,row in doc["quotes"].items():
+        if row.get("symbol")!=symbol or row.get("unit")!="VND/cp" or row.get("kind")!="unadjusted_close" or type(row.get("close_vnd"))!=int or not 0<row["close_vnd"]<=10000000:raise ValueError("Invalid quote")
+        when=date.fromisoformat(row["date"])
+        if when>end or when.weekday()>=5: raise ValueError("Unexpected quote date")
+        src=row.get("sources",[])
+        if row.get("verification")!="two_source_match" or len(src)<2 or len({s["provider"] for s in src})<2 or any(s.get("close_vnd")!=row["close_vnd"] or not s.get("url","").startswith("https://") for s in src):raise ValueError("Insufficient independent evidence")
+    return doc
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--input",default="data/stock-quotes.json")
+    p.add_argument("--output",required=True)
+    args=p.parse_args()
+    now=datetime.now(VN);end=trading_cutoff(now)
+    symbols=sorted(x.stem.removeprefix("financials-") for x in Path("data").glob("financials-*.json"))
+    if len(symbols)!=32:raise ValueError("Unexpected ticker universe")
+    prior=Path(args.input)
+    old=validate_snapshot(json.loads(prior.read_text()) if prior.exists() else {"schema_version":1,"quotes":{}},symbols,end)
+    quotes=dict(old["quotes"])
+    tasks=[(s,p,end) for s in symbols for p in PROVIDERS]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        found=list(pool.map(lambda x:retrieve(*x),tasks))
+    failed=[]
+    for i,symbol in enumerate(symbols):
+        rs=found[2*i:2*i+2];row=verified(symbol,rs,end)
+        if row is None:
+            failed.append(symbol)
+            print("UNVERIFIED",symbol,json.dumps([{"provider":r["provider"],"error":r.get("error"),"latest":max(r["quotes"],default=None),"last":r["quotes"].get(max(r["quotes"],default=""))} for r in rs],ensure_ascii=False))
+            continue
+        previous=quotes.get(symbol)
+        if previous and row["date"]<=previous["date"]:continue # immutable prior verified session
+        quotes[symbol]=row
+        print("QUOTE",json.dumps(row,ensure_ascii=False,separators=(",",":")))
+    doc=old if quotes==old["quotes"] else {"schema_version":1,"fetched_at":now.isoformat(),"quotes":quotes}
+    validate_snapshot(doc,symbols,end)
+    out=Path(args.output);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n")
+    print("SUMMARY",json.dumps({"cutoff":end.isoformat(),"verified":len(quotes),"latest_session":sum(r["date"]==end.isoformat() for r in quotes.values()),"unverified":failed}))
+if __name__=="__main__":main()
