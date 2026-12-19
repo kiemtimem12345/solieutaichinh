@@ -23,8 +23,8 @@ VERIFY_TOKEN = (os.environ.get("GITHUB_SHA") or "local-verify")[:16]
 def validate_checkout():
     snapshots = sorted(Path("data").glob("*.json"))
     financial = [p for p in snapshots if p.name.startswith("financials-")]
-    if len(snapshots) != 41 or len(financial) != 32:
-        raise ValueError(f"Expected 41 JSON (32 financial); got {len(snapshots)} ({len(financial)} financial)")
+    if len(snapshots) != 42 or len(financial) != 32:
+        raise ValueError(f"Expected 42 JSON (32 financial); got {len(snapshots)} ({len(financial)} financial)")
     for path in snapshots:
         obj = json.loads(path.read_text(encoding="utf-8"))
         if path.name.startswith("financials-"):
@@ -36,6 +36,13 @@ def validate_checkout():
             periods = {str(x.get("period", "")) for x in rows}
             if len(periods) > 20 or any(not re.fullmatch(r"20\d\d-Q[1-4]", p) or p < "2025-Q1" for p in periods):
                 raise ValueError("Period scope violates 2025-Q1 cutoff or 20-period limit: " + path.name)
+    try:
+        from scripts.sync_stock_quotes import validate_snapshot, trading_cutoff, VN
+    except ImportError:
+        from sync_stock_quotes import validate_snapshot, trading_cutoff, VN
+    from datetime import datetime
+    validate_snapshot(json.loads(Path("data/stock-quotes.json").read_text()),
+                      [p.stem.removeprefix("financials-") for p in financial], trading_cutoff(datetime.now(VN)))
     js = Path("assets/app.js").read_text(encoding="utf-8")
     if js.find("{ url: 'data/'") == -1 or "kiemtimem123/so-lieu" in js:
         raise ValueError("App JS does not prefer the correct local data source")
@@ -97,7 +104,7 @@ def main():
         print(f"::error::Production HTTP/SHA256 verification FAILED: {len(failures)}/{len(targets)} checks")
         return 1
     print(f"PASS: {len(targets)}/{len(targets)} HTTPS URLs serve exact tracked Git content (SHA256).")
-    print("PASS: original homepage HTML, JS, CSS and all 41 JSON files (32 financial + 9 auxiliary).")
+    print("PASS: original homepage HTML, JS, CSS and all 42 JSON files (32 financial + 10 auxiliary).")
     print("PASS: same-origin data is primary; GitHub fallback repo corrected; <=20 periods from 2025-Q1.")
     return 0
 

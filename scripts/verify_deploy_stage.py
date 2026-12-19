@@ -13,7 +13,7 @@ source=ROOT/"data"
 staged=ROOT/"deploy"/"data"
 expected=sorted(source.glob("*.json"))
 produced=sorted(staged.glob("*.json"))
-assert len(expected)==len(produced)==41
+assert len(expected)==len(produced)==42
 assert len([x for x in expected if x.name.startswith("financials-")])==32
 assert [p.name for p in expected]==[p.name for p in produced]
 for a,b in zip(expected,produced):
@@ -33,4 +33,4 @@ assert g["2026-Q1"]["source_validation"]["manually_visual_reviewed"] is True
 assert g["2026-Q2"]["source_validation"]["manually_visual_reviewed"] is True
 assert all(v[p]["source_validation"]["manually_visual_reviewed"] is True for p in ("2025-Q1","2025-Q2","2025-Q3","2025-Q4","2026-Q1","2026-Q2","2026-Q3"))
 assert all("data" == p.parent.name for p in produced)
-print("PASS: 41 staged JSON byte-identical to Git data; includes latest issuer-verified GEG/VDS; no archive rollback possible")
+print("PASS: 42 staged JSON byte-identical to Git data; includes latest issuer-verified GEG/VDS; no archive rollback possible")

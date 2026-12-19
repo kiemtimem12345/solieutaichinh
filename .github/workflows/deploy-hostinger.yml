@@ -20,7 +20,7 @@ jobs:
           node-version: '22'
       - name: Validate finance JSON and archive
         run: python scripts/validate.py
-      - name: Stage only 41 validated JSON files
+      - name: Stage only 42 validated JSON files
         run: python scripts/prepare_deploy.py
       - name: Upload by verified FTPS, without remote deletions
         env:

@@ -17,6 +17,11 @@ for(const id of ["propertyBondsUpdated","propertyBondsTable","propertyBondsChart
 for(const id of ["propertyDataTable","retailDataTable","exportsDataTable","importsDataTable","cpiDataTable","tang-truong-tin-dung","creditGrowthContent","creditGrowthUpdated","domesticCommodityFrame","nguon","stockActualChartGrid"])assert.equal(await page.locator('#'+id).count(),1,id+' retained');
 
 await page.locator('#stockSymbol').selectOption('MBB');
+const daily=JSON.parse(require('node:fs').readFileSync('data/stock-quotes.json','utf8')).quotes.MBB;
+await page.waitForFunction(expected=>document.querySelector('#stockProfilePrice')?.textContent===expected, new Intl.NumberFormat('vi-VN').format(daily.close_vnd)+' đ');
+assert.ok((await page.locator('#stockProfilePriceDate').innerText()).includes(daily.date.split('-').reverse().join('/')));
+await page.waitForFunction(()=>document.querySelector('#stockProfileDailyBasis')?.textContent.includes('Q3/2026')&&document.querySelector('#stockProfileEps')?.textContent!=='—');
+assert.ok((await page.locator('#stockProfileDailyBasis').innerText()).includes('chưa xác minh đăng ký'));
 await page.locator('#stockProfileTabFinance').click();
 await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026')&&document.querySelector('#stockStatementHead')?.textContent.includes('Q1/2025'));
 await page.locator('#stockUnit').selectOption('billion');

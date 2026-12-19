@@ -21,7 +21,7 @@ jobs:
           node-version: '22'
       - name: Validate original archive
         run: python scripts/validate.py
-      - name: Prepare 41 JSON only
+      - name: Prepare 42 JSON only
         run: python scripts/prepare_deploy.py
       - name: Install password authentication helper
         run: sudo apt-get update -qq && sudo apt-get install -y -qq sshpass

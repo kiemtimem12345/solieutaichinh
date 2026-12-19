@@ -1199,6 +1199,69 @@
     render();
   }
 
+  // BEGIN daily stock valuation — a separate verified session, never a quarterly row.
+  function deriveDailyStockMetrics(symbol, quote, rows, event, today) {
+    const result = { price:null, date:null, stale:false, cap:null, pb:null, eps:null, pe:null, period:null, event:null, scope:null, pbBasis:null };
+    const positive = v => typeof v === 'number' && Number.isFinite(v) && v > 0;
+    const validDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0,10)===d;
+    if (!quote || quote.symbol!==symbol || !validDay(quote.date) || !validDay(today) || quote.date>today ||
+      !Number.isInteger(quote.close_vnd) || !positive(quote.close_vnd) || quote.close_vnd>10000000 ||
+      quote.unit!=='VND/cp' || quote.kind!=='unadjusted_close' || quote.verification!=='two_source_match' ||
+      ![1,2,3,4,5].includes(new Date(quote.date).getUTCDay()) ||
+      !Array.isArray(quote.sources) || !['vndirect','cafef'].every(p=>quote.sources.some(s=>s.provider===p && s.close_vnd===quote.close_vnd && /^[a-f0-9]{64}$/.test(s.sha256||'') &&
+        (p==='vndirect'?/^https:\/\/api-finfo\.vndirect\.com\.vn\//:/^https:\/\/(www\.)?cafef\.vn\//).test(s.url||'')))) return result;
+    result.price=quote.close_vnd; result.date=quote.date;
+    result.stale=(Date.parse(today)-Date.parse(quote.date))/86400000>7;
+    const numberPeriod = p => /^\d{4}-Q[1-4]$/.test(p||'') ? Number(p.slice(0,4))*4+Number(p.slice(-1))-1 : -1;
+    const safeRows=rows.filter(r=>r && r.symbol===symbol && numberPeriod(r.period)>=0 &&
+      r.source_validation?.source_scope_verified!==false && r.source_validation?.scope_validation_required!==true &&
+      !/unverified|manual_review_required|auto_pending_extraction/i.test(r.verification_status||''));
+    const latest=safeRows.slice().sort((a,b)=>numberPeriod(b.period)-numberPeriod(a.period)).find(r=>r.source_validation?.pb_basis && positive(r.pb));
+    if (!latest) return result;
+    result.period=latest.period;
+    const basis=latest.source_validation?.pb_basis;
+    result.scope=basis.scope || 'consolidated';
+    result.pbBasis=basis.basis_type||'standard';
+    const shares=basis?.ordinary_shares_outstanding;
+    const sharesVerified=Number.isSafeInteger(shares) && shares>0 && shares===latest.shares_outstanding;
+    if (sharesVerified && positive(latest.market_cap)) result.cap=result.price*shares/1e6;
+    let bvps=latest.bvps;
+    if (basis.basis_type==='ordinary_book_capital_less_reported_preferred_contribution') bvps=latest.bvps_common_book_vnd;
+    if (basis.basis_type==='reported_accounting_shares_capital_recognition_pending') bvps=latest.bvps_accounting_capital_vnd ?? latest.bvps;
+    if (sharesVerified && positive(bvps) && positive(latest.pb)) result.pb=result.price/bvps;
+    if (sharesVerified && event?.symbol===symbol && event.report_period===latest.period &&
+      validDay(event.event_date) && event.event_date<=quote.date &&
+      event.verification==='issuer_confirmed_allocation_registration_unverified' &&
+      event.before_shares===shares && Number.isSafeInteger(event.allocated_shares) && event.allocated_shares>0 &&
+      Number.isSafeInteger(event.after_shares) && event.after_shares===shares+event.allocated_shares &&
+      /^https:\/\/staticfile\.hsx\.vn\//.test(event.source_url||'')) {
+      result.cap=result.price*event.after_shares/1e6;result.event=event;
+    }
+    // TTM reference, not statutory EPS: four discrete quarters / latest reported shares.
+    if (sharesVerified && !basis.pending_capital_recognition && !positive(basis.preferred_shares)) {
+      let sum=0,complete=true;
+      for (let i=0;i<4;i++) {
+        const candidates=safeRows.filter(r=>numberPeriod(r.period)===numberPeriod(latest.period)-i);
+        const r=candidates[0];
+        const units=String(r?.unit||'').toLowerCase().trim();
+        const factor=/^(triệu vnd|million vnd|triệu đồng)$/.test(units)?1e6:/^(tỷ vnd|billion vnd|tỷ đồng)$/.test(units)?1e9:/^(vnd|đồng)$/.test(units)?1:null;
+        const rb=r?.source_validation?.pb_basis;
+        const allowNet=rb?.nci_applicable===false || rb?.nci_million_vnd===0;
+        const parent=typeof r?.net_profit_attributable==='number';
+        const key=parent?'net_profit_attributable':'net_profit';
+        const profit=parent?r.net_profit_attributable:allowNet?r?.net_profit:null;
+        if (candidates.length!==1 || !factor || typeof profit!=='number' || !Number.isFinite(profit) ||
+          !/verified|reconciled|crosschecked|exact_vnd|issuer_signed/.test(r.verification_status||'') ||
+          /pending|unverified|manual_review_required/.test(r.verification_status||'') ||
+          r.financial_line_items_rejected_fields?.includes(key)) {complete=false;break;}
+        sum+=profit*factor;
+      }
+      if (complete) {result.eps=sum/shares; if(result.eps>0)result.pe=result.price/result.eps;}
+    }
+    return result;
+  }
+  // END daily stock valuation
+
   function setupFinancials() {
     const symbolSelect = $('#stockSymbol');
     const yearSelect = $('#stockYear');
@@ -1219,6 +1282,8 @@
         : 'Doanh thu thuần';
     };
     const snapshots = new Map();
+    let dailyQuoteSnapshot = null;
+    let dailyQuoteLoading = false;
     const charts = {};
     let isLoading = false;
 
@@ -1878,6 +1943,57 @@
       }
       note.textContent=ticker+' · '+scope+' · '+unit+' / % · '+periods.length+' quý (từ '+displayPeriod(periods[0])+' đến '+displayPeriod(periods.at(-1))+') · Nguồn BCTC trong dự án. Chỉ hiện các chuỗi đủ mọi quý đã chọn; tăng trưởng cùng kỳ có thể trống nếu thiếu kỳ so sánh. Không dự phóng.';
     }
+    function applyDailyProfile(ticker) {
+      const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+      // Valuation always uses the consolidated issuer basis where available,
+      // otherwise explicitly documented standalone/issuer-only basis.
+      const available=rowsFor(ticker).filter(r=>!hasUnverifiedReportScope(r)&&hasCoreFinancialData(r));
+      const declaredScope=r=>String(r.source_validation?.pb_basis?.scope||r.source_validation?.source_scope||'').toLowerCase();
+      const own=r=>/issuer_standalone|^separate$|parent_company/.test(declaredScope(r));
+      const group=r=>!own(r)&&(/consolidated|hợp nhất/.test(declaredScope(r))||/consolidated|hợp nhất/i.test(r.report_type||''));
+      const consolidated=available.filter(group);
+      const standalone=available.filter(r=>own(r)||(!group(r)&&/riêng|báo cáo doanh nghiệp/i.test(r.report_type||'')));
+      const rows=consolidated.some(r=>r.source_validation?.pb_basis)?consolidated:standalone.length?standalone:rowsForBasis(ticker,'consolidated').filter(r=>!hasUnverifiedReportScope(r)&&hasCoreFinancialData(r));
+      const m=deriveDailyStockMetrics(ticker,dailyQuoteSnapshot?.quotes?.[ticker],rows,dailyQuoteSnapshot?.capital_events?.[ticker],today);
+      const set=(id,value,title='')=>{const e=document.getElementById(id);if(e){e.textContent=value;e.title=title;}};
+      const dateText=d=>d.split('-').reverse().join('/');
+      const labels=[['stockProfileMarketCap','Vốn hóa tham chiếu'],['stockProfilePe','P/E tham chiếu'],['stockProfileEps','EPS 4 quý (tham chiếu)'],['stockProfilePb','P/B theo BCTC'],['stockStatMarketCap','Vốn hóa tham chiếu'],['stockStatPe','P/E tham chiếu'],['stockStatEps','EPS 4 quý (tham chiếu)'],['stockStatPb','P/B theo BCTC']];
+      for(const [id,label] of labels){const e=document.getElementById(id)?.parentElement?.querySelector('span');if(e)e.textContent=label;}
+      if(m.price===null){
+        set('stockProfileDailyBasis','Chưa có giá phiên được đối chiếu; số liệu định giá hiện có là cuối kỳ BCTC.');
+        set('stockStatMarketPeriod','Cuối kỳ BCTC');
+        return;
+      }
+      const when='Đóng cửa '+dateText(m.date)+(m.stale?' · Dữ liệu cũ':'')+' · VNDIRECT/CafeF';
+      const period=m.period?displayPeriod(m.period):'chưa có BCTC đủ cơ sở';
+      let note='Định giá tham chiếu theo BCTC '+period+(m.scope && /standalone|separate|parent_company/.test(m.scope)?' (riêng lẻ/doanh nghiệp)':'')+'; EPS 4 quý / số CP cuối kỳ, không phải EPS công bố.';
+      if(m.pbBasis==='reported_accounting_shares_capital_recognition_pending')note+=' P/B theo vốn đã ghi nhận, chưa phản ánh toàn bộ CP tăng vốn; không suy ra vốn hóa.';
+      if(m.pbBasis==='ordinary_book_capital_less_reported_preferred_contribution')note+=' P/B trên vốn kế toán cổ phần phổ thông; quyền ưu đãi ngoài vốn góp chưa định lượng.';
+      if(m.event)note+=' Vốn hóa theo CP đã phân phối '+dateText(m.event.event_date)+' (chưa xác minh đăng ký); P/B và EPS theo BCTC trước phát hành.';
+      else if(m.cap!==null)note+=' Vốn hóa theo số CP BCTC.';
+      set('stockProfilePrice',fmt(m.price,0)+' đ');set('stockProfilePriceDate',when);
+      set('stockProfileDailyBasis',note,m.event?.source_url||'');
+      set('stockStatMarketPeriod',when);
+      set('stockStatPrice',fmt(m.price,0)+' đ');
+      const cap=m.cap===null?'—':fmt(m.cap/(unitSelect?.value==='million'?1:1000),1);
+      const metrics=[['MarketCap',cap,unitSelect?.value==='million'?'triệu':'tỷ'],['Pb',m.pb===null?'—':fmt(m.pb,2),'lần'],['Pe',m.pe===null?'—':fmt(m.pe,2),'lần'],['Eps',m.eps===null?'—':fmt(m.eps,0),'đ/cp']];
+      for(const [key,val,unit] of metrics){set('stockProfile'+key,val==='—'?val:val+' '+unit,note);set('stockStat'+key,val==='—'?val:val+(key==='MarketCap'?'':' '+unit),note);}
+      // Never present old quarter market metrics as today's observations.
+      for(const key of ['Volume15d','Change1d','Change1w','Change1m','Change3m','Change1y','Range52w','EnterpriseValue','Peg','Ps','EvEbitda'])set('stockStat'+key,'—','Chưa có dữ liệu phiên đủ căn cứ');
+      set('stockProfileEv','—',industryFor(ticker)==='banking'?'Không phù hợp để định giá ngân hàng':'Chưa có EV và EBITDA 4 quý được xác minh');
+    }
+    async function loadDailyQuotes() {
+      if(dailyQuoteLoading)return;
+      dailyQuoteLoading=true;
+      try {
+        const doc=await (await fetchDataFile('stock-quotes.json')).json();
+        if(doc.schema_version!==1 || !doc.quotes || typeof doc.quotes!=='object')throw new Error('Invalid daily quote schema');
+        if(dailyQuoteSnapshot && String(doc.fetched_at)<String(dailyQuoteSnapshot.fetched_at))return;
+        dailyQuoteSnapshot=doc;
+        applyDailyProfile(String(symbolSelect?.value||'MBB').toUpperCase());
+      } catch(error){console.warn('[daily stock quote]',error);}
+      finally{dailyQuoteLoading=false;}
+    }
     function renderProfile(ticker){
       if(!$('#stockCompanyProfile'))return;
       const rows=rowsForBasis(ticker).filter(r=>!hasUnverifiedReportScope(r)),latest=rows.slice().reverse().find(hasCoreFinancialData);
@@ -2025,8 +2141,7 @@
     const cashflowBasisLabel = $('#stockCashflowBasisLabel');
     const tableCompareMetric = $('#stockTableCompareMetric');
 
-    const rowsForBasis = ticker => {
-      const basis = basisSelect?.value || 'consolidated';
+    const rowsForBasis = (ticker, basis = basisSelect?.value || 'consolidated') => {
       return rowsFor(ticker).filter(item => {
         // Keep scope-blocked source rows visible in consolidated mode for audit,
         // but their financial values are blanked by rowsFor until the scope is verified.
@@ -3715,6 +3830,7 @@
       try {
         renderFinancialOverview(ticker);
         renderProfile(ticker);
+        applyDailyProfile(ticker);
       } catch (error) {
         console.error('[financial-dashboard] overview render failed for ' + ticker, error);
         setTextIfPresent('stockStatsMeta', 'Đã tải snapshot nhưng gặp lỗi khi dựng thống kê: ' + (error?.message || error));
@@ -3857,6 +3973,7 @@
     async function loadAll() {
       if (isLoading) return;
       isLoading = true;
+      void loadDailyQuotes();
       if (loadButton) { loadButton.disabled = true; loadButton.textContent = 'Đang tải…'; }
       if (loadSummary) loadSummary.textContent = 'Đang tải mã đang chọn trước; các mã so sánh sẽ nạp tiếp theo từng nhóm…';
       const resultByTicker = new Map();
@@ -3998,6 +4115,7 @@
     setupAdvancedChart();
     setupCompanyProfile();
     loadAll();
+    window.setInterval(()=>{if(document.visibilityState==='visible')void loadDailyQuotes();},300000);
   }
 
   function setupEmptyEconomicChart() {
