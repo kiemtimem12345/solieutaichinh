@@ -196,13 +196,11 @@
         .map(item => ({ ...item, group: item.group || GROUPS[item.id] || 'other' }))
         .sort((a, b) => a.name.localeCompare(b.name, 'vi'));
       renderDomesticCommodityHistory();
-      renderGlobalCommodityReference();
       renderDomesticFoodReference();
       updateMarketSource(snapshot);
       updateBrentHighlight();
     } catch (error) {
       if (domestic) domestic.innerHTML = '<p class="muted">Không tải được dữ liệu giá xăng dầu và xuất nhập khẩu.</p>';
-      const globalReference=$('#globalCommodityReference');if(globalReference)globalReference.textContent='Không tải được bảng giá bình quân tháng.';
       console.error('[market-prices]', error);
     }
   }
@@ -211,43 +209,6 @@
     const host=$('#domesticCommodityHistory');if(!host)return;
     const rows=state.commodities.filter(item=>item.scope==='domestic');
     host.innerHTML=rows.length?'<table><thead><tr><th>Mặt hàng</th><th>Giá / đơn vị</th><th>Kỳ dữ liệu</th></tr></thead><tbody>'+rows.map(item=>'<tr><td><a href="'+escapeHtml(item.sourceUrl||'https://www.customs.gov.vn/')+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(item.name)+'</a></td><td>'+fmt(item.value)+' '+escapeHtml(item.unit)+'</td><td>'+escapeHtml(dateFmt(item.date))+'</td></tr>').join('')+'</tbody></table>':'<p class="muted">Chưa có chuỗi giá hợp lệ.</p>';
-  }
-
-  // World Bank published monthly averages are separate from live/spot quotes.
-  function renderGlobalCommodityReference() {
-    const host=$('#globalCommodityReference'),status=$('#globalCommodityReferenceStatus');
-    if(!host||!status)return;
-    const buttons=$$('[data-global-reference-group]');
-    const active=buttons.find(b=>b.getAttribute('aria-pressed')==='true');
-    const group=active?.dataset.globalReferenceGroup||'agriculture';
-    const all=state.commodities.filter(r=>r.scope==='global'&&r.priceType==='monthly_average'&&String(r.id).startsWith('wb-monthly-')&&r.isRealtime===false);
-    const rows=all.filter(r=>r.group===group);
-    if(!rows.length){host.innerHTML='<p class="muted small">Chưa có dữ liệu bình quân tháng cho nhóm này.</p>';status.textContent='Chưa có dữ liệu';return;}
-    const monthLabel=date=>/^\d{4}-\d{2}-\d{2}$/.test(date)?date.slice(5,7)+'/'+date.slice(0,4):'—';
-    const months=[...new Set(rows.flatMap(r=>(r.observations||[]).map(o=>o.date)).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)))].sort().reverse().slice(0,3);
-    const safeVal=o=>o&&o.value!==null&&o.value!==''&&Number.isFinite(Number(o.value))&&Number(o.value)>0?Number(o.value):null;
-    const valueAt=(r,month)=>safeVal((r.observations||[]).find(o=>o.date===month));
-    const linkUrl=url=>typeof url==='string'&&/^https:\/\/www\.thitruonghanghoa\.com\//.test(url)?url:'https://www.thitruonghanghoa.com/';
-    const latest=months[0];
-    status.textContent=rows.length+' mặt hàng · '+monthLabel(latest);
-    host.innerHTML='<table class="global-reference-table"><thead><tr><th scope="col">Mặt hàng</th><th scope="col">Đơn vị</th>'+months.map(d=>'<th scope="col">'+escapeHtml(monthLabel(d))+'</th>').join('')+'<th scope="col">So tháng trước</th></tr></thead><tbody>'+rows.map(r=>{
-      const v=valueAt(r,months[0]),prev=valueAt(r,months[1]);
-      const delta=v!==null&&prev!==null?(v/prev-1)*100:null;
-      const trend=delta===null?'—':(delta>0?'+':'')+fmt(delta,2)+'%';
-      const trendClass=delta===null||delta===0?'reference-flat':delta>0?'reference-up':'reference-down';
-      return '<tr><td><a href="'+escapeHtml(linkUrl(r.referenceUrl))+'" target="_blank" rel="noopener noreferrer" title="Xem nhóm trên Thị Trường Hàng Hóa">'+escapeHtml(r.name)+'</a></td><td>'+escapeHtml(r.unit)+'</td>'+months.map(d=>'<td>'+fmt(valueAt(r,d),3)+'</td>').join('')+'<td class="'+trendClass+'">'+trend+'</td></tr>';
-    }).join('')+'</tbody></table>';
-    const sourceLink=$('#globalReferenceOfficialSource');
-    if(sourceLink&&String(rows[0].sourceUrl||'').startsWith('https://thedocs.worldbank.org/'))sourceLink.href=rows[0].sourceUrl;
-    const note=$('#globalReferenceRelease');
-    if(note)note.textContent='Công bố '+dateFmt(rows[0].releaseDate)+' · bình quân tháng, không phải giá ngày hoặc realtime.';
-  }
-  function setupGlobalCommodityReference(){
-    const buttons=$$('[data-global-reference-group]');
-    buttons.forEach(button=>button.addEventListener('click',()=>{
-      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-      renderGlobalCommodityReference();
-    }));
   }
 
   function updateMarketSource(snapshot) {
@@ -923,11 +884,6 @@
 
   // BEGIN online provider quotes
   const ONLINE_QUOTE_GROUPS={
-    globalOnlineQuotes:[
-      {name:'Năng lượng',symbols:[{name:'TVC:USOIL',displayName:'WTI – tham chiếu'},{name:'BMFBOVESPA:ETH1!',displayName:'Ethanol – futures'}]},
-      {name:'Kim loại',symbols:[{name:'CMCMARKETS:GOLD',displayName:'Vàng – CMC'},{name:'CMCMARKETS:SILVER',displayName:'Bạc – CMC'},{name:'CMCMARKETS:PLATINUM',displayName:'Bạch kim – CMC'},{name:'CMCMARKETS:COPPER',displayName:'Đồng – CMC'}]},
-      {name:'Nông sản',symbols:[{name:'BMFBOVESPA:ICF1!',displayName:'Cà phê – futures'},{name:'CMCMARKETS:COTTON',displayName:'Bông – CMC'}]}
-    ],
     forexOnlineQuotes:[{name:'Ngoại hối quốc tế',symbols:['EURUSD','GBPUSD','USDJPY','USDCHF','AUDUSD','USDCAD'].map(symbol=>({name:'FX:'+symbol,displayName:symbol.slice(0,3)+'/'+symbol.slice(3)}))}]
   };
   // BEGIN domestic commodity category registry (provider-published embeds only)
@@ -1186,7 +1142,7 @@
         const branding=document.createElement('div');branding.className='tradingview-widget-copyright';
         const link=document.createElement('a');link.href='https://www.tradingview.com/markets/';link.target='_blank';link.rel='noopener nofollow';link.textContent='Market data by TradingView';branding.append(link);root.append(branding);
         const script=document.createElement('script');script.type='text/javascript';script.src='https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js';script.async=true;
-        script.textContent=JSON.stringify({title:id==='globalOnlineQuotes'?'Commodities':'Forex',width:'100%',height:id==='globalOnlineQuotes'?'480':'320',locale:'vi',showSymbolLogo:true,colorTheme:'light',symbolsGroups});
+        script.textContent=JSON.stringify({title:'Forex',width:'100%',height:'320',locale:'vi',showSymbolLogo:true,colorTheme:'light',symbolsGroups});
         script.onload=()=>{status.textContent='Đã tải mã nhúng · xem dữ liệu và độ trễ';status.className='status-pill neutral';};
         script.onerror=()=>{status.textContent='Nguồn tạm lỗi · mở nguồn gốc';status.className='status-pill warning';};
         status.textContent='Đang kết nối nguồn';
@@ -4300,7 +4256,6 @@
     loadOverviewKpis();
     setupOnlineQuotes();
     setupDomesticCommodityCategories();
-    setupGlobalCommodityReference();
     setupFinancials();
     setupReportQueue();
     setupResearchLibrary();

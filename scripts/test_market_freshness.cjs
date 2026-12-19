@@ -6,7 +6,7 @@ assert.equal(rows.filter(r=>String(r.id).startsWith('moit-')&&r.scope==='domesti
 assert.ok(rows.filter(r=>String(r.id).startsWith('eia-')).every(r=>r.scope==='global'));
 assert.ok(rows.filter(r=>[33392,33408].includes(r.id)).every(r=>r.scope==='domestic'));
 assert.ok(html.indexOf('commodity-domestic-column')<html.indexOf('domesticCommodityFrame'));
-assert.ok(html.indexOf('commodity-global-column')<html.indexOf('globalOnlineQuotes'));
+assert.ok(!html.includes('commodity-global-column')&&!html.includes('globalOnlineQuotes'));
 assert.ok(html.includes('forexOnlineQuotes'));
 assert.ok(js.includes("item.scope==='domestic'"));
 assert.ok(js.includes("Đã tải mã nhúng · xem dữ liệu và độ trễ"));
@@ -22,7 +22,7 @@ for(const id of ['commoditySearch','commodityGroup','commodityList','commodityDe
  assert.ok(!js.includes("'#"+id+"'"),id+' no obsolete selector');
 }
 assert.ok(!html.includes('commodity-history-title'));
-for(const id of ['globalOnlineQuotes','domesticCommodityFrame','domesticCommodityHistory','forexOnlineQuotes','stockActualChartGrid'])assert.ok(html.includes('id="'+id+'"'),id+' retained');
+for(const id of ['domesticCommodityFrame','domesticCommodityHistory','forexOnlineQuotes','stockActualChartGrid'])assert.ok(html.includes('id="'+id+'"'),id+' retained');
 assert.ok(!js.includes('function renderCommodities('));
 assert.ok(js.includes('renderDomesticCommodityHistory();'));
 assert.ok(js.includes('updateBrentHighlight();'));
@@ -33,11 +33,11 @@ assert.ok(!html.includes('href="#bien-dong-manh"'));
 assert.ok(!js.includes('loadTrendingCommodities'));
 assert.ok(!js.includes("fetchDataFile('trending-commodities.json')"));
 assert.ok(fs.existsSync('data/trending-commodities.json'),'historical snapshot retained');
-assert.ok(html.includes('id="globalOnlineQuotes"')&&html.includes('id="domesticCommodityFrame"'));
+assert.ok(html.includes('id="domesticCommodityFrame"'));
 
-// Stacked full-width commodity sections with scoped theme and provider branding retained.
+// Full-width domestic commodity section with scoped theme and forex provider branding retained.
 const css=fs.readFileSync('assets/styles.css','utf8');
-assert.ok(html.indexOf('commodity-domestic-column')<html.indexOf('commodity-global-column'));
+assert.ok(html.includes('commodity-domestic-column')&&!html.includes('commodity-global-column'));
 assert.ok(css.includes('#hang-hoa .commodity-market-split{width:100%;grid-template-columns:minmax(0,1fr)'));
 assert.ok(css.includes('--commodity-header:#e8e5fb'));
 assert.ok(css.includes('max-width:none;height:560px'));
@@ -45,7 +45,7 @@ assert.ok(html.includes('class="commodity-supplemental"'));
 assert.ok(!js.includes('https://www.thitruonghanghoa.com/nhung/gia-ca-thi-truong-viet-nam'),'aggregate iframe removed');
 assert.ok(js.includes("https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js"));
 
-// Remove the old gold history panel only; retain gold data and provider quotes.
+// Remove the old gold history panel; retain historical gold data.
 for(const id of ['gold-finance','goldDataContent','goldDataUpdated']){
  assert.ok(!html.includes('id="'+id+'"'),id+' removed');
  assert.ok(!html.includes('href="#'+id+'"'),id+' no stale link');
@@ -55,7 +55,7 @@ assert.ok(!html.includes('Vàng và tài chính liên quan'));
 assert.ok(html.includes('Xem thêm giá xăng dầu điều hành và xuất nhập khẩu'));
 const historicalCategories=JSON.parse(fs.readFileSync('data/category-data.json','utf8')).data;
 for(const category of ['gold-doji-buy','gold-btmc-buy','gold-btmc-sell'])assert.ok(historicalCategories.some(row=>row.category===category),category+' retained');
-assert.ok(js.includes('CMCMARKETS:GOLD'),'online gold retained');
+assert.ok(!js.includes('CMCMARKETS:GOLD'),'removed global widget no longer registers gold quotes');
 
 // Seven visible categories cover 19 provider domestic embeds and two distinctly labeled international references.
 const categoryRegistry=vm.runInNewContext(js.split('// BEGIN domestic commodity category registry')[1].split('// END domestic commodity category registry')[0].replace(/^.*?\n/,'')+'\nDOMESTIC_COMMODITY_GROUPS');
@@ -99,19 +99,15 @@ assert.equal(new Set(wb.map(r=>r.id)).size,60);
 assert.deepEqual(Object.fromEntries(['agriculture','metals','energy','materials','meat-seafood'].map(g=>[g,wb.filter(r=>r.group===g).length])),{agriculture:29,metals:10,energy:8,materials:10,'meat-seafood':3});
 for(const r of wb){assert.equal(r.scope,'global');assert.equal(r.isRealtime,false);assert.equal(r.priceType,'monthly_average');assert.equal(r.frequency,'monthly');assert.ok(r.sourceUrl.startsWith('https://thedocs.worldbank.org/'));assert.ok(r.referenceUrl.startsWith('https://www.thitruonghanghoa.com/'));assert.equal(r.releaseDate,'2026-12-02');assert.deepEqual(r.observations.map(o=>o.date),['2026-09-30','2026-10-31','2026-11-30']);assert.ok(r.observations.every(o=>Number.isFinite(o.value)&&o.value>0));assert.equal(r.value,r.observations.at(-1).value);assert.equal(r.date,r.observations.at(-1).date);}
 for(const [id,value,unit] of [['urea',414.4,'USD/tấn'],['nickel',15646,'USD/tấn'],['gas-eu',28.37,'USD/MMBtu'],['rubber-tsr20',2.42,'USD/kg'],['plywood',343.4,'US cent/tấm']]){const r=wb.find(x=>x.id==='wb-monthly-'+id);assert.equal(r.value,value);assert.equal(r.unit,unit);}
-assert.equal([...html.matchAll(/data-global-reference-group="([^"]+)"/g)].map(m=>m[1]).join(','),'agriculture,metals,energy,materials,meat-seafood');
-assert.ok(html.includes('id="globalCommodityReference"')&&js.includes('renderGlobalCommodityReference();'));
-assert.ok(html.includes('World Bank – Pink Sheet')&&html.includes('Báo cáo đối chiếu Thị Trường Hàng Hóa'));
-
-// Render the real function with a minimal DOM to catch incorrect selectors or date/URL parsing.
-const viewNodes={'#globalCommodityReference':{},'#globalCommodityReferenceStatus':{},'#globalReferenceOfficialSource':{},'#globalReferenceRelease':{}};
-const viewButtons=['agriculture','metals','energy','materials','meat-seafood'].map(group=>({dataset:{globalReferenceGroup:group},getAttribute:()=>group==='metals'?'true':'false'}));
-const renderCode=js.split('  // World Bank published monthly averages')[1].split('  function updateMarketSource')[0].replace(/^.*?\n/,'');
-vm.runInNewContext(renderCode+'\nrenderGlobalCommodityReference();',{state:{commodities:rows},$:key=>viewNodes[key],$$:()=>viewButtons,escapeHtml:v=>String(v),fmt:v=>v===null?'—':String(v),dateFmt:v=>v});
-assert.equal((viewNodes['#globalCommodityReference'].innerHTML.match(/<tr>/g)||[]).length,11);
-assert.ok(viewNodes['#globalCommodityReference'].innerHTML.includes('11/2026'));
-assert.ok(viewNodes['#globalCommodityReference'].innerHTML.includes('Nickel'));
-assert.equal(viewNodes['#globalCommodityReferenceStatus'].textContent,'10 mặt hàng · 11/2026');
+// Remove the standalone global monthly and online panels, preserving the snapshot and domestic food references.
+for(const marker of ['commodity-global-column','global-reference-panel','globalCommodityReference','globalCommodityReferenceStatus','globalReferenceRelease','globalReferenceOfficialSource','globalOnlineQuotes','globalOnlineQuotesStatus','data-global-reference-group','Giá hàng hóa thế giới · trực tuyến / theo tháng','Giá hàng hóa thế giới trực tuyến']){
+ assert.ok(!html.includes(marker),marker+' removed from HTML');
+}
+for(const marker of ['renderGlobalCommodityReference','setupGlobalCommodityReference','globalCommodityReference','globalOnlineQuotes','data-global-reference-group'])assert.ok(!js.includes(marker),marker+' removed from runtime');
+assert.ok(!css.includes('commodity-global-column')&&!css.includes('global-reference-panel')&&!css.includes('globalOnlineQuotes'));
+assert.ok(html.includes('id="forexOnlineQuotes"')&&js.includes('forexOnlineQuotes'));
+assert.ok(html.includes('id="domesticFoodReference"')&&js.includes('renderDomesticFoodReference();'));
+console.log('Standalone world commodity panels removed; domestic price tabs, food reference data, and forex retained');
 
 // User removed the supplementary data section, not the underlying snapshots or other dashboards.
 for(const id of ["bo-sung-chi-tieu","category-title-bo-sung-chi-tieu","propertyBondsUpdated","propertyBondsTable","propertyBondsChart","propertyBondsNote","rubberExportsUpdated","rubberExportsTable","rubberExportsChart","rubberExportsNote","rubberImportsUpdated","rubberImportsTable","rubberImportsChart","rubberImportsNote","creditBalanceUpdated","creditBalanceTable","creditBalanceChart","creditBalanceNote","creditGrowthTable","creditGrowthChart","creditGrowthNote","globalRiceUpdated","globalRiceTable","globalRiceChart","globalRiceNote","globalRubberUpdated","globalRubberTable","globalRubberChart","globalRubberNote","globalSteelUpdated","globalSteelTable","globalSteelChart","globalSteelNote","housingCpiUpdated","housingCpiTable","housingCpiChart","housingCpiNote"]){
@@ -120,7 +116,7 @@ for(const id of ["bo-sung-chi-tieu","category-title-bo-sung-chi-tieu","propertyB
  assert.ok(!js.includes("'#"+id+"'"),id+' no stale chart target');
 }
 assert.ok(!html.includes('SỐ LIỆU BỔ SUNG'));
-for(const id of ["propertyDataTable","retailDataTable","exportsDataTable","importsDataTable","cpiDataTable","tang-truong-tin-dung","creditGrowthContent","creditGrowthUpdated","globalCommodityReference","domesticCommodityFrame","nguon","stockActualChartGrid"])assert.ok(html.includes('id="'+id+'"'),id+' retained');
+for(const id of ["propertyDataTable","retailDataTable","exportsDataTable","importsDataTable","cpiDataTable","tang-truong-tin-dung","creditGrowthContent","creditGrowthUpdated","domesticCommodityFrame","nguon","stockActualChartGrid"])assert.ok(html.includes('id="'+id+'"'),id+' retained');
 assert.equal((html.match(/id="creditGrowthUpdated"/g)||[]).length,1);
 const savedCategoryRows=JSON.parse(fs.readFileSync('data/category-data.json','utf8')).data;
 for(const key of ["corporate-bonds-property","agri-exports-rubber","agri-imports-rubber","credit-balance","credit-growth","global-rice","global-rubber","global-steel","housing-cpi"])assert.ok(savedCategoryRows.some(row=>row.category===key),key+' data retained');

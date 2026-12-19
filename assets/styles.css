@@ -667,9 +667,9 @@ main > section.section{padding-block:16px 24px}
 /* Daily source embed, kept separate from the native price-history charts. */
 .commodity-daily-panel{margin:0 0 16px}.commodity-daily-layout{display:grid;grid-template-columns:minmax(0,560px) minmax(180px,1fr);gap:18px;align-items:start}.commodity-daily-layout iframe{display:block;border:0;width:100%;max-width:560px;height:520px;border-radius:12px;background:#fff}.commodity-source-links h4{margin:0 0 8px;font-size:13px}.commodity-source-links ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.commodity-source-links li{border-bottom:1px solid var(--line);padding:5px 0}.commodity-source-links a{font-weight:600;font-size:12px}.commodity-source-links small{display:block;color:var(--muted);font-size:11px;margin-top:3px}@media(max-width:850px){.commodity-daily-layout{grid-template-columns:minmax(0,1fr);gap:10px}.commodity-daily-layout iframe{max-width:560px}.commodity-source-links ul{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}}
 
-/* Two market scopes; preserve compact desktop columns and stack on mobile. */
+/* Full-width domestic commodity panel. */
 .commodity-market-split{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
-.commodity-domestic-column,.commodity-global-column{min-width:0}
+.commodity-domestic-column{min-width:0}
 .commodity-column-title{font-size:13px;line-height:1.4;margin:0 0 8px;font-weight:700}
 .commodity-domestic-column .commodity-daily-layout{grid-template-columns:minmax(0,1fr)}
 .commodity-domestic-column .commodity-source-links ul{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -688,10 +688,10 @@ main > section.section{padding-block:16px 24px}
 #hang-hoa{--commodity-ink:#15165d;--commodity-accent:#5147c6;--commodity-border:#e2dff3;--commodity-tint:#f4f2ff;--commodity-header:#e8e5fb}
 #hang-hoa .category-section-label{color:var(--commodity-ink)}
 #hang-hoa .commodity-market-split{width:100%;grid-template-columns:minmax(0,1fr);gap:18px}
-#hang-hoa .commodity-domestic-column,#hang-hoa .commodity-global-column{width:100%;min-width:0;border:1px solid var(--commodity-border);border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(39,35,104,.06);overflow:hidden}
+#hang-hoa .commodity-domestic-column{width:100%;min-width:0;border:1px solid var(--commodity-border);border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(39,35,104,.06);overflow:hidden}
 #hang-hoa .commodity-column-title{display:flex;align-items:center;gap:9px;margin:0;padding:14px 16px;background:var(--commodity-tint);border-bottom:1px solid var(--commodity-border);color:var(--commodity-ink);font-size:17px;font-weight:750;line-height:1.4}
 #hang-hoa .commodity-title-icon{font-size:20px;line-height:1.2;flex-shrink:0}
-#hang-hoa .commodity-daily-panel,#hang-hoa .online-quote-panel{margin:0;padding:14px 16px 12px;border:0;border-radius:0;background:#fff;box-shadow:none}
+#hang-hoa .commodity-daily-panel{margin:0;padding:14px 16px 12px;border:0;border-radius:0;background:#fff;box-shadow:none}
 #hang-hoa .currency-panel-heading{gap:10px}
 #hang-hoa .currency-panel-heading h3{color:var(--commodity-ink)}
 #hang-hoa .currency-panel-heading .muted{color:#626080}
@@ -708,12 +708,9 @@ main > section.section{padding-block:16px 24px}
 #hang-hoa .commodity-supplemental td{border-bottom-color:#efedf7}
 #hang-hoa .commodity-supplemental tbody tr:hover{background:#faf9ff}
 #hang-hoa .commodity-supplemental td:nth-child(2){font-weight:650;color:var(--commodity-ink)}
-#hang-hoa #globalOnlineQuotes{width:100%;height:510px;min-width:0;overflow:hidden;border:1px solid var(--commodity-border);border-radius:8px}
-#hang-hoa #globalOnlineQuotesStatus.status-pill.neutral{background:var(--commodity-header);color:var(--commodity-ink);white-space:normal}
-#hang-hoa .online-quote-panel>.small{margin:10px 0 0}
 @media(max-width:540px){
  #hang-hoa .commodity-column-title{font-size:15px;padding:12px}
- #hang-hoa .commodity-daily-panel,#hang-hoa .online-quote-panel{padding:12px}
+ #hang-hoa .commodity-daily-panel{padding:12px}
  #hang-hoa .commodity-supplemental{margin-left:12px;margin-right:12px}
  #hang-hoa .commodity-daily-layout iframe{height:560px}
 }
@@ -740,12 +737,3 @@ main > section.section{padding-block:16px 24px}
 #hang-hoa #domesticCategoryNote{margin:8px 0 12px}
 @media(max-width:540px){#hang-hoa .domestic-category-nav button{flex:1 1 42%;white-space:normal}#hang-hoa .domestic-product-nav button{flex:1 1 42%}}
 
-/* Published monthly commodity reference, visually separate from live quotes. */
-#hang-hoa .global-reference-panel{margin:12px 0 16px;min-width:0}
-#hang-hoa .global-reference-scroll{max-height:460px;overflow:auto;overscroll-behavior:contain}
-#hang-hoa .global-reference-table{font-size:12px;white-space:nowrap}
-#hang-hoa .global-reference-table thead th{position:sticky;top:0;z-index:1;background:var(--commodity-header);color:var(--commodity-ink)}
-#hang-hoa .global-reference-table td:nth-child(2),#hang-hoa .global-reference-table th:nth-child(2){text-align:left;color:#626080}
-#hang-hoa .global-reference-table td a{color:var(--commodity-ink);text-decoration:underline;text-decoration-color:#c4bde3;text-underline-offset:2px}
-#hang-hoa .global-reference-table td.reference-up{color:#16804a}#hang-hoa .global-reference-table td.reference-down{color:#bd3b48}
-#hang-hoa .global-reference-panel p.small{margin:9px 0 0}

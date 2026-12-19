@@ -14,7 +14,7 @@ await page.goto('http://127.0.0.1:8765/#co-phieu',{waitUntil:'domcontentloaded'}
 assert.equal(await page.locator('#bo-sung-chi-tieu').count(),0);
 assert.equal(await page.getByRole('heading',{name:'SỐ LIỆU BỔ SUNG',exact:true}).count(),0);
 for(const id of ["propertyBondsUpdated","propertyBondsTable","propertyBondsChart","propertyBondsNote","rubberExportsUpdated","rubberExportsTable","rubberExportsChart","rubberExportsNote","rubberImportsUpdated","rubberImportsTable","rubberImportsChart","rubberImportsNote","creditBalanceUpdated","creditBalanceTable","creditBalanceChart","creditBalanceNote","creditGrowthTable","creditGrowthChart","creditGrowthNote","globalRiceUpdated","globalRiceTable","globalRiceChart","globalRiceNote","globalRubberUpdated","globalRubberTable","globalRubberChart","globalRubberNote","globalSteelUpdated","globalSteelTable","globalSteelChart","globalSteelNote","housingCpiUpdated","housingCpiTable","housingCpiChart","housingCpiNote"])assert.equal(await page.locator('#'+id).count(),0,id+' removed');
-for(const id of ["propertyDataTable","retailDataTable","exportsDataTable","importsDataTable","cpiDataTable","tang-truong-tin-dung","creditGrowthContent","creditGrowthUpdated","globalCommodityReference","domesticCommodityFrame","nguon","stockActualChartGrid"])assert.equal(await page.locator('#'+id).count(),1,id+' retained');
+for(const id of ["propertyDataTable","retailDataTable","exportsDataTable","importsDataTable","cpiDataTable","tang-truong-tin-dung","creditGrowthContent","creditGrowthUpdated","domesticCommodityFrame","nguon","stockActualChartGrid"])assert.equal(await page.locator('#'+id).count(),1,id+' retained');
 
 await page.locator('#stockSymbol').selectOption('MBB');
 await page.locator('#stockProfileTabFinance').click();
@@ -42,15 +42,15 @@ await page.locator('#stockActualChartGroup').selectOption('valuation');
 assert.ok(await page.locator('#stockActualChartGrid canvas').count()>0);
 assert.ok((await page.locator('#stockActualChartGrid h3').allTextContents()).every(t=>/ROA|ROE|ĐỊNH GIÁ|GIÁ ĐÓNG CỬA/.test(t)));
 await page.locator('#stockActualChartGroup').selectOption('all');
-// Verify desktop/mobile stacked geometry without relying on third-party network responses.
+// Verify desktop/mobile full-width domestic geometry without third-party network responses.
 for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
  await page.setViewportSize(viewport);
  const layout=await page.evaluate(()=>{
-  const a=document.querySelector('#hang-hoa .commodity-domestic-column'),b=document.querySelector('#hang-hoa .commodity-global-column');
+  const a=document.querySelector('#hang-hoa .commodity-domestic-column'),b=document.querySelector('#hang-hoa .commodity-market-split');
   const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();
-  return {gap:y.top-x.bottom,left:Math.abs(x.left-y.left),width:Math.abs(x.width-y.width),header:getComputedStyle(a.querySelector('.commodity-column-title')).backgroundColor,frameWidth:a.querySelector('iframe').getBoundingClientRect().width};
+  return {columns:b.children.length,left:Math.abs(x.left-y.left),width:Math.abs(x.width-y.width),header:getComputedStyle(a.querySelector('.commodity-column-title')).backgroundColor,frameWidth:a.querySelector('iframe').getBoundingClientRect().width};
  });
- assert.ok(layout.gap>=0&&layout.left<2&&layout.width<2,JSON.stringify(layout));
+ assert.ok(layout.columns===1&&layout.left<2&&layout.width<2,JSON.stringify(layout));
  assert.equal(layout.header,'rgb(244, 242, 255)');
  assert.ok(layout.frameWidth>0);
 }
@@ -101,15 +101,11 @@ const within=await page.locator('#domesticProductButtons').evaluate(n=>n.scrollW
 assert.ok(within,'product controls do not overflow on mobile');
 await page.setViewportSize({width:1440,height:1000});
 await product(0);
-await page.waitForFunction(()=>document.querySelectorAll('#globalCommodityReference tbody tr').length===29);
-for(const [g,count,example] of [['metals',10,'Nickel'],['energy',8,'LNG Nhật Bản'],['materials',10,'Urê Đông Âu'],['meat-seafood',3,'Thịt bò'],['agriculture',29,'Cao su TSR20']]){
- await page.locator('[data-global-reference-group="'+g+'"]').click();
- assert.equal(await page.locator('#globalCommodityReference tbody tr').count(),count);
- assert.ok((await page.locator('#globalCommodityReference').innerText()).includes(example));
- assert.ok((await page.locator('#globalCommodityReference thead').innerText()).includes('11/2026'));
- assert.equal(await page.locator('[data-global-reference-group="'+g+'"]').getAttribute('aria-pressed'),'true');
-}
-assert.ok((await page.locator('#globalReferenceRelease').innerText()).includes('bình quân tháng'));
+for(const selector of ['.commodity-global-column','.global-reference-panel','#globalCommodityReference','#globalCommodityReferenceStatus','#globalReferenceOfficialSource','#globalReferenceRelease','#globalOnlineQuotes','#globalOnlineQuotesStatus','[data-global-reference-group]'])assert.equal(await page.locator(selector).count(),0,selector+' removed');
+assert.equal(await page.getByRole('heading',{name:'Giá hàng hóa thế giới · trực tuyến / theo tháng',exact:true}).count(),0);
+assert.equal(await page.locator('#forexOnlineQuotes').count(),1);
+assert.equal(await page.locator('#forexOnlineQuotesStatus').count(),1);
+assert.equal(await page.locator('#domesticCommodityHistory').count(),1);
 await page.screenshot({path:'mbb-quarter-browser.png',fullPage:true});
 assert.deepEqual(errors,[]);
 console.log('MBB browser acceptance checks passed');
