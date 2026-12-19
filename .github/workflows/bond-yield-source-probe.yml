@@ -11,31 +11,34 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Inspect public ADB Vietnam and data portal metadata
+      - name: Inspect public yield indicator and export metadata
         run: |
           python - <<'PY'
           import urllib.request, re
           from html.parser import HTMLParser
-          from urllib.parse import urljoin, urlparse
-          class Inspect(HTMLParser):
-              def handle_starttag(self, tag, attrs):
-                  for key, value in attrs:
-                      if key not in ('href','src','data-url','data-href') or not value:
-                          continue
-                      url = urljoin(base, value)
-                      if urlparse(url).hostname == 'asianbondsonline.adb.org' and re.search(r'yield|market.watch|download|\.csv|\.xlsx|\.js|terms|copyright|data.portal', value, re.I):
-                          links.add(url)
-          for base in ('https://asianbondsonline.adb.org/vietnam/', 'https://asianbondsonline.adb.org/data-portal/'):
-              links = set()
-              with urllib.request.urlopen(base, timeout=25) as response:
+          class Text(HTMLParser):
+              def handle_data(self, data):
+                  if data.strip():
+                      parts.append(data.strip())
+          urls = [
+              'https://asianbondsonline.adb.org/data-portal/',
+              'https://asianbondsonline.adb.org/data-portal/js/data-portal-v4.js',
+              'https://asianbondsonline.adb.org/market_watch_specs.php?market=country',
+          ]
+          for url in urls:
+              with urllib.request.urlopen(url, timeout=25) as response:
                   body = response.read(5000001)
                   assert 0 < len(body) <= 5000000
-              html = body.decode('utf-8', errors='replace')
-              Inspect().feed(html)
-              print('PAGE', base, 'bytes', len(body))
-              for url in sorted(links)[:100]:
-                  print(url)
-              for match in list(re.finditer(r'government bond yield|yield curve|yield to maturity|download data|Bloomberg', html, re.I))[:25]:
-                  print('CONTEXT', ' '.join(html[max(0,match.start()-100):match.end()+150].split()))
-          print('Metadata inspection only; no data publication')
+              raw = body.decode('utf-8', errors='replace')
+              print('PAGE', url, len(body))
+              pattern = r'collapseYieldsReturns|yield[_ -]curve|government[_ -]bond[_ -]yield|yield[_ -]to[_ -]maturity|download|export|Bloomberg|copyright'
+              for m in list(re.finditer(pattern, raw, re.I))[:70]:
+                  print('MATCH', ' '.join(raw[max(0,m.start()-160):m.end()+220].split()))
+              if 'specs.php' in url:
+                  parts = []
+                  Text().feed(raw)
+                  plain = ' '.join(parts)
+                  for m in list(re.finditer(r'government bonds|yield to maturity|Bloomberg', plain, re.I))[:15]:
+                      print('METHOD', plain[max(0,m.start()-80):m.end()+250])
+          print('Public metadata only; no private endpoints, no publication')
           PY
