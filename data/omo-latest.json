@@ -1,22 +1,22 @@
 {
   "schema_version": "1.0",
-  "fetchedAt": "2026-12-18",
+  "fetchedAt": "2026-12-19",
   "sourceName": "Ngân hàng Nhà nước Việt Nam (NHNN), dữ liệu qua Dữ Liệu Kinh Tế",
   "data": [
     {
       "category": "omo-buy-total",
       "name": "Tổng trúng thầu mua OMO (bơm tiền)",
-      "value": 0,
+      "value": 4246.21,
       "unit": "Tỷ đồng",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "url": "https://dulieukinhte.com/du-lieu-dong/tong-mua-bom-tien-nghiep-vu-thi-truong-mo-omo-27690"
     },
     {
       "category": "omo-net-outstanding",
       "name": "Chênh lệch lưu hành OMO − tín phiếu NHNN",
-      "value": 174858.55,
+      "value": 151852.86,
       "unit": "Tỷ đồng",
-      "date": "2026-12-16",
+      "date": "2026-12-18",
       "url": "https://dulieukinhte.com/du-lieu-dong/chenh-lech-luu-hanh-omo-va-tin-phieu-nhnn-53631"
     }
   ],
