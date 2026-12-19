@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "fetched_at": "2026-12-19T14:44:31+07:00",
+  "quotes": {
+    "ACB": {
+      "symbol": "ACB",
+      "date": "2026-12-18",
+      "close_vnd": 19800,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AACB&sort=date%3Adesc&size=15",
+          "sha256": "ad96d076777712789d832001d550cddde93611095411fe86acd087c6f68c9973",
+          "close_vnd": 19800
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=ACB&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "51bc9323e9d8dd9be64f19c876b33d3a2e65fb3b9dc70990dd751da8993185e8",
+          "close_vnd": 19800
+        }
+      ]
+    },
+    "BID": {
+      "symbol": "BID",
+      "date": "2026-12-18",
+      "close_vnd": 24850,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ABID&sort=date%3Adesc&size=15",
+          "sha256": "eb38a625625208260ebe78c4355cc5c8a68ace694668130de2a3c92594913bc1",
+          "close_vnd": 24850
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=BID&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "aa059ac17308400337d66bf2906602b61a7af2cdd46e19105892d29ab315caf5",
+          "close_vnd": 24850
+        }
+      ]
+    },
+    "BSR": {
+      "symbol": "BSR",
+      "date": "2026-12-18",
+      "close_vnd": 22000,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ABSR&sort=date%3Adesc&size=15",
+          "sha256": "7b511a566287bfe777383d0f94c08dcfe451c352bb03d6a126442c373b2e3031",
+          "close_vnd": 22000
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=BSR&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "c443de4e70baee450e86cbec0c116098af540d46fb47cfd9ed521cb043bb801c",
+          "close_vnd": 22000
+        }
+      ]
+    },
+    "CTG": {
+      "symbol": "CTG",
+      "date": "2026-12-18",
+      "close_vnd": 29500,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ACTG&sort=date%3Adesc&size=15",
+          "sha256": "d3f8f36a3b7f1c45e16545d3b5ded4ffeffdb673101a4e8750455d4b580627ca",
+          "close_vnd": 29500
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=CTG&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "206753246c4d92d0067605aa3e2e449a38878bdbd3227c08c75ddff9c2766fb8",
+          "close_vnd": 29500
+        }
+      ]
+    },
+    "DPG": {
+      "symbol": "DPG",
+      "date": "2026-12-18",
+      "close_vnd": 28250,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ADPG&sort=date%3Adesc&size=15",
+          "sha256": "9e70b3df2adb5427d598be842c6f60c5bcbb47ceda499b38c79e16f0fd99da57",
+          "close_vnd": 28250
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=DPG&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "703e019c7597fd5bdc18cf67a6897709af43c0091afa7fe9df56603df9287fc1",
+          "close_vnd": 28250
+        }
+      ]
+    },
+    "FPT": {
+      "symbol": "FPT",
+      "date": "2026-12-18",
+      "close_vnd": 47050,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AFPT&sort=date%3Adesc&size=15",
+          "sha256": "f2b0adad80dbba5fbc11d67405b34cb2120e3df2469588e841bd14631ffed36e",
+          "close_vnd": 47050
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=FPT&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "e3f7c489d0e714c75f94ee69cdeee4a2d7985095b06c336071284e6cfd3b857b",
+          "close_vnd": 47050
+        }
+      ]
+    },
+    "GAS": {
+      "symbol": "GAS",
+      "date": "2026-12-18",
+      "close_vnd": 70500,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGAS&sort=date%3Adesc&size=15",
+          "sha256": "4afe5c46a021d01ed63571ac3880a08c7621b3ef872fb3d9ea157c8ae22e4407",
+          "close_vnd": 70500
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=GAS&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "c236b2141eaf4075c8d58858894f77a5f1f359fc31a12dc8979cc385a62f3aee",
+          "close_vnd": 70500
+        }
+      ]
+    },
+    "GEG": {
+      "symbol": "GEG",
+      "date": "2026-12-18",
+      "close_vnd": 11000,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGEG&sort=date%3Adesc&size=15",
+          "sha256": "3bce06f36e65424245e3d17dd16956df761cb939dd4b716aab1736d38295af58",
+          "close_vnd": 11000
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=GEG&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "16ffd1e4d59cf5655c0dee29d1e70553b469d1d4483d5cca8f4431ab7407f1c9",
+          "close_vnd": 11000
+        }
+      ]
+    },
+    "HCM": {
+      "symbol": "HCM",
+      "date": "2026-12-18",
+      "close_vnd": 22250,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHCM&sort=date%3Adesc&size=15",
+          "sha256": "e108eddbad39ff996fa04c14f6b7fb69d2413e5a8f25bb38e7728924be26ff66",
+          "close_vnd": 22250
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=HCM&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "f8319067f843af7eaaf9f4652fb24ef031af8adac9fa449e25fad966e3cdb320",
+          "close_vnd": 22250
+        }
+      ]
+    },
+    "HHV": {
+      "symbol": "HHV",
+      "date": "2026-12-18",
+      "close_vnd": 8900,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHHV&sort=date%3Adesc&size=15",
+          "sha256": "dc7cbaffbc793756493beafbc3d1c60b13e05c70be1f5e80ca0356653d7ffb0e",
+          "close_vnd": 8900
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=HHV&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "91726de60151e4682e286f7802f7dd5f191b2f2253b6cb0a4ad9f67a704a3f38",
+          "close_vnd": 8900
+        }
+      ]
+    },
+    "IDC": {
+      "symbol": "IDC",
+      "date": "2026-12-18",
+      "close_vnd": 35500,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AIDC&sort=date%3Adesc&size=15",
+          "sha256": "a9be496e9c3e3bf7c1ada1a53291142a01ac279c9f0c03a85ab39c9071569f2b",
+          "close_vnd": 35500
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=IDC&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "db01debdf5d45841cf4575f14fb5547b30094b5f2b4be742a121453129ed4acc",
+          "close_vnd": 35500
+        }
+      ]
+    },
+    "KBC": {
+      "symbol": "KBC",
+      "date": "2026-12-18",
+      "close_vnd": 26000,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AKBC&sort=date%3Adesc&size=15",
+          "sha256": "ca8e3324b62206cacfb65c07e4093f79726b7d0a997669b895fa48b23da37e3c",
+          "close_vnd": 26000
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=KBC&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "efd5cca6b4e4272d0e110e6299eb8379badf8a501653568970a153cd2a4550f4",
+          "close_vnd": 26000
+        }
+      ]
+    },
+    "KDH": {
+      "symbol": "KDH",
+      "date": "2026-12-18",
+      "close_vnd": 13000,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AKDH&sort=date%3Adesc&size=15",
+          "sha256": "fad81982c9e3f449977c4fbaeefb977da11508c6c6a548f0d9d478623f6727e2",
+          "close_vnd": 13000
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=KDH&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "aeead1267af1fec37c99fe20bd48971b486d88465044d62f182db88de7810cdb",
+          "close_vnd": 13000
+        }
+      ]
+    },
+    "MBB": {
+      "symbol": "MBB",
+      "date": "2026-12-18",
+      "close_vnd": 17750,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AMBB&sort=date%3Adesc&size=15",
+          "sha256": "da11466fbc4695b4b6ce871d56d646cc877beeb5aef148d46cae09465ee26add",
+          "close_vnd": 17750
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=MBB&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "b17930346765b95e37f1b4a2ba0631695eba44dda82f235165dd06780a5aac96",
+          "close_vnd": 17750
+        }
+      ]
+    },
+    "NLG": {
+      "symbol": "NLG",
+      "date": "2026-12-18",
+      "close_vnd": 18600,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ANLG&sort=date%3Adesc&size=15",
+          "sha256": "6fa0cd7d3cb6b4f7124ed0c61aae5edf4ab7bd417a30f427a99ed8cc2924ed2f",
+          "close_vnd": 18600
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=NLG&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "5bf3ee568eced1f7f501ff9c31a260a516f932c46175b9677fe8a0b67e04311b",
+          "close_vnd": 18600
+        }
+      ]
+    },
+    "NVL": {
+      "symbol": "NVL",
+      "date": "2026-12-18",
+      "close_vnd": 9990,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ANVL&sort=date%3Adesc&size=15",
+          "sha256": "1482cf34a6048114849fde47fd8b27c5808d54ccf3169ed05249cdba40597181",
+          "close_vnd": 9990
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=NVL&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "66c86efcd89f844c667a6a014c48e6cb77d1ae6fb48e100aab22e81ea757ca40",
+          "close_vnd": 9990
+        }
+      ]
+    },
+    "PLX": {
+      "symbol": "PLX",
+      "date": "2026-12-18",
+      "close_vnd": 29400,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3APLX&sort=date%3Adesc&size=15",
+          "sha256": "ab97ae5ba4f45ed0409371d49070ed903020168438ddca11d369b08a3229fd67",
+          "close_vnd": 29400
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=PLX&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "7e114bb31e0a73d0ef005e1a282ada764b05cf80395e4da31a25e06887f8aeaf",
+          "close_vnd": 29400
+        }
+      ]
+    },
+    "SHB": {
+      "symbol": "SHB",
+      "date": "2026-12-18",
+      "close_vnd": 10200,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHB&sort=date%3Adesc&size=15",
+          "sha256": "c42c20c5d1590ad560fc49829bdb5149562c8130dee48645134da63a4ac83971",
+          "close_vnd": 10200
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=SHB&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "06c05921d1788df09cdce02e80900c168fb1a96bb3d7ca68992d4d4789f3657d",
+          "close_vnd": 10200
+        }
+      ]
+    },
+    "SHS": {
+      "symbol": "SHS",
+      "date": "2026-12-18",
+      "close_vnd": 11800,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHS&sort=date%3Adesc&size=15",
+          "sha256": "94d9c4feec85e2cf59baadc2b2838bf1dee4dbb931a134c1663a4bf6c6039999",
+          "close_vnd": 11800
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=SHS&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "bdd173f6544c036ce9b580232aa71e6f2dc9dce7410abdd8989ea69ea4884e65",
+          "close_vnd": 11800
+        }
+      ]
+    },
+    "SSI": {
+      "symbol": "SSI",
+      "date": "2026-12-18",
+      "close_vnd": 18100,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASSI&sort=date%3Adesc&size=15",
+          "sha256": "405ffd5f7a685ed6237f51917ba6d0626f5530f79c423e675002c808ab3f5dde",
+          "close_vnd": 18100
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=SSI&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "47db0605ad364d04c48bf2986a3bb1499aee31a843e1d980ff518dc43a1d89b4",
+          "close_vnd": 18100
+        }
+      ]
+    },
+    "STB": {
+      "symbol": "STB",
+      "date": "2026-12-18",
+      "close_vnd": 69200,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASTB&sort=date%3Adesc&size=15",
+          "sha256": "b1a51e3c7c974ef5d79b9540a10b9c5971e3a481c972be2e2a593503e2dbb3cf",
+          "close_vnd": 69200
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=STB&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "bccb4c76cea245633c5845b9c071a5801d79771a2512a221212eaef54ad62c5c",
+          "close_vnd": 69200
+        }
+      ]
+    },
+    "TCB": {
+      "symbol": "TCB",
+      "date": "2026-12-18",
+      "close_vnd": 20200,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCB&sort=date%3Adesc&size=15",
+          "sha256": "4507141bd862df8545eb5c845867caf6eb873896017568244c8e26470d5d499e",
+          "close_vnd": 20200
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCB&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "bbfd7be1974af31478aa5315fb904dcb36ce8da726fce3499cff140bcb465cc6",
+          "close_vnd": 20200
+        }
+      ]
+    },
+    "TCX": {
+      "symbol": "TCX",
+      "date": "2026-12-18",
+      "close_vnd": 27200,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCX&sort=date%3Adesc&size=15",
+          "sha256": "86d9e2d6758970ec75469bbb7577222311239e2fdbdd2a5086f153f864f5a704",
+          "close_vnd": 27200
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCX&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "bf5463a8ac6c637b83559ddb07fd69166575d6004bfb04f926d0616e6994d33f",
+          "close_vnd": 27200
+        }
+      ]
+    },
+    "TPB": {
+      "symbol": "TPB",
+      "date": "2026-12-18",
+      "close_vnd": 12100,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATPB&sort=date%3Adesc&size=15",
+          "sha256": "cb3f03fffd969db1f0964bd5a6aa2ff76eaad01906781f49432d65b51231cfda",
+          "close_vnd": 12100
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TPB&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "98890172042c6097a7741957b9eb5bc914027a2e6f72ee62a9e5d0672aa3a70c",
+          "close_vnd": 12100
+        }
+      ]
+    },
+    "VCB": {
+      "symbol": "VCB",
+      "date": "2026-12-18",
+      "close_vnd": 46700,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVCB&sort=date%3Adesc&size=15",
+          "sha256": "20d6ea40ef78844cf84578d34131eeb8b23c80b9636da0ec0283965868d85840",
+          "close_vnd": 46700
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VCB&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "4f01662882b547a0270d44983229c1b7dee2e2b2a5af05bf91f37363779f1de6",
+          "close_vnd": 46700
+        }
+      ]
+    },
+    "VCI": {
+      "symbol": "VCI",
+      "date": "2026-12-18",
+      "close_vnd": 17100,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVCI&sort=date%3Adesc&size=15",
+          "sha256": "47edbd12e598b209f24a536cc6fa35a9f9ee6b2dc7b73c1578310530bb1eeb09",
+          "close_vnd": 17100
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VCI&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "50c239f0791f9bcdb4dc23909c35820cc191c4a11075312b1de59a64e7230dca",
+          "close_vnd": 17100
+        }
+      ]
+    },
+    "VCK": {
+      "symbol": "VCK",
+      "date": "2026-12-18",
+      "close_vnd": 25000,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVCK&sort=date%3Adesc&size=15",
+          "sha256": "2b50b2c23ece0349c70370875755c4fe7d34650e24b50e901b8d0d083e649edc",
+          "close_vnd": 25000
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VCK&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "91dd5e72189ba323cfd304b8ff6dc99981186d1851ec00d06fc8faf849a56cbd",
+          "close_vnd": 25000
+        }
+      ]
+    },
+    "VDS": {
+      "symbol": "VDS",
+      "date": "2026-12-18",
+      "close_vnd": 8150,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVDS&sort=date%3Adesc&size=15",
+          "sha256": "3bc2e7f1a17c983ebb1f83737c011536001651d60342e02e2ec2286d49ebbfb4",
+          "close_vnd": 8150
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VDS&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "62ac13f02a97651a3cb75cdf48446ca7c4a189342fa89fe00529a608e1a7cf8f",
+          "close_vnd": 8150
+        }
+      ]
+    },
+    "VHM": {
+      "symbol": "VHM",
+      "date": "2026-12-18",
+      "close_vnd": 55400,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVHM&sort=date%3Adesc&size=15",
+          "sha256": "fb47ed8aa1eebb97e5c5314a6989217f20e6a36d59202029695b1202b94a7d0b",
+          "close_vnd": 55400
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VHM&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "78078f113257da0cdd30d7d4896f027ba3e2cfaf3fa7253e84eeef711200af61",
+          "close_vnd": 55400
+        }
+      ]
+    },
+    "VIX": {
+      "symbol": "VIX",
+      "date": "2026-12-18",
+      "close_vnd": 11750,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVIX&sort=date%3Adesc&size=15",
+          "sha256": "505be9993e5f375d83d7f856fab974701ff731f715200dbdff92a98849b8bd93",
+          "close_vnd": 11750
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VIX&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "f5fe7e4b4a270d5c03b551d97b532899888245aac52fa79e9753a364883141a2",
+          "close_vnd": 11750
+        }
+      ]
+    },
+    "VND": {
+      "symbol": "VND",
+      "date": "2026-12-18",
+      "close_vnd": 13000,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVND&sort=date%3Adesc&size=15",
+          "sha256": "b7cec78c23978ab4e04a1abeb05cd56d388cdf614b4a10253b883817cfbf01c8",
+          "close_vnd": 13000
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VND&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "2bf1d9e5589035a435927d0e4417d8c806fd6301b20414993d4ea86faa4ab7f2",
+          "close_vnd": 13000
+        }
+      ]
+    },
+    "VPB": {
+      "symbol": "VPB",
+      "date": "2026-12-18",
+      "close_vnd": 19750,
+      "unit": "VND/cp",
+      "kind": "unadjusted_close",
+      "verification": "two_source_match",
+      "sources": [
+        {
+          "provider": "vndirect",
+          "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVPB&sort=date%3Adesc&size=15",
+          "sha256": "7d2843f2639a43c98e9a2f049cd2dd4b31a4d6ba5f49fc369995ed82269c96e8",
+          "close_vnd": 19750
+        },
+        {
+          "provider": "cafef",
+          "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VPB&StartDate=12%2F04%2F2026&EndDate=12%2F18%2F2026&PageIndex=1&PageSize=20",
+          "sha256": "605195402ed2b026c349f555846ae6a309a943aacb0a49bd9bd5865cf2a35ab9",
+          "close_vnd": 19750
+        }
+      ]
+    }
+  },
+  "capital_events": {
+    "MBB": {
+      "symbol": "MBB",
+      "event_date": "2026-12-07",
+      "report_period": "2026-Q3",
+      "before_shares": 10068749885,
+      "allocated_shares": 199880715,
+      "after_shares": 10268630600,
+      "verification": "issuer_confirmed_allocation_registration_unverified",
+      "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2519809/20261208%20-%20MBB%20-%20QD%20ket%20thuc%20dot%20chao%20ban%20co%20phieu%20rieng%20le.pdf"
+    }
+  }
+}

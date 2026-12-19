@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Manually upload only the 41 validated JSON files via SFTP.
+# Manually upload only the 42 validated JSON files via SFTP.
 # No remote deletion, no UI file changes. Host identity is pinned.
 set -euo pipefail
 
@@ -27,8 +27,8 @@ fi
 
 shopt -s nullglob
 files=(deploy/data/*.json)
-if (( ${#files[@]} != 41 )); then
-  echo "::error::Expected exactly 41 staged JSON files, found ${#files[@]}"; exit 2
+if (( ${#files[@]} != 42 )); then
+  echo "::error::Expected exactly 42 staged JSON files, found ${#files[@]}"; exit 2
 fi
 financial=0
 for f in "${files[@]}"; do
@@ -75,4 +75,4 @@ timeout 180 sshpass -e sftp -q -oBatchMode=no -b "$tmp/upload.batch" -P "$PORT" 
   -oStrictHostKeyChecking=yes -oUserKnownHostsFile="$tmp/known_hosts" \
   -oConnectTimeout=15 "$SFTP_USERNAME@$HOST"
 unset SSHPASS
-echo "PASS: Uploaded 41 validated JSON snapshots via pinned SFTP; no files deleted."
+echo "PASS: Uploaded 42 validated JSON snapshots via pinned SFTP; no files deleted."

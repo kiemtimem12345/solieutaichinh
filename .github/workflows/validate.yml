@@ -47,7 +47,11 @@ jobs:
         run: node scripts/test_compact_categories.cjs
       - name: Verify source routing and exception evidence gates
         run: python scripts/test_financial_source_router.py
-      - name: Validate original dashboard JS and 41 tracked JSON files
+      - name: Verify daily stock quotes and valuation reference rules
+        run: |
+          python scripts/test_sync_stock_quotes.py
+          node scripts/test_daily_stock_profile.cjs
+      - name: Validate original dashboard JS and 42 tracked JSON files
         run: |
           node --check assets/app.js
           python -c 'from scripts.verify_live_site import validate_checkout; validate_checkout()'

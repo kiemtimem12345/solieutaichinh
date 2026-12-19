@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage precisely 41 *current Git-tracked* JSON files for guarded Hostinger FTPS.
+"""Stage precisely 42 *current Git-tracked* JSON files for guarded Hostinger FTPS.
 
 The immutable November 18 recovery ZIP is provenance only and must NEVER be
 used as the deployment payload after financial snapshots are corrected in Git.
@@ -28,9 +28,9 @@ def main():
         raise ValueError("Missing source-controlled data directory")
     files = sorted(src.glob("*.json"))
     financial = [p for p in files if p.name.startswith("financials-")]
-    if len(files) != 41 or len(financial) != 32:
+    if len(files) != 42 or len(financial) != 32:
         raise ValueError(
-            f"Expected 41 current Git JSON files and 32 financials, "
+            f"Expected 42 current Git JSON files and 32 financials, "
             f"found {len(files)} and {len(financial)}"
         )
 
@@ -68,7 +68,7 @@ def main():
             raise ValueError(f"Staged JSON bytes differ from Git source: {path.name}")
 
     print(
-        "PASS: staged exactly 41 current Git-tracked JSON (32 financial + 9 auxiliary); "
+        "PASS: staged exactly 42 current Git-tracked JSON (32 financial + 10 auxiliary); "
         "all SHA-256 match. Immutable restore ZIP checked but NEVER staged. "
         "No UI, secrets or earlier-period data uploaded."
     )

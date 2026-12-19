@@ -33,8 +33,8 @@ def main():
         raise ValueError("Root upload only allowed for dedicated restricted githubdeploy account")
     parent = "/" if path == "/data/" else "/public_html"
     files = sorted(DATA.glob("*.json"))
-    if len(files) != 41 or any(not f.is_file() for f in files):
-        raise ValueError(f"Expected 41 staged JSON files, found {len(files)}")
+    if len(files) != 42 or any(not f.is_file() for f in files):
+        raise ValueError(f"Expected 42 staged JSON files, found {len(files)}")
     port = int(os.getenv("FTP_PORT", "21"))
     if not 1 <= port <= 65535:
         raise ValueError("Invalid FTP_PORT")
@@ -68,7 +68,7 @@ def main():
                 ftp.storbinary(f"STOR {f.name}", handle)
             print(f"Uploaded {i}/{len(files)}: {f.name}")
         ftp.quit()
-    print("PASS: 41 JSON uploaded with FTPS. No remote files deleted.")
+    print("PASS: 42 JSON uploaded with FTPS. No remote files deleted.")
 
 if __name__ == "__main__":
     try:

@@ -1,0 +1,17 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
+const js=fs.readFileSync('assets/app.js','utf8');
+const fn=js.split('// BEGIN daily stock valuation')[1].split('// END daily stock valuation')[0].split('\n').slice(1).join('\n');
+const context=vm.createContext({});vm.runInContext(fn,context);
+const calc=context.deriveDailyStockMetrics;
+const data=JSON.parse(fs.readFileSync('data/stock-quotes.json','utf8')),mbb=JSON.parse(fs.readFileSync('data/financials-MBB.json','utf8')).items.filter(r=>r.source_validation?.source_scope==='consolidated'||/hợp nhất/i.test(r.report_type||''));
+const q=data.quotes.MBB, before=JSON.stringify(mbb),today=q.date;
+const m=calc('MBB',q,mbb,data.capital_events.MBB,today);
+assert.equal(m.price,q.close_vnd);assert.equal(m.date,q.date);assert.equal(m.cap,q.close_vnd*10268630600/1e6);assert.ok(Math.abs(m.pb-q.close_vnd/15594.464535653722)<1e-10);assert.ok(Math.abs(m.eps-32546642000000/10068749885)<1e-9);assert.ok(Math.abs(m.pe-q.close_vnd/m.eps)<1e-10);assert.equal(JSON.stringify(mbb),before);
+assert.equal(calc('ACB',q,mbb,null,today).price,null);
+assert.equal(calc('MBB',{...q,date:'2099-01-01'},mbb,null,today).price,null);
+assert.equal(calc('MBB',q,mbb.slice(-3),null,today).eps,null);
+const loss=mbb.map(r=>({...r,net_profit_attributable:-1}));assert.equal(calc('MBB',q,loss,null,today).pe,null);
+assert.equal(calc('MBB',q,mbb,null,'2090-01-01').stale,true);
+assert.equal(calc('MBB',{...q,sources:[]},mbb,null,today).price,null);
+assert.equal(Object.keys(data.quotes).length,32);
+console.log('PASS 32 verified quote rows, current price, MBB issuance, financial quarter preservation, TTM and negative controls');

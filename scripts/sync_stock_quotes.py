@@ -89,7 +89,15 @@ def validate_snapshot(doc,symbols,end):
         when=date.fromisoformat(row["date"])
         if when>end or when.weekday()>=5: raise ValueError("Unexpected quote date")
         src=row.get("sources",[])
-        if row.get("verification")!="two_source_match" or len(src)<2 or len({s["provider"] for s in src})<2 or any(s.get("close_vnd")!=row["close_vnd"] or not s.get("url","").startswith("https://") for s in src):raise ValueError("Insufficient independent evidence")
+        if row.get("verification")!="two_source_match" or len(src)!=2 or {s["provider"] for s in src}!=set(PROVIDERS) or any(s.get("close_vnd")!=row["close_vnd"] or not re.fullmatch(r"[a-f0-9]{64}",s.get("sha256","")) or urlsplit(s.get("url","")).scheme!="https" or urlsplit(s.get("url","")).hostname not in (("api-finfo.vndirect.com.vn",) if s["provider"]=="vndirect" else ("cafef.vn","www.cafef.vn")) for s in src):raise ValueError("Insufficient independent evidence")
+    for symbol,event in doc.get("capital_events",{}).items():
+        if (symbol not in symbols or event.get("symbol")!=symbol or date.fromisoformat(event["event_date"])>end or
+            event.get("verification")!="issuer_confirmed_allocation_registration_unverified" or
+            not re.fullmatch(r"20\d\d-Q[1-4]",event.get("report_period","")) or
+            any(type(event.get(k))!=int or event[k]<=0 for k in ("before_shares","allocated_shares","after_shares")) or
+            event["before_shares"]+event["allocated_shares"]!=event["after_shares"] or
+            urlsplit(event.get("source_url","")).hostname!="staticfile.hsx.vn" or urlsplit(event.get("source_url","")).scheme!="https"):
+            raise ValueError("Invalid capital event")
     return doc
 
 def main():
@@ -117,7 +125,7 @@ def main():
         if previous and row["date"]<=previous["date"]:continue # immutable prior verified session
         quotes[symbol]=row
         print("QUOTE",json.dumps(row,ensure_ascii=False,separators=(",",":")))
-    doc=old if quotes==old["quotes"] else {"schema_version":1,"fetched_at":now.isoformat(),"quotes":quotes}
+    doc=old if quotes==old["quotes"] else {**old,"schema_version":1,"fetched_at":now.isoformat(),"quotes":quotes}
     validate_snapshot(doc,symbols,end)
     out=Path(args.output);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n")
     print("SUMMARY",json.dumps({"cutoff":end.isoformat(),"verified":len(quotes),"latest_session":sum(r["date"]==end.isoformat() for r in quotes.values()),"unverified":failed}))
