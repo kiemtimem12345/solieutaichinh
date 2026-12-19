@@ -112,3 +112,15 @@ assert.equal((viewNodes['#globalCommodityReference'].innerHTML.match(/<tr>/g)||[
 assert.ok(viewNodes['#globalCommodityReference'].innerHTML.includes('11/2026'));
 assert.ok(viewNodes['#globalCommodityReference'].innerHTML.includes('Nickel'));
 assert.equal(viewNodes['#globalCommodityReferenceStatus'].textContent,'10 mặt hàng · 11/2026');
+
+// User removed the supplementary data section, not the underlying snapshots or other dashboards.
+for(const id of ["bo-sung-chi-tieu","category-title-bo-sung-chi-tieu","propertyBondsUpdated","propertyBondsTable","propertyBondsChart","propertyBondsNote","rubberExportsUpdated","rubberExportsTable","rubberExportsChart","rubberExportsNote","rubberImportsUpdated","rubberImportsTable","rubberImportsChart","rubberImportsNote","creditBalanceUpdated","creditBalanceTable","creditBalanceChart","creditBalanceNote","creditGrowthTable","creditGrowthChart","creditGrowthNote","globalRiceUpdated","globalRiceTable","globalRiceChart","globalRiceNote","globalRubberUpdated","globalRubberTable","globalRubberChart","globalRubberNote","globalSteelUpdated","globalSteelTable","globalSteelChart","globalSteelNote","housingCpiUpdated","housingCpiTable","housingCpiChart","housingCpiNote"]){
+ assert.ok(!html.includes('id="'+id+'"'),id+' removed');
+ assert.ok(!html.includes('href="#'+id+'"'),id+' no broken link');
+ assert.ok(!js.includes("'#"+id+"'"),id+' no stale chart target');
+}
+assert.ok(!html.includes('SỐ LIỆU BỔ SUNG'));
+for(const id of ["propertyDataTable","retailDataTable","exportsDataTable","importsDataTable","cpiDataTable","tang-truong-tin-dung","creditGrowthContent","creditGrowthUpdated","globalCommodityReference","domesticCommodityFrame","nguon","stockActualChartGrid"])assert.ok(html.includes('id="'+id+'"'),id+' retained');
+assert.equal((html.match(/id="creditGrowthUpdated"/g)||[]).length,1);
+const savedCategoryRows=JSON.parse(fs.readFileSync('data/category-data.json','utf8')).data;
+for(const key of ["corporate-bonds-property","agri-exports-rubber","agri-imports-rubber","credit-balance","credit-growth","global-rice","global-rubber","global-steel","housing-cpi"])assert.ok(savedCategoryRows.some(row=>row.category===key),key+' data retained');

@@ -10,6 +10,12 @@ await page.route('https://**/*',async route=>{
  return route.abort();
 });
 await page.goto('http://127.0.0.1:8765/#co-phieu',{waitUntil:'domcontentloaded'});
+// The supplementary section and all nine cards are absent; independent sections still exist.
+assert.equal(await page.locator('#bo-sung-chi-tieu').count(),0);
+assert.equal(await page.getByRole('heading',{name:'SỐ LIỆU BỔ SUNG',exact:true}).count(),0);
+for(const id of ["propertyBondsUpdated","propertyBondsTable","propertyBondsChart","propertyBondsNote","rubberExportsUpdated","rubberExportsTable","rubberExportsChart","rubberExportsNote","rubberImportsUpdated","rubberImportsTable","rubberImportsChart","rubberImportsNote","creditBalanceUpdated","creditBalanceTable","creditBalanceChart","creditBalanceNote","creditGrowthTable","creditGrowthChart","creditGrowthNote","globalRiceUpdated","globalRiceTable","globalRiceChart","globalRiceNote","globalRubberUpdated","globalRubberTable","globalRubberChart","globalRubberNote","globalSteelUpdated","globalSteelTable","globalSteelChart","globalSteelNote","housingCpiUpdated","housingCpiTable","housingCpiChart","housingCpiNote"])assert.equal(await page.locator('#'+id).count(),0,id+' removed');
+for(const id of ["propertyDataTable","retailDataTable","exportsDataTable","importsDataTable","cpiDataTable","tang-truong-tin-dung","creditGrowthContent","creditGrowthUpdated","globalCommodityReference","domesticCommodityFrame","nguon","stockActualChartGrid"])assert.equal(await page.locator('#'+id).count(),1,id+' retained');
+
 await page.locator('#stockSymbol').selectOption('MBB');
 await page.locator('#stockProfileTabFinance').click();
 await page.waitForFunction(()=>document.querySelector('#stockStatementHead')?.textContent.includes('Q3/2026')&&document.querySelector('#stockStatementHead')?.textContent.includes('Q1/2025'));
