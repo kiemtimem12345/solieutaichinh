@@ -11,16 +11,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Probe public source without publishing data
+      - name: Check alternative public catalogs (read only)
         run: |
           python - <<'PY'
-          import urllib.request, hashlib
-          url = 'https://dulieukinhte.com/du-lieu/duong-cong-loi-suat-trai-phieu-chinh-phu-417'
-          with urllib.request.urlopen(url, timeout=25) as response:
-              body = response.read(5000001)
-              assert len(body) <= 5000000, 'Response exceeds limit'
-              assert response.status == 200
-              print('HTTP', response.status, 'bytes', len(body), 'sha256', hashlib.sha256(body).hexdigest())
-              assert '18-12-2026' in body.decode('utf-8', errors='replace') or '2026-12-18' in body.decode('utf-8', errors='replace'), 'Known observation date not present in HTML; investigate rendering'
-          print('Connectivity and sample date only; no data publication or license approval')
+          import urllib.request, urllib.error, hashlib
+          sources = {
+              'HNX spot': 'https://keycloak.hnx.vn/vi-vn/m-trai-phieu/duong-cong-loi-suat.html',
+              'HNX archive': 'https://www.gov.hnx.vn/vi-vn/trai-phieu/thong-ke-giao-dich.html',
+              'ADB': 'https://asianbondsonline.adb.org/',
+          }
+          reachable = 0
+          for name, url in sources.items():
+              try:
+                  with urllib.request.urlopen(url, timeout=20) as response:
+                      body = response.read(5000001)
+                      if response.status != 200 or len(body) > 5000000 or not body:
+                          raise ValueError('Invalid or oversized response')
+                      print(name, response.status, len(body), hashlib.sha256(body).hexdigest())
+                      reachable += 1
+              except (OSError, ValueError) as exc:
+                  print(name, type(exc).__name__, str(exc))
+          print('Dulieukinhte: blocked HTTP 403 in previous run; no retry or bypass')
+          print('Catalog connectivity only; no historical data or publication approval')
+          if not reachable:
+              raise SystemExit('No alternative catalog reachable')
           PY
