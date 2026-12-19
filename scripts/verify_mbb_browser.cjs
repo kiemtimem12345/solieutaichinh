@@ -22,18 +22,38 @@ await page.waitForFunction(()=>['macroGrid','moneySummaryGrid','propertySummaryG
 assert.equal(await page.locator('#macroGrid [data-summary-key]').count(),6);
 await page.waitForFunction(()=>['lending-rate','black-market-usd-buy','black-market-usd-sell','remittance-hcm'].every(k=>document.querySelector('[data-extra-series="'+k+'"] canvas')));
 await page.waitForFunction(()=>document.querySelector('#bopContent tbody')?.textContent.includes('Cán cân vãng lai')&&document.querySelector('#bopContent tbody')?.textContent.includes('Cán cân tổng thể'));
-for(const [id,first,count] of [['gdpHistoryChart','Q1/2025',7],['gdpGrowthHistoryChart','Q1/2025',7],...['cpi','retail','iip','exports','imports','tradeBalance'].map(k=>[k+'HistoryChart','T1/2025',23])]){
+const checkAxes=async(selector,x,y)=>{
+ await page.waitForFunction(({selector,x,y})=>{
+  const ch=window.Chart?.getChart(document.querySelector(selector));
+  return ch?.scales.x?.options.title.display===true&&ch.scales.x.options.title.text===x&&ch.scales.y?.options.title.display===true&&ch.scales.y.options.title.text===y;
+ },{selector,x,y});
+};
+for(const [id,first,count,unit] of [['gdpHistoryChart','Q1/2025',7,'Tỷ đồng'],['gdpGrowthHistoryChart','Q1/2025',7,'%'],['cpiHistoryChart','T1/2025',23,'%'],['retailHistoryChart','T1/2025',23,'Tỷ đồng'],['iipHistoryChart','T1/2025',23,'%'],...['exports','imports','tradeBalance'].map(k=>[k+'HistoryChart','T1/2025',23,'Triệu USD'])]){
+ await checkAxes('#'+id,first.startsWith('Q')?'Quý/năm':'Tháng/năm',unit);
  await page.waitForFunction(({id,first,count})=>{const ch=window.Chart?.getChart(document.getElementById(id));return ch?.data.labels[0]===first&&ch.data.labels.length>=count&&ch.data.datasets[0].data.slice(0,count).every(v=>Number.isFinite(v));},{id,first,count});
 }
+await page.locator('#macro-cpi-detail .category-chart-type').selectOption('bar');
+await checkAxes('#cpiHistoryChart','Tháng/năm','%');
+await page.locator('#macro-cpi-detail .category-chart-type').selectOption('line');
+await checkAxes('#cpiHistoryChart','Tháng/năm','%');
 assert.ok(await page.locator('#cpiDataTable tbody tr').count()>=23);
 assert.ok((await page.locator('#cpiDataTable tbody').textContent()).includes('T1/2025'));
 for(const series of ['gdp_quarterly','gdp_growth','iip','trade_balance','cpi','retail','exports','imports','exchange_rate','interest_rate']){
  await page.locator('#economicSeriesSelect').evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('change'));},series);
  await page.waitForFunction(()=>document.querySelector('#economicChartEmpty').style.display==='none'&&document.querySelector('#economicChartSource').textContent.includes('Kỳ mới nhất'));
+ const unitMap={gdp_quarterly:'Tỷ đồng',gdp_growth:'%',iip:'%',trade_balance:'Triệu USD',cpi:'%',retail:'Tỷ đồng',exports:'Triệu USD',imports:'Triệu USD',exchange_rate:'VND/USD',interest_rate:'%/năm'};
+ await checkAxes('#economicChart',series.startsWith('gdp')?'Quý/năm':'Tháng/năm',unitMap[series]);
  const expected=series.startsWith('gdp')?['Q1/2025',7]:['T1/2025',series==='exchange_rate'?22:23];
  await page.waitForFunction(([first,count])=>{const ch=window.economicChartInstance;return ch?.data.labels[0]===first&&ch.data.labels.length>=count&&ch.data.datasets[0].data.slice(0,count).every(v=>Number.isFinite(v));},expected);
 }
 
+await checkAxes('#bopChart','Quý/năm','Triệu USD');
+await checkAxes('#propertyHistoryChart','Quý/năm','Căn/căn hộ/lô');
+await checkAxes('#interestRatesChart','Ngày/tháng/năm','%/năm');
+await checkAxes('#creditGrowthHistoryChart','Ngày/tháng/năm','%');
+await checkAxes('#extra-black-market-usd-buy-chart','Ngày/tháng/năm','VND/USD');
+await checkAxes('#extra-remittance-hcm-chart','Quý/năm','Triệu USD');
+await checkAxes('#bond-extra-canvas-4','Kỳ lũy kế (tháng/năm)','Tỷ đồng');
 await page.locator('#stockSymbol').selectOption('MBB');
 const daily=JSON.parse(require('node:fs').readFileSync('data/stock-quotes.json','utf8')).quotes.MBB;
 await page.waitForFunction(expected=>document.querySelector('#stockProfilePrice')?.textContent===expected, new Intl.NumberFormat('vi-VN').format(daily.close_vnd)+' đ');
@@ -58,6 +78,14 @@ for(const [period,pb] of Object.entries({'Q1/2025':1.24,'Q2/2025':1.28,'Q3/2025'
 }
 await page.locator('#stockProfileTabCharts').click();
 await page.waitForFunction(()=>document.querySelectorAll('#stockActualChartGrid canvas').length>2);
+const readAxisState=()=>page.locator('#stockActualChartGrid canvas').evaluateAll(els=>els.map(el=>Object.fromEntries(Object.entries(window.Chart.getChart(el).scales).map(([k,s])=>[k,[s.options.title.display,s.options.title.text]]))));
+let axes=await readAxisState();
+assert.ok(axes.length>2);
+for(const chart of axes){
+ assert.deepEqual(chart.x,[true,'Quý/năm']);
+ for(const [key,expected] of Object.entries({money:'tỷ đồng',percent:'%',multiple:'lần',perShare:'đ/cp'}))if(chart[key])assert.deepEqual(chart[key],[true,expected]);
+}
+assert.ok(axes.some(chart=>chart.money)&&axes.some(chart=>chart.percent)&&axes.some(chart=>chart.multiple));
 const titles=await page.locator('#stockActualChartGrid h3').allTextContents();
 assert.ok(titles.some(t=>t.includes('ROA')));
 assert.ok(titles.some(t=>t.includes('CHO VAY')||t.includes('THU NHẬP LÃI')));
@@ -65,6 +93,10 @@ await page.locator('#stockActualChartGroup').selectOption('valuation');
 assert.ok(await page.locator('#stockActualChartGrid canvas').count()>0);
 assert.ok((await page.locator('#stockActualChartGrid h3').allTextContents()).every(t=>/ROA|ROE|ĐỊNH GIÁ|GIÁ ĐÓNG CỬA/.test(t)));
 await page.locator('#stockActualChartGroup').selectOption('all');
+await page.locator('#stockUnit').selectOption('million');
+await page.waitForFunction(()=>Array.from(document.querySelectorAll('#stockActualChartGrid canvas')).some(el=>window.Chart.getChart(el)?.scales?.money?.options?.title?.text==='triệu đồng'));
+axes=await readAxisState();assert.ok(axes.filter(chart=>chart.money).every(chart=>chart.money[1]==='triệu đồng'));
+await page.locator('#stockUnit').selectOption('billion');
 // Verify desktop/mobile full-width domestic geometry without third-party network responses.
 for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
  await page.setViewportSize(viewport);
