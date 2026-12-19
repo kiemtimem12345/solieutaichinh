@@ -11,27 +11,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Test official HNX public entry points with verified TLS
+      - name: Check public VBMA weekly report sample
         run: |
           python - <<'PY'
-          import urllib.request, ssl, hashlib
-          urls = [
-              'https://www.hnx.vn/',
-              'https://hnx.vn/',
-              'https://owa.hnx.vn/',
-              'https://www.gov.hnx.vn/vi-vn/trai-phieu/thong-ke-giao-dich.html',
-              'https://keycloak.hnx.vn/vi-vn/m-trai-phieu/duong-cong-loi-suat.html',
-          ]
-          for url in urls:
-              try:
-                  with urllib.request.urlopen(url, timeout=15, context=ssl.create_default_context()) as r:
-                      b = r.read(5000001)
-                      if not 0 < len(b) <= 5000000:
-                          raise ValueError('Invalid size')
-                      print('REACHABLE', url, r.geturl(), r.status, len(b), hashlib.sha256(b).hexdigest())
-              except (OSError, ValueError) as e:
-                  print('UNAVAILABLE', url, str(e))
-          print('ADB Market Watch: reference only; Bloomberg YTM and reproduction restriction')
-          print('Dulieukinhte: HTTP 403; no bypass')
-          print('Publication gate: CLOSED pending verified historical coverage, method and reuse permission')
+          import urllib.request, hashlib
+          url = 'https://vbma.org.vn/storage/reports/January2025/30122024-03012025%20%20WEEKLY%20BOND%20REPORT.pdf'
+          with urllib.request.urlopen(url, timeout=30) as r:
+              body = r.read(20000001)
+              assert 0 < len(body) <= 20000000 and body.startswith(b'%PDF-')
+          open('/tmp/vbma-sample.pdf','wb').write(body)
+          print('PDF verified', len(body), hashlib.sha256(body).hexdigest())
+          PY
+          command -v pdftotext
+          pdftotext -layout /tmp/vbma-sample.pdf /tmp/vbma-sample.txt
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          raw = Path('/tmp/vbma-sample.txt').read_text()
+          for line in raw.splitlines():
+              if re.search(r'VBMA G-BOND YIELD|3/1/2025|Tenor', line, re.I):
+                  print(line[:300])
+          assert re.search(r'3/1/2025|03/01/2025', raw)
+          assert re.search(r'30Y', raw)
+          print('Sample extraction only; weekly series, not daily spot; reuse permission pending')
           PY
