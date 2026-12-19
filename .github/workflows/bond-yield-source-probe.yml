@@ -9,36 +9,29 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
-      - name: Inspect public yield indicator and export metadata
+      - name: Test official HNX public entry points with verified TLS
         run: |
           python - <<'PY'
-          import urllib.request, re
-          from html.parser import HTMLParser
-          class Text(HTMLParser):
-              def handle_data(self, data):
-                  if data.strip():
-                      parts.append(data.strip())
+          import urllib.request, ssl, hashlib
           urls = [
-              'https://asianbondsonline.adb.org/data-portal/',
-              'https://asianbondsonline.adb.org/data-portal/js/data-portal-v4.js',
-              'https://asianbondsonline.adb.org/market_watch_specs.php?market=country',
+              'https://www.hnx.vn/',
+              'https://hnx.vn/',
+              'https://owa.hnx.vn/',
+              'https://www.gov.hnx.vn/vi-vn/trai-phieu/thong-ke-giao-dich.html',
+              'https://keycloak.hnx.vn/vi-vn/m-trai-phieu/duong-cong-loi-suat.html',
           ]
           for url in urls:
-              with urllib.request.urlopen(url, timeout=25) as response:
-                  body = response.read(5000001)
-                  assert 0 < len(body) <= 5000000
-              raw = body.decode('utf-8', errors='replace')
-              print('PAGE', url, len(body))
-              pattern = r'collapseYieldsReturns|yield[_ -]curve|government[_ -]bond[_ -]yield|yield[_ -]to[_ -]maturity|download|export|Bloomberg|copyright'
-              for m in list(re.finditer(pattern, raw, re.I))[:70]:
-                  print('MATCH', ' '.join(raw[max(0,m.start()-160):m.end()+220].split()))
-              if 'specs.php' in url:
-                  parts = []
-                  Text().feed(raw)
-                  plain = ' '.join(parts)
-                  for m in list(re.finditer(r'government bonds|yield to maturity|Bloomberg', plain, re.I))[:15]:
-                      print('METHOD', plain[max(0,m.start()-80):m.end()+250])
-          print('Public metadata only; no private endpoints, no publication')
+              try:
+                  with urllib.request.urlopen(url, timeout=15, context=ssl.create_default_context()) as r:
+                      b = r.read(5000001)
+                      if not 0 < len(b) <= 5000000:
+                          raise ValueError('Invalid size')
+                      print('REACHABLE', url, r.geturl(), r.status, len(b), hashlib.sha256(b).hexdigest())
+              except (OSError, ValueError) as e:
+                  print('UNAVAILABLE', url, str(e))
+          print('ADB Market Watch: reference only; Bloomberg YTM and reproduction restriction')
+          print('Dulieukinhte: HTTP 403; no bypass')
+          print('Publication gate: CLOSED pending verified historical coverage, method and reuse permission')
           PY
