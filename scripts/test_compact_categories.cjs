@@ -13,7 +13,8 @@ for(const id of ['tien-te','bat-dong-san','hang-hoa','co-phieu','trai-phieu','vi
  assert.ok(html.includes('id="'+id+'"'),id+' retained');
  assert.ok(nav.includes('href="#'+id+'"'),id+' retained in nav');
 }
-for(const id of ['globalOnlineQuotes','domesticCommodityFrame','forexOnlineQuotes','stockActualChartGrid','stockProfileTabs'])assert.ok(html.includes('id="'+id+'"'),id+' retained');
+for(const id of ['domesticCommodityFrame','forexOnlineQuotes','stockActualChartGrid','stockProfileTabs'])assert.ok(html.includes('id="'+id+'"'),id+' retained');
+assert.ok(!html.includes('commodity-global-column')&&!html.includes('globalOnlineQuotes')&&!html.includes('globalCommodityReference'));
 for(const id of ['propertyBondsChart','rubberExportsChart','rubberImportsChart','creditBalanceChart','creditGrowthChart','globalRiceChart','globalRubberChart','globalSteelChart','housingCpiChart'])assert.ok(!html.includes('id="'+id+'"'),id+' removed with supplementary section');
 const data=JSON.parse(fs.readFileSync('data/category-data.json','utf8')).data;
 for(const id of ['transport','agriculture','ports','labor','passengers','passenger-transport','labor-force','logistics-index','sea-freight','coastal-shipping-index'])assert.ok(data.some(r=>r.category===id),id+' historical data retained');
