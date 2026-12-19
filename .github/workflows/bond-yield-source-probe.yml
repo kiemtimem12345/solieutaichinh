@@ -9,30 +9,36 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
-      - name: Check alternative public catalogs (read only)
+      - name: Diagnose TLS without disabling verification
+        run: |
+          for host in keycloak.hnx.vn www.gov.hnx.vn; do
+            echo "$host"
+            timeout 20 openssl s_client -connect "$host:443" -servername "$host" -verify_return_error -showcerts </dev/null 2>&1 | grep -E 'subject=|issuer=|Verify return code|verify error' || true
+          done
+      - name: Discover ADB public data links
         run: |
           python - <<'PY'
-          import urllib.request, urllib.error, hashlib
-          sources = {
-              'HNX spot': 'https://keycloak.hnx.vn/vi-vn/m-trai-phieu/duong-cong-loi-suat.html',
-              'HNX archive': 'https://www.gov.hnx.vn/vi-vn/trai-phieu/thong-ke-giao-dich.html',
-              'ADB': 'https://asianbondsonline.adb.org/',
-          }
-          reachable = 0
-          for name, url in sources.items():
-              try:
-                  with urllib.request.urlopen(url, timeout=20) as response:
-                      body = response.read(5000001)
-                      if response.status != 200 or len(body) > 5000000 or not body:
-                          raise ValueError('Invalid or oversized response')
-                      print(name, response.status, len(body), hashlib.sha256(body).hexdigest())
-                      reachable += 1
-              except (OSError, ValueError) as exc:
-                  print(name, type(exc).__name__, str(exc))
-          print('Dulieukinhte: blocked HTTP 403 in previous run; no retry or bypass')
-          print('Catalog connectivity only; no historical data or publication approval')
-          if not reachable:
-              raise SystemExit('No alternative catalog reachable')
+          import urllib.request
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin, urlparse
+          base = 'https://asianbondsonline.adb.org/'
+          class Links(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  if tag != 'a':
+                      return
+                  href = dict(attrs).get('href') or ''
+                  url = urljoin(base, href)
+                  if urlparse(url).hostname == 'asianbondsonline.adb.org' and any(s in href.lower() for s in ('viet', 'yield', 'data', 'market_watch', 'terms')):
+                      found.add(url)
+          found = set()
+          with urllib.request.urlopen(base, timeout=25) as response:
+              body = response.read(5000001)
+              assert 0 < len(body) <= 5000000
+          Links().feed(body.decode('utf-8', errors='replace'))
+          for url in sorted(found)[:100]:
+              print(url)
+          assert found, 'No relevant public links discovered'
+          print('Discovery only; no historical data or publication approval')
           PY
