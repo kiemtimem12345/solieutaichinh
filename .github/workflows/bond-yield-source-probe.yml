@@ -1,0 +1,37 @@
+name: Bond yield source probe
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/bond-yield-source-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check public VBMA weekly report sample
+        run: |
+          python - <<'PY'
+          import urllib.request, hashlib
+          url = 'https://vbma.org.vn/storage/reports/January2025/30122024-03012025%20%20WEEKLY%20BOND%20REPORT.pdf'
+          with urllib.request.urlopen(url, timeout=30) as r:
+              body = r.read(20000001)
+              assert 0 < len(body) <= 20000000 and body.startswith(b'%PDF-')
+          open('/tmp/vbma-sample.pdf','wb').write(body)
+          print('PDF verified', len(body), hashlib.sha256(body).hexdigest())
+          PY
+          command -v pdftotext
+          pdftotext -layout /tmp/vbma-sample.pdf /tmp/vbma-sample.txt
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          raw = Path('/tmp/vbma-sample.txt').read_text()
+          for line in raw.splitlines():
+              if re.search(r'VBMA G-BOND YIELD|3/1/2025|Tenor', line, re.I):
+                  print(line[:300])
+          assert re.search(r'3/1/2025|03/01/2025', raw)
+          assert re.search(r'30Y', raw)
+          print('Sample extraction only; weekly series, not daily spot; reuse permission pending')
+          PY
