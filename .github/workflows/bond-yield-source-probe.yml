@@ -1,0 +1,26 @@
+name: Bond yield source probe
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/bond-yield-source-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Probe public source without publishing data
+        run: |
+          python - <<'PY'
+          import urllib.request, hashlib
+          url = 'https://dulieukinhte.com/du-lieu/duong-cong-loi-suat-trai-phieu-chinh-phu-417'
+          with urllib.request.urlopen(url, timeout=25) as response:
+              body = response.read(5000001)
+              assert len(body) <= 5000000, 'Response exceeds limit'
+              assert response.status == 200
+              print('HTTP', response.status, 'bytes', len(body), 'sha256', hashlib.sha256(body).hexdigest())
+              assert '18-12-2026' in body.decode('utf-8', errors='replace') or '2026-12-18' in body.decode('utf-8', errors='replace'), 'Known observation date not present in HTML; investigate rendering'
+          print('Connectivity and sample date only; no data publication or license approval')
+          PY
