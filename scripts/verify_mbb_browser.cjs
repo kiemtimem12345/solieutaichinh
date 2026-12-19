@@ -25,7 +25,8 @@ await page.waitForFunction(()=>document.querySelector('#bopContent tbody')?.text
 const checkAxes=async(selector,x,y)=>{
  await page.waitForFunction(({selector,x,y})=>{
   const ch=window.Chart?.getChart(document.querySelector(selector));
-  return ch?.scales.x?.options.title.display===true&&ch.scales.x.options.title.text===x&&ch.scales.y?.options.title.display===true&&ch.scales.y.options.title.text===y;
+  const label=ch?.$topAxisUnitLabels?.find(p=>p.axisId==='y'&&p.text===y);
+  return ch?.scales.x?.options.title.display===true&&ch.scales.x.options.title.text===x&&ch.scales.y?.options.title.display===false&&ch.scales.y.options.title.text===y&&label&&label.x>=0&&label.x+label.width<=ch.width&&label.y-label.fontSize>=0&&label.y<ch.chartArea.top-3&&label.fontSize>=11&&label.fontSize<=12;
  },{selector,x,y});
 };
 for(const [id,first,count,unit] of [['gdpHistoryChart','Q1/2025',7,'Tỷ đồng'],['gdpGrowthHistoryChart','Q1/2025',7,'%'],['cpiHistoryChart','T1/2025',23,'%'],['retailHistoryChart','T1/2025',23,'Tỷ đồng'],['iipHistoryChart','T1/2025',23,'%'],...['exports','imports','tradeBalance'].map(k=>[k+'HistoryChart','T1/2025',23,'Triệu USD'])]){
@@ -78,7 +79,15 @@ for(const [period,pb] of Object.entries({'Q1/2025':1.24,'Q2/2025':1.28,'Q3/2025'
 }
 await page.locator('#stockProfileTabCharts').click();
 await page.waitForFunction(()=>document.querySelectorAll('#stockActualChartGrid canvas').length>2);
-const readAxisState=()=>page.locator('#stockActualChartGrid canvas').evaluateAll(els=>els.map(el=>Object.fromEntries(Object.entries(window.Chart.getChart(el).scales).map(([k,s])=>[k,[s.options.title.display,s.options.title.text]]))));
+const readAxisState=()=>page.locator('#stockActualChartGrid canvas').evaluateAll(els=>els.map(el=>{
+ const ch=window.Chart.getChart(el);
+ return Object.fromEntries(Object.entries(ch.scales).map(([k,s])=>{
+  if(k==='x')return [k,[s.options.title.display,s.options.title.text]];
+  const label=ch.$topAxisUnitLabels?.find(p=>p.axisId===k&&p.text===s.options.title.text);
+  const shown=s.options.title.display===false&&Boolean(label&&label.x>=0&&label.x+label.width<=ch.width&&label.y-label.fontSize>=0&&label.y<ch.chartArea.top-3);
+  return [k,[shown,s.options.title.text]];
+ }));
+}));
 let axes=await readAxisState();
 assert.ok(axes.length>2);
 for(const chart of axes){
@@ -100,6 +109,11 @@ await page.locator('#stockUnit').selectOption('billion');
 // Verify desktop/mobile full-width domestic geometry without third-party network responses.
 for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
  await page.setViewportSize(viewport);
+ if(viewport.width===390)await page.waitForFunction(()=>{
+  const ch=window.Chart?.getChart(document.getElementById('cpiHistoryChart'));
+  const label=ch?.$topAxisUnitLabels?.find(p=>p.text==='%');
+  return ch?.width<=390&&label?.fontSize===11&&label.x+label.width<=ch.width&&label.y-label.fontSize>=0&&label.y<ch.chartArea.top-3;
+ });
  const layout=await page.evaluate(()=>{
   const a=document.querySelector('#hang-hoa .commodity-domestic-column'),b=document.querySelector('#hang-hoa .commodity-market-split');
   const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();

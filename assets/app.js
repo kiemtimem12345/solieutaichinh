@@ -26,6 +26,62 @@
     return new Intl.NumberFormat('vi-VN', { maximumFractionDigits }).format(Number(value));
   };
 
+  // BEGIN top-axis units
+  // Keep native X-axis titles; paint Y-axis units horizontally above their own axes.
+  // Use Chart.js layout hooks, not a DOM overlay, so labels stay attached on resize/export.
+  const topAxisUnitScales=chart=>Object.values(chart.scales||{}).filter(scale=>
+    scale.axis==='y'&&scale.options?.display!==false&&scale.options?.title?.display===false&&
+    typeof scale.options.title.text==='string'&&scale.options.title.text.trim());
+  const topAxisUnitFontSize=chart=>chart.width<480?11:12;
+  const topAxisUnitPadding=new WeakMap();
+  const topAxisUnitsPlugin={
+    id:'topAxisUnits',
+    beforeLayout(chart){
+      const scales=topAxisUnitScales(chart);
+      if(!scales.length)return;
+      const size=topAxisUnitFontSize(chart);
+      if(!topAxisUnitPadding.has(chart)){
+        const padding=chart.options.layout.padding;
+        const side=key=>typeof padding==='number'?padding:Number(padding?.[key])||0;
+        topAxisUnitPadding.set(chart,{top:side('top'),right:side('right'),bottom:side('bottom'),left:side('left')});
+      }
+      const base=topAxisUnitPadding.get(chart);
+      // Allow one row per axis in the worst case (very narrow screens / 3+ axes).
+      chart.options.layout.padding={...base,top:Math.max(base.top,8+scales.length*(size+4))};
+    },
+    afterDraw(chart){
+      chart.$topAxisUnitLabels=[];
+      const area=chart.chartArea,ctx=chart.ctx;
+      if(!area||!ctx||chart.width<16||area.width<=0||area.height<=0)return;
+      const scales=topAxisUnitScales(chart).filter(scale=>scale.width>0&&scale.height>0);
+      if(!scales.length)return;
+      const size=topAxisUnitFontSize(chart),lineHeight=size+4,rows=[];
+      const maxWidth=chart.width-8;
+      ctx.save();
+      ctx.font='600 '+size+'px '+(chart.options.font?.family||'Arial, sans-serif');
+      ctx.textAlign='left';
+      ctx.textBaseline='bottom';
+      for(const scale of scales){
+        const text=scale.options.title.text;
+        const width=Math.min(maxWidth,ctx.measureText(text).width);
+        // The regular left axis is at scale.right, the right axis at scale.left.
+        // Align inwards, then clamp to the canvas on compact cards.
+        const x=Math.max(4,Math.min(chart.width-4-width,scale.options.position==='right'?scale.left-width:scale.right));
+        let row=0;
+        while(rows[row]?.some(p=>x<p.right+8&&x+width>p.left-8))row++;
+        if(!rows[row])rows[row]=[];
+        rows[row].push({left:x,right:x+width});
+        const y=area.top-9-row*lineHeight;
+        ctx.fillStyle=scale.options.title.color||'#4b5563';
+        ctx.fillText(text,x,y,maxWidth);
+        chart.$topAxisUnitLabels.push({axisId:scale.id,text,x,y,width,fontSize:size,row});
+      }
+      ctx.restore();
+    }
+  };
+  // END top-axis units
+  if(window.Chart?.register)window.Chart.register(topAxisUnitsPlugin);
+
   const DATA_CDN_BASE = 'https://cdn.jsdelivr.net/gh/kiemtimem12345/solieutaichinh@main/data/';
   const DATA_FALLBACK_BASE = 'https://raw.githubusercontent.com/kiemtimem12345/solieutaichinh/main/data/';
 
@@ -325,7 +381,7 @@
             const values = new Map(item.observations.map(p=>[p.date,Number(p.value)]));
             return { type: combo ? (index === 0 ? 'bar' : 'line') : typeSelect.value, label:item.name, data:dates.map(d=>values.has(d)?values.get(d):null), borderWidth:2, pointRadius:dates.length>48?0:2, tension:0.15, spanGaps:false, yAxisID:'y' };
           })},
-          options: { responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false}, plugins:{legend:{display:true,position:'bottom'},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+fmt(ctx.parsed.y,2)+' '+(points[ctx.datasetIndex]?.unit||'')}}}, scales:{x:{title:{display:true,text:"Ngày/tháng/năm",font:{size:11},color:'#4b5563'},ticks:{maxTicksLimit:9,maxRotation:0},grid:{display:false}},y:{beginAtZero:false,ticks:{callback:v=>fmt(v,2)},title:{display:true,text:[...new Set(points.map(p=>p.unit).filter(Boolean))].join(' / '),font:{size:11},color:'#4b5563'}}}}
+          options: { responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false}, plugins:{legend:{display:true,position:'bottom'},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+fmt(ctx.parsed.y,2)+' '+(points[ctx.datasetIndex]?.unit||'')}}}, scales:{x:{title:{display:true,text:"Ngày/tháng/năm",font:{size:11},color:'#4b5563'},ticks:{maxTicksLimit:9,maxRotation:0},grid:{display:false}},y:{beginAtZero:false,ticks:{callback:v=>fmt(v,2)},title:{display:false,text:[...new Set(points.map(p=>p.unit).filter(Boolean))].join(' / '),font:{size:11},color:'#4b5563'}}}}
         });
         if (note) note.textContent = 'Nguồn: Dữ Liệu Kinh Tế · ' + dates.length + ' ngày có quan sát. Các ngày thiếu dữ liệu không được nội suy. Chọn “Kết hợp cột + đường” để phân biệt hai chỉ tiêu.';
       };
@@ -397,7 +453,7 @@
       const drawPolicyChart = () => {
         if (policyChart) policyChart.destroy();
         if (!window.Chart) return;
-        policyChart = new Chart(policyCanvas, { type: policyChartBox.querySelector('.extra-chart-type').value, data: { labels: rows.map(item => item.name), datasets: [{ label: 'Lãi suất (%/năm)', data: rows.map(item => Number(item.value)), borderWidth: 2 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { title:{display:true,text:"Loại lãi suất",font:{size:11},color:'#4b5563'}, ticks: { maxRotation: 0 } }, y: { title:{display:true,text:"%/năm",font:{size:11},color:'#4b5563'}, beginAtZero: true } } } });
+        policyChart = new Chart(policyCanvas, { type: policyChartBox.querySelector('.extra-chart-type').value, data: { labels: rows.map(item => item.name), datasets: [{ label: 'Lãi suất (%/năm)', data: rows.map(item => Number(item.value)), borderWidth: 2 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { title:{display:true,text:"Loại lãi suất",font:{size:11},color:'#4b5563'}, ticks: { maxRotation: 0 } }, y: { title:{display:false,text:"%/năm",font:{size:11},color:'#4b5563'}, beginAtZero: true } } } });
       };
       policyChartBox.querySelector('.extra-chart-type').addEventListener('change', drawPolicyChart);
       policyChartBox.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
@@ -448,7 +504,7 @@
       const series = (snapshot.data || []).find(item => item.category === 'credit-growth' && Array.isArray(item.observations));
       const points = (series?.observations || []).filter(p => p && /^\d{4}-\d{2}-\d{2}$/.test(p.date) && Number.isFinite(Number(p.value))).sort((a,b)=>a.date.localeCompare(b.date));
       if (!points.length) throw new Error('Không có chuỗi lịch sử tăng trưởng tín dụng');
-      new Chart(canvas, { type:'line', data:{labels:points.map(p=>dateFmt(p.date)),datasets:[{label:series.name || 'Tăng trưởng tín dụng so đầu năm',data:points.map(p=>Number(p.value)),borderWidth:2,tension:.2,pointRadius:2,spanGaps:false}]}, options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,position:'bottom'}},scales:{x:{title:{display:true,text:"Ngày/tháng/năm",font:{size:11},color:'#4b5563'},ticks:{maxTicksLimit:8,maxRotation:0},grid:{display:false}},y:{title:{display:true,text:series.unit||'%',font:{size:11},color:'#4b5563'},beginAtZero:false}}}});
+      new Chart(canvas, { type:'line', data:{labels:points.map(p=>dateFmt(p.date)),datasets:[{label:series.name || 'Tăng trưởng tín dụng so đầu năm',data:points.map(p=>Number(p.value)),borderWidth:2,tension:.2,pointRadius:2,spanGaps:false}]}, options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,position:'bottom'}},scales:{x:{title:{display:true,text:"Ngày/tháng/năm",font:{size:11},color:'#4b5563'},ticks:{maxTicksLimit:8,maxRotation:0},grid:{display:false}},y:{title:{display:false,text:series.unit||'%',font:{size:11},color:'#4b5563'},beginAtZero:false}}}});
       if(note) note.textContent = 'Nguồn: NHNN qua các nguồn ghi theo từng quan sát · Cập nhật đến ' + dateFmt(points[points.length-1].date) + '. Đây là chuỗi tăng trưởng lũy kế từ đầu năm, khác với số tăng so cùng kỳ trong bảng trên.';
     } catch(error) { if(note) note.textContent='Chưa có chuỗi lịch sử biểu đồ; bảng số liệu công bố vẫn được giữ riêng.'; console.error('[credit-growth-chart]',error); }
   }
@@ -468,7 +524,7 @@
         const quarters=[...new Set(valid.flatMap(r=>r.m.points.map(p=>p.date)))].sort();
         const datasets=valid.map(r=>{const map=new Map(r.m.points.map(p=>[p.date,p.value]));return {label:r.label,data:quarters.map(q=>map.has(q)?map.get(q):null),borderWidth:2,pointRadius:3,spanGaps:false};});
         if(canvas._bopChart)canvas._bopChart.destroy();
-        canvas._bopChart=new Chart(canvas,{type:'line',data:{labels:quarters.map(q=>periodText(q,'quarter')),datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{x:{title:{display:true,text:"Quý/năm",font:{size:11},color:'#4b5563'}},y:{title:{display:true,text:"Triệu USD",font:{size:11},color:'#4b5563'}}}}});
+        canvas._bopChart=new Chart(canvas,{type:'line',data:{labels:quarters.map(q=>periodText(q,'quarter')),datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{x:{title:{display:true,text:"Quý/năm",font:{size:11},color:'#4b5563'}},y:{title:{display:false,text:"Triệu USD",font:{size:11},color:'#4b5563'}}}}});
       }
       const newest=valid.map(r=>r.m.date).sort().at(-1);
       if(updated){updated.textContent='Kỳ mới nhất: '+periodText(newest,'quarter');updated.className='status-pill '+(valid.some(r=>r.m.stale)?'warning':'positive');}
@@ -498,7 +554,7 @@
       const drawUsdChart = () => {
         if (usdChart) usdChart.destroy();
         if (!window.Chart) return;
-        usdChart = new Chart(usdCanvas, { type: usdChartBox.querySelector('.extra-chart-type').value, data: { labels: (snapshot.usdHistory || [{date:snapshot.effectiveDate || snapshot.lastUpdatedUtc,value:usd.vndPerUnit}]).map(p=>dateFmt(p.date)), datasets: [{ label: snapshot.usdHistoryType || 'VND / 1 USD', data: (snapshot.usdHistory || [{value:usd.vndPerUnit}]).map(p=>Number(p.value)), borderWidth: 2 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { title:{display:true,text:"Ngày/tháng/năm",font:{size:11},color:'#4b5563'}, grid: { display: false } }, y: { title:{display:true,text:"VND/USD",font:{size:11},color:'#4b5563'}, beginAtZero: false } } } });
+        usdChart = new Chart(usdCanvas, { type: usdChartBox.querySelector('.extra-chart-type').value, data: { labels: (snapshot.usdHistory || [{date:snapshot.effectiveDate || snapshot.lastUpdatedUtc,value:usd.vndPerUnit}]).map(p=>dateFmt(p.date)), datasets: [{ label: snapshot.usdHistoryType || 'VND / 1 USD', data: (snapshot.usdHistory || [{value:usd.vndPerUnit}]).map(p=>Number(p.value)), borderWidth: 2 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { title:{display:true,text:"Ngày/tháng/năm",font:{size:11},color:'#4b5563'}, grid: { display: false } }, y: { title:{display:false,text:"VND/USD",font:{size:11},color:'#4b5563'}, beginAtZero: false } } } });
       };
       usdChartBox.querySelector('.extra-chart-type').addEventListener('change', drawUsdChart);
       usdChartBox.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
@@ -598,7 +654,7 @@
               plugins: { legend: { display: true, position: 'bottom' } },
               scales: {
                 x: { title:{display:true,text:"Ngày/tháng/năm",font:{size:11},color:'#4b5563'} },
-                y: { title:{display:true,text:"%/năm",font:{size:11},color:'#4b5563'}, beginAtZero: false }
+                y: { title:{display:false,text:"%/năm",font:{size:11},color:'#4b5563'}, beginAtZero: false }
               }
             }
           });
@@ -715,7 +771,7 @@
                 },
                 scales: {
                   x: { title:{display:true,text:axisPeriodTitle(period),font:{size:11},color:'#4b5563'}, ticks: { maxTicksLimit: 8, maxRotation: 0 }, grid: { display: false } },
-                  y: { title:{display:true,text:item.unit,font:{size:11},color:'#4b5563'}, beginAtZero: false, ticks: { callback: value => fmt(value, 2) } }
+                  y: { title:{display:false,text:item.unit,font:{size:11},color:'#4b5563'}, beginAtZero: false, ticks: { callback: value => fmt(value, 2) } }
                 }
               }
             });
@@ -776,7 +832,7 @@
         },
         scales: {
           x: { title:{display:true,text:axisPeriodTitle(frequency),font:{size:11},color:'#4b5563'}, ticks: { maxTicksLimit: 8, maxRotation: 0 }, grid: { display: false } },
-          y: { title:{display:true,text:[...new Set(items.map(item=>item.unit).filter(Boolean))].join(' / '),font:{size:11},color:'#4b5563'}, beginAtZero: false, ticks: { callback: value => fmt(value, 2) } }
+          y: { title:{display:false,text:[...new Set(items.map(item=>item.unit).filter(Boolean))].join(' / '),font:{size:11},color:'#4b5563'}, beginAtZero: false, ticks: { callback: value => fmt(value, 2) } }
         }
       }
     });
@@ -1560,7 +1616,7 @@
           plugins: { legend: { display: true, position: 'bottom' } },
           scales: {
             x: { title:{display:true,text:config.xUnit||'Quý/năm',font:{size:11},color:'#4b5563'}, ticks: { maxTicksLimit: 12, maxRotation: 0 }, grid: { display: false } },
-            y: { title:{display:true,text:config.unit,font:{size:11},color:'#4b5563'}, beginAtZero: config.beginAtZero ?? false, ticks: { callback: value => fmt(value, 2) } }
+            y: { title:{display:false,text:config.unit,font:{size:11},color:'#4b5563'}, beginAtZero: config.beginAtZero ?? false, ticks: { callback: value => fmt(value, 2) } }
           }
         }
       });
@@ -1638,7 +1694,7 @@
       const units={money:moneyUnit,percent:'%',multiple:'lần',perShare:'đ/cp'};
       const axes={x:{title:{display:true,text:"Quý/năm",font:{size:11},color:'#4b5563'},grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:12}}};
       const axisKeys=[...new Set(specs.map(s=>s.meta[1]))];
-      axisKeys.forEach((k,i)=>{axes['y_'+k]={type:'linear',axis:'y',position:i%2===0?'left':'right',display:'auto',beginAtZero:specs.some(s=>s.meta[1]===k&&s.type==='bar'),grid:{drawOnChartArea:i===0}, title:{display:true,text:units[k],font:{size:11},color:'#4b5563'}};});
+      axisKeys.forEach((k,i)=>{axes['y_'+k]={type:'linear',axis:'y',position:i%2===0?'left':'right',display:'auto',beginAtZero:specs.some(s=>s.meta[1]===k&&s.type==='bar'),grid:{drawOnChartArea:i===0}, title:{display:false,text:units[k],font:{size:11},color:'#4b5563'}};});
       const datasets=specs.map((s,i)=>{
         const rows=byTicker.get(s.symbol),index=new Map(rows.map(row=>[row.period,row]));
         const details=periods.map(period=>{
@@ -1928,10 +1984,10 @@
         const stacked=spec.datasets.some(d=>d.stack);
         const hasMultiple=spec.datasets.some(d=>d.axis==='multiple'),hasPerShare=spec.datasets.some(d=>d.axis==='perShare');
         const scales={x:{title:{display:true,text:'Quý/năm',font:{size:10},color:'#4b5563'},stacked,grid:{display:false},ticks:{maxRotation:0,maxTicksLimit:5,font:{size:10}}}};
-        if(hasMoney)scales.money={title:{display:true,text:unit,font:{size:10},color:'#4b5563'},type:'linear',axis:'y',position:'left',stacked,ticks:{maxTicksLimit:5,font:{size:10}},grid:{color:'#eef0f2'}};
-        if(hasPercent)scales.percent={title:{display:true,text:'%',font:{size:10},color:'#4b5563'},type:'linear',axis:'y',position:hasMoney?'right':'left',ticks:{maxTicksLimit:5,font:{size:10},callback:v=>fmt(v,1)+'%'},grid:{drawOnChartArea:!hasMoney}};
-        if(hasMultiple)scales.multiple={title:{display:true,text:'lần',font:{size:10},color:'#4b5563'},type:'linear',axis:'y',position:hasMoney||hasPercent?'right':'left',ticks:{maxTicksLimit:5,font:{size:10},callback:v=>fmt(v,2)+'x'},grid:{drawOnChartArea:!hasMoney&&!hasPercent}};
-        if(hasPerShare)scales.perShare={title:{display:true,text:'đ/cp',font:{size:10},color:'#4b5563'},type:'linear',axis:'y',position:'left',ticks:{maxTicksLimit:5,font:{size:10}}};
+        if(hasMoney)scales.money={title:{display:false,text:unit,font:{size:10},color:'#4b5563'},type:'linear',axis:'y',position:'left',stacked,ticks:{maxTicksLimit:5,font:{size:10}},grid:{color:'#eef0f2'}};
+        if(hasPercent)scales.percent={title:{display:false,text:'%',font:{size:10},color:'#4b5563'},type:'linear',axis:'y',position:hasMoney?'right':'left',ticks:{maxTicksLimit:5,font:{size:10},callback:v=>fmt(v,1)+'%'},grid:{drawOnChartArea:!hasMoney}};
+        if(hasMultiple)scales.multiple={title:{display:false,text:'lần',font:{size:10},color:'#4b5563'},type:'linear',axis:'y',position:hasMoney||hasPercent?'right':'left',ticks:{maxTicksLimit:5,font:{size:10},callback:v=>fmt(v,2)+'x'},grid:{drawOnChartArea:!hasMoney&&!hasPercent}};
+        if(hasPerShare)scales.perShare={title:{display:false,text:'đ/cp',font:{size:10},color:'#4b5563'},type:'linear',axis:'y',position:'left',ticks:{maxTicksLimit:5,font:{size:10}}};
         const datasets=spec.datasets.map(d=>({type:d.type,label:d.label,data:d.data,sourceKey:d.key,yAxisID:d.axis,stack:d.stack,borderColor:d.color,backgroundColor:d.color,borderWidth:d.type==='line'?1.6:0,pointRadius:d.type==='line'?2:0,maxBarThickness:30,spanGaps:false,tension:0,order:d.type==='line'?0:1}));
         actualFinancialCharts.push(new Chart(canvas,{type:'bar',data:{labels:periods.map(displayPeriod),datasets},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},scales,plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:7,font:{size:10},usePointStyle:true,padding:8}},tooltip:{callbacks:{label:ctx=>ticker+' · '+ctx.dataset.label+': '+fmt(ctx.parsed.y,2)+' '+({percent:'%',multiple:'lần',perShare:'đ/cp',money:unit}[ctx.dataset.yAxisID]||''),afterLabel:ctx=>ctx.dataset.sourceKey==='pb'?(resolveStatementValue(byPeriod.get(periods[ctx.dataIndex]),'pb',rows,ticker).formula||'P/B cuối kỳ đã xác minh'):''}}}}}));
       }
@@ -4288,7 +4344,7 @@
         if(empty)empty.style.display='none';
         const timeline=macroHistoryTimeline(m.points,choice.frequency);
         window.economicChartInstance=new Chart(chart,{type:'line',data:{labels:timeline.map(p=>periodText(p.date,choice.frequency)),datasets:[{label:item.name,data:timeline.map(p=>p.value),spanGaps:false,borderWidth:2,tension:.15,pointRadius:timeline.length>48?0:3}]},
-          options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.parsed.y,3)+' '+m.unit}}},scales:{x:{title:{display:true,text:axisPeriodTitle(choice.frequency),font:{size:11},color:'#4b5563'},ticks:{maxTicksLimit:8}},y:{title:{display:true,text:m.unit,font:{size:11},color:'#4b5563'},beginAtZero:false}}}});
+          options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.parsed.y,3)+' '+m.unit}}},scales:{x:{title:{display:true,text:axisPeriodTitle(choice.frequency),font:{size:11},color:'#4b5563'},ticks:{maxTicksLimit:8}},y:{title:{display:false,text:m.unit,font:{size:11},color:'#4b5563'},beginAtZero:false}}}});
         if(source)source.innerHTML=escapeHtml(item.name)+' · '+sourceLink(m.source,m.url)+' · '+escapeHtml(m.unit)+' · Giai đoạn: '+periodText(MACRO_START,choice.frequency)+' – '+escapeHtml(m.period)+' · Kỳ mới nhất: '+escapeHtml(m.period)+' · '+timeline.filter(p=>p.value===null).length+' kỳ thiếu (để trống)'+(m.stale?' · Dữ liệu cũ':'')+(['exchange_rate','interest_rate'].includes(select.value)?' · Dữ liệu ngày xem tại mục Tiền tệ.':'');
       }catch(e){if(mine!==request)return;if(empty)empty.textContent='Không tải được snapshot kinh tế.';if(source)source.textContent='Không sử dụng dữ liệu thay thế.';}
     }
@@ -4356,7 +4412,7 @@
         const draw = () => {
           if (chart) chart.destroy();
           if (!window.Chart) { note.textContent = 'Không tải được Chart.js; bảng số liệu vẫn dùng được.'; chartWrap.hidden=true;table.hidden=false;return; }
-          chart = new Chart(canvas, { type: area.querySelector('.extra-chart-type').value, data: { labels: points.map(p=>periodText(p.date,frequency)), datasets: [{ label: item.name, data: points.map(p=>Number(p.value)), borderWidth:2, tension:.18, pointRadius: points.length>40?0:2 }] }, options: { responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false}, plugins:{legend:{display:true,position:'bottom'}}, scales:{x:{title:{display:true,text:axisPeriodTitle(frequency),font:{size:11},color:'#4b5563'},ticks:{maxTicksLimit:8,maxRotation:0},grid:{display:false}},y:{title:{display:true,text:item.unit||def.unit,font:{size:11},color:'#4b5563'},beginAtZero:false}} } });
+          chart = new Chart(canvas, { type: area.querySelector('.extra-chart-type').value, data: { labels: points.map(p=>periodText(p.date,frequency)), datasets: [{ label: item.name, data: points.map(p=>Number(p.value)), borderWidth:2, tension:.18, pointRadius: points.length>40?0:2 }] }, options: { responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false}, plugins:{legend:{display:true,position:'bottom'}}, scales:{x:{title:{display:true,text:axisPeriodTitle(frequency),font:{size:11},color:'#4b5563'},ticks:{maxTicksLimit:8,maxRotation:0},grid:{display:false}},y:{title:{display:false,text:item.unit||def.unit,font:{size:11},color:'#4b5563'},beginAtZero:false}} } });
           note.textContent = 'Nguồn kỳ mới nhất: ' + (latest.source || item.source || 'Dữ Liệu Kinh Tế') + ' · ' + points.length + ' kỳ dữ liệu · đơn vị ' + (item.unit || def.unit) + '. Khoảng trống không được nội suy.';
         };
         toolbar.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
@@ -4406,7 +4462,7 @@
         const m=seriesMetric(item,def.frequency||'day');status.textContent=(m?.stale?'Dữ liệu cũ · ':'Kỳ mới nhất: ')+periodText(points.at(-1).date,def.frequency||'day'); status.className='status-pill '+(m?.stale?'warning':'positive');
         table.innerHTML='<table><thead><tr><th>Ngày/kỳ</th><th>Giá trị</th><th>Đơn vị</th><th>Nguồn</th></tr></thead><tbody>'+points.slice().reverse().map(p=>'<tr><td>'+escapeHtml(dateFmt(p.date))+'</td><td>'+fmt(p.value,4)+'</td><td>'+escapeHtml(item.unit||def.unit)+'</td><td><a href="'+escapeHtml(p.url||p.source_url||item.url||'#')+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(p.source||item.source||'Nguồn dữ liệu')+'</a></td></tr>').join('')+'</tbody></table>';
         let chart=null;
-        const draw=()=>{if(chart)chart.destroy();if(!window.Chart){note.textContent='Không tải được Chart.js; xem bảng số liệu.';canvas.parentElement.hidden=true;table.hidden=false;return;}chart=new Chart(canvas,{type:card.querySelector('select').value,data:{labels:points.map(p=>periodText(p.date,def.frequency||'day')),datasets:[{label:item.name||def.label,data:points.map(p=>Number(p.value)),borderWidth:2,tension:.2,pointRadius:points.length>40?0:2}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,position:'bottom'}},scales:{x:{title:{display:true,text:axisPeriodTitle(def.frequency||'day'),font:{size:11},color:'#4b5563'},ticks:{maxTicksLimit:8,maxRotation:0},grid:{display:false}},y:{title:{display:true,text:item.unit||def.unit,font:{size:11},color:'#4b5563'},beginAtZero:false}}}});note.textContent='Nguồn kỳ mới nhất: '+(m?.source||item.source||'')+' · '+points.length+' quan sát · Không nội suy khoảng trống.';};
+        const draw=()=>{if(chart)chart.destroy();if(!window.Chart){note.textContent='Không tải được Chart.js; xem bảng số liệu.';canvas.parentElement.hidden=true;table.hidden=false;return;}chart=new Chart(canvas,{type:card.querySelector('select').value,data:{labels:points.map(p=>periodText(p.date,def.frequency||'day')),datasets:[{label:item.name||def.label,data:points.map(p=>Number(p.value)),borderWidth:2,tension:.2,pointRadius:points.length>40?0:2}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,position:'bottom'}},scales:{x:{title:{display:true,text:axisPeriodTitle(def.frequency||'day'),font:{size:11},color:'#4b5563'},ticks:{maxTicksLimit:8,maxRotation:0},grid:{display:false}},y:{title:{display:false,text:item.unit||def.unit,font:{size:11},color:'#4b5563'},beginAtZero:false}}}});note.textContent='Nguồn kỳ mới nhất: '+(m?.source||item.source||'')+' · '+points.length+' quan sát · Không nội suy khoảng trống.';};
         card.querySelector('select').addEventListener('change',draw);
         card.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>{card.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('is-active',b===btn));const show=btn.dataset.view==='chart';canvas.parentElement.hidden=!show;table.hidden=show;}));
         draw();

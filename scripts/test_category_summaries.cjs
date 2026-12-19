@@ -36,3 +36,25 @@ const gap=macroHistoryTimeline(macroHistoryPoints({observations:[{date:'2024-12-
 assert.equal(gap.length,3);assert.equal(gap[0].value,0);assert.equal(gap[1].date,'2025-02-01');assert.equal(gap[1].value,null);assert.equal(gap[2].value,3);
 const long=macroHistoryTimeline([{date:'2025-01-01',value:1},{date:'2028-01-01',value:2}]);assert.equal(long.length,37);assert.equal(long[36].value,2);
 console.log('PASS fixed January 2025 macro history, monthly/quarterly coverage, gaps, and retention');
+
+// Y-axis unit text is horizontal, above the plot, distinct for mixed axes, and bounded.
+const axisSource=app.split('// BEGIN top-axis units')[1].split('// END top-axis units')[0];
+const axisSandbox={};vm.runInNewContext(axisSource+';this.plugin=topAxisUnitsPlugin;',axisSandbox);
+const axisPlugin=axisSandbox.plugin;
+const createAxis=(id,text,position,left,right)=>({id,axis:'y',width:right-left,height:150,left,right,options:{display:true,position,title:{display:false,text,color:'#4b5563'}}});
+const makeChart=(width,scales)=>{
+ const drawn=[];const ctx={save(){},restore(){},measureText(text){return {width:text.length*7}},fillText(text,x,y,maxWidth){drawn.push({text,x,y,maxWidth,font:this.font,align:this.textAlign});}};
+ return {width,scales,ctx,drawn,options:{layout:{padding:{top:0,left:2,right:3,bottom:4}}},chartArea:{top:0,width:width-72,height:150}};
+};
+for(const width of [900,320]){
+ const ch=makeChart(width,{y:createAxis('y','Triệu USD','left',2,36),right:createAxis('right','%/năm','right',width-37,width-3),outer:createAxis('outer','Tỷ đồng','left',1,34)});
+ axisPlugin.beforeLayout(ch);const pad=ch.options.layout.padding.top;
+ axisPlugin.beforeLayout(ch);assert.equal(ch.options.layout.padding.top,pad);assert.equal(ch.options.layout.padding.left,2);
+ ch.chartArea.top=pad;axisPlugin.afterDraw(ch);
+ assert.equal(ch.drawn.length,3);assert.ok(ch.drawn.every(d=>d.align==='left'&&d.font.includes(width<480?'11px':'12px')));
+ const labels=ch.$topAxisUnitLabels;
+ assert.equal(new Set(labels.map(l=>l.axisId)).size,3);
+ for(const l of labels){assert.ok(l.x>=4&&l.x+l.width<=width-4);assert.ok(l.y-l.fontSize>=0&&l.y<ch.chartArea.top-3);}
+ for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){const l=labels[i],r=labels[j];if(l.row===r.row)assert.ok(l.x+l.width+8<=r.x||r.x+r.width+8<=l.x);}
+}
+console.log('PASS horizontal axis labels, responsive font, independent units and collision bounds');
