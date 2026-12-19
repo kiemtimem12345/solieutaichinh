@@ -9,36 +9,33 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 3
     steps:
-      - name: Diagnose TLS without disabling verification
-        run: |
-          for host in keycloak.hnx.vn www.gov.hnx.vn; do
-            echo "$host"
-            timeout 20 openssl s_client -connect "$host:443" -servername "$host" -verify_return_error -showcerts </dev/null 2>&1 | grep -E 'subject=|issuer=|Verify return code|verify error' || true
-          done
-      - name: Discover ADB public data links
+      - name: Inspect public ADB Vietnam and data portal metadata
         run: |
           python - <<'PY'
-          import urllib.request
+          import urllib.request, re
           from html.parser import HTMLParser
           from urllib.parse import urljoin, urlparse
-          base = 'https://asianbondsonline.adb.org/'
-          class Links(HTMLParser):
+          class Inspect(HTMLParser):
               def handle_starttag(self, tag, attrs):
-                  if tag != 'a':
-                      return
-                  href = dict(attrs).get('href') or ''
-                  url = urljoin(base, href)
-                  if urlparse(url).hostname == 'asianbondsonline.adb.org' and any(s in href.lower() for s in ('viet', 'yield', 'data', 'market_watch', 'terms')):
-                      found.add(url)
-          found = set()
-          with urllib.request.urlopen(base, timeout=25) as response:
-              body = response.read(5000001)
-              assert 0 < len(body) <= 5000000
-          Links().feed(body.decode('utf-8', errors='replace'))
-          for url in sorted(found)[:100]:
-              print(url)
-          assert found, 'No relevant public links discovered'
-          print('Discovery only; no historical data or publication approval')
+                  for key, value in attrs:
+                      if key not in ('href','src','data-url','data-href') or not value:
+                          continue
+                      url = urljoin(base, value)
+                      if urlparse(url).hostname == 'asianbondsonline.adb.org' and re.search(r'yield|market.watch|download|\.csv|\.xlsx|\.js|terms|copyright|data.portal', value, re.I):
+                          links.add(url)
+          for base in ('https://asianbondsonline.adb.org/vietnam/', 'https://asianbondsonline.adb.org/data-portal/'):
+              links = set()
+              with urllib.request.urlopen(base, timeout=25) as response:
+                  body = response.read(5000001)
+                  assert 0 < len(body) <= 5000000
+              html = body.decode('utf-8', errors='replace')
+              Inspect().feed(html)
+              print('PAGE', base, 'bytes', len(body))
+              for url in sorted(links)[:100]:
+                  print(url)
+              for match in list(re.finditer(r'government bond yield|yield curve|yield to maturity|download data|Bloomberg', html, re.I))[:25]:
+                  print('CONTEXT', ' '.join(html[max(0,match.start()-100):match.end()+150].split()))
+          print('Metadata inspection only; no data publication')
           PY
