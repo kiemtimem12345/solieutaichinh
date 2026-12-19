@@ -645,8 +645,10 @@
         const note = $(target.note);
         if (!table) continue;
         const item = snapshot.data.find(row => row.category === category);
-        const observations = verifiedSeriesPoints(item);
+        const isMacro=category!=='property';
+        const observations = isMacro?macroHistoryPoints(item):verifiedSeriesPoints(item);
         const period=target.frequency||'month';
+        const timeline=isMacro?macroHistoryTimeline(observations,period):observations;
         if (!item || !observations.length) {
           table.innerHTML = '<div class="empty-state"><h3>Chưa có dữ liệu hợp lệ</h3><p>Nguồn chưa trả về quan sát đã xác minh cho danh mục này.</p></div>';
           if (updated) { updated.textContent = 'Chưa có dữ liệu'; updated.className = 'status-pill neutral'; }
@@ -654,7 +656,7 @@
           continue;
         }
         const latest = observations[observations.length - 1];
-        const rows = observations.slice(-24).reverse();
+        const rows = (isMacro?observations.slice():observations.slice(-24)).reverse();
         table.innerHTML = `<table><thead><tr><th>Chỉ tiêu</th><th>Giá trị</th><th>Đơn vị</th><th>Kỳ dữ liệu</th><th>Nguồn</th></tr></thead><tbody>${rows.map(point => `
           <tr><td><strong>${escapeHtml(item.name)}</strong></td><td>${fmt(point.value, 3)}</td><td>${escapeHtml(item.unit || '—')}</td><td>${escapeHtml(periodText(point.date,period))}</td><td>${sourceLink(point.source || item.source,point.url || point.source_url || item.url)}${point.status ? '<br><small>' + escapeHtml(point.status) + (point.published_at ? ' · Công bố ' + escapeHtml(dateFmt(point.published_at)) : '') + '</small>' : ''}</td></tr>`).join('')}</tbody></table>`;
         const ageDays = Math.max(0, Math.floor((Date.now() - new Date(latest.date + 'T00:00:00Z').getTime()) / 86400000));
@@ -691,10 +693,11 @@
             categoryCharts[category] = new Chart(canvas, {
               type: type || 'line',
               data: {
-                labels: observations.map(point => periodText(point.date,period)),
+                labels: timeline.map(point => periodText(point.date,period)),
                 datasets: [{
                   label: item.name,
-                  data: observations.map(point => Number(point.value)),
+                  data: timeline.map(point => point.value),
+                  spanGaps: false,
                   borderWidth: 2,
                   pointRadius: observations.length > 48 ? 0 : 2,
                   pointHoverRadius: 4,
@@ -721,7 +724,7 @@
           const chartWrap = canvas.closest('.chart-panel, .data-chart-view');
           if (chartWrap) chartWrap.hidden = false;
           drawCategoryChart(toolbar.querySelector('.category-chart-type').value);
-          if (note) note.textContent = 'Nguồn kỳ mới nhất: ' + (latest.source || item.source) + (latest.status ? ' · ' + latest.status : '') + (latest.published_at ? ' · Công bố ' + dateFmt(latest.published_at) : '') + ' · Đơn vị: ' + (item.unit || 'theo nguồn') + ' · ' + observations.length + ' quan sát. ' + (stale ? 'Cảnh báo: kỳ mới nhất đã cũ ' + ageDays + ' ngày.' : 'Các kỳ tương lai bị loại khỏi hiển thị.');
+          if (note) note.textContent = 'Nguồn kỳ mới nhất: ' + (latest.source || item.source) + (latest.status ? ' · ' + latest.status : '') + (latest.published_at ? ' · Công bố ' + dateFmt(latest.published_at) : '') + ' · Đơn vị: ' + (item.unit || 'theo nguồn') + ' · ' + observations.length + ' quan sát. ' + (isMacro?'Giai đoạn: '+periodText(MACRO_START,period)+' – '+periodText(latest.date,period)+' · '+timeline.filter(p=>p.value===null).length+' kỳ thiếu (để trống). ':'') + (stale ? 'Cảnh báo: kỳ mới nhất đã cũ ' + ageDays + ' ngày.' : 'Các kỳ tương lai bị loại khỏi hiển thị.');
         } else if (note) {
           note.textContent = 'Không tải được thư viện Chart.js; bảng số liệu vẫn hoạt động.';
         }
@@ -4124,6 +4127,29 @@
     }
     return [...byDate.values()].filter(p=>!conflicts.has(p.date)).sort((x,y)=>x.date.localeCompare(y.date));
   }
+  // A fixed start, with explicit calendar slots so missing periods never get connected.
+  const MACRO_START='2025-01-01';
+  function macroHistoryPoints(item,today=localDataDay()) {
+    return verifiedSeriesPoints(item,today).filter(p=>p.date>=MACRO_START);
+  }
+  function macroHistoryTimeline(points,frequency='month') {
+    if(!points.length)return [];
+    const step=frequency==='quarter'?3:1;
+    const periodKey=day=>Number(day.slice(0,4))*12+Math.floor((Number(day.slice(5,7))-1)/step)*step;
+    const map=new Map(),conflicts=new Set();
+    for(const p of points){
+      const key=periodKey(p.date),previous=map.get(key);
+      if(previous&&previous.value!==p.value)conflicts.add(key);
+      else map.set(key,p);
+    }
+    const start=periodKey(MACRO_START),end=Math.max(...map.keys()),timeline=[];
+    for(let key=start;key<=end;key+=step){
+      const day=String(Math.floor(key/12))+'-'+String(key%12+1).padStart(2,'0')+'-01';
+      const point=conflicts.has(key)?null:map.get(key);
+      timeline.push({date:day,value:point?.value??null});
+    }
+    return timeline;
+  }
   function periodText(day,frequency='day') {
     if(!validDataDay(day))return '—';
     const y=day.slice(0,4),m=Number(day.slice(5,7));
@@ -4241,26 +4267,25 @@
       iip:{category:'iip-yoy',frequency:'month'},
       cpi:{category:'cpi',frequency:'month'},retail:{category:'retail',frequency:'month'},
       trade_balance:{category:'trade-balance',frequency:'month'},
-      exchange_rate:{file:'currency-rates.json',frequency:'day'},
-      interest_rate:{file:'financial-rates.json',frequency:'day'}
+      exports:{category:'exports',frequency:'month'},imports:{category:'imports',frequency:'month'},
+      exchange_rate:{category:'macro-usd-monthly',frequency:'month'},
+      interest_rate:{category:'macro-interbank-on-monthly',frequency:'month'}
     };
     async function drawSelected(){
       const mine=++request,choice=choices[select.value]||choices.gdp_quarterly;
       if(window.economicChartInstance){window.economicChartInstance.destroy();window.economicChartInstance=null;}
       if(empty){empty.style.display='grid';empty.textContent='Đang tải chuỗi dữ liệu…';}
       try{
-        const snapshot=await (await fetchDataFile(choice.file||'category-data.json')).json();
+        const snapshot=await (await fetchDataFile('category-data.json')).json();
         if(mine!==request)return;
-        let item;
-        if(choice.file==='currency-rates.json')item={name:snapshot.usdHistoryType||'USD/VND bán chuyển khoản NCB',unit:'VND/USD',source:snapshot.sourceName,sourceUrl:snapshot.sourceUrl,observations:snapshot.usdHistory||[]};
-        else if(choice.file==='financial-rates.json')item=snapshot.data?.find(r=>r.category==='interest'&&r.id===1);
-        else item=snapshot.data?.find(r=>r.category===choice.category);
-        const m=seriesMetric(item,choice.frequency);
+        const item=snapshot.data?.find(r=>r.category===choice.category);
+        const m=item?seriesMetric({...item,observations:macroHistoryPoints(item)},choice.frequency):null;
         if(!m||!window.Chart){if(empty)empty.textContent=m?'Không tải được thư viện biểu đồ. Xem bảng số liệu trong danh mục tương ứng.':'Chưa có chuỗi dữ liệu đã xác minh.';if(source)source.textContent=m?m.source:'Nguồn chưa có quan sát phù hợp';return;}
         if(empty)empty.style.display='none';
-        window.economicChartInstance=new Chart(chart,{type:'line',data:{labels:m.points.map(p=>periodText(p.date,choice.frequency)),datasets:[{label:item.name,data:m.points.map(p=>p.value),borderWidth:2,tension:.15,pointRadius:m.points.length>48?0:3}]},
+        const timeline=macroHistoryTimeline(m.points,choice.frequency);
+        window.economicChartInstance=new Chart(chart,{type:'line',data:{labels:timeline.map(p=>periodText(p.date,choice.frequency)),datasets:[{label:item.name,data:timeline.map(p=>p.value),spanGaps:false,borderWidth:2,tension:.15,pointRadius:timeline.length>48?0:3}]},
           options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.parsed.y,3)+' '+m.unit}}},scales:{x:{ticks:{maxTicksLimit:8}},y:{beginAtZero:false}}}});
-        if(source)source.innerHTML=sourceLink(m.source,m.url)+' · '+escapeHtml(m.unit)+' · Kỳ mới nhất: '+escapeHtml(m.period)+(m.stale?' · Dữ liệu cũ':'');
+        if(source)source.innerHTML=escapeHtml(item.name)+' · '+sourceLink(m.source,m.url)+' · '+escapeHtml(m.unit)+' · Giai đoạn: '+periodText(MACRO_START,choice.frequency)+' – '+escapeHtml(m.period)+' · Kỳ mới nhất: '+escapeHtml(m.period)+' · '+timeline.filter(p=>p.value===null).length+' kỳ thiếu (để trống)'+(m.stale?' · Dữ liệu cũ':'')+(['exchange_rate','interest_rate'].includes(select.value)?' · Dữ liệu ngày xem tại mục Tiền tệ.':'');
       }catch(e){if(mine!==request)return;if(empty)empty.textContent='Không tải được snapshot kinh tế.';if(source)source.textContent='Không sử dụng dữ liệu thay thế.';}
     }
     select.addEventListener('change',drawSelected);drawSelected();

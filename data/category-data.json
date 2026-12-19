@@ -3,7 +3,7 @@
   "updated_at": "2026-12-19",
   "source_name": "Cục Thống kê, Hải quan và các nguồn đã ghi theo từng chuỗi/điểm",
   "data_cutoff": "2026-12-18",
-  "coverage_note": "51 chuỗi; bổ sung GDP thực, IIP, thương mại, cán cân thanh toán (NHNN qua báo chính thống, chỉ cấu phần đã xác minh), TPDN/TPCP tháng 11, tỷ giá tự do tham khảo và OMO 18/12. Không sửa các quan sát đã lưu. Đơn vị, nguồn, ngày và trạng thái theo từng điểm.",
+  "coverage_note": "51 chuỗi; bổ sung GDP thực, IIP, thương mại, cán cân thanh toán (NHNN qua báo chính thống, chỉ cấu phần đã xác minh), TPDN/TPCP tháng 11, tỷ giá tự do tham khảo và OMO 18/12. Không sửa các quan sát đã lưu. Đơn vị, nguồn, ngày và trạng thái theo từng điểm. Bổ sung lịch sử vĩ mô từ T1/2025 đến kỳ mới nhất có căn cứ cho 10 chuỗi tháng/quý; bảo toàn các quan sát đã có. 53 chuỗi tổng cộng.",
   "data": [
     {
       "category": "agri-exports-rubber",
@@ -303,6 +303,90 @@
       "url": "https://dulieukinhte.com/du-lieu/cpi-so-cung-ky-319",
       "observations": [
         {
+          "date": "2025-01-01",
+          "value": 3.63,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/cpi-so-cung-ky-319",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-02-01",
+          "value": 2.91,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/cpi-so-cung-ky-319",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-03-01",
+          "value": 3.13,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/cpi-so-cung-ky-319",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-04-01",
+          "value": 3.12,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/cpi-so-cung-ky-319",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-05-01",
+          "value": 3.24,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/cpi-so-cung-ky-319",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-06-01",
+          "value": 3.57,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/cpi-so-cung-ky-319",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-07-01",
+          "value": 3.19,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/cpi-so-cung-ky-319",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-08-01",
+          "value": 3.24,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/cpi-so-cung-ky-319",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-09-01",
+          "value": 3.38,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/cpi-so-cung-ky-319",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-10-01",
+          "value": 3.25,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/cpi-so-cung-ky-319",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-11-01",
+          "value": 3.58,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/cpi-so-cung-ky-319",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-12-01",
+          "value": 3.48,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/cpi-so-cung-ky-319",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
           "date": "2026-01-01",
           "value": 2.53
         },
@@ -357,7 +441,8 @@
       "value": 3.14,
       "date": "2026-11-01",
       "latest_observation_source": "Cục Thống kê (NSO)",
-      "latest_observation_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/"
+      "latest_observation_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+      "frequency": "month"
     },
     {
       "category": "credit-balance",
@@ -475,6 +560,90 @@
       "url": "https://dulieukinhte.com/du-lieu/tong-xuat-khau-292",
       "observations": [
         {
+          "date": "2025-01-01",
+          "value": 33188.93,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-xuat-khau-292",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-02-01",
+          "value": 31109.32,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-xuat-khau-292",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-03-01",
+          "value": 38509.84,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-xuat-khau-292",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-04-01",
+          "value": 37445.44,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-xuat-khau-292",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-05-01",
+          "value": 39595.45,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-xuat-khau-292",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-06-01",
+          "value": 39524.46,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-xuat-khau-292",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-07-01",
+          "value": 42287.64,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-xuat-khau-292",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-08-01",
+          "value": 43386.35,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-xuat-khau-292",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-09-01",
+          "value": 42670.31,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-xuat-khau-292",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-10-01",
+          "value": 42049.21,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-xuat-khau-292",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-11-01",
+          "value": 39111.77,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-xuat-khau-292",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-12-01",
+          "value": 44050.04,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-xuat-khau-292",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
           "date": "2026-01-01",
           "value": 43189.64
         },
@@ -529,7 +698,8 @@
       "value": 65320,
       "date": "2026-11-01",
       "latest_observation_source": "Cục Hải quan qua NSO",
-      "latest_observation_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/"
+      "latest_observation_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+      "frequency": "month"
     },
     {
       "category": "global-rice",
@@ -704,6 +874,90 @@
       "url": "https://dulieukinhte.com/du-lieu/tong-nhap-khau-293",
       "observations": [
         {
+          "date": "2025-01-01",
+          "value": 30060.51,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-nhap-khau-293",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-02-01",
+          "value": 32659.28,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-nhap-khau-293",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-03-01",
+          "value": 36875.3,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-nhap-khau-293",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-04-01",
+          "value": 36868.75,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-nhap-khau-293",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-05-01",
+          "value": 39044.88,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-nhap-khau-293",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-06-01",
+          "value": 36662.64,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-nhap-khau-293",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-07-01",
+          "value": 39998.52,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-nhap-khau-293",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-08-01",
+          "value": 39669.3,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-nhap-khau-293",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-09-01",
+          "value": 39824.42,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-nhap-khau-293",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-10-01",
+          "value": 39445.2,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-nhap-khau-293",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-11-01",
+          "value": 37983,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-nhap-khau-293",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-12-01",
+          "value": 44686.57,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/tong-nhap-khau-293",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
           "date": "2026-01-01",
           "value": 44974.08
         },
@@ -758,7 +1012,8 @@
       "value": 61080,
       "date": "2026-11-01",
       "latest_observation_source": "Cục Hải quan qua NSO",
-      "latest_observation_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/"
+      "latest_observation_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+      "frequency": "month"
     },
     {
       "category": "labor",
@@ -1101,6 +1356,90 @@
       "url": "https://dulieukinhte.com/du-lieu/ban-le-hang-hoa-va-dich-vu-273",
       "observations": [
         {
+          "date": "2025-01-01",
+          "value": 575830.29,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/ban-le-hang-hoa-va-dich-vu-273",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-02-01",
+          "value": 561508.72,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/ban-le-hang-hoa-va-dich-vu-273",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-03-01",
+          "value": 565610.66,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/ban-le-hang-hoa-va-dich-vu-273",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-04-01",
+          "value": 572388.91,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/ban-le-hang-hoa-va-dich-vu-273",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-05-01",
+          "value": 571213.85,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/ban-le-hang-hoa-va-dich-vu-273",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-06-01",
+          "value": 570364.45,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/ban-le-hang-hoa-va-dich-vu-273",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-07-01",
+          "value": 573342.36,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/ban-le-hang-hoa-va-dich-vu-273",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-08-01",
+          "value": 587042.31,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/ban-le-hang-hoa-va-dich-vu-273",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-09-01",
+          "value": 597143.88,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/ban-le-hang-hoa-va-dich-vu-273",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-10-01",
+          "value": 601241.86,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/ban-le-hang-hoa-va-dich-vu-273",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-11-01",
+          "value": 604509.27,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/ban-le-hang-hoa-va-dich-vu-273",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-12-01",
+          "value": 616353.09,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/ban-le-hang-hoa-va-dich-vu-273",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
           "date": "2026-01-01",
           "value": 622892.93
         },
@@ -1155,7 +1494,8 @@
       "value": 718000,
       "date": "2026-11-01",
       "latest_observation_source": "Cục Thống kê (NSO)",
-      "latest_observation_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/"
+      "latest_observation_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+      "frequency": "month"
     },
     {
       "category": "sea-freight",
@@ -2205,6 +2545,34 @@
       "url": "https://www.nso.gov.vn/bai-top/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/",
       "observations": [
         {
+          "date": "2025-03-31",
+          "value": 7.07,
+          "source": "Cục Thống kê (NSO)",
+          "url": "https://www.nso.gov.vn/bai-top/2026/04/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-i-nam-2026/",
+          "status": "Số liệu so sánh cập nhật Q1/2026"
+        },
+        {
+          "date": "2025-06-30",
+          "value": 8.16,
+          "source": "Cục Thống kê (NSO)",
+          "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/",
+          "status": "Công bố cùng bản Q4/2025"
+        },
+        {
+          "date": "2025-09-30",
+          "value": 8.25,
+          "source": "Cục Thống kê (NSO)",
+          "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/",
+          "status": "Công bố cùng bản Q4/2025"
+        },
+        {
+          "date": "2025-12-31",
+          "value": 8.46,
+          "source": "Cục Thống kê (NSO)",
+          "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/",
+          "status": "Công bố cùng bản Q4/2025"
+        },
+        {
           "date": "2026-03-31",
           "value": 8.15,
           "source": "Cục Thống kê (NSO)",
@@ -2245,6 +2613,153 @@
       "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/12/chi-so-san-xuat-cong-nghiep-thang-muoi-mot-nam-2026/",
       "observations": [
         {
+          "date": "2025-01-01",
+          "value": 0.61,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-02-01",
+          "value": 17.17,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-03-01",
+          "value": 8.63,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-04-01",
+          "value": 8.85,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-05-01",
+          "value": 9.41,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-06-01",
+          "value": 10.83,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-07-01",
+          "value": 8.54,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-08-01",
+          "value": 8.9,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-09-01",
+          "value": 13.59,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-10-01",
+          "value": 10.8,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-11-01",
+          "value": 10.76,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-12-01",
+          "value": 10.1,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-01-01",
+          "value": 21.54,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-02-01",
+          "value": 0.96,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-03-01",
+          "value": 6.9,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-04-01",
+          "value": 9.88,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-05-01",
+          "value": 8.79,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-06-01",
+          "value": 12.71,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-07-01",
+          "value": 14.47,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-08-01",
+          "value": 14.41,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-09-01",
+          "value": 16.65,
+          "source": "Cục Thống kê (NSO) qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/iip-277",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
           "date": "2026-10-01",
           "value": 15,
           "source": "Cục Thống kê (NSO)",
@@ -2277,12 +2792,159 @@
       "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
       "observations": [
         {
+          "date": "2025-01-01",
+          "value": 3128.42,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-02-01",
+          "value": -1549.96,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-03-01",
+          "value": 1634.54,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-04-01",
+          "value": 576.69,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-05-01",
+          "value": 550.58,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-06-01",
+          "value": 2861.82,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-07-01",
+          "value": 2289.12,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-08-01",
+          "value": 3717.05,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-09-01",
+          "value": 2845.89,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-10-01",
+          "value": 2604.01,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-11-01",
+          "value": 1128.77,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2025-12-01",
+          "value": -636.53,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-01-01",
+          "value": -1784.44,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-02-01",
+          "value": -1012.34,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-03-01",
+          "value": -676.83,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-04-01",
+          "value": -3993.39,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-05-01",
+          "value": -5211.66,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-06-01",
+          "value": -2644.48,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-07-01",
+          "value": -3572.78,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
+          "date": "2026-08-01",
+          "value": -113.21,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
+        },
+        {
           "date": "2026-09-01",
           "value": 1270,
           "source": "Cục Hải quan qua NSO",
           "url": "https://www.nso.gov.vn/bai-top/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/",
           "published_at": "2026-10-03",
           "status": "Sơ bộ"
+        },
+        {
+          "date": "2026-10-01",
+          "value": 7306.74,
+          "source": "Cục Hải quan qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu/can-can-thuong-mai-728",
+          "status": "Số liệu lịch sử công bố"
         },
         {
           "date": "2026-11-01",
@@ -2439,6 +3101,356 @@
       "date": "2026-12-18",
       "latest_observation_source": "Người Quan Sát (khảo sát thị trường tự do sáng 18/12/2026)",
       "latest_observation_url": "https://nguoiquansat.vn/ty-gia-trung-tam-tiep-tuc-pha-dinh-usd-tu-do-tang-toi-100-dong-334093.html"
+    },
+    {
+      "category": "macro-usd-monthly",
+      "name": "Tỷ giá chính thức USD/VND bình quân tháng",
+      "unit": "VND/USD",
+      "frequency": "month",
+      "source": "World Bank GEM qua Statistics of the World",
+      "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+      "observations": [
+        {
+          "date": "2025-01-01",
+          "value": 25287.8,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2025-02-01",
+          "value": 25434.6,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2025-03-01",
+          "value": 25546.79,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2025-04-01",
+          "value": 25880.39,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2025-05-01",
+          "value": 25965.05,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2025-06-01",
+          "value": 26090.03,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2025-07-01",
+          "value": 26154.17,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2025-08-01",
+          "value": 26293.38,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2025-09-01",
+          "value": 26386.91,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2025-10-01",
+          "value": 26344.89,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2025-11-01",
+          "value": 26347.05,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2025-12-01",
+          "value": 26330.54,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2026-01-01",
+          "value": 26226.95,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2026-02-01",
+          "value": 26002.45,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2026-03-01",
+          "value": 26281.93,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2026-04-01",
+          "value": 26336.55,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2026-05-01",
+          "value": 26339.62,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2026-06-01",
+          "value": 26320.71,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2026-07-01",
+          "value": 26294.38,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2026-08-01",
+          "value": 26157.96,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2026-09-01",
+          "value": 25998.74,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2026-10-01",
+          "value": 25966,
+          "source": "World Bank GEM qua Statistics of the World",
+          "url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+          "status": "Bình quân tháng"
+        }
+      ],
+      "note": "Tỷ giá chính thức bình quân tháng, chuỗi WB.GEM.FX.OFFICIAL.LCU.USD.M. Nguồn gốc World Bank GEM: https://databank.worldbank.org/databases/exchange-rates. Không trộn tỷ giá trung tâm, giá bán NCB hoặc thị trường tự do theo ngày.",
+      "date": "2026-10-01",
+      "value": 25966,
+      "latest_observation_source": "World Bank GEM qua Statistics of the World",
+      "latest_observation_url": "https://statisticsoftheworld.com/series/WB.GEM.FX.OFFICIAL.LCU.USD.M/vietnam",
+      "fetched_at": "2026-12-19"
+    },
+    {
+      "category": "macro-interbank-on-monthly",
+      "name": "Lãi suất liên ngân hàng VND qua đêm cuối tháng",
+      "unit": "%/năm",
+      "frequency": "month",
+      "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+      "url": "https://static1.vietstock.vn/edocs/23088/vietnam_econ_update_261113_viever_d7a7cc41aea2.pdf#page=5",
+      "observations": [
+        {
+          "date": "2025-01-01",
+          "value": 3.92,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://finance.vietstock.vn/downloadedoc/18403#page=1",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2025-02-01",
+          "value": 4.59,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://finance.vietstock.vn/downloadedoc/18403#page=1",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2025-03-01",
+          "value": 4.02,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://finance.vietstock.vn/downloadedoc/18403#page=1",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2025-04-01",
+          "value": 2.54,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://finance.vietstock.vn/downloadedoc/18403#page=1",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2025-05-01",
+          "value": 3.1,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://finance.vietstock.vn/downloadedoc/18403#page=1",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2025-06-01",
+          "value": 6.45,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://finance.vietstock.vn/downloadedoc/18403#page=1",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2025-07-01",
+          "value": 3.35,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://finance.vietstock.vn/downloadedoc/18403#page=1",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2025-08-01",
+          "value": 2.03,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://finance.vietstock.vn/downloadedoc/18403#page=1",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2025-09-01",
+          "value": 4.38,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://finance.vietstock.vn/downloadedoc/18403#page=1",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2025-10-01",
+          "value": 4.45,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://finance.vietstock.vn/downloadedoc/18403#page=1",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2025-11-01",
+          "value": 5.4,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://finance.vietstock.vn/downloadedoc/18403#page=1",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2025-12-01",
+          "value": 1.77,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://static1.vietstock.vn/edocs/23088/vietnam_econ_update_261113_viever_d7a7cc41aea2.pdf#page=5",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2026-01-01",
+          "value": 5.09,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://static1.vietstock.vn/edocs/23088/vietnam_econ_update_261113_viever_d7a7cc41aea2.pdf#page=5",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2026-02-01",
+          "value": 4.7,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://static1.vietstock.vn/edocs/23088/vietnam_econ_update_261113_viever_d7a7cc41aea2.pdf#page=5",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2026-03-01",
+          "value": 9.57,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://static1.vietstock.vn/edocs/23088/vietnam_econ_update_261113_viever_d7a7cc41aea2.pdf#page=5",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2026-04-01",
+          "value": 3.88,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://static1.vietstock.vn/edocs/23088/vietnam_econ_update_261113_viever_d7a7cc41aea2.pdf#page=5",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2026-05-01",
+          "value": 6.97,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://static1.vietstock.vn/edocs/23088/vietnam_econ_update_261113_viever_d7a7cc41aea2.pdf#page=5",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2026-06-01",
+          "value": 12.49,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://static1.vietstock.vn/edocs/23088/vietnam_econ_update_261113_viever_d7a7cc41aea2.pdf#page=5",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2026-07-01",
+          "value": 5.72,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://static1.vietstock.vn/edocs/23088/vietnam_econ_update_261113_viever_d7a7cc41aea2.pdf#page=5",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2026-08-01",
+          "value": 1.19,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://static1.vietstock.vn/edocs/23088/vietnam_econ_update_261113_viever_d7a7cc41aea2.pdf#page=5",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2026-09-01",
+          "value": 6.95,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://static1.vietstock.vn/edocs/23088/vietnam_econ_update_261113_viever_d7a7cc41aea2.pdf#page=5",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng",
+          "note": "Bảng chỉ báo tháng 9/2026; 0,87% trong phần diễn giải là phiên 25/9, không dùng thay số của bảng."
+        },
+        {
+          "date": "2026-10-01",
+          "value": 5.79,
+          "source": "NHNN qua báo cáo công khai Chứng khoán Shinhan",
+          "url": "https://static1.vietstock.vn/edocs/23088/vietnam_econ_update_261113_viever_d7a7cc41aea2.pdf#page=5",
+          "status": "Mức cuối kỳ theo bảng chỉ báo tháng"
+        },
+        {
+          "date": "2026-11-01",
+          "observation_date": "2026-11-30",
+          "value": 7.4,
+          "source": "NHNN qua Báo Đầu tư Chứng khoán",
+          "url": "https://m.tinnhanhchungkhoan.vn/bai-toan-can-doi-dong-tien-cuoi-nam-post402715.html",
+          "published_at": "2026-12-10",
+          "status": "Phiên 30/11/2026"
+        }
+      ],
+      "note": "Mức cuối kỳ theo bảng chỉ báo tháng, không phải bình quân cả tháng hoặc lãi suất điều hành. Chỉ ghép phiên cuối tháng đã được công bố; tháng hiện tại chưa kết thúc không được coi là số cuối tháng.",
+      "date": "2026-11-01",
+      "value": 7.4,
+      "latest_observation_source": "NHNN qua Báo Đầu tư Chứng khoán",
+      "latest_observation_url": "https://m.tinnhanhchungkhoan.vn/bai-toan-can-doi-dong-tien-cuoi-nam-post402715.html",
+      "fetched_at": "2026-12-19"
     }
   ],
   "summary_sync_count": 21,
