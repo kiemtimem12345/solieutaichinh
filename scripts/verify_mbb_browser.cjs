@@ -22,9 +22,16 @@ await page.waitForFunction(()=>['macroGrid','moneySummaryGrid','propertySummaryG
 assert.equal(await page.locator('#macroGrid [data-summary-key]').count(),6);
 await page.waitForFunction(()=>['lending-rate','black-market-usd-buy','black-market-usd-sell','remittance-hcm'].every(k=>document.querySelector('[data-extra-series="'+k+'"] canvas')));
 await page.waitForFunction(()=>document.querySelector('#bopContent tbody')?.textContent.includes('Cán cân vãng lai')&&document.querySelector('#bopContent tbody')?.textContent.includes('Cán cân tổng thể'));
-for(const series of ['gdp_quarterly','exchange_rate','interest_rate']){
+for(const [id,first,count] of [['gdpHistoryChart','Q1/2025',7],['gdpGrowthHistoryChart','Q1/2025',7],...['cpi','retail','iip','exports','imports','tradeBalance'].map(k=>[k+'HistoryChart','T1/2025',23])]){
+ await page.waitForFunction(({id,first,count})=>{const ch=window.Chart?.getChart(document.getElementById(id));return ch?.data.labels[0]===first&&ch.data.labels.length>=count&&ch.data.datasets[0].data.slice(0,count).every(v=>Number.isFinite(v));},{id,first,count});
+}
+assert.ok(await page.locator('#cpiDataTable tbody tr').count()>=23);
+assert.ok((await page.locator('#cpiDataTable tbody').textContent()).includes('T1/2025'));
+for(const series of ['gdp_quarterly','gdp_growth','iip','trade_balance','cpi','retail','exports','imports','exchange_rate','interest_rate']){
  await page.locator('#economicSeriesSelect').evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('change'));},series);
  await page.waitForFunction(()=>document.querySelector('#economicChartEmpty').style.display==='none'&&document.querySelector('#economicChartSource').textContent.includes('Kỳ mới nhất'));
+ const expected=series.startsWith('gdp')?['Q1/2025',7]:['T1/2025',series==='exchange_rate'?22:23];
+ await page.waitForFunction(([first,count])=>{const ch=window.economicChartInstance;return ch?.data.labels[0]===first&&ch.data.labels.length>=count&&ch.data.datasets[0].data.slice(0,count).every(v=>Number.isFinite(v));},expected);
 }
 
 await page.locator('#stockSymbol').selectOption('MBB');
