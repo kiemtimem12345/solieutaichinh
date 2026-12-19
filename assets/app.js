@@ -36,10 +36,9 @@
   const moneyLoadedVersions = new Map();
   let moneyRefreshBusy = false;
   function moneyCanRefresh() {
-    const panel = document.getElementById('tien-te');
-    if (!panel || document.visibilityState !== 'visible') return false;
-    const rect = panel.getBoundingClientRect();
-    return rect.top < window.innerHeight && rect.bottom > 0 &&
+    if (document.visibilityState !== 'visible') return false;
+    const visible=['tong-quan','tien-te','bat-dong-san','trai-phieu','vi-mo'].some(id=>{const rect=document.getElementById(id)?.getBoundingClientRect();return rect&&rect.top<window.innerHeight&&rect.bottom>0;});
+    return visible &&
       !document.activeElement?.closest('input,select,textarea,button,[contenteditable=true]') &&
       !window.getSelection()?.toString();
   }
@@ -199,6 +198,7 @@
       renderDomesticFoodReference();
       updateMarketSource(snapshot);
       updateBrentHighlight();
+      renderDomesticFuelSummary();
     } catch (error) {
       if (domestic) domestic.innerHTML = '<p class="muted">Không tải được dữ liệu giá xăng dầu và xuất nhập khẩu.</p>';
       console.error('[market-prices]', error);
@@ -454,39 +454,26 @@
   }
 
   async function loadBalanceOfPayments() {
-    const content = $('#bopContent');
-    const updated = $('#bopUpdated');
-    const canvas = $('#bopChart');
-    const note = $('#bopChartNote');
-    if (!content) return;
-    try {
-      const response = await fetchDataFile('category-data.json');
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      const snapshot = await response.json();
-      const keys = ['bop-current-capital','bop-financial','bop-overall'];
-      const series = (snapshot.data || []).filter(item => keys.includes(item.category) && Array.isArray(item.observations));
-      const labels = { 'bop-current-capital':'Cán cân vãng lai + vốn','bop-financial':'Cán cân tài chính','bop-overall':'Cán cân tổng thể' };
-      if (!series.length) throw new Error('Snapshot chưa có chuỗi cán cân thanh toán');
-      const rows = series.map(item => {
-        const p = [...item.observations].filter(x=>x && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && Number.isFinite(Number(x.value))).sort((a,b)=>a.date.localeCompare(b.date)).slice(-1)[0];
-        return p ? { ...item, latest:p } : null;
-      }).filter(Boolean);
-      content.innerHTML = '<div class="table-scroll"><table><thead><tr><th>Chỉ tiêu</th><th>Giá trị mới nhất</th><th>Đơn vị</th><th>Kỳ dữ liệu</th><th>Nguồn</th></tr></thead><tbody>' + rows.map(item=>'<tr><td><strong>'+escapeHtml(item.name)+'</strong></td><td>'+fmt(item.latest.value,2)+'</td><td>'+escapeHtml(item.unit)+'</td><td>'+escapeHtml(dateFmt(item.latest.date))+'</td><td><a href="'+escapeHtml(item.url)+'" target="_blank" rel="noopener noreferrer">Xem nguồn</a></td></tr>').join('') + '</tbody></table></div>';
-      if (canvas && window.Chart) {
-        const quarters = [...new Set(series.flatMap(item=>item.observations.map(p=>p.date)))].sort();
-        const datasets = series.map(item=>{ const map=new Map(item.observations.map(p=>[p.date,Number(p.value)])); return {label:labels[item.category] || item.name,data:quarters.map(q=>map.has(q)?map.get(q):null),borderWidth:2,tension:.15,pointRadius:3,spanGaps:false};});
-        if(canvas._bopChart) canvas._bopChart.destroy();
-        canvas._bopChart = new Chart(canvas,{type:'line',data:{labels:quarters.map(dateFmt),datasets},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,position:'bottom'}},scales:{x:{ticks:{maxTicksLimit:8,maxRotation:0},grid:{display:false}},y:{title:{display:true,text:'Tỷ theo nguồn'}}}}});
+    const content=$('#bopContent'),updated=$('#bopUpdated'),canvas=$('#bopChart'),note=$('#bopChartNote');
+    if(!content)return;
+    try{
+      const snap=await (await fetchDataFile('category-data.json')).json();
+      const keys=['bop-current-account','bop-overall','bop-current-capital','bop-financial'];
+      const labels=['Cán cân vãng lai','Cán cân tổng thể','Tổng cán cân vãng lai và vốn','Cán cân tài chính'];
+      const rows=keys.map((key,i)=>({label:labels[i],m:seriesMetric(snap.data?.find(r=>r.category===key&&r.unit==='Triệu USD'),'quarter')}));
+      const valid=rows.filter(r=>r.m);
+      if(!valid.length)throw Error('Chưa có cấu phần được xác minh');
+      content.innerHTML='<table><thead><tr><th>Chỉ tiêu</th><th>Giá trị</th><th>Đơn vị</th><th>Kỳ dữ liệu</th><th>Nguồn</th></tr></thead><tbody>'+rows.map(({label,m})=>'<tr><td><strong>'+escapeHtml(label)+'</strong></td><td>'+(m?fmt(m.value,2):'—')+'</td><td>Triệu USD</td><td>'+(m?escapeHtml(m.period):'—')+'</td><td>'+(m?sourceLink(m.source,m.url):'Chưa xác minh cấu phần cùng đơn vị')+'</td></tr>').join('')+'</tbody></table>';
+      if(canvas&&window.Chart){
+        const quarters=[...new Set(valid.flatMap(r=>r.m.points.map(p=>p.date)))].sort();
+        const datasets=valid.map(r=>{const map=new Map(r.m.points.map(p=>[p.date,p.value]));return {label:r.label,data:quarters.map(q=>map.has(q)?map.get(q):null),borderWidth:2,pointRadius:3,spanGaps:false};});
+        if(canvas._bopChart)canvas._bopChart.destroy();
+        canvas._bopChart=new Chart(canvas,{type:'line',data:{labels:quarters.map(q=>periodText(q,'quarter')),datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{title:{display:true,text:'Triệu USD'}}}}});
       }
-      const newest = rows.map(x=>x.latest.date).sort().pop();
-      if(updated){updated.textContent='Kỳ mới nhất: '+dateFmt(newest);updated.className='status-pill positive';}
-      if(note) note.textContent='Nguồn: NHNN qua Dữ Liệu Kinh Tế. Chuỗi theo quý; các kỳ thiếu không được nội suy. Giá trị có thể được nguồn điều chỉnh.';
-    } catch(error) {
-      content.innerHTML='<div class="empty-state"><h3>Chưa có dữ liệu cán cân thanh toán</h3><p>Chưa đồng bộ được các chuỗi quý có nguồn xác minh. Không tự tạo hoặc ước tính số liệu.</p></div>';
-      if(updated){updated.textContent='Chưa có dữ liệu';updated.className='status-pill neutral';}
-      if(note) note.textContent='Biểu đồ sẽ hiển thị sau khi API đồng bộ thành công.';
-      console.error('[balance-of-payments]',error);
-    }
+      const newest=valid.map(r=>r.m.date).sort().at(-1);
+      if(updated){updated.textContent='Kỳ mới nhất: '+periodText(newest,'quarter');updated.className='status-pill '+(valid.some(r=>r.m.stale)?'warning':'positive');}
+      if(note)note.textContent='Nguồn: NHNN được dẫn trong bản tin tài chính; triệu USD. Q2/2026 dùng giá trị vãng lai theo thông tin quý III. Chỉ hiển thị cấu phần đã xác minh, không suy ngược cấu phần thiếu.';
+    }catch(error){content.innerHTML='<div class="empty-state"><h3>Chưa có dữ liệu cán cân thanh toán đã xác minh</h3></div>';if(updated)updated.textContent='Chưa đồng bộ';if(note)note.textContent='Không tự tạo hoặc ước tính số liệu.';console.warn('[balance-of-payments]',error);}
   }
 
   async function loadUsdVndReference() {
@@ -542,9 +529,10 @@
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const snapshot = await response.json();
       if (!Array.isArray(snapshot.data) || !snapshot.data.length) throw new Error('Snapshot lãi suất không hợp lệ');
-      const valid = snapshot.data.filter(item =>
-        item && item.name && item.date && Number.isFinite(Number(item.value)) && item.unit === '%/năm'
-      );
+      const valid = snapshot.data.flatMap(item => {
+        const m=seriesMetric(item,'day');
+        return item?.name&&m&&item.unit==='%/năm'?[{...item,date:m.date,value:m.value,source:m.source}]:[];
+      });
       if (!valid.length) throw new Error('Không có dữ liệu lãi suất hợp lệ');
 
       const renderTable = rows => rows.length
@@ -577,8 +565,8 @@
           cutoff.setDate(cutoff.getDate() - days);
           const series = rows.map(item => ({
             label: item.name,
-            points: (Array.isArray(item.observations) ? item.observations : [])
-              .filter(point => point && point.date && Number.isFinite(Number(point.value)) && new Date(point.date + 'T00:00:00') >= cutoff)
+            points: verifiedSeriesPoints(item)
+              .filter(point => new Date(point.date + 'T00:00:00') >= cutoff)
               .sort((a, b) => a.date.localeCompare(b.date))
           })).filter(item => item.points.length);
           const dates = [...new Set(series.flatMap(item => item.points.map(point => point.date)))].sort();
@@ -634,7 +622,11 @@
   const categoryCharts = {};
   async function loadCategoryData() {
     const targets = {
-      property: { table: '#propertyDataTable', updated: '#propertyUpdated', canvas: '#propertyHistoryChart', note: '#propertyChartNote' },
+      gdp: { table: '#gdpDataTable', updated: '#gdpUpdated', canvas: '#gdpHistoryChart', note: '#gdpChartNote', frequency:'quarter' },
+      'gdp-real-yoy': { table: '#gdpGrowthDataTable', updated: '#gdpGrowthUpdated', canvas: '#gdpGrowthHistoryChart', note: '#gdpGrowthChartNote', frequency:'quarter' },
+      'iip-yoy': { table: '#iipDataTable', updated: '#iipUpdated', canvas: '#iipHistoryChart', note: '#iipChartNote', frequency:'month' },
+      'trade-balance': { table: '#tradeBalanceDataTable', updated: '#tradeBalanceUpdated', canvas: '#tradeBalanceHistoryChart', note: '#tradeBalanceChartNote', frequency:'month' },
+      property: { frequency:'quarter', table: '#propertyDataTable', updated: '#propertyUpdated', canvas: '#propertyHistoryChart', note: '#propertyChartNote' },
       retail: { table: '#retailDataTable', updated: '#retailUpdated', canvas: '#retailHistoryChart', note: '#retailChartNote' },
       exports: { table: '#exportsDataTable', updated: '#exportsUpdated', canvas: '#exportsHistoryChart', note: '#exportsChartNote' },
       imports: { table: '#importsDataTable', updated: '#importsUpdated', canvas: '#importsHistoryChart', note: '#importsChartNote' },
@@ -653,10 +645,8 @@
         const note = $(target.note);
         if (!table) continue;
         const item = snapshot.data.find(row => row.category === category);
-        const observations = (item?.observations || []).filter(point =>
-          point && /^\d{4}-\d{2}-\d{2}$/.test(point.date) &&
-          point.value !== null && point.value !== undefined && point.value !== '' && Number.isFinite(Number(point.value)) && point.date <= new Date(Date.now()+7*3600000).toISOString().slice(0, 10)
-        ).sort((a, b) => a.date.localeCompare(b.date));
+        const observations = verifiedSeriesPoints(item);
+        const period=target.frequency||'month';
         if (!item || !observations.length) {
           table.innerHTML = '<div class="empty-state"><h3>Chưa có dữ liệu hợp lệ</h3><p>Nguồn chưa trả về quan sát đã xác minh cho danh mục này.</p></div>';
           if (updated) { updated.textContent = 'Chưa có dữ liệu'; updated.className = 'status-pill neutral'; }
@@ -666,17 +656,17 @@
         const latest = observations[observations.length - 1];
         const rows = observations.slice(-24).reverse();
         table.innerHTML = `<table><thead><tr><th>Chỉ tiêu</th><th>Giá trị</th><th>Đơn vị</th><th>Kỳ dữ liệu</th><th>Nguồn</th></tr></thead><tbody>${rows.map(point => `
-          <tr><td><strong>${escapeHtml(item.name)}</strong></td><td>${fmt(point.value, 3)}</td><td>${escapeHtml(item.unit || '—')}</td><td>${escapeHtml(dateFmt(point.date))}</td><td><a href="${escapeHtml(point.url || item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(point.source || item.source)}</a>${point.status ? '<br><small>' + escapeHtml(point.status) + (point.published_at ? ' · Công bố ' + escapeHtml(dateFmt(point.published_at)) : '') + '</small>' : ''}</td></tr>`).join('')}</tbody></table>`;
+          <tr><td><strong>${escapeHtml(item.name)}</strong></td><td>${fmt(point.value, 3)}</td><td>${escapeHtml(item.unit || '—')}</td><td>${escapeHtml(periodText(point.date,period))}</td><td>${sourceLink(point.source || item.source,point.url || point.source_url || item.url)}${point.status ? '<br><small>' + escapeHtml(point.status) + (point.published_at ? ' · Công bố ' + escapeHtml(dateFmt(point.published_at)) : '') + '</small>' : ''}</td></tr>`).join('')}</tbody></table>`;
         const ageDays = Math.max(0, Math.floor((Date.now() - new Date(latest.date + 'T00:00:00Z').getTime()) / 86400000));
         const staleAfterDays = ({
           'omo-buy-total': 5, 'omo-net-outstanding': 5,
           'logistics-index': 150, 'coastal-shipping-index': 150,
           'agri-price': 120, 'cpi': 120,
-          'property': 180
+          'property': 180, 'gdp':150, 'gdp-real-yoy':150, 'iip-yoy':75, 'trade-balance':75
         })[category] || 75;
         const stale = ageDays > staleAfterDays;
         if (updated) {
-          updated.textContent = (stale ? 'Cảnh báo dữ liệu cũ · ' : 'Kỳ mới nhất: ') + dateFmt(latest.date);
+          updated.textContent = (stale ? 'Cảnh báo dữ liệu cũ · ' : 'Kỳ mới nhất: ') + periodText(latest.date,period);
           updated.className = 'status-pill ' + (stale ? 'warning' : 'positive');
         }
         if (canvas && window.Chart) {
@@ -701,7 +691,7 @@
             categoryCharts[category] = new Chart(canvas, {
               type: type || 'line',
               data: {
-                labels: observations.map(point => dateFmt(point.date)),
+                labels: observations.map(point => periodText(point.date,period)),
                 datasets: [{
                   label: item.name,
                   data: observations.map(point => Number(point.value)),
@@ -4118,77 +4108,169 @@
     window.setInterval(()=>{if(document.visibilityState==='visible')void loadDailyQuotes();},300000);
   }
 
-  function setupEmptyEconomicChart() {
-    const select = $('#economicSeriesSelect');
-    const empty = $('#economicChartEmpty');
-    const source = $('#economicChartSource');
-    const chart = $('#economicChart');
-    const choices = {
-      cpi: { category: 'cpi', label: 'CPI' },
-      retail: { category: 'retail', label: 'Bán lẻ' },
-      exchange_rate: { category: null, label: 'Tỷ giá' },
-      interest_rate: { category: null, label: 'Lãi suất' },
-      gdp_quarterly: { category: null, label: 'GDP theo quý' }
-    };
-    async function drawSelected() {
-      const choice = choices[select?.value] || choices.gdp_quarterly;
-      try {
-        const response = await fetchDataFile('category-data.json');
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        const snapshot = await response.json();
-        const item = snapshot.data?.find(row => row.category === choice.category);
-        const points = (item?.observations || []).filter(p => p.date <= new Date().toISOString().slice(0,10) && Number.isFinite(Number(p.value)));
-        if (!item || !points.length || !chart || !window.Chart) {
-          if (empty) { empty.style.display = 'grid'; empty.textContent = 'Chưa có chuỗi dữ liệu đã xác minh cho ' + choice.label + '.'; }
-          if (source) source.textContent = 'Nguồn: dulieukinhte.com API · Chỉ hiển thị dữ liệu đã đồng bộ.';
-          return;
-        }
-        if (empty) empty.style.display = 'none';
-        if (window.economicChartInstance) window.economicChartInstance.destroy();
-        window.economicChartInstance = new Chart(chart, {
-          type: 'line',
-          data: { labels: points.map(p => dateFmt(p.date)), datasets: [{ label: item.name, data: points.map(p => Number(p.value)), borderWidth: 2, tension: 0.15, pointRadius: points.length > 48 ? 0 : 2 }] },
-          options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false } }, scales: { x: { ticks: { maxTicksLimit: 8 } }, y: { beginAtZero: false } } }
-        });
-        if (source) source.textContent = 'Nguồn: ' + item.source + ' · Đơn vị: ' + item.unit + ' · Kỳ mới nhất: ' + dateFmt(points[points.length - 1].date);
-      } catch (error) {
-        if (empty) { empty.style.display = 'grid'; empty.textContent = 'Không tải được snapshot kinh tế.'; }
-        if (source) source.textContent = 'Không tải được data/category-data.json';
-      }
+  // BEGIN verified cross-category summaries
+  const localDataDay = () => new Date(Date.now()+7*3600000).toISOString().slice(0,10);
+  const validDataDay = d => typeof d==='string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0,10)===d;
+  function verifiedSeriesPoints(item,today=localDataDay()) {
+    if(!item||!validDataDay(today)||!Array.isArray(item.observations))return [];
+    const byDate=new Map(), conflicts=new Set();
+    for(const p of item.observations){
+      if(!p||!validDataDay(p.date)||p.date>today||typeof p.value!=='number'||!Number.isFinite(p.value)||
+        (p.published_at&&(!validDataDay(p.published_at)||p.published_at>today))||
+        (p.source_updated_at&&(!validDataDay(p.source_updated_at)||p.source_updated_at>today)))continue;
+      const prev=byDate.get(p.date);
+      if(prev&&prev.value!==p.value)conflicts.add(p.date);
+      else byDate.set(p.date,p);
     }
-    select?.addEventListener('change', drawSelected);
-    drawSelected();
+    return [...byDate.values()].filter(p=>!conflicts.has(p.date)).sort((x,y)=>x.date.localeCompare(y.date));
+  }
+  function periodText(day,frequency='day') {
+    if(!validDataDay(day))return '—';
+    const y=day.slice(0,4),m=Number(day.slice(5,7));
+    if(frequency==='quarter')return 'Q'+Math.ceil(m/3)+'/'+y;
+    if(frequency==='month')return 'T'+m+'/'+y;
+    if(frequency==='ytd')return 'Lũy kế '+m+'T/'+y;
+    return day.split('-').reverse().join('/');
+  }
+  function seriesMetric(item,frequency='day',today=localDataDay(),staleDays) {
+    const points=verifiedSeriesPoints(item,today),p=points.at(-1);
+    if(!p||!item?.unit||!(p.source||item.source||item.sourceName))return null;
+    const age=(Date.parse(today)-Date.parse(p.date))/86400000;
+    const limit=staleDays??({day:7,month:75,quarter:150,ytd:75}[frequency]||75);
+    return {value:p.value,unit:item.unit,date:p.date,period:periodText(p.date,frequency),source:p.source||item.source||item.sourceName,
+      url:p.url||p.source_url||item.url||item.sourceUrl||'',status:p.status||'',stale:age>limit,points,frequency,note:p.note||item.note||''};
+  }
+  function samePeriodTrade(ex,im,today=localDataDay()) {
+    const a=seriesMetric(ex,'month',today),b=seriesMetric(im,'month',today);
+    if(!a||!b||a.date!==b.date||a.unit!=='Triệu USD'||b.unit!=='Triệu USD'||a.value<0||b.value<0||
+       !a.url||a.url!==b.url||a.source!==b.source||a.status!==b.status)return null;
+    return {...a,value:(a.value+b.value)/1000,unit:'tỷ USD',exports:a.value/1000,imports:b.value/1000,balance:(a.value-b.value)/1000,points:[]};
+  }
+  function usdMetric(doc,today=localDataDay(),central=true) {
+    if(!doc)return null;
+    const p=central?doc.centralRate:doc.data?.find(r=>r.code==='USD');
+    const date=central?p?.date:p?.effectiveDate||doc.effectiveDate;
+    const value=central?p?.value:p?.vndPerUnit;
+    if(typeof value!=='number'||!Number.isFinite(value)||value<=0||!validDataDay(date)||date>today)return null;
+    const source=central?p.source:doc.sourceName,url=central?p.url:doc.sourceUrl;
+    return source?{value,unit:'VND/USD',date,period:periodText(date),source,url,status:'',stale:(Date.parse(today)-Date.parse(date))/86400000>7,points:[]}:null;
+  }
+  function valueText(metric,digits=2) {
+    if(!metric)return 'Chưa có dữ liệu';
+    return fmt(metric.value,digits)+(metric.unit==='%'?'%':' '+metric.unit);
+  }
+  // END verified cross-category summaries
+
+  const sourceLink=(source,url)=>{
+    const label=escapeHtml(source||'Nguồn dữ liệu');
+    return typeof url==='string'&&/^https:\/\//i.test(url)?'<a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>':label;
+  };
+  function metaText(m,linked=true){
+    if(!m)return 'Chưa có quan sát hợp lệ';
+    return escapeHtml(m.period)+(m.status?' · '+escapeHtml(m.status):'')+(m.stale?' · <b class="summary-stale">Dữ liệu cũ</b>':'')+
+      (m.source?' · '+(linked?sourceLink(m.source,m.url):escapeHtml(m.source)):'');
+  }
+  function summaryCard(title,m,extra='',id=''){
+    return '<article class="macro-card summary-card"'+(id?' data-summary-key="'+id+'"':'')+'><span>'+escapeHtml(title)+'</span><strong>'+escapeHtml(valueText(m))+'</strong>'+
+      (extra?'<div class="summary-sub">'+extra+'</div>':'')+'<small>'+metaText(m)+'</small></article>';
+  }
+  function setSummaryGrid(id,html){const el=document.getElementById(id);if(el)el.innerHTML=html;}
+  function renderCategorySummaries(doc,fin,fx){
+    const get=key=>doc?.data?.find(r=>r.category===key);
+    const metric=(key,period,days)=>seriesMetric(get(key),period,localDataDay(),days);
+    const gdp=metric('gdp','quarter'),growth=metric('gdp-real-yoy','quarter'),cpi=metric('cpi','month');
+    const retail=metric('retail','month'),iip=metric('iip-yoy','month');
+    const trade=samePeriodTrade(get('exports'),get('imports'));
+    const rate=seriesMetric(fin?.data?.find(r=>r.category==='interest'&&r.id===1),'day');
+    const usd=usdMetric(fx),ncb=usdMetric(fx,localDataDay(),false);
+    const sub=(title,m)=>m?'<div>'+escapeHtml(title)+': <b>'+escapeHtml(valueText(m))+'</b> <small>'+metaText(m)+'</small></div>':'<div>'+escapeHtml(title)+': chưa có dữ liệu</div>';
+    const tradeDetail=trade?'<div>Xuất: <b>'+fmt(trade.exports,2)+'</b> · Nhập: <b>'+fmt(trade.imports,2)+'</b> tỷ USD</div><div>'+ (trade.balance>=0?'Xuất siêu: ':'Nhập siêu: ')+'<b>'+fmt(Math.abs(trade.balance),2)+' tỷ USD</b></div>':sub('Xuất khẩu',metric('exports','month'))+sub('Nhập khẩu',metric('imports','month'));
+    setSummaryGrid('macroGrid',[
+      summaryCard('GDP (giá hiện hành)',gdp,sub('Tăng trưởng thực YoY',growth),'macro-gdp'),
+      summaryCard('CPI so cùng kỳ',cpi,'','macro-cpi'),
+      summaryCard('Xuất nhập khẩu hàng hóa',trade,tradeDetail,'macro-trade'),
+      summaryCard('Lãi suất liên ngân hàng qua đêm',rate,sub('Tỷ giá trung tâm NHNN',usd),'macro-rates'),
+      summaryCard('Bán lẻ hàng hóa & dịch vụ',retail,'','macro-retail'),
+      summaryCard('Sản xuất công nghiệp (IIP YoY)',iip,'','macro-iip')
+    ].join(''));
+    setSummaryGrid('moneySummaryGrid',[
+      summaryCard('Lãi suất LNH qua đêm',rate,'','money-on'),
+      summaryCard('Tỷ giá trung tâm NHNN',usd,sub('NCB bán chuyển khoản',ncb),'money-fx'),
+      summaryCard('Tăng trưởng tín dụng từ đầu năm',metric('credit-growth','day',60),'','money-credit'),
+      summaryCard('Tổng mua OMO trong ngày',metric('omo-buy-total','day',5),sub('Chênh lệch lưu hành OMO − tín phiếu',metric('omo-net-outstanding','day',5)),'money-omo')
+    ].join(''));
+    setSummaryGrid('propertySummaryGrid',summaryCard('Tồn kho bất động sản toàn quốc',metric('property','quarter',180),'','property-inventory'));
+    setSummaryGrid('bondSummaryGrid',[
+      summaryCard('TPCP: lãi suất trúng thầu bình quân',metric('bond-auction-average','month'),'','bond-auction'),
+      summaryCard('Phát hành TPDN trong tháng',metric('corporate-bonds-month','month'),'','bond-month'),
+      summaryCard('Phát hành TPDN lũy kế',metric('corporate-bonds-total','ytd'),'','bond-ytd'),
+      summaryCard('Lợi suất TPCP thứ cấp 10 năm',metric('bond-yield-10y','day',7),'','bond-secondary')
+    ].join(''));
+    const defs=[['GDP (giá hiện hành)',gdp,'#macro-gdp-detail'],['Lạm phát (CPI YoY)',cpi,'#macro-cpi-detail'],['Bán lẻ HH & DV',retail,'#macro-retail-detail']];
+    setSummaryGrid('overviewKpis',defs.map(([title,m,target],i)=>{
+      let spark='<div class="kpi-spark empty-spark">Chưa đủ chuỗi xu hướng</div>';
+      if(m&&m.points.length>1){
+        const vals=m.points.slice(-12).map(p=>p.value),min=Math.min(...vals),spread=Math.max(...vals)-min||1;
+        const coords=vals.map((v,j)=>(j/(vals.length-1)*100).toFixed(2)+','+(25-((v-min)/spread*21)).toFixed(2)).join(' ');
+        spark='<div class="kpi-spark"><svg viewBox="0 0 100 28" preserveAspectRatio="none" aria-label="Xu hướng quan sát gần nhất"><polyline points="'+coords+'" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span>'+m.points.length+' kỳ dữ liệu</span></div>';
+      }
+      return '<a class="overview-kpi '+(i===0?'kpi-gdp':'')+'" href="'+target+'"><span>'+escapeHtml(title)+'</span><strong>'+escapeHtml(valueText(m))+'</strong><small>'+metaText(m,false)+'</small>'+spark+'</a>';
+    }).join(''));
+    for(const [key,m] of [['gdp',gdp],['cpi',cpi],['trade',trade]]){
+      const el=document.querySelector('[data-highlight="'+key+'"]');
+      if(el){el.querySelector('strong').textContent=valueText(m);el.querySelector('em').innerHTML=metaText(m);}
+    }
+  }
+  function renderDomesticFuelSummary(){
+    const cards=[['Xăng E5RON92','moit-e5ron92'],['Xăng E10RON95-III','moit-e10ron95'],['Dầu diesel 0,05S','moit-diesel005s'],['Dầu madút 180CST','moit-mazut180']];
+    const day=localDataDay();
+    setSummaryGrid('commoditySummaryGrid',cards.map(([title,id])=>{
+      const r=state.commodities.find(x=>x.id===id&&x.scope==='domestic');
+      const m=r&&typeof r.value==='number'&&Number.isFinite(r.value)&&validDataDay(r.date)&&r.date<=day?{value:r.value,unit:r.unit,date:r.date,period:periodText(r.date),source:r.sourceName||r.source,url:r.sourceUrl||r.url,status:'Giá tối đa công bố',stale:(Date.parse(day)-Date.parse(r.date))/86400000>14,points:[]}:null;
+      return summaryCard(title,m,'',id);
+    }).join(''));
+  }
+
+  function setupEmptyEconomicChart() {
+    const select=$('#economicSeriesSelect'),empty=$('#economicChartEmpty'),source=$('#economicChartSource'),chart=$('#economicChart');
+    if(!select||!chart)return;
+    let request=0;
+    const choices={
+      gdp_quarterly:{category:'gdp',frequency:'quarter'},
+      gdp_growth:{category:'gdp-real-yoy',frequency:'quarter'},
+      iip:{category:'iip-yoy',frequency:'month'},
+      cpi:{category:'cpi',frequency:'month'},retail:{category:'retail',frequency:'month'},
+      trade_balance:{category:'trade-balance',frequency:'month'},
+      exchange_rate:{file:'currency-rates.json',frequency:'day'},
+      interest_rate:{file:'financial-rates.json',frequency:'day'}
+    };
+    async function drawSelected(){
+      const mine=++request,choice=choices[select.value]||choices.gdp_quarterly;
+      if(window.economicChartInstance){window.economicChartInstance.destroy();window.economicChartInstance=null;}
+      if(empty){empty.style.display='grid';empty.textContent='Đang tải chuỗi dữ liệu…';}
+      try{
+        const snapshot=await (await fetchDataFile(choice.file||'category-data.json')).json();
+        if(mine!==request)return;
+        let item;
+        if(choice.file==='currency-rates.json')item={name:snapshot.usdHistoryType||'USD/VND bán chuyển khoản NCB',unit:'VND/USD',source:snapshot.sourceName,sourceUrl:snapshot.sourceUrl,observations:snapshot.usdHistory||[]};
+        else if(choice.file==='financial-rates.json')item=snapshot.data?.find(r=>r.category==='interest'&&r.id===1);
+        else item=snapshot.data?.find(r=>r.category===choice.category);
+        const m=seriesMetric(item,choice.frequency);
+        if(!m||!window.Chart){if(empty)empty.textContent=m?'Không tải được thư viện biểu đồ. Xem bảng số liệu trong danh mục tương ứng.':'Chưa có chuỗi dữ liệu đã xác minh.';if(source)source.textContent=m?m.source:'Nguồn chưa có quan sát phù hợp';return;}
+        if(empty)empty.style.display='none';
+        window.economicChartInstance=new Chart(chart,{type:'line',data:{labels:m.points.map(p=>periodText(p.date,choice.frequency)),datasets:[{label:item.name,data:m.points.map(p=>p.value),borderWidth:2,tension:.15,pointRadius:m.points.length>48?0:3}]},
+          options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.parsed.y,3)+' '+m.unit}}},scales:{x:{ticks:{maxTicksLimit:8}},y:{beginAtZero:false}}}});
+        if(source)source.innerHTML=sourceLink(m.source,m.url)+' · '+escapeHtml(m.unit)+' · Kỳ mới nhất: '+escapeHtml(m.period)+(m.stale?' · Dữ liệu cũ':'');
+      }catch(e){if(mine!==request)return;if(empty)empty.textContent='Không tải được snapshot kinh tế.';if(source)source.textContent='Không sử dụng dữ liệu thay thế.';}
+    }
+    select.addEventListener('change',drawSelected);drawSelected();
   }
 
   async function loadOverviewKpis() {
-    const container = $('#overviewKpis');
-    if (!container) return;
-    const definitions = [
-      { category: 'gdp', title: 'GDP (giá hiện hành)', note: 'Tổng sản phẩm trong nước theo giá hiện hành.', target: '#vi-mo' },
-      { category: 'cpi', title: 'Lạm phát (CPI)', note: 'CPI tháng so cùng kỳ năm trước (YoY).', target: '#vi-mo' },
-      { category: 'retail', title: 'Bán lẻ HH & DV', note: 'Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng.', target: '#vi-mo' }
-    ];
-    try {
-      const response = await fetchDataFile('category-data.json');
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      const snapshot = await response.json();
-      container.innerHTML = definitions.map(def => {
-        const item = (snapshot.data || []).find(row => row.category === def.category && Array.isArray(row.observations));
-        const points = (item?.observations || []).filter(p => p && /^\d{4}-\d{2}-\d{2}$/.test(p.date) && p.date <= new Date().toISOString().slice(0, 10) && Number.isFinite(Number(p.value))).sort((a,b) => a.date.localeCompare(b.date));
-        if (!item || !points.length) {
-          return '<a class="overview-kpi ' + (def.category === 'gdp' ? 'kpi-gdp' : '') + '" href="' + def.target + '"><span>' + escapeHtml(def.title) + '</span><strong>Chưa có dữ liệu</strong><small>' + escapeHtml(def.note) + '</small><div class="kpi-spark empty-spark">Chưa có chuỗi dữ liệu đã xác minh</div></a>';
-        }
-        const latest = points[points.length - 1];
-        const values = points.slice(-12).map(p => Number(p.value));
-        const min = Math.min(...values), max = Math.max(...values), spread = max - min || 1;
-        const coords = values.map((v,i) => (i/(Math.max(values.length-1,1))*100).toFixed(2)+','+(25-((v-min)/spread*21)).toFixed(2)).join(' ');
-        const spark = '<svg viewBox="0 0 100 28" preserveAspectRatio="none" aria-label="Xu hướng 12 quan sát gần nhất"><polyline points="' + coords + '" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
-        return '<a class="overview-kpi ' + (def.category === 'gdp' ? 'kpi-gdp' : '') + '" href="' + def.target + '"><span>' + escapeHtml(def.title) + '</span><strong>' + fmt(latest.value, 2) + ' ' + escapeHtml(item.unit || '') + '</strong><small>Kỳ gần nhất: ' + dateFmt(latest.date) + ' · ' + escapeHtml(item.source || 'Nguồn dữ liệu') + '</small><div class="kpi-spark">' + spark + '<span>' + points.length + ' kỳ dữ liệu</span></div></a>';
-      }).join('');
-    } catch (error) {
-      console.error('[overview-kpis]', error);
-      container.querySelectorAll('.overview-kpi small').forEach(el => { el.textContent = 'Chưa tải được snapshot dữ liệu'; });
-    }
+    const reads=['category-data.json','financial-rates.json','currency-rates.json'];
+    const results=await Promise.allSettled(reads.map(async name=>(await fetchDataFile(name)).json()));
+    const docs=results.map(r=>r.status==='fulfilled'?r.value:null);
+    renderCategorySummaries(...docs);
   }
 
   function setupSearchShortcut() {
@@ -4208,7 +4290,8 @@
   async function loadAdditionalMoneySeries() {
     const definitions = [
       { category: 'lending-rate', panel: '#lai-suat-cho-vay', title: 'Lãi suất cho vay bình quân', unit: '%/năm', staleDays: 100 },
-      { category: 'black-market-usd-buy', panel: '#ty-gia-cho-den', title: 'Tỷ giá USD chợ đen mua vào', unit: 'VND/USD', staleDays: 5 },
+      { category: 'black-market-usd-buy', panel: '#ty-gia-cho-den', title: 'Tỷ giá USD thị trường tự do mua vào', unit: 'VND/USD', staleDays: 5 },
+      { category: 'black-market-usd-sell', panel: '#ty-gia-cho-den', title: 'Tỷ giá USD thị trường tự do bán ra', unit: 'VND/USD', staleDays: 5 },
       { category: 'remittance-hcm', panel: '#kieu-hoi', title: 'Tổng kiều hối về TP. Hồ Chí Minh', unit: 'Triệu USD', staleDays: 150 }
     ];
     for (const def of definitions) {
@@ -4219,12 +4302,12 @@
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const snapshot = await response.json();
         const item = (snapshot.data || []).find(row => row.category === def.category);
-        const points = (item?.observations || []).filter(p => p && /^\d{4}-\d{2}-\d{2}$/.test(p.date) && p.date <= new Date().toISOString().slice(0,10) && Number.isFinite(Number(p.value))).sort((x,y)=>x.date.localeCompare(y.date));
+        const points = verifiedSeriesPoints(item);
         const heading = panel.querySelector('.currency-panel-heading');
         let status = heading?.querySelector('.status-pill');
         if (!status && heading) { status = document.createElement('span'); status.className = 'status-pill neutral'; heading.appendChild(status); }
         if (!item || !points.length) {
-          if (status) status.textContent = 'Chưa có dữ liệu';
+          if (status && !panel.querySelector('[data-extra-series]')) status.textContent = 'Chưa có dữ liệu';
           const old = panel.querySelector('.empty-state');
           if (old) old.innerHTML = '<h3>Chưa có dữ liệu đồng bộ</h3><p>Workflow cần chạy thành công và nguồn phải trả về quan sát hợp lệ. Không tự tạo số liệu.</p>';
           continue;
@@ -4234,17 +4317,17 @@
         const chartId = 'extra-' + def.category + '-chart';
         const old = panel.querySelector('.empty-state');
         if (old) old.remove();
-        let area = panel.querySelector('.extra-money-series');
-        if (!area) { area = document.createElement('div'); area.className = 'extra-money-series'; panel.appendChild(area); }
-        area.innerHTML = '<div class="data-view-toolbar"><div class="view-switch" role="group" aria-label="Cách hiển thị dữ liệu"><button type="button" data-view="chart" class="is-active">Biểu đồ</button><button type="button" data-view="table">Bảng số liệu</button></div><label class="chart-type-label">Kiểu biểu đồ <select class="extra-chart-type"><option value="line">Đường</option><option value="bar">Cột</option></select></label></div><div class="chart-canvas-wrap"><canvas id="' + chartId + '" role="img" aria-label="' + escapeHtml(def.title) + '"></canvas></div><p class="muted extra-chart-note"></p><div id="' + tableId + '" class="table-scroll" hidden><table><thead><tr><th>Ngày/kỳ</th><th>Chỉ tiêu</th><th>Giá trị</th><th>Đơn vị</th><th>Nguồn</th></tr></thead><tbody>' + points.slice().reverse().map(p=>'<tr><td>'+escapeHtml(dateFmt(p.date))+'</td><td>'+escapeHtml(item.name)+'</td><td>'+fmt(p.value,3)+'</td><td>'+escapeHtml(item.unit||def.unit)+'</td><td><a href="'+escapeHtml(item.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(item.source||'Dữ Liệu Kinh Tế')+'</a></td></tr>').join('') + '</tbody></table></div>';
-        if (status) { status.textContent = 'Kỳ mới nhất: ' + dateFmt(latest.date); status.className = 'status-pill ' + ((Date.now()-new Date(latest.date+'T00:00:00').getTime())/86400000 > def.staleDays ? 'warning' : 'positive'); }
+        let area = panel.querySelector('[data-extra-series="'+def.category+'"]');
+        if (!area) { area = document.createElement('div'); area.className = 'extra-money-series'; area.dataset.extraSeries=def.category; panel.appendChild(area); }
+        area.innerHTML = '<p class="extra-series-summary"><b>'+escapeHtml(item.name)+'</b> · '+escapeHtml(fmt(latest.value,3)+' '+item.unit)+' · '+escapeHtml(periodText(latest.date,def.category==='remittance-hcm'?'quarter':def.category==='lending-rate'?'month':'day'))+' · '+sourceLink(latest.source||item.source,latest.url||latest.source_url||item.url)+'</p><div class="data-view-toolbar"><div class="view-switch" role="group" aria-label="Cách hiển thị dữ liệu"><button type="button" data-view="chart" class="is-active">Biểu đồ</button><button type="button" data-view="table">Bảng số liệu</button></div><label class="chart-type-label">Kiểu biểu đồ <select class="extra-chart-type"><option value="line">Đường</option><option value="bar">Cột</option></select></label></div><div class="chart-canvas-wrap"><canvas id="' + chartId + '" role="img" aria-label="' + escapeHtml(def.title) + '"></canvas></div><p class="muted extra-chart-note"></p><div id="' + tableId + '" class="table-scroll" hidden><table><thead><tr><th>Ngày/kỳ</th><th>Chỉ tiêu</th><th>Giá trị</th><th>Đơn vị</th><th>Nguồn</th></tr></thead><tbody>' + points.slice().reverse().map(p=>'<tr><td>'+escapeHtml(dateFmt(p.date))+'</td><td>'+escapeHtml(item.name)+'</td><td>'+fmt(p.value,3)+'</td><td>'+escapeHtml(item.unit||def.unit)+'</td><td>'+sourceLink(p.source||item.source,p.url||p.source_url||item.url)+'</td></tr>').join('') + '</tbody></table></div>';
+        if (status) { const stale=(Date.now()-Date.parse(latest.date))/86400000>def.staleDays; status.textContent = (stale?'Dữ liệu cũ · ':'Kỳ mới nhất: ') + dateFmt(latest.date); status.className = 'status-pill ' + (stale ? 'warning' : 'positive'); }
         const canvas = area.querySelector('canvas'), note = area.querySelector('.extra-chart-note'), table = area.querySelector('#'+tableId), chartWrap = area.querySelector('.chart-canvas-wrap'), toolbar = area.querySelector('.data-view-toolbar');
         let chart = null;
         const draw = () => {
           if (chart) chart.destroy();
-          if (!window.Chart) { note.textContent = 'Không tải được Chart.js; bảng số liệu vẫn dùng được.'; return; }
+          if (!window.Chart) { note.textContent = 'Không tải được Chart.js; bảng số liệu vẫn dùng được.'; chartWrap.hidden=true;table.hidden=false;return; }
           chart = new Chart(canvas, { type: area.querySelector('.extra-chart-type').value, data: { labels: points.map(p=>dateFmt(p.date)), datasets: [{ label: item.name, data: points.map(p=>Number(p.value)), borderWidth:2, tension:.18, pointRadius: points.length>40?0:2 }] }, options: { responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false}, plugins:{legend:{display:true,position:'bottom'}}, scales:{x:{ticks:{maxTicksLimit:8,maxRotation:0},grid:{display:false}},y:{beginAtZero:false}} } });
-          note.textContent = 'Nguồn: ' + (item.source || 'Dữ Liệu Kinh Tế') + ' · ' + points.length + ' kỳ dữ liệu · đơn vị ' + (item.unit || def.unit) + '. Khoảng trống không được nội suy.';
+          note.textContent = 'Nguồn kỳ mới nhất: ' + (latest.source || item.source || 'Dữ Liệu Kinh Tế') + ' · ' + points.length + ' kỳ dữ liệu · đơn vị ' + (item.unit || def.unit) + '. Khoảng trống không được nội suy.';
         };
         toolbar.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
           toolbar.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('is-active',b===button));
@@ -4267,7 +4350,9 @@
       { category:'bond-yield-2y', label:'TPCP 2 năm', unit:'%/năm' },
       { category:'bond-yield-10y', label:'TPCP 10 năm', unit:'%/năm' },
       { category:'bond-yield-20y', label:'TPCP 20 năm', unit:'%/năm' },
-      { category:'corporate-bonds-total', label:'Tổng phát hành TPDN', unit:'Tỷ đồng' }
+      { category:'corporate-bonds-total', label:'Phát hành TPDN lũy kế từ đầu năm', unit:'Tỷ đồng',frequency:'ytd' },
+      { category:'corporate-bonds-month', label:'Phát hành TPDN trong tháng', unit:'Tỷ đồng',frequency:'month' },
+      { category:'bond-auction-average', label:'Lãi suất trúng thầu TPCP bình quân tháng', unit:'%/năm',frequency:'month' }
     ];
     try {
       const response = await fetchDataFile('category-data.json');
@@ -4285,13 +4370,13 @@
       host.innerHTML = defs.map((d,i)=>'<article class="currency-panel"><div class="currency-panel-heading"><div><h3>'+escapeHtml(d.label)+'</h3><p class="muted">'+escapeHtml(d.unit)+' · dữ liệu lịch sử theo nguồn</p></div><span class="status-pill neutral" id="bond-extra-status-'+i+'">Đang tải</span></div><div class="data-view-toolbar"><div class="view-switch" role="group"><button type="button" data-view="chart" class="is-active">Biểu đồ</button><button type="button" data-view="table">Bảng số liệu</button></div><label class="chart-type-label">Kiểu biểu đồ <select><option value="line">Đường</option><option value="bar">Cột</option></select></label></div><div class="chart-canvas-wrap"><canvas id="bond-extra-canvas-'+i+'"></canvas></div><div class="table-scroll" hidden id="bond-extra-table-'+i+'"></div><p class="muted" id="bond-extra-note-'+i+'"></p></article>').join('');
       defs.forEach((def,i)=>{
         const item=(snapshot.data||[]).find(x=>x.category===def.category);
-        const points=(item?.observations||[]).filter(p=>p?.date&&Number.isFinite(Number(p.value))).sort((a,b)=>a.date.localeCompare(b.date));
+        const points=verifiedSeriesPoints(item);
         const status=$('#bond-extra-status-'+i), canvas=$('#bond-extra-canvas-'+i), table=$('#bond-extra-table-'+i), note=$('#bond-extra-note-'+i), card=canvas.closest('.currency-panel');
         if (!points.length) { status.textContent='Chưa có dữ liệu'; note.textContent='Chưa có quan sát hợp lệ trong snapshot. Không tạo số liệu giả.'; canvas.parentElement.hidden=true; return; }
-        status.textContent='Kỳ mới nhất: '+dateFmt(points[points.length-1].date); status.className='status-pill positive';
-        table.innerHTML='<table><thead><tr><th>Ngày/kỳ</th><th>Giá trị</th><th>Đơn vị</th><th>Nguồn</th></tr></thead><tbody>'+points.slice().reverse().map(p=>'<tr><td>'+escapeHtml(dateFmt(p.date))+'</td><td>'+fmt(p.value,4)+'</td><td>'+escapeHtml(item.unit||def.unit)+'</td><td><a href="'+escapeHtml(item.url||'#')+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(item.source||'Nguồn dữ liệu')+'</a></td></tr>').join('')+'</tbody></table>';
+        const m=seriesMetric(item,def.frequency||'day');status.textContent=(m?.stale?'Dữ liệu cũ · ':'Kỳ mới nhất: ')+periodText(points.at(-1).date,def.frequency||'day'); status.className='status-pill '+(m?.stale?'warning':'positive');
+        table.innerHTML='<table><thead><tr><th>Ngày/kỳ</th><th>Giá trị</th><th>Đơn vị</th><th>Nguồn</th></tr></thead><tbody>'+points.slice().reverse().map(p=>'<tr><td>'+escapeHtml(dateFmt(p.date))+'</td><td>'+fmt(p.value,4)+'</td><td>'+escapeHtml(item.unit||def.unit)+'</td><td><a href="'+escapeHtml(p.url||p.source_url||item.url||'#')+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(p.source||item.source||'Nguồn dữ liệu')+'</a></td></tr>').join('')+'</tbody></table>';
         let chart=null;
-        const draw=()=>{if(chart)chart.destroy();if(!window.Chart){note.textContent='Không tải được Chart.js.';return;}chart=new Chart(canvas,{type:card.querySelector('select').value,data:{labels:points.map(p=>dateFmt(p.date)),datasets:[{label:item.name||def.label,data:points.map(p=>Number(p.value)),borderWidth:2,tension:.2,pointRadius:points.length>40?0:2}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,position:'bottom'}},scales:{x:{ticks:{maxTicksLimit:8,maxRotation:0},grid:{display:false}},y:{beginAtZero:false}}}});note.textContent='Nguồn: '+(item.source||'')+' · '+points.length+' quan sát · Không nội suy khoảng trống.';};
+        const draw=()=>{if(chart)chart.destroy();if(!window.Chart){note.textContent='Không tải được Chart.js; xem bảng số liệu.';canvas.parentElement.hidden=true;table.hidden=false;return;}chart=new Chart(canvas,{type:card.querySelector('select').value,data:{labels:points.map(p=>periodText(p.date,def.frequency||'day')),datasets:[{label:item.name||def.label,data:points.map(p=>Number(p.value)),borderWidth:2,tension:.2,pointRadius:points.length>40?0:2}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,position:'bottom'}},scales:{x:{ticks:{maxTicksLimit:8,maxRotation:0},grid:{display:false}},y:{beginAtZero:false}}}});note.textContent='Nguồn kỳ mới nhất: '+(m?.source||item.source||'')+' · '+points.length+' quan sát · Không nội suy khoảng trống.';};
         card.querySelector('select').addEventListener('change',draw);
         card.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>{card.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('is-active',b===btn));const show=btn.dataset.view==='chart';canvas.parentElement.hidden=!show;table.hidden=show;}));
         draw();
@@ -4393,5 +4478,6 @@
     loadBondMarketSeries();
     loadCategoryData();
     loadDLKTEconomicPanels();
+    loadAdditionalMoneySeries();
   });
 })();

@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
-  "fetchedAt": "2026-12-18",
+  "fetchedAt": "2026-12-19",
   "sourceName": "NHNN qua Dữ Liệu Kinh Tế; HNX kết quả đấu thầu TPCP",
   "data": [
     {
       "category": "interest",
       "id": 1,
       "name": "Lãi suất liên ngân hàng qua đêm",
-      "date": "2026-12-16",
-      "value": 3.43,
+      "date": "2026-12-17",
+      "value": 2.16,
       "unit": "%/năm",
       "source": "NHNN qua Dữ Liệu Kinh Tế",
       "sourceUrl": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
@@ -112,16 +112,23 @@
           "value": 3.43,
           "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
           "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-17",
+          "value": 2.16,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-18",
+          "source": "NHNN qua Dữ Liệu Kinh Tế"
         }
       ],
-      "source_updated_at": "2026-12-17"
+      "source_updated_at": "2026-12-18"
     },
     {
       "category": "interest",
       "id": 2,
       "name": "Lãi suất liên ngân hàng 1 tuần",
-      "date": "2026-12-16",
-      "value": 4.16,
+      "date": "2026-12-17",
+      "value": 3.05,
       "unit": "%/năm",
       "source": "NHNN qua Dữ Liệu Kinh Tế",
       "sourceUrl": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
@@ -225,16 +232,23 @@
           "value": 4.16,
           "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
           "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-17",
+          "value": 3.05,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-18",
+          "source": "NHNN qua Dữ Liệu Kinh Tế"
         }
       ],
-      "source_updated_at": "2026-12-17"
+      "source_updated_at": "2026-12-18"
     },
     {
       "category": "interest",
       "id": 3,
       "name": "Lãi suất liên ngân hàng 2 tuần",
-      "date": "2026-12-16",
-      "value": 6.04,
+      "date": "2026-12-17",
+      "value": 3.35,
       "unit": "%/năm",
       "source": "NHNN qua Dữ Liệu Kinh Tế",
       "sourceUrl": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
@@ -338,16 +352,23 @@
           "value": 6.04,
           "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
           "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-17",
+          "value": 3.35,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-18",
+          "source": "NHNN qua Dữ Liệu Kinh Tế"
         }
       ],
-      "source_updated_at": "2026-12-17"
+      "source_updated_at": "2026-12-18"
     },
     {
       "category": "interest",
       "id": 4,
       "name": "Lãi suất liên ngân hàng 1 tháng",
-      "date": "2026-12-16",
-      "value": 7.62,
+      "date": "2026-12-17",
+      "value": 7.46,
       "unit": "%/năm",
       "source": "NHNN qua Dữ Liệu Kinh Tế",
       "sourceUrl": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
@@ -451,9 +472,16 @@
           "value": 7.62,
           "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
           "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-17",
+          "value": 7.46,
+          "source_url": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
+          "source_updated_at": "2026-12-18",
+          "source": "NHNN qua Dữ Liệu Kinh Tế"
         }
       ],
-      "source_updated_at": "2026-12-17"
+      "source_updated_at": "2026-12-18"
     },
     {
       "category": "bond",
@@ -509,6 +537,7 @@
   ],
   "notes": [
     "Lãi suất liên ngân hàng đến 16/12/2026; bảng nguồn NHNN qua Dữ Liệu Kinh Tế. Giữ các kỳ đã lưu, bổ sung 10 phiên mới.",
-    "Lợi suất trái phiếu: mức lãi suất trúng thầu tại phiên cuối tháng 10/2026, công bố HNX ngày 06/11/2026; không ghép với lợi suất thứ cấp."
+    "Lợi suất trái phiếu: mức lãi suất trúng thầu tại phiên cuối tháng 10/2026, công bố HNX ngày 06/11/2026; không ghép với lợi suất thứ cấp.",
+    "Bổ sung ngày 17/12 theo bảng NHNN qua Dữ Liệu Kinh Tế (khớp toàn bộ 4 giá trị ngày 16/12 đã lưu). Bản tin thị trường có số tạm tính khác; không trộn hai nguồn."
   ]
 }

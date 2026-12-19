@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "source_name": "Cục Thống kê, Hải quan và các nguồn đã ghi theo từng chuỗi/điểm",
-  "data_cutoff": "2026-12-17",
-  "coverage_note": "43 chuỗi. Bổ sung 7 quan sát tháng 11/2026 từ NSO; ngày quan sát và nguồn theo từng điểm; không thay các kỳ đã lưu, không nội suy. Các số ước/sơ bộ có thể được công bố lại. Cập nhật tiền tệ tháng 9, tín dụng 30/11 và OMO 16–17/12/2026; bảo toàn các chuỗi khác.",
+  "data_cutoff": "2026-12-18",
+  "coverage_note": "51 chuỗi; bổ sung GDP thực, IIP, thương mại, cán cân thanh toán (NHNN qua báo chính thống, chỉ cấu phần đã xác minh), TPDN/TPCP tháng 11, tỷ giá tự do tham khảo và OMO 18/12. Không sửa các quan sát đã lưu. Đơn vị, nguồn, ngày và trạng thái theo từng điểm.",
   "data": [
     {
       "category": "agri-exports-rubber",
@@ -1665,8 +1665,8 @@
       "unit": "Tỷ đồng",
       "source": "Ngân hàng Nhà nước Việt Nam (NHNN)",
       "url": "https://dulieukinhte.com/du-lieu-dong/tong-mua-bom-tien-nghiep-vu-thi-truong-mo-omo-27690",
-      "value": 0,
-      "date": "2026-12-17",
+      "value": 4246.21,
+      "date": "2026-12-18",
       "observations": [
         {
           "date": "2026-11-03",
@@ -1763,10 +1763,20 @@
           "value": 0,
           "source_url": "https://dulieukinhte.com/du-lieu-dong/tong-mua-bom-tien-nghiep-vu-thi-truong-mo-omo-27690",
           "source_updated_at": "2026-12-17"
+        },
+        {
+          "date": "2026-12-18",
+          "value": 4246.21,
+          "source": "NHNN qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu-dong/tong-mua-bom-tien-nghiep-vu-thi-truong-mo-omo-27690",
+          "published_at": "2026-12-18",
+          "status": "Công bố qua bảng nguồn"
         }
       ],
       "note": "Tổng giá trị trúng thầu mua trong ngày; không phải bơm ròng sau khi trừ đáo hạn.",
-      "source_updated_at": "2026-12-17"
+      "source_updated_at": "2026-12-19",
+      "latest_observation_source": "NHNN qua Dữ Liệu Kinh Tế",
+      "latest_observation_url": "https://dulieukinhte.com/du-lieu-dong/tong-mua-bom-tien-nghiep-vu-thi-truong-mo-omo-27690"
     },
     {
       "category": "omo-net-outstanding",
@@ -1774,8 +1784,8 @@
       "unit": "Tỷ đồng",
       "source": "Ngân hàng Nhà nước Việt Nam (NHNN)",
       "url": "https://dulieukinhte.com/du-lieu-dong/chenh-lech-luu-hanh-omo-va-tin-phieu-nhnn-53631",
-      "value": 174858.55,
-      "date": "2026-12-16",
+      "value": 151852.86,
+      "date": "2026-12-18",
       "observations": [
         {
           "date": "2026-11-03",
@@ -1870,10 +1880,28 @@
           "value": 174858.55,
           "source_url": "https://dulieukinhte.com/du-lieu-dong/chenh-lech-luu-hanh-omo-va-tin-phieu-nhnn-53631",
           "source_updated_at": "2026-12-16"
+        },
+        {
+          "date": "2026-12-17",
+          "value": 161734.1,
+          "source": "NHNN qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu-dong/chenh-lech-luu-hanh-omo-va-tin-phieu-nhnn-53631",
+          "published_at": "2026-12-18",
+          "status": "Công bố qua bảng nguồn"
+        },
+        {
+          "date": "2026-12-18",
+          "value": 151852.86,
+          "source": "NHNN qua Dữ Liệu Kinh Tế",
+          "url": "https://dulieukinhte.com/du-lieu-dong/chenh-lech-luu-hanh-omo-va-tin-phieu-nhnn-53631",
+          "published_at": "2026-12-18",
+          "status": "Công bố qua bảng nguồn"
         }
       ],
       "note": "Chỉ tiêu tồn lượng = OMO đang lưu hành trừ tín phiếu NHNN đang lưu hành; không phải dòng bơm/hút ròng trong ngày.",
-      "source_updated_at": "2026-12-16"
+      "source_updated_at": "2026-12-19",
+      "latest_observation_source": "NHNN qua Dữ Liệu Kinh Tế",
+      "latest_observation_url": "https://dulieukinhte.com/du-lieu-dong/chenh-lech-luu-hanh-omo-va-tin-phieu-nhnn-53631"
     },
     {
       "category": "gdp",
@@ -1971,8 +1999,8 @@
       "unit": "VND/USD",
       "source": "Vietnam.vn (khảo sát một số điểm đổi ngoại tệ, 17/11/2026 lúc 08:40)",
       "url": "https://www.vietnam.vn/en/ty-gia-usd-hom-nay-17-11-gia-usd-tang-manh-cho-den-van-chung-gia-nguoi-mua-usd-can-luu-y-gi",
-      "value": 25957,
-      "date": "2026-11-17",
+      "value": 26170,
+      "date": "2026-12-18",
       "observations": [
         {
           "date": "2026-11-04",
@@ -2017,10 +2045,22 @@
         {
           "date": "2026-11-17",
           "value": 25957
+        },
+        {
+          "date": "2026-12-18",
+          "value": 26170,
+          "source": "Người Quan Sát (khảo sát thị trường tự do sáng 18/12/2026)",
+          "url": "https://nguoiquansat.vn/ty-gia-trung-tam-tiep-tuc-pha-dinh-usd-tu-do-tang-toi-100-dong-334093.html",
+          "published_at": "2026-12-18",
+          "status": "Tham khảo",
+          "note": "Mức khảo sát mua 26.170, bán 26.220 VND/USD; có thể khác theo điểm/thời gian khảo sát."
         }
       ],
-      "note": "Giá mua USD chợ đen mang tính khảo sát tại một số điểm đổi ngoại tệ; không phải tỷ giá chính thức hoặc tỷ giá ngân hàng.",
-      "source_updated_at": "2026-11-16"
+      "note": "Khảo sát thị trường tự do từ các bản tin, có thể khác theo địa điểm và giờ. Không phải tỷ giá ngân hàng hoặc tỷ giá chính thức; xem nguồn tại từng điểm.",
+      "source_updated_at": "2026-12-19",
+      "latest_observation_source": "Người Quan Sát (khảo sát thị trường tự do sáng 18/12/2026)",
+      "latest_observation_url": "https://nguoiquansat.vn/ty-gia-trung-tam-tiep-tuc-pha-dinh-usd-tu-do-tang-toi-100-dong-334093.html",
+      "frequency": "day"
     },
     {
       "category": "bond-yield-1y",
@@ -2109,20 +2149,31 @@
     },
     {
       "category": "corporate-bonds-total",
-      "name": "Tổng phát hành TPDN lũy kế 10 tháng năm 2026",
+      "name": "Tổng phát hành TPDN lũy kế từ đầu năm",
       "unit": "Tỷ đồng",
       "source": "VBMA (báo cáo tháng 10/2026; tổng hợp dữ liệu HNX và SSC)",
       "url": "https://finance.vietstock.vn/downloadedoc/22947",
-      "value": 479113,
-      "date": "2026-10-31",
+      "value": 551352,
+      "date": "2026-11-30",
       "observations": [
         {
           "date": "2026-10-31",
           "value": 479113
+        },
+        {
+          "date": "2026-11-30",
+          "value": 551352,
+          "source": "VBMA (tổng hợp HNX và SSC, báo cáo tháng 11/2026)",
+          "url": "https://static1.vietstock.vn/edocs/23453/VBMA_BAO_CAO_TTTP_THANG_11_2026_1.pdf#page=7",
+          "status": "Lũy kế 11 tháng",
+          "note": "Số lũy kế 11 tháng, không lấy hiệu giữa hai bản công bố làm số tháng 11."
         }
       ],
-      "note": "Lũy kế 10 tháng đầu năm 2026: 479.113 tỷ đồng (riêng lẻ 419.309 tỷ; công chúng 59.804 tỷ), theo bản tin VBMA tổng hợp HNX và SSC. Đây là số lũy kế 10 tháng, không phải phát hành riêng tháng 10. Số tháng 10 trong bản tin công bố ngày 30/10 là snapshot giữa kỳ, không dùng như số trọn tháng.",
-      "source_updated_at": "2026-10-30"
+      "note": "Lũy kế theo từng bản báo cáo VBMA. Các kỳ công bố sau có thể bổ sung hồ sơ phát hành; không tính phát hành tháng bằng chênh lệch lũy kế khác phiên bản.",
+      "source_updated_at": "2026-12-19",
+      "latest_observation_source": "VBMA (tổng hợp HNX và SSC, báo cáo tháng 11/2026)",
+      "latest_observation_url": "https://static1.vietstock.vn/edocs/23453/VBMA_BAO_CAO_TTTP_THANG_11_2026_1.pdf#page=7",
+      "frequency": "ytd"
     },
     {
       "category": "passenger-transport",
@@ -2145,6 +2196,249 @@
       "date": "2026-11-01",
       "source_updated_at": "2026-12-03",
       "note": "Chuỗi mới, không ghép khách quốc tế vào tổng lượt vận chuyển."
+    },
+    {
+      "category": "gdp-real-yoy",
+      "name": "Tăng trưởng GDP thực từng quý so cùng kỳ",
+      "unit": "%",
+      "source": "Cục Thống kê (NSO)",
+      "url": "https://www.nso.gov.vn/bai-top/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/",
+      "observations": [
+        {
+          "date": "2026-03-31",
+          "value": 8.15,
+          "source": "Cục Thống kê (NSO)",
+          "url": "https://www.nso.gov.vn/bai-top/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/",
+          "published_at": "2026-10-03",
+          "status": "Công bố cùng bản quý III"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 8.81,
+          "source": "Cục Thống kê (NSO)",
+          "url": "https://www.nso.gov.vn/bai-top/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/",
+          "published_at": "2026-10-03",
+          "status": "Công bố cùng bản quý III"
+        },
+        {
+          "date": "2026-09-30",
+          "value": 9.95,
+          "source": "Cục Thống kê (NSO)",
+          "url": "https://www.nso.gov.vn/bai-top/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/",
+          "published_at": "2026-10-03",
+          "status": "Ước tính"
+        }
+      ],
+      "note": "Tăng trưởng GDP thực so cùng kỳ, từng quý, không phải GDP danh nghĩa hoặc tăng lũy kế 9 tháng.",
+      "frequency": "quarter",
+      "source_updated_at": "2026-12-19",
+      "value": 9.95,
+      "date": "2026-09-30",
+      "latest_observation_source": "Cục Thống kê (NSO)",
+      "latest_observation_url": "https://www.nso.gov.vn/bai-top/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/"
+    },
+    {
+      "category": "iip-yoy",
+      "name": "Tăng trưởng chỉ số sản xuất công nghiệp (IIP) so cùng kỳ",
+      "unit": "%",
+      "source": "Cục Thống kê (NSO)",
+      "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/12/chi-so-san-xuat-cong-nghiep-thang-muoi-mot-nam-2026/",
+      "observations": [
+        {
+          "date": "2026-10-01",
+          "value": 15,
+          "source": "Cục Thống kê (NSO)",
+          "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/11/chi-so-san-xuat-cong-nghiep-thang-muoi-nam-2026/",
+          "published_at": "2026-11-03",
+          "status": "Ước tính"
+        },
+        {
+          "date": "2026-11-01",
+          "value": 18.6,
+          "source": "Cục Thống kê (NSO)",
+          "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/12/chi-so-san-xuat-cong-nghiep-thang-muoi-mot-nam-2026/",
+          "published_at": "2026-12-03",
+          "status": "Ước tính"
+        }
+      ],
+      "note": "IIP toàn ngành, tốc độ tăng theo tháng so cùng kỳ; không phải tăng lũy kế.",
+      "frequency": "month",
+      "source_updated_at": "2026-12-19",
+      "value": 18.6,
+      "date": "2026-11-01",
+      "latest_observation_source": "Cục Thống kê (NSO)",
+      "latest_observation_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/12/chi-so-san-xuat-cong-nghiep-thang-muoi-mot-nam-2026/"
+    },
+    {
+      "category": "trade-balance",
+      "name": "Cán cân thương mại hàng hóa tháng",
+      "unit": "Triệu USD",
+      "source": "Cục Hải quan qua NSO",
+      "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+      "observations": [
+        {
+          "date": "2026-09-01",
+          "value": 1270,
+          "source": "Cục Hải quan qua NSO",
+          "url": "https://www.nso.gov.vn/bai-top/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/",
+          "published_at": "2026-10-03",
+          "status": "Sơ bộ"
+        },
+        {
+          "date": "2026-11-01",
+          "value": 4240,
+          "source": "Cục Hải quan qua NSO",
+          "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+          "published_at": "2026-12-03",
+          "status": "Sơ bộ"
+        }
+      ],
+      "note": "Số xuất siêu (+) / nhập siêu (−) tháng được NSO công bố trực tiếp, tỷ USD × 1000. Không nội suy tháng thiếu.",
+      "frequency": "month",
+      "source_updated_at": "2026-12-19",
+      "value": 4240,
+      "date": "2026-11-01",
+      "latest_observation_source": "Cục Hải quan qua NSO",
+      "latest_observation_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/"
+    },
+    {
+      "category": "bop-current-account",
+      "name": "Cán cân vãng lai",
+      "unit": "Triệu USD",
+      "source": "NHNN (dẫn Thời báo Tài chính Việt Nam)",
+      "url": "https://thoibaotaichinhvietnam.vn/lan-song-tang-lai-suat-lan-toa-cau-ap-luc-ty-gia-tro-lai-208476-208476.html",
+      "observations": [
+        {
+          "date": "2026-06-30",
+          "value": -10547,
+          "source": "NHNN (dẫn Thời báo Tài chính Việt Nam)",
+          "url": "https://thoibaotaichinhvietnam.vn/lan-song-tang-lai-suat-lan-toa-cau-ap-luc-ty-gia-tro-lai-208476-208476.html",
+          "status": "Theo bản tin quý III",
+          "note": "Số quý II theo phiên bản được nêu trong bản tin NHNN quý III, khác bảng thứ cấp cũ."
+        },
+        {
+          "date": "2026-09-30",
+          "value": 908,
+          "source": "NHNN (dẫn Thời báo Tài chính Việt Nam)",
+          "url": "https://thoibaotaichinhvietnam.vn/lan-song-tang-lai-suat-lan-toa-cau-ap-luc-ty-gia-tro-lai-208476-208476.html",
+          "status": "Theo bản tin NHNN"
+        }
+      ],
+      "note": "Số đúng đơn vị triệu USD, theo thông tin NHNN được dẫn trong bản tin. Không dùng cán cân vãng lai thay cho tổng vãng lai + vốn; không ghép số quý II khác phiên bản.",
+      "frequency": "quarter",
+      "source_updated_at": "2026-12-19",
+      "value": 908,
+      "date": "2026-09-30",
+      "latest_observation_source": "NHNN (dẫn Thời báo Tài chính Việt Nam)",
+      "latest_observation_url": "https://thoibaotaichinhvietnam.vn/lan-song-tang-lai-suat-lan-toa-cau-ap-luc-ty-gia-tro-lai-208476-208476.html"
+    },
+    {
+      "category": "bop-overall",
+      "name": "Cán cân thanh toán tổng thể",
+      "unit": "Triệu USD",
+      "source": "NHNN (dẫn Thời báo Tài chính Việt Nam)",
+      "url": "https://thoibaotaichinhvietnam.vn/lan-song-tang-lai-suat-lan-toa-cau-ap-luc-ty-gia-tro-lai-208476-208476.html",
+      "observations": [
+        {
+          "date": "2026-06-30",
+          "value": 81,
+          "source": "NHNN (dẫn Thời báo Tài chính Việt Nam)",
+          "url": "https://thoibaotaichinhvietnam.vn/can-can-thanh-toan-quoc-te-bop-tro-lai-thang-du-suc-ep-ty-gia-chua-voi-206261-206261.html",
+          "status": "Theo bản tin NHNN"
+        },
+        {
+          "date": "2026-09-30",
+          "value": 445,
+          "source": "NHNN (dẫn Thời báo Tài chính Việt Nam)",
+          "url": "https://thoibaotaichinhvietnam.vn/lan-song-tang-lai-suat-lan-toa-cau-ap-luc-ty-gia-tro-lai-208476-208476.html",
+          "status": "Theo bản tin NHNN"
+        }
+      ],
+      "note": "Cán cân tổng thể quý, số dương/âm theo nguồn; đối chiếu số quý II và III với bảng NHNN qua Dữ Liệu Kinh Tế: https://dulieukinhte.com/du-lieu-dong/can-can-tong-the-30802. Không sử dụng nhãn đơn vị chung 'Tỷ' của bảng đó.",
+      "frequency": "quarter",
+      "source_updated_at": "2026-12-19",
+      "value": 445,
+      "date": "2026-09-30",
+      "latest_observation_source": "NHNN (dẫn Thời báo Tài chính Việt Nam)",
+      "latest_observation_url": "https://thoibaotaichinhvietnam.vn/lan-song-tang-lai-suat-lan-toa-cau-ap-luc-ty-gia-tro-lai-208476-208476.html"
+    },
+    {
+      "category": "corporate-bonds-month",
+      "name": "Phát hành TPDN trong tháng",
+      "unit": "Tỷ đồng",
+      "source": "VBMA (tổng hợp HNX và SSC, báo cáo tháng 11/2026)",
+      "url": "https://static1.vietstock.vn/edocs/23453/VBMA_BAO_CAO_TTTP_THANG_11_2026_1.pdf#page=7",
+      "observations": [
+        {
+          "date": "2026-11-30",
+          "value": 54083,
+          "source": "VBMA (tổng hợp HNX và SSC, báo cáo tháng 11/2026)",
+          "url": "https://static1.vietstock.vn/edocs/23453/VBMA_BAO_CAO_TTTP_THANG_11_2026_1.pdf#page=7",
+          "status": "Số tháng 11",
+          "note": "28 đợt; riêng lẻ 32.410 tỷ, công chúng 21.673 tỷ."
+        }
+      ],
+      "note": "Số tháng được VBMA công bố trực tiếp. Không suy từ lũy kế.",
+      "frequency": "month",
+      "source_updated_at": "2026-12-19",
+      "value": 54083,
+      "date": "2026-11-30",
+      "latest_observation_source": "VBMA (tổng hợp HNX và SSC, báo cáo tháng 11/2026)",
+      "latest_observation_url": "https://static1.vietstock.vn/edocs/23453/VBMA_BAO_CAO_TTTP_THANG_11_2026_1.pdf#page=7"
+    },
+    {
+      "category": "bond-auction-average",
+      "name": "Lãi suất trúng thầu TPCP bình quân tháng",
+      "unit": "%/năm",
+      "source": "VBMA (tổng hợp HNX, báo cáo tháng 11/2026)",
+      "url": "https://static1.vietstock.vn/edocs/23453/VBMA_BAO_CAO_TTTP_THANG_11_2026_1.pdf#page=7",
+      "observations": [
+        {
+          "date": "2026-10-31",
+          "value": 4.34,
+          "source": "VBMA (tổng hợp HNX và SSC, báo cáo tháng 11/2026)",
+          "url": "https://static1.vietstock.vn/edocs/23453/VBMA_BAO_CAO_TTTP_THANG_11_2026_1.pdf#page=7",
+          "status": "Bình quân tháng"
+        },
+        {
+          "date": "2026-11-30",
+          "value": 4.37,
+          "source": "VBMA (tổng hợp HNX và SSC, báo cáo tháng 11/2026)",
+          "url": "https://static1.vietstock.vn/edocs/23453/VBMA_BAO_CAO_TTTP_THANG_11_2026_1.pdf#page=7",
+          "status": "Bình quân tháng"
+        }
+      ],
+      "note": "Lãi suất bình quân trúng thầu sơ cấp, khác lợi suất TPCP thứ cấp và lãi coupon.",
+      "frequency": "month",
+      "source_updated_at": "2026-12-19",
+      "value": 4.37,
+      "date": "2026-11-30",
+      "latest_observation_source": "VBMA (tổng hợp HNX và SSC, báo cáo tháng 11/2026)",
+      "latest_observation_url": "https://static1.vietstock.vn/edocs/23453/VBMA_BAO_CAO_TTTP_THANG_11_2026_1.pdf#page=7"
+    },
+    {
+      "category": "black-market-usd-sell",
+      "name": "Tỷ giá USD thị trường tự do bán ra",
+      "unit": "VND/USD",
+      "source": "Người Quan Sát (khảo sát sáng 18/12/2026)",
+      "url": "https://nguoiquansat.vn/ty-gia-trung-tam-tiep-tuc-pha-dinh-usd-tu-do-tang-toi-100-dong-334093.html",
+      "observations": [
+        {
+          "date": "2026-12-18",
+          "value": 26220,
+          "source": "Người Quan Sát (khảo sát thị trường tự do sáng 18/12/2026)",
+          "url": "https://nguoiquansat.vn/ty-gia-trung-tam-tiep-tuc-pha-dinh-usd-tu-do-tang-toi-100-dong-334093.html",
+          "published_at": "2026-12-18",
+          "status": "Tham khảo"
+        }
+      ],
+      "note": "Giá bán khảo sát, không phải tỷ giá chính thức hoặc giá chào giao dịch.",
+      "frequency": "day",
+      "source_updated_at": "2026-12-19",
+      "value": 26220,
+      "date": "2026-12-18",
+      "latest_observation_source": "Người Quan Sát (khảo sát thị trường tự do sáng 18/12/2026)",
+      "latest_observation_url": "https://nguoiquansat.vn/ty-gia-trung-tam-tiep-tuc-pha-dinh-usd-tu-do-tang-toi-100-dong-334093.html"
     }
   ],
   "summary_sync_count": 21,

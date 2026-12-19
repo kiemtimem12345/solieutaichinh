@@ -16,6 +16,17 @@ assert.equal(await page.getByRole('heading',{name:'SỐ LIỆU BỔ SUNG',exact:
 for(const id of ["propertyBondsUpdated","propertyBondsTable","propertyBondsChart","propertyBondsNote","rubberExportsUpdated","rubberExportsTable","rubberExportsChart","rubberExportsNote","rubberImportsUpdated","rubberImportsTable","rubberImportsChart","rubberImportsNote","creditBalanceUpdated","creditBalanceTable","creditBalanceChart","creditBalanceNote","creditGrowthTable","creditGrowthChart","creditGrowthNote","globalRiceUpdated","globalRiceTable","globalRiceChart","globalRiceNote","globalRubberUpdated","globalRubberTable","globalRubberChart","globalRubberNote","globalSteelUpdated","globalSteelTable","globalSteelChart","globalSteelNote","housingCpiUpdated","housingCpiTable","housingCpiChart","housingCpiNote"])assert.equal(await page.locator('#'+id).count(),0,id+' removed');
 for(const id of ["propertyDataTable","retailDataTable","exportsDataTable","importsDataTable","cpiDataTable","tang-truong-tin-dung","creditGrowthContent","creditGrowthUpdated","domesticCommodityFrame","nguon","stockActualChartGrid"])assert.equal(await page.locator('#'+id).count(),1,id+' retained');
 
+
+// Summaries use verified snapshot observations, not placeholders.
+await page.waitForFunction(()=>['macroGrid','moneySummaryGrid','propertySummaryGrid','bondSummaryGrid','commoditySummaryGrid'].every(id=>{const el=document.getElementById(id);return el&&el.querySelector('[data-summary-key]')&&!el.textContent.includes('Chưa có dữ liệu');}));
+assert.equal(await page.locator('#macroGrid [data-summary-key]').count(),6);
+await page.waitForFunction(()=>['lending-rate','black-market-usd-buy','black-market-usd-sell','remittance-hcm'].every(k=>document.querySelector('[data-extra-series="'+k+'"] canvas')));
+await page.waitForFunction(()=>document.querySelector('#bopContent tbody')?.textContent.includes('Cán cân vãng lai')&&document.querySelector('#bopContent tbody')?.textContent.includes('Cán cân tổng thể'));
+for(const series of ['gdp_quarterly','exchange_rate','interest_rate']){
+ await page.locator('#economicSeriesSelect').evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('change'));},series);
+ await page.waitForFunction(()=>document.querySelector('#economicChartEmpty').style.display==='none'&&document.querySelector('#economicChartSource').textContent.includes('Kỳ mới nhất'));
+}
+
 await page.locator('#stockSymbol').selectOption('MBB');
 const daily=JSON.parse(require('node:fs').readFileSync('data/stock-quotes.json','utf8')).quotes.MBB;
 await page.waitForFunction(expected=>document.querySelector('#stockProfilePrice')?.textContent===expected, new Intl.NumberFormat('vi-VN').format(daily.close_vnd)+' đ');
