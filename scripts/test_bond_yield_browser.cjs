@@ -40,6 +40,10 @@ const server=http.createServer((req,res)=>{
     assert.ok(await page.locator('#bondCombinedWrap').isVisible());
     console.log('PASS: Chromium rendered four real stored tenor points on one chart, unit, table, empty source state and switching');
     assert.equal(await page.locator('a[href="assets/bond-viewer.html"]').getAttribute('download'),'');
+    const sourceChart=page.locator('#bondSourceChart');
+    assert.equal(await sourceChart.getAttribute('href'),'https://www.investing.com/rates-bonds/vietnam-10-year-bond-yield-streaming-chart');
+    assert.equal(await sourceChart.getAttribute('target'),'_blank');
+    assert.equal(await sourceChart.getAttribute('rel'),'noopener noreferrer');
     // Isolated offline viewer: no remote calls, no public snapshot updates.
     const local=await b.newPage({viewport:{width:1000,height:800}});
     const requests=[];local.on('request',r=>requests.push(r.url()));
