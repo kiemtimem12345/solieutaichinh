@@ -5,6 +5,7 @@ on:
       - '.github/workflows/bond-yield-source-probe.yml'
       - 'scripts/normalize-bond-yields.py'
       - 'scripts/import-vbma-yields.py'
+      - 'scripts/audit-bond-yield-coverage.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,6 +17,7 @@ jobs:
       - uses: actions/checkout@v5
       - run: python3 scripts/normalize-bond-yields.py --selftest
       - run: python3 scripts/import-vbma-yields.py --selftest
+      - run: python3 scripts/audit-bond-yield-coverage.py --selftest
       - name: End-to-end synthetic fixture, no publication
         run: |
           python3 - <<'PY'
