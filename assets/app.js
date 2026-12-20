@@ -4428,14 +4428,108 @@
   }
 
 
+  // BEGIN bond yield history (separate methodologies, existing observations only)
+  const BOND_YIELD_START='2025-01-01';
+  const BOND_YIELD_GROUPS={
+    hnx_annual_spot_daily:{label:'HNX — lợi suất giao ngay (%/năm)',tenors:[3,6,9,12,24,36,60,84,120,180,240],gap:7},
+    vbma_outright_weekly:{label:'VBMA — lợi suất outright theo tuần (%/năm)',tenors:[12,24,36,60,84,120,180,240,360],gap:10},
+    legacy_wgb:{label:'World Government Bonds — tham chiếu đã lưu (%/năm)',tenors:[12,24,36,60,84,120,180,240,360],gap:7}
+  };
+  const BOND_YIELD_COLORS={3:'#0e7490',6:'#0891b2',9:'#14b8a6',12:'#2563eb',24:'#059669',36:'#d97706',60:'#dc2626',84:'#9333ea',120:'#111827',180:'#db2777',240:'#0f766e',360:'#64748b'};
+  const bondTenorLabel=m=>m<12?m+' tháng':m/12+' năm';
+  function groupBondYieldHistory(snapshot,today=localDataDay()){
+    const groups=Object.fromEntries(Object.entries(BOND_YIELD_GROUPS).map(([id,def])=>[id,{...def,rows:[]}]));
+    const add=(id,months,date,value,source,url)=>{
+      const g=groups[id];
+      if(!g||!g.tenors.includes(months)||!validDataDay(date)||date<BOND_YIELD_START||date>today||
+          typeof value!=='number'||!Number.isFinite(value)||value< -10||value>100||
+          typeof url!=='string'||!url.startsWith('https://')||!source)return;
+      g.rows.push({months,date,value,source,url});
+    };
+    for(const item of snapshot?.data||[]){
+      const m=/^bond-yield-(\d+)y$/.exec(item.category);
+      if(!m||item.unit!=='%/năm'||item.source!=='World Government Bonds'||
+          item.url!=='https://www.worldgovernmentbonds.com/country/vietnam/')continue;
+      for(const p of verifiedSeriesPoints(item,today))add('legacy_wgb',Number(m[1])*12,p.date,p.value,item.source,item.url);
+    }
+    for(const r of Array.isArray(snapshot?.bond_yield_history)?snapshot.bond_yield_history:[]){
+      if(r?.reuse_status!=='approved'||!r.permission_reference||r.unit!=='percent_per_year')continue;
+      if(!['hnx_annual_spot_daily','vbma_outright_weekly'].includes(r.method))continue;
+      const expected=r.method==='hnx_annual_spot_daily'?'HNX':'VBMA';
+      if(r.source_id!==expected.toLowerCase())continue;
+      add(r.method,r.tenor_months,r.date,r.yield_pct,expected,r.source_url);
+    }
+    for(const g of Object.values(groups)){
+      const seen=new Map(),conflicts=new Set();
+      for(const r of g.rows){
+        const key=r.date+'|'+r.months,prev=seen.get(key);
+        if(prev&&prev.value!==r.value)conflicts.add(key);
+        else seen.set(key,r);
+      }
+      g.rows=[...seen.entries()].filter(([k])=>!conflicts.has(k)).map(([,r])=>r).sort((a,b)=>a.date.localeCompare(b.date)||a.months-b.months);
+      g.conflicts=conflicts.size;
+      g.available=g.tenors.filter(m=>g.rows.some(r=>r.months===m));
+      g.missing=g.tenors.filter(m=>!g.available.includes(m));
+    }
+    return groups;
+  }
+  function bondYieldDatasets(group){
+    return group.available.map(m=>{
+      const rows=group.rows.filter(r=>r.months===m),data=[];
+      for(const r of rows){
+        const x=Date.parse(r.date),prev=data.at(-1);
+        if(prev&&x-prev.x>group.gap*86400000)data.push({x:prev.x+86400000,y:null});
+        data.push({x,y:r.value,source:r.source});
+      }
+      return {label:bondTenorLabel(m),data,borderColor:BOND_YIELD_COLORS[m],backgroundColor:BOND_YIELD_COLORS[m],
+        borderWidth:2,pointRadius:rows.length>80?1:3,pointHoverRadius:5,spanGaps:false,tension:0};
+    });
+  }
+  function renderCombinedBondYields(snapshot){
+    const panel=$('#bondCombinedPanel'),select=$('#bondYieldMethod'),canvas=$('#bondCombinedChart'),
+      wrap=$('#bondCombinedWrap'),note=$('#bondCombinedNote'),table=$('#bondCombinedTable'),status=$('#bondCombinedStatus');
+    if(!panel||!select||!canvas||!wrap||!note||!table||!status)return;
+    const today=localDataDay(),groups=groupBondYieldHistory(snapshot,today);
+    select.innerHTML=Object.entries(groups).map(([id,g])=>'<option value="'+id+'">'+escapeHtml(g.label)+(g.rows.length?' · '+g.rows.length+' điểm':' · chưa có dữ liệu')+'</option>').join('');
+    select.value=Object.keys(groups).find(id=>groups[id].rows.length)||'hnx_annual_spot_daily';
+    let chart=null;
+    const draw=()=>{
+      if(chart){chart.destroy();chart=null;}
+      const g=groups[select.value];
+      const latest=g.rows.at(-1)?.date,first=g.rows[0]?.date;
+      const count=g.rows.length;
+      status.textContent=count?'Kỳ cuối: '+dateFmt(latest):'Chưa có dữ liệu';
+      status.className='status-pill '+(count&&Date.parse(today)-Date.parse(latest)<=7*86400000?'positive':'warning');
+      note.textContent=(count?'Có '+count+' quan sát thực tế đã lưu, từ '+dateFmt(first)+' đến '+dateFmt(latest)+'. ':'Chưa có chuỗi được phép công bố. ')+
+        'Phạm vi yêu cầu: 01/01/2025 đến nay. Kỳ hạn có dữ liệu: '+(g.available.map(bondTenorLabel).join(', ')||'không có')+
+        '. Kỳ hạn thiếu: '+(g.missing.map(bondTenorLabel).join(', ')||'không có')+
+        '. Không nội suy khoảng thiếu hoặc ghép nguồn khác phương pháp.'+
+        (g.conflicts?' Đã loại '+g.conflicts+' điểm mâu thuẫn.':'')+
+        (select.value==='legacy_wgb'?' Đây là dữ liệu tham chiếu cũ, chưa phải chuỗi cập nhật tự động.':'');
+      table.innerHTML=count?'<table><thead><tr><th>Ngày quan sát</th><th>Kỳ hạn</th><th>Lợi suất (%/năm)</th><th>Nguồn</th></tr></thead><tbody>'+
+        g.rows.slice().reverse().map(r=>'<tr><td>'+escapeHtml(dateFmt(r.date))+'</td><td>'+bondTenorLabel(r.months)+'</td><td>'+fmt(r.value,4)+'</td><td>'+sourceLink(r.source,r.url)+'</td></tr>').join('')+'</tbody></table>':
+        '<div class="empty-state"><p>Chưa có quan sát đã duyệt cho phương pháp này.</p></div>';
+      wrap.hidden=!count||typeof Chart==='undefined';
+      table.hidden=false;
+      if(!count||typeof Chart==='undefined')return;
+      chart=new Chart(canvas,{type:'line',data:{datasets:bondYieldDatasets(g)},options:{
+        responsive:true,maintainAspectRatio:false,parsing:false,interaction:{mode:'nearest',intersect:false},
+        plugins:{legend:{display:true,position:'bottom'},tooltip:{callbacks:{title:items=>items.length?dateFmt(new Date(items[0].parsed.x).toISOString().slice(0,10)):'',label:ctx=>ctx.dataset.label+': '+fmt(ctx.parsed.y,4)+' %/năm'}}},
+        scales:{x:{type:'linear',min:Date.parse(BOND_YIELD_START),max:Date.parse(today),
+          title:{display:true,text:'Tháng/năm',font:{size:11},color:'#4b5563'},
+          ticks:{maxTicksLimit:8,callback:v=>new Date(v).toISOString().slice(0,7).split('-').reverse().join('/'),maxRotation:0}},
+          y:{title:{display:false,text:'%/năm',font:{size:11},color:'#4b5563'},beginAtZero:false}}
+      }});
+    };
+    select.addEventListener('change',draw);
+    draw();
+  }
+  // END bond yield history
+
   async function loadBondMarketSeries() {
     const section = $('#trai-phieu');
     if (!section) return;
     const defs = [
-      { category:'bond-yield-1y', label:'TPCP 1 năm', unit:'%/năm' },
-      { category:'bond-yield-2y', label:'TPCP 2 năm', unit:'%/năm' },
-      { category:'bond-yield-10y', label:'TPCP 10 năm', unit:'%/năm' },
-      { category:'bond-yield-20y', label:'TPCP 20 năm', unit:'%/năm' },
       { category:'corporate-bonds-total', label:'Phát hành TPDN lũy kế từ đầu năm', unit:'Tỷ đồng',frequency:'ytd' },
       { category:'corporate-bonds-month', label:'Phát hành TPDN trong tháng', unit:'Tỷ đồng',frequency:'month' },
       { category:'bond-auction-average', label:'Lãi suất trúng thầu TPCP bình quân tháng', unit:'%/năm',frequency:'month' }
@@ -4444,6 +4538,7 @@
       const response = await fetchDataFile('category-data.json');
       if (!response.ok) throw new Error('HTTP '+response.status);
       const snapshot = await response.json();
+      renderCombinedBondYields(snapshot);
       let host = $('#bondSeriesCharts');
       if (!host) {
         host = document.createElement('div');
@@ -4467,7 +4562,7 @@
         card.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>{card.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('is-active',b===btn));const show=btn.dataset.view==='chart';canvas.parentElement.hidden=!show;table.hidden=show;}));
         draw();
       });
-    } catch(error) { console.error('[bond-series]',error); }
+    } catch(error) { const note=$('#bondCombinedNote');if(note)note.textContent='Không tải được dữ liệu trái phiếu; dữ liệu chưa được xác nhận.';console.error('[bond-series]',error); }
   }
 
 

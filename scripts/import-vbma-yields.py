@@ -40,7 +40,7 @@ def parse(raw, source):
             continue
         for tenor,val in zip(TENORS,vals):
             rows.append(dict(date=day.isoformat(),tenor_years=tenor,yield_pct=val,
-                unit="percent_per_year",method="vbma_outright_weekly",source_url=source,
+                unit="percent_per_year",method="vbma_outright_weekly",source_id="vbma",source_url=source,
                 reuse_status="pending",permission_reference=""))
     if not rows:
         raise ValueError("No valid observations")

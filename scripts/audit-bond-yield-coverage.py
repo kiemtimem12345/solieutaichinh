@@ -14,7 +14,9 @@ def audit(rows, end):
         if r["method"]!="vbma_outright_weekly":
             continue
         d=date.fromisoformat(r["date"])
-        t=int(r["tenor_years"])
+        months=int(r["tenor_months"]) if r.get("tenor_months") not in (None,"") else int(r["tenor_years"])*12
+        if months%12: raise ValueError("Weekly tenor must be whole years")
+        t=months//12
         if not start<=d<=end or t not in TENORS:
             raise ValueError("Invalid observation")
         monday=d-timedelta(days=d.weekday())

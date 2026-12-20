@@ -7,7 +7,7 @@
   <title>Dữ Liệu Kinh Tế Việt Nam</title>
   <link rel="stylesheet" href="assets/styles.css?v=macro-summary-v1">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-  <script src="assets/app.js?v=top-axis-units-v2" defer></script>
+  <script src="assets/app.js?v=bond-yield-history-v1" defer></script>
 </head>
 <body>
   <aside class="site-sidebar" id="siteSidebar">
@@ -108,6 +108,14 @@
 
     <section class="section alt-section category-data-section" id="trai-phieu" aria-labelledby="category-title-trai-phieu">
       <h2 id="category-title-trai-phieu" class="category-section-label">TRÁI PHIẾU</h2><p class="market-cadence-note">Theo phiên đấu thầu, giao dịch hoặc kỳ báo cáo; không phải bảng khớp lệnh realtime.</p><div class="macro-grid category-summary-grid" id="bondSummaryGrid" aria-label="Chỉ số trái phiếu mới nhất"><p class="muted">Đang tải chỉ số trái phiếu…</p></div>
+      <div class="currency-panel" id="bondCombinedPanel">
+        <div class="currency-panel-heading"><div><h3>Lợi suất trái phiếu Chính phủ — thị trường thứ cấp</h3><p class="muted">Tất cả kỳ hạn trên cùng biểu đồ · từ tháng 01/2025 đến nay · đơn vị %/năm.</p></div><span id="bondCombinedStatus" class="status-pill neutral">Đang tải…</span></div>
+        <label class="chart-range-label">Nguồn và phương pháp <select id="bondYieldMethod" aria-label="Nguồn lợi suất trái phiếu"></select></label>
+        <div class="chart-canvas-wrap" id="bondCombinedWrap" hidden><canvas id="bondCombinedChart" role="img" aria-label="Biểu đồ lợi suất trái phiếu Chính phủ theo kỳ hạn, đơn vị phần trăm trên năm"></canvas></div>
+        <p class="muted" id="bondCombinedNote" role="status">Đang kiểm tra các quan sát đã xác minh.</p>
+        <div class="table-scroll" id="bondCombinedTable"></div>
+        <p class="small muted">Tra cứu nguồn gốc: <a href="https://www.worldgovernmentbonds.com/country/vietnam/" target="_blank" rel="noopener noreferrer">World Government Bonds</a> · <a href="https://www.hnx.vn/vi-vn/trai-phieu.html" target="_blank" rel="noopener noreferrer">HNX</a> · <a href="https://vbma.org.vn/" target="_blank" rel="noopener noreferrer">VBMA</a> · <a href="https://vn.investing.com/rates-bonds/vietnam-government-bonds" target="_blank" rel="noopener noreferrer">Investing.com</a>.</p>
+      </div>
       <div class="currency-panel">
         <div class="currency-panel-heading"><div><h3>Lãi suất trúng thầu trái phiếu Chính phủ — thị trường sơ cấp</h3><p class="muted">Đơn vị %/năm; lãi suất trúng thầu từng kỳ hạn, không phải lợi suất giao dịch thứ cấp.</p></div><span id="bondYieldsUpdated" class="status-pill neutral">Đang tải…</span></div>
         <div id="bondYieldsTable" class="table-scroll"><div class="empty-state"><h3>Đang tải lợi suất</h3><p>Dữ liệu lấy từ snapshot đã đồng bộ.</p></div></div>

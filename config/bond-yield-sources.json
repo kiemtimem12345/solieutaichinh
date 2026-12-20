@@ -1,0 +1,90 @@
+{
+  "version": "2026-12-20",
+  "scope_start": "2025-01-01",
+  "policy": "No paid API. Public web visibility is not a license for automated republication. Explicit source-level approval and reference required; zero approved ingestion sources on this date.",
+  "sources": {
+    "hnx": {
+      "method": "hnx_annual_spot_daily",
+      "hosts": [
+        "hnx.vn",
+        "www.hnx.vn",
+        "bonds.hnx.vn"
+      ],
+      "tenor_months": [
+        3,
+        6,
+        9,
+        12,
+        24,
+        36,
+        60,
+        84,
+        120,
+        180,
+        240
+      ],
+      "approved": false,
+      "permission_reference": null,
+      "public_url": "https://www.hnx.vn/vi-vn/trai-phieu.html",
+      "status": "tls_chain_error_or_historical_export_unverified",
+      "reopen": "Verified TLS with official public export, observation date and reuse permission"
+    },
+    "vbma": {
+      "method": "vbma_outright_weekly",
+      "hosts": [
+        "vbma.org.vn",
+        "www.vbma.org.vn"
+      ],
+      "tenor_months": [
+        12,
+        24,
+        36,
+        60,
+        84,
+        120,
+        180,
+        240,
+        360
+      ],
+      "approved": false,
+      "permission_reference": null,
+      "public_url": "https://vbma.org.vn/",
+      "status": "403_for_report_fetch",
+      "reopen": "Official authorized downloadable reports or direct permission, sample and historical coverage"
+    }
+  },
+  "discovery_only": [
+    {
+      "source": "Investing.com",
+      "url": "https://vn.investing.com/rates-bonds/vietnam-government-bonds",
+      "status": "bulk_reuse_unapproved"
+    },
+    {
+      "source": "World Government Bonds",
+      "url": "https://www.worldgovernmentbonds.com/country/vietnam/",
+      "status": "four_existing_reference_observations_only; historical bulk reuse unverified",
+      "terms_url": "https://www.worldgovernmentbonds.com/terms-privacy-policy/"
+    },
+    {
+      "source": "AsianBondsOnline",
+      "url": "https://asianbondsonline.adb.org/vietnam/",
+      "status": "third-party Bloomberg methodology/rights; not interchangeable"
+    },
+    {
+      "source": "Dữ Liệu Kinh Tế",
+      "url": "https://dulieukinhte.com/",
+      "status": "403; upstream rights unresolved"
+    },
+    {
+      "source": "nmquan.vn",
+      "url": "https://nmquan.vn/data/lai-suat/trai-phieu-chinh-phu",
+      "status": "403; run 50572078094"
+    },
+    {
+      "source": "TradingView",
+      "url": "https://www.tradingview.com/widget-docs/widgets/charts/legacy-advanced-chart/",
+      "status": "widget preview rejects VN10Y and VN02Y; tested 2026-12-20",
+      "reopen": "Provider explicitly enables VN yield symbols in public widget"
+    }
+  ]
+}

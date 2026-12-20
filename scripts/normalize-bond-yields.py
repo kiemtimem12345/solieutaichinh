@@ -1,68 +1,102 @@
-"""Normalize approved bond observations from local CSV; never fetch or publish."""
+"""Normalize approved bond observations; reject unknown/unapproved source and method."""
 import csv
 import json
 import sys
-from datetime import date
-from decimal import Decimal
+from datetime import datetime, date
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
 
-TENORS = {1,2,3,5,7,10,15,20,30}
-METHODS = {"vbma_outright_weekly", "hnx_annual_spot_daily"}
+ROOT = Path(__file__).resolve().parents[1]
+REGISTRY = ROOT / "config" / "bond-yield-sources.json"
+METHOD_TENORS = {
+    "vbma_outright_weekly": {12,24,36,60,84,120,180,240,360},
+    "hnx_annual_spot_daily": {3,6,9,12,24,36,60,84,120,180,240},
+}
+def vietnam_today():
+    return datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).date()
 
-def normalize(rows, today=None):
-    today = today or date.today()
+def load_registry():
+    return json.loads(REGISTRY.read_text(encoding="utf-8"))["sources"]
+
+def normalize(rows, today=None, registry=None):
+    today = today or vietnam_today()
+    registry = load_registry() if registry is None else registry
     result = {}
     for row in rows:
-        day = date.fromisoformat(row["date"])
+        try:
+            day = date.fromisoformat(row["date"])
+            months = int(row["tenor_months"]) if row.get("tenor_months") not in (None,"") else int(row["tenor_years"])*12
+            if row.get("tenor_years") not in (None,"") and Decimal(str(row["tenor_years"]))*12 != months:
+                raise ValueError("Conflicting tenor units")
+            method = row["method"]
+            value = Decimal(str(row["yield_pct"]))
+            source_id = row["source_id"]
+            source_url = row["source_url"]
+            url = urlsplit(source_url)
+        except (KeyError, TypeError, InvalidOperation, ValueError) as exc:
+            raise ValueError("Malformed observation") from exc
         if not date(2025,1,1) <= day <= today:
             raise ValueError("Observation outside scope")
-        tenor = int(row["tenor_years"])
-        method = row["method"]
-        if tenor not in TENORS or method not in METHODS:
+        if months not in METHOD_TENORS.get(method,set()):
             raise ValueError("Unknown tenor or method")
-        value = Decimal(row["yield_pct"])
         if not value.is_finite() or not Decimal("-10") <= value <= Decimal("100"):
             raise ValueError("Invalid yield")
         if row["unit"] != "percent_per_year":
             raise ValueError("Wrong unit")
-        if not row["source_url"].startswith("https://"):
-            raise ValueError("Missing HTTPS source")
-        if row.get("reuse_status") != "approved" or not row.get("permission_reference","").strip():
-            raise ValueError("Publication permission not documented")
-        key = (method, day.isoformat(), tenor)
-        item = dict(row, date=day.isoformat(), tenor_years=tenor, yield_pct=float(value))
+        source = registry.get(source_id,{})
+        if (url.scheme!="https" or not url.hostname or url.username or url.password or url.port not in (None,443)
+                or url.hostname not in source.get("hosts",[]) or source.get("method")!=method
+                or months not in source.get("tenor_months",[])):
+            raise ValueError("Source/method/tenor not allowlisted")
+        permission = source.get("permission_reference")
+        if (source.get("approved") is not True or not isinstance(permission,str) or not permission.strip()
+                or row.get("reuse_status")!="approved" or row.get("permission_reference")!=permission):
+            raise ValueError("Publication permission not documented in source registry")
+        key = (method, day.isoformat(), months)
+        item = dict(date=day.isoformat(),tenor_months=months,method=method,yield_pct=float(value),
+                    unit="percent_per_year",source_id=source_id,source_url=source_url,
+                    reuse_status="approved",permission_reference=permission)
         if key in result and result[key] != item:
             raise ValueError("Conflicting observation")
         result[key] = item
     return [result[k] for k in sorted(result)]
 
 def selftest():
-    row = dict(date="2025-01-03", tenor_years="10", method="vbma_outright_weekly",
-               yield_pct="2.97", unit="percent_per_year", source_url="https://example.invalid/test",
-               reuse_status="approved", permission_reference="synthetic test only")
-    assert len(normalize([row,row])) == 1
-    assert normalize([row])[0]["yield_pct"] == 2.97
-    assert len(normalize([row,dict(row,method="hnx_annual_spot_daily")])) == 2
-    for patch in [dict(date="2099-01-01"),dict(date="2024-12-31"),dict(yield_pct="NaN"),
-                  dict(unit="bps"),dict(tenor_years="4"),dict(reuse_status="pending"),
-                  dict(permission_reference=""),dict(method="auction"),dict(source_url="")]:
+    registry={"vbma":{"method":"vbma_outright_weekly","hosts":["example.invalid"],"tenor_months":sorted(METHOD_TENORS["vbma_outright_weekly"]),"approved":True,"permission_reference":"synthetic test only"},
+              "hnx":{"method":"hnx_annual_spot_daily","hosts":["example.invalid"],"tenor_months":sorted(METHOD_TENORS["hnx_annual_spot_daily"]),"approved":True,"permission_reference":"synthetic test only"}}
+    row = dict(date="2025-01-03",tenor_years="10",method="vbma_outright_weekly",yield_pct="2.97",unit="percent_per_year",
+               source_id="vbma",source_url="https://example.invalid/test",reuse_status="approved",permission_reference="synthetic test only")
+    n=lambda rows: normalize(rows,date(2026,12,20),registry)
+    assert len(n([row,row]))==1
+    assert n([row])[0]["yield_pct"]==2.97
+    assert n([dict(row,method="hnx_annual_spot_daily",source_id="hnx",tenor_months=3,tenor_years="")])[0]["tenor_months"]==3
+    assert len(n([row,dict(row,method="hnx_annual_spot_daily",source_id="hnx")]))==2
+    for patch in [dict(date="2099-01-01"),dict(date="2024-12-31"),dict(yield_pct="NaN"),dict(unit="bps"),
+                  dict(tenor_years="4"),dict(reuse_status="pending"),dict(permission_reference=""),
+                  dict(permission_reference="fake approval"),dict(method="auction"),dict(source_url=""),
+                  dict(source_url="https://example.invalid.evil.test/"),dict(source_url="https://user@example.invalid/"),
+                  dict(tenor_years="30",method="hnx_annual_spot_daily",source_id="hnx"),
+                  dict(tenor_months=3),dict(source_id="other")]:
         try:
-            normalize([dict(row,**patch)])
+            n([dict(row,**patch)])
         except ValueError:
             continue
         raise AssertionError(patch)
-    try:
-        normalize([row,dict(row,yield_pct="3.00")])
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("Conflict accepted")
-    print("Offline normalization self-tests passed; no publication")
+    for rows,reg in [([row,dict(row,yield_pct="3.00")],registry),([row],load_registry())]:
+        try:
+            normalize(rows,date(2026,12,20),reg)
+        except ValueError:
+            continue
+        # only the synthetic fixture uses example.invalid
+        raise AssertionError("Conflict or unapproved source accepted")
+    print("PASS: normalization, method-specific tenors, source registry gate, conflicts and negative controls")
 
-if __name__ == "__main__":
-    if sys.argv[1:] == ["--selftest"]:
+if __name__=="__main__":
+    if sys.argv[1:]==["--selftest"]:
         selftest()
     else:
         with Path(sys.argv[1]).open(encoding="utf-8-sig",newline="") as f:
-            records = normalize(csv.DictReader(f))
+            records=normalize(csv.DictReader(f))
         print(json.dumps(records,ensure_ascii=False,indent=2,allow_nan=False))
