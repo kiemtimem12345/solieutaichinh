@@ -1,7 +1,7 @@
 {
   "version": "2026-12-20",
   "scope_start": "2025-01-01",
-  "policy": "No paid API. Public web visibility is not a license for automated republication. Explicit source-level approval and reference required; zero approved ingestion sources on this date.",
+  "policy": "No paid API. Display permission is separate from approval for ingesting dated historical values. Zero approved ingestion sources; one official display embed approved for use with attribution.",
   "sources": {
     "hnx": {
       "method": "hnx_annual_spot_daily",
@@ -97,8 +97,9 @@
     },
     {
       "source": "Dữ Liệu Kinh Tế",
-      "url": "https://dulieukinhte.com/",
-      "status": "403; upstream rights unresolved"
+      "url": "https://dulieukinhte.com/du-lieu/duong-cong-loi-suat-trai-phieu-chinh-phu-417",
+      "status": "Official embed verified 2026-12-20; see display_only. Free export restricted; no ingestion approval (underlying source/method and sustainable authorized access unresolved)",
+      "terms_url": "https://dulieukinhte.com/dieu-khoan-su-dung"
     },
     {
       "source": "nmquan.vn",
@@ -195,6 +196,42 @@
       "source": "WiGroup / WiData",
       "url": "https://www.wigroup.vn/danh-muc/thi-truong-trai-phieu/trai-phieu-chinh-phu",
       "status": "claims HNX yields from 2006, daily Excel or WiFeed API; no verified free public redistribution grant"
+    },
+    {
+      "source": "Simplize",
+      "url": "https://simplize.vn/vi-mo/trai-phieu-chinh-phu-viet-nam",
+      "status": "5Y public chart only; value/date not directly comparable with HNX series; no bulk reuse permission verified",
+      "terms_url": "https://simplize.vn/terms"
     }
-  ]
+  ],
+  "display_only": {
+    "dulieukinhte": {
+      "display_approved": true,
+      "ingestion_approved": false,
+      "source_url": "https://dulieukinhte.com/du-lieu/duong-cong-loi-suat-trai-phieu-chinh-phu-417",
+      "terms_url": "https://dulieukinhte.com/dieu-khoan-su-dung",
+      "terms_effective": "2026-12-19",
+      "embed_url": "https://dulieukinhte.com/embed?lines=36716.s.1f6fd1..1~36717.s.d93a2b..1~36715.s.1e9e57..1~36708.s.f08c00..1~36711.s.7b3fc4..1~36712.s.0fa3b1..1~36713.s.d6338a..1~36707.s.8b5a2b..1~36714.s.5b6770..1~36709.s.9aa600..1~36710.s.a63cac..1&r=3",
+      "window_years": 3,
+      "tenor_months": [
+        3,
+        6,
+        9,
+        12,
+        24,
+        36,
+        60,
+        84,
+        120,
+        180,
+        240
+      ],
+      "unit": "percent_per_year",
+      "market": "secondary",
+      "declared_origin": "HNX (as shown by provider; not directly reconciled)",
+      "verified_on": "2026-12-20",
+      "update_strategy": "provider hosted chart on page load; no collector or history preservation",
+      "status": "browser verified 11 lines; free rolling window covers 2025 at verification; exact method and full historical raw data not verified"
+    }
+  }
 }

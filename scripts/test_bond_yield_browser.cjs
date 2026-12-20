@@ -14,14 +14,25 @@ const server=http.createServer((req,res)=>{
     const origin='http://127.0.0.1:'+server.address().port;
     b=await chromium.launch({headless:true});
     const page=await b.newPage({viewport:{width:1280,height:900}});
+    const embed=JSON.parse(fs.readFileSync('config/bond-yield-sources.json','utf8')).display_only.dulieukinhte;
     await page.route('**/*',async route=>{
       const url=route.request().url();
       if(url.startsWith(origin+'/'))return route.continue();
       if(url==='https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js')return route.fulfill({path:chartScript,contentType:'application/javascript'});
+      if(url===embed.embed_url)return route.fulfill({contentType:'text/html',body:'<!doctype html><p id="embed-fixture">Synthetic embed response</p>'});
       return route.abort();
     });
     await page.goto(origin+'/#trai-phieu',{waitUntil:'domcontentloaded'});
     await page.locator('#bondYieldMethod option').first().waitFor({state:'attached',timeout:20000});
+    const frame=page.locator('#bondProviderFrame');
+    await frame.scrollIntoViewIfNeeded();
+    assert.equal(await frame.getAttribute('src'),embed.embed_url);
+    await page.frameLocator('#bondProviderFrame').locator('#embed-fixture').waitFor({timeout:20000});
+    assert.equal(await page.locator('#bondProviderAttribution a').first().getAttribute('href'),embed.source_url);
+    assert.equal(await page.locator('#bondProviderAttribution a').last().getAttribute('href'),embed.embed_url);
+    assert.ok(await page.locator('#bondStoredDetails').evaluate(el=>!el.open));
+    await page.locator('#bondStoredDetails summary').click();
+    console.log('PASS: provider frame rendered with mocked response, source attribution and fallback; stored chart separately expandable');
     await page.locator('#bondYieldMethod').selectOption('legacy_wgb');
     await page.locator('#bondCombinedNote').filter({hasText:'quan sát thực tế'}).waitFor({timeout:20000});
     const legacy=await page.evaluate(()=>{
