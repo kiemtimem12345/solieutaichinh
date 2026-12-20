@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Em02P5UiL2T6AimmQVUCSmR3RUrAar4EoOSasLRwiQI='; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<title>Lợi suất TPCP – xem CSV riêng | Số Liệu Tài Chính</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17233a;font:15px/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:24px}h1{font-size:26px;margin:0 0 8px}h2{font-size:19px;margin:0 0 10px}p{margin:8px 0}.panel{background:white;border:1px solid #dbe3ed;border-radius:10px;padding:18px;margin:14px 0}.note{color:#4b5b6e;font-size:14px}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}button{border:1px solid #adb9c9;border-radius:6px;background:white;padding:7px 12px;cursor:pointer;color:#24364b}button:focus-visible,input:focus-visible{outline:3px solid #357bd3}code{display:block;overflow-wrap:anywhere;padding:10px;background:#edf2f7;border-radius:6px}svg{display:block;width:100%;min-width:640px;height:auto}.chartscroll{overflow:auto}.legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.legend label{display:flex;align-items:center;gap:4px}.swatch{width:14px;height:5px;border-radius:3px;display:inline-block}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 8px;border-bottom:1px solid #e2e8f0;text-align:left;white-space:nowrap}th{background:#f4f6fa}#coverage,#source{overflow-wrap:anywhere}.scroll{overflow:auto}[hidden]{display:none!important}@media(max-width:600px){main{padding:12px}.panel{padding:12px}h1{font-size:21px}}
+</style></head><body><main>
+<h1>Lợi suất trái phiếu Chính phủ – xem dữ liệu riêng</h1>
+<p class="note">Từ 01/01/2025 · đơn vị %/năm · chỉ dữ liệu thứ cấp. Tệp được xử lý trong bộ nhớ trình duyệt; không gửi, không lưu vào website. Không phải dữ liệu đã được website xác minh.</p>
+<section class="panel"><h2>Mở tệp CSV</h2>
+<p>Chỉ dùng tệp bạn có quyền sử dụng cho mục đích này. Tải trang HTML về và mở ngoại tuyến nếu muốn ngắt mạng hoàn toàn.</p>
+<label><input type="checkbox" id="eligible"> Tôi có quyền sử dụng tệp trên thiết bị của mình.</label>
+<div class="controls"><label for="file">Chọn CSV UTF-8</label><input id="file" type="file" accept=".csv,text/csv" disabled><button id="clear" type="button">Xóa dữ liệu phiên này</button></div>
+<p id="status" role="status" aria-live="polite">Chưa chọn tệp.</p>
+<details><summary>Cấu trúc CSV và phương pháp</summary>
+<p>Dòng đầu tiên gồm các cột sau (có thể thêm metadata của nguồn):</p><code>date,tenor_months,yield_pct,unit,method,source_id,source_url</code>
+<p>Ngày ISO YYYY-MM-DD; kỳ hạn theo tháng; số lợi suất %/năm; unit = percent_per_year. Một tệp chỉ dùng một nguồn và phương pháp, không dùng dữ liệu đấu thầu. Chọn đúng method: hnx_annual_spot_daily, vbma_outright_weekly, vira_secondary_weekly hoặc secondary_benchmark (tham chiếu thứ cấp khác). Không tự gán phương pháp nếu nguồn không ghi rõ. Dấu phẩy thập phân cần đặt trong ngoặc kép. Giới hạn 2 MB, 20.000 dòng. Không điền điểm thiếu.</p>
+</details></section>
+<section class="panel" id="results" hidden><h2>Diễn biến lợi suất theo kỳ hạn</h2><p id="source" class="note"></p><p id="coverage" role="status"></p><div id="legend" class="legend" aria-label="Chọn kỳ hạn"></div>
+<div class="chartscroll"><svg id="chart" viewBox="0 0 1000 460" role="img" aria-label="Biểu đồ lợi suất theo thời gian, phần trăm trên năm"></svg></div>
+<p class="note">Mỗi chấm là quan sát trong tệp. Khoảng trống giữa các quan sát không được nội suy hoặc điền bù; đường nối chỉ hỗ trợ theo dõi xu hướng.</p>
+<div class="scroll"><table><thead><tr><th>Kỳ hạn</th><th>Số điểm</th><th>Ngày đầu</th><th>Ngày cuối</th><th>Lợi suất cuối</th></tr></thead><tbody id="summary"></tbody></table></div></section>
+</main><script>'use strict';
+const METHODS = {
+  hnx_annual_spot_daily: [3,6,9,12,24,36,60,84,120,180,240],
+  vbma_outright_weekly: [12,24,36,60,84,120,180,240,360],
+  vira_secondary_weekly: [12,24,36,60,84,120,180,240,360],
+  secondary_benchmark: [3,6,9,12,24,36,60,84,120,180,240,360]
+};
+const REQUIRED=['date','tenor_months','yield_pct','unit','method','source_id','source_url'];
+const COLORS=['#235cb5','#c06a19','#00816a','#8456b6','#b43b52','#407b96','#87822a','#a6429f','#1877a0','#6f5140','#566171','#c64e22'];
+const DAY=86400000, START=Date.parse('2025-01-01'), MAX_BYTES=2*1024*1024, MAX_ROWS=20000;
+function todayVietnam(){
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts();
+  const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+  return p.year+'-'+p.month+'-'+p.day;
+}
+function parseCSV(input){
+  const s=input.replace(/^\uFEFF/,'');
+  let rows=[], row=[], value='',quoted=false,closed=false;
+  function cell(){row.push(value);value='';closed=false;}
+  function line(){cell();if(row.some(x=>x.trim()!==''))rows.push(row);row=[];if(rows.length>MAX_ROWS+1)throw Error('Tệp vượt giới hạn số dòng.');}
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(quoted){if(c==='"'){if(s[i+1]==='"'){value+='"';i++;}else{quoted=false;closed=true;}}else value+=c;continue;}
+    if(c==='\r'||c==='\n'){if(c==='\r'&&s[i+1]==='\n')i++;line();}
+    else if(c===',')cell();
+    else if(c==='"'&&!closed&&value==='')quoted=true;
+    else if(closed||c==='"')throw Error('CSV có dấu ngoặc kép không hợp lệ.');
+    else value+=c;
+  }
+  if(quoted)throw Error('CSV có ô chưa đóng.');
+  if(value!==''||row.length||closed)line();
+  return rows;
+}
+function normalizeLocal(input,today=todayVietnam()){
+  const rows=parseCSV(input);
+  if(rows.length<2)throw Error('CSV chưa có số liệu.');
+  const head=rows.shift().map(x=>x.trim().toLowerCase());
+  if(new Set(head).size!==head.length||REQUIRED.some(x=>!head.includes(x)))throw Error('Thiếu cột bắt buộc hoặc tiêu đề bị trùng.');
+  let method,source,host;
+  const result=new Map();
+  for(let i=0;i<rows.length;i++){
+    const row=rows[i];const fail=(s)=>{throw Error('Dòng dữ liệu '+(i+1)+': '+s);};
+    if(row.length!==head.length)fail('Số cột sai.');
+    const r=Object.fromEntries(head.map((h,j)=>[h,row[j].trim()]));
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||!Number.isFinite(Date.parse(r.date))||new Date(r.date).toISOString().slice(0,10)!==r.date||r.date<'2025-01-01'||r.date>today)fail('Ngày quan sát không hợp lệ hoặc ngoài phạm vi.');
+    if(!Object.hasOwn(METHODS,r.method)||!/^\d+$/.test(r.tenor_months)||!METHODS[r.method].includes(Number(r.tenor_months)))fail('Phương pháp hoặc kỳ hạn không hợp lệ; không nhận lãi suất đấu thầu.');
+    if(r.unit!=='percent_per_year')fail('Đơn vị phải là percent_per_year.');
+    if(!/^-?\d+(?:[.,]\d+)?$/.test(r.yield_pct))fail('Lợi suất phải là số, không để trống.');
+    const y=Number(r.yield_pct.replace(',','.'));
+    if(!Number.isFinite(y)||y< -10||y>100)fail('Lợi suất ngoài phạm vi kiểm tra.');
+    if(!/^[\p{L}\p{N}_. -]{1,80}$/u.test(r.source_id))fail('Thiếu hoặc sai tên nguồn.');
+    let u;try{u=new URL(r.source_url);}catch{fail('URL nguồn không hợp lệ.');}
+    if(u.protocol!=='https:'||u.username||u.password||u.port)fail('Nguồn phải là URL HTTPS không chứa thông tin đăng nhập.');
+    if(method===undefined){method=r.method;source=r.source_id;host=u.hostname;}
+    if(method!==r.method||source!==r.source_id||host!==u.hostname)fail('Không trộn nguồn hoặc phương pháp trong cùng biểu đồ.');
+    const m=Number(r.tenor_months), key=r.date+'|'+m, prior=result.get(key);
+    const item={date:r.date,t:Date.parse(r.date),m,y,url:u.href};
+    if(prior&&(prior.y!==y||prior.url!==item.url))fail('Quan sát trùng có mâu thuẫn.');
+    result.set(key,item);
+  }
+  return {method,source,host,points:[...result.values()].sort((a,b)=>a.t-b.t||a.m-b.m),tenors:METHODS[method]};
+}
+function segments(points,dates,gapDays){
+  const byDate=new Map(points.map(p=>[p.t,p])), sections=[];
+  let current=[];
+  for(const x of dates){
+    const p=byDate.get(x);
+    if(!p||(current.length&&x-current.at(-1).t>gapDays*DAY)){if(current.length)sections.push(current);current=[];}
+    if(p)current.push(p);
+  }
+  if(current.length)sections.push(current);return sections;
+}
+function tenorLabel(m){return m<12?m+' tháng':m/12+' năm';}
+function render(data){
+  const $=id=>document.getElementById(id);
+  $('chart').replaceChildren();$('summary').replaceChildren();$('legend').replaceChildren();
+  $('results').hidden=false;
+  const pts=data.points, dates=[...new Set(pts.map(x=>x.t))], last=dates.at(-1), end=Math.max(last,START+DAY);
+  const minVal=Math.min(...pts.map(p=>p.y)),maxVal=Math.max(...pts.map(p=>p.y));
+  const pad=Math.max(.1,(maxVal-minVal)*.12), min=minVal-pad,max=maxVal+pad;
+  const w=1000,h=460,l=72,r=26,t=26,b=116;
+  const plotW=w-l-r,plotH=h-t-b;
+  const X=x=>l+(x-START)/(end-START)*plotW,Y=y=>t+(max-y)/(max-min)*plotH;
+  const svg=$('chart');
+  function shape(tag,a={},txt){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(a))e.setAttribute(k,String(v));if(txt!==undefined)e.textContent=txt;return e;}
+  const add=(tag,a,txt)=>{const e=shape(tag,a,txt);svg.append(e);return e;};
+  add('title',{},'Lợi suất trái phiếu Chính phủ, dữ liệu tệp riêng');
+  for(let i=0;i<=5;i++){let v=min+(max-min)*i/5,y=Y(v);add('line',{x1:l,y1:y,x2:w-r,y2:y,stroke:'#dce4ef'});add('text',{x:l-8,y:y+4,'text-anchor':'end',fill:'#485468','font-size':13},v.toFixed(2));}
+  add('text',{x:l,y:14,fill:'#334155','font-size':13},'%/năm');
+  const totalMonths=(new Date(end).getUTCFullYear()-2025)*12+new Date(end).getUTCMonth();
+  const step=Math.max(1,Math.ceil((totalMonths+1)/12));
+  for(let m=0;m<=totalMonths;m+=step){const dt=Date.UTC(2025,m,1),x=X(dt);add('line',{x1:x,y1:t+plotH,x2:x,y2:t+plotH+5,stroke:'#64748b'});add('text',{x,y:t+plotH+13,transform:'rotate(90 '+x+' '+(t+plotH+13)+')',fill:'#485468','font-size':13},new Date(dt).toISOString().slice(0,7));}
+  add('line',{x1:l,y1:t+plotH,x2:w-r,y2:t+plotH,stroke:'#64748b'});
+  add('text',{x:w-r,y:h-8,fill:'#334155','font-size':13,'text-anchor':'end'},'Ngày quan sát');
+  const frag=document.createDocumentFragment();let absent=[];
+  for(const [idx,m] of data.tenors.entries()){
+    const own=pts.filter(x=>x.m===m),color=COLORS[idx%COLORS.length];
+    if(!own.length){absent.push(tenorLabel(m));continue;}
+    const group=shape('g'), display=shape('g');group.append(display);
+    const gap=data.method.endsWith('weekly')?10:4;
+    for(const seg of segments(own,dates,gap)){
+      if(seg.length>1)display.append(shape('polyline',{points:seg.map(p=>X(p.t)+','+Y(p.y)).join(' '),fill:'none',stroke:color,'stroke-width':2.3,'stroke-linejoin':'round'}));
+      for(const p of seg){const dot=shape('circle',{cx:X(p.t),cy:Y(p.y),r:2.7,fill:color});dot.append(shape('title',{},p.date+' · '+tenorLabel(m)+' · '+p.y+'%'));display.append(dot);}
+    }
+    svg.append(group);
+    const label=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.addEventListener('change',()=>{group.setAttribute('display',cb.checked?'inline':'none');});label.append(cb);
+    const sw=document.createElement('span');sw.className='swatch';sw.style.backgroundColor=color;label.append(sw,document.createTextNode(tenorLabel(m)));$('legend').append(label);
+    const tr=document.createElement('tr');
+    for(const val of [tenorLabel(m),String(own.length),own[0].date,own.at(-1).date,own.at(-1).y+'%']){const td=document.createElement('td');td.textContent=val;tr.append(td);}frag.append(tr);
+  }
+  $('summary').append(frag);
+  $('source').textContent=data.source+' · '+data.host+' · '+data.method;
+  $('coverage').textContent=pts.length+' quan sát · '+dates.length+' ngày có dữ liệu · '+new Date(dates[0]).toISOString().slice(0,10)+' đến '+new Date(last).toISOString().slice(0,10)+(absent.length?' · Chưa có kỳ hạn: '+absent.join(', '):'');
+}
+function init(){
+  const $=id=>document.getElementById(id);let seq=0;
+  function clear(){seq++;$('results').hidden=true;for(const id of ['chart','legend','summary'])$(id).replaceChildren();$('source').textContent='';$('coverage').textContent='';$('file').value='';$('status').textContent='Chưa chọn tệp.';}
+  $('eligible').addEventListener('change',()=>{$('file').disabled=!$('eligible').checked;if(!$('eligible').checked)clear();});
+  $('clear').addEventListener('click',clear);
+  $('file').addEventListener('change',async()=>{
+    const f=$('file').files[0];clear();const task=seq;if(!f||!$('eligible').checked)return;
+    try{
+      if(f.size>MAX_BYTES)throw Error('Tệp vượt 2 MB.');
+      const raw=await f.text();if(task!==seq)return;
+      const data=normalizeLocal(raw);render(data);$('status').textContent='Đã đọc tệp trong phiên này: '+f.name+'. Dữ liệu do người dùng cung cấp, chưa xác minh chính thức.';
+    }catch(e){if(task===seq){clear();$('status').textContent='Không nhận tệp: '+e.message;}}
+  });
+}
+if(typeof document!=='undefined')init();
+</script></body></html>
