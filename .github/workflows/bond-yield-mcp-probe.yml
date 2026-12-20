@@ -1,0 +1,49 @@
+name: Bond yield MCP preflight (read-only)
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe-bond-mcp.py'
+      - '.github/workflows/bond-yield-mcp-probe.yml'
+      - 'config/bond-yield-sources.json'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/probe-bond-mcp.py'
+      - '.github/workflows/bond-yield-mcp-probe.yml'
+      - 'config/bond-yield-sources.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bond-yield-mcp-preflight-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/probe-bond-mcp.py --selftest
+      - run: python scripts/probe-bond-mcp.py --coverage
+  live-metadata:
+    # Never expose credentials to PR code, never run periodically.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify metadata only (zero data tool calls)
+        env:
+          DLKT_MCP_TOKEN: ${{ secrets.DLKT_MCP_TOKEN }}
+        run: python scripts/probe-bond-mcp.py --live-metadata
