@@ -14,6 +14,7 @@ METHOD_TENORS = {
     "vbma_outright_weekly": {12,24,36,60,84,120,180,240,360},
     "vira_secondary_weekly": {12,24,36,60,84,120,180,240,360},
     "hnx_annual_spot_daily": {3,6,9,12,24,36,60,84,120,180,240},
+    "dulieukinhte_secondary_daily": {3,6,9,12,24,36,60,84,120,180,240},
 }
 def vietnam_today():
     return datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).date()
@@ -54,6 +55,10 @@ def normalize(rows, today=None, registry=None):
         prefix = source.get("path_prefix")
         if prefix and (not url.path.startswith(prefix) or url.query or url.fragment):
             raise ValueError("Source article path not allowlisted")
+        if source.get("exact_url") and source_url != source["exact_url"]:
+            raise ValueError("Source URL must match verified publication")
+        if "permitted_dates" in source and day.isoformat() not in source["permitted_dates"]:
+            raise ValueError("Date not in bounded source approval")
         permission = source.get("permission_reference")
         if (source.get("approved") is not True or not isinstance(permission,str) or not permission.strip()
                 or row.get("reuse_status")!="approved" or row.get("permission_reference")!=permission):
