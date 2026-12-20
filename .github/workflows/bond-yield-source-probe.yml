@@ -13,6 +13,37 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: python3 scripts/normalize-bond-yields.py --selftest
       - run: python3 scripts/import-vbma-yields.py --selftest
+      - name: End-to-end synthetic fixture, no publication
+        run: |
+          python3 - <<'PY'
+          import csv, json, subprocess, tempfile
+          from pathlib import Path
+          with tempfile.TemporaryDirectory() as d:
+              p = Path(d)
+              raw = p/'table.txt'
+              raw.write_text('VBMA G-BOND YIELD\nTenor 1Y 2Y 3Y 5Y 7Y 10Y 15Y 20Y 30Y\n3/1/2025 1.01% 1.02% 1.03% 1.05% 1.07% 1.10% 1.15% 1.20% 1.30%\nWoW (bps)\n')
+              staged = subprocess.check_output(['python3','scripts/import-vbma-yields.py',str(raw),'https://vbma.org.vn/synthetic-test'],text=True)
+              f = p/'stage.csv'
+              f.write_text(staged)
+              cmd = ['python3','scripts/normalize-bond-yields.py',str(f)]
+              denied = subprocess.run(cmd,capture_output=True,text=True)
+              assert denied.returncode != 0 and 'Publication permission not documented' in denied.stderr
+              assert not denied.stdout
+              rows = list(csv.DictReader(staged.splitlines()))
+              assert len(rows)==9
+              for row in rows:
+                  row.update(reuse_status='approved',permission_reference='synthetic test only')
+              with f.open('w',newline='') as out:
+                  w=csv.DictWriter(out,fieldnames=list(rows[0]))
+                  w.writeheader()
+                  w.writerows(rows+rows)
+              a=subprocess.check_output(cmd)
+              assert a==subprocess.check_output(cmd)
+              data=json.loads(a)
+              assert len(data)==9
+              assert {r['tenor_years']:r['yield_pct'] for r in data}=={1:1.01,2:1.02,3:1.03,5:1.05,7:1.07,10:1.10,15:1.15,20:1.20,30:1.30}
+              print('PASS: staging gate, nine-tenor mapping, deduplication, deterministic output')
+          PY
