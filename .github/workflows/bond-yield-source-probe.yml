@@ -11,6 +11,7 @@ on:
       - 'config/bond-yield-sources.json'
       - 'data/category-data.json'
       - 'assets/app.js'
+      - 'assets/bond-viewer.html'
       - 'index.html'
   push:
     branches: [main]
@@ -24,6 +25,7 @@ on:
       - 'config/bond-yield-sources.json'
       - 'data/category-data.json'
       - 'assets/app.js'
+      - 'assets/bond-viewer.html'
       - 'index.html'
   workflow_dispatch:
 permissions:
@@ -47,6 +49,7 @@ jobs:
       - run: python3 scripts/test_bond_yield_pipeline.py
       - run: node --check assets/app.js
       - run: node scripts/test_bond_yield_chart.cjs
+      - run: node scripts/test_bond_yield_local.cjs
       - name: Install browser test dependencies
         run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 chart.js@4.4.8
       - name: Verify actual combined chart in Chromium

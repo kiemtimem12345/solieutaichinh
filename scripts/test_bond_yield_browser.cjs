@@ -39,5 +39,36 @@ const server=http.createServer((req,res)=>{
     await page.locator('#bondYieldMethod').selectOption('legacy_wgb');
     assert.ok(await page.locator('#bondCombinedWrap').isVisible());
     console.log('PASS: Chromium rendered four real stored tenor points on one chart, unit, table, empty source state and switching');
+    assert.equal(await page.locator('a[href="assets/bond-viewer.html"]').getAttribute('download'),'');
+    // Isolated offline viewer: no remote calls, no public snapshot updates.
+    const local=await b.newPage({viewport:{width:1000,height:800}});
+    const requests=[];local.on('request',r=>requests.push(r.url()));
+    await local.goto(origin+'/assets/bond-viewer.html',{waitUntil:'domcontentloaded'});
+    assert.ok(await local.locator('#file').isDisabled());
+    assert.ok(await local.locator('#results').isHidden());
+    await local.locator('#eligible').check();
+    const csv='date,tenor_months,yield_pct,unit,method,source_id,source_url\n'+
+      '2025-01-02,12,3.1,percent_per_year,secondary_benchmark,synthetic,https://sample.invalid/a\n'+
+      '2025-01-03,12,3.2,percent_per_year,secondary_benchmark,synthetic,https://sample.invalid/a\n'+
+      '2025-01-03,120,4.1,percent_per_year,secondary_benchmark,synthetic,https://sample.invalid/a';
+    await local.locator('#file').setInputFiles({name:'synthetic.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
+    await local.locator('#coverage').filter({hasText:'3 quan sát'}).waitFor();
+    assert.equal(await local.locator('#chart circle').count(),3);
+    assert.equal(await local.locator('#summary tr').count(),2);
+    assert.ok(await local.locator('#coverage').textContent().then(t=>t.includes('20 năm')));
+    await local.locator('#legend input').first().uncheck();
+    assert.equal(await local.locator('#chart g[display="none"]').count(),1);
+    // Rejected replacement must clear the previous plot.
+    await local.locator('#file').setInputFiles({name:'bad.csv',mimeType:'text/csv',buffer:Buffer.from(csv.replaceAll('percent_per_year','bps'))});
+    await local.locator('#status').filter({hasText:'Không nhận tệp'}).waitFor();
+    assert.ok(await local.locator('#results').isHidden());
+    assert.equal(await local.locator('#chart circle').count(),0);
+    await local.locator('#file').setInputFiles({name:'synthetic.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
+    await local.locator('#coverage').filter({hasText:'3 quan sát'}).waitFor();
+    await local.locator('#clear').click();
+    assert.ok(await local.locator('#results').isHidden());
+    assert.equal(await local.locator('#chart circle').count(),0);
+    assert.deepEqual(requests,[origin+'/assets/bond-viewer.html']);
+    console.log('PASS: isolated CSV view, explicit rights confirmation, actual DOM chart, missing tenors, clear/reject, zero network after page load (synthetic fixtures)');
   }finally{if(b)await b.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

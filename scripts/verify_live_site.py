@@ -89,7 +89,7 @@ def check_one(relative_path):
 
 def main():
     snapshots = validate_checkout()
-    targets = ["/", "index.html", "assets/app.js", "assets/styles.css"] + [
+    targets = ["/", "index.html", "assets/app.js", "assets/styles.css", "assets/bond-viewer.html"] + [
         path.as_posix() for path in snapshots
     ]
     failures = []
