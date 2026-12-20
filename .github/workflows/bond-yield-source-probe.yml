@@ -28,7 +28,7 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
@@ -45,8 +45,8 @@ jobs:
       - run: node --check assets/app.js
       - run: node scripts/test_bond_yield_chart.cjs
       - name: Install browser test dependencies
-        run: npm install --no-save --no-package-lock playwright@1.51.1 chart.js@4.4.8
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 chart.js@4.4.8
       - name: Verify actual combined chart in Chromium
         run: |
-          npx playwright install chromium
+          npx playwright install --with-deps chromium
           node scripts/test_bond_yield_browser.cjs
