@@ -4286,11 +4286,13 @@
       summaryCard('Tổng mua OMO trong ngày',metric('omo-buy-total','day',5),sub('Chênh lệch lưu hành OMO − tín phiếu',metric('omo-net-outstanding','day',5)),'money-omo')
     ].join(''));
     setSummaryGrid('propertySummaryGrid',summaryCard('Tồn kho bất động sản toàn quốc',metric('property','quarter',180),'','property-inventory'));
+    const dlkt10=seriesMetric({unit:'%/năm',source:'Dữ Liệu Kinh Tế (nguồn HNX)',url:'https://dulieukinhte.com/du-lieu/duong-cong-loi-suat-trai-phieu-chinh-phu-417',
+      observations:(Array.isArray(doc?.bond_yield_history)?doc.bond_yield_history:[]).filter(r=>r?.source_id==='dulieukinhte'&&r.method==='dulieukinhte_secondary_daily'&&r.tenor_months===120&&r.reuse_status==='approved'&&r.permission_reference&&r.unit==='percent_per_year'&&r.source_url==='https://dulieukinhte.com/du-lieu/duong-cong-loi-suat-trai-phieu-chinh-phu-417').map(r=>({date:r.date,value:r.yield_pct,status:'Bảng công khai đã lưu'}))},'day',localDataDay(),7);
     setSummaryGrid('bondSummaryGrid',[
       summaryCard('TPCP: lãi suất trúng thầu bình quân',metric('bond-auction-average','month'),'','bond-auction'),
       summaryCard('Phát hành TPDN trong tháng',metric('corporate-bonds-month','month'),'','bond-month'),
       summaryCard('Phát hành TPDN lũy kế',metric('corporate-bonds-total','ytd'),'','bond-ytd'),
-      summaryCard('Lợi suất TPCP thứ cấp 10 năm',metric('bond-yield-10y','day',7),'','bond-secondary')
+      summaryCard('Lợi suất TPCP thứ cấp 10 năm',dlkt10||metric('bond-yield-10y','day',7),'','bond-secondary')
     ].join(''));
     const defs=[['GDP (giá hiện hành)',gdp,'#macro-gdp-detail'],['Lạm phát (CPI YoY)',cpi,'#macro-cpi-detail'],['Bán lẻ HH & DV',retail,'#macro-retail-detail']];
     setSummaryGrid('overviewKpis',defs.map(([title,m,target],i)=>{
@@ -4431,6 +4433,7 @@
   // BEGIN bond yield history (separate methodologies, existing observations only)
   const BOND_YIELD_START='2025-01-01';
   const BOND_YIELD_GROUPS={
+    dulieukinhte_secondary_daily:{label:'Dữ Liệu Kinh Tế (nguồn HNX) — thứ cấp (%/năm)',tenors:[3,6,9,12,24,36,60,84,120,180,240],gap:7},
     hnx_annual_spot_daily:{label:'HNX — lợi suất giao ngay (%/năm)',tenors:[3,6,9,12,24,36,60,84,120,180,240],gap:7},
     vbma_outright_weekly:{label:'VBMA — lợi suất outright theo tuần (%/năm)',tenors:[12,24,36,60,84,120,180,240,360],gap:10},
     vira_secondary_weekly:{label:'VIRA — lợi suất tham chiếu cuối tuần (%/năm)',tenors:[12,24,36,60,84,120,180,240,360],gap:10},
@@ -4455,9 +4458,11 @@
     }
     for(const r of Array.isArray(snapshot?.bond_yield_history)?snapshot.bond_yield_history:[]){
       if(r?.reuse_status!=='approved'||!r.permission_reference||r.unit!=='percent_per_year')continue;
-      const expected=({hnx_annual_spot_daily:'HNX',vbma_outright_weekly:'VBMA',vira_secondary_weekly:'VIRA'})[r.method];
+      const expected=({hnx_annual_spot_daily:'HNX',vbma_outright_weekly:'VBMA',vira_secondary_weekly:'VIRA',dulieukinhte_secondary_daily:'Dữ Liệu Kinh Tế (nguồn HNX)'})[r.method];
       if(!expected)continue;
-      if(r.source_id!==expected.toLowerCase())continue;
+      const isDlkt=r.method==='dulieukinhte_secondary_daily';
+      if(r.source_id!==(isDlkt?'dulieukinhte':expected.toLowerCase())||
+        (isDlkt&&r.source_url!=='https://dulieukinhte.com/du-lieu/duong-cong-loi-suat-trai-phieu-chinh-phu-417'))continue;
       add(r.method,r.tenor_months,r.date,r.yield_pct,expected,r.source_url);
     }
     for(const g of Object.values(groups)){
@@ -4487,18 +4492,22 @@
     });
   }
   function renderCombinedBondYields(snapshot){
-    const panel=$('#bondCombinedPanel'),select=$('#bondYieldMethod'),canvas=$('#bondCombinedChart'),
+    const panel=$('#bondCombinedPanel'),select=$('#bondYieldMethod'),range=$('#bondYieldRange'),canvas=$('#bondCombinedChart'),
       wrap=$('#bondCombinedWrap'),note=$('#bondCombinedNote'),table=$('#bondCombinedTable'),status=$('#bondCombinedStatus');
-    if(!panel||!select||!canvas||!wrap||!note||!table||!status)return;
+    if(!panel||!select||!range||!canvas||!wrap||!note||!table||!status)return;
     const today=localDataDay(),groups=groupBondYieldHistory(snapshot,today);
     select.innerHTML=Object.entries(groups).filter(([id,g])=>id!=='vira_secondary_weekly'||g.rows.length).map(([id,g])=>'<option value="'+id+'">'+escapeHtml(g.label)+(g.rows.length?' · '+g.rows.length+' điểm':' · chưa có dữ liệu')+'</option>').join('');
     select.value=Object.keys(groups).find(id=>groups[id].rows.length)||'hnx_annual_spot_daily';
+    const chooseRange=()=>{range.value=select.value==='dulieukinhte_secondary_daily'?'available':'full';};
+    chooseRange();
     let chart=null;
     const draw=()=>{
       if(chart){chart.destroy();chart=null;}
       const g=groups[select.value];
       const latest=g.rows.at(-1)?.date,first=g.rows[0]?.date;
-      const count=g.rows.length;
+      const count=g.rows.length, observed=range.value==='available'&&count;
+      const minDay=observed?first:BOND_YIELD_START,maxDay=observed&&first!==latest?latest:today;
+      const short=Date.parse(maxDay)-Date.parse(minDay)<100*86400000;
       status.textContent=count?'Kỳ cuối: '+dateFmt(latest):'Chưa có dữ liệu';
       status.className='status-pill '+(count&&Date.parse(today)-Date.parse(latest)<=7*86400000?'positive':'warning');
       note.textContent=(count?'Có '+count+' quan sát thực tế đã lưu, từ '+dateFmt(first)+' đến '+dateFmt(latest)+'. ':'Chưa có chuỗi được phép công bố. ')+
@@ -4506,7 +4515,8 @@
         '. Kỳ hạn thiếu: '+(g.missing.map(bondTenorLabel).join(', ')||'không có')+
         '. Không nội suy khoảng thiếu hoặc ghép nguồn khác phương pháp.'+
         (g.conflicts?' Đã loại '+g.conflicts+' điểm mâu thuẫn.':'')+
-        (select.value==='legacy_wgb'?' Đây là dữ liệu tham chiếu cũ, chưa phải chuỗi cập nhật tự động.':'');
+        (select.value==='legacy_wgb'?' Đây là dữ liệu tham chiếu cũ, chưa phải chuỗi cập nhật tự động.':'')+
+        (select.value==='dulieukinhte_secondary_daily'?' Trích bảng công khai của Dữ Liệu Kinh Tế (nguồn HNX), CC BY 4.0 phần tổng hợp. '+new Set(g.rows.map(r=>r.date)).size+' phiên quan sát; chưa đủ lịch sử từ 01/2025, chưa tự đồng bộ. Chưa xác nhận trực tiếp công thức HNX.':'');
       table.innerHTML=count?'<table><thead><tr><th>Ngày quan sát</th><th>Kỳ hạn</th><th>Lợi suất (%/năm)</th><th>Nguồn</th></tr></thead><tbody>'+
         g.rows.slice().reverse().map(r=>'<tr><td>'+escapeHtml(dateFmt(r.date))+'</td><td>'+bondTenorLabel(r.months)+'</td><td>'+fmt(r.value,4)+'</td><td>'+sourceLink(r.source,r.url)+'</td></tr>').join('')+'</tbody></table>':
         '<div class="empty-state"><p>Chưa có quan sát đã duyệt cho phương pháp này.</p></div>';
@@ -4516,13 +4526,14 @@
       chart=new Chart(canvas,{type:'line',data:{datasets:bondYieldDatasets(g)},options:{
         responsive:true,maintainAspectRatio:false,parsing:false,interaction:{mode:'nearest',intersect:false},
         plugins:{legend:{display:true,position:'bottom'},tooltip:{callbacks:{title:items=>items.length?dateFmt(new Date(items[0].parsed.x).toISOString().slice(0,10)):'',label:ctx=>ctx.dataset.label+': '+fmt(ctx.parsed.y,4)+' %/năm'}}},
-        scales:{x:{type:'linear',min:Date.parse(BOND_YIELD_START),max:Date.parse(today),
-          title:{display:true,text:'Tháng/năm',font:{size:11},color:'#4b5563'},
-          ticks:{maxTicksLimit:8,callback:v=>new Date(v).toISOString().slice(0,7).split('-').reverse().join('/'),maxRotation:0}},
-          y:{title:{display:false,text:'%/năm',font:{size:11},color:'#4b5563'},beginAtZero:false}}
+        scales:{x:{type:'linear',min:Date.parse(minDay),max:Date.parse(maxDay),
+          title:{display:true,text:short?'Ngày/tháng/năm':'Tháng/năm',font:{size:11},color:'#4b5563'},
+          ticks:{maxTicksLimit:8,callback:v=>new Date(v).toISOString().slice(0,short?10:7).split('-').reverse().join('/'),maxRotation:0}},
+          y:{title:{display:true,text:'%/năm',font:{size:11},color:'#4b5563'},beginAtZero:false}}
       }});
     };
-    select.addEventListener('change',draw);
+    select.addEventListener('change',()=>{chooseRange();draw();});
+    range.addEventListener('change',draw);
     draw();
   }
   // END bond yield history
