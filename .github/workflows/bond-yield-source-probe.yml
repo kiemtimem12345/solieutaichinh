@@ -6,6 +6,7 @@ on:
       - 'scripts/*bond-yield*.py'
       - 'scripts/import-vbma-yields.py'
       - 'scripts/import-vira-yields.py'
+      - 'scripts/audit-hnx-bond-yield-json.py'
       - 'scripts/test_bond_yield*.cjs'
       - 'scripts/test_bond_yield*.py'
       - 'config/bond-yield-sources.json'
@@ -20,6 +21,7 @@ on:
       - 'scripts/*bond-yield*.py'
       - 'scripts/import-vbma-yields.py'
       - 'scripts/import-vira-yields.py'
+      - 'scripts/audit-hnx-bond-yield-json.py'
       - 'scripts/test_bond_yield*.cjs'
       - 'scripts/test_bond_yield*.py'
       - 'config/bond-yield-sources.json'
@@ -46,6 +48,7 @@ jobs:
       - run: python3 scripts/import-vbma-yields.py --selftest
       - run: python3 scripts/import-vira-yields.py --selftest
       - run: python3 scripts/audit-bond-yield-coverage.py --selftest
+      - run: python3 scripts/audit-hnx-bond-yield-json.py --selftest
       - run: python3 scripts/test_bond_yield_pipeline.py
       - run: node --check assets/app.js
       - run: node scripts/test_bond_yield_chart.cjs

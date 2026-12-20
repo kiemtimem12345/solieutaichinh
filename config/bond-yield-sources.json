@@ -143,6 +143,58 @@
       "source": "HNX public disclosure catalog",
       "url": "https://cbisprod.hnx.vn/en-gb/trai-phieu.html",
       "status": "indexed by search but direct web open inaccessible; separate from spot curve; daily yield updates not yet verified"
+    },
+    {
+      "source": "HNX public trading statistics (gov.hnx.vn)",
+      "url": "https://www.gov.hnx.vn/vi-vn/trai-phieu/thong-ke-giao-dich.html",
+      "status": "indexed daily/monthly/yearly reports including yield movements; direct browser ERR_HTTP2_PROTOCOL_ERROR; exact reports and reuse unresolved",
+      "reopen": "Direct official HTTPS export with dated values and documented open/reuse terms"
+    },
+    {
+      "source": "HNX public mobile Spot Rate (stoxvn.hnx.vn)",
+      "url": "https://stoxvn.hnx.vn/vi-vn/m-trai-phieu/duong-cong-loi-suat.html",
+      "status": "indexed 11 tenors, three rate methods, no observation date in indexed table; direct browser ERR_HTTP2_PROTOCOL_ERROR",
+      "reopen": "Dated official response plus reuse rights; do not infer date from crawl"
+    },
+    {
+      "source": "oanor HNX history",
+      "url": "https://www.oanor.com/api/hnx-api/get-v1-yield-curve-history",
+      "status": "public documentation health-check sample dated 2025-01-02 contains 11 spot and 8 par nodes, consistency audit passed; no live authenticated request; 50 total free calls (not recurring), upstream public reuse unverified",
+      "terms_url": "https://www.oanor.com/terms",
+      "reopen": "New sustainable no-cost data grant covering public redistribution and automated periodic access; verify actual date and direct origin"
+    },
+    {
+      "source": "Makrognosis HNX par yields",
+      "url": "https://makrognosis.robomacro.com/data/vietnam/1-year-government-bond-par-yield-hanoi-stock-exchange-yield-curve-daily",
+      "status": "7 public series checked (1/2/3/5/7/10/20Y); begin 2026-09-30; 1Y has 57 observations as of 2026-12-18; no 2025 history demonstrated, explicit public redistribution not verified; free tier requires key",
+      "terms_url": "https://robomacro.com/terms"
+    },
+    {
+      "source": "Cbonds Vietnam YTM",
+      "url": "https://cbonds.com/curves/vietnam-yield-curve/",
+      "status": "9 nodes 1-30Y, advertised 3-year lookup; API/Excel/redistribution licensing separate; free BondMap is yield-duration map, not historical tenor time series",
+      "terms_url": "https://cbonds.com/about/"
+    },
+    {
+      "source": "Vietnam government bond research (NEU)",
+      "url": "https://doi.org/10.65687/bjbs.v2i1.7",
+      "status": "2013-01 to 2025-08, 2900+ sessions and 77000+ mixed government, municipal and guaranteed bond observations; data available on request, not open download; fitted yields not HNX benchmark"
+    },
+    {
+      "source": "Vietnam National Summary Data Page / e-GDDS",
+      "url": "https://nsdp.nso.gov.vn/GSO-chung/",
+      "status": "SDMX/Excel links for SBV interest rates but direct linked files inaccessible; IMF metadata lists policy/lending/deposit rates, not multi-tenor secondary yield series"
+    },
+    {
+      "source": "MOF National Finance Database / TT 171/2026",
+      "url": "https://vanban.chinhphu.vn/?docid=220535&pageid=27160&typegroupid=6",
+      "status": "effective 2027-03-01; integrated daily TPCP data does not itself designate data open or public; no public yield download confirmed",
+      "reopen": "Specific official open-data catalog entry and downloadable dataset with observations/method"
+    },
+    {
+      "source": "WiGroup / WiData",
+      "url": "https://www.wigroup.vn/danh-muc/thi-truong-trai-phieu/trai-phieu-chinh-phu",
+      "status": "claims HNX yields from 2006, daily Excel or WiFeed API; no verified free public redistribution grant"
     }
   ]
 }
