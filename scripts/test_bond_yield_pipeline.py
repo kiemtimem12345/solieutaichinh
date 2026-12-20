@@ -48,3 +48,39 @@ with tempfile.TemporaryDirectory() as d:
         raise AssertionError("Revision silently overwrote historical record")
     assert m.report(initial)["vbma_outright_weekly"]["missing_tenor_months"]==[]
 print("PASS: approved registry, staging denial, 9 tenors, deterministic incremental merge, no unrelated data changes")
+
+# VIRA staged data stays pending and uses an independent method from VBMA.
+with tempfile.TemporaryDirectory() as d:
+    p=Path(d)/"weekly.txt"
+    p.write_text("Lãi suất trúng thầu 10Y 8,88%. Chốt phiên 03/01, lợi suất TPCP giao dịch quanh 1Y 1,11%; 2Y 1.22%; 3Y 1,33%; 5Y 1,55%; 7Y 1,77%; 10Y 2,10%; 15Y 2,15%; 30Y 2,30%.",encoding="utf-8")
+    url="https://vira.org.vn/tin/Tong-hop-tin-kinh-te-tai-chinh-tuan/Tong-hop-Kinh-te-Tai-chinh-tuan-30-12-03-01-2025-.html"
+    result=subprocess.check_output([sys.executable,str(ROOT/"scripts/import-vira-yields.py"),str(p),url],text=True)
+    vr=list(csv.DictReader(result.splitlines()))
+    assert len(vr)==8
+    assert all(r["reuse_status"]=="pending" and r["method"]=="vira_secondary_weekly" for r in vr)
+    for r in vr:r.update(reuse_status="approved",permission_reference="synthetic test only")
+    try:
+        m.merge(current,vr)
+    except ValueError as exc:
+        assert "Publication permission not documented" in str(exc)
+    else:
+        raise AssertionError("Pending VIRA source released")
+    reg=m.norm.load_registry()
+    reg["vira"]=dict(reg["vira"],approved=True,permission_reference="synthetic test only")
+    test_snapshot={"data":[{"category":"unrelated"}]}
+    v=m.merge(test_snapshot,vr+vr,date(2026,12,20),reg)
+    assert v["data"]==test_snapshot["data"]
+    assert len(v["bond_yield_history"])==8
+    assert m.report(v)["vira_secondary_weekly"]["missing_tenor_months"]==[240]
+    assert m.report(v)["vbma_outright_weekly"]["observations"]==0
+    assert m.merge(v,vr,date(2026,12,20),reg)==v
+    for change in [dict(source_url="https://vira.org.vn/tin/Ban-tin-Kinh-te-Tai-chinh-ngay/test.html"),
+                   dict(source_url="https://vira.org.vn.evil.invalid/test"),
+                   dict(source_id="vbma"),
+                   dict(reuse_status="pending"),dict(yield_pct="2.99")]:
+        try:
+            m.merge(v,[dict(vr[0],**change)],date(2026,12,20),reg)
+        except ValueError:
+            continue
+        raise AssertionError("Incorrect VIRA record accepted: "+str(change))
+print("PASS: VIRA staging, approval gate, 8 explicit synthetic tenors, missing 20Y, inactive other methods, no overwrite")

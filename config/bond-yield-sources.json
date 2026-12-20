@@ -51,6 +51,31 @@
       "public_url": "https://vbma.org.vn/",
       "status": "403_for_report_fetch",
       "reopen": "Official authorized downloadable reports or direct permission, sample and historical coverage"
+    },
+    "vira": {
+      "method": "vira_secondary_weekly",
+      "hosts": [
+        "vira.org.vn",
+        "www.vira.org.vn"
+      ],
+      "path_prefix": "/tin/Tong-hop-tin-kinh-te-tai-chinh-tuan/",
+      "tenor_months": [
+        12,
+        24,
+        36,
+        60,
+        84,
+        120,
+        180,
+        240,
+        360
+      ],
+      "approved": false,
+      "permission_reference": null,
+      "public_url": "https://vira.org.vn/tin/Tong-hop-tin-kinh-te-tai-chinh-tuan.html",
+      "status": "weekly_text_samples_verified_32_pending_observations_not_imported",
+      "reopen": "Written free reuse and bounded automated access authorization covering underlying source, then test archive retrieval and missing weeks; do not assume 20Y coverage",
+      "permission_contact": "contact@vira.org.vn"
     }
   },
   "discovery_only": [
@@ -85,6 +110,39 @@
       "url": "https://www.tradingview.com/widget-docs/widgets/charts/legacy-advanced-chart/",
       "status": "widget preview rejects VN10Y and VN02Y; tested 2026-12-20",
       "reopen": "Provider explicitly enables VN yield symbols in public widget"
+    },
+    {
+      "source": "VIRA daily",
+      "url": "https://vira.org.vn/tin/Ban-tin-Kinh-te-Tai-chinh-ngay.html",
+      "status": "daily issue date differs from observation date; partial tenors and rights not verified; keep separate from weekly"
+    },
+    {
+      "source": "vnbond",
+      "url": "https://pypi.org/project/vnbond/",
+      "status": "code utility only; VBMA fixing requires member login, not a data license; no dependency added"
+    },
+    {
+      "source": "Macrosights",
+      "url": "https://www.macrosights.com/data/vietnam-10-year-bond-yield",
+      "status": "only 10Y, latest 2025-08-26; Stooq underlying rights unresolved",
+      "terms_url": "https://www.macrosights.com/static/legal/macrosights-data-terms.pdf"
+    },
+    {
+      "source": "BOP Data",
+      "url": "https://data.bop.ink/tai-chinh/chung-khoan-thi-truong-von/loi-suat-trai-phieu-chinh-phu-viet-nam",
+      "status": "three observations for 2026-09-24 only; source rights remain upstream; no historical series",
+      "terms_url": "https://data.bop.ink/dieu-khoan-su-dung"
+    },
+    {
+      "source": "Trendonify",
+      "url": "https://trendonify.com/vietnam/government-bond-yield",
+      "status": "10Y; automated extraction and redistribution require express permission",
+      "terms_url": "https://api.trendonify.com/terms"
+    },
+    {
+      "source": "HNX public disclosure catalog",
+      "url": "https://cbisprod.hnx.vn/en-gb/trai-phieu.html",
+      "status": "indexed by search but direct web open inaccessible; separate from spot curve; daily yield updates not yet verified"
     }
   ]
 }
