@@ -19,20 +19,25 @@ const server=http.createServer((req,res)=>{
       const url=route.request().url();
       if(url.startsWith(origin+'/'))return route.continue();
       if(url==='https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js')return route.fulfill({path:chartScript,contentType:'application/javascript'});
-      if(url===embed.embed_url)return route.fulfill({contentType:'text/html',body:'<!doctype html><p id="embed-fixture">Synthetic embed response</p>'});
       return route.abort();
     });
     await page.goto(origin+'/#trai-phieu',{waitUntil:'domcontentloaded'});
     await page.locator('#bondYieldMethod option').first().waitFor({state:'attached',timeout:20000});
-    const frame=page.locator('#bondProviderFrame');
-    await frame.scrollIntoViewIfNeeded();
-    assert.equal(await frame.getAttribute('src'),embed.embed_url);
-    await page.frameLocator('#bondProviderFrame').locator('#embed-fixture').waitFor({timeout:20000});
+
+    assert.equal(await page.locator('#bondProviderFrame').count(),0);
     assert.equal(await page.locator('#bondProviderAttribution a').first().getAttribute('href'),embed.source_url);
     assert.equal(await page.locator('#bondProviderAttribution a').last().getAttribute('href'),embed.embed_url);
-    assert.ok(await page.locator('#bondStoredDetails').evaluate(el=>!el.open));
-    await page.locator('#bondStoredDetails summary').click();
-    console.log('PASS: provider frame rendered with mocked response, source attribution and fallback; stored chart separately expandable');
+    assert.equal(await page.locator('#bondYieldMethod').inputValue(),'dulieukinhte_secondary_daily');
+    await page.locator('#bondCombinedNote').filter({hasText:'341 quan sát'}).waitFor({timeout:20000});
+    const native=await page.evaluate(()=>{
+      const chart=window.Chart.getChart(document.getElementById('bondCombinedChart'));
+      return {count:chart.data.datasets.length,points:chart.data.datasets.reduce((n,s)=>n+s.data.filter(p=>p.y!==null).length,0),min:chart.options.scales.x.min,max:chart.options.scales.x.max,percent:chart.options.scales.y.title.text};
+    });
+    assert.equal(native.count,11);assert.equal(native.points,341);assert.equal(native.min,Date.parse('2026-11-05'));assert.equal(native.max,Date.parse('2026-12-18'));assert.equal(native.percent,'%/năm');
+    assert.equal(await page.locator('#bondCombinedTable tbody tr').count(),341);
+    await page.locator('#bondYieldRange').selectOption('full');
+    assert.equal(await page.evaluate(()=>window.Chart.getChart(document.getElementById('bondCombinedChart')).options.scales.x.min),Date.parse('2025-01-01'));
+    console.log('PASS: native chart 341 real stored observations, 11 lines, date ranges, no external iframe and direct fallback');
     await page.locator('#bondYieldMethod').selectOption('legacy_wgb');
     await page.locator('#bondCombinedNote').filter({hasText:'quan sát thực tế'}).waitFor({timeout:20000});
     const legacy=await page.evaluate(()=>{

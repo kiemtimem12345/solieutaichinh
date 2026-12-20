@@ -84,3 +84,23 @@ with tempfile.TemporaryDirectory() as d:
             continue
         raise AssertionError("Incorrect VIRA record accepted: "+str(change))
 print("PASS: VIRA staging, approval gate, 8 explicit synthetic tenors, missing 20Y, inactive other methods, no overwrite")
+
+
+# Bound manual excerpt to exact evidence matrix; no general approval or new dates.
+e=json.loads((ROOT/"config/bond-yield-public-sample-20261220.json").read_text())
+source=m.norm.load_registry()["dulieukinhte"]
+assert source["approved"] is True and source["automated_access_approved"] is False
+assert len(e["date_columns_desc"])==31 and len(set(e["date_columns_desc"]))==31
+expected={(d,int(month)):v/100 for month,values in e["tenor_months_to_bps"].items() for d,v in zip(e["date_columns_desc"],values,strict=True)}
+rows=[r for r in current["bond_yield_history"] if r["source_id"]=="dulieukinhte"]
+assert len(expected)==len(rows)==341 and {(r["date"],r["tenor_months"]):r["yield_pct"] for r in rows}==expected
+assert set(source["permitted_dates"])==set(e["date_columns_desc"])
+assert all(r["method"]=="dulieukinhte_secondary_daily" and r["source_url"]==e["source_url"] for r in rows)
+assert m.merge(current,rows,date(2026,12,20))==current
+for patch in [dict(date="2026-11-24"),dict(date="2025-01-02"),dict(tenor_months=360),dict(method="hnx_annual_spot_daily"),dict(source_url=e["source_url"]+"?wrong=1"),dict(permission_reference="fake")]:
+    try:
+        m.norm.normalize([dict(rows[0],**patch)],date(2026,12,20))
+    except ValueError:
+        continue
+    raise AssertionError("Bounded sample gate was bypassed: "+str(patch))
+print("PASS: exact evidence 341 values, 31 distinct dates, 11 tenors, idempotent merge, denied dates/source/method/permission")
