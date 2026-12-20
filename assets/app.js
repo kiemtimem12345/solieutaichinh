@@ -4433,6 +4433,7 @@
   const BOND_YIELD_GROUPS={
     hnx_annual_spot_daily:{label:'HNX — lợi suất giao ngay (%/năm)',tenors:[3,6,9,12,24,36,60,84,120,180,240],gap:7},
     vbma_outright_weekly:{label:'VBMA — lợi suất outright theo tuần (%/năm)',tenors:[12,24,36,60,84,120,180,240,360],gap:10},
+    vira_secondary_weekly:{label:'VIRA — lợi suất tham chiếu cuối tuần (%/năm)',tenors:[12,24,36,60,84,120,180,240,360],gap:10},
     legacy_wgb:{label:'World Government Bonds — tham chiếu đã lưu (%/năm)',tenors:[12,24,36,60,84,120,180,240,360],gap:7}
   };
   const BOND_YIELD_COLORS={3:'#0e7490',6:'#0891b2',9:'#14b8a6',12:'#2563eb',24:'#059669',36:'#d97706',60:'#dc2626',84:'#9333ea',120:'#111827',180:'#db2777',240:'#0f766e',360:'#64748b'};
@@ -4454,8 +4455,8 @@
     }
     for(const r of Array.isArray(snapshot?.bond_yield_history)?snapshot.bond_yield_history:[]){
       if(r?.reuse_status!=='approved'||!r.permission_reference||r.unit!=='percent_per_year')continue;
-      if(!['hnx_annual_spot_daily','vbma_outright_weekly'].includes(r.method))continue;
-      const expected=r.method==='hnx_annual_spot_daily'?'HNX':'VBMA';
+      const expected=({hnx_annual_spot_daily:'HNX',vbma_outright_weekly:'VBMA',vira_secondary_weekly:'VIRA'})[r.method];
+      if(!expected)continue;
       if(r.source_id!==expected.toLowerCase())continue;
       add(r.method,r.tenor_months,r.date,r.yield_pct,expected,r.source_url);
     }
@@ -4490,7 +4491,7 @@
       wrap=$('#bondCombinedWrap'),note=$('#bondCombinedNote'),table=$('#bondCombinedTable'),status=$('#bondCombinedStatus');
     if(!panel||!select||!canvas||!wrap||!note||!table||!status)return;
     const today=localDataDay(),groups=groupBondYieldHistory(snapshot,today);
-    select.innerHTML=Object.entries(groups).map(([id,g])=>'<option value="'+id+'">'+escapeHtml(g.label)+(g.rows.length?' · '+g.rows.length+' điểm':' · chưa có dữ liệu')+'</option>').join('');
+    select.innerHTML=Object.entries(groups).filter(([id,g])=>id!=='vira_secondary_weekly'||g.rows.length).map(([id,g])=>'<option value="'+id+'">'+escapeHtml(g.label)+(g.rows.length?' · '+g.rows.length+' điểm':' · chưa có dữ liệu')+'</option>').join('');
     select.value=Object.keys(groups).find(id=>groups[id].rows.length)||'hnx_annual_spot_daily';
     let chart=null;
     const draw=()=>{

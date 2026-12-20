@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "config" / "bond-yield-sources.json"
 METHOD_TENORS = {
     "vbma_outright_weekly": {12,24,36,60,84,120,180,240,360},
+    "vira_secondary_weekly": {12,24,36,60,84,120,180,240,360},
     "hnx_annual_spot_daily": {3,6,9,12,24,36,60,84,120,180,240},
 }
 def vietnam_today():
@@ -50,6 +51,9 @@ def normalize(rows, today=None, registry=None):
                 or url.hostname not in source.get("hosts",[]) or source.get("method")!=method
                 or months not in source.get("tenor_months",[])):
             raise ValueError("Source/method/tenor not allowlisted")
+        prefix = source.get("path_prefix")
+        if prefix and (not url.path.startswith(prefix) or url.query or url.fragment):
+            raise ValueError("Source article path not allowlisted")
         permission = source.get("permission_reference")
         if (source.get("approved") is not True or not isinstance(permission,str) or not permission.strip()
                 or row.get("reuse_status")!="approved" or row.get("permission_reference")!=permission):

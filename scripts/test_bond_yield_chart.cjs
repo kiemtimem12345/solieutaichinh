@@ -27,3 +27,12 @@ for(const id of ['bondCombinedPanel','bondCombinedChart','bondYieldMethod','bond
 assert.ok(html.includes('Lãi suất trúng thầu trái phiếu Chính phủ'));
 assert.ok(app.includes('renderCombinedBondYields(snapshot)'));
 console.log('PASS: combined legacy observations, method isolation, tenor coverage, conflicts, no fabricated gap, date range and existing auction separation');
+const v={...x,source_id:'vira',method:'vira_secondary_weekly',tenor_months:120,source_url:'https://vira.org.vn/tin/Tong-hop-tin-kinh-te-tai-chinh-tuan/test.html'};
+const w=groupBondYieldHistory({data:[],bond_yield_history:[v,{...v,date:'2025-01-24',yield_pct:3},{...v,tenor_months:240,reuse_status:'pending'},{...v,source_id:'vbma',tenor_months:60}]},today);
+assert.equal(w.vira_secondary_weekly.rows.length,2);
+assert.equal(w.vbma_outright_weekly.rows.length,0);
+assert.equal(w.hnx_annual_spot_daily.rows.length,0);
+assert.ok(w.vira_secondary_weekly.missing.includes(240));
+assert.equal(bondYieldDatasets(w.vira_secondary_weekly)[0].data[1].y,null);
+assert.equal(bondYieldDatasets(w.vira_secondary_weekly)[0].data[2].y,3);
+console.log('PASS: VIRA method isolation, permission, missing 20Y and explicit gap');
