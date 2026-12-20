@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-20",
+  "version": "2026-12-21",
   "scope_start": "2025-01-01",
   "policy": "No paid API. One bounded manual excerpt approved for display/import under provider compilation license, no automated collection approved. All other source ingestion approvals unchanged.",
   "sources": {
@@ -261,6 +261,34 @@
       "url": "https://simplize.vn/vi-mo/trai-phieu-chinh-phu-viet-nam",
       "status": "5Y public chart only; value/date not directly comparable with HNX series; no bulk reuse permission verified",
       "terms_url": "https://simplize.vn/terms"
+    },
+    {
+      "source": "HNX monthly government bond market press notices (including SSC republication)",
+      "method_candidate": "hnx_secondary_monthly_selected_transaction_yields",
+      "url": "https://ebonds.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60020462-0.html",
+      "other_examples": [
+        "https://www.hnx.vn/vi-vn/m-tin-tuc-hnx/Government%20bond%20market%20February%202025%20mobilized%20VND29129%20billion%20through%20bidding%20secondary%20transaction%20value%20increased%20by%202814%20compared%20to%20January-60020588-0.html",
+        "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60021294-0.html",
+        "https://ssc.gov.vn/webcenter/portal/ubck/pages_r/l/chitit?dDocName=APPSSCGOVVN1620161537",
+        "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60022163-0.html",
+        "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60022299-0.html",
+        "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60023015-0.html",
+        "https://www.gov.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60023583-0.html",
+        "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60024023-0.html"
+      ],
+      "status": "indexed official press notices verified as selected monthly transaction yields (only highest/lowest changes; mixture of exact tenors and tenor bands), not a full daily spot or par curve; direct retrieval and reuse for automatic/public ingestion unverified; no snapshot import",
+      "reopen": "complete official tables and explicit reuse/access conditions; preserve report month, exact tenor vs band, separate primary auction and secondary transaction methods; never map bands to point tenors or stitch into daily curves"
+    },
+    {
+      "source": "HNX yield movement report dated 2025-09-30",
+      "url": "https://owa.hnx.vn/ftp/THONGKEGIAODICH/20250930/TP/20250930_TP_Thong_ke_bien_dong_loi_suat.pdf",
+      "status": "indexed official PDF with domestic/foreign investor yield ranges in %/year by remaining-tenor bands; copyrighted HNX notice; not a single yield-curve observation; no import",
+      "reopen": "official full dataset and permitted reuse; an observed range is not spot or par and cannot be averaged to fabricate daily benchmark"
+    },
+    {
+      "source": "Ministry of Finance research on government borrowing costs",
+      "url": "https://mof.gov.vn/bo-tai-chinh/ty-gia-hach-toan/de-tai-danh-gia-chi-phi-rui-ro-trong-viec-huy-dong-von-vay-cua-chinh-phu-hien-nay",
+      "status": "indexed article describes annual spot rate on 2025-11-24, approximate 3M and 20Y endpoints only; direct open unreadable, no series or exact sample import"
     }
   ],
   "display_only": {
@@ -300,7 +328,18 @@
     "authentication": "OAuth or provider-issued token through secure storage",
     "free_daily_calls": 50,
     "get_series_max_series": 10,
-    "status": "documented; no connected account or live call; not approved for automated collection",
-    "scope": "verify allowed raw date range, exact series IDs and response before approval; use quota and intended tool behavior, no paid export bypass"
+    "status": "documented; read-only metadata preflight prepared; no token or live call; not approved for automated collection",
+    "scope": "verify allowed raw date range, exact series IDs and response before approval; use quota and intended tool behavior, no paid export bypass",
+    "secret_name": "DLKT_MCP_TOKEN",
+    "transport": "Streamable HTTP HTTPS; provider console personal token, standard Bearer header (live verification pending)",
+    "probe_workflow": ".github/workflows/bond-yield-mcp-probe.yml",
+    "probe_only_methods": [
+      "initialize",
+      "notifications/initialized",
+      "tools/list"
+    ],
+    "probe_data_calls": 0,
+    "custom_chatgpt_connection_limitation": "OpenAI Help Center lists Business and Enterprise/Edu, not Plus; use provider-authorized token in CI without purchasing an API",
+    "availability_reference": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
   }
 }
