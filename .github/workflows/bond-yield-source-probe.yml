@@ -1,0 +1,52 @@
+name: Bond yield normalization and display
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/bond-yield-source-probe.yml'
+      - 'scripts/*bond-yield*.py'
+      - 'scripts/import-vbma-yields.py'
+      - 'scripts/test_bond_yield*.cjs'
+      - 'scripts/test_bond_yield*.py'
+      - 'config/bond-yield-sources.json'
+      - 'data/category-data.json'
+      - 'assets/app.js'
+      - 'index.html'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bond-yield-source-probe.yml'
+      - 'scripts/*bond-yield*.py'
+      - 'scripts/import-vbma-yields.py'
+      - 'scripts/test_bond_yield*.cjs'
+      - 'scripts/test_bond_yield*.py'
+      - 'config/bond-yield-sources.json'
+      - 'data/category-data.json'
+      - 'assets/app.js'
+      - 'index.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 scripts/normalize-bond-yields.py --selftest
+      - run: python3 scripts/import-vbma-yields.py --selftest
+      - run: python3 scripts/audit-bond-yield-coverage.py --selftest
+      - run: python3 scripts/test_bond_yield_pipeline.py
+      - run: node --check assets/app.js
+      - run: node scripts/test_bond_yield_chart.cjs
+      - name: Install browser test dependencies
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 chart.js@4.4.8
+      - name: Verify actual combined chart in Chromium
+        run: |
+          npx playwright install --with-deps chromium
+          node scripts/test_bond_yield_browser.cjs
