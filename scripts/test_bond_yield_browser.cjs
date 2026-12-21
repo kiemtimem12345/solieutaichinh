@@ -50,6 +50,19 @@ const server=http.createServer((req,res)=>{
     assert.equal(legacy.min,Date.parse('2025-01-01'));assert.equal(legacy.percent,'%/năm');
     assert.ok(await page.locator('#bondCombinedTable tbody tr').count()>=4);
     assert.ok(await page.locator('#bondYieldsTable').count()===1);
+    const kbnn=await page.evaluate(()=>{
+      const c=window.Chart.getChart(document.getElementById('kbnnAuctionChart'));
+      return {type:c.config.type,min:c.options.scales.x.min,unit:c.options.scales.y.title.text,
+        datasets:c.data.datasets.map(d=>({label:d.label,showLine:d.showLine,spanGaps:d.spanGaps,data:d.data}))};
+    });
+    assert.equal(kbnn.type,'scatter');assert.equal(kbnn.min,Date.parse('2025-01-01'));assert.equal(kbnn.unit,'%/năm');
+    assert.deepEqual(kbnn.datasets,[{label:'10 năm',showLine:false,spanGaps:false,data:[
+      {x:Date.parse('2025-11-26'),y:3.86},{x:Date.parse('2026-12-09'),y:4.33},{x:Date.parse('2026-12-16'),y:4.33}]},
+      {label:'15 năm',showLine:false,spanGaps:false,data:[{x:Date.parse('2026-12-09'),y:4.52}]}]);
+    assert.equal(await page.locator('#kbnnAuctionReferenceTable tbody tr').count(),4);
+    assert.equal(await page.locator('#kbnnAuctionReferenceTable a[href*="KBNN226600"]').count(),2);
+    assert.equal(await page.locator('#bondYieldMethod option[value="kbnn_primary_auction_winning"]').count(),0);
+    console.log('PASS: four official primary source-reference scatter points and exact source links, no connecting line or secondary mixing');
     const empty=await page.locator('#bondYieldMethod option').filter({hasText:'chưa có dữ liệu'}).first().getAttribute('value').catch(()=>null);
     if(empty){await page.locator('#bondYieldMethod').selectOption(empty);assert.ok((await page.locator('#bondCombinedNote').innerText()).includes('Chưa có chuỗi'));assert.equal(await page.locator('#bondCombinedWrap').getAttribute('hidden'),'');}
     await page.locator('#bondYieldMethod').selectOption('legacy_wgb');
