@@ -212,3 +212,48 @@ for mutate in [
     raise AssertionError("Monthly reference validation bypass")
 subprocess.check_call([sys.executable,str(ROOT/"scripts"/"render-bond-yield-hnx-monthly.py"),"--check"])
 print("PASS: HNX 23 months, 82 explicit reported rates; no 30Y April mapping, no current incomplete month, no automated or secondary ingestion")
+
+# Selected secondary transaction facts, kept apart from daily curve and primary.
+secondary=json.loads((ROOT/"config/bond-yield-sources.json").read_text())["secondary_monthly_reference"]
+srows=monthly_render.validate_secondary(secondary,date(2026,12,21))
+assert [r["period"] for r in srows]==[r["period"] for r in reviewed]
+assert len(srows)==23 and sum(bool(r["yields_percent"]) for r in srows)==21
+assert sum(len(r["yields_percent"]) for r in srows)==84
+assert sum(t in monthly_render.EXACT for r in srows for t in r["yields_percent"])==43
+assert sum(t in monthly_render.RANGES for r in srows for t in r["yields_percent"])==41
+assert [r["period"] for r in srows if not r["yields_percent"]]==["2025-03","2025-09"]
+assert srows[0]["yields_percent"]["1"]=="1.1882"
+assert srows[1]["yields_percent"]["10"]=="3.0647" and srows[1]["yields_percent"]["10-15"]=="3.02"
+assert srows[-1]["yields_percent"]=={"3-5":"4.2005","10":"4.2276","10-15":"4.4218","2":"3.5586"}
+assert srows[3]["yields_percent"].get("15") is None and srows[3]["yields_percent"]["15-20"]=="3.0026"
+assert not any(r.get("method")==secondary["method"] for r in current.get("bond_yield_history",[]))
+try:
+    m.norm.normalize([dict(rows[0],method=secondary["method"])],date(2026,12,21))
+except ValueError:
+    pass
+else:
+    raise AssertionError("Selected monthly secondary facts entered daily curve")
+for mutate in [
+    lambda x:x.update(approved=True),
+    lambda x:x.update(secondary_curve_eligible=True),
+    lambda x:x.update(automated_access_approved=True),
+    lambda x:x.update(method=monthly["method"]),
+    lambda x:x.update(unit="basis_points"),
+    lambda x:x["observations"][0].update(period="2025-01-31"),
+    lambda x:x["observations"][0]["yields_percent"].update({"3":"0"}),
+    lambda x:x["observations"][0]["yields_percent"].update({"8":"2.125"}),
+    lambda x:x["observations"][0]["yields_percent"].update({"7":2.125}),
+    lambda x:x["observations"][0]["yields_percent"].update({"7":"3.01234"}),
+    lambda x:x["observations"][0].update(source_url="https://hnx.vn.example.com/news-60020462-0.html"),
+    lambda x:x["observations"][0].update(source_url="https://www.hnx.vn/"),
+    lambda x:x["observations"][2].pop("note"),
+    lambda x:x["observations"].pop(2),
+    lambda x:x["observations"].append(copy.deepcopy(x["observations"][-1])),
+    lambda x:x["observations"][-1].update(period="2026-12"),
+]:
+    bad=copy.deepcopy(secondary);mutate(bad)
+    try:monthly_render.validate_secondary(bad,date(2026,12,21))
+    except ValueError:continue
+    raise AssertionError("Selected yield validation bypass")
+subprocess.check_call([sys.executable,str(ROOT/"scripts"/"render-bond-yield-hnx-monthly.py"),"--check"])
+print("PASS: 84 selected monthly secondary values, 43 exact/41 ranges, 21/23 months, strict source, missing months, no daily curve ingestion")
