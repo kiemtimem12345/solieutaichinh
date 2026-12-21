@@ -649,6 +649,62 @@
     }});
   }
 
+
+  // Selected secondary transaction yields from monthly reports. A tenor range
+  // is a distinct category; never use it as a single-tenor daily spot rate.
+  function renderHnxMonthlySecondaryReference() {
+    const canvas = $('#hnxMonthlySecondaryChart'), wrap = $('#hnxMonthlySecondaryWrap'), selector = $('#hnxSecondaryGroup');
+    if (!canvas || !wrap || !selector || typeof Chart === 'undefined') return;
+    const exact = ['6m','1','2','3','5','7','10','15','20','25','30'];
+    const ranges = ['3-5','5-7','7-10','10-15','15-20','20-25','25-30'];
+    const groups = [...exact,...ranges];
+    const colors = ['#64748b','#0e7490','#059669','#7c3aed','#b45309','#be123c','#2563eb','#9a3412','#0f766e','#a21caf','#4338ca',
+                    '#0284c7','#16a34a','#e11d48','#9333ea','#ea580c','#475569','#0d9488'];
+    const label = t => t==='6m'?'6 tháng':t.replace('-','–')+' năm';
+    const monthly = new Map();
+    document.querySelectorAll('#hnxMonthlySecondaryTable tbody tr[data-secondary-report-month]').forEach(row => {
+      const d = row.dataset.secondaryReportMonth;
+      if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(d) || d < '2025-01' || d >= localDataDay().slice(0,7) || monthly.has(d)) return;
+      const rates = new Map();
+      row.querySelectorAll('[data-tenor-group][data-yield-percent]').forEach(cell => {
+        const t=cell.dataset.tenorGroup, raw=cell.dataset.yieldPercent, y=Number(raw);
+        if (groups.includes(t) && /^\d{1,2}(?:\.\d{1,4})?$/.test(raw) && Number.isFinite(y) && y>0 && y<20 && !rates.has(t)) rates.set(t,raw);
+      });
+      monthly.set(d,rates);
+    });
+    if (!monthly.size) return;
+    const latest=[...monthly.keys()].sort().at(-1), months=[];
+    for (let y=2025,m=1;;) {
+      const d=y+'-'+String(m).padStart(2,'0');
+      if(d>latest) break;
+      months.push(d);
+      if(++m===13){m=1;y++;}
+    }
+    let chart;
+    const draw = () => {
+      if(chart) chart.destroy();
+      const selected = selector.value==='range'?ranges:selector.value==='all'?groups:exact;
+      const datasets=selected.filter(t=>[...monthly.values()].some(r=>r.has(t))).map(t=>({
+        label:label(t),group:t,data:months.map(d=>monthly.get(d)?.has(t)?Number(monthly.get(d).get(t)):null),
+        borderColor:colors[groups.indexOf(t)],backgroundColor:colors[groups.indexOf(t)],
+        showLine:false,spanGaps:false,pointRadius:4,pointHoverRadius:7,
+        pointStyle:ranges.includes(t)?'triangle':'circle'
+      }));
+      wrap.hidden=!datasets.length;
+      if(!datasets.length) return;
+      chart=new Chart(canvas,{type:'line',data:{labels:months.map(d=>d.slice(5)+'/'+d.slice(0,4)),datasets},options:{
+        responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:true},
+        plugins:{legend:{display:true,position:'bottom'},tooltip:{callbacks:{
+          label:ctx=>ctx.dataset.label+': '+monthly.get(months[ctx.dataIndex]).get(ctx.dataset.group).replace('.',',')+' %/năm'
+        }}},
+        scales:{x:{title:{display:true,text:'Tháng/năm (kỳ báo cáo)'},ticks:{maxTicksLimit:12,maxRotation:90,minRotation:45}},
+          y:{beginAtZero:false,title:{display:true,text:'%/năm'}}}
+      }});
+    };
+    selector.addEventListener('change',draw);
+    draw();
+  }
+
   async function loadFinancialRates() {
     const interestTable = $('#interestRatesTable');
     const interestUpdated = $('#interestRatesUpdated');
@@ -4733,6 +4789,7 @@
     loadBalanceOfPayments();
     loadOmoData();
   loadPolicyRates();
+    renderHnxMonthlySecondaryReference();
     renderHnxMonthlyPrimaryReference();
     renderKbnnAuctionReference();
     loadFinancialRates();
