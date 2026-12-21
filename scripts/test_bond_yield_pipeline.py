@@ -118,3 +118,56 @@ except ValueError:
 else:
     raise AssertionError("Primary auction method leaked into secondary curve")
 print("PASS: official primary candidate audited separately; cannot enter secondary snapshot")
+
+# Four individually cited public facts, not authorization to add a primary data feed.
+# The HTML is intentionally bounded and must match the registry evidence exactly.
+from html.parser import HTMLParser
+from urllib.parse import urlparse
+class ReferenceTableParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.records=[]
+        self.current=None
+        self.cells=[]
+        self.cell=False
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=="tr" and "data-auction-date" in a:
+            self.current={"date":a["data-auction-date"],"tenor_years":int(a["data-tenor-years"]),
+                          "rate_pct":float(a["data-rate-pct"]),"winning_volume_billion_vnd":int(a["data-winning-volume"])}
+            self.cells=[]
+        if self.current is not None:
+            if tag=="td":
+                self.cell=True
+                self.cells.append("")
+            if tag=="a":
+                assert a["target"]=="_blank" and a["rel"]=="noopener noreferrer"
+                self.current["source_url"]=a["href"]
+    def handle_data(self,value):
+        if self.current is not None and self.cell:
+            self.cells[-1]+=value
+    def handle_endtag(self,tag):
+        if tag=="td": self.cell=False
+        if tag=="tr" and self.current is not None:
+            r=self.current
+            assert self.cells[:4]==[date.fromisoformat(r["date"]).strftime("%d/%m/%Y"),
+              str(r["tenor_years"])+" năm",format(r["rate_pct"],".2f").replace(".",",")+"%",
+              format(r["winning_volume_billion_vnd"],",d").replace(",",".")]
+            self.records.append(r)
+            self.current=None
+
+ref=candidate["reference_display"]
+assert ref["method"]==candidate["method"] and ref["unit"]=="percent_per_year" and ref["volume_unit"]=="billion_vnd"
+expected_facts=[("2025-11-26",10,3.86,6050),("2026-12-09",10,4.33,1000),
+                ("2026-12-09",15,4.52,650),("2026-12-16",10,4.33,500)]
+assert [(r["date"],r["tenor_years"],r["rate_pct"],r["winning_volume_billion_vnd"]) for r in ref["observations"]]==expected_facts
+assert len(ref["observations"])==4 and len({r["date"] for r in ref["observations"]})==3
+assert all(r["rate_pct"]>0 and r["winning_volume_billion_vnd"]>0 and
+           urlparse(r["source_url"]).netloc=="vst.mof.gov.vn" and
+           any(r["source_url"]==a["url"] and r["date"]==a["auction_date"] for a in candidate["verified_examples"])
+           for r in ref["observations"])
+parser=ReferenceTableParser()
+parser.feed((ROOT/"index.html").read_text())
+assert parser.records==list(reversed(ref["observations"]))
+assert not any(r.get("method")==ref["method"] for r in current.get("bond_yield_history",[]))
+print("PASS: four bounded official references, exact dates/units/values/source links, no unawarded or secondary points")
