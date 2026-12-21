@@ -7,7 +7,7 @@
   <title>Dữ Liệu Kinh Tế Việt Nam</title>
   <link rel="stylesheet" href="assets/styles.css?v=macro-summary-v1">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-  <script src="assets/app.js?v=bond-yield-history-v2-dlkt" defer></script>
+  <script src="assets/app.js?v=bond-yield-history-v3-kbnn-reference" defer></script>
 </head>
 <body>
   <aside class="site-sidebar" id="siteSidebar">
@@ -131,7 +131,19 @@
           <p class="muted" id="bondChartNote">Biểu đồ dựa trên các quan sát lịch sử được API trả về.</p>
         </div>
       </div>
-      <p class="notice">Nguồn đấu thầu: HNX/VBMA; số phát hành doanh nghiệp, lãi suất bình quân và lợi suất thứ cấp được trình bày tách biệt bên dưới, theo đúng kỳ nguồn.</p>
+      <div class="currency-panel" id="kbnnAuctionReference">
+        <div class="currency-panel-heading"><div><h3>Lãi suất trúng thầu theo phiên — Kho bạc Nhà nước</h3><p class="muted">Mẫu đối chiếu từ 3 thông báo chính thức, không phải chuỗi lịch sử đầy đủ hoặc lợi suất giao dịch thứ cấp.</p></div><span class="status-pill neutral">Kiểm chứng: 21/12/2026</span></div>
+        <div class="chart-canvas-wrap" id="kbnnAuctionWrap" hidden><canvas id="kbnnAuctionChart" role="img" aria-label="Các điểm lãi suất trúng thầu Kho bạc Nhà nước theo ngày phiên, phần trăm trên năm"></canvas></div>
+        <p class="muted small">Chỉ biểu diễn điểm trúng thầu đã kiểm chứng, không nối qua dữ liệu thiếu. Ngày phiên theo văn bản, không phải ngày thanh toán. Các kỳ hạn không trúng thầu không có điểm lợi suất.</p>
+        <div class="table-scroll" id="kbnnAuctionReferenceTable"><table><thead><tr><th>Ngày phiên</th><th>Kỳ hạn</th><th>Lãi suất (%/năm)</th><th>Khối lượng trúng (tỷ đồng)</th><th>Nguồn văn bản</th></tr></thead><tbody>
+            <tr data-auction-date="2026-12-16" data-tenor-years="10" data-rate-pct="4.33" data-winning-volume="500"><td>16/12/2026</td><td>10 năm</td><td>4,33%</td><td>500</td><td><a href="https://vst.mof.gov.vn/webcenter/portal/kbnn/r/l/cm21009?dDocName=KBNN226635&amp;dID=239892" target="_blank" rel="noopener noreferrer">Kho bạc Nhà nước</a></td></tr>
+            <tr data-auction-date="2026-12-09" data-tenor-years="15" data-rate-pct="4.52" data-winning-volume="650"><td>09/12/2026</td><td>15 năm</td><td>4,52%</td><td>650</td><td><a href="https://vst.mof.gov.vn/webcenter/portal/kbnn/r/l/cm21009?dDocName=KBNN226600&amp;dID=239852" target="_blank" rel="noopener noreferrer">Kho bạc Nhà nước</a></td></tr>
+            <tr data-auction-date="2026-12-09" data-tenor-years="10" data-rate-pct="4.33" data-winning-volume="1000"><td>09/12/2026</td><td>10 năm</td><td>4,33%</td><td>1.000</td><td><a href="https://vst.mof.gov.vn/webcenter/portal/kbnn/r/l/cm21009?dDocName=KBNN226600&amp;dID=239852" target="_blank" rel="noopener noreferrer">Kho bạc Nhà nước</a></td></tr>
+            <tr data-auction-date="2025-11-26" data-tenor-years="10" data-rate-pct="3.86" data-winning-volume="6050"><td>26/11/2025</td><td>10 năm</td><td>3,86%</td><td>6.050</td><td><a href="https://vst.mof.gov.vn/webcenter/portal/kbnn/r/l/cm21009?dDocName=KBNN222577&amp;dID=235529" target="_blank" rel="noopener noreferrer">Kho bạc Nhà nước</a></td></tr>
+        </tbody></table></div>
+        <p class="small muted">Nguồn: <a href="https://vst.mof.gov.vn/webcenter/portal/kbnn/r/o/tpcp/kqph" target="_blank" rel="noopener noreferrer">Cổng thông tin Kho bạc Nhà nước — Kết quả phát hành TPCP</a>. Trích dẫn riêng từng quan sát đã đối chiếu; chưa tự động thu thập.</p>
+      </div>
+      <p class="notice">Nguồn đấu thầu: HNX/VBMA/Bộ Tài chính – Kho bạc Nhà nước; số phát hành doanh nghiệp, lãi suất bình quân và lợi suất thứ cấp được trình bày tách biệt bên dưới, theo đúng kỳ nguồn.</p>
     </section>
 
 
