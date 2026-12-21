@@ -373,6 +373,12 @@
         "audit": "4 instruments; 1 award; 3 no-award"
       },
       {
+        "auction_date": "2026-12-09",
+        "url": "https://vst.mof.gov.vn/webcenter/portal/kbnn/r/l/cm21009?dDocName=KBNN226600&dID=239852",
+        "format": "scanned PDF in official viewer",
+        "audit": "3 instruments; 2 awards; 1 no-award"
+      },
+      {
         "auction_date": "2026-12-16",
         "url": "https://vst.mof.gov.vn/webcenter/portal/kbnn/r/l/cm21009?dDocName=KBNN226635&dID=239892",
         "format": "scanned PDF in official viewer",
@@ -380,11 +386,50 @@
       }
     ],
     "status": "official_primary_documents_accessible_in_browser; local_audit_pass; full_history_and_current_open_data_scope_unverified",
-    "catalog_limitations": "Filter 09-16 Dec 2026 returned 8 entries including 2 auctions; Jan 2025 returned no entries; full 2025 filter showed 19 pages, but last-page control reset filter to 19/97 and displayed Feb-Mar 2026. Verify dates on every result, avoid assuming pagination or complete coverage.",
+    "catalog_limitations": "Filter 09-16 Dec 2026 returned 8 entries including 2 auctions; Jan 2025 returned no entries; full 2025 filter showed 19 pages, but last-page control reset filter to 19/97 and displayed Feb-Mar 2026. Verify dates on every result, avoid assuming pagination or complete coverage. Feb 2025 also returned no entries; official RSS link rendered Page Not Found. No verified complete history or official recurring feed.",
     "approved": false,
     "automated_access_approved": false,
     "secondary_curve_eligible": false,
     "permission_reference": null,
-    "reopen": "Confirm 2025 open-data item scope and retrieval permission; prove historical coverage and permitted low-frequency retrieval. Separate primary-only workflow with auction date from title, per-bond code, winning rate percent/year and positive allocated volume. Do not mix with secondary, coupon or repo."
+    "reopen": "Confirm 2025 open-data item scope and retrieval permission; prove historical coverage and permitted low-frequency retrieval. Separate primary-only workflow with auction date from title, per-bond code, winning rate percent/year and positive allocated volume. Do not mix with secondary, coupon or repo.",
+    "reference_display": {
+      "scope": "Four individually cited factual auction awards from three public notices; not a data feed, complete history or approval to ingest the source.",
+      "reviewed_on": "2026-12-21",
+      "method": "kbnn_primary_auction_winning",
+      "unit": "percent_per_year",
+      "volume_unit": "billion_vnd",
+      "legal_context": "Article 43 of consolidated Law on Electronic Transactions 36/VBHN-VPQH (2026): open-data reuse with attribution subject to other law. The historical MOF list named government debt issuance rates; the current 2826 annex remains unverified. Article 30(2) of Circular 111/2018/TT-BTC requires publication of auction results. Limited factual references only, no bulk ingestion authorization.",
+      "legal_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/36-vbhn-vpqh.pdf#page=20",
+      "observations": [
+        {
+          "date": "2025-11-26",
+          "tenor_years": 10,
+          "rate_pct": 3.86,
+          "winning_volume_billion_vnd": 6050,
+          "source_url": "https://vst.mof.gov.vn/webcenter/portal/kbnn/r/l/cm21009?dDocName=KBNN222577&dID=235529"
+        },
+        {
+          "date": "2026-12-09",
+          "tenor_years": 10,
+          "rate_pct": 4.33,
+          "winning_volume_billion_vnd": 1000,
+          "source_url": "https://vst.mof.gov.vn/webcenter/portal/kbnn/r/l/cm21009?dDocName=KBNN226600&dID=239852"
+        },
+        {
+          "date": "2026-12-09",
+          "tenor_years": 15,
+          "rate_pct": 4.52,
+          "winning_volume_billion_vnd": 650,
+          "source_url": "https://vst.mof.gov.vn/webcenter/portal/kbnn/r/l/cm21009?dDocName=KBNN226600&dID=239852"
+        },
+        {
+          "date": "2026-12-16",
+          "tenor_years": 10,
+          "rate_pct": 4.33,
+          "winning_volume_billion_vnd": 500,
+          "source_url": "https://vst.mof.gov.vn/webcenter/portal/kbnn/r/l/cm21009?dDocName=KBNN226635&dID=239892"
+        }
+      ]
+    }
   }
 }
