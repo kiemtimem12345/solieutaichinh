@@ -50,6 +50,27 @@ const server=http.createServer((req,res)=>{
     assert.equal(legacy.min,Date.parse('2025-01-01'));assert.equal(legacy.percent,'%/năm');
     assert.ok(await page.locator('#bondCombinedTable tbody tr').count()>=4);
     assert.ok(await page.locator('#bondYieldsTable').count()===1);
+    const monthly=await page.evaluate(()=>{
+      const c=window.Chart.getChart(document.getElementById('hnxMonthlyPrimaryChart'));
+      return {labels:c.data.labels,unit:c.options.scales.y.title.text,series:c.data.datasets.map(s=>({name:s.label,data:s.data,spanGaps:s.spanGaps}))};
+    });
+    const ref=JSON.parse(fs.readFileSync('config/bond-yield-sources.json','utf8')).primary_monthly_reference;
+    assert.equal(monthly.labels.length,23);
+    assert.equal(monthly.labels[0],'01/2025');assert.equal(monthly.labels.at(-1),'11/2026');
+    assert.equal(monthly.unit,'%/năm');assert.equal(monthly.series.length,6);
+    assert.equal(monthly.series.flatMap(s=>s.data).filter(v=>v!==null).length,82);
+    for(const t of ref.tenor_years){
+      const series=monthly.series.find(s=>s.name===t+' năm');
+      assert.equal(series.spanGaps,false);
+      assert.deepEqual(series.data,ref.observations.map(r=>r.rates_bps[String(t)]===undefined?null:r.rates_bps[String(t)]/100));
+    }
+    assert.equal(monthly.series.find(s=>s.name==='30 năm').data[3],null);
+    assert.equal(monthly.series.find(s=>s.name==='10 năm').data.at(-1),4.38);
+    assert.equal(await page.locator('#bondYieldsTable tbody tr').count(),23);
+    assert.equal(await page.locator('#bondYieldsTable td[data-rate-bps]').count(),82);
+    assert.equal(await page.locator('#bondYieldMethod option[value="hnx_primary_report_monthly"]').count(),0);
+    assert.equal(await page.locator('#bondYieldsChart').count(),0);
+    console.log('PASS: 23 official monthly reference periods, 82 rates, 6 tenors, real chart, axis unit, missing gaps, no legacy blank chart or secondary mixing');
     const kbnn=await page.evaluate(()=>{
       const c=window.Chart.getChart(document.getElementById('kbnnAuctionChart'));
       return {type:c.config.type,min:c.options.scales.x.min,unit:c.options.scales.y.title.text,

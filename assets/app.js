@@ -606,10 +606,51 @@
     }});
   }
 
+  // Monthly primary rates: display the report month, never a fabricated session date.
+  function renderHnxMonthlyPrimaryReference() {
+    const canvas = $('#hnxMonthlyPrimaryChart'), wrap = $('#hnxMonthlyPrimaryWrap');
+    if (!canvas || !wrap || typeof Chart === 'undefined') return;
+    const tenors = [3,5,10,15,20,30];
+    const colors = ['#7c3aed','#059669','#2563eb','#b45309','#be123c','#0e7490'];
+    const monthly = new Map();
+    document.querySelectorAll('#bondYieldsTable tbody tr[data-report-month]').forEach(row => {
+      const d = row.dataset.reportMonth;
+      if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(d) || d < '2025-01' ||
+          d >= localDataDay().slice(0,7) || monthly.has(d)) return;
+      const rates = new Map();
+      row.querySelectorAll('td[data-tenor-years][data-rate-bps]').forEach(cell => {
+        const t = Number(cell.dataset.tenorYears), bp = Number(cell.dataset.rateBps);
+        if (tenors.includes(t) && Number.isInteger(bp) && bp > 0 && bp < 2000 && !rates.has(t)) rates.set(t,bp/100);
+      });
+      if (rates.size) monthly.set(d,rates);
+    });
+    if (!monthly.size) return;
+    const latest = [...monthly.keys()].sort().at(-1), months=[];
+    for (let y=2025,m=1; ; ) {
+      const d=y+'-'+String(m).padStart(2,'0');
+      if (d>latest) break;
+      months.push(d);
+      if (++m===13) {m=1;y++;}
+    }
+    const datasets=tenors.filter(t=>[...monthly.values()].some(r=>r.has(t))).map(t=>({
+      label:t+' năm',data:months.map(d=>monthly.get(d)?.get(t)??null),
+      borderColor:colors[tenors.indexOf(t)],backgroundColor:colors[tenors.indexOf(t)],
+      spanGaps:false,tension:0,pointRadius:3,pointHoverRadius:6,borderWidth:2
+    }));
+    wrap.hidden=false;
+    new Chart(canvas,{type:'line',data:{labels:months.map(d=>d.slice(5)+'/'+d.slice(0,4)),datasets},options:{
+      responsive:true,maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:true,position:'bottom'},tooltip:{callbacks:{
+        label:ctx=>ctx.dataset.label+': '+fmt(ctx.parsed.y,2)+' %/năm'
+      }}},
+      scales:{x:{title:{display:true,text:'Tháng/năm (kỳ báo cáo)'},ticks:{maxTicksLimit:12,maxRotation:90,minRotation:45}},
+        y:{beginAtZero:false,title:{display:true,text:'%/năm'}}}
+    }});
+  }
+
   async function loadFinancialRates() {
-    const bondTable = $('#bondYieldsTable');
     const interestTable = $('#interestRatesTable');
-    const bondUpdated = $('#bondYieldsUpdated');
     const interestUpdated = $('#interestRatesUpdated');
     try {
       const response = await fetchDataFile('financial-rates.json');
@@ -627,15 +668,11 @@
           <tr><td><strong>${escapeHtml(item.name)}</strong></td><td>${fmt(item.value, 4)}</td><td>${escapeHtml(item.unit)}</td><td>${escapeHtml(dateFmt(item.date))}</td><td>${escapeHtml(item.source)}</td></tr>`).join('')}</tbody></table>`
         : '<div class="empty-state"><h3>Chưa có dữ liệu</h3><p>Snapshot không có chuỗi phù hợp cho danh mục này.</p></div>';
 
-      const bonds = valid.filter(item => item.category === 'bond').sort((a, b) => a.id - b.id);
       const rates = valid.filter(item => item.category === 'interest').sort((a, b) => a.id - b.id);
-      if (bondTable) bondTable.innerHTML = renderTable(bonds);
       if (interestTable) interestTable.innerHTML = renderTable(rates);
-      const updatedText = 'Snapshot: ' + dateFmt(snapshot.fetchedAt);
-      if (bondUpdated) { bondUpdated.textContent = 'Kỳ dữ liệu: ' + dateFmt(bonds.map(x=>x.date).sort().at(-1)); bondUpdated.className = 'status-pill neutral'; }
       if (interestUpdated) { const d=rates.map(x=>x.date).sort().at(-1); interestUpdated.textContent = 'Kỳ dữ liệu: ' + dateFmt(d); interestUpdated.className = 'status-pill ' + (Date.now()-Date.parse(d)>7*86400000?'warning':'neutral'); }
 
-      const chartState = { bond: null, interest: null };
+      const chartState = { interest: null };
       const renderHistoryChart = (category, rows, canvasId, rangeId, noteId) => {
         const canvas = document.getElementById(canvasId);
         const rangeControl = document.getElementById(rangeId);
@@ -695,12 +732,9 @@
         draw();
       };
       renderHistoryChart('interest', rates, 'interestRatesChart', 'interestChartRange', 'interestChartNote');
-      renderHistoryChart('bond', bonds, 'bondYieldsChart', 'bondChartRange', 'bondChartNote');
     } catch (error) {
       const message = '<div class="empty-state"><h3>Chưa tải được dữ liệu</h3><p>Kiểm tra data/financial-rates.json và trạng thái workflow GitHub Actions.</p></div>';
-      if (bondTable) bondTable.innerHTML = message;
       if (interestTable) interestTable.innerHTML = message;
-      if (bondUpdated) { bondUpdated.textContent = 'Chưa có dữ liệu'; bondUpdated.className = 'status-pill neutral'; }
       if (interestUpdated) { interestUpdated.textContent = 'Chưa có dữ liệu'; interestUpdated.className = 'status-pill neutral'; }
       console.error('[financial-rates]', error);
     }
@@ -4699,6 +4733,7 @@
     loadBalanceOfPayments();
     loadOmoData();
   loadPolicyRates();
+    renderHnxMonthlyPrimaryReference();
     renderKbnnAuctionReference();
     loadFinancialRates();
     loadBondMarketSeries();
