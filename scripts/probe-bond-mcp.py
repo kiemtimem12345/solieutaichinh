@@ -31,14 +31,30 @@ START = dt.date(2025, 1, 1)
 class ProbeError(Exception):
     """Only locally defined, redacted status codes may become public."""
 
+    def __init__(self, status, *, phase=None, http_status=None):
+        super().__init__(status)
+        self.phase = phase
+        self.http_status = http_status
+
+    def diagnostic(self):
+        result = {"status": str(self), "data_calls": 0,
+                  "automated_collection_approved": False}
+        # Only allow fixed protocol stages and numeric HTTP status. Never
+        # include headers, response body, token, session ID, or remote error text.
+        if self.phase in {"initialize", "notifications/initialized", "tools/list"}:
+            result["phase"] = self.phase
+        if type(self.http_status) is int and 100 <= self.http_status <= 599:
+            result["http_status"] = self.http_status
+        return result
+
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
 
 
-def fail(status):
-    raise ProbeError(status)
+def fail(status, *, phase=None, http_status=None):
+    raise ProbeError(status, phase=phase, http_status=http_status)
 
 
 def decode_response(response, expected_id):
@@ -120,16 +136,16 @@ class Client:
         except urllib.error.HTTPError as err:
             # Do not print the exception text, auth headers, redirect URL, or response body.
             if err.code in (401, 403):
-                fail("authentication_or_access_denied")
+                fail("authentication_or_access_denied", phase=method, http_status=err.code)
             if err.code == 429:
-                fail("rate_limited")
+                fail("rate_limited", phase=method, http_status=err.code)
             if 300 <= err.code < 400:
-                fail("redirect_refused")
-            fail("http_failure")
+                fail("redirect_refused", phase=method, http_status=err.code)
+            fail("http_failure", phase=method, http_status=err.code)
         except (urllib.error.URLError, TimeoutError, OSError):
-            fail("network_or_tls_failure")
+            fail("network_or_tls_failure", phase=method)
         except (UnicodeError, ValueError):
-            fail("invalid_json_response")
+            fail("invalid_json_response", phase=method)
 
     def discover(self):
         init = self.post("initialize", 1, {"protocolVersion": PROTOCOL, "capabilities": {},
@@ -236,12 +252,17 @@ def selftest():
     assert mock.sent[2][2]["Mcp-session-id"] == "synthetic-sid"
     assert mock.sent[2][2]["Mcp-protocol-version"] == PROTOCOL
     checks = 1
-    def rejected(fn, status):
+    def rejected(fn, status, phase=None, http_status=None):
         nonlocal checks
         try:
             fn()
         except ProbeError as e:
             assert str(e) == status, str(e)
+            details = e.diagnostic()
+            assert details.get("phase") == phase
+            assert details.get("http_status") == http_status
+            assert details["data_calls"] == 0 and not details["automated_collection_approved"]
+            assert "synthetic" not in json.dumps(details) and "do not expose" not in json.dumps(details)
             checks += 1
         else:
             raise AssertionError("Should refuse " + status)
@@ -250,7 +271,15 @@ def selftest():
         class Denied:
             def open(self, req, timeout):
                 raise urllib.error.HTTPError(req.full_url, code, "do not expose", {}, None)
-        rejected(lambda: Client("synthetic", Denied()).discover(), status)
+        rejected(lambda: Client("synthetic", Denied()).discover(), status, "initialize", code)
+    for rejected_stage, code in [("notifications/initialized", 401), ("tools/list", 403)]:
+        class StageDenied(Mock):
+            def open(self, req, timeout):
+                if json.loads(req.data)["method"] == rejected_stage:
+                    raise urllib.error.HTTPError(req.full_url, code, "do not expose", {}, None)
+                return super().open(req, timeout)
+        rejected(lambda: Client("synthetic", StageDenied()).discover(),
+                 "authentication_or_access_denied", rejected_stage, code)
     rejected(lambda: Client(""), "invalid_or_missing_token")
     rejected(lambda: Client("bad\nheader"), "invalid_or_missing_token")
     rejected(lambda: Client("synthetic", Mock()).post("tools/call", 3, {}), "method_not_allowed")
@@ -291,7 +320,7 @@ def main():
     try:
         print(json.dumps(Client(token).discover(), ensure_ascii=False, indent=2))
     except ProbeError as e:
-        print(json.dumps({"status":str(e), "data_calls":0, "automated_collection_approved":False}))
+        print(json.dumps(e.diagnostic()))
         return 2
     except Exception:
         # Keep credential/remote response details out of CI logs.
