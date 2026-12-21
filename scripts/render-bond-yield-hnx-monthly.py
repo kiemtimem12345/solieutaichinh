@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Render reviewed HNX monthly factual references, offline only. Never fetch or ingest."""
+"""Render reviewed HNX monthly primary and selected secondary factual references, offline only."""
 import argparse
 from datetime import date
 from pathlib import Path
 from html import escape
 import json
+from decimal import Decimal
 import re
 from urllib.parse import urlsplit, parse_qs
 
@@ -13,6 +14,12 @@ START="<!-- BEGIN HNX PRIMARY MONTHLY REFERENCE -->"
 END="<!-- END HNX PRIMARY MONTHLY REFERENCE -->"
 TENORS=(3,5,10,15,20,30)
 METHOD="hnx_primary_report_monthly"
+SECONDARY_METHOD="hnx_secondary_report_selected_monthly"
+SECONDARY_START="<!-- BEGIN HNX SECONDARY MONTHLY REFERENCE -->"
+SECONDARY_END="<!-- END HNX SECONDARY MONTHLY REFERENCE -->"
+EXACT=("6m","1","2","3","5","7","10","15","20","25","30")
+RANGES=("3-5","5-7","7-10","10-15","15-20","20-25","25-30")
+
 
 def period_key(value):
     if not isinstance(value,str) or not re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])",value):
@@ -100,18 +107,89 @@ def render(ref,today=None):
       </div>
       {END}'''
 
+def validate_secondary(ref,today=None):
+    today=today or date.today()
+    if ref.get("method")!=SECONDARY_METHOD or ref.get("unit")!="percent_per_year" or ref.get("period_type")!="reported_month":
+        raise ValueError("Wrong selected secondary method or unit")
+    if any(ref.get(k) is not False for k in ("approved","automated_access_approved","secondary_curve_eligible")):
+        raise ValueError("Selected report facts only, no daily curve or collector approval")
+    records=ref.get("observations")
+    if not isinstance(records,list) or not records:
+        raise ValueError("No evidence records")
+    last=period_key(today.strftime("%Y-%m"))
+    prev=period_key("2025-01")-1
+    urls=set()
+    count=0
+    for r in records:
+        k=period_key(r["period"])
+        if k!=prev+1 or k>=last:
+            raise ValueError("Use consecutive reported months; preserve explicit gaps, no incomplete month")
+        if set(r)-{"period","source_url","yields_percent","note"}:
+            raise ValueError("Unexpected secondary reference field")
+        url=official_article(r["source_url"])
+        if url in urls:
+            raise ValueError("Duplicate report URL")
+        rates=r["yields_percent"]
+        if not isinstance(rates,dict) or (not rates and not r.get("note")):
+            raise ValueError("Missing observations need explicit note")
+        for t,v in rates.items():
+            if t not in EXACT+RANGES or not isinstance(v,str) or not re.fullmatch(r"\d{1,2}(?:\.\d{1,4})?",v) or not Decimal(0)<Decimal(v)<Decimal(20):
+                raise ValueError("Yield must be positive printed percentage, exact or explicit tenor group")
+        count+=len(rates)
+        urls.add(url)
+        prev=k
+    if not count:
+        raise ValueError("No verified observations")
+    return records
+
+def label_group(t):
+    return "6 tháng" if t=="6m" else t.replace("-","–")+" năm"
+
+def render_secondary(ref,today=None):
+    rows=validate_secondary(ref,today)
+    month=lambda s:s[5:]+"/"+s[:4]
+    available=[r for r in rows if r["yields_percent"]]
+    exact_count=sum(t in EXACT for r in rows for t in r["yields_percent"])
+    range_count=sum(t in RANGES for r in rows for t in r["yields_percent"])
+    body=[]
+    for r in reversed(rows):
+        rates=r["yields_percent"]
+        def cell(groups):
+            return " · ".join(f'<span data-tenor-group="{t}" data-yield-percent="{rates[t]}">{label_group(t)}: {rates[t].replace(".",",")}%</span>' for t in groups if t in rates) or "—"
+        url=r["source_url"]
+        source="UBCKNN (HNX)" if urlsplit(url).hostname=="ssc.gov.vn" else "HNX"
+        note=f'<small class="muted">{escape(r["note"])}</small>' if r.get("note") else ""
+        body.append(f'<tr data-secondary-report-month="{r["period"]}"><td>{month(r["period"])}</td><td>{cell(EXACT)}</td><td>{cell(RANGES)}</td><td><a href="{escape(url,quote=True)}" target="_blank" rel="noopener noreferrer">{source}</a>{note}</td></tr>')
+    return f"""{SECONDARY_START}
+      <div class="currency-panel" id="hnxMonthlySecondaryPanel">
+        <div class="currency-panel-heading"><div><h3>Lợi suất giao dịch trái phiếu Chính phủ — bản tin tháng HNX (thứ cấp)</h3><p class="muted">Các mức lợi suất giao dịch được HNX nêu khi báo cáo biến động theo tháng; không phải đường cong spot cuối ngày, không phải toàn bộ kỳ hạn mỗi tháng.</p></div><span class="status-pill neutral">Kỳ cuối có số: {month(available[-1]["period"])}</span></div>
+        <label class="chart-range-label">Hiển thị <select id="hnxSecondaryGroup" aria-label="Chọn kỳ hạn lợi suất giao dịch HNX"><option value="exact" selected>Kỳ hạn đơn</option><option value="range">Nhóm kỳ hạn</option><option value="all">Tất cả kỳ hạn và nhóm</option></select></label>
+        <div class="chart-canvas-wrap" id="hnxMonthlySecondaryWrap" hidden><canvas id="hnxMonthlySecondaryChart" role="img" aria-label="Các điểm lợi suất giao dịch được nêu trong bản tin tháng HNX"></canvas></div>
+        <p class="muted" id="hnxMonthlySecondaryNote">{exact_count+range_count} mức được nêu trong {len(available)}/{len(rows)} tháng, {month(rows[0]["period"])}–{month(rows[-1]["period"])}: {exact_count} kỳ hạn đơn, {range_count} nhóm kỳ hạn. Chỉ hiện điểm có chứng cứ, không nối qua ô thiếu, không quy nhóm thành kỳ hạn đơn.</p>
+        <details><summary>Xem bảng lợi suất theo tháng và nguồn</summary><div class="table-scroll" id="hnxMonthlySecondaryTable"><table><thead><tr><th>Kỳ báo cáo</th><th>Kỳ hạn đơn (%/năm)</th><th>Nhóm kỳ hạn (%/năm)</th><th>Nguồn</th></tr></thead><tbody>
+{chr(10).join(body)}
+        </tbody></table></div></details>
+        <p class="small muted">Nguồn: bản tin công khai HNX / UBCKNN, số liệu chọn lọc. Một số mức được công bố dưới dạng xấp xỉ. Kỳ thiếu để trống; không thay thế chuỗi giao dịch hằng ngày hoặc lãi suất sơ cấp. Chưa duyệt thu thập tự động.</p>
+      </div>
+      {SECONDARY_END}"""
+
+def replace_block(original,start,end,body):
+    if original.count(start)!=1 or original.count(end)!=1 or original.index(start)>original.index(end):
+        raise ValueError("Unique monthly reference block required")
+    before,rest=original.split(start,1)
+    _,after=rest.split(end,1)
+    return before+body+after
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     g=ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--check",action="store_true")
     g.add_argument("--write",action="store_true")
     args=ap.parse_args()
-    ref=json.loads((ROOT/"config/bond-yield-sources.json").read_text())["primary_monthly_reference"]
+    registry=json.loads((ROOT/"config/bond-yield-sources.json").read_text())
     path=ROOT/"index.html"; original=path.read_text()
-    if original.count(START)!=1 or original.count(END)!=1 or original.index(START)>original.index(END):
-        raise ValueError("Unique monthly reference block required")
-    before,rest=original.split(START,1); _,after=rest.split(END,1)
-    updated=before+render(ref)+after
+    updated=replace_block(original,START,END,render(registry["primary_monthly_reference"]))
+    updated=replace_block(updated,SECONDARY_START,SECONDARY_END,render_secondary(registry["secondary_monthly_reference"]))
     if args.check:
         if updated!=original:
             raise SystemExit("Monthly reference HTML differs from reviewed registry. Run --write and review diff.")
