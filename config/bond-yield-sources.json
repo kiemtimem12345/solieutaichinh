@@ -431,5 +431,263 @@
         }
       ]
     }
+  },
+  "primary_monthly_reference": {
+    "method": "hnx_primary_report_monthly",
+    "unit": "percent_per_year",
+    "period_type": "reported_month",
+    "source_name": "HNX — bản tin thị trường TPCP; UBCKNN đăng lại khi có",
+    "reviewed_on": "2026-12-21",
+    "scope": "Bounded manually verified factual citations in public official press notices (not a bulk data feed or daily series). Exact month and rate, no synthetic auction date, coupon, average or secondary yield.",
+    "verification": "Read official or officially republished search-indexed text; direct HNX archive previously unreachable in browser. April mapping independently corroborated. No whole articles or tables reproduced.",
+    "approved": false,
+    "automated_access_approved": false,
+    "secondary_curve_eligible": false,
+    "tenor_years": [
+      3,
+      5,
+      10,
+      15,
+      20,
+      30
+    ],
+    "observations": [
+      {
+        "period": "2025-01",
+        "source_url": "https://ebonds.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60020462-0.html",
+        "rates_bps": {
+          "5": 210,
+          "10": 283,
+          "15": 298,
+          "20": 305,
+          "30": 325
+        },
+        "note": "Bản tin tháng ghi mức lãi suất huy động theo kỳ hạn, không nêu chính xác ngày từng phiên."
+      },
+      {
+        "period": "2025-02",
+        "source_url": "https://www.hnx.vn/vi-vn/m-tin-tuc-hnx/Government%20bond%20market%20February%202025%20mobilized%20VND29129%20billion%20through%20bidding%20secondary%20transaction%20value%20increased%20by%202814%20compared%20to%20January-60020588-0.html",
+        "rates_bps": {
+          "10": 297,
+          "15": 300,
+          "30": 328
+        }
+      },
+      {
+        "period": "2025-03",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60020765-0.html",
+        "rates_bps": {
+          "5": 215,
+          "10": 296,
+          "15": 305,
+          "30": 328
+        }
+      },
+      {
+        "period": "2025-04",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60020996-0.html",
+        "rates_bps": {
+          "5": 231,
+          "10": 305,
+          "15": 310
+        },
+        "note": "Bản tin ghi ba kỳ hạn nhưng bốn số; 5Y/10Y/15Y khớp bản tin ngày 29/04/2025 đối chiếu. Không gán số thừa 3,28% cho 30Y.",
+        "corroboration_url": "https://thoibaonganhang.vn/diem-lai-thong-tin-kinh-te-truoc-nghi-le-304-163671.html"
+      },
+      {
+        "period": "2025-05",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60021129-0.html",
+        "rates_bps": {
+          "5": 241,
+          "10": 308,
+          "15": 320,
+          "30": 330
+        }
+      },
+      {
+        "period": "2025-06",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60021294-0.html",
+        "rates_bps": {
+          "5": 259,
+          "10": 318,
+          "15": 327,
+          "30": 340
+        }
+      },
+      {
+        "period": "2025-07",
+        "source_url": "https://www.hnx.vn/vi-vn/chi-tiet-tin-60021416-0.html",
+        "rates_bps": {
+          "5": 275,
+          "10": 329,
+          "15": 340,
+          "30": 345
+        }
+      },
+      {
+        "period": "2025-08",
+        "source_url": "https://ssc.gov.vn/webcenter/portal/ubck/pages_r/l/chitit?dDocName=APPSSCGOVVN1620158686",
+        "rates_bps": {
+          "5": 280,
+          "10": 345,
+          "15": 345,
+          "30": 347
+        },
+        "note": "Bản tin HNX được UBCKNN đăng lại."
+      },
+      {
+        "period": "2025-09",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60021647-0.html",
+        "rates_bps": {
+          "5": 303,
+          "10": 359,
+          "30": 364
+        }
+      },
+      {
+        "period": "2025-10",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60021792-0.html",
+        "rates_bps": {
+          "5": 314,
+          "10": 380,
+          "15": 385,
+          "30": 389
+        }
+      },
+      {
+        "period": "2025-11",
+        "source_url": "https://ssc.gov.vn/webcenter/portal/ubck/pages_r/l/chitit?dDocName=APPSSCGOVVN1620161537",
+        "rates_bps": {
+          "5": 316,
+          "10": 386
+        },
+        "note": "Bản tin HNX được UBCKNN đăng lại; chỉ chọn lãi suất TPCP do KBNN phát hành."
+      },
+      {
+        "period": "2025-12",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60022163-0.html",
+        "rates_bps": {
+          "5": 320,
+          "10": 400,
+          "30": 413
+        }
+      },
+      {
+        "period": "2026-01",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60022299-0.html",
+        "rates_bps": {
+          "5": 330,
+          "10": 404,
+          "15": 412
+        }
+      },
+      {
+        "period": "2026-02",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60022394-0.html",
+        "rates_bps": {
+          "10": 409
+        },
+        "note": "Bản tin nêu chỉ 10Y trúng thầu; không điền 0 ở kỳ hạn khác."
+      },
+      {
+        "period": "2026-03",
+        "source_url": "https://congbothongtin.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60022527-0.html",
+        "rates_bps": {
+          "5": 360,
+          "10": 411,
+          "15": 420
+        }
+      },
+      {
+        "period": "2026-04",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60022678-0.html",
+        "rates_bps": {
+          "5": 386,
+          "10": 416,
+          "15": 425,
+          "30": 445
+        }
+      },
+      {
+        "period": "2026-05",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60022823-0.html",
+        "rates_bps": {
+          "3": 349,
+          "5": 400,
+          "10": 425,
+          "15": 427,
+          "30": 450
+        }
+      },
+      {
+        "period": "2026-06",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60023015-0.html",
+        "rates_bps": {
+          "3": 352,
+          "5": 418,
+          "10": 435,
+          "15": 440,
+          "30": 458
+        }
+      },
+      {
+        "period": "2026-07",
+        "source_url": "https://forum.hnx.vn/vi-vn/chi-tiet-tin-60023234-0.html",
+        "rates_bps": {
+          "3": 355,
+          "5": 420,
+          "10": 436,
+          "15": 450,
+          "30": 459
+        }
+      },
+      {
+        "period": "2026-08",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60023435-0.html",
+        "rates_bps": {
+          "5": 425,
+          "10": 441,
+          "15": 455,
+          "30": 460
+        }
+      },
+      {
+        "period": "2026-09",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60023583-0.html",
+        "rates_bps": {
+          "5": 427,
+          "10": 443,
+          "30": 462
+        }
+      },
+      {
+        "period": "2026-10",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60023812-0.html",
+        "rates_bps": {
+          "3": 355,
+          "5": 427,
+          "10": 443
+        }
+      },
+      {
+        "period": "2026-11",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60024023-0.html",
+        "rates_bps": {
+          "5": 422,
+          "10": 438,
+          "15": 455
+        }
+      }
+    ],
+    "source_reference_only": [
+      {
+        "url": "https://vst.mof.gov.vn/webcenter/ShowProperty?nodeId=%2FUCM56%2FKBNN220003%2F%2FidcPrimaryFile&revision=latestreleased&rid=1#page=3",
+        "note": "KBNN official chart 02/01–30/07/2025; graph positions only, no estimated rate imported."
+      },
+      {
+        "url": "https://asianbondsonline.adb.org/market-watch/",
+        "note": "ADB selected yield curves, data primarily Bloomberg; explicit reproduction restriction, reference only."
+      }
+    ]
   }
 }
