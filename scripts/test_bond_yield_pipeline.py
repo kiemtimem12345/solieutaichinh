@@ -171,3 +171,44 @@ parser.feed((ROOT/"index.html").read_text())
 assert parser.records==list(reversed(ref["observations"]))
 assert not any(r.get("method")==ref["method"] for r in current.get("bond_yield_history",[]))
 print("PASS: four bounded official references, exact dates/units/values/source links, no unawarded or secondary points")
+
+# Bounded monthly primary facts: no synthesized day/date, gaps/ambiguity preserved.
+import copy
+monthly=json.loads((ROOT/"config"/"bond-yield-sources.json").read_text())["primary_monthly_reference"]
+mspec=importlib.util.spec_from_file_location("monthly",ROOT/"scripts"/"render-bond-yield-hnx-monthly.py")
+monthly_render=importlib.util.module_from_spec(mspec)
+mspec.loader.exec_module(monthly_render)
+reviewed=monthly_render.validate(monthly,date(2026,12,21))
+assert len(reviewed)==23 and sum(len(r["rates_bps"]) for r in reviewed)==82
+assert [r["period"] for r in reviewed]==[f"{y}-{m:02d}" for y,n in ((2025,12),(2026,11)) for m in range(1,n+1)]
+assert [r["rates_bps"]["10"] for r in reviewed]==[283,297,296,305,308,318,329,345,359,380,386,400,404,409,411,416,425,435,436,441,443,443,438]
+assert reviewed[0]["rates_bps"]=={"5":210,"10":283,"15":298,"20":305,"30":325}
+assert reviewed[3]["rates_bps"]=={"5":231,"10":305,"15":310} and reviewed[3]["corroboration_url"]
+assert reviewed[13]["rates_bps"]=={"10":409}
+assert reviewed[-1]["rates_bps"]=={"5":422,"10":438,"15":455}
+assert not any(r.get("method")==monthly["method"] for r in current.get("bond_yield_history",[]))
+try:
+    m.norm.normalize([dict(rows[0],method=monthly["method"])],date(2026,12,21))
+except ValueError:
+    pass
+else:
+    raise AssertionError("Monthly primary reference entered secondary curve")
+for mutate in [
+    lambda x:x.update(approved=True),
+    lambda x:x.update(secondary_curve_eligible=True),
+    lambda x:x.update(automated_access_approved=True),
+    lambda x:x.update(unit="basis_points"),
+    lambda x:x["observations"][0].update(period="2025-01-31"),
+    lambda x:x["observations"][0]["rates_bps"].update({"5":0}),
+    lambda x:x["observations"][0]["rates_bps"].update({"7":209}),
+    lambda x:x["observations"][0].update(source_url="https://hnx.vn.example.com/news-60020462-0.html"),
+    lambda x:x["observations"][0].update(source_url="https://www.hnx.vn/"),
+    lambda x:x["observations"].append(copy.deepcopy(x["observations"][-1])),
+    lambda x:x["observations"][-1].update(period="2026-12"),
+]:
+    bad=copy.deepcopy(monthly); mutate(bad)
+    try: monthly_render.validate(bad,date(2026,12,21))
+    except ValueError: continue
+    raise AssertionError("Monthly reference validation bypass")
+subprocess.check_call([sys.executable,str(ROOT/"scripts"/"render-bond-yield-hnx-monthly.py"),"--check"])
+print("PASS: HNX 23 months, 82 explicit reported rates; no 30Y April mapping, no current incomplete month, no automated or secondary ingestion")
