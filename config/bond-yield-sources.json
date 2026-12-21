@@ -339,7 +339,14 @@
     "account_terms_url": "https://console.dulieukinhte.com/dieu-khoan",
     "account_terms_effective": "2026-10-29",
     "account_terms_scope": "Section 4 limits redistribution of raw data and publication of all or most of a table; individual attributed citations permitted. Section 5 forbids scraping and bypassing restrictions. Public chart/history replication and automated import remain unapproved; seek explicit permission, use official open-data sources, or link to the permitted source chart.",
-    "last_metadata_probe": {"run_id": 50792896374, "attempt": 2, "job_id": 156876308883, "status": "authentication_or_access_denied", "data_calls": 0, "automated_collection_approved": false},
+    "last_metadata_probe": {
+      "run_id": 50792896374,
+      "attempt": 2,
+      "job_id": 156876308883,
+      "status": "authentication_or_access_denied",
+      "data_calls": 0,
+      "automated_collection_approved": false
+    },
     "probe_workflow": ".github/workflows/bond-yield-mcp-probe.yml",
     "probe_only_methods": [
       "initialize",
@@ -349,5 +356,35 @@
     "probe_data_calls": 0,
     "custom_chatgpt_connection_limitation": "OpenAI Help Center lists Business and Enterprise/Edu, not Plus; use provider-authorized token in CI without purchasing an API",
     "availability_reference": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
+  },
+  "primary_candidate": {
+    "source": "Kho bạc Nhà nước (Bộ Tài chính)",
+    "method": "kbnn_primary_auction_winning",
+    "scope_start": "2025-01-01",
+    "public_catalog": "https://vst.mof.gov.vn/webcenter/portal/kbnn/r/o/tpcp/kqph",
+    "historical_open_data_reference": "Quyết định 1374/QĐ-BTC 2021, phụ lục; sửa đổi bởi 2198/QĐ-BTC 2023 (mức lãi suất phát hành công cụ nợ Chính phủ). Quyết định 2826/QĐ-BTC 15/08/2025 confirmed issued by MOF; current item scope not yet independently verified.",
+    "historical_catalog_url": "https://hethongphapluat.com/quyet-dinh-2198-qd-btc-nam-2023-sua-doi-danh-muc-co-so-du-lieu-danh-muc-du-lieu-mo-cua-bo-tai-chinh-ban-hanh-kem-quyet-dinh-1374-qd-btc.html",
+    "current_catalog_reference": "https://mof.gov.vn/bo-tai-chinh/che-do-chinh-sach/bo-tai-chinh-day-manh-quan-tri-bang-du-lieu-giam-giay-to-trong-giai-quyet-thu-tuc-hanh-chinh",
+    "verified_examples": [
+      {
+        "auction_date": "2025-11-26",
+        "url": "https://vst.mof.gov.vn/webcenter/portal/kbnn/r/l/cm21009?dDocName=KBNN222577&dID=235529",
+        "format": "readable table in official document",
+        "audit": "4 instruments; 1 award; 3 no-award"
+      },
+      {
+        "auction_date": "2026-12-16",
+        "url": "https://vst.mof.gov.vn/webcenter/portal/kbnn/r/l/cm21009?dDocName=KBNN226635&dID=239892",
+        "format": "scanned PDF in official viewer",
+        "audit": "3 instruments; 1 award; 2 no-award"
+      }
+    ],
+    "status": "official_primary_documents_accessible_in_browser; local_audit_pass; full_history_and_current_open_data_scope_unverified",
+    "catalog_limitations": "Filter 09-16 Dec 2026 returned 8 entries including 2 auctions; Jan 2025 returned no entries; full 2025 filter showed 19 pages, but last-page control reset filter to 19/97 and displayed Feb-Mar 2026. Verify dates on every result, avoid assuming pagination or complete coverage.",
+    "approved": false,
+    "automated_access_approved": false,
+    "secondary_curve_eligible": false,
+    "permission_reference": null,
+    "reopen": "Confirm 2025 open-data item scope and retrieval permission; prove historical coverage and permitted low-frequency retrieval. Separate primary-only workflow with auction date from title, per-bond code, winning rate percent/year and positive allocated volume. Do not mix with secondary, coupon or repo."
   }
 }
