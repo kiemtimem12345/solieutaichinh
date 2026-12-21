@@ -575,6 +575,37 @@
     }
   }
 
+  // Individually cited primary auction reference points (not secondary curve input).
+  function renderKbnnAuctionReference() {
+    const canvas = $('#kbnnAuctionChart'), wrap = $('#kbnnAuctionWrap');
+    if (!canvas || !wrap || typeof Chart === 'undefined') return;
+    const groups = new Map();
+    document.querySelectorAll('#kbnnAuctionReferenceTable tbody tr').forEach(row => {
+      const d = row.dataset.auctionDate, t = Number(row.dataset.tenorYears), y = Number(row.dataset.ratePct);
+      if (!validDataDay(d) || d < '2025-01-01' || d > localDataDay() || ![1,2,3,5,7,10,15,20,30].includes(t)
+          || !Number.isFinite(y) || y <= 0 || !(Number(row.dataset.winningVolume) > 0)) return;
+      if (!groups.has(t)) groups.set(t, []);
+      groups.get(t).push({x:Date.parse(d), y});
+    });
+    if (!groups.size) return;
+    const palette = ['#2563eb','#b45309','#059669','#7c3aed','#be123c','#0e7490','#475569','#ca8a04','#4338ca'];
+    const datasets = [...groups.entries()].sort((a,b)=>a[0]-b[0]).map(([t,points],i)=>({
+      label:t+' năm', data:points.sort((a,b)=>a.x-b.x), backgroundColor:palette[i],
+      borderColor:palette[i], pointRadius:5, pointHoverRadius:7, showLine:false, spanGaps:false
+    }));
+    wrap.hidden = false;
+    new Chart(canvas,{type:'scatter',data:{datasets},options:{
+      responsive:true,maintainAspectRatio:false,parsing:false,
+      plugins:{legend:{display:true,position:'bottom'},tooltip:{callbacks:{
+        title:items=>items.length?dateFmt(new Date(items[0].parsed.x).toISOString().slice(0,10)):'',
+        label:ctx=>ctx.dataset.label+': '+fmt(ctx.parsed.y,2)+' %/năm'
+      }}},
+      scales:{x:{type:'linear',min:Date.parse('2025-01-01'),max:Date.parse(localDataDay()),
+        title:{display:true,text:'Tháng/năm'},ticks:{maxTicksLimit:8,callback:v=>new Date(v).toISOString().slice(0,7).split('-').reverse().join('/')}},
+        y:{beginAtZero:false,title:{display:true,text:'%/năm'}}}
+    }});
+  }
+
   async function loadFinancialRates() {
     const bondTable = $('#bondYieldsTable');
     const interestTable = $('#interestRatesTable');
@@ -4668,6 +4699,7 @@
     loadBalanceOfPayments();
     loadOmoData();
   loadPolicyRates();
+    renderKbnnAuctionReference();
     loadFinancialRates();
     loadBondMarketSeries();
     loadCategoryData();
