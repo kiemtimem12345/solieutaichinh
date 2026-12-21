@@ -104,3 +104,17 @@ for patch in [dict(date="2026-11-24"),dict(date="2025-01-02"),dict(tenor_months=
         continue
     raise AssertionError("Bounded sample gate was bypassed: "+str(patch))
 print("PASS: exact evidence 341 values, 31 distinct dates, 11 tenors, idempotent merge, denied dates/source/method/permission")
+
+# KBNN primary is a separate candidate, not a secondary history ingestion route.
+candidate=json.loads((ROOT/"config"/"bond-yield-sources.json").read_text())["primary_candidate"]
+assert candidate["method"]=="kbnn_primary_auction_winning"
+assert candidate["approved"] is False and candidate["automated_access_approved"] is False
+assert candidate["secondary_curve_eligible"] is False
+subprocess.check_call([sys.executable,str(ROOT/"scripts"/"audit-kbnn-auction.py"),"--selftest"])
+try:
+    m.norm.normalize([dict(rows[0],method=candidate["method"])],date(2026,12,20))
+except ValueError:
+    pass
+else:
+    raise AssertionError("Primary auction method leaked into secondary curve")
+print("PASS: official primary candidate audited separately; cannot enter secondary snapshot")
