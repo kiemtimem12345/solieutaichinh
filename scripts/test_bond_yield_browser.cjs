@@ -71,6 +71,32 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#bondYieldMethod option[value="hnx_primary_report_monthly"]').count(),0);
     assert.equal(await page.locator('#bondYieldsChart').count(),0);
     console.log('PASS: 23 official monthly reference periods, 82 rates, 6 tenors, real chart, axis unit, missing gaps, no legacy blank chart or secondary mixing');
+    const selectedRef=JSON.parse(fs.readFileSync('config/bond-yield-sources.json','utf8')).secondary_monthly_reference;
+    const selectedGraph=()=>page.evaluate(()=>{
+      const chart=window.Chart.getChart(document.getElementById('hnxMonthlySecondaryChart'));
+      return {labels:chart.data.labels,unit:chart.options.scales.y.title.text,series:chart.data.datasets.map(d=>({group:d.group,data:d.data,line:d.showLine,gap:d.spanGaps}))};
+    });
+    for(const [kind,expected] of [['exact',43],['range',41],['all',84]]){
+      await page.locator('#hnxSecondaryGroup').selectOption(kind);
+      const graph=await selectedGraph();
+      assert.equal(graph.labels.length,23);assert.equal(graph.labels[0],'01/2025');assert.equal(graph.labels.at(-1),'11/2026');
+      assert.equal(graph.unit,'%/năm');assert.equal(graph.series.flatMap(s=>s.data).filter(v=>v!==null).length,expected);
+      for(const ds of graph.series){
+        assert.ok(kind==='all'||(kind==='range')===ds.group.includes('-'));
+        assert.equal(ds.line,false);assert.equal(ds.gap,false);
+        assert.deepEqual(ds.data,selectedRef.observations.map(r=>Object.hasOwn(r.yields_percent,ds.group)?Number(r.yields_percent[ds.group]):null));
+        assert.equal(ds.data[2],null);assert.equal(ds.data[8],null);
+      }
+    }
+    const allSelected=await selectedGraph();
+    assert.equal(allSelected.series.find(d=>d.group==='10').data.at(-1),4.2276);
+    assert.equal(allSelected.series.find(d=>d.group==='10-15').data.at(-1),4.4218);
+    assert.equal(allSelected.series.find(d=>d.group==='15').data[3],null);
+    assert.equal(await page.locator('#hnxMonthlySecondaryTable tbody tr').count(),23);
+    assert.equal(await page.locator('#hnxMonthlySecondaryTable [data-yield-percent]').count(),84);
+    assert.equal(await page.locator('#bondYieldMethod option[value="hnx_secondary_report_selected_monthly"]').count(),0);
+    assert.equal(await page.locator('#hnxMonthlySecondaryTable a[href]').count(),23);
+    console.log('PASS: Chromium renders 84 selected transaction yields, exact/range filters, distinct series, explicit null months, no daily or primary mixing');
     const kbnn=await page.evaluate(()=>{
       const c=window.Chart.getChart(document.getElementById('kbnnAuctionChart'));
       return {type:c.config.type,min:c.options.scales.x.min,unit:c.options.scales.y.title.text,
