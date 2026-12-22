@@ -29,15 +29,29 @@ def report(snapshot):
                     "missing_tenor_months":sorted(tenors-{x["tenor_months"] for x in r})}
             for method,tenors in norm.METHOD_TENORS.items() for r in [[x for x in rows if x["method"]==method]]}
 
+def reviewed_public_rows(today=None):
+    source=norm.load_registry()["dulieukinhte"]
+    evidence=norm.load_public_evidence(source,today)
+    return [dict(date=d,tenor_months=m,method=source["method"],yield_pct=str(value),
+                 unit="percent_per_year",source_id="dulieukinhte",source_url=source["exact_url"],
+                 reuse_status="approved",permission_reference=permission)
+            for (d,m),(value,permission) in sorted(evidence.items())]
+
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("csv",type=Path)
+    p.add_argument("csv",type=Path,nargs="?")
+    p.add_argument("--public-evidence",action="store_true",help="merge explicitly approved local public excerpts only (offline)")
     p.add_argument("--snapshot",type=Path,default=norm.ROOT/"data"/"category-data.json")
     p.add_argument("--write",action="store_true")
     args=p.parse_args()
     before=json.loads(args.snapshot.read_text(encoding="utf-8-sig"))
-    with args.csv.open(encoding="utf-8-sig",newline="") as f:
-        rows=list(csv.DictReader(f))
+    if bool(args.csv)==args.public_evidence:
+        p.error("pass either a CSV or --public-evidence")
+    if args.public_evidence:
+        rows=reviewed_public_rows()
+    else:
+        with args.csv.open(encoding="utf-8-sig",newline="") as f:
+            rows=list(csv.DictReader(f))
     if not rows:
         raise ValueError("Empty import; preserve the existing snapshot")
     result=merge(before,rows)
