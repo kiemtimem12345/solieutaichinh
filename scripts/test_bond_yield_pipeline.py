@@ -98,9 +98,42 @@ assert len(rows)==len(expected)==len(set(source["permitted_dates"]))*11
 assert {(r["date"],r["tenor_months"]):(m.norm.Decimal(str(r["yield_pct"])),r["permission_reference"]) for r in rows}==expected
 assert {(d,int(month)):expected[(d,int(month))][0] for month in e["tenor_months_to_bps"] for d in e["date_columns_desc"]}=={(d,int(month)):m.norm.Decimal(v)/100 for month,values in e["tenor_months_to_bps"].items() for d,v in zip(e["date_columns_desc"],values,strict=True)}
 assert {m:int(value*100) for (d,m),(value,_) in expected.items() if d=="2026-12-21"}==dict(zip(source["tenor_months"],[381,385,388,392,403,412,426,436,448,463,474]))
+assert {m:int(value*100) for (d,m),(value,_) in expected.items() if d=="2026-12-22"}==dict(zip(source["tenor_months"],[383,387,389,392,403,412,428,440,452,462,468]))
+# Two publications checked on the same day must have separate, timestamp-bound evidence.
+with tempfile.TemporaryDirectory() as tmp:
+    old_root=m.norm.ROOT
+    try:
+        m.norm.ROOT=Path(tmp)
+        for name in source["evidence_paths"]:
+            target=m.norm.ROOT/name
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes((ROOT/name).read_bytes())
+        last=Path(source["evidence_paths"][-1])
+        good=m.norm.ROOT/last
+        bad=good.with_name(last.name.replace("T2106","T2107"))
+        bad.write_bytes(good.read_bytes())
+        try:
+            m.norm.load_public_evidence(dict(source,evidence_paths=source["evidence_paths"][:-1]+[str(last.parent/bad.name)]),today)
+        except ValueError as exc:
+            assert "Incorrect evidence source" in str(exc)
+        else:
+            raise AssertionError("Mismatched source-update timestamp in capture filename accepted")
+        original=json.loads(good.read_text())
+        earlier=json.loads((m.norm.ROOT/source["evidence_paths"][-2]).read_text())
+        duplicate=dict(original,date_columns_desc=earlier["date_columns_desc"],tenor_months_to_bps=earlier["tenor_months_to_bps"])
+        good.write_text(json.dumps(duplicate))
+        try:
+            m.norm.load_public_evidence(source,today)
+        except ValueError as exc:
+            assert "Overlapping evidence" in str(exc)
+        else:
+            raise AssertionError("Overlapping same-day capture accepted")
+    finally:
+        m.norm.ROOT=old_root
 assert all(r["method"]=="dulieukinhte_secondary_daily" and r["source_url"]==e["source_url"] for r in rows)
 assert m.merge(current,m.reviewed_public_rows(today),today)==current
 assert m.merge(dict(current,bond_yield_history=[r for r in current["bond_yield_history"] if r["date"]!="2026-12-21"]),m.reviewed_public_rows(today),today)==current
+assert m.merge(dict(current,bond_yield_history=[r for r in current["bond_yield_history"] if r["date"]!="2026-12-22"]),m.reviewed_public_rows(today),today)==current
 for patch in [dict(date="2026-11-24"),dict(date="2025-01-02"),dict(tenor_months=360),dict(method="hnx_annual_spot_daily"),dict(source_url=e["source_url"]+"?wrong=1"),dict(permission_reference="fake"),dict(yield_pct=rows[0]["yield_pct"]+0.01)]:
     try:
         m.norm.normalize([dict(rows[0],**patch)],today)
