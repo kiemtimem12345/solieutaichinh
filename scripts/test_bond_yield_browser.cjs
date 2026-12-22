@@ -122,6 +122,9 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#hnxDailyRangeTable [data-low-percent][data-high-percent]').count(),16);
     assert.ok((await page.locator('#hnxDailyRangeNote').textContent()).includes('03/01/2025–03/12/2026'));
     assert.equal(await page.locator('#bondYieldMethod option[value="hnx_secondary_daily_report_domestic_range"]').count(),0);
+    const rangeSummary=page.locator('#hnxDailyRangePanel details > summary');
+    await rangeSummary.click();
+    assert.ok(await page.locator('#hnxDailyRangeTable').isVisible());
     for(const record of rangesRef.observations){
       const row=page.locator('#hnxDailyRangeTable tr[data-range-report-date="'+record.date+'"]');
       assert.equal(await row.locator('a').getAttribute('href'),record.source_url);
@@ -133,6 +136,7 @@ const server=http.createServer((req,res)=>{
         if(!range) assert.equal(await cell.innerText(),'—');
       }
     }
+    await rangeSummary.click();
     console.log('PASS: HNX session-range floating bars, original bounds, real dates, missing value and source URLs; no point-series mixing');
     // MOF annual spot-rate research text: explicitly labelled reference facts, not chart history.
     const mofRef=JSON.parse(fs.readFileSync('config/bond-yield-sources.json','utf8')).official_spot_research_reference;
