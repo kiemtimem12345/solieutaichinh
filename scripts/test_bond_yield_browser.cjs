@@ -127,6 +127,28 @@ const server=http.createServer((req,res)=>{
       }
     }
     console.log('PASS: HNX session-range floating bars, original bounds, real dates, missing value and source URLs; no point-series mixing');
+    // MOF annual spot-rate research text: explicitly labelled reference facts, not chart history.
+    const mofRef=JSON.parse(fs.readFileSync('config/bond-yield-sources.json','utf8')).official_spot_research_reference;
+    const mofDetails=page.locator('#mofSpotReference');
+    assert.ok((await mofDetails.locator('summary').textContent()).includes('24/11/2025 (5/11 kỳ hạn)'));
+    assert.equal(await mofDetails.locator('a').getAttribute('href'),mofRef.source_url);
+    assert.equal(await mofDetails.locator('a').getAttribute('rel'),'noopener noreferrer');
+    assert.equal(await mofDetails.locator('a').getAttribute('target'),'_blank');
+    await mofDetails.locator('summary').click();
+    assert.ok(await mofDetails.locator('table').isVisible());
+    assert.equal(await mofDetails.locator('tbody tr').count(),11);
+    for(const t of mofRef.tenor_months){
+      const row=mofDetails.locator('tr[data-mof-spot-tenor="'+t+'"]');
+      const ref=mofRef.rates_percent[String(t)];
+      assert.equal(await row.getAttribute('data-yield-percent'),ref?.value??null);
+      assert.equal(await row.getAttribute('data-qualifier'),ref?.qualifier??null);
+      assert.equal(await row.locator('td').nth(1).innerText(),ref?((ref.qualifier==='approximate'?'≈ ':'')+ref.value.replace('.',',')+'%'):'—');
+    }
+    assert.equal(await mofDetails.locator('[data-qualifier="approximate"]').count(),4);
+    assert.equal(await page.locator('#bondYieldMethod option[value="'+mofRef.method+'"]').count(),0);
+    await mofDetails.locator('summary').click();
+    console.log('PASS: MOF Spot Rate research reference, five printed values and six missing tenors; qualifiers and source link; no time-series mixing');
+
     const kbnn=await page.evaluate(()=>{
       const c=window.Chart.getChart(document.getElementById('kbnnAuctionChart'));
       return {type:c.config.type,min:c.options.scales.x.min,unit:c.options.scales.y.title.text,
