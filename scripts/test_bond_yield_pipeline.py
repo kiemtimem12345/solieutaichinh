@@ -279,13 +279,19 @@ print("PASS: 84 selected monthly secondary values, 43 exact/41 ranges, 21/23 mon
 daily_range=json.loads((ROOT/"config/bond-yield-sources.json").read_text())["daily_transaction_range_reference"]
 daily_rows=monthly_render.validate_daily_range(daily_range,date(2026,12,22))
 assert [(r["date"],r["ranges_percent"]) for r in daily_rows]==[
+    ("2025-01-03",{"5":["2.2","2.4"],"10":["2.41","2.94"]}),
+    ("2025-04-01",{"5":["2.2001","2.5226"],"10":["2.2111","2.98"],"20":["3.375","3.4925"]}),
     ("2025-05-15",{"5":["2.3999","2.5262"],"10":["2.6912","3.08"],"20":["3.4914","3.55"]}),
     ("2025-09-30",{"5":["2.6015","3.0301"],"10":["1.3443","3.6979"]}),
     ("2025-12-31",{"5":["2.88","3.15"],"10":["2.8066","3.85"],"20":["4","4.2146"]}),
     ("2026-12-03",{"5":["3.1099","4.2"],"10":["2.9779","4.5028"],"20":["4.4805","4.5433"]})
 ]
-assert sum(len(r["ranges_percent"]) for r in daily_rows)==11
-assert "20" not in daily_rows[1]["ranges_percent"]
+assert sum(len(r["ranges_percent"]) for r in daily_rows)==16
+by_date={r["date"]:r for r in daily_rows}
+assert "20" not in by_date["2025-01-03"]["ranges_percent"]
+assert "20" not in by_date["2025-09-30"]["ranges_percent"]
+assert all(r["source_url"].endswith("_TP_Yield_change_statistics.pdf#page=1") for r in daily_rows[:2])
+assert all(r["source_url"].endswith("_TP_Thong_ke_bien_dong_loi_suat.pdf#page=1") for r in daily_rows[2:])
 assert not any(r.get("method")==daily_range["method"] for r in current.get("bond_yield_history",[]))
 try:
     m.norm.normalize([dict(rows[0],method=daily_range["method"])],date(2026,12,22))
@@ -304,6 +310,10 @@ for mutate in [
     lambda x:x["observations"][0].update(date="2025-05-16"),
     lambda x:x["observations"][0].update(date="2025-02-30"),
     lambda x:x["observations"][0].update(source_url="https://owa.hnx.vn.evil.example/"),
+    lambda x:x["observations"][0].update(source_url=x["observations"][0]["source_url"].replace("Yield_change_statistics","Outright_statistics_by_remaining_maturity")),
+    lambda x:x["observations"][0].update(source_url=x["observations"][0]["source_url"].replace("20250103_TP","20250104_TP")),
+    lambda x:x["observations"][0].update(source_url=x["observations"][0]["source_url"].replace("#page=1","#page=2")),
+    lambda x:x["observations"][0].update(source_url=x["observations"][0]["source_url"].replace(".pdf#",".pdf?download=1#")),
     lambda x:x["observations"][0]["ranges_percent"].update({"5":["4","3"]}),
     lambda x:x["observations"][0]["ranges_percent"].update({"5":["0","3"]}),
     lambda x:x["observations"][0]["ranges_percent"].update({"5":[2.4,"3"]}),
@@ -318,7 +328,7 @@ for mutate in [
     except ValueError: continue
     raise AssertionError("Daily range reference validation bypass")
 subprocess.check_call([sys.executable,str(ROOT/"scripts"/"render-bond-yield-hnx-monthly.py"),"--check"])
-print("PASS: 11 exact ranges, 4 actual PDF dates, 3 tenors, strict PDF/source and bounds, missing 20Y, no point or automated ingestion")
+print("PASS: 16 exact ranges, 6 actual PDF dates, 3 tenors, strict bilingual PDF/source and bounds, missing 20Y, no point or automated ingestion")
 
 
 # Official dated spot-rate *research* reference: individual printed facts, not a spot feed.
