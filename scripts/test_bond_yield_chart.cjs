@@ -57,4 +57,5 @@ assert.equal(groups.hnx_annual_spot_daily.rows.length,0);
 assert.ok(!html.includes('id="bondProviderFrame"')&&html.includes('href="'+embed.source_url+'"')&&html.includes('href="'+embed.embed_url.replaceAll('&','&amp;')+'"'));
 assert.ok(html.includes('id="bondYieldRange"')&&html.includes('Simplize (5 năm)')&&html.includes('id="bondTableDetails"'));
 assert.equal(native.rows.find(r=>r.date==='2026-12-21'&&r.months===120).value,4.48);
+assert.equal(native.rows.find(r=>r.date==='2026-12-22'&&r.months===120).value,4.52);
 console.log(`PASS: ${reviewedCount} observed points/${reviewedDays.length} sessions/11 tenors, separate source, no iframe, source fallback and bounded-only approval`);
