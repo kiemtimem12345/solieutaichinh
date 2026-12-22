@@ -86,24 +86,41 @@ with tempfile.TemporaryDirectory() as d:
 print("PASS: VIRA staging, approval gate, 8 explicit synthetic tenors, missing 20Y, inactive other methods, no overwrite")
 
 
-# Bound manual excerpt to exact evidence matrix; no general approval or new dates.
+# Bound each manual excerpt to its precise dates, values, and capture provenance.
 e=json.loads((ROOT/"config/bond-yield-public-sample-20261220.json").read_text())
 source=m.norm.load_registry()["dulieukinhte"]
+today=m.norm.vietnam_today()
 assert source["approved"] is True and source["automated_access_approved"] is False
 assert len(e["date_columns_desc"])==31 and len(set(e["date_columns_desc"]))==31
-expected={(d,int(month)):v/100 for month,values in e["tenor_months_to_bps"].items() for d,v in zip(e["date_columns_desc"],values,strict=True)}
+expected=m.norm.load_public_evidence(source,today)
 rows=[r for r in current["bond_yield_history"] if r["source_id"]=="dulieukinhte"]
-assert len(expected)==len(rows)==341 and {(r["date"],r["tenor_months"]):r["yield_pct"] for r in rows}==expected
-assert set(source["permitted_dates"])==set(e["date_columns_desc"])
+assert len(rows)==len(expected)==len(set(source["permitted_dates"]))*11
+assert {(r["date"],r["tenor_months"]):(m.norm.Decimal(str(r["yield_pct"])),r["permission_reference"]) for r in rows}==expected
+assert {(d,int(month)):expected[(d,int(month))][0] for month in e["tenor_months_to_bps"] for d in e["date_columns_desc"]}=={(d,int(month)):m.norm.Decimal(v)/100 for month,values in e["tenor_months_to_bps"].items() for d,v in zip(e["date_columns_desc"],values,strict=True)}
+assert {m:int(value*100) for (d,m),(value,_) in expected.items() if d=="2026-12-21"}==dict(zip(source["tenor_months"],[381,385,388,392,403,412,426,436,448,463,474]))
 assert all(r["method"]=="dulieukinhte_secondary_daily" and r["source_url"]==e["source_url"] for r in rows)
-assert m.merge(current,rows,date(2026,12,20))==current
-for patch in [dict(date="2026-11-24"),dict(date="2025-01-02"),dict(tenor_months=360),dict(method="hnx_annual_spot_daily"),dict(source_url=e["source_url"]+"?wrong=1"),dict(permission_reference="fake")]:
+assert m.merge(current,m.reviewed_public_rows(today),today)==current
+assert m.merge(dict(current,bond_yield_history=[r for r in current["bond_yield_history"] if r["date"]!="2026-12-21"]),m.reviewed_public_rows(today),today)==current
+for patch in [dict(date="2026-11-24"),dict(date="2025-01-02"),dict(tenor_months=360),dict(method="hnx_annual_spot_daily"),dict(source_url=e["source_url"]+"?wrong=1"),dict(permission_reference="fake"),dict(yield_pct=rows[0]["yield_pct"]+0.01)]:
     try:
-        m.norm.normalize([dict(rows[0],**patch)],date(2026,12,20))
+        m.norm.normalize([dict(rows[0],**patch)],today)
     except ValueError:
         continue
     raise AssertionError("Bounded sample gate was bypassed: "+str(patch))
-print("PASS: exact evidence 341 values, 31 distinct dates, 11 tenors, idempotent merge, denied dates/source/method/permission")
+new_row=next(r for r in rows if r["date"]=="2026-12-21")
+try:
+    m.norm.normalize([dict(new_row,permission_reference=rows[0]["permission_reference"])],today)
+except ValueError:
+    pass
+else:
+    raise AssertionError("Old evidence substituted for new capture provenance")
+for patch in [dict(automated_access_approved=True),dict(approved=False),dict(permitted_dates=source["permitted_dates"]+["2025-01-02"]),dict(evidence_paths=source["evidence_paths"][:1]),dict(evidence_paths=source["evidence_paths"]*2)]:
+    try:
+        m.norm.load_public_evidence(dict(source,**patch),today)
+    except ValueError:
+        continue
+    raise AssertionError("Invalid manual approval/evidence accepted: "+str(patch))
+print(f"PASS: exact evidence {len(rows)} values, {len(source['permitted_dates'])} distinct dates, 11 tenors, incremental/idempotent merge, rejected mismatched values/dates/capture permissions")
 
 # KBNN primary is a separate candidate, not a secondary history ingestion route.
 candidate=json.loads((ROOT/"config"/"bond-yield-sources.json").read_text())["primary_candidate"]
@@ -112,7 +129,7 @@ assert candidate["approved"] is False and candidate["automated_access_approved"]
 assert candidate["secondary_curve_eligible"] is False
 subprocess.check_call([sys.executable,str(ROOT/"scripts"/"audit-kbnn-auction.py"),"--selftest"])
 try:
-    m.norm.normalize([dict(rows[0],method=candidate["method"])],date(2026,12,20))
+    m.norm.normalize([dict(rows[0],method=candidate["method"])],today)
 except ValueError:
     pass
 else:
