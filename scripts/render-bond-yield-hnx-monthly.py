@@ -17,6 +17,10 @@ METHOD="hnx_primary_report_monthly"
 SECONDARY_METHOD="hnx_secondary_report_selected_monthly"
 SECONDARY_START="<!-- BEGIN HNX SECONDARY MONTHLY REFERENCE -->"
 SECONDARY_END="<!-- END HNX SECONDARY MONTHLY REFERENCE -->"
+DAILY_RANGE_START="<!-- BEGIN HNX DAILY TRANSACTION RANGE REFERENCE -->"
+DAILY_RANGE_END="<!-- END HNX DAILY TRANSACTION RANGE REFERENCE -->"
+DAILY_RANGE_METHOD="hnx_secondary_daily_report_domestic_range"
+DAILY_RANGE_TENORS=(5,10,20)
 EXACT=("6m","1","2","3","5","7","10","15","20","25","30")
 RANGES=("3-5","5-7","7-10","10-15","15-20","20-25","25-30")
 
@@ -173,6 +177,76 @@ def render_secondary(ref,today=None):
       </div>
       {SECONDARY_END}"""
 
+def validate_daily_range(ref,today=None):
+    today=today or date.today()
+    required={"method":DAILY_RANGE_METHOD,"unit":"percent_per_year",
+              "period_type":"trading_session","security_type":"government_bond",
+              "currency":"VND","investor_scope":"domestic",
+              "tenor_years":list(DAILY_RANGE_TENORS)}
+    if any(ref.get(k)!=v for k,v in required.items()):
+        raise ValueError("Wrong daily report scope, method, currency or tenors")
+    if any(ref.get(k) is not False for k in ("approved","automated_access_approved","secondary_curve_eligible")):
+        raise ValueError("Selected factual range references only")
+    rows=ref.get("observations")
+    if not isinstance(rows,list) or not rows:
+        raise ValueError("No reviewed session references")
+    prev=date(2024,12,31)
+    for r in rows:
+        if set(r)!={"date","source_url","ranges_percent"}:
+            raise ValueError("Unexpected range reference fields")
+        d=r["date"]
+        if not isinstance(d,str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}",d):
+            raise ValueError("Require an actual report date")
+        actual=date.fromisoformat(d)
+        if not prev<actual<=today:
+            raise ValueError("Duplicate, unsorted, future or out-of-scope date")
+        ymd=d.replace("-","")
+        expected=f"https://owa.hnx.vn/ftp/THONGKEGIAODICH/{ymd}/TP/{ymd}_TP_Thong_ke_bien_dong_loi_suat.pdf#page=1"
+        if r["source_url"]!=expected:
+            raise ValueError("The official PDF URL must match the report date")
+        ranges=r["ranges_percent"]
+        if not isinstance(ranges,dict) or not ranges:
+            raise ValueError("Missing selected factual ranges")
+        for t,pair in ranges.items():
+            if t not in {str(t) for t in DAILY_RANGE_TENORS} or not isinstance(pair,list) or len(pair)!=2:
+                raise ValueError("Exact tenor and two printed bounds required")
+            if any(not isinstance(x,str) or not re.fullmatch(r"\d{1,2}(?:\.\d{1,4})?",x) for x in pair):
+                raise ValueError("Retain printed percentage precision")
+            lo,hi=map(Decimal,pair)
+            if not Decimal(0)<lo<=hi<Decimal(20):
+                raise ValueError("Invalid or reversed selected range")
+        prev=actual
+    return rows
+
+def render_daily_range(ref,today=None):
+    rows=validate_daily_range(ref,today)
+    count=sum(len(r["ranges_percent"]) for r in rows)
+    body=[]
+    for r in reversed(rows):
+        cells=[]
+        for t in DAILY_RANGE_TENORS:
+            pair=r["ranges_percent"].get(str(t))
+            if pair:
+                lo,hi=pair
+                shown=lo.replace(".",",")+" – "+hi.replace(".",",")+"%"
+                cells.append(f'<td data-range-tenor="{t}" data-low-percent="{lo}" data-high-percent="{hi}">{shown}</td>')
+            else:
+                cells.append(f'<td data-range-tenor="{t}">—</td>')
+        link=escape(r["source_url"],quote=True)
+        dd=date.fromisoformat(r["date"]).strftime("%d/%m/%Y")
+        body.append(f'<tr data-range-report-date="{r["date"]}"><td>{dd}</td>'+''.join(cells)+f'<td><a href="{link}" target="_blank" rel="noopener noreferrer">PDF HNX</a></td></tr>')
+    return f"""{DAILY_RANGE_START}
+      <div class="currency-panel" id="hnxDailyRangePanel">
+        <div class="currency-panel-heading"><div><h3>Vùng lợi suất giao dịch TPCP — thống kê phiên HNX</h3><p class="muted">Khoảng thấp–cao của giao dịch trong nước, VND, theo kỳ hạn còn lại. Không phải spot rate, lợi suất bình quân hay lãi suất trúng thầu.</p></div></div>
+        <div class="chart-canvas-wrap" id="hnxDailyRangeWrap" hidden><canvas id="hnxDailyRangeChart" role="img" aria-label="Khoảng lợi suất giao dịch trong nước, kỳ hạn 5, 10 và 20 năm, các phiên được trích dẫn từ HNX"></canvas></div>
+        <p class="muted" id="hnxDailyRangeNote">{count} khoảng lợi suất từ {len(rows)} phiên được trích dẫn, chọn lọc 5, 10 và 20 năm. Mốc phiên không cách đều theo thời gian; không suy ra giá đóng cửa từ khoảng, không nối phiên, không điền ô thiếu.</p>
+        <details><summary>Xem khoảng lợi suất và PDF gốc</summary><div class="table-scroll" id="hnxDailyRangeTable"><table><thead><tr><th>Ngày phiên</th>{''.join(f'<th>{t} năm (%/năm)</th>' for t in DAILY_RANGE_TENORS)}<th>Nguồn</th></tr></thead><tbody>
+{chr(10).join(body)}
+        </tbody></table></div></details>
+        <p class="small muted">Nguồn: <a href="https://www.hnx.vn/vi-vn/trai-phieu/thong-ke-giao-dich.html" target="_blank" rel="noopener noreferrer">thống kê giao dịch HNX</a>. Không bao gồm giao dịch nước ngoài, trái phiếu địa phương hoặc được Chính phủ bảo lãnh. Chỉ trích dẫn hữu hạn, chưa duyệt tải tự động hoặc toàn bộ lịch sử.</p>
+      </div>
+      {DAILY_RANGE_END}"""
+
 def replace_block(original,start,end,body):
     if original.count(start)!=1 or original.count(end)!=1 or original.index(start)>original.index(end):
         raise ValueError("Unique monthly reference block required")
@@ -190,6 +264,7 @@ def main():
     path=ROOT/"index.html"; original=path.read_text()
     updated=replace_block(original,START,END,render(registry["primary_monthly_reference"]))
     updated=replace_block(updated,SECONDARY_START,SECONDARY_END,render_secondary(registry["secondary_monthly_reference"]))
+    updated=replace_block(updated,DAILY_RANGE_START,DAILY_RANGE_END,render_daily_range(registry["daily_transaction_range_reference"]))
     if args.check:
         if updated!=original:
             raise SystemExit("Monthly reference HTML differs from reviewed registry. Run --write and review diff.")
