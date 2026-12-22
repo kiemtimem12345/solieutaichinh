@@ -293,6 +293,13 @@
       "source": "Ministry of Finance research on government borrowing costs",
       "url": "https://mof.gov.vn/bo-tai-chinh/ty-gia-hach-toan/de-tai-danh-gia-chi-phi-rui-ro-trong-viec-huy-dong-von-vay-cua-chinh-phu-hien-nay",
       "status": "indexed article describes annual spot rate on 2025-11-24, approximate 3M and 20Y endpoints only; direct open unreadable, no series or exact sample import"
+    },
+    {
+      "source": "vnbond (MIT Python library; not a data license)",
+      "url": "https://pypi.org/project/vnbond/",
+      "documentation_url": "https://github.com/KhoaSampleTown/vnbond",
+      "status": "Documentation claims HNX secondary transaction history from 2018 and auction history from 2009; no repository data files, no demonstrated daily HNX spot/par series in README. VBMA fixing requires login. MIT applies only to code; author explicitly excludes data and places permission responsibility on user. Source availability and redistribution not established; not installed or executed.",
+      "reopen": "Official explicit permission and documented endpoint/export for dated secondary benchmark spot/par rates; validate actual coverage, method, license and a small sample before implementation. Do not call undocumented scraping endpoints or bypass restrictions."
     }
   ],
   "display_only": {
@@ -731,7 +738,7 @@
         "period": "2025-03",
         "source_url": "https://www.gov.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60020765-0.html",
         "yields_percent": {},
-        "note": "Chưa xác minh được mức lợi suất giao dịch theo kỳ hạn từ nội dung bản tin công khai; giữ trống."
+        "note": "Nội dung bản tin HNX đã đối chiếu: chỉ nêu số huy động và giá trị giao dịch thứ cấp, không nêu mức lợi suất giao dịch theo kỳ hạn trong văn bản được lập chỉ mục; giữ trống. Chỉ mở lại khi có văn bản/bảng bổ sung chính thức."
       },
       {
         "period": "2025-04",
@@ -791,7 +798,7 @@
         "period": "2025-09",
         "source_url": "https://www.gov.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60021647-0.html",
         "yields_percent": {},
-        "note": "Chưa xác minh được mức lợi suất giao dịch theo kỳ hạn từ nội dung bản tin công khai; giữ trống."
+        "note": "Nội dung bản tin HNX đã đối chiếu: chỉ nêu số huy động và giá trị giao dịch thứ cấp, không nêu mức lợi suất giao dịch theo kỳ hạn trong văn bản được lập chỉ mục; giữ trống. Chỉ mở lại khi có văn bản/bảng bổ sung chính thức."
       },
       {
         "period": "2025-10",
@@ -943,13 +950,45 @@
     "approved": false,
     "automated_access_approved": false,
     "secondary_curve_eligible": false,
-    "verification": "Selected factual bounds in public HNX session PDF text. Not a daily spot rate, fixing, average or full archive; no bulk collection or raw PDF redistribution.",
+    "verification": "Selected factual bounds in public HNX Vietnamese and English session PDF text. Not a daily spot rate, fixing, average or full archive; no bulk collection or raw PDF redistribution.",
     "tenor_years": [
       5,
       10,
       20
     ],
     "observations": [
+      {
+        "date": "2025-01-03",
+        "source_url": "https://owa.hnx.vn/ftp/THONGKEGIAODICH/20250103/TP/20250103_TP_Yield_change_statistics.pdf#page=1",
+        "ranges_percent": {
+          "5": [
+            "2.2",
+            "2.4"
+          ],
+          "10": [
+            "2.41",
+            "2.94"
+          ]
+        }
+      },
+      {
+        "date": "2025-04-01",
+        "source_url": "https://owa.hnx.vn/ftp/THONGKEGIAODICH/20250401/TP/20250401_TP_Yield_change_statistics.pdf#page=1",
+        "ranges_percent": {
+          "5": [
+            "2.2001",
+            "2.5226"
+          ],
+          "10": [
+            "2.2111",
+            "2.98"
+          ],
+          "20": [
+            "3.375",
+            "3.4925"
+          ]
+        }
+      },
       {
         "date": "2025-05-15",
         "source_url": "https://owa.hnx.vn/ftp/THONGKEGIAODICH/20250515/TP/20250515_TP_Thong_ke_bien_dong_loi_suat.pdf#page=1",
