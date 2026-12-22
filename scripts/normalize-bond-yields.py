@@ -28,6 +28,7 @@ def load_public_evidence(source, today=None):
     paths = source.get("evidence_paths")
     if (source.get("approved") is not True or source.get("automated_access_approved") is not False
             or source.get("method") != "dulieukinhte_secondary_daily"
+            or not isinstance(source.get("permission_reference"),str) or not source["permission_reference"].strip()
             or not isinstance(paths,list) or not paths or len(set(paths)) != len(paths)):
         raise ValueError("Missing bounded manual evidence approval")
     evidence = {}
@@ -57,6 +58,8 @@ def load_public_evidence(source, today=None):
             raise ValueError("Incomplete or invalid reviewed dates/tenors")
         permission = (terms+" (CC BY 4.0 compilation, effective 2026-12-19; bounded visible table verified "
                       +captured.isoformat()+")")
+        if path==paths[0] and source["permission_reference"]!=permission:
+            raise ValueError("Registry approval must refer to the first reviewed bounded capture")
         for tenor,values in matrix.items():
             if len(values)!=len(days) or any(type(v) is not int or not -1000<=v<=10000 for v in values):
                 raise ValueError("Invalid or incomplete reviewed yield values")
