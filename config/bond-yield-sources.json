@@ -300,6 +300,21 @@
       "documentation_url": "https://github.com/KhoaSampleTown/vnbond",
       "status": "Documentation claims HNX secondary transaction history from 2018 and auction history from 2009; no repository data files, no demonstrated daily HNX spot/par series in README. VBMA fixing requires login. MIT applies only to code; author explicitly excludes data and places permission responsibility on user. Source availability and redistribution not established; not installed or executed.",
       "reopen": "Official explicit permission and documented endpoint/export for dated secondary benchmark spot/par rates; validate actual coverage, method, license and a small sample before implementation. Do not call undocumented scraping endpoints or bypass restrictions."
+    },
+    {
+      "source": "HNX daily interest-rate movement notice, settlement-curve report format",
+      "url": "https://hnx.vn/vi-vn/m-tin-tuc-hnx/Cap%20nhat%20tinh%20hinh%20bien%20dong%20lai%20suat%20tren%20thi%20truong%20TPCP%20ngay%2030122025-591882-1.html",
+      "format_discovery_url": "https://www.studocu.vn/vn/document/truong-dai-hoc-kinh-te-thanh-pho-ho-chi-minh/toan-cao-cap/bn-tin-yc-ngy-14-trtyee/121658561",
+      "method_candidate": "hnx_report_settlement_spot_par",
+      "status": "Official indexed 2025-12-30 notice names a ZIP attachment, not retrieved. A separate third-party indexed copy of the 2025-02-14 daily report shows a table for settlement 2025-02-17 with 11 annual and continuous spot nodes and 8 par nodes. Read-only rounded-table consistency audit passes; copy not independently authenticated against HNX and no values imported. Do not treat settlement date, trade date, publication date or crawl date as interchangeable.",
+      "audit": "scripts/audit-hnx-bond-yield-json.py --date TRADE_DATE --settlement-date SETTLEMENT_DATE",
+      "reopen": "Obtain exact official dated report attachments and free written reuse/periodic retrieval permission; validate labeled settlement/trading dates, table, source authenticity, archive coverage and authorized access before ingestion. No bulk requests or third-party-copy import."
+    },
+    {
+      "source": "MOF securities-sector open-data specification (2491/QD-BTC, 2026-09-07)",
+      "url": "https://thuvienphapluat.vn/van-ban/chung-khoan/quyet-dinh-2491-qd-btc-2026-yeu-cau-chia-se-du-lieu-co-so-du-lieu-chuyen-nganh-quan-ly-chung-khoan-724041.aspx",
+      "status": "Published legal-text copy refers to 2826/QD-BTC. Annex IV section 2 describes five market-statistics fields: trade date, exchange code, index value, transaction volume and transaction value. No tenor, annual spot, continuous spot or par-yield field in that specification. Does not establish an open HNX yield-curve dataset or general data redistribution authorization.",
+      "reopen": "Verify an official current open-data specification expressly listing dated multi-tenor secondary curves, or written source authorization; primary issuance-rate scope of 2826 remains separately unverified."
     }
   ],
   "display_only": {
