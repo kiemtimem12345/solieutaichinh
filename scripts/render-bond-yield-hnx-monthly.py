@@ -210,7 +210,7 @@ def validate_daily_range(ref,today=None):
         # the two exact verified report names, not arbitrary files or query parameters.
         expected={f"https://owa.hnx.vn/ftp/THONGKEGIAODICH/{ymd}/TP/{ymd}_TP_{name}.pdf#page=1"
                   for name in ("Thong_ke_bien_dong_loi_suat","Yield_change_statistics")}
-        if r["source_url"] not in expected:
+        if not isinstance(r["source_url"],str) or r["source_url"] not in expected:
             raise ValueError("The official yield report URL must match the report date and edition")
         ranges=r["ranges_percent"]
         if not isinstance(ranges,dict) or not ranges:
