@@ -310,6 +310,7 @@ for mutate in [
     lambda x:x["observations"][0].update(date="2025-05-16"),
     lambda x:x["observations"][0].update(date="2025-02-30"),
     lambda x:x["observations"][0].update(source_url="https://owa.hnx.vn.evil.example/"),
+    lambda x:x["observations"][0].update(source_url=[]),
     lambda x:x["observations"][0].update(source_url=x["observations"][0]["source_url"].replace("Yield_change_statistics","Outright_statistics_by_remaining_maturity")),
     lambda x:x["observations"][0].update(source_url=x["observations"][0]["source_url"].replace("20250103_TP","20250104_TP")),
     lambda x:x["observations"][0].update(source_url=x["observations"][0]["source_url"].replace("#page=1","#page=2")),
