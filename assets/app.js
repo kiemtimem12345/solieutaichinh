@@ -705,6 +705,47 @@
     draw();
   }
 
+  // Observed transaction ranges, not daily spot rates or single-point yields.
+  function renderHnxDailyRangeReference() {
+    const canvas = $('#hnxDailyRangeChart'), wrap = $('#hnxDailyRangeWrap');
+    if (!canvas || !wrap || typeof Chart === 'undefined') return;
+    const tenors = ['5','10','20'], colors = ['#b45309','#2563eb','#0f766e'];
+    const records = new Map();
+    document.querySelectorAll('#hnxDailyRangeTable tbody tr[data-range-report-date]').forEach(row => {
+      const d = row.dataset.rangeReportDate, at = Date.parse(d);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !Number.isFinite(at) ||
+          new Date(at).toISOString().slice(0,10)!==d || d<'2025-01-01' ||
+          d>localDataDay() || records.has(d)) return;
+      const ranges = new Map();
+      row.querySelectorAll('[data-range-tenor][data-low-percent][data-high-percent]').forEach(cell => {
+        const t=cell.dataset.rangeTenor, a=cell.dataset.lowPercent, b=cell.dataset.highPercent;
+        const low=Number(a), high=Number(b), valid=/^\d{1,2}(?:\.\d{1,4})?$/;
+        if (tenors.includes(t) && valid.test(a) && valid.test(b) && low>0 && low<=high && high<20 && !ranges.has(t)) ranges.set(t,[a,b]);
+      });
+      if (ranges.size) records.set(d,ranges);
+    });
+    if (!records.size) return;
+    const dates=[...records.keys()].sort();
+    const datasets=tenors.filter(t=>dates.some(d=>records.get(d).has(t))).map(t=>({
+      label:t+' năm',tenor:t,
+      data:dates.map(d=>records.get(d).has(t)?records.get(d).get(t).map(Number):null),
+      backgroundColor:colors[tenors.indexOf(t)]+'66',borderColor:colors[tenors.indexOf(t)],
+      borderWidth:1,borderSkipped:false,minBarLength:2
+    }));
+    wrap.hidden=false;
+    new Chart(canvas,{type:'bar',data:{labels:dates.map(dateFmt),datasets},options:{
+      responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:true},
+      plugins:{legend:{display:true,position:'bottom'},tooltip:{callbacks:{
+        label:ctx=>{
+          const pair=records.get(dates[ctx.dataIndex]).get(ctx.dataset.tenor);
+          return ctx.dataset.label+': '+pair.map(v=>v.replace('.',',')).join(' – ')+' %/năm';
+        }
+      }}},
+      scales:{x:{type:'category',title:{display:true,text:'Phiên được trích dẫn (không cách đều)'}},
+        y:{beginAtZero:false,title:{display:true,text:'Vùng lợi suất (%/năm)'}}}
+    }});
+  }
+
   async function loadFinancialRates() {
     const interestTable = $('#interestRatesTable');
     const interestUpdated = $('#interestRatesUpdated');
@@ -4790,6 +4831,7 @@
     loadOmoData();
   loadPolicyRates();
     renderHnxMonthlySecondaryReference();
+    renderHnxDailyRangeReference();
     renderHnxMonthlyPrimaryReference();
     renderKbnnAuctionReference();
     loadFinancialRates();
