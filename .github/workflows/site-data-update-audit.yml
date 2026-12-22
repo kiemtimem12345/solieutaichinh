@@ -1,0 +1,32 @@
+name: Site data update audit
+on:
+  schedule:
+    - cron: '9 15 * * *'
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: site-data-audit-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test append gate and negative controls
+        run: python scripts/test_site_data_update_gate.py
+      - name: Audit all active snapshot routes
+        run: python scripts/site_data_update_gate.py audit --output /tmp/site-data-audit.json
+      - name: Upload independently readable observation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-data-audit
+          path: /tmp/site-data-audit.json
+          retention-days: 7

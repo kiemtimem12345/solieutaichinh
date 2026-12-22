@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "policy": "No paid API; append-only reviewed facts; never infer missing values. A route is not permission to scrape.",
+  "periodic_gate": {
+    "cpi": {
+      "hosts": [
+        "www.nso.gov.vn",
+        "nso.gov.vn"
+      ],
+      "source_label": "Cục Thống kê (NSO)",
+      "period": "month_start"
+    },
+    "retail": {
+      "hosts": [
+        "www.nso.gov.vn",
+        "nso.gov.vn"
+      ],
+      "source_label": "Cục Thống kê (NSO)",
+      "period": "month_start"
+    },
+    "iip-yoy": {
+      "hosts": [
+        "www.nso.gov.vn",
+        "nso.gov.vn"
+      ],
+      "source_label": "Cục Thống kê (NSO)",
+      "period": "month_start"
+    },
+    "housing-cpi": {
+      "hosts": [
+        "www.nso.gov.vn",
+        "nso.gov.vn"
+      ],
+      "source_label": "Cục Thống kê (NSO)",
+      "period": "month_start"
+    },
+    "exports": {
+      "hosts": [
+        "www.nso.gov.vn",
+        "nso.gov.vn",
+        "www.customs.gov.vn",
+        "customs.gov.vn"
+      ],
+      "source_label": "NSO/Hải quan",
+      "period": "month_start"
+    },
+    "imports": {
+      "hosts": [
+        "www.nso.gov.vn",
+        "nso.gov.vn",
+        "www.customs.gov.vn",
+        "customs.gov.vn"
+      ],
+      "source_label": "NSO/Hải quan",
+      "period": "month_start"
+    },
+    "trade-balance": {
+      "hosts": [
+        "www.nso.gov.vn",
+        "nso.gov.vn",
+        "www.customs.gov.vn",
+        "customs.gov.vn"
+      ],
+      "source_label": "NSO/Hải quan",
+      "period": "month_start"
+    },
+    "gdp": {
+      "hosts": [
+        "www.nso.gov.vn",
+        "nso.gov.vn"
+      ],
+      "source_label": "Cục Thống kê (NSO)",
+      "period": "quarter_end"
+    },
+    "gdp-real-yoy": {
+      "hosts": [
+        "www.nso.gov.vn",
+        "nso.gov.vn"
+      ],
+      "source_label": "Cục Thống kê (NSO)",
+      "period": "quarter_end"
+    },
+    "property": {
+      "hosts": [
+        "moc.gov.vn",
+        "www.moc.gov.vn"
+      ],
+      "source_label": "Bộ Xây dựng",
+      "period": "quarter_end"
+    }
+  },
+  "snapshot_routes": [
+    {
+      "id": "vi-mo",
+      "title": "Kinh tế vĩ mô",
+      "path": "data/category-data.json",
+      "container": "data",
+      "key": "category",
+      "keys": [
+        "gdp",
+        "gdp-real-yoy",
+        "iip-yoy",
+        "cpi",
+        "retail",
+        "trade-balance",
+        "exports",
+        "imports",
+        "macro-usd-monthly",
+        "macro-interbank-on-monthly"
+      ],
+      "owner": "NSO/Hải quan; World Bank, NHNN theo định nghĩa chuỗi",
+      "cadence": "Kiểm tra mỗi ngày; cập nhật theo tháng/quý đã công bố"
+    },
+    {
+      "id": "bat-dong-san",
+      "title": "Bất động sản",
+      "path": "data/category-data.json",
+      "container": "data",
+      "key": "category",
+      "keys": [
+        "property",
+        "housing-cpi",
+        "corporate-bonds-property"
+      ],
+      "owner": "Bộ Xây dựng, NSO, HNX/VBMA theo chỉ tiêu",
+      "cadence": "Theo công bố tháng/quý"
+    },
+    {
+      "id": "tien-te-periodic",
+      "title": "Tiền tệ – chuỗi",
+      "path": "data/category-data.json",
+      "container": "data",
+      "key": "category",
+      "keys": [
+        "credit-balance",
+        "credit-growth",
+        "m2",
+        "household-deposits",
+        "corporate-deposits",
+        "deposit-mb-12m",
+        "lending-rate",
+        "omo-buy-total",
+        "omo-net-outstanding",
+        "bop-current-account",
+        "bop-overall",
+        "black-market-usd-buy",
+        "black-market-usd-sell",
+        "remittance-hcm"
+      ],
+      "owner": "NHNN, công bố ngân hàng có quyền; MONEY-AUTOMATIC-SYNC",
+      "cadence": "30 phút kiểm tra ứng viên theo workflow, chỉ theo quyền thực tế; số tháng/quý khi công bố"
+    },
+    {
+      "id": "interbank",
+      "title": "Lãi suất liên ngân hàng",
+      "path": "data/financial-rates.json",
+      "container": "data",
+      "key": "name",
+      "owner": "money-automatic-sync",
+      "cadence": "Theo phiên công bố"
+    },
+    {
+      "id": "fx",
+      "title": "Tỷ giá ngân hàng",
+      "path": "data/currency-rates.json",
+      "container": "data",
+      "key": "code",
+      "dates": [
+        "effectiveDate"
+      ],
+      "owner": "money-automatic-sync; widget FX riêng",
+      "cadence": "Theo niêm yết và quyền nguồn"
+    },
+    {
+      "id": "omo",
+      "title": "OMO",
+      "path": "data/omo-latest.json",
+      "container": "data",
+      "key": "category",
+      "owner": "money-automatic-sync",
+      "cadence": "Theo phiên"
+    },
+    {
+      "id": "policy",
+      "title": "Lãi suất điều hành",
+      "path": "data/policy-rates.json",
+      "container": "data",
+      "key": "name",
+      "dates": [
+        "effectiveDate"
+      ],
+      "owner": "NHNN; money-automatic-sync",
+      "cadence": "Theo quyết định hiệu lực"
+    },
+    {
+      "id": "credit",
+      "title": "Tăng trưởng tín dụng",
+      "path": "data/credit-growth.json",
+      "container": "data",
+      "key": "name",
+      "document_date": "observationDate",
+      "owner": "NHNN; money-automatic-sync",
+      "cadence": "Theo công bố"
+    },
+    {
+      "id": "bond-secondary",
+      "title": "Lợi suất TPCP thứ cấp",
+      "path": "data/category-data.json",
+      "container": "bond_yield_history",
+      "key": "method",
+      "extra_key": "tenor_months",
+      "owner": "BOND-YIELD-SOP; tác vụ HNX; bảng công khai có quyền",
+      "cadence": "Theo từng quan sát và kỳ hạn; kiểm tra mới mỗi ngày; HNX mỗi tuần"
+    },
+    {
+      "id": "bond-primary",
+      "title": "TPDN và đấu thầu TPCP",
+      "path": "data/category-data.json",
+      "container": "data",
+      "key": "category",
+      "keys": [
+        "corporate-bonds-month",
+        "corporate-bonds-total",
+        "bond-auction-average"
+      ],
+      "owner": "HNX/SSC/VBMA; BOND-YIELD-SOP",
+      "cadence": "Phiên/tháng; không trộn lợi suất thứ cấp"
+    },
+    {
+      "id": "goods",
+      "title": "Hàng hóa Việt Nam và thế giới",
+      "path": "data/market-prices.json",
+      "container": "data",
+      "key": "id",
+      "owner": "domestic-commodity-candidate; eia-spot-candidate; World Bank Pink Sheet; widget được phép",
+      "cadence": "Hàng ngày theo công bố; Pink Sheet tháng; widget theo nhà cung cấp"
+    },
+    {
+      "id": "stocks",
+      "title": "Giá cổ phiếu",
+      "path": "data/stock-quotes.json",
+      "container": "quotes",
+      "key": "symbol",
+      "owner": "daily-stock-quote-candidate; tác vụ Đồng bộ giá cổ phiếu",
+      "cadence": "Ngày giao dịch, sau đóng cửa; khớp hai nguồn"
+    },
+    {
+      "id": "bctc",
+      "title": "BCTC và chỉ số cổ phiếu",
+      "glob": "data/financials-*.json",
+      "owner": "FINANCIAL-VALUATION-SOP; financial-normalization-sop",
+      "cadence": "Khi báo cáo mới chính thức, tiếp tục checkpoint; tối đa 20 kỳ từ Q1/2025"
+    }
+  ]
+}
