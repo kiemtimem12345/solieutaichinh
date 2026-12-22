@@ -108,22 +108,29 @@ const server=http.createServer((req,res)=>{
     });
     assert.equal(rangesChart.type,'bar');assert.equal(rangesChart.unit,'Vùng lợi suất (%/năm)');
     assert.equal(rangesChart.x,'Phiên được trích dẫn (không cách đều)');
-    assert.equal(rangesChart.labels.length,4);assert.equal(rangesChart.datasets.length,3);
+    assert.equal(rangesChart.labels.length,rangesRef.observations.length);assert.equal(rangesChart.labels.length,6);assert.equal(rangesChart.datasets.length,3);
     for(const ds of rangesChart.datasets){
       assert.deepEqual(ds.data,rangesRef.observations.map(o=>o.ranges_percent[ds.tenor]?.map(Number)??null));
     }
-    assert.equal(rangesChart.datasets.find(s=>s.tenor==='20').data[1],null);
-    assert.deepEqual(rangesChart.datasets.find(s=>s.tenor==='10').data[1],[1.3443,3.6979]);
-    assert.equal(await page.locator('#hnxDailyRangeTable tbody tr').count(),4);
-    assert.equal(await page.locator('#hnxDailyRangeTable [data-low-percent][data-high-percent]').count(),11);
+    const rangeIndex=date=>rangesRef.observations.findIndex(o=>o.date===date);
+    assert.equal(rangesChart.datasets.find(s=>s.tenor==='20').data[rangeIndex('2025-09-30')],null);
+    assert.equal(rangesChart.datasets.find(s=>s.tenor==='20').data[rangeIndex('2025-01-03')],null);
+    assert.deepEqual(rangesChart.datasets.find(s=>s.tenor==='10').data[rangeIndex('2025-09-30')],[1.3443,3.6979]);
+    assert.deepEqual(rangesChart.datasets.find(s=>s.tenor==='10').data[rangeIndex('2025-01-03')],[2.41,2.94]);
+    assert.deepEqual(rangesChart.datasets.find(s=>s.tenor==='20').data[rangeIndex('2025-04-01')],[3.375,3.4925]);
+    assert.equal(await page.locator('#hnxDailyRangeTable tbody tr').count(),6);
+    assert.equal(await page.locator('#hnxDailyRangeTable [data-low-percent][data-high-percent]').count(),16);
+    assert.ok((await page.locator('#hnxDailyRangeNote').textContent()).includes('03/01/2025–03/12/2026'));
     assert.equal(await page.locator('#bondYieldMethod option[value="hnx_secondary_daily_report_domestic_range"]').count(),0);
     for(const record of rangesRef.observations){
       const row=page.locator('#hnxDailyRangeTable tr[data-range-report-date="'+record.date+'"]');
       assert.equal(await row.locator('a').getAttribute('href'),record.source_url);
-      for(const [tenor,range] of Object.entries(record.ranges_percent)){
+      for(const tenor of ['5','10','20']){
+        const range=record.ranges_percent[tenor];
         const cell=row.locator('[data-range-tenor="'+tenor+'"]');
-        assert.equal(await cell.getAttribute('data-low-percent'),range[0]);
-        assert.equal(await cell.getAttribute('data-high-percent'),range[1]);
+        assert.equal(await cell.getAttribute('data-low-percent'),range?.[0]??null);
+        assert.equal(await cell.getAttribute('data-high-percent'),range?.[1]??null);
+        if(!range) assert.equal(await cell.innerText(),'—');
       }
     }
     console.log('PASS: HNX session-range floating bars, original bounds, real dates, missing value and source URLs; no point-series mixing');
