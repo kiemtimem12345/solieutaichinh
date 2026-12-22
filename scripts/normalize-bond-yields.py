@@ -40,7 +40,11 @@ def load_public_evidence(source, today=None):
         batch = json.loads((ROOT/p).read_text(encoding="utf-8"))
         captured = date.fromisoformat(batch["captured_on"])
         updated = datetime.fromisoformat(batch["source_last_updated"])
-        if (p.name != ("bond-yield-public-sample-"+captured.strftime("%Y%m%d")+".json")
+        # Same-day captures remain immutable: a second publication gets a suffix
+        # bound to the source's update timestamp, not an invented capture date.
+        prefix = "bond-yield-public-sample-"+captured.strftime("%Y%m%d")
+        canonical_names = {prefix+".json", prefix+"-upd"+updated.strftime("%Y%m%dT%H%M")+".json"}
+        if (p.name not in canonical_names
                 or not date(2026,12,19) <= captured <= today or updated.utcoffset() is None
                 or updated.date() > captured or batch["source_url"] != source["exact_url"]
                 or batch["source"] != "Dữ Liệu Kinh Tế" or batch["declared_origin"] != "HNX"
