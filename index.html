@@ -115,6 +115,26 @@
         <div class="chart-canvas-wrap" id="bondCombinedWrap" hidden><canvas id="bondCombinedChart" role="img" aria-label="Biểu đồ lợi suất trái phiếu Chính phủ theo kỳ hạn, đơn vị phần trăm trên năm"></canvas></div>
         <p class="muted" id="bondCombinedNote" role="status">Đang kiểm tra các quan sát đã xác minh.</p>
         <details id="bondTableDetails"><summary>Xem bảng số liệu đã lưu</summary><div class="table-scroll" id="bondCombinedTable"></div></details>
+        <!-- BEGIN MOF SPOT RESEARCH REFERENCE -->
+        <details id="mofSpotReference"><summary>Spot Rate tham chiếu — Bộ Tài chính, 24/11/2025 (5/11 kỳ hạn)</summary>
+          <p class="small muted">Mốc Spot Rate theo năm được nêu trong nghiên cứu cấp Cục năm 2025, công bố 05/02/2026. Không phải bảng giao dịch hằng ngày của HNX; số xấp xỉ chỉ dùng đối chiếu, không đưa vào đường lịch sử.</p>
+          <div class="table-scroll"><table id="mofSpotReferenceTable"><thead><tr><th>Kỳ hạn</th><th>Spot Rate (%/năm)</th><th>Ghi chú</th></tr></thead><tbody>
+<tr data-mof-spot-tenor="3" data-yield-percent="2.95" data-qualifier="approximate"><td>3 tháng</td><td>≈ 2,95%</td><td>Xấp xỉ theo tài liệu</td></tr>
+<tr data-mof-spot-tenor="6"><td>6 tháng</td><td>—</td><td>Không nêu số riêng</td></tr>
+<tr data-mof-spot-tenor="9"><td>9 tháng</td><td>—</td><td>Không nêu số riêng</td></tr>
+<tr data-mof-spot-tenor="12"><td>1 năm</td><td>—</td><td>Không nêu số riêng</td></tr>
+<tr data-mof-spot-tenor="24" data-yield-percent="3.11" data-qualifier="as_printed"><td>2 năm</td><td>3,11%</td><td>Mức được nêu trong văn bản</td></tr>
+<tr data-mof-spot-tenor="36"><td>3 năm</td><td>—</td><td>Không nêu số riêng</td></tr>
+<tr data-mof-spot-tenor="60"><td>5 năm</td><td>—</td><td>Không nêu số riêng</td></tr>
+<tr data-mof-spot-tenor="84" data-yield-percent="3.51" data-qualifier="approximate"><td>7 năm</td><td>≈ 3,51%</td><td>Xấp xỉ theo tài liệu</td></tr>
+<tr data-mof-spot-tenor="120" data-yield-percent="3.71" data-qualifier="approximate"><td>10 năm</td><td>≈ 3,71%</td><td>Xấp xỉ theo tài liệu</td></tr>
+<tr data-mof-spot-tenor="180"><td>15 năm</td><td>—</td><td>Không nêu số riêng</td></tr>
+<tr data-mof-spot-tenor="240" data-yield-percent="4.10" data-qualifier="approximate"><td>20 năm</td><td>≈ 4,10%</td><td>Xấp xỉ theo tài liệu</td></tr>
+          </tbody></table></div>
+          <p class="small muted">Mốc 20 năm được nêu 4,10% ở phần mở đầu và hơn 4,09% ở đoạn dài hạn; giữ 4,10% dưới nhãn xấp xỉ. Các kỳ hạn khác không nêu số riêng trong đoạn này. Không phải bảng spot HNX trực tiếp, không suy diễn từ khoảng 2,90–3,00% của nhóm ngắn hạn.</p>
+          <p class="small">Nguồn: <a href="https://www.mof.gov.vn/quan-ly-no-kinh-te-doi-ngoai-1/du-lieu-va-thong-ke/de-tai-danh-gia-chi-phi-rui-ro-trong-viec-huy-dong-von-vay-cua-chinh-phu-hien-nay" target="_blank" rel="noopener noreferrer">Đề tài đánh giá chi phí – rủi ro trong việc huy động vốn vay của Chính phủ hiện nay — Bộ Tài chính</a>.</p>
+        </details>
+        <!-- END MOF SPOT RESEARCH REFERENCE -->
         <p class="small" id="bondProviderAttribution">Nguồn: <a href="https://dulieukinhte.com/du-lieu/duong-cong-loi-suat-trai-phieu-chinh-phu-417" target="_blank" rel="noopener noreferrer">Lợi suất trái phiếu Chính phủ Việt Nam — Dữ Liệu Kinh Tế</a> · <a href="https://dulieukinhte.com/embed?lines=36716.s.1f6fd1..1~36717.s.d93a2b..1~36715.s.1e9e57..1~36708.s.f08c00..1~36711.s.7b3fc4..1~36712.s.0fa3b1..1~36713.s.d6338a..1~36707.s.8b5a2b..1~36714.s.5b6770..1~36709.s.9aa600..1~36710.s.a63cac..1&amp;r=3" target="_blank" rel="noopener noreferrer">Mở biểu đồ 11 kỳ hạn tại nguồn</a>.</p>
         <p class="small muted">Biểu đồ lịch sử 11 kỳ hạn tại nguồn mở trong tab mới (tối đa 3 năm động); khung nhúng ngoài không tải được khi kiểm tra website. Số liệu nội bộ hiện chỉ có các phiên đã xác minh, không tự điền các ngày còn thiếu.</p>
         <p><a id="bondSourceChart" href="https://www.investing.com/rates-bonds/vietnam-10-year-bond-yield-streaming-chart" target="_blank" rel="noopener noreferrer">Xem biểu đồ 9 kỳ hạn trực tiếp tại Investing.com</a> <span class="muted">· dữ liệu tại nguồn, không đồng bộ vào website.</span></p>
