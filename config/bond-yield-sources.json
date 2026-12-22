@@ -689,5 +689,242 @@
         "note": "ADB selected yield curves, data primarily Bloomberg; explicit reproduction restriction, reference only."
       }
     ]
+  },
+  "secondary_monthly_reference": {
+    "method": "hnx_secondary_report_selected_monthly",
+    "unit": "percent_per_year",
+    "period_type": "reported_month",
+    "source_name": "HNX / UBCKNN",
+    "reviewed_on": "2026-12-21",
+    "verification": "Public HNX/SSC monthly report cites selected transaction yields; values preserved as printed decimal strings, including approximate values and tenor ranges. No daily spot or primary auction.",
+    "approved": false,
+    "automated_access_approved": false,
+    "secondary_curve_eligible": false,
+    "observations": [
+      {
+        "period": "2025-01",
+        "source_url": "https://ebonds.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60020462-0.html",
+        "yields_percent": {
+          "1": "1.1882",
+          "2": "2.1252",
+          "7": "2.1203",
+          "5-7": "2.6597",
+          "3-5": "2.3661",
+          "15-20": "2.3155"
+        }
+      },
+      {
+        "period": "2025-02",
+        "source_url": "https://www.hnx.vn/vi-vn/m-tin-tuc-hnx/Government%20bond%20market%20February%202025%20mobilized%20VND29129%20billion%20through%20bidding%20secondary%20transaction%20value%20increased%20by%202814%20compared%20to%20January-60020588-0.html",
+        "yields_percent": {
+          "7": "2.6620",
+          "10": "3.0647",
+          "10-15": "3.02",
+          "6m": "0.955"
+        }
+      },
+      {
+        "period": "2025-03",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60020765-0.html",
+        "yields_percent": {},
+        "note": "Chưa xác minh được mức lợi suất giao dịch theo kỳ hạn từ nội dung bản tin công khai; giữ trống."
+      },
+      {
+        "period": "2025-04",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60020996-0.html",
+        "yields_percent": {
+          "15-20": "3.0026",
+          "3-5": "2.5656",
+          "25-30": "3.1895",
+          "10-15": "3.0816"
+        }
+      },
+      {
+        "period": "2025-05",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60021129-0.html",
+        "yields_percent": {
+          "3": "2.274",
+          "25-30": "3.547",
+          "3-5": "2.4829",
+          "5-7": "2.6155"
+        }
+      },
+      {
+        "period": "2025-06",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60021294-0.html",
+        "yields_percent": {
+          "3": "2.0168",
+          "5": "2.5167",
+          "7": "2.8176",
+          "15": "3.1584",
+          "25": "3.3952",
+          "25-30": "3.4182"
+        }
+      },
+      {
+        "period": "2025-07",
+        "source_url": "https://www.hnx.vn/vi-vn/chi-tiet-tin-60021416-0.html",
+        "yields_percent": {
+          "15": "3.0527",
+          "25": "3.0799",
+          "3-5": "2.6553",
+          "25-30": "3.5552",
+          "7-10": "2.888",
+          "5-7": "2.4363"
+        }
+      },
+      {
+        "period": "2025-08",
+        "source_url": "https://ssc.gov.vn/webcenter/portal/ubck/pages_r/l/chitit?dDocName=APPSSCGOVVN1620158686",
+        "yields_percent": {
+          "3": "2.1383",
+          "25": "3.5476",
+          "5-7": "2.6297",
+          "7-10": "2.8654"
+        }
+      },
+      {
+        "period": "2025-09",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60021647-0.html",
+        "yields_percent": {},
+        "note": "Chưa xác minh được mức lợi suất giao dịch theo kỳ hạn từ nội dung bản tin công khai; giữ trống."
+      },
+      {
+        "period": "2025-10",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60021792-0.html",
+        "yields_percent": {
+          "10": "3.4140",
+          "15": "1.7826",
+          "20": "3.9932",
+          "15-20": "2.9659",
+          "10-15": "3.2946"
+        }
+      },
+      {
+        "period": "2025-11",
+        "source_url": "https://ssc.gov.vn/webcenter/portal/ubck/pages_r/l/chitit?dDocName=APPSSCGOVVN1620161537",
+        "yields_percent": {
+          "3": "2.5210",
+          "15": "3.3",
+          "20-25": "4.0255"
+        }
+      },
+      {
+        "period": "2025-12",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60022163-0.html",
+        "yields_percent": {
+          "3": "2.9547",
+          "15": "3.4895",
+          "10-15": "3.6948",
+          "20-25": "3.7203"
+        }
+      },
+      {
+        "period": "2026-01",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60022299-0.html",
+        "yields_percent": {
+          "2": "2.4375",
+          "5": "3.314",
+          "15": "4.0112",
+          "20-25": "4.206",
+          "15-20": "2.13"
+        }
+      },
+      {
+        "period": "2026-02",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60022394-0.html",
+        "yields_percent": {
+          "2": "2.3441",
+          "3": "3.3665",
+          "20-25": "4.1504",
+          "25-30": "3.8355"
+        },
+        "note": "Giá trị cuối một hàng không in ký hiệu % riêng; đơn vị % theo các giá trị khác trong cùng hàng lợi suất."
+      },
+      {
+        "period": "2026-03",
+        "source_url": "https://congbothongtin.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60022527-0.html",
+        "yields_percent": {
+          "3": "3.1767",
+          "15": "4.1609",
+          "25-30": "4.4158",
+          "20-25": "4.3904",
+          "10-15": "3.702"
+        },
+        "note": "Giá trị cuối một hàng không in ký hiệu % riêng; đơn vị % theo các giá trị khác trong cùng hàng lợi suất."
+      },
+      {
+        "period": "2026-04",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60022678-0.html",
+        "yields_percent": {
+          "3": "3.6131",
+          "7": "4.0881",
+          "25-30": "4.2478"
+        }
+      },
+      {
+        "period": "2026-05",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60022823-0.html",
+        "yields_percent": {
+          "7": "3.6305",
+          "10-15": "3.9765",
+          "3-5": "2.6498"
+        }
+      },
+      {
+        "period": "2026-06",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60023015-0.html",
+        "yields_percent": {
+          "2": "2.4530",
+          "3": "3.3169",
+          "3-5": "2.9276"
+        }
+      },
+      {
+        "period": "2026-07",
+        "source_url": "https://forum.hnx.vn/vi-vn/chi-tiet-tin-60023234-0.html",
+        "yields_percent": {
+          "5": "3.6298",
+          "3-5": "3.5708"
+        }
+      },
+      {
+        "period": "2026-08",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60023435-0.html",
+        "yields_percent": {
+          "2": "2.99",
+          "7": "3.68",
+          "10-15": "4.52"
+        }
+      },
+      {
+        "period": "2026-09",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60023583-0.html",
+        "yields_percent": {
+          "2": "3.5303",
+          "5": "4.1287",
+          "10-15": "4.1222"
+        }
+      },
+      {
+        "period": "2026-10",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60023812-0.html",
+        "yields_percent": {
+          "3": "3.0344",
+          "5-7": "4.2105",
+          "7-10": "3.3096"
+        }
+      },
+      {
+        "period": "2026-11",
+        "source_url": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60024023-0.html",
+        "yields_percent": {
+          "2": "3.5586",
+          "10": "4.2276",
+          "3-5": "4.2005",
+          "10-15": "4.4218"
+        }
+      }
+    ]
   }
 }
