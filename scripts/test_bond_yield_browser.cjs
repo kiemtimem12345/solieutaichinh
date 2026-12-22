@@ -14,7 +14,10 @@ const server=http.createServer((req,res)=>{
     const origin='http://127.0.0.1:'+server.address().port;
     b=await chromium.launch({headless:true});
     const page=await b.newPage({viewport:{width:1280,height:900}});
-    const embed=JSON.parse(fs.readFileSync('config/bond-yield-sources.json','utf8')).display_only.dulieukinhte;
+    const registry=JSON.parse(fs.readFileSync('config/bond-yield-sources.json','utf8'));
+    const embed=registry.display_only.dulieukinhte;
+    const reviewedDays=[...registry.sources.dulieukinhte.permitted_dates].sort();
+    const reviewedCount=reviewedDays.length*registry.sources.dulieukinhte.tenor_months.length;
     await page.route('**/*',async route=>{
       const url=route.request().url();
       if(url.startsWith(origin+'/'))return route.continue();
@@ -28,16 +31,16 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#bondProviderAttribution a').first().getAttribute('href'),embed.source_url);
     assert.equal(await page.locator('#bondProviderAttribution a').last().getAttribute('href'),embed.embed_url);
     assert.equal(await page.locator('#bondYieldMethod').inputValue(),'dulieukinhte_secondary_daily');
-    await page.locator('#bondCombinedNote').filter({hasText:'341 quan sát'}).waitFor({timeout:20000});
+    await page.locator('#bondCombinedNote').filter({hasText:reviewedCount+' quan sát'}).waitFor({timeout:20000});
     const native=await page.evaluate(()=>{
       const chart=window.Chart.getChart(document.getElementById('bondCombinedChart'));
       return {count:chart.data.datasets.length,points:chart.data.datasets.reduce((n,s)=>n+s.data.filter(p=>p.y!==null).length,0),min:chart.options.scales.x.min,max:chart.options.scales.x.max,percent:chart.options.scales.y.title.text};
     });
-    assert.equal(native.count,11);assert.equal(native.points,341);assert.equal(native.min,Date.parse('2026-11-05'));assert.equal(native.max,Date.parse('2026-12-18'));assert.equal(native.percent,'%/năm');
-    assert.equal(await page.locator('#bondCombinedTable tbody tr').count(),341);
+    assert.equal(native.count,11);assert.equal(native.points,reviewedCount);assert.equal(native.min,Date.parse(reviewedDays[0]));assert.equal(native.max,Date.parse(reviewedDays.at(-1)));assert.equal(native.percent,'%/năm');
+    assert.equal(await page.locator('#bondCombinedTable tbody tr').count(),reviewedCount);
     await page.locator('#bondYieldRange').selectOption('full');
     assert.equal(await page.evaluate(()=>window.Chart.getChart(document.getElementById('bondCombinedChart')).options.scales.x.min),Date.parse('2025-01-01'));
-    console.log('PASS: native chart 341 real stored observations, 11 lines, date ranges, no external iframe and direct fallback');
+    console.log(`PASS: native chart ${reviewedCount} real stored observations, 11 lines, date ranges, no external iframe and direct fallback`);
     await page.locator('#bondYieldMethod').selectOption('legacy_wgb');
     await page.locator('#bondCombinedNote').filter({hasText:'quan sát thực tế'}).waitFor({timeout:20000});
     const legacy=await page.evaluate(()=>{
