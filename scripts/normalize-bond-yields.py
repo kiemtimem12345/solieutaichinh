@@ -22,10 +22,59 @@ def vietnam_today():
 def load_registry():
     return json.loads(REGISTRY.read_text(encoding="utf-8"))["sources"]
 
+def load_public_evidence(source, today=None):
+    """Read only explicitly reviewed local evidence; never fetch or expand source permission."""
+    today = today or vietnam_today()
+    paths = source.get("evidence_paths")
+    if (source.get("approved") is not True or source.get("automated_access_approved") is not False
+            or source.get("method") != "dulieukinhte_secondary_daily"
+            or not isinstance(paths,list) or not paths or len(set(paths)) != len(paths)):
+        raise ValueError("Missing bounded manual evidence approval")
+    evidence = {}
+    terms = "https://dulieukinhte.com/dieu-khoan-su-dung"
+    for path in paths:
+        p = Path(path)
+        if p.parent != Path("config") or not p.name.startswith("bond-yield-public-sample-") or p.suffix != ".json":
+            raise ValueError("Invalid public evidence path")
+        batch = json.loads((ROOT/p).read_text(encoding="utf-8"))
+        captured = date.fromisoformat(batch["captured_on"])
+        updated = datetime.fromisoformat(batch["source_last_updated"])
+        if (p.name != ("bond-yield-public-sample-"+captured.strftime("%Y%m%d")+".json")
+                or not date(2026,12,19) <= captured <= today or updated.utcoffset() is None
+                or updated.date() > captured or batch["source_url"] != source["exact_url"]
+                or batch["source"] != "Dữ Liệu Kinh Tế" or batch["declared_origin"] != "HNX"
+                or batch["terms_url"] != terms or batch["terms_effective"] != "2026-12-19"
+                or batch["license"] != "CC BY 4.0 on the provider's compilation/presentation"
+                or not batch["observation_scope"].startswith("public recent table only;")
+                or batch["method"] != source["method"] or batch["unit"] != "percent_per_year"
+                or batch["matrix_unit"] != "basis points (exact conversion from displayed %/year; divide by 100)"):
+            raise ValueError("Incorrect evidence source, method, scope, date or unit")
+        days = batch["date_columns_desc"]
+        matrix = batch["tenor_months_to_bps"]
+        if (not 1<=len(days)<=31 or days != sorted(set(days),reverse=True)
+                or any(date.fromisoformat(d).isoformat()!=d or not date(2025,1,1) <= date.fromisoformat(d) <= updated.date() for d in days)
+                or set(matrix) != {str(m) for m in source["tenor_months"]}):
+            raise ValueError("Incomplete or invalid reviewed dates/tenors")
+        permission = (terms+" (CC BY 4.0 compilation, effective 2026-12-19; bounded visible table verified "
+                      +captured.isoformat()+")")
+        for tenor,values in matrix.items():
+            if len(values)!=len(days) or any(type(v) is not int or not -1000<=v<=10000 for v in values):
+                raise ValueError("Invalid or incomplete reviewed yield values")
+            for d,bps in zip(days,values,strict=True):
+                key=(d,int(tenor))
+                if key in evidence:
+                    raise ValueError("Overlapping evidence, review revisions separately")
+                evidence[key]=(Decimal(bps)/100,permission)
+    permitted=source.get("permitted_dates",[])
+    if permitted!=sorted({d for d,_ in evidence},reverse=True):
+        raise ValueError("Permission-date list differs from reviewed evidence")
+    return evidence
+
 def normalize(rows, today=None, registry=None):
     today = today or vietnam_today()
     registry = load_registry() if registry is None else registry
     result = {}
+    bounded = None
     for row in rows:
         try:
             day = date.fromisoformat(row["date"])
@@ -60,6 +109,13 @@ def normalize(rows, today=None, registry=None):
         if "permitted_dates" in source and day.isoformat() not in source["permitted_dates"]:
             raise ValueError("Date not in bounded source approval")
         permission = source.get("permission_reference")
+        if source_id=="dulieukinhte":
+            if bounded is None:
+                bounded=load_public_evidence(source,today)
+            reviewed=bounded.get((day.isoformat(),months))
+            if reviewed is None or value!=reviewed[0]:
+                raise ValueError("Yield does not match exact reviewed public evidence")
+            permission=reviewed[1]
         if (source.get("approved") is not True or not isinstance(permission,str) or not permission.strip()
                 or row.get("reuse_status")!="approved" or row.get("permission_reference")!=permission):
             raise ValueError("Publication permission not documented in source registry")
