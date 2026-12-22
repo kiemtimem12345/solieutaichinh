@@ -97,6 +97,33 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#bondYieldMethod option[value="hnx_secondary_report_selected_monthly"]').count(),0);
     assert.equal(await page.locator('#hnxMonthlySecondaryTable a[href]').count(),23);
     console.log('PASS: Chromium renders 84 selected transaction yields, exact/range filters, distinct series, explicit null months, no daily or primary mixing');
+    const rangesRef=JSON.parse(fs.readFileSync('config/bond-yield-sources.json','utf8')).daily_transaction_range_reference;
+    const rangesChart=await page.evaluate(()=>{
+      const c=window.Chart.getChart(document.getElementById('hnxDailyRangeChart'));
+      return {type:c.config.type,labels:c.data.labels,unit:c.options.scales.y.title.text,x:c.options.scales.x.title.text,
+        datasets:c.data.datasets.map(d=>({tenor:d.tenor,data:d.data}))};
+    });
+    assert.equal(rangesChart.type,'bar');assert.equal(rangesChart.unit,'Vùng lợi suất (%/năm)');
+    assert.equal(rangesChart.x,'Phiên được trích dẫn (không cách đều)');
+    assert.equal(rangesChart.labels.length,4);assert.equal(rangesChart.datasets.length,3);
+    for(const ds of rangesChart.datasets){
+      assert.deepEqual(ds.data,rangesRef.observations.map(o=>o.ranges_percent[ds.tenor]?.map(Number)??null));
+    }
+    assert.equal(rangesChart.datasets.find(s=>s.tenor==='20').data[1],null);
+    assert.deepEqual(rangesChart.datasets.find(s=>s.tenor==='10').data[1],[1.3443,3.6979]);
+    assert.equal(await page.locator('#hnxDailyRangeTable tbody tr').count(),4);
+    assert.equal(await page.locator('#hnxDailyRangeTable [data-low-percent][data-high-percent]').count(),11);
+    assert.equal(await page.locator('#bondYieldMethod option[value="hnx_secondary_daily_report_domestic_range"]').count(),0);
+    for(const record of rangesRef.observations){
+      const row=page.locator('#hnxDailyRangeTable tr[data-range-report-date="'+record.date+'"]');
+      assert.equal(await row.locator('a').getAttribute('href'),record.source_url);
+      for(const [tenor,range] of Object.entries(record.ranges_percent)){
+        const cell=row.locator('[data-range-tenor="'+tenor+'"]');
+        assert.equal(await cell.getAttribute('data-low-percent'),range[0]);
+        assert.equal(await cell.getAttribute('data-high-percent'),range[1]);
+      }
+    }
+    console.log('PASS: HNX session-range floating bars, original bounds, real dates, missing value and source URLs; no point-series mixing');
     const kbnn=await page.evaluate(()=>{
       const c=window.Chart.getChart(document.getElementById('kbnnAuctionChart'));
       return {type:c.config.type,min:c.options.scales.x.min,unit:c.options.scales.y.title.text,

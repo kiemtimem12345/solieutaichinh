@@ -7,7 +7,7 @@
   <title>Dữ Liệu Kinh Tế Việt Nam</title>
   <link rel="stylesheet" href="assets/styles.css?v=macro-summary-v1">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-  <script src="assets/app.js?v=bond-yield-history-v5-hnx-secondary-monthly" defer></script>
+  <script src="assets/app.js?v=bond-yield-history-v6-hnx-daily-range" defer></script>
 </head>
 <body>
   <aside class="site-sidebar" id="siteSidebar">
@@ -156,6 +156,20 @@
         <p class="small muted">Nguồn: bản tin công khai HNX / UBCKNN, số liệu chọn lọc. Một số mức được công bố dưới dạng xấp xỉ. Kỳ thiếu để trống; không thay thế chuỗi giao dịch hằng ngày hoặc lãi suất sơ cấp. Chưa duyệt thu thập tự động.</p>
       </div>
       <!-- END HNX SECONDARY MONTHLY REFERENCE -->
+      <!-- BEGIN HNX DAILY TRANSACTION RANGE REFERENCE -->
+      <div class="currency-panel" id="hnxDailyRangePanel">
+        <div class="currency-panel-heading"><div><h3>Vùng lợi suất giao dịch TPCP — thống kê phiên HNX</h3><p class="muted">Khoảng thấp–cao của giao dịch trong nước, VND, theo kỳ hạn còn lại. Không phải spot rate, lợi suất bình quân hay lãi suất trúng thầu.</p></div></div>
+        <div class="chart-canvas-wrap" id="hnxDailyRangeWrap" hidden><canvas id="hnxDailyRangeChart" role="img" aria-label="Khoảng lợi suất giao dịch trong nước, kỳ hạn 5, 10 và 20 năm, các phiên được trích dẫn từ HNX"></canvas></div>
+        <p class="muted" id="hnxDailyRangeNote">11 khoảng lợi suất từ 4 phiên được trích dẫn, chọn lọc 5, 10 và 20 năm. Mốc phiên không cách đều theo thời gian; không suy ra giá đóng cửa từ khoảng, không nối phiên, không điền ô thiếu.</p>
+        <details><summary>Xem khoảng lợi suất và PDF gốc</summary><div class="table-scroll" id="hnxDailyRangeTable"><table><thead><tr><th>Ngày phiên</th><th>5 năm (%/năm)</th><th>10 năm (%/năm)</th><th>20 năm (%/năm)</th><th>Nguồn</th></tr></thead><tbody>
+<tr data-range-report-date="2026-12-03"><td>03/12/2026</td><td data-range-tenor="5" data-low-percent="3.1099" data-high-percent="4.2">3,1099 – 4,2%</td><td data-range-tenor="10" data-low-percent="2.9779" data-high-percent="4.5028">2,9779 – 4,5028%</td><td data-range-tenor="20" data-low-percent="4.4805" data-high-percent="4.5433">4,4805 – 4,5433%</td><td><a href="https://owa.hnx.vn/ftp/THONGKEGIAODICH/20261203/TP/20261203_TP_Thong_ke_bien_dong_loi_suat.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF HNX</a></td></tr>
+<tr data-range-report-date="2025-12-31"><td>31/12/2025</td><td data-range-tenor="5" data-low-percent="2.88" data-high-percent="3.15">2,88 – 3,15%</td><td data-range-tenor="10" data-low-percent="2.8066" data-high-percent="3.85">2,8066 – 3,85%</td><td data-range-tenor="20" data-low-percent="4" data-high-percent="4.2146">4 – 4,2146%</td><td><a href="https://owa.hnx.vn/ftp/THONGKEGIAODICH/20251231/TP/20251231_TP_Thong_ke_bien_dong_loi_suat.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF HNX</a></td></tr>
+<tr data-range-report-date="2025-09-30"><td>30/09/2025</td><td data-range-tenor="5" data-low-percent="2.6015" data-high-percent="3.0301">2,6015 – 3,0301%</td><td data-range-tenor="10" data-low-percent="1.3443" data-high-percent="3.6979">1,3443 – 3,6979%</td><td data-range-tenor="20">—</td><td><a href="https://owa.hnx.vn/ftp/THONGKEGIAODICH/20250930/TP/20250930_TP_Thong_ke_bien_dong_loi_suat.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF HNX</a></td></tr>
+<tr data-range-report-date="2025-05-15"><td>15/05/2025</td><td data-range-tenor="5" data-low-percent="2.3999" data-high-percent="2.5262">2,3999 – 2,5262%</td><td data-range-tenor="10" data-low-percent="2.6912" data-high-percent="3.08">2,6912 – 3,08%</td><td data-range-tenor="20" data-low-percent="3.4914" data-high-percent="3.55">3,4914 – 3,55%</td><td><a href="https://owa.hnx.vn/ftp/THONGKEGIAODICH/20250515/TP/20250515_TP_Thong_ke_bien_dong_loi_suat.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF HNX</a></td></tr>
+        </tbody></table></div></details>
+        <p class="small muted">Nguồn: <a href="https://www.hnx.vn/vi-vn/trai-phieu/thong-ke-giao-dich.html" target="_blank" rel="noopener noreferrer">thống kê giao dịch HNX</a>. Không bao gồm giao dịch nước ngoài, trái phiếu địa phương hoặc được Chính phủ bảo lãnh. Chỉ trích dẫn hữu hạn, chưa duyệt tải tự động hoặc toàn bộ lịch sử.</p>
+      </div>
+      <!-- END HNX DAILY TRANSACTION RANGE REFERENCE -->
       <!-- BEGIN HNX PRIMARY MONTHLY REFERENCE -->
       <div class="currency-panel" id="hnxMonthlyPrimaryPanel">
         <div class="currency-panel-heading"><div><h3>Lãi suất trúng thầu trái phiếu Chính phủ — bản tin tháng HNX (sơ cấp)</h3><p class="muted">Mức lãi suất được nêu theo kỳ báo cáo tháng; phần lớn là phiên trúng thầu cuối tháng. Không phải lợi suất giao dịch thứ cấp hay lãi suất bình quân tháng.</p></div><span class="status-pill neutral">Kỳ cuối: 11/2026</span></div>
