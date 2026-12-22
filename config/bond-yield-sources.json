@@ -100,6 +100,7 @@
       "permission_reference": "https://dulieukinhte.com/dieu-khoan-su-dung (CC BY 4.0 compilation, effective 2026-12-19; bounded visible table verified 2026-12-20)",
       "exact_url": "https://dulieukinhte.com/du-lieu/duong-cong-loi-suat-trai-phieu-chinh-phu-417",
       "permitted_dates": [
+        "2026-12-21",
         "2026-12-18",
         "2026-12-17",
         "2026-12-16",
@@ -133,8 +134,11 @@
         "2026-11-05"
       ],
       "status": "manual_bounded_public_excerpt_only",
-      "evidence_path": "config/bond-yield-public-sample-20261220.json",
-      "reopen": "For automated access, connect official free MCP and verify method, quota, allowed date range, access terms and real responses; do not circumvent paid exports."
+      "reopen": "For automated access, connect official free MCP and verify method, quota, allowed date range, access terms and real responses; do not circumvent paid exports.",
+      "evidence_paths": [
+        "config/bond-yield-public-sample-20261220.json",
+        "config/bond-yield-public-sample-20261222.json"
+      ]
     }
   },
   "discovery_only": [
