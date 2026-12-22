@@ -1,0 +1,53 @@
+{
+  "source": "Dữ Liệu Kinh Tế",
+  "declared_origin": "HNX",
+  "source_url": "https://dulieukinhte.com/du-lieu/duong-cong-loi-suat-trai-phieu-chinh-phu-417",
+  "terms_url": "https://dulieukinhte.com/dieu-khoan-su-dung",
+  "terms_effective": "2026-12-19",
+  "license": "CC BY 4.0 on the provider's compilation/presentation",
+  "observation_scope": "public recent table only; one new visible date, 2026-12-21, copied 2026-12-22; adjacent 2026-12-18 checked against saved snapshot; no paid export, download endpoint or historical pagination",
+  "method": "dulieukinhte_secondary_daily",
+  "method_note": "provider-labeled daily secondary benchmark; spot/par convention not independently verified",
+  "source_last_updated": "2026-12-21T21:19:00+07:00",
+  "captured_on": "2026-12-22",
+  "unit": "percent_per_year",
+  "matrix_unit": "basis points (exact conversion from displayed %/year; divide by 100)",
+  "date_columns_desc": [
+    "2026-12-21"
+  ],
+  "tenor_months_to_bps": {
+    "3": [
+      381
+    ],
+    "6": [
+      385
+    ],
+    "9": [
+      388
+    ],
+    "12": [
+      392
+    ],
+    "24": [
+      403
+    ],
+    "36": [
+      412
+    ],
+    "60": [
+      426
+    ],
+    "84": [
+      436
+    ],
+    "120": [
+      448
+    ],
+    "180": [
+      463
+    ],
+    "240": [
+      474
+    ]
+  }
+}
