@@ -114,7 +114,7 @@ except ValueError:
     pass
 else:
     raise AssertionError("Old evidence substituted for new capture provenance")
-for patch in [dict(automated_access_approved=True),dict(approved=False),dict(permitted_dates=source["permitted_dates"]+["2025-01-02"]),dict(evidence_paths=source["evidence_paths"][:1]),dict(evidence_paths=source["evidence_paths"]*2)]:
+for patch in [dict(automated_access_approved=True),dict(approved=False),dict(permission_reference=None),dict(permission_reference="fake approval"),dict(permitted_dates=source["permitted_dates"]+["2025-01-02"]),dict(evidence_paths=source["evidence_paths"][:1]),dict(evidence_paths=source["evidence_paths"]*2)]:
     try:
         m.norm.load_public_evidence(dict(source,**patch),today)
     except ValueError:
@@ -319,3 +319,42 @@ for mutate in [
     raise AssertionError("Daily range reference validation bypass")
 subprocess.check_call([sys.executable,str(ROOT/"scripts"/"render-bond-yield-hnx-monthly.py"),"--check"])
 print("PASS: 11 exact ranges, 4 actual PDF dates, 3 tenors, strict PDF/source and bounds, missing 20Y, no point or automated ingestion")
+
+
+# Official dated spot-rate *research* reference: individual printed facts, not a spot feed.
+mof=json.loads((ROOT/"config/bond-yield-sources.json").read_text())["official_spot_research_reference"]
+mof_rates=monthly_render.validate_mof_spot(mof,today)
+assert {t:(v["value"],v["qualifier"]) for t,v in mof_rates.items()}=={
+    "3":("2.95","approximate"),"24":("3.11","as_printed"),
+    "84":("3.51","approximate"),"120":("3.71","approximate"),"240":("4.10","approximate")}
+assert set(map(str,mof["tenor_months"]))-set(mof_rates)=={"6","9","12","36","60","180"}
+assert mof["reference_date"]=="2025-11-24" and mof["published_on"]=="2026-02-05"
+assert mof["method"] not in m.norm.METHOD_TENORS
+assert not any(r.get("method")==mof["method"] or r.get("source_url")==mof["source_url"] for r in current["bond_yield_history"])
+try:
+    m.norm.normalize([dict(rows[0],date=mof["reference_date"],method=mof["method"])],today)
+except ValueError:
+    pass
+else:
+    raise AssertionError("MOF research point entered daily snapshot")
+for mutate in [
+    lambda x:x.update(approved=True),
+    lambda x:x.update(automated_access_approved=True),
+    lambda x:x.update(secondary_curve_eligible=True),
+    lambda x:x.update(method="hnx_annual_spot_daily"),
+    lambda x:x.update(unit="basis_points"),
+    lambda x:x.update(reference_date="2026-02-05"),
+    lambda x:x.update(verified_on="2099-01-01"),
+    lambda x:x.update(source_url="https://mof.gov.vn.evil.example/fake"),
+    lambda x:x["rates_percent"]["3"].update(qualifier="as_printed"),
+    lambda x:x["rates_percent"]["240"].update(value="4.1000"),
+    lambda x:x["rates_percent"]["24"].update(value=3.11),
+    lambda x:x["rates_percent"].update({"12":{"value":"2.95","qualifier":"approximate"}}),
+    lambda x:x["rates_percent"].pop("84"),
+]:
+    bad=copy.deepcopy(mof);mutate(bad)
+    try:monthly_render.validate_mof_spot(bad,today)
+    except ValueError:continue
+    raise AssertionError("MOF research reference validation bypass")
+subprocess.check_call([sys.executable,str(ROOT/"scripts"/"render-bond-yield-hnx-monthly.py"),"--check"])
+print("PASS: five MOF research spot-rate reference points, four approximate and one as printed; six missing tenors; no daily ingestion or collector approval")
