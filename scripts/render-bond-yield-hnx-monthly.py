@@ -21,6 +21,11 @@ DAILY_RANGE_START="<!-- BEGIN HNX DAILY TRANSACTION RANGE REFERENCE -->"
 DAILY_RANGE_END="<!-- END HNX DAILY TRANSACTION RANGE REFERENCE -->"
 DAILY_RANGE_METHOD="hnx_secondary_daily_report_domestic_range"
 DAILY_RANGE_TENORS=(5,10,20)
+MOF_SPOT_START="<!-- BEGIN MOF SPOT RESEARCH REFERENCE -->"
+MOF_SPOT_END="<!-- END MOF SPOT RESEARCH REFERENCE -->"
+MOF_SPOT_METHOD="mof_research_annual_spot_reference"
+MOF_SPOT_TENORS=(3,6,9,12,24,36,60,84,120,180,240)
+MOF_SPOT_URL="https://www.mof.gov.vn/quan-ly-no-kinh-te-doi-ngoai-1/du-lieu-va-thong-ke/de-tai-danh-gia-chi-phi-rui-ro-trong-viec-huy-dong-von-vay-cua-chinh-phu-hien-nay"
 EXACT=("6m","1","2","3","5","7","10","15","20","25","30")
 RANGES=("3-5","5-7","7-10","10-15","15-20","20-25","25-30")
 
@@ -254,6 +259,62 @@ def replace_block(original,start,end,body):
     _,after=rest.split(end,1)
     return before+body+after
 
+def validate_mof_spot(ref,today=None):
+    """One reviewed research-document snapshot, not an approved HNX daily data source."""
+    today=today or date.today()
+    required={"method":MOF_SPOT_METHOD,"unit":"percent_per_year","period_type":"reported_reference_date",
+              "security_type":"government_bond","currency":"VND","source_url":MOF_SPOT_URL,
+              "reference_date":"2025-11-24","published_on":"2026-02-05",
+              "tenor_months":list(MOF_SPOT_TENORS)}
+    if any(ref.get(k)!=v for k,v in required.items()):
+        raise ValueError("Incorrect reviewed MOF research source or methodology")
+    if any(ref.get(k) is not False for k in ("approved","automated_access_approved","secondary_curve_eligible")):
+        raise ValueError("Research reference must not enter daily or automated ingestion")
+    checked=date.fromisoformat(ref["verified_on"])
+    if not date.fromisoformat(ref["reference_date"])<=date.fromisoformat(ref["published_on"])<=checked<=today:
+        raise ValueError("Invalid source publication or review date")
+    for name in ("source_title","review_scope","note"):
+        if not isinstance(ref.get(name),str) or not ref[name].strip():
+            raise ValueError("Research reference needs explicit provenance and limitations")
+    rates=ref.get("rates_percent")
+    if not isinstance(rates,dict) or set(rates)!={"3","24","84","120","240"}:
+        raise ValueError("Only the five textually stated individual tenors are reviewed")
+    for t,r in rates.items():
+        if not isinstance(r,dict) or set(r)!={"value","qualifier"}:
+            raise ValueError("Retain each printed estimate and its qualifier")
+        value=r["value"]
+        if not isinstance(value,str) or not re.fullmatch(r"\d{1,2}\.\d{2}",value) or not Decimal(0)<Decimal(value)<Decimal(20):
+            raise ValueError("Use the printed percentage, without added precision")
+        if r["qualifier"]!=("as_printed" if t=="24" else "approximate"):
+            raise ValueError("Do not promote a research approximation to an exact quote")
+    return rates
+
+def render_mof_spot(ref,today=None):
+    rates=validate_mof_spot(ref,today)
+    label=lambda m:f"{m} tháng" if m<12 else f"{m//12} năm"
+    row=[]
+    for m in MOF_SPOT_TENORS:
+        r=rates.get(str(m))
+        if not r:
+            row.append(f'<tr data-mof-spot-tenor="{m}"><td>{label(m)}</td><td>—</td><td>Không nêu số riêng</td></tr>')
+        else:
+            value=r["value"]; qualifier=r["qualifier"]
+            shown=("≈ " if qualifier=="approximate" else "")+value.replace(".",",")+"%"
+            note="Xấp xỉ theo tài liệu" if qualifier=="approximate" else "Mức được nêu trong văn bản"
+            row.append(f'<tr data-mof-spot-tenor="{m}" data-yield-percent="{value}" data-qualifier="{qualifier}"><td>{label(m)}</td><td>{shown}</td><td>{note}</td></tr>')
+    dd=date.fromisoformat(ref["reference_date"]).strftime("%d/%m/%Y")
+    published=date.fromisoformat(ref["published_on"]).strftime("%d/%m/%Y")
+    return f'''{MOF_SPOT_START}
+        <details id="mofSpotReference"><summary>Spot Rate tham chiếu — Bộ Tài chính, {dd} (5/11 kỳ hạn)</summary>
+          <p class="small muted">Mốc Spot Rate theo năm được nêu trong nghiên cứu cấp Cục năm 2025, công bố {published}. Không phải bảng giao dịch hằng ngày của HNX; số xấp xỉ chỉ dùng đối chiếu, không đưa vào đường lịch sử.</p>
+          <div class="table-scroll"><table id="mofSpotReferenceTable"><thead><tr><th>Kỳ hạn</th><th>Spot Rate (%/năm)</th><th>Ghi chú</th></tr></thead><tbody>
+{chr(10).join(row)}
+          </tbody></table></div>
+          <p class="small muted">{escape(ref["note"])}</p>
+          <p class="small">Nguồn: <a href="{escape(ref["source_url"],quote=True)}" target="_blank" rel="noopener noreferrer">{escape(ref["source_title"])} — Bộ Tài chính</a>.</p>
+        </details>
+        {MOF_SPOT_END}'''
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     g=ap.add_mutually_exclusive_group(required=True)
@@ -265,10 +326,11 @@ def main():
     updated=replace_block(original,START,END,render(registry["primary_monthly_reference"]))
     updated=replace_block(updated,SECONDARY_START,SECONDARY_END,render_secondary(registry["secondary_monthly_reference"]))
     updated=replace_block(updated,DAILY_RANGE_START,DAILY_RANGE_END,render_daily_range(registry["daily_transaction_range_reference"]))
+    updated=replace_block(updated,MOF_SPOT_START,MOF_SPOT_END,render_mof_spot(registry["official_spot_research_reference"]))
     if args.check:
         if updated!=original:
             raise SystemExit("Monthly reference HTML differs from reviewed registry. Run --write and review diff.")
-        print("PASS: reviewed HNX monthly reference block equals registry; no network")
+        print("PASS: reviewed HNX and MOF reference blocks equal registry; no network")
     else:
         path.write_text(updated)
 
