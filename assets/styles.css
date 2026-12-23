@@ -756,3 +756,17 @@ main > section.section{padding-block:16px 24px}
 .bond-tenor-list input{accent-color:#356ca5;width:15px;height:15px;flex:none}
 .bond-tenor-details>summary:focus-visible,.bond-tenor-actions>button:focus-visible,.bond-tenor-list input:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 .bond-tenor-empty{padding:12px 0}
+
+/* Daily raw-session stock movement and verified retail market snapshots. */
+#co-phieu .stock-session-change{font-size:13px;font-weight:700;margin:4px 0;color:#68717c;font-variant-numeric:tabular-nums}
+#co-phieu .stock-session-change.up{color:#078044}
+#co-phieu .stock-session-change.down{color:#ba252e}
+#co-phieu .stock-session-change.flat{color:#866000}
+#co-phieu .stock-session-range{font-size:11px;color:#536474;margin:3px 0;line-height:1.5}
+#hang-hoa .daily-retail-market h4{margin:14px 0 6px;color:var(--commodity-ink);font-size:15px}
+#hang-hoa .daily-retail-market .table-scroll{margin:8px 0 20px;max-width:100%;overflow:auto;border:1px solid var(--commodity-border);border-radius:8px}
+#hang-hoa .daily-retail-market table{min-width:660px;font-size:12px;font-variant-numeric:tabular-nums}
+#hang-hoa .daily-retail-market th{background:var(--commodity-header);font-size:12px}
+#hang-hoa .daily-retail-market td{white-space:normal;line-height:1.4}
+#hang-hoa .daily-retail-market td a{color:var(--commodity-ink);text-decoration:underline}
+#hang-hoa .daily-retail-market[hidden],#hang-hoa .domestic-product-nav[hidden]{display:none}

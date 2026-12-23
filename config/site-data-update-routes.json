@@ -250,6 +250,15 @@
       "glob": "data/financials-*.json",
       "owner": "FINANCIAL-VALUATION-SOP; financial-normalization-sop",
       "cadence": "Khi báo cáo mới chính thức, tiếp tục checkpoint; tối đa 20 kỳ từ Q1/2025"
+    },
+    {
+      "id": "daily-retail-market",
+      "title": "Giá LPG và vàng trong nước/quốc tế",
+      "path": "data/market-prices.json",
+      "container": "retailQuotes",
+      "key": "id",
+      "owner": "Doanh nghiệp niêm yết và nguồn báo chí công khai đã đối chiếu",
+      "cadence": "Mỗi ngày; kỳ tháng LPG giữ đúng tháng, giá vàng theo giờ công bố"
     }
   ]
 }

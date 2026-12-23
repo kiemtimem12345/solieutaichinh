@@ -239,6 +239,41 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
+  let retailQuotes=[];
+  function renderDailyRetailMarket(){
+    const host=$('#dailyRetailMarket');if(!host||host.hidden)return;
+    const now=new Date(),today=new Date(Date.now()+7*3600000).toISOString().slice(0,10);
+    const latest=new Map();
+    for(const r of retailQuotes){
+      if(!r||typeof r.id!=='string'||r.isRealtime!==false||!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||r.date>today||!/^https:\/\//.test(r.sourceUrl||'')||(r.observedAt&&(!Number.isFinite(Date.parse(r.observedAt))||Date.parse(r.observedAt)>now.getTime())))continue;
+      const old=latest.get(r.id);
+      if(!old||(r.observedAt||r.date)>(old.observedAt||old.date))latest.set(r.id,r);
+    }
+    const data=[...latest.values()];
+    const money=v=>typeof v==='number'&&Number.isFinite(v)&&v>0?fmt(v,0):'—';
+    const time=r=>r.period==='month'?'Tháng '+r.date.slice(5,7)+'/'+r.date.slice(0,4):(r.observedAt?new Intl.DateTimeFormat('vi-VN',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Ho_Chi_Minh'}).format(new Date(r.observedAt)):dateFmt(r.date))+(r.date<today?' · gần nhất':'');
+    const src=r=>'<a href="'+escapeHtml(r.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(r.source)+'</a>';
+    const td=t=>'<td>'+t+'</td>';
+    const table=(headers,body)=>'<div class="table-scroll"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+escapeHtml(h)+'</th>').join('')+'</tr></thead><tbody>'+body.join('')+'</tbody></table></div>';
+    const empty='<p class="small muted">Chưa có báo giá đã xác minh.</p>';
+    if(host.dataset.mode==='gold'){
+      const rows=data.filter(r=>r.market==='gold_domestic'&&r.unit==='VND/lượng'&&Number.isFinite(r.buy)&&Number.isFinite(r.sell)&&r.buy>0&&r.sell>=r.buy).sort((a,b)=>a.brand.localeCompare(b.brand,'vi')||b.product.localeCompare(a.product,'vi'));
+      const spot=data.filter(r=>r.market==='gold_global'&&r.product==='XAU/USD giao ngay'&&r.unit==='USD/oz troy'&&Number.isFinite(r.value)&&r.value>0);
+      host.innerHTML='<h4>Giá vàng trong nước</h4><p class="small muted">Đồng/lượng · Giá mua và bán theo từng loại vàng, khu vực và thời điểm niêm yết.</p>'+
+        (rows.length?table(['Thương hiệu','Sản phẩm','Khu vực','Mua vào','Bán ra','Chênh mua – bán','Thời điểm','Nguồn'],rows.map(r=>'<tr>'+td(escapeHtml(r.brand))+td(escapeHtml(r.product))+td(escapeHtml(r.region))+td(money(r.buy))+td(money(r.sell))+td(fmt(r.sell-r.buy,0))+td(escapeHtml(time(r)))+td(src(r))+'</tr>')):empty)+
+        '<h4>Giá vàng quốc tế</h4><p class="small muted">XAU/USD giao ngay · USD/ounce troy · Không phải giá hợp đồng tương lai.</p>'+
+        (spot.length?table(['Chỉ tiêu','Giá','Thời điểm (VN)','Nguồn'],spot.map(r=>'<tr>'+td(escapeHtml(r.product))+td(fmt(r.value,2))+td(escapeHtml(time(r)))+td(src(r))+'</tr>')):empty);
+    }else if(host.dataset.mode==='lpg'){
+      const rows=data.filter(r=>r.market==='lpg_domestic'&&r.unit==='VND/bình'&&Number.isFinite(r.value)&&r.value>0).sort((a,b)=>a.brand.localeCompare(b.brand,'vi')||a.region.localeCompare(b.region,'vi')||a.weightKg-b.weightKg);
+      host.innerHTML='<h4>Giá gas dân dụng và công nghiệp (LPG)</h4><p class="small muted">Đồng/bình · Kỳ báo giá thực tế, không phải giá khí tự nhiên LNG. Niêm yết tháng giữ nguyên tháng hiệu lực.</p>'+
+        (rows.length?table(['Thương hiệu','Khu vực','Loại bình','Giá bán (đ/bình)','Ngày / kỳ','Nguồn'],rows.map(r=>'<tr>'+td(escapeHtml(r.brand))+td(escapeHtml(r.region))+td(escapeHtml(r.weightKg)+' kg')+td(money(r.value))+td(escapeHtml(time(r)))+td(src(r))+'</tr>')):empty);
+    }else{
+      const ids=['eia-henry-hub-spot','wb-monthly-lng-japan'];
+      const rows=ids.map(id=>state.commodities.find(r=>r.id===id)).filter(Boolean);
+      host.innerHTML='<h4>Khí tự nhiên và LNG quốc tế</h4><p class="small muted">Khí tự nhiên Henry Hub: giá giao ngay theo ngày. LNG Nhật Bản: giá bình quân tháng, không phải LPG đóng bình.</p>'+
+        (rows.length?table(['Chỉ tiêu','Giá','Đơn vị','Ngày / kỳ','Nguồn'],rows.map(r=>'<tr>'+td(escapeHtml(r.name))+td(fmt(r.value,3))+td(escapeHtml(r.unit))+td(escapeHtml(r.priceType==='monthly_average'?'Tháng '+r.date.slice(5,7)+'/'+r.date.slice(0,4):dateFmt(r.date)))+td(src(r))+'</tr>')):empty);
+    }
+  }
   async function loadMarketSnapshot() {
     const domestic = $('#domesticCommodityHistory');
     try {
@@ -250,6 +285,8 @@
         .filter(item => item.value !== null && item.value !== undefined && item.value !== '' && Number.isFinite(Number(item.value)) && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && item.date <= new Date(Date.now()+7*3600000).toISOString().slice(0,10) && item.name)
         .map(item => ({ ...item, group: item.group || GROUPS[item.id] || 'other' }))
         .sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+      retailQuotes=Array.isArray(snapshot.retailQuotes)?snapshot.retailQuotes:[];
+      renderDailyRetailMarket();
       renderDomesticCommodityHistory();
       renderDomesticFoodReference();
       updateMarketSource(snapshot);
@@ -1231,10 +1268,6 @@
     ],
     "links": [
       [
-        "Vàng trong nước – giá niêm yết",
-        "https://www.thitruonghanghoa.com/ty-gia/danh-sach-ty-gia-vang-va-ngoai-te"
-      ],
-      [
         "Bạc Phú Quý – giá niêm yết",
         "https://giabac.phuquygroup.vn/"
       ],
@@ -1252,10 +1285,13 @@
         "label": "Xăng dầu",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-xang-dau-hom-nay",
         "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-xang-dau-hom-nay"
-      }
+      },
+      {"label":"Gas / LPG","retailMode":"lpg","source":"https://pgas.com.vn/"},
+      {"label":"Khí tự nhiên / LNG quốc tế","retailMode":"lng","source":"https://www.worldbank.org/en/research/commodity-markets"}
     ],
     "links": []
   },
+  {"id":"gold","name":"Giá vàng","items":[{"label":"Vàng trong nước và quốc tế","retailMode":"gold","source":"https://www.sjc.com.vn/gia-vang-online"}],"links":[]},
   {
     "id": "materials",
     "name": "Vật liệu xây dựng – hóa chất",
@@ -1382,15 +1418,18 @@
     function selectProduct(index){
       const item=group.items[index];if(!item)return;
       [...products.querySelectorAll('button')].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+      const market=$('#dailyRetailMarket');
+      market.hidden=!item.retailMode;
+      if(item.retailMode){market.dataset.mode=item.retailMode;renderDailyRetailMarket();}
       frame.hidden=!item.embed;
       ref.hidden=!item.referenceId;
+      source.parentElement.hidden=Boolean(item.retailMode);
       if(item.embed){
         if(frame.getAttribute('src')!==item.embed)frame.src=item.embed;
         frame.title=item.label+' – bảng giá Việt Nam';
       }else{
         frame.removeAttribute('src');
-        ref.dataset.referenceId=item.referenceId;
-        renderDomesticFoodReference();
+        if(item.referenceId){ref.dataset.referenceId=item.referenceId;renderDomesticFoodReference();}
       }
       retail.hidden=!item.retailReference;
       if(item.retailReference&&!retailFrame.hasAttribute('src')){
@@ -1403,17 +1442,18 @@
     function selectGroup(id){
       const next=DOMESTIC_COMMODITY_GROUPS.find(g=>g.id===id);if(!next)return;group=next;
       buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.domesticCategory===id)));
-      title.textContent=group.name;products.replaceChildren();
+      title.textContent=group.name;products.replaceChildren();products.hidden=id==='gold';
       group.items.forEach((item,i)=>{
         const button=document.createElement('button');button.type='button';
         button.dataset.domesticProduct=String(i);button.textContent='Giá '+item.label;
-        button.setAttribute('aria-pressed','false');button.setAttribute('aria-controls','domesticCommodityFrame domesticFoodReference domesticShrimpRetail');
+        button.setAttribute('aria-pressed','false');button.setAttribute('aria-controls','domesticCommodityFrame domesticFoodReference domesticShrimpRetail dailyRetailMarket');
         button.addEventListener('click',()=>selectProduct(i));products.append(button);
       });
       links.replaceChildren();
       group.links.forEach(([label,url])=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';links.append(a);});
       links.hidden=!group.links.length;
       note.textContent=id==='metals'?'Thép hiển thị khi nguồn có giá; vàng, bạc và phế liệu mở bảng nguồn riêng. Không dùng giá thế giới thay giá Việt Nam.':id==='materials'?'Giá vật liệu có thể theo tháng hoặc địa phương. Hóa chất hiện có phân bón; không tự tạo giá hóa chất công nghiệp.':id==='energy'?'Giá bán theo địa phương và kỳ điều hành; xem thêm bảng giá điều hành chính thức bên dưới.':id==='meat-seafood'?'Tôm tại ao và tôm bán tại chợ là hai loại giá khác nhau.':id==='fruit'?'Giá trái cây bán lẻ tại chợ; giá thu mua sầu riêng ở tab Nông sản.':id==='food'?'Lúa gạo và rau củ: giá Việt Nam. Đậu nành (đậu tương) và ngô: tham chiếu quốc tế khi chưa có bảng giá nội địa tại nguồn.':'Chọn mặt hàng để xem giá thu mua theo khu vực, quy cách và ngày công bố.';
+      if(id==='gold')note.textContent='Giá mua, bán trong nước và giá vàng giao ngay quốc tế theo thời điểm nguồn công bố.';
       selectProduct(0);
     }
     buttons.forEach(button=>button.addEventListener('click',()=>selectGroup(button.dataset.domesticCategory)));
@@ -2249,6 +2289,10 @@
       const dateText=d=>d.split('-').reverse().join('/');
       const labels=[['stockProfileMarketCap','Vốn hóa tham chiếu'],['stockProfilePe','P/E tham chiếu'],['stockProfileEps','EPS 4 quý (tham chiếu)'],['stockProfilePb','P/B theo BCTC'],['stockStatMarketCap','Vốn hóa tham chiếu'],['stockStatPe','P/E tham chiếu'],['stockStatEps','EPS 4 quý (tham chiếu)'],['stockStatPb','P/B theo BCTC']];
       for(const [id,label] of labels){const e=document.getElementById(id)?.parentElement?.querySelector('span');if(e)e.textContent=label;}
+      const dailyMove=$('#stockProfileChange'),dailyRange=$('#stockProfileIntraday');
+      if(dailyMove){dailyMove.textContent='—';dailyMove.className='stock-session-change';dailyMove.title='Chưa có giá đóng cửa phiên trước đã đối chiếu';}
+      if(dailyRange)dailyRange.textContent='';
+      set('stockStatChange1d','—','Chưa có đối chiếu phiên trước');
       if(m.price===null){
         set('stockProfileDailyBasis','Chưa có giá phiên được đối chiếu; số liệu định giá hiện có là cuối kỳ BCTC.');
         set('stockStatMarketPeriod','Cuối kỳ BCTC');
@@ -2262,6 +2306,19 @@
       if(m.event)note+=' Vốn hóa theo CP đã phân phối '+dateText(m.event.event_date)+' (chưa xác minh đăng ký); P/B và EPS theo BCTC trước phát hành.';
       else if(m.cap!==null)note+=' Vốn hóa theo số CP BCTC.';
       set('stockProfilePrice',fmt(m.price,0)+' đ');set('stockProfilePriceDate',when);
+      const q=dailyQuoteSnapshot?.quotes?.[ticker];
+      const prior=q?.previous_close_vnd,priorDay=q?.previous_date;
+      if(Number.isInteger(prior)&&prior>0&&/^\d{4}-\d{2}-\d{2}$/.test(priorDay||'')&&priorDay<m.date&&
+          q.change_basis==='unadjusted_previous_session_close'&&q.sources.every(e=>e.previous_date===priorDay&&e.previous_close_vnd===prior)){
+        const delta=m.price-prior,pct=delta/prior*100;
+        const signed=(n,d)=> (n>0?'+':n<0?'−':'')+fmt(Math.abs(n),d);
+        const value=signed(delta,0)+' đ ('+signed(pct,2)+'%)';
+        const basis='So với giá đóng cửa chưa điều chỉnh phiên '+dateText(priorDay)+'; có thể khác giá tham chiếu sàn ngày GDKHQ.';
+        if(dailyMove){dailyMove.textContent=value;dailyMove.className='stock-session-change '+(delta>0?'up':delta<0?'down':'flat');dailyMove.title=basis;}
+        set('stockStatChange1d',value,basis);
+      }
+      const parts=[['open_vnd','Mở'],['low_vnd','Thấp'],['high_vnd','Cao']].filter(([k])=>Number.isInteger(q?.[k])&&q[k]>0&&q.sources.every(e=>e[k]===q[k])).map(([k,label])=>label+' '+fmt(q[k],0));
+      if(dailyRange)dailyRange.textContent=parts.length?parts.join(' · ')+' đ':'';
       set('stockProfileDailyBasis',note,m.event?.source_url||'');
       set('stockStatMarketPeriod',when);
       set('stockStatPrice',fmt(m.price,0)+' đ');
@@ -2269,7 +2326,7 @@
       const metrics=[['MarketCap',cap,unitSelect?.value==='million'?'triệu':'tỷ'],['Pb',m.pb===null?'—':fmt(m.pb,2),'lần'],['Pe',m.pe===null?'—':fmt(m.pe,2),'lần'],['Eps',m.eps===null?'—':fmt(m.eps,0),'đ/cp']];
       for(const [key,val,unit] of metrics){set('stockProfile'+key,val==='—'?val:val+' '+unit,note);set('stockStat'+key,val==='—'?val:val+(key==='MarketCap'?'':' '+unit),note);}
       // Never present old quarter market metrics as today's observations.
-      for(const key of ['Volume15d','Change1d','Change1w','Change1m','Change3m','Change1y','Range52w','EnterpriseValue','Peg','Ps','EvEbitda'])set('stockStat'+key,'—','Chưa có dữ liệu phiên đủ căn cứ');
+      for(const key of ['Volume15d','Change1w','Change1m','Change3m','Change1y','Range52w','EnterpriseValue','Peg','Ps','EvEbitda'])set('stockStat'+key,'—','Chưa có dữ liệu phiên đủ căn cứ');
       set('stockProfileEv','—',industryFor(ticker)==='banking'?'Không phù hợp để định giá ngân hàng':'Chưa có EV và EBITDA 4 quý được xác minh');
     }
     async function loadDailyQuotes() {
@@ -2294,6 +2351,7 @@
       const get=(row,key,t=ticker,rr=rows)=>row?resolveStatementValue(row,key,rr,t).value:null;
       const fmtMoney=k=>latest&&validNumber(get(latest,k))?statementNumber(get(latest,k),latest)+' '+(unitSelect?.value==='million'?'triệu':'tỷ'):'—';
       const fmtRatio=(k,u)=>latest&&validNumber(get(latest,k))?fmt(get(latest,k),2)+' '+u:'—';
+      set('stockProfileChange','—');set('stockProfileIntraday','');
       set('stockProfilePrice',fmtRatio('price','đ'));set('stockProfilePriceDate',latest?displayPeriod(latest.period)+' · Giá cuối kỳ lịch sử, không realtime':'Chưa có giá theo snapshot');
       set('stockProfilePeriod',latest?displayPeriod(latest.period):'—');
       for(const [id,k] of [['stockProfileAssets','total_assets'],['stockProfileEquity','equity'],['stockProfileDebt','total_liabilities'],['stockProfileMarketCap','market_cap'],['stockProfileProfit','net_profit'],['stockProfileRevenue','revenue']])set(id,fmtMoney(k));

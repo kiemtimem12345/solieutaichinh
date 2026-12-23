@@ -22,6 +22,12 @@ jobs:
           python-version: '3.12'
       - name: Test append gate and negative controls
         run: python scripts/test_site_data_update_gate.py
+      - name: Test retail quote gate and validate stored observations
+        run: |
+          python scripts/test_daily_retail_market.py
+          python scripts/daily_retail_market.py
+          python scripts/test_sync_stock_quotes.py
+          node scripts/test_daily_retail_ui.cjs
       - name: Audit all active snapshot routes
         run: python scripts/site_data_update_gate.py audit --output /tmp/site-data-audit.json
       - name: Upload independently readable observation report
@@ -30,3 +36,4 @@ jobs:
           name: site-data-audit
           path: /tmp/site-data-audit.json
           retention-days: 7
+
