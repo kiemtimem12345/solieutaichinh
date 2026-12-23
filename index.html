@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Dữ liệu kinh tế Việt Nam, thị trường hàng hóa và báo cáo tài chính doanh nghiệp từ nguồn có thể kiểm chứng.">
   <title>Dữ Liệu Kinh Tế Việt Nam</title>
-  <link rel="stylesheet" href="assets/styles.css?v=macro-summary-v1">
+  <link rel="stylesheet" href="assets/styles.css?v=bond-tenor-picker-v1">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-  <script src="assets/app.js?v=bond-yield-history-v8-remove-extra-charts" defer></script>
+  <script src="assets/app.js?v=bond-yield-history-v9-select-tenors" defer></script>
 </head>
 <body>
   <aside class="site-sidebar" id="siteSidebar">
@@ -112,6 +112,7 @@
         <div class="currency-panel-heading"><div><h3>Lợi suất trái phiếu Chính phủ — thị trường thứ cấp</h3><p class="muted">So sánh kỳ hạn trên cùng biểu đồ · đơn vị %/năm · ngày quan sát thực tế.</p></div><span id="bondCombinedStatus" class="status-pill neutral">Đang tải…</span></div>
         <label class="chart-range-label">Nguồn và phương pháp <select id="bondYieldMethod" aria-label="Nguồn lợi suất trái phiếu"></select></label>
         <label class="chart-range-label">Khoảng thời gian <select id="bondYieldRange" aria-label="Khoảng thời gian lịch sử lợi suất"><option value="available">Khoảng có dữ liệu</option><option value="full" selected>Từ 01/2025 đến nay</option></select></label>
+        <div class="bond-tenor-picker" id="bondYieldTenorPicker" hidden></div>
         <div class="chart-canvas-wrap" id="bondCombinedWrap" hidden><canvas id="bondCombinedChart" role="img" aria-label="Biểu đồ lợi suất trái phiếu Chính phủ theo kỳ hạn, đơn vị phần trăm trên năm"></canvas></div>
         <p class="muted" id="bondCombinedNote" role="status">Đang kiểm tra các quan sát đã xác minh.</p>
         <details id="bondTableDetails"><summary>Xem bảng số liệu đã lưu</summary><div class="table-scroll" id="bondCombinedTable"></div></details>
@@ -146,6 +147,7 @@
       <div class="currency-panel" id="hnxMonthlySecondaryPanel">
         <div class="currency-panel-heading"><div><h3>Lợi suất giao dịch trái phiếu Chính phủ — bản tin tháng HNX (thứ cấp)</h3><p class="muted">Các mức lợi suất giao dịch được HNX nêu khi báo cáo biến động theo tháng; không phải đường cong spot cuối ngày, không phải toàn bộ kỳ hạn mỗi tháng.</p></div><span class="status-pill neutral">Kỳ cuối có số: 11/2026</span></div>
         <label class="chart-range-label">Hiển thị <select id="hnxSecondaryGroup" aria-label="Chọn kỳ hạn lợi suất giao dịch HNX"><option value="exact" selected>Kỳ hạn đơn</option><option value="range">Nhóm kỳ hạn</option><option value="all">Tất cả kỳ hạn và nhóm</option></select></label>
+        <div class="bond-tenor-picker" id="hnxSecondaryTenorPicker" hidden></div>
         <div class="chart-canvas-wrap" id="hnxMonthlySecondaryWrap" hidden><canvas id="hnxMonthlySecondaryChart" role="img" aria-label="Đường nối các quan sát lợi suất giao dịch theo từng kỳ hạn và nhóm kỳ hạn trong bản tin tháng HNX"></canvas></div>
         <p class="muted" id="hnxMonthlySecondaryNote">84 mức được nêu trong 21/23 tháng, 01/2025–11/2026: 43 kỳ hạn đơn, 41 nhóm kỳ hạn. Đường liền nối các điểm có chứng cứ của cùng kỳ hạn hoặc nhóm kỳ hạn. Tháng thiếu vẫn để trống; đường nối chỉ thể hiện xu hướng giữa các quan sát, không phải số liệu nội suy. Không quy nhóm thành kỳ hạn đơn.</p>
         <details><summary>Xem bảng lợi suất theo tháng và nguồn</summary><div class="table-scroll" id="hnxMonthlySecondaryTable"><table><thead><tr><th>Kỳ báo cáo</th><th>Kỳ hạn đơn (%/năm)</th><th>Nhóm kỳ hạn (%/năm)</th><th>Nguồn</th></tr></thead><tbody>

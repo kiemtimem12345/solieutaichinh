@@ -32,12 +32,45 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#bondProviderAttribution a').last().getAttribute('href'),embed.embed_url);
     assert.equal(await page.locator('#bondYieldMethod').inputValue(),'dulieukinhte_secondary_daily');
     await page.locator('#bondCombinedNote').filter({hasText:reviewedCount+' quan sát'}).waitFor({timeout:20000});
-    const native=await page.evaluate(()=>{
+    const nativeGraph=()=>page.evaluate(()=>{
       const chart=window.Chart.getChart(document.getElementById('bondCombinedChart'));
-      return {count:chart.data.datasets.length,points:chart.data.datasets.reduce((n,s)=>n+s.data.filter(p=>p.y!==null).length,0),min:chart.options.scales.x.min,max:chart.options.scales.x.max,percent:chart.options.scales.y.title.text};
+      return {labels:chart.data.datasets.map(s=>s.label),count:chart.data.datasets.length,points:chart.data.datasets.reduce((n,s)=>n+s.data.filter(p=>p.y!==null).length,0),min:chart.options.scales.x.min,max:chart.options.scales.x.max,percent:chart.options.scales.y.title.text};
     });
-    assert.equal(native.count,11);assert.equal(native.points,reviewedCount);assert.equal(native.min,Date.parse(reviewedDays[0]));assert.equal(native.max,Date.parse(reviewedDays.at(-1)));assert.equal(native.percent,'%/năm');
+    const openPicker=async root=>{
+      if(await root.locator('details').getAttribute('open')===null)await root.locator('summary').click();
+    };
+    const clickAction=(root,action)=>root.locator('[data-tenor-action="'+action+'"]').click();
+    const dailyPicker=page.locator('#bondYieldTenorPicker');
+    const native=await nativeGraph();
+    assert.deepEqual(native.labels,['2 năm','5 năm','10 năm']);
+    assert.equal(native.count,3);assert.equal(native.points,reviewedDays.length*3);
+    assert.equal(native.min,Date.parse(reviewedDays[0]));assert.equal(native.max,Date.parse(reviewedDays.at(-1)));assert.equal(native.percent,'%/năm');
+    assert.equal(await dailyPicker.locator('details').getAttribute('open'),null);
+    assert.match(await dailyPicker.locator('summary').innerText(),/3\/11/);
+    await openPicker(dailyPicker);
+    assert.equal(await dailyPicker.locator('input').count(),11);
+    assert.equal(await dailyPicker.locator('input:checked').count(),3);
+    await dailyPicker.locator('input[value="6"]').check();
+    await dailyPicker.locator('input[value="120"]').uncheck();
+    assert.deepEqual((await nativeGraph()).labels,['6 tháng','2 năm','5 năm']);
+    await page.locator('#bondYieldRange').selectOption('full');
+    assert.deepEqual((await nativeGraph()).labels,['6 tháng','2 năm','5 năm']);
+    assert.equal((await nativeGraph()).min,Date.parse('2025-01-01'));
     assert.equal(await page.locator('#bondCombinedTable tbody tr').count(),reviewedCount);
+    await clickAction(dailyPicker,'none');
+    assert.equal(await dailyPicker.locator('input:checked').count(),0);
+    assert.ok(await page.locator('#bondCombinedWrap').isHidden());
+    assert.ok(await dailyPicker.locator('.bond-tenor-empty').isVisible());
+    assert.equal(await page.locator('#bondCombinedTable tbody tr').count(),reviewedCount);
+    await clickAction(dailyPicker,'default');
+    assert.deepEqual((await nativeGraph()).labels,['2 năm','5 năm','10 năm']);
+    await clickAction(dailyPicker,'all');
+    const allDaily=await nativeGraph();
+    assert.equal(allDaily.count,11);assert.equal(allDaily.points,reviewedCount);
+    assert.equal(await dailyPicker.locator('input:checked').count(),11);
+    assert.equal(await page.locator('#bondCombinedTable tbody tr').count(),reviewedCount);
+    await dailyPicker.locator('summary').click();
+    console.log('PASS: daily tenor picker defaults to 3, custom selection and date range, empty/reset/all; complete table preserved');
     // The three duplicate market cards were removed from the interface only.
     assert.equal(await page.locator('#bondSeriesCharts, [id^="bond-extra-"]').count(),0);
     const bondSummary=page.locator('#bondSummaryGrid');
@@ -50,6 +83,11 @@ const server=http.createServer((req,res)=>{
     console.log(`PASS: native chart ${reviewedCount} real stored observations, 11 lines, date ranges, no external iframe and direct fallback`);
     await page.locator('#bondYieldMethod').selectOption('legacy_wgb');
     await page.locator('#bondCombinedNote').filter({hasText:'quan sát thực tế'}).waitFor({timeout:20000});
+    assert.deepEqual((await nativeGraph()).labels,['2 năm','10 năm']);
+    await openPicker(dailyPicker);
+    assert.equal(await dailyPicker.locator('input').count(),4);
+    await clickAction(dailyPicker,'all');
+    await dailyPicker.locator('summary').click();
     const legacy=await page.evaluate(()=>{
       const chart=window.Chart.getChart(document.getElementById('bondCombinedChart'));
       return {series:chart.data.datasets.map(s=>({label:s.label,points:s.data.filter(p=>p.y!==null)})),min:chart.options.scales.x.min,
@@ -90,8 +128,28 @@ const server=http.createServer((req,res)=>{
           segments:meta.dataset.segments.map(({start,end})=>({start,end})),skipped:meta.data.map(p=>p.skip)};
       })};
     });
+    const monthlyPicker=page.locator('#hnxSecondaryTenorPicker');
+    assert.deepEqual((await selectedGraph()).series.map(s=>s.group),['2','5','10']);
+    assert.equal(await monthlyPicker.locator('details').getAttribute('open'),null);
+    await openPicker(monthlyPicker);
+    await monthlyPicker.locator('input[value="10"]').uncheck();
+    assert.deepEqual((await selectedGraph()).series.map(s=>s.group),['2','5']);
+    await page.locator('#hnxSecondaryGroup').selectOption('range');
+    assert.deepEqual((await selectedGraph()).series.map(s=>s.group),['3-5','7-10','10-15']);
+    await clickAction(monthlyPicker,'none');
+    assert.ok(await page.locator('#hnxMonthlySecondaryWrap').isHidden());
+    assert.ok(await monthlyPicker.locator('.bond-tenor-empty').isVisible());
+    assert.equal(await page.locator('#hnxMonthlySecondaryTable [data-yield-percent]').count(),84);
+    await clickAction(monthlyPicker,'default');
+    assert.deepEqual((await selectedGraph()).series.map(s=>s.group),['3-5','7-10','10-15']);
+    await page.locator('#hnxSecondaryGroup').selectOption('exact');
+    assert.deepEqual((await selectedGraph()).series.map(s=>s.group),['2','5']);
+    await page.locator('#hnxSecondaryGroup').selectOption('all');
+    assert.deepEqual((await selectedGraph()).series.map(s=>s.group),['2','5','10']);
+    // All tenors remain available on demand; verify all original observations as before.
     for(const [kind,expected] of [['exact',43],['range',41],['all',84]]){
       await page.locator('#hnxSecondaryGroup').selectOption(kind);
+      await clickAction(monthlyPicker,'all');
       const graph=await selectedGraph();
       assert.equal(graph.labels.length,23);assert.equal(graph.labels[0],'01/2025');assert.equal(graph.labels.at(-1),'11/2026');
       assert.equal(graph.unit,'%/năm');assert.equal(graph.series.flatMap(s=>s.data).filter(v=>v!==null).length,expected);
@@ -120,7 +178,13 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#hnxMonthlySecondaryTable [data-yield-percent]').count(),84);
     assert.equal(await page.locator('#bondYieldMethod option[value="hnx_secondary_report_selected_monthly"]').count(),0);
     assert.equal(await page.locator('#hnxMonthlySecondaryTable a[href]').count(),23);
-    console.log('PASS: Chromium renders 84 selected transaction yields, continuous straight lines per tenor/range, unchanged nulls and values, no daily or primary mixing');
+    await clickAction(monthlyPicker,'default');
+    assert.deepEqual((await selectedGraph()).series.map(s=>s.group),['2','5','10']);
+    await page.setViewportSize({width:390,height:844});
+    assert.ok(await monthlyPicker.locator('.bond-tenor-options').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await page.setViewportSize({width:1280,height:900});
+    await monthlyPicker.locator('summary').click();
+    console.log('PASS: HNX compact independent multi-select, mobile layout, defaults, empty/reset/all, all 84 original values, continuous lines and unchanged nulls');
     const rangesRef=JSON.parse(fs.readFileSync('config/bond-yield-sources.json','utf8')).daily_transaction_range_reference;
     const rangesChart=await page.evaluate(()=>{
       const c=window.Chart.getChart(document.getElementById('hnxDailyRangeChart'));
@@ -195,9 +259,16 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#bondYieldMethod option[value="kbnn_primary_auction_winning"]').count(),0);
     console.log('PASS: four official primary source-reference scatter points and exact source links, no connecting line or secondary mixing');
     const empty=await page.locator('#bondYieldMethod option').filter({hasText:'chưa có dữ liệu'}).first().getAttribute('value').catch(()=>null);
-    if(empty){await page.locator('#bondYieldMethod').selectOption(empty);assert.ok((await page.locator('#bondCombinedNote').innerText()).includes('Chưa có chuỗi'));assert.equal(await page.locator('#bondCombinedWrap').getAttribute('hidden'),'');}
+    if(empty){await page.locator('#bondYieldMethod').selectOption(empty);assert.ok((await page.locator('#bondCombinedNote').innerText()).includes('Chưa có chuỗi'));assert.equal(await page.locator('#bondCombinedWrap').getAttribute('hidden'),'');assert.ok(await dailyPicker.isHidden());}
     await page.locator('#bondYieldMethod').selectOption('legacy_wgb');
     assert.ok(await page.locator('#bondCombinedWrap').isVisible());
+    assert.equal((await nativeGraph()).count,4);
+    await page.locator('#bondYieldMethod').selectOption('dulieukinhte_secondary_daily');
+    assert.equal((await nativeGraph()).count,11);
+    await openPicker(dailyPicker);
+    await clickAction(dailyPicker,'default');
+    await dailyPicker.locator('summary').click();
+    assert.deepEqual((await nativeGraph()).labels,['2 năm','5 năm','10 năm']);
     console.log('PASS: Chromium rendered four real stored tenor points on one chart, unit, table, empty source state and switching');
     assert.equal(await page.locator('a[href="assets/bond-viewer.html"]').getAttribute('download'),'');
     const sourceChart=page.locator('#bondSourceChart');
