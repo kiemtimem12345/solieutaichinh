@@ -19,3 +19,19 @@ except ValueError:pass
 else:raise AssertionError("wrong symbol accepted")
 assert parse_response(json.dumps(v),"MBB","vndirect",date(2026,12,17))=={}
 print("PASS daily quote cutoff, symbol/date, unadjusted price, independent source and conflict gates")
+
+
+# Same-response two-source verification of the immediately preceding session.
+a["2026-12-17"]={"close_vnd":18100};b["2026-12-17"]={"close_vnd":18100}
+rich=verified("MBB",[src("vndirect",a),src("cafef",b)],d)
+assert rich["previous_date"]=="2026-12-17" and rich["change_vnd"]==-350 and rich["change_pct"]==round(-350/18100*100,4)
+assert rich["open_vnd"]==18150 and rich["high_vnd"]==18200 and rich["low_vnd"]==17750
+assert validate_snapshot({"schema_version":1,"quotes":{"MBB":rich}},["MBB"],d)
+b["2026-12-17"]["close_vnd"]=18200
+assert "change_pct" not in verified("MBB",[src("vndirect",a),src("cafef",b)],d)
+for key in ("change_pct","previous_close_vnd","high_vnd"):
+    broken={**rich,key:1}
+    try:validate_snapshot({"schema_version":1,"quotes":{"MBB":broken}},["MBB"],d)
+    except ValueError:pass
+    else:raise AssertionError("invalid enrichment accepted: "+key)
+print("PASS verified OHLC, prior session, mismatch and arithmetic gates")
