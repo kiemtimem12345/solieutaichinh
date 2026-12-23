@@ -57,21 +57,21 @@ const historicalCategories=JSON.parse(fs.readFileSync('data/category-data.json',
 for(const category of ['gold-doji-buy','gold-btmc-buy','gold-btmc-sell'])assert.ok(historicalCategories.some(row=>row.category===category),category+' retained');
 assert.ok(!js.includes('CMCMARKETS:GOLD'),'removed global widget no longer registers gold quotes');
 
-// Seven visible categories cover 19 provider domestic embeds and two distinctly labeled international references.
+// Eight visible categories cover 19 provider domestic embeds and two distinctly labeled international references.
 const categoryRegistry=vm.runInNewContext(js.split('// BEGIN domestic commodity category registry')[1].split('// END domestic commodity category registry')[0].replace(/^.*?\n/,'')+'\nDOMESTIC_COMMODITY_GROUPS');
-assert.equal(categoryRegistry.map(g=>g.id).join(','),'agriculture,metals,energy,materials,meat-seafood,food,fruit');
+assert.equal(categoryRegistry.map(g=>g.id).join(','),'agriculture,metals,energy,gold,materials,meat-seafood,food,fruit');
 const items=categoryRegistry.flatMap(g=>g.items);
 const embeds=items.filter(i=>i.embed);
 const refs=items.filter(i=>i.referenceId);
 assert.equal(embeds.length,19);
 assert.equal(new Set(embeds.map(x=>x.embed)).size,19);
 assert.equal(refs.length,2);
-for(const g of categoryRegistry){assert.ok(html.includes('data-domestic-category="'+g.id+'"'));for(const item of g.items){if(item.embed){assert.ok(item.embed.startsWith('https://www.thitruonghanghoa.com/nhung/'));assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam'));assert.ok(!item.referenceId);}else{assert.ok(item.referenceId);assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-hang-hoa/'));const r=rows.find(r=>r.id===item.referenceId);assert.ok(r&&r.scope==='global'&&r.isRealtime===false&&r.priceType==='monthly_average');}}}
+for(const g of categoryRegistry){assert.ok(html.includes('data-domestic-category="'+g.id+'"'));for(const item of g.items){if(item.embed){assert.ok(item.embed.startsWith('https://www.thitruonghanghoa.com/nhung/'));assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam'));assert.ok(!item.referenceId);}else if(item.retailMode){assert.ok(['lpg','lng','gold'].includes(item.retailMode));assert.ok(item.source.startsWith('https://'));assert.ok(!item.referenceId);}else{assert.ok(item.referenceId);assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-hang-hoa/'));const r=rows.find(r=>r.id===item.referenceId);assert.ok(r&&r.scope==='global'&&r.isRealtime===false&&r.priceType==='monthly_average');}}}
 assert.ok(html.includes('id="domesticProductButtons"'));
 assert.ok(!html.includes('id="domesticProductSelect"'));
 assert.ok(js.includes('setupDomesticCommodityCategories();'));
-const expectedDomesticGroups={"agriculture":["gia-ca-phe-hom-nay","gia-tieu-hom-nay","gia-cao-su-hom-nay","gia-hat-dieu-hom-nay","gia-sau-rieng-hom-nay"],"metals":["gia-thep-hom-nay"],"energy":["gia-xang-dau-hom-nay"],"materials":["gia-phan-bon-hom-nay","gia-xi-mang-hom-nay","gia-cat-xay-dung-hom-nay","gia-da-xay-dung-hom-nay","gia-gach-xay-dung-hom-nay"],"meat-seafood":["gia-heo-hoi-hom-nay","gia-thit-trung-hom-nay","gia-thuy-san-hom-nay","gia-tom-hom-nay"],"food":["gia-lua-gao-hom-nay","gia-rau-cu-hom-nay"],"fruit":["gia-trai-cay-hom-nay"]};
-assert.equal([...html.matchAll(/data-domestic-category="([^"]+)"/g)].map(m=>m[1]).join(','),'agriculture,metals,energy,materials,meat-seafood,food,fruit');
+const expectedDomesticGroups={"agriculture":["gia-ca-phe-hom-nay","gia-tieu-hom-nay","gia-cao-su-hom-nay","gia-hat-dieu-hom-nay","gia-sau-rieng-hom-nay"],"metals":["gia-thep-hom-nay"],"energy":["gia-xang-dau-hom-nay"],"gold":[],"materials":["gia-phan-bon-hom-nay","gia-xi-mang-hom-nay","gia-cat-xay-dung-hom-nay","gia-da-xay-dung-hom-nay","gia-gach-xay-dung-hom-nay"],"meat-seafood":["gia-heo-hoi-hom-nay","gia-thit-trung-hom-nay","gia-thuy-san-hom-nay","gia-tom-hom-nay"],"food":["gia-lua-gao-hom-nay","gia-rau-cu-hom-nay"],"fruit":["gia-trai-cay-hom-nay"]};
+assert.equal([...html.matchAll(/data-domestic-category="([^"]+)"/g)].map(m=>m[1]).join(','),'agriculture,metals,energy,gold,materials,meat-seafood,food,fruit');
 for(const g of categoryRegistry)assert.equal(g.items.filter(x=>x.embed).map(x=>x.embed.split('/').at(-1)).join(','),expectedDomesticGroups[g.id].join(','));
 assert.ok(!html.includes('data-domestic-category="overview"')&&!html.includes('data-domestic-category="other"'));
 assert.equal(JSON.stringify(categoryRegistry),JSON.stringify(JSON.parse(fs.readFileSync('config/market-economic-source-routing.json','utf8')).commodity_daily.domestic_groups.groups));
@@ -120,3 +120,6 @@ for(const id of ["propertyDataTable","retailDataTable","exportsDataTable","impor
 assert.equal((html.match(/id="creditGrowthUpdated"/g)||[]).length,1);
 const savedCategoryRows=JSON.parse(fs.readFileSync('data/category-data.json','utf8')).data;
 for(const key of ["corporate-bonds-property","agri-exports-rubber","agri-imports-rubber","credit-balance","credit-growth","global-rice","global-rubber","global-steel","housing-cpi"])assert.ok(savedCategoryRows.some(row=>row.category===key),key+' data retained');
+
+assert.deepEqual(Array.from(items.filter(i=>i.retailMode).map(i=>i.retailMode)),['lpg','lng','gold']);
+assert.ok(html.includes('id="dailyRetailMarket"'));
