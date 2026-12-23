@@ -54,7 +54,9 @@ await checkAxes('#interestRatesChart','Ngày/tháng/năm','%/năm');
 await checkAxes('#creditGrowthHistoryChart','Ngày/tháng/năm','%');
 await checkAxes('#extra-black-market-usd-buy-chart','Ngày/tháng/năm','VND/USD');
 await checkAxes('#extra-remittance-hcm-chart','Quý/năm','Triệu USD');
-await checkAxes('#bond-extra-canvas-4','Kỳ lũy kế (tháng/năm)','Tỷ đồng');
+// User removed the three standalone bond market charts; the compact summaries and yield chart remain.
+assert.equal(await page.locator('#bondSeriesCharts, [id^="bond-extra-"]').count(),0);
+assert.equal(await page.locator('#bondCombinedChart').count(),1);
 await page.locator('#stockSymbol').selectOption('MBB');
 const daily=JSON.parse(require('node:fs').readFileSync('data/stock-quotes.json','utf8')).quotes.MBB;
 await page.waitForFunction(expected=>document.querySelector('#stockProfilePrice')?.textContent===expected, new Intl.NumberFormat('vi-VN').format(daily.close_vnd)+' đ');
