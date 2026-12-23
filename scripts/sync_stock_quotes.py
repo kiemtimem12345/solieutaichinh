@@ -80,7 +80,22 @@ def verified(symbol, results, end):
     # publication deliberately does not infer exchange/lot volume or adjusted prices.
     if any(av[k]!=bv[k] for k in av.keys()&bv.keys()):return None
     def evidence(src,price):return {"provider":src["provider"],"url":src["url"],"sha256":src["sha256"],"close_vnd":price}
-    return {"symbol":symbol,"date":day,"close_vnd":av["close_vnd"],"unit":"VND/cp","kind":"unadjusted_close","verification":"two_source_match","sources":[evidence(a,av["close_vnd"]),evidence(b,bv["close_vnd"])]}
+    row={"symbol":symbol,"date":day,"close_vnd":av["close_vnd"],"unit":"VND/cp","kind":"unadjusted_close","verification":"two_source_match","sources":[evidence(a,av["close_vnd"]),evidence(b,bv["close_vnd"])]}
+    for key in ("open_vnd","high_vnd","low_vnd"):
+        if key in av and key in bv:
+            row[key]=av[key]
+            for src in row["sources"]:src[key]=av[key]
+    # Compare raw closing prices of the immediately preceding observed session.
+    # Not exchange reference-price return (corporate actions may differ).
+    prev_a=max((d for d in a["quotes"] if d<day),default=None)
+    prev_b=max((d for d in b["quotes"] if d<day),default=None)
+    if prev_a and prev_a==prev_b and a["quotes"][prev_a]["close_vnd"]==b["quotes"][prev_b]["close_vnd"]:
+        previous=a["quotes"][prev_a]["close_vnd"]
+        delta=row["close_vnd"]-previous
+        row.update(previous_date=prev_a,previous_close_vnd=previous,change_vnd=delta,
+                   change_pct=round(delta/previous*100,4),change_basis="unadjusted_previous_session_close")
+        for src in row["sources"]:src.update(previous_date=prev_a,previous_close_vnd=previous)
+    return row
 
 def validate_snapshot(doc,symbols,end):
     if doc.get("schema_version")!=1 or not isinstance(doc.get("quotes"),dict) or set(doc["quotes"])-set(symbols):raise ValueError("Invalid snapshot schema or symbols")
@@ -90,6 +105,23 @@ def validate_snapshot(doc,symbols,end):
         if when>end or when.weekday()>=5: raise ValueError("Unexpected quote date")
         src=row.get("sources",[])
         if row.get("verification")!="two_source_match" or len(src)!=2 or {s["provider"] for s in src}!=set(PROVIDERS) or any(s.get("close_vnd")!=row["close_vnd"] or not re.fullmatch(r"[a-f0-9]{64}",s.get("sha256","")) or urlsplit(s.get("url","")).scheme!="https" or urlsplit(s.get("url","")).hostname not in (("api-finfo.vndirect.com.vn",) if s["provider"]=="vndirect" else ("cafef.vn","www.cafef.vn")) for s in src):raise ValueError("Insufficient independent evidence")
+        for key in ("open_vnd","high_vnd","low_vnd"):
+            if key in row and (type(row[key])!=int or not 0<row[key]<=10000000 or any(e.get(key)!=row[key] for e in src)):
+                raise ValueError("OHLC not independently verified")
+        if "low_vnd" in row and "high_vnd" in row and any(not row["low_vnd"]<=row[k]<=row["high_vnd"] for k in ("open_vnd","close_vnd") if k in row):
+            raise ValueError("Inconsistent OHLC")
+        change_keys={"previous_date","previous_close_vnd","change_vnd","change_pct","change_basis"}
+        if row.keys()&change_keys:
+            if not change_keys<=row.keys(): raise ValueError("Incomplete prior-session comparison")
+            prev=date.fromisoformat(row["previous_date"])
+            close=row["previous_close_vnd"]
+            if (not 0<(when-prev).days<=14 or prev.weekday()>=5 or type(close)!=int or not 0<close<=10000000
+                or type(row["change_vnd"])!=int or type(row["change_pct"]) not in (int,float)
+                or row["change_vnd"]!=row["close_vnd"]-close
+                or row["change_pct"]!=round(row["change_vnd"]/close*100,4)
+                or row["change_basis"]!="unadjusted_previous_session_close"
+                or any(e.get("previous_date")!=row["previous_date"] or e.get("previous_close_vnd")!=close for e in src)):
+                raise ValueError("Invalid previous-session comparison")
     for symbol,event in doc.get("capital_events",{}).items():
         if (symbol not in symbols or event.get("symbol")!=symbol or date.fromisoformat(event["event_date"])>end or
             event.get("verification")!="issuer_confirmed_allocation_registration_unverified" or
@@ -122,7 +154,14 @@ def main():
             print("UNVERIFIED",symbol,json.dumps([{"provider":r["provider"],"error":r.get("error"),"latest":max(r["quotes"],default=None),"last":r["quotes"].get(max(r["quotes"],default=""))} for r in rs],ensure_ascii=False))
             continue
         previous=quotes.get(symbol)
-        if previous and row["date"]<=previous["date"]:continue # immutable prior verified session
+        if previous:
+            if row["date"]<previous["date"]:continue
+            if row["date"]==previous["date"]:
+                # Allow only missing-field enrichment with independently verified
+                # same-day raw prices; never revise an already published value.
+                keys=("close_vnd","open_vnd","high_vnd","low_vnd","previous_date","previous_close_vnd","change_vnd","change_pct","change_basis")
+                if any(k in previous and previous[k]!=row.get(k) for k in keys):continue
+                if not any(k in row and k not in previous for k in keys):continue
         quotes[symbol]=row
         print("QUOTE",json.dumps(row,ensure_ascii=False,separators=(",",":")))
     doc=old if quotes==old["quotes"] else {**old,"schema_version":1,"fetched_at":now.isoformat(),"quotes":quotes}
@@ -130,3 +169,4 @@ def main():
     out=Path(args.output);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n")
     print("SUMMARY",json.dumps({"cutoff":end.isoformat(),"verified":len(quotes),"latest_session":sum(r["date"]==end.isoformat() for r in quotes.values()),"unverified":failed}))
 if __name__=="__main__":main()
+
