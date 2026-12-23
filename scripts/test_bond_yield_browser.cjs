@@ -77,7 +77,11 @@ const server=http.createServer((req,res)=>{
     const selectedRef=JSON.parse(fs.readFileSync('config/bond-yield-sources.json','utf8')).secondary_monthly_reference;
     const selectedGraph=()=>page.evaluate(()=>{
       const chart=window.Chart.getChart(document.getElementById('hnxMonthlySecondaryChart'));
-      return {labels:chart.data.labels,unit:chart.options.scales.y.title.text,series:chart.data.datasets.map(d=>({group:d.group,data:d.data,line:d.showLine,gap:d.spanGaps}))};
+      return {labels:chart.data.labels,unit:chart.options.scales.y.title.text,series:chart.data.datasets.map((d,i)=>{
+        const meta=chart.getDatasetMeta(i);
+        return {group:d.group,data:d.data,line:d.showLine,gap:d.spanGaps,tension:d.tension,width:d.borderWidth,
+          segments:meta.dataset.segments.map(({start,end})=>({start,end})),skipped:meta.data.map(p=>p.skip)};
+      })};
     });
     for(const [kind,expected] of [['exact',43],['range',41],['all',84]]){
       await page.locator('#hnxSecondaryGroup').selectOption(kind);
@@ -86,20 +90,30 @@ const server=http.createServer((req,res)=>{
       assert.equal(graph.unit,'%/năm');assert.equal(graph.series.flatMap(s=>s.data).filter(v=>v!==null).length,expected);
       for(const ds of graph.series){
         assert.ok(kind==='all'||(kind==='range')===ds.group.includes('-'));
-        assert.equal(ds.line,false);assert.equal(ds.gap,false);
+        assert.equal(ds.line,true);assert.equal(ds.gap,true);
+        assert.equal(ds.tension,0);assert.equal(ds.width,2);
         assert.deepEqual(ds.data,selectedRef.observations.map(r=>Object.hasOwn(r.yields_percent,ds.group)?Number(r.yields_percent[ds.group]):null));
         assert.equal(ds.data[2],null);assert.equal(ds.data[8],null);
+        assert.deepEqual(ds.skipped,ds.data.map(v=>v===null));
+        // A real line segment joins the earliest and latest verified values only.
+        const indices=ds.data.flatMap((v,i)=>v===null?[]:[i]);
+        if(indices.length>1) assert.ok(ds.segments.some(s=>s.start===indices[0]&&s.end===indices.at(-1)),ds.group+' continuous line');
       }
     }
     const allSelected=await selectedGraph();
     assert.equal(allSelected.series.find(d=>d.group==='10').data.at(-1),4.2276);
     assert.equal(allSelected.series.find(d=>d.group==='10-15').data.at(-1),4.4218);
+    assert.ok(allSelected.series.filter(d=>d.group.includes('-')).some(d=>d.segments.some(s=>s.end-s.start>1)));
+    const secondaryNote=await page.locator('#hnxMonthlySecondaryNote').textContent();
+    assert.match(secondaryNote,/Đường liền nối/);
+    assert.match(secondaryNote,/Tháng thiếu vẫn để trống/);
+    assert.match(secondaryNote,/không phải số liệu nội suy/);
     assert.equal(allSelected.series.find(d=>d.group==='15').data[3],null);
     assert.equal(await page.locator('#hnxMonthlySecondaryTable tbody tr').count(),23);
     assert.equal(await page.locator('#hnxMonthlySecondaryTable [data-yield-percent]').count(),84);
     assert.equal(await page.locator('#bondYieldMethod option[value="hnx_secondary_report_selected_monthly"]').count(),0);
     assert.equal(await page.locator('#hnxMonthlySecondaryTable a[href]').count(),23);
-    console.log('PASS: Chromium renders 84 selected transaction yields, exact/range filters, distinct series, explicit null months, no daily or primary mixing');
+    console.log('PASS: Chromium renders 84 selected transaction yields, continuous straight lines per tenor/range, unchanged nulls and values, no daily or primary mixing');
     const rangesRef=JSON.parse(fs.readFileSync('config/bond-yield-sources.json','utf8')).daily_transaction_range_reference;
     const rangesChart=await page.evaluate(()=>{
       const c=window.Chart.getChart(document.getElementById('hnxDailyRangeChart'));

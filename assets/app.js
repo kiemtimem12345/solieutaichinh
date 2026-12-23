@@ -687,7 +687,9 @@
       const datasets=selected.filter(t=>[...monthly.values()].some(r=>r.has(t))).map(t=>({
         label:label(t),group:t,data:months.map(d=>monthly.get(d)?.has(t)?Number(monthly.get(d).get(t)):null),
         borderColor:colors[groups.indexOf(t)],backgroundColor:colors[groups.indexOf(t)],
-        showLine:false,spanGaps:false,pointRadius:4,pointHoverRadius:7,
+        // Connect only verified observations of this exact tenor/group.
+        // Null months remain null; no additional observation or tooltip is created.
+        showLine:true,spanGaps:true,tension:0,borderWidth:2,pointRadius:4,pointHoverRadius:7,
         pointStyle:ranges.includes(t)?'triangle':'circle'
       }));
       wrap.hidden=!datasets.length;
