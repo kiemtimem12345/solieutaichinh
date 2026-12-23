@@ -116,3 +116,58 @@ Chọn một lệnh cho mỗi worker (không dùng lại output); sau khi ứng 
 mới đúng ID, đơn vị, phạm vi và URL; kiểm tra đụng lịch sử, ngày quan sát, và
 đòi đủ bốn mức trần nhiên liệu cùng quyết định. Các id không thuộc worker
 không được nhập từ artifact. Gate không thay thế việc xác minh run/provenance.
+
+
+## 5. Giá đóng cửa và giá gas/LPG, vàng theo ngày
+
+**Giá cổ phiếu:** 32 mã, ưu tiên candidate 16:30 ngày giao dịch; 17:30 tác vụ giá.
+GitHub có thể thực thi cron muộn (đã thấy lượt chạy đầu ngày 22/23-12). Nếu
+SUMMARY.cutoff không phải phiên đã kết thúc hoặc thiếu ứng viên, kích hoạt
+workflow_dispatch read-only trên main, kiểm tra đúng SHA và kết quả, không
+bỏ qua kiểm tra hai nguồn VNDIRECT/CafeF. Không dùng giá điều chỉnh thay giá
+đóng cửa. Cùng hai response đã đối chiếu: OHLC chỉ dùng trường khớp; biến
+động VND và % = (đóng cửa mới - đóng cửa phiên liền trước) / giá đóng cửa
+phiên liền trước. Cả hai nguồn phải cùng ngày phiên trước và giá. Đây là
+chênh lệch giá không điều chỉnh, không khẳng định là biến động theo giá
+tham chiếu của sàn trong phiên giao dịch không hưởng quyền. Nếu thiếu hoặc
+lệch, bỏ trường biến động; không dùng hai phiên cách nhau bất kỳ. Cho phép
+bổ sung trường còn thiếu cùng phiên khi mọi trường đã duyệt giữ nguyên,
+validator PASS; không sửa giá cùng phiên. ROA, ROE và BCTC giữ kỳ nguồn.
+
+**Hàng hóa**: tab Năng lượng có LPG theo thương hiệu/khu vực/bình 12, 45, 48 kg
+và khí tự nhiên/LNG quốc tế với kỳ đúng EIA/Pink Sheet. Tab Giá vàng gồm
+giá mua/bán vàng miếng, nhẫn theo thương hiệu (SJC, PNJ, DOJI, Bảo Tín Minh
+Châu, Phú Quý) và giá giao ngay XAU/USD. Không đồng nhất LPG với LNG; không
+đồng nhất vàng nhẫn với vàng miếng hay giá giao ngay với futures.
+Mỗi ngày tác vụ Đồng bộ dữ liệu web kiểm tra công bố mới từ nguồn doanh
+nghiệp (Petrolimex Gas, Saigon Petro, PV GAS, SJC, PNJ, DOJI, BTMC), hơn nữa
+chỉ dùng dữ kiện công khai giới hạn do báo chí được phép công bố khi
+nguồn hãng chưa có hoặc chưa xác minh được. Không vượt paywall, không mua
+API, không coi URL trong allowlist là quyền crawl. Với nguồn có ngày và giờ
+công bố phải lưu nguyên ngày/giờ (UTC+7). Giá niêm yết LPG theo tháng chỉ
+gắn kỳ tháng; không giả mạo giá mới mỗi ngày dù giá không đổi. Khi chưa có
+dữ liệu mới ghi giá gần nhất đúng nguồn. Không gán giá 0 cho chiều mua/bán.
+
+Các bản ghi lịch sử nằm trong khoá retailQuotes của data/market-prices.json
+(không thêm tệp production; mọi chuỗi data hiện có được giữ nguyên).
+Chỉ nhập từng số liệu công khai có evidenceLocator, sourceUrl, sourceKind,
+reviewedOn, ngày/giờ thực tế và isRealtime=false. Giá theo ngày có observedAt
+ISO-8601 timezone; giá theo tháng dùng ngày đầu tháng làm khóa kỳ, không
+hiển thị ngày này là ngày niêm yết. ID ổn định theo loại giá, thương hiệu,
+khu vực, kỳ và khối lượng. Giá vàng mua/bán là một bản ghi không tách đôi.
+Quy đổi PNJ (nghìn đồng/chỉ) sang VND/lượng nhân 10.000; báo giá tính triệu
+đồng/lượng nhân 1.000.000. XAU/USD giữ USD/ounce troy; không tự quy đổi FX.
+Nếu nguồn không nêu khu vực, giữ "Không nêu khu vực".
+
+```sh
+python scripts/test_daily_retail_market.py
+python scripts/daily_retail_market.py
+python scripts/daily_retail_market.py --evidence /tmp/retail-reviewed-facts.json --output /tmp/new-market-prices.json
+```
+Evidence là mảng JSON các bản ghi theo schema của script và ví dụ trong
+snapshot đã duyệt. Gate offline kiểm tra đơn vị, timestamp, giá, provenance
+và tính bất biến, không tự xác nhận nội dung trang web. Không có số mới
+không tạo file candidate; khác số cùng timestamp đưa hàng chờ. Thực hiện
+rebase ứng viên MOIT/EIA trên main mới nhất và giữ nguyên retailQuotes.
+Bổ sung route audit daily-retail-market. Kiểm thử PR, merge/deploy và
+kiểm tra byte production như quy trình hiện hành.
