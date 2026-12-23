@@ -38,6 +38,13 @@ const server=http.createServer((req,res)=>{
     });
     assert.equal(native.count,11);assert.equal(native.points,reviewedCount);assert.equal(native.min,Date.parse(reviewedDays[0]));assert.equal(native.max,Date.parse(reviewedDays.at(-1)));assert.equal(native.percent,'%/năm');
     assert.equal(await page.locator('#bondCombinedTable tbody tr').count(),reviewedCount);
+    // The three duplicate market cards were removed from the interface only.
+    assert.equal(await page.locator('#bondSeriesCharts, [id^="bond-extra-"]').count(),0);
+    const bondSummary=page.locator('#bondSummaryGrid');
+    for(const label of ['TPCP: lãi suất trúng thầu bình quân','Phát hành TPDN trong tháng','Phát hành TPDN lũy kế']){
+      await bondSummary.getByText(label,{exact:true}).waitFor({state:'visible',timeout:20000});
+    }
+    console.log('PASS: no extra market chart cards; latest indicator summaries and combined yield chart preserved');
     await page.locator('#bondYieldRange').selectOption('full');
     assert.equal(await page.evaluate(()=>window.Chart.getChart(document.getElementById('bondCombinedChart')).options.scales.x.min),Date.parse('2025-01-01'));
     console.log(`PASS: native chart ${reviewedCount} real stored observations, 11 lines, date ranges, no external iframe and direct fallback`);
