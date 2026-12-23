@@ -61,6 +61,12 @@ await page.locator('#stockSymbol').selectOption('MBB');
 const daily=JSON.parse(require('node:fs').readFileSync('data/stock-quotes.json','utf8')).quotes.MBB;
 await page.waitForFunction(expected=>document.querySelector('#stockProfilePrice')?.textContent===expected, new Intl.NumberFormat('vi-VN').format(daily.close_vnd)+' đ');
 assert.ok((await page.locator('#stockProfilePriceDate').innerText()).includes(daily.date.split('-').reverse().join('/')));
+if(Number.isFinite(daily.change_vnd)&&Number.isFinite(daily.change_pct)){
+ const sign=n=>n>0?'+':n<0?'−':'';
+ const expected=sign(daily.change_vnd)+new Intl.NumberFormat('vi-VN').format(Math.abs(daily.change_vnd))+' đ ('+sign(daily.change_pct)+new Intl.NumberFormat('vi-VN',{maximumFractionDigits:2}).format(Math.abs(daily.change_pct))+'%)';
+ await page.waitForFunction(expected=>document.querySelector('#stockProfileChange')?.textContent===expected,expected);
+ assert.ok((await page.locator('#stockProfileIntraday').textContent()).includes('Mở'));
+}
 await page.waitForFunction(()=>document.querySelector('#stockProfileDailyBasis')?.textContent.includes('Q3/2026')&&document.querySelector('#stockProfileEps')?.textContent!=='—');
 assert.ok((await page.locator('#stockProfileDailyBasis').innerText()).includes('chưa xác minh đăng ký'));
 await page.locator('#stockProfileTabFinance').click();
@@ -134,11 +140,22 @@ const assertEmbed=async slug=>{
  assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).endsWith('/gia-'+slug+'-hom-nay'));
  assert.ok(await page.locator('#domesticFoodReference').isHidden());
 };
-await group('metals');await assertEmbed('thep');assert.equal(await page.locator('#domesticCategoryLinks a').count(),3);
-await group('energy');await assertEmbed('xang-dau');
+await group('metals');await assertEmbed('thep');assert.equal(await page.locator('#domesticCategoryLinks a').count(),2);
+await group('energy');await assertEmbed('xang-dau');assert.equal(await productCount(),3);
+await product(1);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());
+await page.waitForFunction(()=>document.querySelector('#dailyRetailMarket')?.textContent.includes('Petrolimex'));
+for(const brand of ['Saigon Petro','Pacific Petro','PV GAS'])assert.ok((await page.locator('#dailyRetailMarket').innerText()).includes(brand));
+await product(2);await page.waitForFunction(()=>document.querySelector('#dailyRetailMarket').textContent.includes('LNG Nhật Bản'));
+await group('gold');assert.ok(await page.locator('#domesticProductButtons').isHidden());
+await page.waitForFunction(()=>document.querySelector('#dailyRetailMarket')?.textContent.includes('XAU/USD'));
+const goldText=await page.locator('#dailyRetailMarket').innerText();
+for(const label of ['SJC','PNJ','DOJI','Bảo Tín Minh Châu','Mua vào','Bán ra','Giá vàng quốc tế'])assert.ok(goldText.includes(label),label);
+await page.setViewportSize({width:390,height:844});
+assert.ok(await page.locator('#dailyRetailMarket .table-scroll').first().evaluate(el=>el.scrollWidth>=el.clientWidth&&el.clientWidth<=390));
+await page.setViewportSize({width:1440,height:1000});
 await group('materials');await product(1);await assertEmbed('xi-mang');
 assert.equal(await page.locator('#hang-hoa [data-domestic-category="overview"]').count(),0);
-assert.equal(await page.locator('#hang-hoa [data-domestic-category]').count(),7);
+assert.equal(await page.locator('#hang-hoa [data-domestic-category]').count(),8);
 await group('meat-seafood');
 assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Chăn nuôi – thủy sản');
 assert.equal(await productCount(),4);
