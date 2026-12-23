@@ -247,6 +247,7 @@ def render_daily_range(ref,today=None):
     return f"""{DAILY_RANGE_START}
       <div class="currency-panel" id="hnxDailyRangePanel">
         <div class="currency-panel-heading"><div><h3>Vùng lợi suất giao dịch TPCP — thống kê phiên HNX</h3><p class="muted">Khoảng thấp–cao của giao dịch trong nước, VND, theo kỳ hạn còn lại. Không phải spot rate, lợi suất bình quân hay lãi suất trúng thầu.</p></div></div>
+        <div class="bond-tenor-picker" id="hnxDailyRangeTenorPicker" hidden></div>
         <div class="chart-canvas-wrap" id="hnxDailyRangeWrap" hidden><canvas id="hnxDailyRangeChart" role="img" aria-label="Khoảng lợi suất giao dịch trong nước, kỳ hạn 5, 10 và 20 năm, các phiên được trích dẫn từ HNX"></canvas></div>
         <p class="muted" id="hnxDailyRangeNote">{count} khoảng lợi suất từ {len(rows)} phiên được trích dẫn, {date.fromisoformat(rows[0]["date"]).strftime("%d/%m/%Y")}–{date.fromisoformat(rows[-1]["date"]).strftime("%d/%m/%Y")}, chọn lọc 5, 10 và 20 năm. Mốc phiên không cách đều theo thời gian; không suy ra giá đóng cửa từ khoảng, không nối phiên, không điền ô thiếu.</p>
         <details><summary>Xem khoảng lợi suất và PDF gốc</summary><div class="table-scroll" id="hnxDailyRangeTable"><table><thead><tr><th>Ngày phiên</th>{''.join(f'<th>{t} năm (%/năm)</th>' for t in DAILY_RANGE_TENORS)}<th>Nguồn</th></tr></thead><tbody>
