@@ -770,3 +770,25 @@ main > section.section{padding-block:16px 24px}
 #hang-hoa .daily-retail-market td{white-space:normal;line-height:1.4}
 #hang-hoa .daily-retail-market td a{color:var(--commodity-ink);text-decoration:underline}
 #hang-hoa .daily-retail-market[hidden],#hang-hoa .domestic-product-nav[hidden]{display:none}
+
+/* Gold prices: benchmark chart, dated movement and provider chart. */
+#hang-hoa .gold-chart-card{border:1px solid var(--commodity-border);border-radius:10px;background:#fff;padding:14px;margin:0 0 20px;min-width:0}
+#hang-hoa .gold-chart-heading{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+#hang-hoa .gold-chart-heading h4{margin:0 0 4px;font-size:17px}
+#hang-hoa .gold-chart-heading p{margin:0}
+#hang-hoa .gold-source-link{display:inline-block;font-size:12px;color:var(--commodity-ink);border:1px solid var(--commodity-border);padding:6px 10px;border-radius:6px;text-decoration:underline}
+#hang-hoa .gold-quote-summary{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
+#hang-hoa .gold-quote-summary>div{min-width:100px;flex:1;background:#f8f8fc;border-radius:7px;padding:9px 12px;display:flex;flex-direction:column;gap:2px}
+#hang-hoa .gold-quote-summary small{font-size:11px;color:var(--commodity-ink)}
+#hang-hoa .gold-quote-summary strong{font-variant-numeric:tabular-nums;font-size:20px}
+#hang-hoa .gold-chart-canvas{position:relative;height:325px;width:100%;min-width:0}
+#hang-hoa .gold-sources{font-size:12px;color:var(--commodity-ink);margin:10px 0}
+#hang-hoa .gold-sources summary{cursor:pointer}
+#hang-hoa .gold-day-change{display:flex;flex-direction:column;gap:2px;white-space:nowrap;min-width:110px;font-variant-numeric:tabular-nums}
+#hang-hoa .gold-day-change small{color:#676b73;font-size:10px}
+#hang-hoa .gold-delta{font-weight:700}
+#hang-hoa .gold-up{color:#087b43}
+#hang-hoa .gold-down{color:#bd2639}
+#hang-hoa .gold-flat{color:#69717b}
+#hang-hoa #goldWorldLiveChart{height:480px;max-width:100%;min-width:0;overflow:hidden}
+@media(max-width:600px){#hang-hoa .gold-chart-canvas{height:280px}#hang-hoa #goldWorldLiveChart{height:390px}#hang-hoa .gold-chart-card{padding:10px}}
