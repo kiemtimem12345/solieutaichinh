@@ -239,8 +239,8 @@
     "native_update": "candidate workflow daily",
     "investing_widget": "https://vn.investing.com/webmaster-tools/",
     "domestic_groups": {
-      "reviewed_on": "2026-12-18",
-      "source": "Provider-published individual iframe codes, no scrape or numeric copying",
+      "reviewed_on": "2026-12-23",
+      "source": "Provider-published individual iframes and bounded reviewed retail quotes (no paid API or scraping without permission)",
       "groups": [
         {
           "id": "agriculture",
@@ -295,10 +295,6 @@
           ],
           "links": [
             [
-              "Vàng trong nước – giá niêm yết",
-              "https://www.thitruonghanghoa.com/ty-gia/danh-sach-ty-gia-vang-va-ngoai-te"
-            ],
-            [
               "Bạc Phú Quý – giá niêm yết",
               "https://giabac.phuquygroup.vn/"
             ],
@@ -316,6 +312,28 @@
               "label": "Xăng dầu",
               "embed": "https://www.thitruonghanghoa.com/nhung/gia-xang-dau-hom-nay",
               "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-xang-dau-hom-nay"
+            },
+            {
+              "label": "Gas / LPG",
+              "retailMode": "lpg",
+              "source": "https://pgas.com.vn/"
+            },
+            {
+              "label": "Khí tự nhiên / LNG quốc tế",
+              "retailMode": "lng",
+              "source": "https://www.worldbank.org/en/research/commodity-markets"
+            }
+          ],
+          "links": []
+        },
+        {
+          "id": "gold",
+          "name": "Giá vàng",
+          "items": [
+            {
+              "label": "Vàng trong nước và quốc tế",
+              "retailMode": "gold",
+              "source": "https://www.sjc.com.vn/gia-vang-online"
             }
           ],
           "links": []
@@ -425,13 +443,18 @@
           "links": []
         }
       ],
-      "limitations": "Steel/building materials may return no data. Domestic gold/silver/scrap are reference links only; industrial chemical prices not verified. Never substitute world prices.",
+      "limitations": "Steel/building materials may return no data. Silver/scrap reference links only. LPG and gold via reviewed dated snapshots; LNG separate monthly benchmark. Never substitute world prices.",
       "coverage": {
         "total": 19,
-        "reviewed_on": "2026-12-18",
+        "reviewed_on": "2026-12-23",
         "source_index": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam",
-        "note": "All 19 provider-published domestic embeds assigned once across seven categories. Food includes rice and retail vegetables, plus separately labeled international soybean and maize references (no domestic source table). Soybean/đậu tương is one product. Shrimp at farm remains source-controlled; retail seafood embed is separately labeled.",
-        "international_reference_count": 2
+        "note": "19 provider-approved embeds across existing categories; two food references; added distinct LPG, LNG and gold panels without reusing old global widgets.",
+        "international_reference_count": 2,
+        "retail_snapshot_modes": [
+          "lpg",
+          "lng",
+          "gold"
+        ]
       }
     },
     "global_monthly_reference": {
