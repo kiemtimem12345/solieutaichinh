@@ -51,6 +51,10 @@ const native=groups.dulieukinhte_secondary_daily;
 assert.equal(native.rows.length,reviewedCount);assert.equal(native.rows[0].date,reviewedDays[0]);assert.equal(native.rows.at(-1).date,reviewedDays.at(-1));
 assert.deepEqual(Array.from(native.available),bounded.tenor_months);
 assert.equal(native.conflicts,0);assert.equal(bondYieldDatasets(native).length,11);
+assert.deepEqual(Array.from(bondYieldDatasets(native,m=>[24,60,120].includes(m)),d=>d.label),['2 năm','5 năm','10 năm']);
+assert.equal(bondYieldDatasets(native,()=>false).length,0);
+assert.equal(native.rows.length,reviewedCount); // filtering is presentation-only
+
 assert.ok(bondYieldDatasets(native).every(s=>s.data.filter(p=>p.y!==null).length===reviewedDays.length&&s.spanGaps===false));
 assert.equal(native.rows.find(r=>r.date==='2026-12-18'&&r.months===120).value,4.49);
 assert.equal(groups.hnx_annual_spot_daily.rows.length,0);
