@@ -186,11 +186,31 @@ const server=http.createServer((req,res)=>{
     await monthlyPicker.locator('summary').click();
     console.log('PASS: HNX compact independent multi-select, mobile layout, defaults, empty/reset/all, all 84 original values, continuous lines and unchanged nulls');
     const rangesRef=JSON.parse(fs.readFileSync('config/bond-yield-sources.json','utf8')).daily_transaction_range_reference;
-    const rangesChart=await page.evaluate(()=>{
+    const rangeGraph=()=>page.evaluate(()=>{
       const c=window.Chart.getChart(document.getElementById('hnxDailyRangeChart'));
       return {type:c.config.type,labels:c.data.labels,unit:c.options.scales.y.title.text,x:c.options.scales.x.title.text,
-        datasets:c.data.datasets.map(d=>({tenor:d.tenor,data:d.data}))};
+        datasets:c.data.datasets.map(d=>({tenor:d.tenor,data:d.data,color:d.borderColor}))};
     });
+    const rangePicker=page.locator('#hnxDailyRangeTenorPicker'), kbnnPicker=page.locator('#kbnnAuctionTenorPicker');
+    const rangeDefault=await rangeGraph();
+    assert.deepEqual(rangeDefault.datasets.map(d=>d.tenor),['5','10']);
+    assert.equal(await rangePicker.locator('details').getAttribute('open'),null);
+    assert.match(await rangePicker.locator('summary').innerText(),/2\/3/);
+    assert.match(await kbnnPicker.locator('summary').innerText(),/1\/2/);
+    await openPicker(rangePicker);
+    assert.deepEqual(await rangePicker.locator('input').evaluateAll(inputs=>inputs.map(i=>i.value)),['5','10','20']);
+    await clickAction(rangePicker,'none');
+    assert.ok(await page.locator('#hnxDailyRangeWrap').isHidden());
+    assert.ok(await rangePicker.locator('.bond-tenor-empty').isVisible());
+    assert.equal(await page.locator('#hnxDailyRangeTable [data-low-percent][data-high-percent]').count(),16);
+    await rangePicker.locator('input[value="20"]').check();
+    const oneRange=await rangeGraph();
+    assert.deepEqual(oneRange.datasets.map(d=>d.tenor),['20']);
+    assert.deepEqual(oneRange.datasets[0].data,rangesRef.observations.map(o=>o.ranges_percent['20']?.map(Number)??null));
+    assert.match(await kbnnPicker.locator('summary').innerText(),/1\/2/);
+    await clickAction(rangePicker,'all');
+    const rangesChart=await rangeGraph();
+    assert.equal(rangesChart.datasets.find(d=>d.tenor==='20').color,oneRange.datasets[0].color);
     assert.equal(rangesChart.type,'bar');assert.equal(rangesChart.unit,'Vùng lợi suất (%/năm)');
     assert.equal(rangesChart.x,'Phiên được trích dẫn (không cách đều)');
     assert.equal(rangesChart.labels.length,rangesRef.observations.length);assert.equal(rangesChart.labels.length,6);assert.equal(rangesChart.datasets.length,3);
@@ -207,7 +227,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#hnxDailyRangeTable [data-low-percent][data-high-percent]').count(),16);
     assert.ok((await page.locator('#hnxDailyRangeNote').textContent()).includes('03/01/2025–03/12/2026'));
     assert.equal(await page.locator('#bondYieldMethod option[value="hnx_secondary_daily_report_domestic_range"]').count(),0);
-    const rangeSummary=page.locator('#hnxDailyRangePanel details > summary');
+    const rangeSummary=page.locator('#hnxDailyRangePanel > details > summary');
     await rangeSummary.click();
     assert.ok(await page.locator('#hnxDailyRangeTable').isVisible());
     for(const record of rangesRef.observations){
@@ -222,7 +242,13 @@ const server=http.createServer((req,res)=>{
       }
     }
     await rangeSummary.click();
-    console.log('PASS: HNX session-range floating bars, original bounds, real dates, missing value and source URLs; no point-series mixing');
+    await clickAction(rangePicker,'default');
+    assert.deepEqual(await rangeGraph(),rangeDefault);
+    await page.setViewportSize({width:390,height:844});
+    assert.ok(await rangePicker.locator('.bond-tenor-options').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await page.setViewportSize({width:1280,height:900});
+    await rangePicker.locator('summary').click();
+    console.log('PASS: HNX session-range tenor picker, default/single/empty/all/reset, stable color, mobile, original floating bars, dates, missing values and all 16 verified bounds; no point-series mixing');
     // MOF annual spot-rate research text: explicitly labelled reference facts, not chart history.
     const mofRef=JSON.parse(fs.readFileSync('config/bond-yield-sources.json','utf8')).official_spot_research_reference;
     const mofDetails=page.locator('#mofSpotReference');
@@ -245,11 +271,28 @@ const server=http.createServer((req,res)=>{
     await mofDetails.locator('summary').click();
     console.log('PASS: MOF Spot Rate research reference, five printed values and six missing tenors; qualifiers and source link; no time-series mixing');
 
-    const kbnn=await page.evaluate(()=>{
+    const kbnnGraph=()=>page.evaluate(()=>{
       const c=window.Chart.getChart(document.getElementById('kbnnAuctionChart'));
       return {type:c.config.type,min:c.options.scales.x.min,unit:c.options.scales.y.title.text,
         datasets:c.data.datasets.map(d=>({label:d.label,showLine:d.showLine,spanGaps:d.spanGaps,data:d.data}))};
     });
+    const kbnnDefault=await kbnnGraph();
+    const dailyBefore=await nativeGraph(), monthlyBefore=await selectedGraph();
+    assert.deepEqual(kbnnDefault.datasets.map(d=>d.label),['10 năm']);
+    assert.equal(await kbnnPicker.locator('details').getAttribute('open'),null);
+    await openPicker(kbnnPicker);
+    assert.deepEqual(await kbnnPicker.locator('input').evaluateAll(inputs=>inputs.map(i=>i.value)),['10','15']);
+    await clickAction(kbnnPicker,'none');
+    assert.ok(await page.locator('#kbnnAuctionWrap').isHidden());
+    assert.ok(await kbnnPicker.locator('.bond-tenor-empty').isVisible());
+    assert.equal(await page.locator('#kbnnAuctionReferenceTable tbody tr').count(),4);
+    await kbnnPicker.locator('input[value="15"]').check();
+    assert.deepEqual((await kbnnGraph()).datasets,[{label:'15 năm',showLine:false,spanGaps:false,data:[{x:Date.parse('2026-12-09'),y:4.52}]}]);
+    assert.deepEqual(await rangeGraph(),rangeDefault);
+    assert.deepEqual(await nativeGraph(),dailyBefore);
+    assert.deepEqual(await selectedGraph(),monthlyBefore);
+    await clickAction(kbnnPicker,'all');
+    const kbnn=await kbnnGraph();
     assert.equal(kbnn.type,'scatter');assert.equal(kbnn.min,Date.parse('2025-01-01'));assert.equal(kbnn.unit,'%/năm');
     assert.deepEqual(kbnn.datasets,[{label:'10 năm',showLine:false,spanGaps:false,data:[
       {x:Date.parse('2025-11-26'),y:3.86},{x:Date.parse('2026-12-09'),y:4.33},{x:Date.parse('2026-12-16'),y:4.33}]},
@@ -257,7 +300,13 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#kbnnAuctionReferenceTable tbody tr').count(),4);
     assert.equal(await page.locator('#kbnnAuctionReferenceTable a[href*="KBNN226600"]').count(),2);
     assert.equal(await page.locator('#bondYieldMethod option[value="kbnn_primary_auction_winning"]').count(),0);
-    console.log('PASS: four official primary source-reference scatter points and exact source links, no connecting line or secondary mixing');
+    await clickAction(kbnnPicker,'default');
+    assert.deepEqual(await kbnnGraph(),kbnnDefault);
+    await page.setViewportSize({width:390,height:844});
+    assert.ok(await kbnnPicker.locator('.bond-tenor-options').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await page.setViewportSize({width:1280,height:900});
+    await kbnnPicker.locator('summary').click();
+    console.log('PASS: KBNN independent tenor picker, default/single/empty/all/reset, mobile, four official scatter points and source links preserved, no connecting line or secondary mixing');
     const empty=await page.locator('#bondYieldMethod option').filter({hasText:'chưa có dữ liệu'}).first().getAttribute('value').catch(()=>null);
     if(empty){await page.locator('#bondYieldMethod').selectOption(empty);assert.ok((await page.locator('#bondCombinedNote').innerText()).includes('Chưa có chuỗi'));assert.equal(await page.locator('#bondCombinedWrap').getAttribute('hidden'),'');assert.ok(await dailyPicker.isHidden());}
     await page.locator('#bondYieldMethod').selectOption('legacy_wgb');

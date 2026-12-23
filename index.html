@@ -7,7 +7,7 @@
   <title>Dữ Liệu Kinh Tế Việt Nam</title>
   <link rel="stylesheet" href="assets/styles.css?v=bond-tenor-picker-v1">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-  <script src="assets/app.js?v=bond-yield-history-v9-select-tenors" defer></script>
+  <script src="assets/app.js?v=bond-yield-history-v10-reference-tenors" defer></script>
 </head>
 <body>
   <aside class="site-sidebar" id="siteSidebar">
@@ -181,6 +181,7 @@
       <!-- BEGIN HNX DAILY TRANSACTION RANGE REFERENCE -->
       <div class="currency-panel" id="hnxDailyRangePanel">
         <div class="currency-panel-heading"><div><h3>Vùng lợi suất giao dịch TPCP — thống kê phiên HNX</h3><p class="muted">Khoảng thấp–cao của giao dịch trong nước, VND, theo kỳ hạn còn lại. Không phải spot rate, lợi suất bình quân hay lãi suất trúng thầu.</p></div></div>
+        <div class="bond-tenor-picker" id="hnxDailyRangeTenorPicker" hidden></div>
         <div class="chart-canvas-wrap" id="hnxDailyRangeWrap" hidden><canvas id="hnxDailyRangeChart" role="img" aria-label="Khoảng lợi suất giao dịch trong nước, kỳ hạn 5, 10 và 20 năm, các phiên được trích dẫn từ HNX"></canvas></div>
         <p class="muted" id="hnxDailyRangeNote">16 khoảng lợi suất từ 6 phiên được trích dẫn, 03/01/2025–03/12/2026, chọn lọc 5, 10 và 20 năm. Mốc phiên không cách đều theo thời gian; không suy ra giá đóng cửa từ khoảng, không nối phiên, không điền ô thiếu.</p>
         <details><summary>Xem khoảng lợi suất và PDF gốc</summary><div class="table-scroll" id="hnxDailyRangeTable"><table><thead><tr><th>Ngày phiên</th><th>5 năm (%/năm)</th><th>10 năm (%/năm)</th><th>20 năm (%/năm)</th><th>Nguồn</th></tr></thead><tbody>
@@ -229,6 +230,7 @@
       <!-- END HNX PRIMARY MONTHLY REFERENCE -->
       <div class="currency-panel" id="kbnnAuctionReference">
         <div class="currency-panel-heading"><div><h3>Lãi suất trúng thầu theo phiên — Kho bạc Nhà nước</h3><p class="muted">Mẫu đối chiếu từ 3 thông báo chính thức, không phải chuỗi lịch sử đầy đủ hoặc lợi suất giao dịch thứ cấp.</p></div><span class="status-pill neutral">Kiểm chứng: 21/12/2026</span></div>
+        <div class="bond-tenor-picker" id="kbnnAuctionTenorPicker" hidden></div>
         <div class="chart-canvas-wrap" id="kbnnAuctionWrap" hidden><canvas id="kbnnAuctionChart" role="img" aria-label="Các điểm lãi suất trúng thầu Kho bạc Nhà nước theo ngày phiên, phần trăm trên năm"></canvas></div>
         <p class="muted small">Chỉ biểu diễn điểm trúng thầu đã kiểm chứng, không nối qua dữ liệu thiếu. Ngày phiên theo văn bản, không phải ngày thanh toán. Các kỳ hạn không trúng thầu không có điểm lợi suất.</p>
         <div class="table-scroll" id="kbnnAuctionReferenceTable"><table><thead><tr><th>Ngày phiên</th><th>Kỳ hạn</th><th>Lãi suất (%/năm)</th><th>Khối lượng trúng (tỷ đồng)</th><th>Nguồn văn bản</th></tr></thead><tbody>
