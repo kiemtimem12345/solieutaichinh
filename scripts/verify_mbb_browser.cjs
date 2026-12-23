@@ -150,8 +150,17 @@ await group('gold');assert.ok(await page.locator('#domesticProductButtons').isHi
 await page.waitForFunction(()=>document.querySelector('#dailyRetailMarket')?.textContent.includes('XAU/USD'));
 const goldText=await page.locator('#dailyRetailMarket').innerText();
 for(const label of ['SJC','PNJ','DOJI','Bảo Tín Minh Châu','Mua vào','Bán ra','Giá vàng quốc tế'])assert.ok(goldText.includes(label),label);
+await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#goldSjc30DayChart'));return ch?.data.labels.length===30&&ch.data.datasets.length===2&&ch.data.datasets.every(d=>d.spanGaps===false);});
+const goldHeaders=await page.locator('#goldDomesticPrices th').allTextContents();
+assert.equal(goldHeaders.at(-1),'Tăng/giảm so với hôm qua');assert.ok(!goldHeaders.includes('Nguồn'));
+assert.ok(await page.locator('#goldDomesticPrices tbody tr').count()>=8);
+assert.ok(await page.locator('#goldDomesticPrices tbody tr').evaluateAll(rows=>rows.every(r=>r.querySelector('.gold-day-change')||r.lastElementChild.textContent.includes('Chưa có đối chiếu'))));
+assert.equal(await page.locator('#goldWorldLiveChart script').count(),1);
+assert.equal(JSON.parse(await page.locator('#goldWorldLiveChart script').textContent()).symbol,'FX_IDC:XAUUSD');
+assert.equal(await page.locator('.gold-world-card a.gold-source-link').getAttribute('href'),'https://webgia.com/gia-vang/the-gioi/');
 await page.setViewportSize({width:390,height:844});
-assert.ok(await page.locator('#dailyRetailMarket .table-scroll').first().evaluate(el=>el.scrollWidth>=el.clientWidth&&el.clientWidth<=390));
+assert.ok(await page.locator('#goldDomesticPrices .table-scroll').evaluate(el=>el.scrollWidth>=el.clientWidth&&el.clientWidth<=390));
+assert.ok(await page.locator('#goldSjc30DayChart').evaluate(el=>el.getBoundingClientRect().width<=390));
 await page.setViewportSize({width:1440,height:1000});
 await group('materials');await product(1);await assertEmbed('xi-mang');
 assert.equal(await page.locator('#hang-hoa [data-domestic-category="overview"]').count(),0);

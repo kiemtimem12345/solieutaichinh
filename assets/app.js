@@ -239,9 +239,48 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
-  let retailQuotes=[];
+  let retailQuotes=[],goldDailyHistory=[];
+  function goldDayOffset(day,offset){
+    const ms=Date.parse(day+'T00:00:00Z');
+    return Number.isFinite(ms)?new Date(ms+offset*86400000).toISOString().slice(0,10):'';
+  }
+  function goldPriceValid(r){
+    return r&&r.unit==='VND/lượng'&&Number.isSafeInteger(r.buy)&&Number.isSafeInteger(r.sell)&&r.buy>0&&r.sell>=r.buy;
+  }
+  function goldPriceComparison(row,history,quotes){
+    const previous=goldDayOffset(row.date,-1);
+    const matching=r=>goldPriceValid(r)&&r.id===row.id&&r.date===previous&&['brand','product','region','unit'].every(k=>r[k]===row[k])&&r.isRealtime===false&&/^https:\/\//.test(r.sourceUrl||'');
+    const ref=history.find(r=>matching(r)&&r.kind==='daily_reference');
+    const candidates=[...history.filter(r=>matching(r)&&r.kind==='observed'),...quotes.filter(r=>matching(r)&&r.observedAt)].sort((a,b)=>Date.parse(b.observedAt)-Date.parse(a.observedAt));
+    const prior=ref||candidates[0];
+    return prior?{date:previous,buy:row.buy-prior.buy,sell:row.sell-prior.sell,prior}:null;
+  }
+  function goldBenchmarkWindow(history,today){
+    const byDate=new Map(history.filter(r=>goldPriceValid(r)&&r.id==='gold-sjc-hcm-benchmark'&&r.brand==='SJC'&&r.product==='Vàng SJC 1L, 10L, 1KG'&&r.region==='TP.HCM'&&r.isRealtime===false&&/^https:\/\//.test(r.sourceUrl||'')).map(r=>[r.date,r]));
+    return Array.from({length:30},(_,i)=>{const date=goldDayOffset(today,i-29);return {date,row:byDate.get(date)||null};});
+  }
+  function mountGoldWidgets(host,points){
+    const canvas=host.querySelector('#goldSjc30DayChart');
+    if(canvas&&typeof Chart!=='undefined'&&points.some(p=>p.row)){
+      const makeSeries=(key,label,color)=>({label,data:points.map(p=>p.row?p.row[key]/1e6:null),borderColor:color,backgroundColor:color,borderWidth:2.3,pointRadius:points.map(p=>p.row?.kind==='archive_held'?2.5:3.5),pointBackgroundColor:points.map(p=>p.row?.kind==='archive_held'?'#fff':color),pointBorderColor:color,pointHoverRadius:5,tension:0,spanGaps:false,segment:{borderDash:ctx=>points[ctx.p0DataIndex]?.row?.kind==='archive_held'||points[ctx.p1DataIndex]?.row?.kind==='archive_held'?[5,4]:undefined}});
+      new Chart(canvas,{type:'line',data:{labels:points.map(p=>p.date.slice(8,10)+'/'+p.date.slice(5,7)),datasets:[makeSeries('buy','Mua vào','#0e7490'),makeSeries('sell','Bán ra','#b8860b')]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+fmt(ctx.parsed.y,3)+' triệu đ/lượng',afterBody:items=>{const r=points[items[0]?.dataIndex]?.row;return r?[r.kind==='archive_held'?'Giá lưu trữ không đổi (không có giờ mới)':'Giá ghi nhận tại nguồn',r.source]:[];}}}},scales:{x:{title:{display:true,text:'Ngày/tháng (giờ Việt Nam)'},ticks:{maxTicksLimit:10}},y:{title:{display:true,text:'Triệu đồng/lượng'},ticks:{callback:v=>fmt(v,1)}}}}});
+    }
+    const widget=host.querySelector('#goldWorldLiveChart'),status=host.querySelector('#goldWorldLiveStatus');
+    if(!widget||!status)return;
+    const root=document.createElement('div');root.className='tradingview-widget-container';root.style.height='100%';
+    const body=document.createElement('div');body.className='tradingview-widget-container__widget';body.style.height='calc(100% - 30px)';root.append(body);
+    const branding=document.createElement('div');branding.className='tradingview-widget-copyright';
+    const link=document.createElement('a');link.href='https://vn.tradingview.com/symbols/XAUUSD/?exchange=FX_IDC';link.target='_blank';link.rel='noopener nofollow';link.textContent='XAU/USD bởi TradingView';branding.append(link);root.append(branding);
+    const script=document.createElement('script');script.type='text/javascript';script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';script.async=true;
+    script.textContent=JSON.stringify({autosize:true,symbol:'FX_IDC:XAUUSD',interval:'5',timezone:'Asia/Ho_Chi_Minh',theme:'light',style:'1',locale:'vi',allow_symbol_change:false,withdateranges:true,details:true,hide_side_toolbar:true,calendar:false,support_host:'https://www.tradingview.com'});
+    script.onload=()=>{status.textContent='Đã kết nối mã nhúng · xem giá và trạng thái thị trường trong biểu đồ';};
+    script.onerror=()=>{status.textContent='Không tải được biểu đồ trực tuyến · mở Webgia để xem giá';};
+    root.append(script);widget.append(root);
+  }
   function renderDailyRetailMarket(){
     const host=$('#dailyRetailMarket');if(!host||host.hidden)return;
+    const oldCanvas=host.querySelector('#goldSjc30DayChart');
+    if(oldCanvas&&typeof Chart!=='undefined')Chart.getChart(oldCanvas)?.destroy();
     const now=new Date(),today=new Date(Date.now()+7*3600000).toISOString().slice(0,10);
     const latest=new Map();
     for(const r of retailQuotes){
@@ -259,10 +298,25 @@
     if(host.dataset.mode==='gold'){
       const rows=data.filter(r=>r.market==='gold_domestic'&&r.unit==='VND/lượng'&&Number.isFinite(r.buy)&&Number.isFinite(r.sell)&&r.buy>0&&r.sell>=r.buy).sort((a,b)=>a.brand.localeCompare(b.brand,'vi')||b.product.localeCompare(a.product,'vi'));
       const spot=data.filter(r=>r.market==='gold_global'&&r.product==='XAU/USD giao ngay'&&r.unit==='USD/oz troy'&&Number.isFinite(r.value)&&r.value>0);
-      host.innerHTML='<h4>Giá vàng trong nước</h4><p class="small muted">Đồng/lượng · Giá mua và bán theo từng loại vàng, khu vực và thời điểm niêm yết.</p>'+
-        (rows.length?table(['Thương hiệu','Sản phẩm','Khu vực','Mua vào','Bán ra','Chênh mua – bán','Thời điểm','Nguồn'],rows.map(r=>'<tr>'+td(escapeHtml(r.brand))+td(escapeHtml(r.product))+td(escapeHtml(r.region))+td(money(r.buy))+td(money(r.sell))+td(fmt(r.sell-r.buy,0))+td(escapeHtml(time(r)))+td(src(r))+'</tr>')):empty)+
-        '<h4>Giá vàng quốc tế</h4><p class="small muted">XAU/USD giao ngay · USD/ounce troy · Không phải giá hợp đồng tương lai.</p>'+
-        (spot.length?table(['Chỉ tiêu','Giá','Thời điểm (VN)','Nguồn'],spot.map(r=>'<tr>'+td(escapeHtml(r.product))+td(fmt(r.value,2))+td(escapeHtml(time(r)))+td(src(r))+'</tr>')):empty);
+      const points=goldBenchmarkWindow(goldDailyHistory,today),available=points.filter(p=>p.row),last=available.at(-1)?.row;
+      const countHeld=available.filter(p=>p.row.kind==='archive_held').length;
+      const delta=v=>'<span class="gold-delta '+(v>0?'gold-up':v<0?'gold-down':'gold-flat')+'">'+(v>0?'▲ +':v<0?'▼ −':'– ')+fmt(Math.abs(v),0)+'</span>';
+      const compare=r=>{
+        const c=goldPriceComparison(r,goldDailyHistory,retailQuotes);
+        return c?'<div class="gold-day-change" title="'+escapeHtml('So với '+dateFmt(c.date)+' · '+c.prior.source)+'"><span>Mua '+delta(c.buy)+'</span><span>Bán '+delta(c.sell)+'</span><small>'+escapeHtml(dateFmt(c.date))+'</small></div>':'<span class="muted">Chưa có đối chiếu</span>';
+      };
+      const sourceDetail='<details class="gold-sources"><summary>Nguồn và thời điểm niêm yết theo sản phẩm</summary><ul>'+rows.map(r=>'<li>'+escapeHtml(r.brand+' · '+r.product+' · '+r.region)+': '+src(r)+' · '+escapeHtml(time(r))+'</li>').join('')+'</ul></details>';
+      host.innerHTML='<section class="gold-chart-card"><div class="gold-chart-heading"><div><h4>Giá vàng SJC – 30 ngày gần nhất</h4><p class="small muted">Vàng miếng SJC 1L, 10L, 1KG · TP.HCM · triệu đồng/lượng</p></div><a class="gold-source-link" href="https://www.sjc.com.vn/bieu-do-gia-vang" target="_blank" rel="noopener noreferrer">Nguồn chuẩn SJC</a></div>'+
+        (last?'<div class="gold-quote-summary"><div><small>Mua vào</small><strong>'+fmt(last.buy/1e6,3)+'</strong></div><div><small>Bán ra</small><strong>'+fmt(last.sell/1e6,3)+'</strong></div><div><small>Ngày ghi nhận gần nhất</small><strong>'+escapeHtml(dateFmt(last.date))+'</strong></div></div>':'')+
+        '<div class="gold-chart-canvas"><canvas id="goldSjc30DayChart" role="img" aria-label="Biểu đồ mua vào và bán ra vàng miếng SJC trong 30 ngày"></canvas></div>'+
+        '<p class="small muted">'+escapeHtml(dateFmt(points[0].date))+' – '+escapeHtml(dateFmt(today))+' · '+available.length+'/30 ngày có mức giá được nguồn ghi nhận; '+countHeld+' ngày kho lịch sử giữ nguyên, hiển thị điểm rỗng/nét đứt. Ngày thiếu để trống; không nội suy.</p>'+
+        '<details class="gold-sources"><summary>Bảng số liệu và nguồn từng ngày</summary>'+(available.length?table(['Ngày','Mua vào (đ/lượng)','Bán ra (đ/lượng)','Trạng thái','Nguồn'],available.map(({row:r})=>'<tr>'+td(escapeHtml(dateFmt(r.date)))+td(money(r.buy))+td(money(r.sell))+td(r.kind==='archive_held'?'Giá lưu trữ không đổi':r.kind==='observed'?'Có giờ ghi nhận':'Mức giá trong ngày')+td(src(r))+'</tr>')):empty)+'</details></section>'+
+        '<h4>Giá vàng trong nước</h4><p class="small muted">Đồng/lượng · Mức tăng/giảm ở cả hai chiều so với báo giá cùng sản phẩm, cùng khu vực của ngày liền trước; không so sánh lùi nhiều ngày.</p>'+
+        '<div id="goldDomesticPrices">'+(rows.length?table(['Thương hiệu','Sản phẩm','Khu vực','Mua vào','Bán ra','Chênh mua – bán','Thời điểm','Tăng/giảm so với hôm qua'],rows.map(r=>'<tr>'+td(escapeHtml(r.brand))+td(escapeHtml(r.product))+td(escapeHtml(r.region))+td(money(r.buy))+td(money(r.sell))+td(fmt(r.sell-r.buy,0))+td(escapeHtml(time(r)))+td(compare(r))+'</tr>')):empty)+'</div>'+sourceDetail+
+        '<section class="gold-chart-card gold-world-card"><div class="gold-chart-heading"><div><h4>Giá vàng quốc tế - biểu đồ trực tuyến</h4><p class="small muted">XAU/USD giao ngay · USD/ounce troy · dữ liệu TradingView FX_IDC, cùng mã biểu đồ Webgia (5 phút mặc định).</p></div><a class="gold-source-link" href="https://webgia.com/gia-vang/the-gioi/" target="_blank" rel="noopener noreferrer">Webgia – nguồn biểu đồ</a></div><p id="goldWorldLiveStatus" class="small muted">Đang kết nối biểu đồ trực tuyến; độ trễ theo nhà cung cấp.</p><div id="goldWorldLiveChart" aria-label="Biểu đồ giá vàng giao ngay quốc tế"></div>'+
+        '<details class="gold-sources"><summary>Giá quốc tế lưu gần nhất (không phải giá trực tuyến)</summary>'+
+        (spot.length?table(['Chỉ tiêu','Giá','Thời điểm (VN)','Nguồn'],spot.map(r=>'<tr>'+td(escapeHtml(r.product))+td(fmt(r.value,2))+td(escapeHtml(time(r)))+td(src(r))+'</tr>')):empty)+'</details></section>';
+      mountGoldWidgets(host,points);
     }else if(host.dataset.mode==='lpg'){
       const rows=data.filter(r=>r.market==='lpg_domestic'&&r.unit==='VND/bình'&&Number.isFinite(r.value)&&r.value>0).sort((a,b)=>a.brand.localeCompare(b.brand,'vi')||a.region.localeCompare(b.region,'vi')||a.weightKg-b.weightKg);
       host.innerHTML='<h4>Giá gas dân dụng và công nghiệp (LPG)</h4><p class="small muted">Đồng/bình · Kỳ báo giá thực tế, không phải giá khí tự nhiên LNG. Niêm yết tháng giữ nguyên tháng hiệu lực.</p>'+
@@ -286,6 +340,7 @@
         .map(item => ({ ...item, group: item.group || GROUPS[item.id] || 'other' }))
         .sort((a, b) => a.name.localeCompare(b.name, 'vi'));
       retailQuotes=Array.isArray(snapshot.retailQuotes)?snapshot.retailQuotes:[];
+      goldDailyHistory=Array.isArray(snapshot.goldDailyHistory)?snapshot.goldDailyHistory:[];
       renderDailyRetailMarket();
       renderDomesticCommodityHistory();
       renderDomesticFoodReference();

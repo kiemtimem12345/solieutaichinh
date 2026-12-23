@@ -171,3 +171,48 @@ không tạo file candidate; khác số cùng timestamp đưa hàng chờ. Thự
 rebase ứng viên MOIT/EIA trên main mới nhất và giữ nguyên retailQuotes.
 Bổ sung route audit daily-retail-market. Kiểm thử PR, merge/deploy và
 kiểm tra byte production như quy trình hiện hành.
+
+### Giá vàng – so sánh ngày liền trước, biểu đồ SJC 30 ngày và XAU/USD trực tuyến (23/12/2026)
+- Bảng giá nội địa thay cột Nguồn bằng chênh lệch mua và bán (đồng/lượng)
+  so với đúng ngày lịch liền trước của báo giá, cùng ID, thương hiệu, sản phẩm,
+  khu vực, đơn vị. Giữ link nguồn trong mục thu gọn. Không lấy giá ngày gần
+  nhất tùy ý thay hôm qua; không có đối chiếu thì hiển thị chưa có.
+- Khoá riêng `goldDailyHistory` trong market-prices.json lưu mức giá ngày
+  đã kiểm chứng, không phá vỡ schema retailQuotes. ID chuẩn biểu đồ là
+  gold-sjc-hcm-benchmark, Vàng SJC 1L, 10L, 1KG tại TP.HCM, VND/lượng.
+  Ưu tiên SJC (https://www.sjc.com.vn/bieu-do-gia-vang và trang niêm yết);
+  nếu nguồn lịch sử trực tiếp chưa lấy được, đối chiếu mức cuối trong ngày
+  từ kho Webgia ghi nguồn SJC với đúng sản phẩm/khu vực tại GiaVang.TV.
+  Chỉ lưu dữ kiện giới hạn được phép, không thu thập hàng loạt hay dùng API
+  chưa được phép. Mỗi điểm lưu nguồn chính, bằng chứng, ngày kiểm tra; nếu
+  có giờ niêm yết gốc thì kind=observed và observedAt chính xác; nếu bảng
+  theo ngày không cho giờ thì kind=daily_reference, không tự gán giờ. Khi
+  kho lịch sử công bố rõ mức giữ nguyên trong ngày không có dòng mới,
+  kind=archive_held (điểm rỗng, nét đứt); không giả là quan sát mới. Ngày
+  chưa có dữ liệu giữ null. Vẽ cửa sổ lăn 30 ngày lịch theo UTC+7, hai
+  đường mua/bán và bảng đối chiếu theo ngày.
+- Mỗi ngày kiểm tra nguồn SJC và báo giá đúng ID của các hãng. Khi đủ giá
+  mới, dùng gate retail như trước và stage gold history từ snapshot ứng viên
+  đã giữ nguyên chuỗi khác. Chỉ thêm điểm ngày đã xác minh; không ghi đè
+  điểm cũ/khác giá. Nếu giá cùng ngày thay đổi trước khi chốt, lưu báo giá
+  thời gian thực tế qua retailQuotes; lịch sử ngày xung đột cần duyệt riêng.
+  Không coi giờ tải trang là giờ công bố. Với lịch sử còn thiếu có thể thêm
+  ngày đã xác minh qua gate riêng, không gọi là niêm yết mới.
+  
+  ```sh
+  python scripts/daily_retail_market.py --gold-evidence /tmp/gold-reviewed-daily.json --output /tmp/new-gold-market-prices.json
+  ```
+  Evidence là mảng goldDailyHistory theo schema trong script, sourceKind và
+  evidenceLocator bắt buộc, không điền 0. Dữ liệu khởi tạo 24/11–23/12 gồm
+  30 giá ngày, trong đó 10 giá lưu trữ giữ nguyên, 19 có mốc giờ, 1 mức giá
+  ngày 23/12 chưa chốt; thêm 8 đối chiếu giá ngày 22/12 của các dòng bán lẻ.
+  Các worker MOIT/EIA phải bảo toàn cả retailQuotes và goldDailyHistory.
+- Biểu đồ quốc tế: Webgia (https://webgia.com/gia-vang/the-gioi/) dùng widget
+  TradingView Advanced Chart với FX_IDC:XAUUSD, mặc định 5 phút. Nhúng qua
+  widget chính thức TradingView, không khai thác dữ liệu từ iframe, không
+  mua API, không tự gán trạng thái realtime khi chỉ tải mã nhúng. Giá và
+  độ trễ do nhà cung cấp quyết định; có link Webgia và giá lưu gần nhất
+  với mốc thời gian riêng khi không tải được widget.
+- Kiểm thử schema, ngày/ID/đơn vị, ngày trống, tăng/giảm/không đổi, giá
+  30 ngày, giao diện desktop/mobile, cấu hình widget và hồi quy các tab.
+  CI và xác minh production bắt buộc trước khi gọi là triển khai.
