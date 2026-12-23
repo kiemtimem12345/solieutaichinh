@@ -7,7 +7,7 @@
   <title>Dữ Liệu Kinh Tế Việt Nam</title>
   <link rel="stylesheet" href="assets/styles.css?v=macro-summary-v1">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-  <script src="assets/app.js?v=bond-yield-history-v6-hnx-daily-range" defer></script>
+  <script src="assets/app.js?v=bond-yield-history-v7-hnx-monthly-lines" defer></script>
 </head>
 <body>
   <aside class="site-sidebar" id="siteSidebar">
@@ -146,8 +146,8 @@
       <div class="currency-panel" id="hnxMonthlySecondaryPanel">
         <div class="currency-panel-heading"><div><h3>Lợi suất giao dịch trái phiếu Chính phủ — bản tin tháng HNX (thứ cấp)</h3><p class="muted">Các mức lợi suất giao dịch được HNX nêu khi báo cáo biến động theo tháng; không phải đường cong spot cuối ngày, không phải toàn bộ kỳ hạn mỗi tháng.</p></div><span class="status-pill neutral">Kỳ cuối có số: 11/2026</span></div>
         <label class="chart-range-label">Hiển thị <select id="hnxSecondaryGroup" aria-label="Chọn kỳ hạn lợi suất giao dịch HNX"><option value="exact" selected>Kỳ hạn đơn</option><option value="range">Nhóm kỳ hạn</option><option value="all">Tất cả kỳ hạn và nhóm</option></select></label>
-        <div class="chart-canvas-wrap" id="hnxMonthlySecondaryWrap" hidden><canvas id="hnxMonthlySecondaryChart" role="img" aria-label="Các điểm lợi suất giao dịch được nêu trong bản tin tháng HNX"></canvas></div>
-        <p class="muted" id="hnxMonthlySecondaryNote">84 mức được nêu trong 21/23 tháng, 01/2025–11/2026: 43 kỳ hạn đơn, 41 nhóm kỳ hạn. Chỉ hiện điểm có chứng cứ, không nối qua ô thiếu, không quy nhóm thành kỳ hạn đơn.</p>
+        <div class="chart-canvas-wrap" id="hnxMonthlySecondaryWrap" hidden><canvas id="hnxMonthlySecondaryChart" role="img" aria-label="Đường nối các quan sát lợi suất giao dịch theo từng kỳ hạn và nhóm kỳ hạn trong bản tin tháng HNX"></canvas></div>
+        <p class="muted" id="hnxMonthlySecondaryNote">84 mức được nêu trong 21/23 tháng, 01/2025–11/2026: 43 kỳ hạn đơn, 41 nhóm kỳ hạn. Đường liền nối các điểm có chứng cứ của cùng kỳ hạn hoặc nhóm kỳ hạn. Tháng thiếu vẫn để trống; đường nối chỉ thể hiện xu hướng giữa các quan sát, không phải số liệu nội suy. Không quy nhóm thành kỳ hạn đơn.</p>
         <details><summary>Xem bảng lợi suất theo tháng và nguồn</summary><div class="table-scroll" id="hnxMonthlySecondaryTable"><table><thead><tr><th>Kỳ báo cáo</th><th>Kỳ hạn đơn (%/năm)</th><th>Nhóm kỳ hạn (%/năm)</th><th>Nguồn</th></tr></thead><tbody>
 <tr data-secondary-report-month="2026-11"><td>11/2026</td><td><span data-tenor-group="2" data-yield-percent="3.5586">2 năm: 3,5586%</span> · <span data-tenor-group="10" data-yield-percent="4.2276">10 năm: 4,2276%</span></td><td><span data-tenor-group="3-5" data-yield-percent="4.2005">3–5 năm: 4,2005%</span> · <span data-tenor-group="10-15" data-yield-percent="4.4218">10–15 năm: 4,4218%</span></td><td><a href="https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60024023-0.html" target="_blank" rel="noopener noreferrer">HNX</a></td></tr>
 <tr data-secondary-report-month="2026-10"><td>10/2026</td><td><span data-tenor-group="3" data-yield-percent="3.0344">3 năm: 3,0344%</span></td><td><span data-tenor-group="5-7" data-yield-percent="4.2105">5–7 năm: 4,2105%</span> · <span data-tenor-group="7-10" data-yield-percent="3.3096">7–10 năm: 3,3096%</span></td><td><a href="https://www.gov.hnx.vn/vi-vn/trung-tam-truyen-thong/chi-tiet-tin-bc-60023812-0.html" target="_blank" rel="noopener noreferrer">HNX</a></td></tr>
