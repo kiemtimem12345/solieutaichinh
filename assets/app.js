@@ -650,11 +650,62 @@
   }
 
 
+  // One explicit multi-select control, independent per chart and source/mode.
+  // Selections affect rendering only: source observations and tables stay intact.
+  function createBondTenorPicker(container,onChange){
+    container.innerHTML='<details class="bond-tenor-details"><summary>Chọn kỳ hạn</summary>'+
+      '<div class="bond-tenor-options"><div class="bond-tenor-actions">'+
+      '<button type="button" data-tenor-action="default">Mặc định</button>'+
+      '<button type="button" data-tenor-action="all">Chọn tất cả</button>'+
+      '<button type="button" data-tenor-action="none">Bỏ chọn tất cả</button></div>'+
+      '<div class="bond-tenor-list" role="group" aria-label="Kỳ hạn hiển thị"></div></div></details>'+
+      '<p class="small muted bond-tenor-empty" role="status" hidden>Chưa chọn kỳ hạn. Mở Chọn kỳ hạn để hiển thị biểu đồ.</p>';
+    const details=container.querySelector('details'), summary=details.querySelector('summary'),
+      list=container.querySelector('.bond-tenor-list'),empty=container.querySelector('.bond-tenor-empty');
+    const preferences=new Map();
+    let scope='', choices=[], defaults=[], selected=new Set();
+    const update=()=>{
+      summary.textContent='Chọn kỳ hạn ('+selected.size+'/'+choices.length+')';
+      list.querySelectorAll('input').forEach(input=>{input.checked=selected.has(input.value);});
+      empty.hidden=!choices.length||selected.size>0;
+    };
+    const commit=()=>{
+      preferences.set(scope,new Set(selected));
+      update();onChange();
+    };
+    list.addEventListener('change',event=>{
+      const input=event.target;
+      if(input.type!=='checkbox'||!choices.some(item=>item.key===input.value))return;
+      if(input.checked)selected.add(input.value);else selected.delete(input.value);
+      commit();
+    });
+    container.querySelector('.bond-tenor-actions').addEventListener('click',event=>{
+      const action=event.target.closest('button')?.dataset.tenorAction;
+      if(!action)return;
+      selected=new Set(action==='all'?choices.map(item=>item.key):action==='default'?defaults:[]);
+      commit();
+    });
+    return {
+      setOptions(key,options,preferred){
+        scope=key;
+        choices=options.map(item=>({...item,key:String(item.key)}));
+        const available=new Set(choices.map(item=>item.key));
+        defaults=preferred.map(String).filter(key=>available.has(key));
+        if(!defaults.length)defaults=choices.slice(0,3).map(item=>item.key);
+        selected=preferences.has(scope)?new Set([...preferences.get(scope)].filter(key=>available.has(key))):new Set(defaults);
+        list.innerHTML=choices.map(item=>'<label><input type="checkbox" value="'+escapeHtml(item.key)+'"><span>'+escapeHtml(item.label)+'</span></label>').join('');
+        container.hidden=!choices.length;
+        update();
+      },
+      has(key){return selected.has(String(key));}
+    };
+  }
+
   // Selected secondary transaction yields from monthly reports. A tenor range
   // is a distinct category; never use it as a single-tenor daily spot rate.
   function renderHnxMonthlySecondaryReference() {
-    const canvas = $('#hnxMonthlySecondaryChart'), wrap = $('#hnxMonthlySecondaryWrap'), selector = $('#hnxSecondaryGroup');
-    if (!canvas || !wrap || !selector || typeof Chart === 'undefined') return;
+    const canvas = $('#hnxMonthlySecondaryChart'), wrap = $('#hnxMonthlySecondaryWrap'), selector = $('#hnxSecondaryGroup'), pickerRoot=$('#hnxSecondaryTenorPicker');
+    if (!canvas || !wrap || !selector || !pickerRoot || typeof Chart === 'undefined') return;
     const exact = ['6m','1','2','3','5','7','10','15','20','25','30'];
     const ranges = ['3-5','5-7','7-10','10-15','15-20','20-25','25-30'];
     const groups = [...exact,...ranges];
@@ -682,9 +733,8 @@
     }
     let chart;
     const draw = () => {
-      if(chart) chart.destroy();
-      const selected = selector.value==='range'?ranges:selector.value==='all'?groups:exact;
-      const datasets=selected.filter(t=>[...monthly.values()].some(r=>r.has(t))).map(t=>({
+      if(chart){chart.destroy();chart=null;}
+      const datasets=groups.filter(t=>picker.has(t)).map(t=>({
         label:label(t),group:t,data:months.map(d=>monthly.get(d)?.has(t)?Number(monthly.get(d).get(t)):null),
         borderColor:colors[groups.indexOf(t)],backgroundColor:colors[groups.indexOf(t)],
         // Connect only verified observations of this exact tenor/group.
@@ -696,15 +746,22 @@
       if(!datasets.length) return;
       chart=new Chart(canvas,{type:'line',data:{labels:months.map(d=>d.slice(5)+'/'+d.slice(0,4)),datasets},options:{
         responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:true},
-        plugins:{legend:{display:true,position:'bottom'},tooltip:{callbacks:{
+        plugins:{legend:{display:true,position:'bottom',onClick:()=>{}},tooltip:{callbacks:{
           label:ctx=>ctx.dataset.label+': '+monthly.get(months[ctx.dataIndex]).get(ctx.dataset.group).replace('.',',')+' %/năm'
         }}},
         scales:{x:{title:{display:true,text:'Tháng/năm (kỳ báo cáo)'},ticks:{maxTicksLimit:12,maxRotation:90,minRotation:45}},
           y:{beginAtZero:false,title:{display:true,text:'%/năm'}}}
       }});
     };
-    selector.addEventListener('change',draw);
-    draw();
+    const picker=createBondTenorPicker(pickerRoot,draw);
+    const chooseMode=()=>{
+      const mode=selector.value, candidates=mode==='range'?ranges:mode==='all'?groups:exact;
+      const options=candidates.filter(t=>[...monthly.values()].some(r=>r.has(t))).map(t=>({key:t,label:label(t)}));
+      picker.setOptions(mode,options,mode==='range'?['3-5','7-10','10-15']:['2','5','10']);
+      draw();
+    };
+    selector.addEventListener('change',chooseMode);
+    chooseMode();
   }
 
   // Observed transaction ranges, not daily spot rates or single-point yields.
@@ -4643,8 +4700,8 @@
     }
     return groups;
   }
-  function bondYieldDatasets(group){
-    return group.available.map(m=>{
+  function bondYieldDatasets(group,selected=()=>true){
+    return group.available.filter(selected).map(m=>{
       const rows=group.rows.filter(r=>r.months===m),data=[];
       for(const r of rows){
         const x=Date.parse(r.date),prev=data.at(-1);
@@ -4657,13 +4714,12 @@
   }
   function renderCombinedBondYields(snapshot){
     const panel=$('#bondCombinedPanel'),select=$('#bondYieldMethod'),range=$('#bondYieldRange'),canvas=$('#bondCombinedChart'),
-      wrap=$('#bondCombinedWrap'),note=$('#bondCombinedNote'),table=$('#bondCombinedTable'),status=$('#bondCombinedStatus');
-    if(!panel||!select||!range||!canvas||!wrap||!note||!table||!status)return;
+      wrap=$('#bondCombinedWrap'),note=$('#bondCombinedNote'),table=$('#bondCombinedTable'),status=$('#bondCombinedStatus'),pickerRoot=$('#bondYieldTenorPicker');
+    if(!panel||!select||!range||!canvas||!wrap||!note||!table||!status||!pickerRoot)return;
     const today=localDataDay(),groups=groupBondYieldHistory(snapshot,today);
     select.innerHTML=Object.entries(groups).filter(([id,g])=>id!=='vira_secondary_weekly'||g.rows.length).map(([id,g])=>'<option value="'+id+'">'+escapeHtml(g.label)+(g.rows.length?' · '+g.rows.length+' điểm':' · chưa có dữ liệu')+'</option>').join('');
     select.value=Object.keys(groups).find(id=>groups[id].rows.length)||'hnx_annual_spot_daily';
     const chooseRange=()=>{range.value=select.value==='dulieukinhte_secondary_daily'?'available':'full';};
-    chooseRange();
     let chart=null;
     const draw=()=>{
       if(chart){chart.destroy();chart=null;}
@@ -4684,21 +4740,28 @@
       table.innerHTML=count?'<table><thead><tr><th>Ngày quan sát</th><th>Kỳ hạn</th><th>Lợi suất (%/năm)</th><th>Nguồn</th></tr></thead><tbody>'+
         g.rows.slice().reverse().map(r=>'<tr><td>'+escapeHtml(dateFmt(r.date))+'</td><td>'+bondTenorLabel(r.months)+'</td><td>'+fmt(r.value,4)+'</td><td>'+sourceLink(r.source,r.url)+'</td></tr>').join('')+'</tbody></table>':
         '<div class="empty-state"><p>Chưa có quan sát đã duyệt cho phương pháp này.</p></div>';
-      wrap.hidden=!count||typeof Chart==='undefined';
+      const datasets=bondYieldDatasets(g,m=>picker.has(m));
+      wrap.hidden=!datasets.length||typeof Chart==='undefined';
       table.hidden=false;
-      if(!count||typeof Chart==='undefined')return;
-      chart=new Chart(canvas,{type:'line',data:{datasets:bondYieldDatasets(g)},options:{
+      if(wrap.hidden)return;
+      chart=new Chart(canvas,{type:'line',data:{datasets},options:{
         responsive:true,maintainAspectRatio:false,parsing:false,interaction:{mode:'nearest',intersect:false},
-        plugins:{legend:{display:true,position:'bottom'},tooltip:{callbacks:{title:items=>items.length?dateFmt(new Date(items[0].parsed.x).toISOString().slice(0,10)):'',label:ctx=>ctx.dataset.label+': '+fmt(ctx.parsed.y,4)+' %/năm'}}},
+        plugins:{legend:{display:true,position:'bottom',onClick:()=>{}},tooltip:{callbacks:{title:items=>items.length?dateFmt(new Date(items[0].parsed.x).toISOString().slice(0,10)):'',label:ctx=>ctx.dataset.label+': '+fmt(ctx.parsed.y,4)+' %/năm'}}},
         scales:{x:{type:'linear',min:Date.parse(minDay),max:Date.parse(maxDay),
           title:{display:true,text:short?'Ngày/tháng/năm':'Tháng/năm',font:{size:11},color:'#4b5563'},
           ticks:{maxTicksLimit:8,callback:v=>new Date(v).toISOString().slice(0,short?10:7).split('-').reverse().join('/'),maxRotation:0}},
           y:{title:{display:true,text:'%/năm',font:{size:11},color:'#4b5563'},beginAtZero:false}}
       }});
     };
-    select.addEventListener('change',()=>{chooseRange();draw();});
+    const picker=createBondTenorPicker(pickerRoot,draw);
+    const chooseMethod=()=>{
+      const g=groups[select.value];
+      picker.setOptions(select.value,g.available.map(m=>({key:m,label:bondTenorLabel(m)})),[24,60,120]);
+      chooseRange();draw();
+    };
+    select.addEventListener('change',chooseMethod);
     range.addEventListener('change',draw);
-    draw();
+    chooseMethod();
   }
   // END bond yield history
 
