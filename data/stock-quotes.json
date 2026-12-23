@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "fetched_at": "2026-12-23T17:18:26+07:00",
+  "fetched_at": "2026-12-23T17:25:53+07:00",
   "quotes": {
     "ACB": {
       "symbol": "ACB",
@@ -14,15 +14,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AACB&sort=date%3Adesc&size=15",
           "sha256": "0313c651df7c431aa0c3da413e39e32e4510dc438c039174812bd36d9c9a3eff",
-          "close_vnd": 18900
+          "close_vnd": 18900,
+          "open_vnd": 19250,
+          "high_vnd": 19300,
+          "low_vnd": 18900,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 19300
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=ACB&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "5e5f28243687016a25e847855b81288c531cb0febfce6e0a166c057c40fd4db6",
-          "close_vnd": 18900
+          "close_vnd": 18900,
+          "open_vnd": 19250,
+          "high_vnd": 19300,
+          "low_vnd": 18900,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 19300
         }
-      ]
+      ],
+      "open_vnd": 19250,
+      "high_vnd": 19300,
+      "low_vnd": 18900,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 19300,
+      "change_vnd": -400,
+      "change_pct": -2.0725,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "BID": {
       "symbol": "BID",
@@ -36,15 +54,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ABID&sort=date%3Adesc&size=15",
           "sha256": "cc3bc69c1491da47d4ded951875ab5a94f144360c78b1ae91c8b50c0149c9875",
-          "close_vnd": 23150
+          "close_vnd": 23150,
+          "open_vnd": 23700,
+          "high_vnd": 23800,
+          "low_vnd": 23100,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 23650
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=BID&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "2d80cd95b6a0679a8a60c334e8e8e32befef2a6545ce78873e2b79a494831d71",
-          "close_vnd": 23150
+          "close_vnd": 23150,
+          "open_vnd": 23700,
+          "high_vnd": 23800,
+          "low_vnd": 23100,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 23650
         }
-      ]
+      ],
+      "open_vnd": 23700,
+      "high_vnd": 23800,
+      "low_vnd": 23100,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 23650,
+      "change_vnd": -500,
+      "change_pct": -2.1142,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "BSR": {
       "symbol": "BSR",
@@ -58,15 +94,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ABSR&sort=date%3Adesc&size=15",
           "sha256": "83403aafce9ac7da69ca08454a1d57f7a603640991ac2548386339c6f35544b4",
-          "close_vnd": 19750
+          "close_vnd": 19750,
+          "open_vnd": 20700,
+          "high_vnd": 20750,
+          "low_vnd": 19650,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 20450
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=BSR&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "69217e82f4cf6b00a64611e486ce9deed43f922eaef1b9629a05746d3f9a9d1b",
-          "close_vnd": 19750
+          "close_vnd": 19750,
+          "open_vnd": 20700,
+          "high_vnd": 20750,
+          "low_vnd": 19650,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 20450
         }
-      ]
+      ],
+      "open_vnd": 20700,
+      "high_vnd": 20750,
+      "low_vnd": 19650,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 20450,
+      "change_vnd": -700,
+      "change_pct": -3.423,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "CTG": {
       "symbol": "CTG",
@@ -80,15 +134,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ACTG&sort=date%3Adesc&size=15",
           "sha256": "ec273f6b3a074fd064b646f5573631ce114ce67c94b41f014eda93276949cac8",
-          "close_vnd": 28500
+          "close_vnd": 28500,
+          "open_vnd": 28650,
+          "high_vnd": 28650,
+          "low_vnd": 27900,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 28650
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=CTG&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "afe34539cdaade169437e85d1e7e4d72bd2df9d4e4c69c3468eeff9fa3c4341a",
-          "close_vnd": 28500
+          "close_vnd": 28500,
+          "open_vnd": 28650,
+          "high_vnd": 28650,
+          "low_vnd": 27900,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 28650
         }
-      ]
+      ],
+      "open_vnd": 28650,
+      "high_vnd": 28650,
+      "low_vnd": 27900,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 28650,
+      "change_vnd": -150,
+      "change_pct": -0.5236,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "DPG": {
       "symbol": "DPG",
@@ -102,15 +174,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ADPG&sort=date%3Adesc&size=15",
           "sha256": "a4ee0caa31862022dafdb68a237ed60df462cc3f6bbddba919358239e2aa1acc",
-          "close_vnd": 27400
+          "close_vnd": 27400,
+          "open_vnd": 27400,
+          "high_vnd": 27500,
+          "low_vnd": 27000,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 27550
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=DPG&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "5e96136fc395c174b7f4bd5baae12237a9a133bdc24e38c15f5a9f311a6430cc",
-          "close_vnd": 27400
+          "close_vnd": 27400,
+          "open_vnd": 27400,
+          "high_vnd": 27500,
+          "low_vnd": 27000,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 27550
         }
-      ]
+      ],
+      "open_vnd": 27400,
+      "high_vnd": 27500,
+      "low_vnd": 27000,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 27550,
+      "change_vnd": -150,
+      "change_pct": -0.5445,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "FPT": {
       "symbol": "FPT",
@@ -124,15 +214,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AFPT&sort=date%3Adesc&size=15",
           "sha256": "e1a8645b5299bb80670a02dc41982a7f573a318ead878a7cdab843c67c1dd420",
-          "close_vnd": 47350
+          "close_vnd": 47350,
+          "open_vnd": 47800,
+          "high_vnd": 47800,
+          "low_vnd": 46750,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 47800
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=FPT&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "0bab47ffd7be1716c1f3c36c8cf933f319744864f98911226fd023b30d109e24",
-          "close_vnd": 47350
+          "close_vnd": 47350,
+          "open_vnd": 47800,
+          "high_vnd": 47800,
+          "low_vnd": 46750,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 47800
         }
-      ]
+      ],
+      "open_vnd": 47800,
+      "high_vnd": 47800,
+      "low_vnd": 46750,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 47800,
+      "change_vnd": -450,
+      "change_pct": -0.9414,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "GAS": {
       "symbol": "GAS",
@@ -146,15 +254,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGAS&sort=date%3Adesc&size=15",
           "sha256": "f3953806b3c290a4d5391f51bf17eaec1a2be98ed13176c5d1ddbb3d9a0c672f",
-          "close_vnd": 71700
+          "close_vnd": 71700,
+          "open_vnd": 70200,
+          "high_vnd": 71700,
+          "low_vnd": 69100,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 70700
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=GAS&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "4581d619e6afceb5345db6520a1038a0378125c9449004ae09c9c8dfb856adaf",
-          "close_vnd": 71700
+          "close_vnd": 71700,
+          "open_vnd": 70200,
+          "high_vnd": 71700,
+          "low_vnd": 69100,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 70700
         }
-      ]
+      ],
+      "open_vnd": 70200,
+      "high_vnd": 71700,
+      "low_vnd": 69100,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 70700,
+      "change_vnd": 1000,
+      "change_pct": 1.4144,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "GEG": {
       "symbol": "GEG",
@@ -168,15 +294,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AGEG&sort=date%3Adesc&size=15",
           "sha256": "51d60154b16553d54d65ab800cb58e7f8004ca258a5961e4c70eb2765fa4db50",
-          "close_vnd": 10950
+          "close_vnd": 10950,
+          "open_vnd": 10900,
+          "high_vnd": 11000,
+          "low_vnd": 10900,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 10900
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=GEG&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "a6ceb4019ced95dbea30957a1b5ab25e23ed050ebfd86fa8e7f5811c1d694d8c",
-          "close_vnd": 10950
+          "close_vnd": 10950,
+          "open_vnd": 10900,
+          "high_vnd": 11000,
+          "low_vnd": 10900,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 10900
         }
-      ]
+      ],
+      "open_vnd": 10900,
+      "high_vnd": 11000,
+      "low_vnd": 10900,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 10900,
+      "change_vnd": 50,
+      "change_pct": 0.4587,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "HCM": {
       "symbol": "HCM",
@@ -190,15 +334,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHCM&sort=date%3Adesc&size=15",
           "sha256": "429e91fbf192f2924da133fc57d572c8f10d9e20dbec38d6047156fa5b6de569",
-          "close_vnd": 22100
+          "close_vnd": 22100,
+          "open_vnd": 22200,
+          "high_vnd": 22200,
+          "low_vnd": 21800,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 22050
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=HCM&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "b15b990a6c301a73ab351e173dd3651ee790c22efde88d9f8662e771ddea4a2d",
-          "close_vnd": 22100
+          "close_vnd": 22100,
+          "open_vnd": 22200,
+          "high_vnd": 22200,
+          "low_vnd": 21800,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 22050
         }
-      ]
+      ],
+      "open_vnd": 22200,
+      "high_vnd": 22200,
+      "low_vnd": 21800,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 22050,
+      "change_vnd": 50,
+      "change_pct": 0.2268,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "HHV": {
       "symbol": "HHV",
@@ -212,15 +374,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AHHV&sort=date%3Adesc&size=15",
           "sha256": "9a33b70ca3712c14beb94db307000d234546b564d593a5984cac5e837e892ac6",
-          "close_vnd": 8440
+          "close_vnd": 8440,
+          "open_vnd": 8520,
+          "high_vnd": 8610,
+          "low_vnd": 8440,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 8560
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=HHV&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "e3a3b329f62ddccaa98010ef263aab38e988ab7f41ef31efd66c81a972fe258b",
-          "close_vnd": 8440
+          "close_vnd": 8440,
+          "open_vnd": 8520,
+          "high_vnd": 8610,
+          "low_vnd": 8440,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 8560
         }
-      ]
+      ],
+      "open_vnd": 8520,
+      "high_vnd": 8610,
+      "low_vnd": 8440,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 8560,
+      "change_vnd": -120,
+      "change_pct": -1.4019,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "IDC": {
       "symbol": "IDC",
@@ -234,15 +414,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AIDC&sort=date%3Adesc&size=15",
           "sha256": "0ff9e38f4f52a7ec62d4a09a2e8691c6834d10498bdb0362aca80724d0ecfbb6",
-          "close_vnd": 34000
+          "close_vnd": 34000,
+          "open_vnd": 34100,
+          "high_vnd": 34400,
+          "low_vnd": 33700,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 34000
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=IDC&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "1c6f962efbab7763d8bd978da8ce51490ead572f84588b3eb382ba2284fef65b",
-          "close_vnd": 34000
+          "close_vnd": 34000,
+          "open_vnd": 34100,
+          "high_vnd": 34400,
+          "low_vnd": 33700,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 34000
         }
-      ]
+      ],
+      "open_vnd": 34100,
+      "high_vnd": 34400,
+      "low_vnd": 33700,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 34000,
+      "change_vnd": 0,
+      "change_pct": 0,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "KBC": {
       "symbol": "KBC",
@@ -256,15 +454,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AKBC&sort=date%3Adesc&size=15",
           "sha256": "d3391f776f8cee37105b796b25c8ce3f379bb1cea1c1407e1a9565ff497411cf",
-          "close_vnd": 25700
+          "close_vnd": 25700,
+          "open_vnd": 25700,
+          "high_vnd": 25800,
+          "low_vnd": 25550,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 25700
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=KBC&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "d49f2b3148fd0d2edf076767cf4b8cc7e2e79c5dc2e3e138067d2274bd2998ba",
-          "close_vnd": 25700
+          "close_vnd": 25700,
+          "open_vnd": 25700,
+          "high_vnd": 25800,
+          "low_vnd": 25550,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 25700
         }
-      ]
+      ],
+      "open_vnd": 25700,
+      "high_vnd": 25800,
+      "low_vnd": 25550,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 25700,
+      "change_vnd": 0,
+      "change_pct": 0,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "KDH": {
       "symbol": "KDH",
@@ -278,15 +494,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AKDH&sort=date%3Adesc&size=15",
           "sha256": "ed842a8482edbf4f3a1ed5fcc7c15ccda0503bccaeb2b577b853487c8e61741e",
-          "close_vnd": 12450
+          "close_vnd": 12450,
+          "open_vnd": 12400,
+          "high_vnd": 12600,
+          "low_vnd": 12300,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 12450
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=KDH&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "89fba779748a320fbcdc21faf60988e9e3030be5a6c4e3ced3fd1daaa3f62a26",
-          "close_vnd": 12450
+          "close_vnd": 12450,
+          "open_vnd": 12400,
+          "high_vnd": 12600,
+          "low_vnd": 12300,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 12450
         }
-      ]
+      ],
+      "open_vnd": 12400,
+      "high_vnd": 12600,
+      "low_vnd": 12300,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 12450,
+      "change_vnd": 0,
+      "change_pct": 0,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "MBB": {
       "symbol": "MBB",
@@ -300,15 +534,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AMBB&sort=date%3Adesc&size=15",
           "sha256": "8c77ca88c35f4afd46fc7f60d0ececc18d5a30ef941f38cb8db4254f027e7102",
-          "close_vnd": 17600
+          "close_vnd": 17600,
+          "open_vnd": 17500,
+          "high_vnd": 17600,
+          "low_vnd": 17150,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 17500
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=MBB&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "74728bf30b60f09692072abbe6dab0947c85ff1da684622ef3a381dbab073d26",
-          "close_vnd": 17600
+          "close_vnd": 17600,
+          "open_vnd": 17500,
+          "high_vnd": 17600,
+          "low_vnd": 17150,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 17500
         }
-      ]
+      ],
+      "open_vnd": 17500,
+      "high_vnd": 17600,
+      "low_vnd": 17150,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 17500,
+      "change_vnd": 100,
+      "change_pct": 0.5714,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "NLG": {
       "symbol": "NLG",
@@ -322,15 +574,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ANLG&sort=date%3Adesc&size=15",
           "sha256": "6ccf9172b1f31641b7940f43ee0efdf9d39428a2a7a5f6ba14e5fc19be2658c3",
-          "close_vnd": 18250
+          "close_vnd": 18250,
+          "open_vnd": 18000,
+          "high_vnd": 18400,
+          "low_vnd": 17800,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 18200
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=NLG&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "3b5449857e80cd973f57c26174b12994714cfbc796f099cb4706da3c95c17fba",
-          "close_vnd": 18250
+          "close_vnd": 18250,
+          "open_vnd": 18000,
+          "high_vnd": 18400,
+          "low_vnd": 17800,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 18200
         }
-      ]
+      ],
+      "open_vnd": 18000,
+      "high_vnd": 18400,
+      "low_vnd": 17800,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 18200,
+      "change_vnd": 50,
+      "change_pct": 0.2747,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "NVL": {
       "symbol": "NVL",
@@ -344,15 +614,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ANVL&sort=date%3Adesc&size=15",
           "sha256": "a1bf136a59e6532c5604aea2ea0d167034d282cd65fc80ea5b8d54391ec45b3c",
-          "close_vnd": 9900
+          "close_vnd": 9900,
+          "open_vnd": 9700,
+          "high_vnd": 9900,
+          "low_vnd": 9610,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 9800
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=NVL&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "d43ff11e575d98a6f0977bb25982bd1965af4a692a3f8ece52d786679b7a3cfe",
-          "close_vnd": 9900
+          "close_vnd": 9900,
+          "open_vnd": 9700,
+          "high_vnd": 9900,
+          "low_vnd": 9610,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 9800
         }
-      ]
+      ],
+      "open_vnd": 9700,
+      "high_vnd": 9900,
+      "low_vnd": 9610,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 9800,
+      "change_vnd": 100,
+      "change_pct": 1.0204,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "PLX": {
       "symbol": "PLX",
@@ -366,15 +654,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3APLX&sort=date%3Adesc&size=15",
           "sha256": "2a9b1731f11f8542e503316070b4a4d2af50e22d4968ccfe9a81a5c3696c19ea",
-          "close_vnd": 27100
+          "close_vnd": 27100,
+          "open_vnd": 27900,
+          "high_vnd": 28100,
+          "low_vnd": 27050,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 27800
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=PLX&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "2c0bcb92bce7db39e7636c23a4091048712add5771d9447291f3a166e15ada40",
-          "close_vnd": 27100
+          "close_vnd": 27100,
+          "open_vnd": 27900,
+          "high_vnd": 28100,
+          "low_vnd": 27050,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 27800
         }
-      ]
+      ],
+      "open_vnd": 27900,
+      "high_vnd": 28100,
+      "low_vnd": 27050,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 27800,
+      "change_vnd": -700,
+      "change_pct": -2.518,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "SHB": {
       "symbol": "SHB",
@@ -388,15 +694,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHB&sort=date%3Adesc&size=15",
           "sha256": "4d503ad6424ccce3498f844b61df71298fd4b8545f30d7383095b901ecf07543",
-          "close_vnd": 10400
+          "close_vnd": 10400,
+          "open_vnd": 10300,
+          "high_vnd": 10450,
+          "low_vnd": 10300,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 10350
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=SHB&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "3b7704a6125b997895c105d21cdf8a13f06c0d4824e18a9bb7c15b0bb93945ae",
-          "close_vnd": 10400
+          "close_vnd": 10400,
+          "open_vnd": 10300,
+          "high_vnd": 10450,
+          "low_vnd": 10300,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 10350
         }
-      ]
+      ],
+      "open_vnd": 10300,
+      "high_vnd": 10450,
+      "low_vnd": 10300,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 10350,
+      "change_vnd": 50,
+      "change_pct": 0.4831,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "SHS": {
       "symbol": "SHS",
@@ -410,15 +734,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASHS&sort=date%3Adesc&size=15",
           "sha256": "d0de6a5975032a16e97125ce9e20808b86933cb032db14e07c37d67734ea3656",
-          "close_vnd": 11500
+          "close_vnd": 11500,
+          "open_vnd": 11600,
+          "high_vnd": 12000,
+          "low_vnd": 11200,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 11800
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=SHS&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "4c323484480112471e15b8d3f28eba19cadc5e88901ed4259417ad965b5bcb1d",
-          "close_vnd": 11500
+          "close_vnd": 11500,
+          "open_vnd": 11600,
+          "high_vnd": 12000,
+          "low_vnd": 11200,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 11800
         }
-      ]
+      ],
+      "open_vnd": 11600,
+      "high_vnd": 12000,
+      "low_vnd": 11200,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 11800,
+      "change_vnd": -300,
+      "change_pct": -2.5424,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "SSI": {
       "symbol": "SSI",
@@ -432,15 +774,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASSI&sort=date%3Adesc&size=15",
           "sha256": "14380d807dad6636a39e628187c67e3043344accb7d291297e6baa4d00cd2d48",
-          "close_vnd": 17800
+          "close_vnd": 17800,
+          "open_vnd": 18050,
+          "high_vnd": 18200,
+          "low_vnd": 17800,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 18200
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=SSI&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "8c9de6df3d9b6a435e92539163d73684cfaecbc4e9ee77018073ca022b7b9ec2",
-          "close_vnd": 17800
+          "close_vnd": 17800,
+          "open_vnd": 18050,
+          "high_vnd": 18200,
+          "low_vnd": 17800,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 18200
         }
-      ]
+      ],
+      "open_vnd": 18050,
+      "high_vnd": 18200,
+      "low_vnd": 17800,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 18200,
+      "change_vnd": -400,
+      "change_pct": -2.1978,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "STB": {
       "symbol": "STB",
@@ -454,15 +814,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ASTB&sort=date%3Adesc&size=15",
           "sha256": "769f6301a5da1e5546ff70f20d0e1292e1bdd2dbb4e18e415787e7c1e1aed929",
-          "close_vnd": 66800
+          "close_vnd": 66800,
+          "open_vnd": 67800,
+          "high_vnd": 67800,
+          "low_vnd": 66600,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 67300
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=STB&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "b421c212ec703861fcf592a6de4f933a069db7f8fdf87a8f7649e181be5ad309",
-          "close_vnd": 66800
+          "close_vnd": 66800,
+          "open_vnd": 67800,
+          "high_vnd": 67800,
+          "low_vnd": 66600,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 67300
         }
-      ]
+      ],
+      "open_vnd": 67800,
+      "high_vnd": 67800,
+      "low_vnd": 66600,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 67300,
+      "change_vnd": -500,
+      "change_pct": -0.7429,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "TCB": {
       "symbol": "TCB",
@@ -476,15 +854,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCB&sort=date%3Adesc&size=15",
           "sha256": "653b555202539bb4247aceca588d7341c3d9e12fcb7cedf467e8579bb5eaac4a",
-          "close_vnd": 19150
+          "close_vnd": 19150,
+          "open_vnd": 19350,
+          "high_vnd": 19400,
+          "low_vnd": 19000,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 19400
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCB&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "dbdc3867e3d9d136f1b3a8e7c58e1876b3bce2e564e0e428dba54432f9121506",
-          "close_vnd": 19150
+          "close_vnd": 19150,
+          "open_vnd": 19350,
+          "high_vnd": 19400,
+          "low_vnd": 19000,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 19400
         }
-      ]
+      ],
+      "open_vnd": 19350,
+      "high_vnd": 19400,
+      "low_vnd": 19000,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 19400,
+      "change_vnd": -250,
+      "change_pct": -1.2887,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "TCX": {
       "symbol": "TCX",
@@ -498,15 +894,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATCX&sort=date%3Adesc&size=15",
           "sha256": "bf09dbb26b8464a1f1ee11a217d0cae301213e8aee4fd7b0daefc3e944fae025",
-          "close_vnd": 25050
+          "close_vnd": 25050,
+          "open_vnd": 25800,
+          "high_vnd": 25950,
+          "low_vnd": 25050,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 25800
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TCX&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "ddf5aceacea567ac85b2246af2f7597195a82d8b7e03c1c46d05f1df5726dd2e",
-          "close_vnd": 25050
+          "close_vnd": 25050,
+          "open_vnd": 25800,
+          "high_vnd": 25950,
+          "low_vnd": 25050,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 25800
         }
-      ]
+      ],
+      "open_vnd": 25800,
+      "high_vnd": 25950,
+      "low_vnd": 25050,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 25800,
+      "change_vnd": -750,
+      "change_pct": -2.907,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "TPB": {
       "symbol": "TPB",
@@ -520,15 +934,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3ATPB&sort=date%3Adesc&size=15",
           "sha256": "73f4716738855ce2e91a699d1bb3b84fc9a3a2c48c3b5110e7d3f3ab6c1cfa21",
-          "close_vnd": 12000
+          "close_vnd": 12000,
+          "open_vnd": 11950,
+          "high_vnd": 12000,
+          "low_vnd": 11800,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 12000
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=TPB&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "f706be3c5e98cef5268a6f358701d6ee12eb5be08dfa0f04919204f3b80d6d6b",
-          "close_vnd": 12000
+          "close_vnd": 12000,
+          "open_vnd": 11950,
+          "high_vnd": 12000,
+          "low_vnd": 11800,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 12000
         }
-      ]
+      ],
+      "open_vnd": 11950,
+      "high_vnd": 12000,
+      "low_vnd": 11800,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 12000,
+      "change_vnd": 0,
+      "change_pct": 0,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "VCB": {
       "symbol": "VCB",
@@ -542,15 +974,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVCB&sort=date%3Adesc&size=15",
           "sha256": "9af4e76d67df27434792ece0661060d2a191db86e2a1a73ec7b26401183399cd",
-          "close_vnd": 45000
+          "close_vnd": 45000,
+          "open_vnd": 45500,
+          "high_vnd": 45600,
+          "low_vnd": 44850,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 45400
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VCB&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "e1963c351a65248d0b017a8b2c0fd01ea5739232a9f5f55d5c6788133b93012b",
-          "close_vnd": 45000
+          "close_vnd": 45000,
+          "open_vnd": 45500,
+          "high_vnd": 45600,
+          "low_vnd": 44850,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 45400
         }
-      ]
+      ],
+      "open_vnd": 45500,
+      "high_vnd": 45600,
+      "low_vnd": 44850,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 45400,
+      "change_vnd": -400,
+      "change_pct": -0.8811,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "VCI": {
       "symbol": "VCI",
@@ -564,15 +1014,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVCI&sort=date%3Adesc&size=15",
           "sha256": "991e7f8d8026f8f51ba7c053e213171f1d2fb78a4cfa0b6dd26c03f75da525c3",
-          "close_vnd": 16350
+          "close_vnd": 16350,
+          "open_vnd": 16400,
+          "high_vnd": 16850,
+          "low_vnd": 16350,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 16500
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VCI&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "3df356187c132a7dff216710be0ccfa0c50adaa274f975b6e903fc77b1afa82d",
-          "close_vnd": 16350
+          "close_vnd": 16350,
+          "open_vnd": 16400,
+          "high_vnd": 16850,
+          "low_vnd": 16350,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 16500
         }
-      ]
+      ],
+      "open_vnd": 16400,
+      "high_vnd": 16850,
+      "low_vnd": 16350,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 16500,
+      "change_vnd": -150,
+      "change_pct": -0.9091,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "VCK": {
       "symbol": "VCK",
@@ -586,15 +1054,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVCK&sort=date%3Adesc&size=15",
           "sha256": "970a0b41f4532047a3e38ea30e8162156ccda1d7727a9388ce1fb8c1d041196b",
-          "close_vnd": 25050
+          "close_vnd": 25050,
+          "open_vnd": 25100,
+          "high_vnd": 25150,
+          "low_vnd": 25000,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 25150
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VCK&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "114347edfe5699155199f4d519f9341a93f0edc0935d61ecc9fef26b1a691fb3",
-          "close_vnd": 25050
+          "close_vnd": 25050,
+          "open_vnd": 25100,
+          "high_vnd": 25150,
+          "low_vnd": 25000,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 25150
         }
-      ]
+      ],
+      "open_vnd": 25100,
+      "high_vnd": 25150,
+      "low_vnd": 25000,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 25150,
+      "change_vnd": -100,
+      "change_pct": -0.3976,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "VDS": {
       "symbol": "VDS",
@@ -608,15 +1094,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVDS&sort=date%3Adesc&size=15",
           "sha256": "3839862e17896b6ed80eca7ee0210cdccaaed9e35f3f7f260c2955a75de8e65e",
-          "close_vnd": 7840
+          "close_vnd": 7840,
+          "open_vnd": 7900,
+          "high_vnd": 8090,
+          "low_vnd": 7810,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 7870
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VDS&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "6d6538ca4f5bf6c263a98b42318ae0a6a477062637780330fd70a5a29335ded4",
-          "close_vnd": 7840
+          "close_vnd": 7840,
+          "open_vnd": 7900,
+          "high_vnd": 8090,
+          "low_vnd": 7810,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 7870
         }
-      ]
+      ],
+      "open_vnd": 7900,
+      "high_vnd": 8090,
+      "low_vnd": 7810,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 7870,
+      "change_vnd": -30,
+      "change_pct": -0.3812,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "VHM": {
       "symbol": "VHM",
@@ -630,15 +1134,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVHM&sort=date%3Adesc&size=15",
           "sha256": "844b653dca9fd797a6c23e1a24ea3d62ba1c9cd38e86ab2d20d30edde2870183",
-          "close_vnd": 51700
+          "close_vnd": 51700,
+          "open_vnd": 53400,
+          "high_vnd": 53400,
+          "low_vnd": 51300,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 53400
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VHM&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "3316e82de7df39d8c90a8624b96bd9c4f1ffae945f03afac6c2f8f88d26294a7",
-          "close_vnd": 51700
+          "close_vnd": 51700,
+          "open_vnd": 53400,
+          "high_vnd": 53400,
+          "low_vnd": 51300,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 53400
         }
-      ]
+      ],
+      "open_vnd": 53400,
+      "high_vnd": 53400,
+      "low_vnd": 51300,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 53400,
+      "change_vnd": -1700,
+      "change_pct": -3.1835,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "VIX": {
       "symbol": "VIX",
@@ -652,15 +1174,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVIX&sort=date%3Adesc&size=15",
           "sha256": "d43ee40fd269e221124e7cfd1ef8f266b3317f617a45c9bee4d27bff3f264a0a",
-          "close_vnd": 11450
+          "close_vnd": 11450,
+          "open_vnd": 11650,
+          "high_vnd": 11800,
+          "low_vnd": 11450,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 11700
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VIX&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "112ab959c7194a5ad1d1933df929b7affc233707480e19aa5c753600074c3e91",
-          "close_vnd": 11450
+          "close_vnd": 11450,
+          "open_vnd": 11650,
+          "high_vnd": 11800,
+          "low_vnd": 11450,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 11700
         }
-      ]
+      ],
+      "open_vnd": 11650,
+      "high_vnd": 11800,
+      "low_vnd": 11450,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 11700,
+      "change_vnd": -250,
+      "change_pct": -2.1368,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "VND": {
       "symbol": "VND",
@@ -674,15 +1214,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVND&sort=date%3Adesc&size=15",
           "sha256": "5da87b2d9cddc26a4fce4304e444c10b12c22f1781571bdef6ab4e27ed4938dd",
-          "close_vnd": 12800
+          "close_vnd": 12800,
+          "open_vnd": 12900,
+          "high_vnd": 13100,
+          "low_vnd": 12800,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 13000
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VND&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "4a098c7cc434b921fad31640ddc2f6862eab846e5a5fb046e1ca21378f39928d",
-          "close_vnd": 12800
+          "close_vnd": 12800,
+          "open_vnd": 12900,
+          "high_vnd": 13100,
+          "low_vnd": 12800,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 13000
         }
-      ]
+      ],
+      "open_vnd": 12900,
+      "high_vnd": 13100,
+      "low_vnd": 12800,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 13000,
+      "change_vnd": -200,
+      "change_pct": -1.5385,
+      "change_basis": "unadjusted_previous_session_close"
     },
     "VPB": {
       "symbol": "VPB",
@@ -696,15 +1254,33 @@
           "provider": "vndirect",
           "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code%3AVPB&sort=date%3Adesc&size=15",
           "sha256": "916c95e55addf7b76f850c6537f81aeef4688a594726877da4d64dcf803abae8",
-          "close_vnd": 18900
+          "close_vnd": 18900,
+          "open_vnd": 19050,
+          "high_vnd": 19100,
+          "low_vnd": 18350,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 19050
         },
         {
           "provider": "cafef",
           "url": "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VPB&StartDate=12%2F09%2F2026&EndDate=12%2F23%2F2026&PageIndex=1&PageSize=20",
           "sha256": "8a0f768dda82162e4600fa2822e5808fcd511540d963d37d26cbdf4f7f5e7dad",
-          "close_vnd": 18900
+          "close_vnd": 18900,
+          "open_vnd": 19050,
+          "high_vnd": 19100,
+          "low_vnd": 18350,
+          "previous_date": "2026-12-22",
+          "previous_close_vnd": 19050
         }
-      ]
+      ],
+      "open_vnd": 19050,
+      "high_vnd": 19100,
+      "low_vnd": 18350,
+      "previous_date": "2026-12-22",
+      "previous_close_vnd": 19050,
+      "change_vnd": -150,
+      "change_pct": -0.7874,
+      "change_basis": "unadjusted_previous_session_close"
     }
   },
   "capital_events": {
