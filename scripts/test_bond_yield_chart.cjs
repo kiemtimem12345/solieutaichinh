@@ -54,6 +54,10 @@ assert.equal(native.conflicts,0);assert.equal(bondYieldDatasets(native).length,1
 assert.deepEqual(Array.from(bondYieldDatasets(native,m=>[24,60,120].includes(m)),d=>d.label),['2 năm','5 năm','10 năm']);
 assert.equal(bondYieldDatasets(native,()=>false).length,0);
 assert.equal(native.rows.length,reviewedCount); // filtering is presentation-only
+for(const id of ['bondYieldTenorPicker','hnxSecondaryTenorPicker','hnxDailyRangeTenorPicker','kbnnAuctionTenorPicker']){
+  assert.equal(html.split('id="'+id+'"').length,2);
+  assert.ok(app.includes("$('"+'#'+id+"')"));
+}
 
 assert.ok(bondYieldDatasets(native).every(s=>s.data.filter(p=>p.y!==null).length===reviewedDays.length&&s.spanGaps===false));
 assert.equal(native.rows.find(r=>r.date==='2026-12-18'&&r.months===120).value,4.49);
