@@ -1,0 +1,30 @@
+name: Stock OHLCV candidate
+on:
+  pull_request:
+    paths:
+      - 'scripts/sync_stock_ohlcv.py'
+      - 'scripts/test_sync_stock_ohlcv.py'
+      - '.github/workflows/stock-ohlcv-candidate.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '45 9 * * 1-5'
+permissions:
+  contents: read
+concurrency:
+  group: stock-ohlcv-candidate-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -u scripts/sync_stock_ohlcv.py --output /tmp/ohlcv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stock-ohlcv
+          path: /tmp/ohlcv/
+          retention-days: 7
