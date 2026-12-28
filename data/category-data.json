@@ -288,12 +288,28 @@
         {
           "date": "2026-10-01",
           "value": 1200
+        },
+        {
+          "date": "2026-11-01",
+          "value": 960,
+          "source": "VBMA (tổng hợp HNX và SSC, báo cáo tháng 11/2026)",
+          "url": "https://static1.vietstock.vn/edocs/23453/VBMA_BAO_CAO_TTTP_THANG_11_2026_1.pdf#page=20",
+          "published_at": "2026-12-09",
+          "reviewed_at": "2026-12-28",
+          "status": "Công bố tháng",
+          "note": "Tổng 3 đợt phát hành riêng lẻ phân ngành bất động sản (CREL12601: 620; SNNL12601: 180; VSBL12601: 160 tỷ đồng). Phụ lục 2 trang 19–22 có đủ 28 đợt toàn thị trường; không có đợt công chúng ngành BĐS. Đối chiếu báo cáo TMR trang 23: 3 đợt, 960 tỷ đồng. Không phải giá trị giao dịch, dư nợ hoặc lũy kế.",
+          "evidence_locator": "VBMA Phụ lục 2, trang 20–21; kỳ tháng 11/2026; GTPH (tỷ đồng), ngành BĐS, phương thức riêng lẻ.",
+          "corroboration_url": "https://www.tmr.vn/wp-content/uploads/2026/12/TMR_Residential_Real_Estate_Sector_Update_2026.Q3.pdf#page=23",
+          "publication_url": "https://devdl.nguoiquansat.vn/bao-cao-phan-tich-chi-tiet-mqlxfnfcdd23453"
         }
       ],
-      "note": "Dữ liệu tháng 10/2026: phát hành riêng lẻ TPDN ngành bất động sản 1.200 tỷ đồng theo báo cáo thị trường SSIAM ngày 11/11/2026. Các kỳ lịch sử trước đó theo chuỗi Dữ Liệu Kinh Tế; không cộng nhầm phát hành ngân hàng hoặc tổng thị trường.",
-      "source_updated_at": "2026-11-11",
-      "value": 1200,
-      "date": "2026-10-01"
+      "note": "Dữ liệu tháng 10/2026: phát hành riêng lẻ TPDN ngành bất động sản 1.200 tỷ đồng theo báo cáo thị trường SSIAM ngày 11/11/2026. Các kỳ lịch sử trước đó theo chuỗi Dữ Liệu Kinh Tế; không cộng nhầm phát hành ngân hàng hoặc tổng thị trường. Tháng 11/2026: 960 tỷ đồng từ 3 đợt riêng lẻ công bố trong Phụ lục 2 VBMA (trang 20–21), đối chiếu TMR. Ngày đầu tháng là khóa kỳ, không phải ngày phát hành.",
+      "source_updated_at": "2026-12-09",
+      "value": 960,
+      "date": "2026-11-01",
+      "latest_observation_source": "VBMA (tổng hợp HNX và SSC, báo cáo tháng 11/2026)",
+      "latest_observation_url": "https://static1.vietstock.vn/edocs/23453/VBMA_BAO_CAO_TTTP_THANG_11_2026_1.pdf#page=20",
+      "frequency": "month"
     },
     {
       "category": "cpi",
