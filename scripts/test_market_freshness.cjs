@@ -140,7 +140,22 @@ for(const [key,freq,date,value] of [['watermelon','monthly','2026-01-31',11680],
 assert.ok(market.retailQuotes.some(r=>r.id==='lpg-pvgas-hn-45'&&r.date==='2026-12-29'&&r.value===2461515));
 assert.ok(market.goldDailyHistory.some(r=>r.id==='gold-sjc-hcm-benchmark'&&r.date==='2026-12-29'&&r.buy===130400000&&r.sell===134400000));
 assert.ok(market.agriPriceHistory.some(r=>r.productKey==='fertilizer'&&r.observations.some(o=>o.date==='2026-12-29')));
-for(const series of market.officialAgriHistory){assert.equal(series.scope,'domestic');assert.ok(series.observations.every(o=>o.date.startsWith('2026-')&&o.value>0&&/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn)\//.test(o.sourceUrl)));assert.equal(new Set(series.observations.map(o=>o.date)).size,series.observations.length);}
+const officialCode=js.slice(js.indexOf('  function officialHistoryRows('),js.indexOf('  function renderOfficialAgriHistory('));
+const officialValid=(s,today='2026-12-30')=>vm.runInNewContext(officialCode+'\nofficialHistoryRows(series,today)',{series:s,today});
+for(const series of market.officialAgriHistory){
+ assert.equal(series.scope,'domestic');assert.equal(officialValid(series).length,series.observations.length,series.name+' source/date/values');
+ assert.equal(new Set(series.observations.map(o=>o.date)).size,series.observations.length);
+ assert.ok(series.observations.every(o=>o.date.startsWith('2026-')));
+}
+assert.equal(items.filter(i=>i.officialKey).map(i=>i.officialKey).join(','),'hog,seafood,shrimp');
+for(const key of ['rice','shrimp','hog','seafood'])assert.ok(market.officialAgriHistory.some(s=>s.productKey===key));
+const sampleRange=market.officialAgriHistory.find(s=>s.name.startsWith('Heo hơi · Đồng Nai'));
+assert.deepEqual(sampleRange.observations.map(o=>[o.low,o.high]),[[57000,58000],[54500,55500]]);
+const good=sampleRange.observations[0],bad=[{...good,low:60000},{...good,date:'2026-12-31'},{...good,date:'2026-02-30'},{...good,sourceUrl:'https://stc.dongnai.gov.vn.evil.example/x'},{...good,value:57500},{...good,low:null}];
+assert.equal(officialValid({...sampleRange,observations:[good,...bad]}).length,1);
+assert.ok(market.officialAgriHistory.some(s=>s.name.startsWith('Lúa IR50404 khô')&&s.frequency==='weekly'&&s.observations.some(o=>o.date==='2026-12-18'&&o.value===7360)));
+assert.ok(market.officialAgriHistory.some(s=>s.name.includes('tôm sú 20 con/kg')&&s.observations.some(o=>o.date==='2026-12-10'&&o.value===300000&&o.datePrecision==='period_chart_anchor')));
+assert.ok(js.includes("official.dataset.agriKey=item.officialKey||item.agriKey||''"));
 const ytd=vm.runInNewContext(agriHistoryCode+"\nagriHistoryPoints({observations:[{date:'2025-12-31',low:1,high:2,sourceUrl:'https://banggianongsan.com/'},{date:'2026-12-28',low:10,high:12,sourceUrl:'https://banggianongsan.com/'}]},'2026-12-29',true)",{goldDayOffset:(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10)});
 assert.equal(ytd.points[0].date,'2026-01-01');assert.equal(ytd.points.at(-1).date,'2026-12-29');assert.equal(ytd.rows.length,1);assert.equal(ytd.points.at(-1).row,null);
 assert.ok(html.includes('id="domesticBenchmarkHistory"')&&html.includes('id="domesticOfficialHistory"'));

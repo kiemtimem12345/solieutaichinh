@@ -171,12 +171,19 @@ assert.equal(await productCount(),4);
 for(const [i,slug] of [[0,'heo-hoi'],[1,'thit-trung'],[2,'thuy-san'],[3,'tom']]){
  await product(i);await assertEmbed(slug);
  assert.equal(await page.locator('#domesticShrimpRetail').isVisible(),i===3);
+ if(i===1)assert.ok(await page.locator('#domesticOfficialHistory').isHidden());
+ else{
+  assert.ok(await page.locator('#domesticOfficialHistory').isVisible());
+  const contents=await page.locator('#domesticOfficialHistory').innerText();
+  assert.ok(contents.includes(i===0?'Heo hơi · Đồng Nai':i===2?'Cá tra nguyên liệu':'tôm sú 20 con/kg'));
+  if(i===0)await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).join(',')==='57000,54500'&&ch.data.datasets[1].data.filter(v=>v!==null).join(',')==='58000,55500'&&ch.data.datasets.every(d=>!d.showLine&&!d.spanGaps);});
+ }
 }
 assert.ok((await page.locator('#domesticShrimpRetailFrame').getAttribute('src')).endsWith('/gia-thuy-san-hom-nay'));
 await group('food');
 assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Lương thực');
 assert.equal(await productCount(),5);
-await assertEmbed('lua-gao');await product(1);await assertEmbed('rau-cu');
+await assertEmbed('lua-gao');assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Lúa IR50404 khô'));await product(1);await assertEmbed('rau-cu');assert.ok(await page.locator('#domesticOfficialHistory').isHidden());
 await product(2);
 assert.ok(await page.locator('#domesticCommodityFrame').isHidden());
 assert.ok(await page.locator('#domesticFoodReference').isVisible());

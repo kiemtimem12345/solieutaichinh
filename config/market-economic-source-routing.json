@@ -418,7 +418,8 @@
             {
               "label": "Heo hơi",
               "embed": "https://www.thitruonghanghoa.com/nhung/gia-heo-hoi-hom-nay",
-              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-heo-hoi-hom-nay"
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-heo-hoi-hom-nay",
+              "officialKey": "hog"
             },
             {
               "label": "Thịt và trứng",
@@ -428,13 +429,15 @@
             {
               "label": "Thủy sản",
               "embed": "https://www.thitruonghanghoa.com/nhung/gia-thuy-san-hom-nay",
-              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thuy-san-hom-nay"
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thuy-san-hom-nay",
+              "officialKey": "seafood"
             },
             {
               "label": "Tôm (giá tại ao)",
               "embed": "https://www.thitruonghanghoa.com/nhung/gia-tom-hom-nay",
               "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-tom-hom-nay",
-              "retailReference": true
+              "retailReference": true,
+              "officialKey": "shrimp"
             }
           ],
           "links": []
