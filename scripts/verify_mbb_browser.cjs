@@ -162,6 +162,13 @@ await page.setViewportSize({width:390,height:844});
 assert.ok(await page.locator('#goldDomesticPrices .table-scroll').evaluate(el=>el.scrollWidth>=el.clientWidth&&el.clientWidth<=390));
 assert.ok(await page.locator('#goldSjc30DayChart').evaluate(el=>el.getBoundingClientRect().width<=390));
 await page.setViewportSize({width:1440,height:1000});
+await group('metals');await assertEmbed('thep');assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Thép Tây Đô cuộn D6'));
+await group('materials');
+for(const [i,slug,label] of [[0,'phan-bon','Urê Cà Mau'],[1,'xi-mang','Xi măng Tây Đô PCB40'],[2,'cat-xay-dung','Cát vàng'],[3,'da-xay-dung','Đá 1x2'],[4,'gach-xay-dung','Gạch xây · An Giang']]){
+ await product(i);await assertEmbed(slug);
+ assert.ok(await page.locator('#domesticOfficialHistory').isVisible());
+ assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes(label));
+}
 await group('materials');await product(1);await assertEmbed('xi-mang');
 assert.equal(await page.locator('#hang-hoa [data-domestic-category="overview"]').count(),0);
 assert.equal(await page.locator('#hang-hoa [data-domestic-category]').count(),8);

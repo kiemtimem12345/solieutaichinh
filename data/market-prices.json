@@ -9041,6 +9041,601 @@
           "periodLabel": "9 tháng đầu năm 2026"
         }
       ]
+    },
+    {
+      "productKey": "fertilizer",
+      "name": "Urê Cà Mau · An Giang · giá tháng theo báo cáo SNNMT",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Tài chính An Giang",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-02-28",
+          "value": 12420,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/523/BC188_Bao%20cao%20cong%20tac%20QL%20Gia%20thang%2002.2026%20tren%20dia%20ban%20tinh%20An%20Giang.pdf#page=3",
+          "evidenceLocator": "Mục II.2, giá Urê Cà Mau (mức giá ghi trực tiếp; không tính từ chênh lệch)",
+          "periodLabel": "Tháng 02/2026"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 12250,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/537/292-BC-STC.pdf#page=3",
+          "evidenceLocator": "Mục II.2, giá Urê Cà Mau (mức giá ghi trực tiếp; không tính từ chênh lệch)",
+          "periodLabel": "Tháng 03/2026"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 14594,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/548/BC410_Bao%20cao%20gia%20th%E1%BB%8B%20truong%20%20v%C3%A0%20cong%20tac%20QL%20Gia%20thang%204%20tren%20dia%20ban%20tinh%20An%20Giang.pdf#page=3",
+          "evidenceLocator": "Mục II.2, giá Urê Cà Mau (mức giá ghi trực tiếp; không tính từ chênh lệch)",
+          "periodLabel": "Tháng 04/2026"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 14271,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/624/08-2026-AGI.pdf#page=3",
+          "evidenceLocator": "Mục II.2, giá Urê Cà Mau (mức giá ghi trực tiếp; không tính từ chênh lệch)",
+          "periodLabel": "Tháng 08/2026"
+        }
+      ]
+    },
+    {
+      "productKey": "fertilizer",
+      "name": "NPK Việt Nhật 16-6-8 · An Giang · giá tháng theo báo cáo SNNMT",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Tài chính An Giang",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-02-28",
+          "value": 13260,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/523/BC188_Bao%20cao%20cong%20tac%20QL%20Gia%20thang%2002.2026%20tren%20dia%20ban%20tinh%20An%20Giang.pdf#page=3",
+          "evidenceLocator": "Mục II.2, NPK Việt Nhật 16-6-8",
+          "periodLabel": "Tháng 02/2026"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 15050,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/537/292-BC-STC.pdf#page=3",
+          "evidenceLocator": "Mục II.2, NPK Việt Nhật 16-6-8",
+          "periodLabel": "Tháng 03/2026"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 15070,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/548/BC410_Bao%20cao%20gia%20th%E1%BB%8B%20truong%20%20v%C3%A0%20cong%20tac%20QL%20Gia%20thang%204%20tren%20dia%20ban%20tinh%20An%20Giang.pdf#page=4",
+          "evidenceLocator": "Mục II.2, NPK Việt Nhật 16-6-8",
+          "periodLabel": "Tháng 04/2026"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 16123,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/624/08-2026-AGI.pdf#page=4",
+          "evidenceLocator": "Mục II.2, NPK Việt Nhật 16-6-8",
+          "periodLabel": "Tháng 08/2026"
+        }
+      ]
+    },
+    {
+      "productKey": "fertilizer",
+      "name": "DAP Cà Mau · An Giang · theo báo cáo SNNMT",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Tài chính An Giang",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-02-28",
+          "value": 17040,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/523/BC188_Bao%20cao%20cong%20tac%20QL%20Gia%20thang%2002.2026%20tren%20dia%20ban%20tinh%20An%20Giang.pdf#page=3",
+          "evidenceLocator": "Mục II.2, giá DAP Cà Mau",
+          "periodLabel": "Tháng 02/2026"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 17040,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/537/292-BC-STC.pdf#page=3",
+          "evidenceLocator": "Mục II.2, giá DAP Cà Mau",
+          "periodLabel": "Tháng 03/2026"
+        }
+      ]
+    },
+    {
+      "productKey": "fertilizer",
+      "name": "DAP Cà Mau · An Giang · khảo sát xã/phường/đặc khu",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Tài chính An Giang",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-04-30",
+          "value": 19980,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/548/BC410_Bao%20cao%20gia%20th%E1%BB%8B%20truong%20%20v%C3%A0%20cong%20tac%20QL%20Gia%20thang%204%20tren%20dia%20ban%20tinh%20An%20Giang.pdf#page=4",
+          "evidenceLocator": "Mục II.2, giá DAP Cà Mau từ báo cáo địa phương",
+          "periodLabel": "Tháng 04/2026"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 19997,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/624/08-2026-AGI.pdf#page=4",
+          "evidenceLocator": "Mục II.2, giá DAP Cà Mau từ báo cáo địa phương",
+          "periodLabel": "Tháng 08/2026"
+        }
+      ]
+    },
+    {
+      "productKey": "steel",
+      "name": "Thép cuộn D6 CB240 · An Giang · giá công bố tháng",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Tài chính An Giang",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-02-28",
+          "value": 16250,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/523/BC188_Bao%20cao%20cong%20tac%20QL%20Gia%20thang%2002.2026%20tren%20dia%20ban%20tinh%20An%20Giang.pdf#page=4",
+          "evidenceLocator": "Mục II.3, giá thép cuộn D6 CB240",
+          "periodLabel": "Tháng 02/2026"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 17437,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/537/292-BC-STC.pdf#page=4",
+          "evidenceLocator": "Mục II.3, giá thép cuộn D6 CB240",
+          "periodLabel": "Tháng 03/2026"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 17541,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/548/BC410_Bao%20cao%20gia%20th%E1%BB%8B%20truong%20%20v%C3%A0%20cong%20tac%20QL%20Gia%20thang%204%20tren%20dia%20ban%20tinh%20An%20Giang.pdf#page=4",
+          "evidenceLocator": "Mục II.3, giá thép cuộn D6 CB240",
+          "periodLabel": "Tháng 04/2026"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 18165,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/624/08-2026-AGI.pdf#page=4",
+          "evidenceLocator": "Mục II.3, giá thép cuộn D6 CB240",
+          "periodLabel": "Tháng 08/2026"
+        }
+      ]
+    },
+    {
+      "productKey": "cement",
+      "name": "Xi măng PCB40 · An Giang · giá công bố tháng (bao 50 kg)",
+      "unit": "đồng/bao 50 kg",
+      "sourceName": "Sở Tài chính An Giang",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-03-31",
+          "value": 89250,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/537/292-BC-STC.pdf#page=4",
+          "evidenceLocator": "Mục II.3, giá xi măng PCB40; loại kỳ tháng 2 do không nhất quán với so sánh tháng 3",
+          "periodLabel": "Tháng 03/2026"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 89250,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/548/BC410_Bao%20cao%20gia%20th%E1%BB%8B%20truong%20%20v%C3%A0%20cong%20tac%20QL%20Gia%20thang%204%20tren%20dia%20ban%20tinh%20An%20Giang.pdf#page=4",
+          "evidenceLocator": "Mục II.3, giá xi măng PCB40; loại kỳ tháng 2 do không nhất quán với so sánh tháng 3",
+          "periodLabel": "Tháng 04/2026"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 74861,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/624/08-2026-AGI.pdf#page=4",
+          "evidenceLocator": "Mục II.3, giá xi măng PCB40; loại kỳ tháng 2 do không nhất quán với so sánh tháng 3",
+          "periodLabel": "Tháng 08/2026"
+        }
+      ]
+    },
+    {
+      "productKey": "sand",
+      "name": "Cát xây · An Giang · bình quân khảo sát địa phương",
+      "unit": "đồng/m³",
+      "sourceName": "Sở Tài chính An Giang",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-02-28",
+          "value": 305000,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/523/BC188_Bao%20cao%20cong%20tac%20QL%20Gia%20thang%2002.2026%20tren%20dia%20ban%20tinh%20An%20Giang.pdf#page=4",
+          "evidenceLocator": "Mục II.3, giá cát xây bình quân",
+          "periodLabel": "Tháng 02/2026"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 295000,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/537/292-BC-STC.pdf#page=4",
+          "evidenceLocator": "Mục II.3, giá cát xây bình quân",
+          "periodLabel": "Tháng 03/2026"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 300000,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/548/BC410_Bao%20cao%20gia%20th%E1%BB%8B%20truong%20%20v%C3%A0%20cong%20tac%20QL%20Gia%20thang%204%20tren%20dia%20ban%20tinh%20An%20Giang.pdf#page=4",
+          "evidenceLocator": "Mục II.3, giá cát xây bình quân",
+          "periodLabel": "Tháng 04/2026"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 320000,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/624/08-2026-AGI.pdf#page=4",
+          "evidenceLocator": "Mục II.3, giá cát xây bình quân",
+          "periodLabel": "Tháng 08/2026"
+        }
+      ]
+    },
+    {
+      "productKey": "brick",
+      "name": "Gạch xây · An Giang · giá công bố tháng",
+      "unit": "đồng/viên",
+      "sourceName": "Sở Tài chính An Giang",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-02-28",
+          "value": 1530,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/523/BC188_Bao%20cao%20cong%20tac%20QL%20Gia%20thang%2002.2026%20tren%20dia%20ban%20tinh%20An%20Giang.pdf#page=4",
+          "evidenceLocator": "Mục II.3, giá gạch xây",
+          "periodLabel": "Tháng 02/2026"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 1652,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/537/292-BC-STC.pdf#page=4",
+          "evidenceLocator": "Mục II.3, giá gạch xây",
+          "periodLabel": "Tháng 03/2026"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 1652,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/548/BC410_Bao%20cao%20gia%20th%E1%BB%8B%20truong%20%20v%C3%A0%20cong%20tac%20QL%20Gia%20thang%204%20tren%20dia%20ban%20tinh%20An%20Giang.pdf#page=4",
+          "evidenceLocator": "Mục II.3, giá gạch xây",
+          "periodLabel": "Tháng 04/2026"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 2041,
+          "sourceUrl": "https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/624/08-2026-AGI.pdf#page=4",
+          "evidenceLocator": "Mục II.3, giá gạch xây",
+          "periodLabel": "Tháng 08/2026"
+        }
+      ]
+    },
+    {
+      "productKey": "sand",
+      "name": "Cát vàng · phường Thành Vinh, Nghệ An · giá công bố quý chưa VAT",
+      "unit": "đồng/m³",
+      "sourceName": "Liên sở Xây dựng – Tài chính Nghệ An",
+      "frequency": "quarterly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-03-31",
+          "value": 300000,
+          "sourceUrl": "https://datafiles.nghean.gov.vn/nan-ubnd/2911/quantritintuc20264/2562_PL.pdf#page=1",
+          "periodLabel": "Quý 1/2026",
+          "evidenceLocator": "Phụ lục 1, dòng 3, cột phường Thành Vinh; giá tham khảo tại chân công trình"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 330000,
+          "sourceUrl": "https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/Cong-bo-gia-VLXD-Nghe-An-Quy-II-nam-2026_NA.pdf#page=4",
+          "periodLabel": "Quý 2/2026",
+          "evidenceLocator": "Phụ lục 1, dòng 3, cột phường Thành Vinh; giá tham khảo tại chân công trình"
+        },
+        {
+          "date": "2026-09-30",
+          "value": 330000,
+          "sourceUrl": "https://datafiles.nghean.gov.vn/nan-ubnd/2911/quantritintuc202610/9273.pdf#page=4",
+          "periodLabel": "Quý 3/2026",
+          "evidenceLocator": "Phụ lục 1, dòng 3, cột phường Thành Vinh; giá tham khảo tại chân công trình"
+        }
+      ]
+    },
+    {
+      "productKey": "stone",
+      "name": "Đá 1x2 · phường Thành Vinh, Nghệ An · giá công bố quý chưa VAT",
+      "unit": "đồng/m³",
+      "sourceName": "Liên sở Xây dựng – Tài chính Nghệ An",
+      "frequency": "quarterly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-03-31",
+          "value": 427273,
+          "sourceUrl": "https://datafiles.nghean.gov.vn/nan-ubnd/2911/quantritintuc20264/2562_PL.pdf#page=1",
+          "periodLabel": "Quý 1/2026",
+          "evidenceLocator": "Phụ lục 1, dòng 4, cột phường Thành Vinh; giá tham khảo tại chân công trình"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 445455,
+          "sourceUrl": "https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/Cong-bo-gia-VLXD-Nghe-An-Quy-II-nam-2026_NA.pdf#page=4",
+          "periodLabel": "Quý 2/2026",
+          "evidenceLocator": "Phụ lục 1, dòng 4, cột phường Thành Vinh; giá tham khảo tại chân công trình"
+        },
+        {
+          "date": "2026-09-30",
+          "value": 493182,
+          "sourceUrl": "https://datafiles.nghean.gov.vn/nan-ubnd/2911/quantritintuc202610/9273.pdf#page=4",
+          "periodLabel": "Quý 3/2026",
+          "evidenceLocator": "Phụ lục 1, dòng 4, cột phường Thành Vinh; giá tham khảo tại chân công trình"
+        }
+      ]
+    },
+    {
+      "productKey": "stone",
+      "name": "Đá 2x4 · phường Thành Vinh, Nghệ An · giá công bố quý chưa VAT",
+      "unit": "đồng/m³",
+      "sourceName": "Liên sở Xây dựng – Tài chính Nghệ An",
+      "frequency": "quarterly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-03-31",
+          "value": 363636,
+          "sourceUrl": "https://datafiles.nghean.gov.vn/nan-ubnd/2911/quantritintuc20264/2562_PL.pdf#page=1",
+          "periodLabel": "Quý 1/2026",
+          "evidenceLocator": "Phụ lục 1, dòng 5, cột phường Thành Vinh; giá tham khảo tại chân công trình"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 381818,
+          "sourceUrl": "https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/Cong-bo-gia-VLXD-Nghe-An-Quy-II-nam-2026_NA.pdf#page=4",
+          "periodLabel": "Quý 2/2026",
+          "evidenceLocator": "Phụ lục 1, dòng 5, cột phường Thành Vinh; giá tham khảo tại chân công trình"
+        },
+        {
+          "date": "2026-09-30",
+          "value": 381818,
+          "sourceUrl": "https://datafiles.nghean.gov.vn/nan-ubnd/2911/quantritintuc202610/9273.pdf#page=4",
+          "periodLabel": "Quý 3/2026",
+          "evidenceLocator": "Phụ lục 1, dòng 5, cột phường Thành Vinh; giá tham khảo tại chân công trình"
+        }
+      ]
+    },
+    {
+      "productKey": "cement",
+      "name": "Xi măng Tây Đô PCB40 · Cần Thơ · tại nhà máy chưa VAT",
+      "unit": "đồng/bao 50 kg",
+      "sourceName": "Sở Xây dựng Cần Thơ",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-11-30",
+          "value": 79000,
+          "sourceUrl": "https://kinhtexaydung.gov.vn/wp-content/uploads/2026/12/CBGVLXD-Can-Tho-T11-2026.pdf#page=4",
+          "periodLabel": "Tháng 11/2026",
+          "evidenceLocator": "Phần A, STT 1; giá tham khảo theo công bố Sở Xây dựng"
+        }
+      ]
+    },
+    {
+      "productKey": "steel",
+      "name": "Thép Tây Đô cuộn D6 CB240T · Cần Thơ · tại nhà máy chưa VAT",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Xây dựng Cần Thơ",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-11-30",
+          "value": 14310,
+          "sourceUrl": "https://kinhtexaydung.gov.vn/wp-content/uploads/2026/12/CBGVLXD-Can-Tho-T11-2026.pdf#page=4",
+          "periodLabel": "Tháng 11/2026",
+          "evidenceLocator": "Phần A, STT 7; giá tham khảo theo công bố Sở Xây dựng"
+        }
+      ]
+    },
+    {
+      "productKey": "fertilizer",
+      "name": "Urê · Hà Nội · khoảng giá khảo sát theo bản tin",
+      "unit": "đồng/kg",
+      "sourceName": "Trung tâm Khuyến nông Hà Nội",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-07-13",
+          "low": 14500,
+          "high": 15000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/ban-tin-danh-gia-thi-truong-nong-san-so-13-nam-2026",
+          "periodLabel": "Bản tin 13/07/2026",
+          "evidenceLocator": "Bản tin số 13, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-07-31",
+          "low": 14500,
+          "high": 19000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/ban-tin-danh-gia-thi-truong-nong-san-so-15-nam-2026",
+          "periodLabel": "Bản tin 31/07/2026",
+          "evidenceLocator": "Bản tin số 15, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-09-14",
+          "low": 14500,
+          "high": 16000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-19",
+          "periodLabel": "Bản tin 14/09/2026",
+          "evidenceLocator": "Bản tin số 19, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-02",
+          "low": 15000,
+          "high": 16000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-27-nam-2026",
+          "periodLabel": "Bản tin 02/12/2026",
+          "evidenceLocator": "Bản tin số 27, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-21",
+          "low": 15000,
+          "high": 16000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-29",
+          "periodLabel": "Bản tin 21/12/2026",
+          "evidenceLocator": "Bản tin số 29, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "fertilizer",
+      "name": "Kali · Hà Nội · khoảng giá khảo sát theo bản tin",
+      "unit": "đồng/kg",
+      "sourceName": "Trung tâm Khuyến nông Hà Nội",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-07-13",
+          "low": 13000,
+          "high": 15000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/ban-tin-danh-gia-thi-truong-nong-san-so-13-nam-2026",
+          "periodLabel": "Bản tin 13/07/2026",
+          "evidenceLocator": "Bản tin số 13, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-07-31",
+          "low": 18000,
+          "high": 19000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/ban-tin-danh-gia-thi-truong-nong-san-so-15-nam-2026",
+          "periodLabel": "Bản tin 31/07/2026",
+          "evidenceLocator": "Bản tin số 15, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-09-14",
+          "low": 18000,
+          "high": 19000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-19",
+          "periodLabel": "Bản tin 14/09/2026",
+          "evidenceLocator": "Bản tin số 19, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-02",
+          "low": 12000,
+          "high": 13000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-27-nam-2026",
+          "periodLabel": "Bản tin 02/12/2026",
+          "evidenceLocator": "Bản tin số 27, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-21",
+          "low": 12000,
+          "high": 13000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-29",
+          "periodLabel": "Bản tin 21/12/2026",
+          "evidenceLocator": "Bản tin số 29, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "fertilizer",
+      "name": "Lân Văn Điển · Hà Nội · khoảng giá khảo sát theo bản tin",
+      "unit": "đồng/kg",
+      "sourceName": "Trung tâm Khuyến nông Hà Nội",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-07-31",
+          "low": 8000,
+          "high": 10000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/ban-tin-danh-gia-thi-truong-nong-san-so-15-nam-2026",
+          "periodLabel": "Bản tin 31/07/2026",
+          "evidenceLocator": "Bản tin số 15, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-09-14",
+          "low": 8000,
+          "high": 10000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-19",
+          "periodLabel": "Bản tin 14/09/2026",
+          "evidenceLocator": "Bản tin số 19, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-02",
+          "low": 8000,
+          "high": 9000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-27-nam-2026",
+          "periodLabel": "Bản tin 02/12/2026",
+          "evidenceLocator": "Bản tin số 27, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-21",
+          "low": 8000,
+          "high": 9000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-29",
+          "periodLabel": "Bản tin 21/12/2026",
+          "evidenceLocator": "Bản tin số 29, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "fertilizer",
+      "name": "NPK 5-10-3 · Hà Nội · bản tin không nêu hãng",
+      "unit": "đồng/kg",
+      "sourceName": "Trung tâm Khuyến nông Hà Nội",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-11-11",
+          "low": 7000,
+          "high": 9500,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-25-nam-2026",
+          "periodLabel": "Bản tin 11/11/2026",
+          "evidenceLocator": "Bản tin số 25, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-21",
+          "low": 6300,
+          "high": 6500,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-29",
+          "periodLabel": "Bản tin 21/12/2026",
+          "evidenceLocator": "Bản tin số 29, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "fertilizer",
+      "name": "NPK 5-10-3 Văn Điển · Hà Nội · khoảng giá khảo sát theo bản tin",
+      "unit": "đồng/kg",
+      "sourceName": "Trung tâm Khuyến nông Hà Nội",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-09-14",
+          "low": 7000,
+          "high": 9500,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-19",
+          "periodLabel": "Bản tin 14/09/2026",
+          "evidenceLocator": "Bản tin số 19, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-02",
+          "low": 6300,
+          "high": 6500,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-27-nam-2026",
+          "periodLabel": "Bản tin 02/12/2026",
+          "evidenceLocator": "Bản tin số 27, đoạn vật tư nông nghiệp; mốc ngày đăng, không phải ngày giao dịch"
+        }
+      ]
     }
   ]
 }

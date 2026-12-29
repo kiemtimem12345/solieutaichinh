@@ -147,8 +147,13 @@ for(const series of market.officialAgriHistory){
  assert.equal(new Set(series.observations.map(o=>o.date)).size,series.observations.length);
  assert.ok(series.observations.every(o=>o.date.startsWith('2026-')));
 }
-assert.equal(items.filter(i=>i.officialKey).map(i=>i.officialKey).join(','),'hog,seafood,shrimp');
-for(const key of ['rice','shrimp','hog','seafood'])assert.ok(market.officialAgriHistory.some(s=>s.productKey===key));
+assert.equal(items.filter(i=>i.officialKey).map(i=>i.officialKey).join(','),'steel,cement,sand,stone,brick,hog,seafood,shrimp');
+for(const key of ['rice','shrimp','hog','seafood','fertilizer','steel','cement','sand','stone','brick'])assert.ok(market.officialAgriHistory.some(s=>s.productKey===key));
+const materialChecks=[['steel','Thép Tây Đô cuộn D6','2026-11-30',14310],['cement','Xi măng Tây Đô PCB40','2026-11-30',79000],['stone','Đá 1x2','2026-09-30',493182],['sand','Cát vàng','2026-03-31',300000],['brick','Gạch xây · An Giang','2026-08-31',2041],['fertilizer','Urê Cà Mau','2026-08-31',14271]];
+for(const [key,name,date,value] of materialChecks)assert.ok(market.officialAgriHistory.some(s=>s.productKey===key&&s.name.startsWith(name)&&s.observations.some(o=>o.date===date&&o.value===value)),name);
+assert.ok(market.officialAgriHistory.some(s=>s.productKey==='fertilizer'&&s.name.startsWith('Kali · Hà Nội')&&s.observations.some(o=>o.date==='2026-12-21'&&o.low===12000&&o.high===13000)));
+const materialSample=market.officialAgriHistory.find(s=>s.name.startsWith('Thép Tây Đô cuộn D6'));
+assert.equal(officialValid({...materialSample,observations:[{...materialSample.observations[0],sourceUrl:'https://kinhtexaydung.gov.vn.evil.example/a'}]}).length,0);
 const sampleRange=market.officialAgriHistory.find(s=>s.name.startsWith('Heo hơi · Đồng Nai'));
 assert.deepEqual(sampleRange.observations.map(o=>[o.low,o.high]),[[57000,58000],[54500,55500]]);
 const good=sampleRange.observations[0],bad=[{...good,low:60000},{...good,date:'2026-12-31'},{...good,date:'2026-02-30'},{...good,sourceUrl:'https://stc.dongnai.gov.vn.evil.example/x'},{...good,value:57500},{...good,low:null}];
