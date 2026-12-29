@@ -1451,7 +1451,8 @@
       {
         "label": "Heo hơi",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-heo-hoi-hom-nay",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-heo-hoi-hom-nay"
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-heo-hoi-hom-nay",
+        "officialKey": "hog"
       },
       {
         "label": "Thịt và trứng",
@@ -1461,13 +1462,15 @@
       {
         "label": "Thủy sản",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-thuy-san-hom-nay",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thuy-san-hom-nay"
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thuy-san-hom-nay",
+        "officialKey": "seafood"
       },
       {
         "label": "Tôm (giá tại ao)",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-tom-hom-nay",
         "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-tom-hom-nay",
-        "retailReference": true
+        "retailReference": true,
+        "officialKey": "shrimp"
       }
     ],
     "links": []
@@ -1605,17 +1608,38 @@
   }
 
 
-  // Separate, source-specific observations (never merge different price definitions).
+  // Separate source-specific observations: point values and reported ranges are never mixed.
+  function officialHistoryRows(series,today){
+    const start=today.slice(0,4)+'-01-01',range=series.valueType==='range';
+    if(series.scope!=='domestic'||!Array.isArray(series.observations))return [];
+    const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(Date.parse(d)).toISOString().slice(0,10)===d;
+    const approved=/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn|stc\.dongnai\.gov\.vn|www\.nso\.gov\.vn|thongkecantho\.nso\.gov\.vn|dongthap\.gov\.vn)\//;
+    return series.observations.filter(o=>validDate(o.date)&&o.date>=start&&o.date<=today&&(!o.periodStart||(validDate(o.periodStart)&&o.periodStart<=o.date))&&approved.test(o.sourceUrl||'')&&(range?(Number.isFinite(o.low)&&Number.isFinite(o.high)&&o.low>0&&o.low<=o.high&&o.value===undefined):(Number.isFinite(o.value)&&o.value>0&&o.low===undefined&&o.high===undefined))).sort((a,b)=>a.date.localeCompare(b.date));
+  }
+  function officialPeriodLabel(o,frequency){
+    if(o.periodLabel)return o.periodLabel;
+    if(frequency==='monthly')return 'Tháng '+o.date.slice(5,7)+'/'+o.date.slice(0,4);
+    return (o.periodStart?dateFmt(o.periodStart)+' – ':'')+dateFmt(o.date);
+  }
   function renderOfficialAgriHistory(){
     const host=$('#domesticOfficialHistory');if(!host)return;
     officialAgriCharts.forEach(c=>c.destroy());officialAgriCharts=[];
     const today=new Date(Date.now()+7*3600000).toISOString().slice(0,10),start=today.slice(0,4)+'-01-01';
-    const series=officialAgriHistory.filter(r=>r.productKey===host.dataset.agriKey&&r.scope==='domestic').map(r=>({...r,observations:r.observations.filter(o=>/^\d{4}-\d{2}-\d{2}$/.test(o.date)&&o.date>=start&&o.date<=today&&Number.isFinite(o.value)&&o.value>0&&/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn)\//.test(o.sourceUrl))})).filter(r=>r.observations.length);
+    const series=officialAgriHistory.filter(r=>r.productKey===host.dataset.agriKey).map(r=>({...r,observations:officialHistoryRows(r,today)})).filter(r=>r.observations.length);
     host.hidden=!series.length;if(host.hidden){host.replaceChildren();return;}
-    host.innerHTML=series.map(r=>'<div class="gold-chart-card"><h4>'+escapeHtml(r.name)+'</h4><p class="small muted">'+escapeHtml(r.sourceName)+' · '+r.observations.length+' kỳ xác minh; các kỳ thiếu không nội suy. Chuỗi độc lập với Bảng Giá Nông Sản.</p><div class="gold-chart-canvas"><canvas role="img" aria-label="'+escapeHtml(r.name)+'"></canvas></div><details><summary>Bảng số liệu và nguồn</summary><div class="table-scroll"><table><thead><tr><th>Kỳ quan sát</th><th>Giá ('+escapeHtml(r.unit)+')</th><th>Nguồn</th></tr></thead><tbody>'+r.observations.slice().reverse().map(o=>'<tr><td>'+escapeHtml((o.periodStart?dateFmt(o.periodStart)+' – ':'')+dateFmt(o.date))+'</td><td>'+fmt(o.value,0)+'</td><td><a href="'+escapeHtml(o.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Bản tin gốc</a></td></tr>').join('')+'</tbody></table></div></details></div>').join('');
+    const price=(r,o)=>r.valueType==='range'?fmt(o.low,0)+' – '+fmt(o.high,0):fmt(o.value,0);
+    host.innerHTML=series.map(r=>{
+      const last=r.observations.at(-1);
+      return '<div class="gold-chart-card"><h4>'+escapeHtml(r.name)+'</h4><p><strong>'+escapeHtml(price(r,last)+' '+r.unit)+'</strong> · '+escapeHtml(officialPeriodLabel(last,r.frequency))+'</p><p class="small muted">'+escapeHtml(r.sourceName)+' · '+r.observations.length+' kỳ xác minh; các kỳ thiếu không nội suy. '+(r.valueType==='range'?'Khoảng giá công bố, không phải giá bình quân. ':'')+(r.observations.some(o=>o.datePrecision==='period_chart_anchor')?'Mốc trên trục là ngày cuối biểu đồ bản tin; kỳ giá theo nhãn, không phải ngày giao dịch chính xác. ':'')+'Chuỗi độc lập với bảng giá trực tuyến.</p><div class="gold-chart-canvas"><canvas role="img" aria-label="'+escapeHtml(r.name)+'"></canvas></div><details><summary>Bảng số liệu và nguồn</summary><div class="table-scroll"><table><thead><tr><th>Kỳ quan sát</th><th>Giá ('+escapeHtml(r.unit)+')</th><th>Nguồn</th></tr></thead><tbody>'+r.observations.slice().reverse().map(o=>'<tr><td>'+escapeHtml(officialPeriodLabel(o,r.frequency))+'</td><td>'+escapeHtml(price(r,o))+'</td><td><a href="'+escapeHtml(o.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Bản tin gốc</a></td></tr>').join('')+'</tbody></table></div></details></div>';
+    }).join('');
     if(typeof Chart==='undefined')return;
     const dates=[];for(let day=start;day<=today;day=goldDayOffset(day,1))dates.push(day);
-    [...host.querySelectorAll('canvas')].forEach((canvas,i)=>{const r=series[i],values=new Map(r.observations.map(o=>[o.date,o.value]));officialAgriCharts.push(new Chart(canvas,{type:'line',data:{labels:dates.map(dateFmt),datasets:[{label:r.name,data:dates.map(d=>values.get(d)??null),borderColor:'#2563a6',backgroundColor:'#2563a6',pointRadius:4,spanGaps:false,showLine:false}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{title:{display:true,text:'Ngày/tháng/năm'}},y:{title:{display:true,text:r.unit}}}}}));});
+    [...host.querySelectorAll('canvas')].forEach((canvas,i)=>{
+      const r=series[i],values=new Map(r.observations.map(o=>[o.date,o]));
+      const ds=(key,label,color)=>({label,data:dates.map(d=>values.get(d)?.[key]??null),borderColor:color,backgroundColor:color,pointRadius:4,spanGaps:false,showLine:false});
+      const datasets=r.valueType==='range'?[ds('low','Biên dưới','#2563a6'),ds('high','Biên trên','#c62828')]:[ds('value',r.name,'#2563a6')];
+      officialAgriCharts.push(new Chart(canvas,{type:'line',data:{labels:dates.map(dateFmt),datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{title:items=>{const o=values.get(dates[items[0]?.dataIndex]);return o?officialPeriodLabel(o,r.frequency):'';}}}},scales:{x:{title:{display:true,text:'Ngày/tháng/năm (mốc kỳ)'}},y:{title:{display:true,text:r.unit}}}}}));
+    });
   }
 
   function benchmarkGroup(row){
@@ -1654,7 +1678,7 @@
       [...products.querySelectorAll('button')].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
       const agri=$('#domesticAgriHistory');
       if(agri){agri.hidden=!item.agriKey;agri.dataset.agriKey=item.agriKey||'';agri.dataset.agriUrl=item.agriUrl||'';renderAgriPriceHistory();}
-      const official=$('#domesticOfficialHistory');if(official){official.dataset.agriKey=item.agriKey||'';renderOfficialAgriHistory();}
+      const official=$('#domesticOfficialHistory');if(official){official.dataset.agriKey=item.officialKey||item.agriKey||'';renderOfficialAgriHistory();}
       const market=$('#dailyRetailMarket');
       market.hidden=!item.retailMode;
       if(item.retailMode){market.dataset.mode=item.retailMode;renderDailyRetailMarket();}
@@ -1683,7 +1707,7 @@
       group.items.forEach((item,i)=>{
         const button=document.createElement('button');button.type='button';
         button.dataset.domesticProduct=String(i);button.textContent='Giá '+item.label;
-        button.setAttribute('aria-pressed','false');button.setAttribute('aria-controls','domesticCommodityFrame domesticFoodReference domesticShrimpRetail dailyRetailMarket domesticAgriHistory');
+        button.setAttribute('aria-pressed','false');button.setAttribute('aria-controls','domesticCommodityFrame domesticFoodReference domesticShrimpRetail dailyRetailMarket domesticAgriHistory domesticOfficialHistory');
         button.addEventListener('click',()=>selectProduct(i));products.append(button);
       });
       links.replaceChildren();
