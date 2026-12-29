@@ -149,6 +149,22 @@ for(const series of market.officialAgriHistory){
 }
 assert.equal(items.filter(i=>i.officialKey).map(i=>i.officialKey).join(','),'steel,cement,sand,stone,brick,hog,seafood,shrimp');
 for(const key of ['rice','shrimp','hog','seafood','fertilizer','steel','cement','sand','stone','brick'])assert.ok(market.officialAgriHistory.some(s=>s.productKey===key));
+
+const cropSeries=market.officialAgriHistory.filter(s=>s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo');
+assert.deepEqual(cropSeries.map(s=>[s.productKey,s.observations.length]),[['rubber',12],['cashew',7],['cashew',5],['cacao',12],['macadamia',12]]);
+for(const s of cropSeries) {
+ assert.equal(s.frequency,'bulletin');assert.equal(officialValid(s).length,s.observations.length);
+ assert.ok(s.observations.every(o=>o.sourceUrl.startsWith('https://socongthuong.daklak.gov.vn/')&&o.periodLabel.startsWith('Bản tin ')&&o.evidenceLocator.includes('không xác nhận ngày giao dịch')));
+}
+assert.equal(cropSeries[0].unit,'đồng/độ TSC/kg');
+assert.equal(cropSeries[0].observations.find(o=>o.date==='2026-07-10').value,545);
+assert.equal(cropSeries[1].observations.at(-1).value,29200);
+assert.deepEqual([cropSeries[2].observations.at(-1).low,cropSeries[2].observations.at(-1).high],[30000,35000]);
+assert.deepEqual([cropSeries[3].observations.at(-1).low,cropSeries[3].observations.at(-1).high],[70000,79000]);
+assert.deepEqual([cropSeries[4].observations.at(-1).low,cropSeries[4].observations.at(-1).high],[73000,83000]);
+assert.ok(cropSeries[3].name.includes('không nêu vùng'));
+assert.equal(officialValid({...cropSeries[0],observations:[{...cropSeries[0].observations[0],sourceUrl:'https://socongthuong.daklak.gov.vn.evil.example/x'}]}).length,0);
+
 const materialChecks=[['steel','Thép Tây Đô cuộn D6','2026-11-30',14310],['cement','Xi măng Tây Đô PCB40','2026-11-30',79000],['stone','Đá 1x2','2026-09-30',493182],['sand','Cát vàng','2026-03-31',300000],['brick','Gạch xây · An Giang','2026-08-31',2041],['fertilizer','Urê Cà Mau','2026-08-31',14271]];
 for(const [key,name,date,value] of materialChecks)assert.ok(market.officialAgriHistory.some(s=>s.productKey===key&&s.name.startsWith(name)&&s.observations.some(o=>o.date===date&&o.value===value)),name);
 assert.ok(market.officialAgriHistory.some(s=>s.productKey==='fertilizer'&&s.name.startsWith('Kali · Hà Nội')&&s.observations.some(o=>o.date==='2026-12-21'&&o.low===12000&&o.high===13000)));
