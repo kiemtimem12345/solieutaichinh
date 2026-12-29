@@ -175,7 +175,7 @@ for(const [i,slug] of [[0,'heo-hoi'],[1,'thit-trung'],[2,'thuy-san'],[3,'tom']])
 assert.ok((await page.locator('#domesticShrimpRetailFrame').getAttribute('src')).endsWith('/gia-thuy-san-hom-nay'));
 await group('food');
 assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Lương thực');
-assert.equal(await productCount(),4);
+assert.equal(await productCount(),5);
 await assertEmbed('lua-gao');await product(1);await assertEmbed('rau-cu');
 await product(2);
 assert.ok(await page.locator('#domesticCommodityFrame').isHidden());
@@ -187,12 +187,19 @@ await product(3);assert.ok((await page.locator('#domesticProductSource').getAttr
 assert.ok((await page.locator('#domesticFoodReferenceData').innerText()).includes('211,8'));
 await product(0);await assertEmbed('lua-gao');
 await group('fruit');assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Trái cây');
-assert.equal(await productCount(),1);await assertEmbed('trai-cay');
-await group('agriculture');assert.equal(await productCount(),5);
+assert.equal(await productCount(),8);await assertEmbed('trai-cay');
+await product(6);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());
+await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticAgriHistory canvas'));return ch?.data.datasets[1].data.join(',')==='11000,12000'&&ch.data.datasets.every(d=>d.spanGaps===false);});
+assert.ok((await page.locator('#domesticAgriHistory').innerText()).includes('Thanh long ruột trắng'));
+await product(7);assert.ok((await page.locator('#domesticAgriHistory').innerText()).includes('Chưa có quan sát nội địa'));
+assert.equal(await page.locator('#domesticAgriHistory a').getAttribute('href'),'https://banggianongsan.com/gia-chuoi/');
+await group('agriculture');assert.equal(await productCount(),9);
 for(const [i,slug] of [[0,'ca-phe'],[1,'tieu'],[2,'cao-su'],[3,'hat-dieu'],[4,'sau-rieng']]){
  await product(i);await assertEmbed(slug);
  assert.equal(await page.locator('#domesticProductButtons [data-domestic-product="'+i+'"]').getAttribute('aria-pressed'),'true');
 }
+await product(5);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());
+assert.ok((await page.locator('#domesticAgriHistory').innerText()).includes('Hạt ca cao xô'));
 await page.setViewportSize({width:390,height:844});
 const within=await page.locator('#domesticProductButtons').evaluate(n=>n.scrollWidth<=n.clientWidth+1);
 assert.ok(within,'product controls do not overflow on mobile');
