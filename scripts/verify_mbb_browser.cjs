@@ -185,7 +185,7 @@ assert.ok((await page.locator('#domesticFoodReference').innerText()).includes('K
 assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-dau-nanh-the-gioi'));
 await product(3);assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-bap-ngo-the-gioi'));
 assert.ok((await page.locator('#domesticFoodReferenceData').innerText()).includes('211,8'));
-await page.locator('#domesticBenchmarkHistory summary').click();
+await page.locator('#domesticBenchmarkHistory > summary').click();
 await page.locator('#domesticBenchmarkSelect').selectOption('wb-monthly-maize');
 await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticBenchmarkData canvas'));return ch?.data.labels[0]==='01/2026'&&ch.data.datasets[0].data.filter(v=>v!==null).length===11&&ch.data.datasets[0].spanGaps===false;});
 await product(0);await assertEmbed('lua-gao');
