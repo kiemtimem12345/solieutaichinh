@@ -66,7 +66,7 @@ const refs=items.filter(i=>i.referenceId);
 assert.equal(embeds.length,19);
 assert.equal(new Set(embeds.map(x=>x.embed)).size,19);
 assert.equal(refs.length,2);
-for(const g of categoryRegistry){assert.ok(html.includes('data-domestic-category="'+g.id+'"'));for(const item of g.items){if(item.embed){assert.ok(item.embed.startsWith('https://www.thitruonghanghoa.com/nhung/'));assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam'));assert.ok(!item.referenceId);}else if(item.retailMode){assert.ok(['lpg','lng','gold'].includes(item.retailMode));assert.ok(item.source.startsWith('https://'));assert.ok(!item.referenceId);}else{assert.ok(item.referenceId);assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-hang-hoa/'));const r=rows.find(r=>r.id===item.referenceId);assert.ok(r&&r.scope==='global'&&r.isRealtime===false&&r.priceType==='monthly_average');}}}
+for(const g of categoryRegistry){assert.ok(html.includes('data-domestic-category="'+g.id+'"'));for(const item of g.items){if(item.embed){assert.ok(item.embed.startsWith('https://www.thitruonghanghoa.com/nhung/'));assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam'));assert.ok(!item.referenceId);}else if(item.retailMode){assert.ok(['lpg','lng','gold'].includes(item.retailMode));assert.ok(item.source.startsWith('https://'));assert.ok(!item.referenceId);}else if(item.agriKey&&!item.referenceId){assert.ok(item.agriUrl.startsWith('https://banggianongsan.com/'));assert.equal(item.source,item.agriUrl);}else{assert.ok(item.referenceId);assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-hang-hoa/'));const r=rows.find(r=>r.id===item.referenceId);assert.ok(r&&r.scope==='global'&&r.isRealtime===false&&r.priceType==='monthly_average');}}}
 assert.ok(html.includes('id="domesticProductButtons"'));
 assert.ok(!html.includes('id="domesticProductSelect"'));
 assert.ok(js.includes('setupDomesticCommodityCategories();'));
@@ -76,7 +76,7 @@ for(const g of categoryRegistry)assert.equal(g.items.filter(x=>x.embed).map(x=>x
 assert.ok(!html.includes('data-domestic-category="overview"')&&!html.includes('data-domestic-category="other"'));
 assert.equal(JSON.stringify(categoryRegistry),JSON.stringify(JSON.parse(fs.readFileSync('config/market-economic-source-routing.json','utf8')).commodity_daily.domestic_groups.groups));
 assert.equal(categoryRegistry.find(g=>g.id==='meat-seafood').name,'Chăn nuôi – thủy sản');
-assert.equal(categoryRegistry.find(g=>g.id==='food').items.map(i=>i.label).join(','),'Lúa gạo,Rau củ bán lẻ,Đậu nành (đậu tương),Ngô (bắp)');
+assert.equal(categoryRegistry.find(g=>g.id==='food').items.map(i=>i.label).join(','),'Lúa gạo,Rau củ bán lẻ,Đậu nành (đậu tương),Ngô (bắp),Khoai lang');
 assert.equal(refs.map(i=>i.referenceId).join(','),'wb-monthly-soybeans,wb-monthly-maize');
 assert.ok(categoryRegistry.find(g=>g.id==='meat-seafood').items.find(i=>i.retailReference).embed.endsWith('gia-tom-hom-nay'));
 assert.ok(html.includes('>Chăn nuôi – thủy sản</button>')&&html.includes('>Lương thực</button>')&&html.includes('>Trái cây</button>'));
@@ -123,3 +123,11 @@ for(const key of ["corporate-bonds-property","agri-exports-rubber","agri-imports
 
 assert.deepEqual(Array.from(items.filter(i=>i.retailMode).map(i=>i.retailMode)),['lpg','lng','gold']);
 assert.ok(html.includes('id="dailyRetailMarket"'));
+
+// Bounded local agricultural history: source routes, distinct bounds and missing days.
+const agriHistoryCode=js.slice(js.indexOf('  function agriHistoryPoints('),js.indexOf('  function renderAgriPriceHistory('));
+const agriPointTest=vm.runInNewContext(agriHistoryCode+"\nagriHistoryPoints({observations:[{date:'2026-12-25',low:10,high:20,sourceUrl:'https://banggianongsan.com/'},{date:'2026-12-27',low:11,high:21,sourceUrl:'https://banggianongsan.com/'},{date:'2027-01-01',low:1,high:2,sourceUrl:'https://banggianongsan.com/'}]},'2026-12-29')",{goldDayOffset:(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10)});
+assert.equal(agriPointTest.rows.length,2);assert.equal(agriPointTest.points.length,3);assert.equal(agriPointTest.points[1].row,null);
+assert.equal(items.filter(i=>i.agriKey).length,21);assert.equal(new Set(items.filter(i=>i.agriKey).map(i=>i.agriKey)).size,21);
+assert.ok(html.includes('id="domesticAgriHistory"')&&js.includes('spanGaps:false'));
+require('node:child_process').execFileSync('python',['scripts/sync_agri_reference.py','--self-test'],{stdio:'inherit'});

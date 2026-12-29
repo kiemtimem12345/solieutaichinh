@@ -216,3 +216,6 @@ kiểm tra byte production như quy trình hiện hành.
 - Kiểm thử schema, ngày/ID/đơn vị, ngày trống, tăng/giảm/không đổi, giá
   30 ngày, giao diện desktop/mobile, cấu hình widget và hồi quy các tab.
   CI và xác minh production bắt buộc trước khi gọi là triển khai.
+
+## Bổ sung chuỗi tham khảo nông sản (29/12/2026)
+Rà soát Bảng Giá Nông Sản theo mục DAILY-COMMODITY-SOURCES.md trong tác vụ Đồng bộ dữ liệu web. Chỉ dữ kiện công khai phạm vi hẹp đã kiểm tra; không tự chạy crawler/nhúng khi chưa rõ quyền. Gate `scripts/sync_agri_reference.py` thêm quan sát mới vào `agriPriceHistory`, không thay đổi nguồn giá lịch sử, vùng, quy cách hoặc đơn vị. Các worker MOIT/EIA/LPG/vàng và cập nhật khác tuyệt đối giữ khóa này. Khi source chậm/lỗi, giữ nguyên ngày và giá gần nhất; không nội suy hoặc chèn giá giả. Audit danh mục báo rõ chuỗi link-only thiếu quan sát.

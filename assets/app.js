@@ -239,7 +239,7 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
-  let retailQuotes=[],goldDailyHistory=[];
+  let retailQuotes=[],goldDailyHistory=[],agriPriceHistory=[],agriHistoryChart=null;
   function goldDayOffset(day,offset){
     const ms=Date.parse(day+'T00:00:00Z');
     return Number.isFinite(ms)?new Date(ms+offset*86400000).toISOString().slice(0,10):'';
@@ -341,6 +341,8 @@
         .sort((a, b) => a.name.localeCompare(b.name, 'vi'));
       retailQuotes=Array.isArray(snapshot.retailQuotes)?snapshot.retailQuotes:[];
       goldDailyHistory=Array.isArray(snapshot.goldDailyHistory)?snapshot.goldDailyHistory:[];
+      agriPriceHistory=Array.isArray(snapshot.agriPriceHistory)?snapshot.agriPriceHistory:[];
+      renderAgriPriceHistory();
       renderDailyRetailMarket();
       renderDomesticCommodityHistory();
       renderDomesticFoodReference();
@@ -1277,27 +1279,61 @@
       {
         "label": "Cà phê",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-ca-phe-hom-nay",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-ca-phe-hom-nay"
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-ca-phe-hom-nay",
+        "agriKey": "coffee",
+        "agriUrl": "https://banggianongsan.com/bang-gia-ca-phe/"
       },
       {
         "label": "Hồ tiêu",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-tieu-hom-nay",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-tieu-hom-nay"
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-tieu-hom-nay",
+        "agriKey": "pepper",
+        "agriUrl": "https://banggianongsan.com/bang-gia-tieu/"
       },
       {
         "label": "Cao su",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-cao-su-hom-nay",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-cao-su-hom-nay"
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-cao-su-hom-nay",
+        "agriKey": "rubber",
+        "agriUrl": "https://banggianongsan.com/bang-gia-cao-su-hom-nay/"
       },
       {
         "label": "Hạt điều",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-hat-dieu-hom-nay",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-hat-dieu-hom-nay"
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-hat-dieu-hom-nay",
+        "agriKey": "cashew",
+        "agriUrl": "https://banggianongsan.com/bang-gia-hat-dieu/"
       },
       {
         "label": "Sầu riêng",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-sau-rieng-hom-nay",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-sau-rieng-hom-nay"
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-sau-rieng-hom-nay",
+        "agriKey": "durian",
+        "agriUrl": "https://banggianongsan.com/bang-gia-sau-rieng/"
+      },
+      {
+        "label": "Ca cao",
+        "source": "https://banggianongsan.com/bang-gia-cacao-hom-nay/",
+        "agriKey": "cacao",
+        "agriUrl": "https://banggianongsan.com/bang-gia-cacao-hom-nay/"
+      },
+      {
+        "label": "Mắc ca",
+        "source": "https://banggianongsan.com/bang-gia-macca-hom-nay/",
+        "agriKey": "macadamia",
+        "agriUrl": "https://banggianongsan.com/bang-gia-macca-hom-nay/"
+      },
+      {
+        "label": "Ớt",
+        "source": "https://banggianongsan.com/bang-gia-ot/",
+        "agriKey": "chili",
+        "agriUrl": "https://banggianongsan.com/bang-gia-ot/"
+      },
+      {
+        "label": "Hạt cà ri (điều màu)",
+        "source": "https://banggianongsan.com/gia-hat-ca-ri/",
+        "agriKey": "annatto",
+        "agriUrl": "https://banggianongsan.com/gia-hat-ca-ri/"
       }
     ],
     "links": [
@@ -1341,12 +1377,31 @@
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-xang-dau-hom-nay",
         "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-xang-dau-hom-nay"
       },
-      {"label":"Gas / LPG","retailMode":"lpg","source":"https://pgas.com.vn/"},
-      {"label":"Khí tự nhiên / LNG quốc tế","retailMode":"lng","source":"https://www.worldbank.org/en/research/commodity-markets"}
+      {
+        "label": "Gas / LPG",
+        "retailMode": "lpg",
+        "source": "https://pgas.com.vn/"
+      },
+      {
+        "label": "Khí tự nhiên / LNG quốc tế",
+        "retailMode": "lng",
+        "source": "https://www.worldbank.org/en/research/commodity-markets"
+      }
     ],
     "links": []
   },
-  {"id":"gold","name":"Giá vàng","items":[{"label":"Vàng trong nước và quốc tế","retailMode":"gold","source":"https://www.sjc.com.vn/gia-vang-online"}],"links":[]},
+  {
+    "id": "gold",
+    "name": "Giá vàng",
+    "items": [
+      {
+        "label": "Vàng trong nước và quốc tế",
+        "retailMode": "gold",
+        "source": "https://www.sjc.com.vn/gia-vang-online"
+      }
+    ],
+    "links": []
+  },
   {
     "id": "materials",
     "name": "Vật liệu xây dựng – hóa chất",
@@ -1354,7 +1409,9 @@
       {
         "label": "Phân bón (Urê, DAP, NPK, Kali)",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-phan-bon-hom-nay",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-phan-bon-hom-nay"
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-phan-bon-hom-nay",
+        "agriKey": "fertilizer",
+        "agriUrl": "https://banggianongsan.com/bang-gia-phan-bon-hom-nay/"
       },
       {
         "label": "Xi măng",
@@ -1419,7 +1476,9 @@
       {
         "label": "Lúa gạo",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-lua-gao-hom-nay",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-lua-gao-hom-nay"
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-lua-gao-hom-nay",
+        "agriKey": "rice",
+        "agriUrl": "https://banggianongsan.com/gia-lua-gao-hom-nay/"
       },
       {
         "label": "Rau củ bán lẻ",
@@ -1429,12 +1488,22 @@
       {
         "label": "Đậu nành (đậu tương)",
         "referenceId": "wb-monthly-soybeans",
-        "source": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-dau-nanh-the-gioi"
+        "source": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-dau-nanh-the-gioi",
+        "agriKey": "soy",
+        "agriUrl": "https://banggianongsan.com/bang-gia-dau-nanh-hom-nay/"
       },
       {
         "label": "Ngô (bắp)",
         "referenceId": "wb-monthly-maize",
-        "source": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-bap-ngo-the-gioi"
+        "source": "https://www.thitruonghanghoa.com/gia-hang-hoa/gia-bap-ngo-the-gioi",
+        "agriKey": "corn",
+        "agriUrl": "https://banggianongsan.com/bang-gia-ngo-hom-nay/"
+      },
+      {
+        "label": "Khoai lang",
+        "source": "https://banggianongsan.com/gia-khoai-lang/",
+        "agriKey": "sweetpotato",
+        "agriUrl": "https://banggianongsan.com/gia-khoai-lang/"
       }
     ],
     "links": []
@@ -1447,6 +1516,48 @@
         "label": "Trái cây bán lẻ",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-trai-cay-hom-nay",
         "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-trai-cay-hom-nay"
+      },
+      {
+        "label": "Bơ",
+        "source": "https://banggianongsan.com/bang-gia-bo-hom-nay/",
+        "agriKey": "avocado",
+        "agriUrl": "https://banggianongsan.com/bang-gia-bo-hom-nay/"
+      },
+      {
+        "label": "Dưa hấu",
+        "source": "https://banggianongsan.com/bang-gia-dua-hau/",
+        "agriKey": "watermelon",
+        "agriUrl": "https://banggianongsan.com/bang-gia-dua-hau/"
+      },
+      {
+        "label": "Dừa",
+        "source": "https://banggianongsan.com/bang-gia-dua/",
+        "agriKey": "coconut",
+        "agriUrl": "https://banggianongsan.com/bang-gia-dua/"
+      },
+      {
+        "label": "Măng cụt",
+        "source": "https://banggianongsan.com/bang-gia-mang-cut/",
+        "agriKey": "mangosteen",
+        "agriUrl": "https://banggianongsan.com/bang-gia-mang-cut/"
+      },
+      {
+        "label": "Mít",
+        "source": "https://banggianongsan.com/gia-mit-hom-nay/",
+        "agriKey": "jackfruit",
+        "agriUrl": "https://banggianongsan.com/gia-mit-hom-nay/"
+      },
+      {
+        "label": "Thanh long",
+        "source": "https://banggianongsan.com/gia-thanh-long/",
+        "agriKey": "dragonfruit",
+        "agriUrl": "https://banggianongsan.com/gia-thanh-long/"
+      },
+      {
+        "label": "Chuối",
+        "source": "https://banggianongsan.com/gia-chuoi/",
+        "agriKey": "banana",
+        "agriUrl": "https://banggianongsan.com/gia-chuoi/"
       }
     ],
     "links": []
@@ -1464,6 +1575,32 @@
     data.innerHTML='<div class="table-scroll"><table><thead><tr><th scope="col">Kỳ bình quân</th><th scope="col">Giá thế giới</th><th scope="col">Đơn vị</th></tr></thead><tbody>'+obs.map(o=>'<tr><td>'+escapeHtml(o.date.slice(5,7)+'/'+o.date.slice(0,4))+'</td><td>'+fmt(Number(o.value),3)+'</td><td>'+escapeHtml(row.unit)+'</td></tr>').join('')+'</tbody></table></div><p class="small muted">Nguồn: <a href="'+escapeHtml(sourceUrl)+'" target="_blank" rel="noopener noreferrer">World Bank – Pink Sheet</a> · Công bố '+escapeHtml(dateFmt(row.releaseDate))+'.</p>';
   }
 
+  // Locally retained, reviewed reference quotes; preserve bounds and missing dates.
+  function agriHistoryPoints(series,today){
+    const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T00:00:00Z'))&&new Date(Date.parse(d+'T00:00:00Z')).toISOString().slice(0,10)===d&&d<=today;
+    const rows=(Array.isArray(series?.observations)?series.observations:[]).filter(p=>validDate(p.date)&&Number.isFinite(p.low)&&Number.isFinite(p.high)&&p.low>0&&p.high>=p.low&&p.sourceUrl?.startsWith('https://banggianongsan.com/')).sort((a,b)=>a.date.localeCompare(b.date));
+    const dates=new Map(rows.map(p=>[p.date,p])),first=rows[0]?.date,last=rows.at(-1)?.date;
+    if(!last)return {rows,points:[]};
+    const start=goldDayOffset(last,-89)>first?goldDayOffset(last,-89):first;
+    const points=[];for(let d=start;d<=last;d=goldDayOffset(d,1))points.push({date:d,row:dates.get(d)||null});
+    return {rows,points};
+  }
+  function renderAgriPriceHistory(){
+    const host=$('#domesticAgriHistory');if(!host)return;
+    if(agriHistoryChart){agriHistoryChart.destroy();agriHistoryChart=null;}
+    if(host.hidden)return;
+    const today=new Date(Date.now()+7*3600000).toISOString().slice(0,10);
+    const series=agriPriceHistory.find(r=>r.productKey===host.dataset.agriKey&&r.scope==='domestic'&&r.isRealtime===false&&r.priceType==='reference_range');
+    const {rows,points}=agriHistoryPoints(series,today),last=rows.at(-1);
+    const href=host.dataset.agriUrl?.startsWith('https://banggianongsan.com/')?host.dataset.agriUrl:'https://banggianongsan.com/';
+    const link='<a href="'+escapeHtml(href)+'" target="_blank" rel="noopener noreferrer">Bảng Giá Nông Sản – giá tại nguồn ↗</a>';
+    if(!last){host.innerHTML='<h4>Giá tham khảo bổ sung</h4><p class="small muted">Chưa có quan sát nội địa đủ căn cứ để lưu. '+link+'</p>';return;}
+    const price=p=>fmt(p.low,0)+(p.high===p.low?'':' – '+fmt(p.high,0));
+    const age=Math.floor((Date.parse(today)-Date.parse(last.date))/86400000);
+    host.innerHTML='<h4>'+escapeHtml(series.name)+'</h4><p><strong>'+escapeHtml(price(last))+' '+escapeHtml(series.unit)+'</strong> · '+escapeHtml(dateFmt(last.date))+(age>1?' · <strong>Giá lưu gần nhất, chưa có kỳ mới xác minh</strong>':'')+'</p><p class="small muted">Giá tham khảo của nguồn, không phải giá giao dịch trực tuyến. '+link+'</p><div class="gold-chart-canvas"><canvas aria-label="'+escapeHtml(series.name+' – giá thấp và cao theo ngày')+'" role="img"></canvas></div><p class="small muted">'+rows.length+' quan sát đã lưu; biểu đồ tối đa 90 ngày đến quan sát gần nhất. Ngày thiếu không nội suy; giữ riêng từng quy cách và đơn vị.</p><details class="gold-sources"><summary>Bảng số liệu lịch sử</summary><div class="table-scroll"><table><thead><tr><th>Ngày</th><th>Giá ('+escapeHtml(series.unit)+')</th><th>Nguồn</th></tr></thead><tbody>'+rows.slice().reverse().map(p=>'<tr><td>'+escapeHtml(dateFmt(p.date))+'</td><td>'+escapeHtml(price(p))+'</td><td><a href="'+escapeHtml(p.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Nguồn gốc</a></td></tr>').join('')+'</tbody></table></div></details>';
+    const canvas=host.querySelector('canvas');if(canvas&&typeof Chart!=='undefined')agriHistoryChart=new Chart(canvas,{type:'line',data:{labels:points.map(p=>dateFmt(p.date)),datasets:[{label:'Giá thấp',data:points.map(p=>p.row?.low??null),borderColor:'#2563a6',backgroundColor:'#2563a6',pointRadius:3,spanGaps:false},{label:'Giá cao',data:points.map(p=>p.row?.high??null),borderColor:'#c62828',backgroundColor:'#c62828',pointRadius:3,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{title:{display:true,text:'Ngày/tháng/năm'}},y:{title:{display:true,text:series.unit}}}}});
+  }
+
   function setupDomesticCommodityCategories(){
     const host=document.querySelector('#hang-hoa .domestic-category-browser');
     if(!host)return;
@@ -1473,12 +1610,14 @@
     function selectProduct(index){
       const item=group.items[index];if(!item)return;
       [...products.querySelectorAll('button')].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+      const agri=$('#domesticAgriHistory');
+      if(agri){agri.hidden=!item.agriKey;agri.dataset.agriKey=item.agriKey||'';agri.dataset.agriUrl=item.agriUrl||'';renderAgriPriceHistory();}
       const market=$('#dailyRetailMarket');
       market.hidden=!item.retailMode;
       if(item.retailMode){market.dataset.mode=item.retailMode;renderDailyRetailMarket();}
       frame.hidden=!item.embed;
       ref.hidden=!item.referenceId;
-      source.parentElement.hidden=Boolean(item.retailMode);
+      source.parentElement.hidden=Boolean(item.retailMode||(item.agriKey&&!item.embed&&!item.referenceId));
       if(item.embed){
         if(frame.getAttribute('src')!==item.embed)frame.src=item.embed;
         frame.title=item.label+' – bảng giá Việt Nam';
@@ -1491,7 +1630,7 @@
         retailFrame.src=retailFrame.dataset.src;
       }
       source.href=item.source;
-      source.textContent=item.label+(item.referenceId?' – giá thế giới trực tuyến tại nguồn':' – Thị Trường Hàng Hóa');
+      source.textContent=item.label+(item.referenceId?' – giá thế giới trực tuyến tại nguồn':item.embed?' – Thị Trường Hàng Hóa':' – Bảng Giá Nông Sản');
       sourceNote.textContent=item.referenceId?'Mở bảng giá thế giới gốc; không phải giá tại Việt Nam.':'Ngày và đơn vị theo bảng nguồn; không nội suy khi thiếu giá.';
     }
     function selectGroup(id){
@@ -1501,13 +1640,13 @@
       group.items.forEach((item,i)=>{
         const button=document.createElement('button');button.type='button';
         button.dataset.domesticProduct=String(i);button.textContent='Giá '+item.label;
-        button.setAttribute('aria-pressed','false');button.setAttribute('aria-controls','domesticCommodityFrame domesticFoodReference domesticShrimpRetail dailyRetailMarket');
+        button.setAttribute('aria-pressed','false');button.setAttribute('aria-controls','domesticCommodityFrame domesticFoodReference domesticShrimpRetail dailyRetailMarket domesticAgriHistory');
         button.addEventListener('click',()=>selectProduct(i));products.append(button);
       });
       links.replaceChildren();
       group.links.forEach(([label,url])=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';links.append(a);});
       links.hidden=!group.links.length;
-      note.textContent=id==='metals'?'Thép hiển thị khi nguồn có giá; vàng, bạc và phế liệu mở bảng nguồn riêng. Không dùng giá thế giới thay giá Việt Nam.':id==='materials'?'Giá vật liệu có thể theo tháng hoặc địa phương. Hóa chất hiện có phân bón; không tự tạo giá hóa chất công nghiệp.':id==='energy'?'Giá bán theo địa phương và kỳ điều hành; xem thêm bảng giá điều hành chính thức bên dưới.':id==='meat-seafood'?'Tôm tại ao và tôm bán tại chợ là hai loại giá khác nhau.':id==='fruit'?'Giá trái cây bán lẻ tại chợ; giá thu mua sầu riêng ở tab Nông sản.':id==='food'?'Lúa gạo và rau củ: giá Việt Nam. Đậu nành (đậu tương) và ngô: tham chiếu quốc tế khi chưa có bảng giá nội địa tại nguồn.':'Chọn mặt hàng để xem giá thu mua theo khu vực, quy cách và ngày công bố.';
+      note.textContent=id==='metals'?'Thép hiển thị khi nguồn có giá; vàng, bạc và phế liệu mở bảng nguồn riêng. Không dùng giá thế giới thay giá Việt Nam.':id==='materials'?'Giá vật liệu có thể theo tháng hoặc địa phương. Hóa chất hiện có phân bón; không tự tạo giá hóa chất công nghiệp.':id==='energy'?'Giá bán theo địa phương và kỳ điều hành; xem thêm bảng giá điều hành chính thức bên dưới.':id==='meat-seafood'?'Tôm tại ao và tôm bán tại chợ là hai loại giá khác nhau.':id==='fruit'?'Trái cây bán lẻ và giá tham khảo theo từng sản phẩm; giá thu mua sầu riêng ở tab Nông sản.':id==='food'?'Lúa gạo, rau củ và khoai lang: bảng giá Việt Nam. Đậu nành và ngô: nguồn nội địa bổ sung và tham chiếu quốc tế được ghi nhãn riêng.':'Chọn mặt hàng để xem giá thu mua theo khu vực, quy cách và ngày công bố.';
       if(id==='gold')note.textContent='Giá mua, bán trong nước và giá vàng giao ngay quốc tế theo thời điểm nguồn công bố.';
       selectProduct(0);
     }

@@ -259,6 +259,38 @@
       "key": "id",
       "owner": "Doanh nghiệp niêm yết và nguồn báo chí công khai đã đối chiếu",
       "cadence": "Mỗi ngày; kỳ tháng LPG giữ đúng tháng, giá vàng theo giờ công bố"
+    },
+    {
+      "id": "agri-reference-history",
+      "title": "Giá tham khảo nông sản theo ngày",
+      "path": "data/market-prices.json",
+      "container": "agriPriceHistory",
+      "key": "id",
+      "owner": "Bảng Giá Nông Sản; đối chiếu công khai có giới hạn, scripts/sync_agri_reference.py",
+      "cadence": "Kiểm tra hằng ngày trong Đồng bộ dữ liệu web; thêm quan sát mới hơn có căn cứ, không tự thu thập khi chưa được phép",
+      "keys": [
+        "bgns-coffee",
+        "bgns-pepper",
+        "bgns-rubber",
+        "bgns-cashew",
+        "bgns-durian",
+        "bgns-cacao",
+        "bgns-macadamia",
+        "bgns-chili",
+        "bgns-annatto",
+        "bgns-rice",
+        "bgns-soy",
+        "bgns-corn",
+        "bgns-sweetpotato",
+        "bgns-avocado",
+        "bgns-watermelon",
+        "bgns-coconut",
+        "bgns-mangosteen",
+        "bgns-jackfruit",
+        "bgns-dragonfruit",
+        "bgns-banana",
+        "bgns-fertilizer"
+      ]
     }
   ]
 }
