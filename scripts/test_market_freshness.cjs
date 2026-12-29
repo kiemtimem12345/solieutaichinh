@@ -133,7 +133,13 @@ assert.ok(html.includes('id="domesticAgriHistory"')&&js.includes('spanGaps:false
 require('node:child_process').execFileSync('python',['scripts/sync_agri_reference.py','--self-test'],{stdio:'inherit'});
 
 const market=JSON.parse(fs.readFileSync('data/market-prices.json','utf8'));
-assert.equal(market.officialAgriHistory.length,3);
+assert.ok(market.officialAgriHistory.length>=8);
+for(const [key,freq,date,value] of [['watermelon','monthly','2026-01-31',11680],['watermelon','monthly','2026-07-31',10534],['dragonfruit','monthly','2026-01-31',22267],['dragonfruit','monthly','2026-07-31',13000],['watermelon','weekly','2026-01-16',9833],['watermelon','weekly','2026-02-27',9167],['durian','weekly','2026-01-16',61417],['durian','weekly','2026-02-27',78167],['durian','weekly','2026-11-27',60833],['durian','weekly','2026-12-04',64167],['dragonfruit','weekly','2026-01-16',17500],['dragonfruit','weekly','2026-02-27',23000],['dragonfruit','weekly','2026-11-27',16000],['dragonfruit','weekly','2026-12-04',16500]]){
+ assert.ok(market.officialAgriHistory.some(s=>s.productKey===key&&s.frequency===freq&&s.observations.some(o=>o.date===date&&o.value===value&&o.sourceUrl.startsWith('https://thitruongnongsan.gov.vn/'))),key+' '+freq+' '+date+' preserved');
+}
+assert.ok(market.retailQuotes.some(r=>r.id==='lpg-pvgas-hn-45'&&r.date==='2026-12-29'&&r.value===2461515));
+assert.ok(market.goldDailyHistory.some(r=>r.id==='gold-sjc-hcm-benchmark'&&r.date==='2026-12-29'&&r.buy===130400000&&r.sell===134400000));
+assert.ok(market.agriPriceHistory.some(r=>r.productKey==='fertilizer'&&r.observations.some(o=>o.date==='2026-12-29')));
 for(const series of market.officialAgriHistory){assert.equal(series.scope,'domestic');assert.ok(series.observations.every(o=>o.date.startsWith('2026-')&&o.value>0&&/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn)\//.test(o.sourceUrl)));assert.equal(new Set(series.observations.map(o=>o.date)).size,series.observations.length);}
 const ytd=vm.runInNewContext(agriHistoryCode+"\nagriHistoryPoints({observations:[{date:'2025-12-31',low:1,high:2,sourceUrl:'https://banggianongsan.com/'},{date:'2026-12-28',low:10,high:12,sourceUrl:'https://banggianongsan.com/'}]},'2026-12-29',true)",{goldDayOffset:(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10)});
 assert.equal(ytd.points[0].date,'2026-01-01');assert.equal(ytd.points.at(-1).date,'2026-12-29');assert.equal(ytd.rows.length,1);assert.equal(ytd.points.at(-1).row,null);
