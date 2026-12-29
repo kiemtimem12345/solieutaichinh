@@ -4555,5 +4555,393 @@
       "evidenceLocator": "Bảng PNJ ngày 27/12, TPHCM PNJ, VND/lượng. Đối chiếu đúng Nhẫn Trơn PNJ 999.9 ngày 27/12 trên trang giá vàng nhẫn của báo, cùng mức; không dùng Vàng Kim Bảo.",
       "referenceUrl": "https://baolamdong.vn/gia-vang/gia-vang-nhan"
     }
+  ],
+  "agriPriceHistory": [
+    {
+      "id": "bgns-coffee",
+      "productKey": "coffee",
+      "name": "Cà phê · Đắk Lắk",
+      "unit": "VND/kg",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-29",
+          "low": 74600,
+          "high": 74600,
+          "sourceUrl": "https://banggianongsan.com/",
+          "evidenceLocator": "Cà phê trong nước; Đắk Lắk",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-pepper",
+      "productKey": "pepper",
+      "name": "Hồ tiêu · Đắk Lắk",
+      "unit": "VND/kg",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-29",
+          "low": 133000,
+          "high": 133000,
+          "sourceUrl": "https://banggianongsan.com/",
+          "evidenceLocator": "Hồ tiêu Đắk Lắk",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-rubber",
+      "productKey": "rubber",
+      "name": "Mủ chén/đông DRC ≥ 50% · Bà Rịa",
+      "unit": "VND/kg",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-29",
+          "low": 18000,
+          "high": 18000,
+          "sourceUrl": "https://banggianongsan.com/",
+          "evidenceLocator": "Cao su Bà Rịa, DRC ≥ 50%",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-cashew",
+      "productKey": "cashew",
+      "name": "Điều tươi · Bình Phước",
+      "unit": "VND/kg",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-29",
+          "low": 30000,
+          "high": 35000,
+          "sourceUrl": "https://banggianongsan.com/",
+          "evidenceLocator": "Điều tươi Bình Phước",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-durian",
+      "productKey": "durian",
+      "name": "Sầu Thái loại A · ĐBSCL",
+      "unit": "VND/kg",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-29",
+          "low": 118000,
+          "high": 119000,
+          "sourceUrl": "https://banggianongsan.com/",
+          "evidenceLocator": "Sầu Thái loại A, ĐBSCL",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-cacao",
+      "productKey": "cacao",
+      "name": "Hạt ca cao xô",
+      "unit": "VND/kg",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-29",
+          "low": 70000,
+          "high": 79000,
+          "sourceUrl": "https://banggianongsan.com/",
+          "evidenceLocator": "Hạt cacao xô, khu vực không nêu",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-macadamia",
+      "productKey": "macadamia",
+      "name": "Mắc ca tươi · Đắk Lắk",
+      "unit": "VND/kg",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-29",
+          "low": 73000,
+          "high": 83000,
+          "sourceUrl": "https://banggianongsan.com/",
+          "evidenceLocator": "Macca tươi Đắk Lắk",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-chili",
+      "productKey": "chili",
+      "name": "Ớt chỉ thiên xuất khẩu · miền Tây",
+      "unit": "VND/kg",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-29",
+          "low": 21000,
+          "high": 28000,
+          "sourceUrl": "https://banggianongsan.com/",
+          "evidenceLocator": "Bảng giá ớt miền Tây, chỉ thiên xuất khẩu",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-avocado",
+      "productKey": "avocado",
+      "name": "Bơ sáp · giá tại vườn/thương lái",
+      "unit": "VND/kg",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-29",
+          "low": 4000,
+          "high": 12000,
+          "sourceUrl": "https://banggianongsan.com/",
+          "evidenceLocator": "Bơ sáp, cột tại vườn/thương lái",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-rice",
+      "productKey": "rice",
+      "name": "Lúa OM 18",
+      "unit": "VND/kg",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-29",
+          "low": 7600,
+          "high": 7800,
+          "sourceUrl": "https://banggianongsan.com/gia-lua-gao-hom-nay/",
+          "evidenceLocator": "Lúa OM 18, bảng giá ngày 29/12; địa phương không nêu",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-sweetpotato",
+      "productKey": "sweetpotato",
+      "name": "Khoai lang vàng · chợ Bình Điền",
+      "unit": "VND/kg",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-29",
+          "low": 15000,
+          "high": 16000,
+          "sourceUrl": "https://banggianongsan.com/gia-khoai-lang/",
+          "evidenceLocator": "Khoai lang vàng, Bình Điền; giá bảng tham khảo",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-coconut",
+      "productKey": "coconut",
+      "name": "Dừa ta lớn chuẩn đẹp",
+      "unit": "VND/12 trái",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-28",
+          "low": 110000,
+          "high": 110000,
+          "sourceUrl": "https://banggianongsan.com/bang-gia-dua/",
+          "evidenceLocator": "Bảng giá mới 12 trái; khu vực không nêu",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-jackfruit",
+      "productKey": "jackfruit",
+      "name": "Mít Thái loại B · từ 9 kg",
+      "unit": "VND/kg",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-29",
+          "low": 16000,
+          "high": 16000,
+          "sourceUrl": "https://banggianongsan.com/gia-mit-hom-nay/",
+          "evidenceLocator": "Mít Thái B từ 9 kg, 09:00",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-dragonfruit",
+      "productKey": "dragonfruit",
+      "name": "Thanh long ruột trắng · hàng lớn đẹp",
+      "unit": "VND/kg",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-27",
+          "low": 11000,
+          "high": 11000,
+          "sourceUrl": "https://banggianongsan.com/gia-thanh-long/",
+          "evidenceLocator": "Giá cũ 27/12 ghi ngày rõ, cùng bảng và quy cách",
+          "reviewedOn": "2026-12-29"
+        },
+        {
+          "date": "2026-12-28",
+          "low": 11000,
+          "high": 12000,
+          "sourceUrl": "https://banggianongsan.com/gia-thanh-long/",
+          "evidenceLocator": "Giá thu mua Phan Thiết, bảng ngày 28/12",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-fertilizer",
+      "productKey": "fertilizer",
+      "name": "Urê Phú Mỹ · miền Trung",
+      "unit": "VND/bao",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-28",
+          "low": 620000,
+          "high": 650000,
+          "sourceUrl": "https://banggianongsan.com/bang-gia-phan-bon-hom-nay/",
+          "evidenceLocator": "Giá miền Trung, 09:00; không suy diễn trọng lượng bao",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-annatto",
+      "productKey": "annatto",
+      "name": "Hạt điều màu loại 1 · bán sỉ",
+      "unit": "VND/kg",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-21",
+          "low": 75000,
+          "high": 95000,
+          "sourceUrl": "https://banggianongsan.com/gia-hat-ca-ri/",
+          "evidenceLocator": "Giá bán sỉ tham khảo, bản ngày 21/12; khu vực không nêu",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-mangosteen",
+      "productKey": "mangosteen",
+      "name": "Măng cụt xô · tại vườn",
+      "unit": "VND/kg",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-21",
+          "low": 25000,
+          "high": 45000,
+          "sourceUrl": "https://banggianongsan.com/bang-gia-mang-cut/",
+          "evidenceLocator": "Bảng tham khảo ngày 21/12",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "bgns-watermelon",
+      "productKey": "watermelon",
+      "name": "Dưa hấu · thu mua tại ruộng miền Tây",
+      "unit": "VND/kg",
+      "scope": "domestic",
+      "source": "Bảng Giá Nông Sản",
+      "sourceKind": "bounded_public_report_reviewed",
+      "priceType": "reference_range",
+      "isRealtime": false,
+      "observations": [
+        {
+          "date": "2026-12-01",
+          "low": 5000,
+          "high": 8000,
+          "sourceUrl": "https://banggianongsan.com/bang-gia-dua-hau/",
+          "evidenceLocator": "Dòng ghi rõ tham khảo 01/12, không dùng ngày tiêu đề",
+          "reviewedOn": "2026-12-29"
+        }
+      ]
+    }
   ]
 }

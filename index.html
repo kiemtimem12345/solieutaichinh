@@ -7,7 +7,7 @@
   <title>Dữ Liệu Kinh Tế Việt Nam</title>
   <link rel="stylesheet" href="assets/styles.css?v=category-red-v1">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-  <script src="assets/app.js?v=gold-daily-history-v2" defer></script>
+  <script src="assets/app.js?v=agri-history-v1" defer></script>
 </head>
 <body>
   <aside class="site-sidebar" id="siteSidebar">
@@ -259,6 +259,7 @@
             <div class="domestic-category-controls"><h4 id="domesticCategoryTitle">Nông sản</h4></div>
             <div id="domesticProductButtons" class="domestic-product-nav" role="group" aria-label="Chọn mặt hàng"><button type="button" aria-pressed="true" data-domestic-product="0">Giá Cà phê</button><button type="button" aria-pressed="false" data-domestic-product="1">Giá Hồ tiêu</button><button type="button" aria-pressed="false" data-domestic-product="2">Giá Cao su</button><button type="button" aria-pressed="false" data-domestic-product="3">Giá Hạt điều</button><button type="button" aria-pressed="false" data-domestic-product="4">Giá Sầu riêng</button></div>
             <p id="domesticCategoryNote" class="small muted" role="status">Chọn mặt hàng để xem giá thu mua theo khu vực, quy cách và ngày công bố.</p>
+            <section id="domesticAgriHistory" class="gold-chart-card" hidden aria-live="polite"></section>
             <iframe id="domesticCommodityFrame" src="https://www.thitruonghanghoa.com/nhung/gia-ca-phe-hom-nay" title="Cà phê – bảng giá Việt Nam" width="100%" height="560" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             <div id="dailyRetailMarket" class="daily-retail-market" hidden aria-live="polite"></div>
             <div id="domesticFoodReference" class="domestic-food-reference" hidden><h4>Giá tham chiếu thế giới (bình quân tháng)</h4><p class="small muted">Nguồn chưa cung cấp bảng giá Việt Nam cho mặt hàng này. Không dùng giá thế giới thay giá nội địa.</p><div id="domesticFoodReferenceData" role="status"></div></div>
