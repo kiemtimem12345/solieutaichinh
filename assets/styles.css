@@ -646,7 +646,9 @@ main > section.section{padding-block:16px 24px}
 
 /* Compact content-only dashboard: preserve real charts and navigation. */
 /* Shared compact category title. Keep all content cards and controls intact. */
-.category-section-label{display:block;font-family:Arial,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.4;font-weight:700;margin:0 0 10px;padding-left:2px;color:var(--ink);letter-spacing:.2px;text-transform:uppercase}
+:root{--category-title-red:#c62828}
+#mainNav>a>span:not(.nav-icon){color:var(--category-title-red)}
+.category-section-label{display:block;font-family:Arial,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.4;font-weight:700;margin:0 0 10px;padding-left:2px;color:var(--category-title-red);letter-spacing:.2px;text-transform:uppercase}
 .category-section-label + .currency-panel{margin-top:0}
 .category-subsection-label{margin-top:24px;scroll-margin-top:24px}
 @media(max-width:700px){.category-section-label{font-size:13px;margin-bottom:8px}.category-subsection-label{margin-top:18px}}
@@ -686,7 +688,7 @@ main > section.section{padding-block:16px 24px}
 
 /* Commodity dashboard — stacked full-width sections, indigo/lavender palette. */
 #hang-hoa{--commodity-ink:#15165d;--commodity-accent:#5147c6;--commodity-border:#e2dff3;--commodity-tint:#f4f2ff;--commodity-header:#e8e5fb}
-#hang-hoa .category-section-label{color:var(--commodity-ink)}
+#hang-hoa .category-section-label{color:var(--category-title-red)}
 #hang-hoa .commodity-market-split{width:100%;grid-template-columns:minmax(0,1fr);gap:18px}
 #hang-hoa .commodity-domestic-column{width:100%;min-width:0;border:1px solid var(--commodity-border);border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(39,35,104,.06);overflow:hidden}
 #hang-hoa .commodity-column-title{display:flex;align-items:center;gap:9px;margin:0;padding:14px 16px;background:var(--commodity-tint);border-bottom:1px solid var(--commodity-border);color:var(--commodity-ink);font-size:17px;font-weight:750;line-height:1.4}
