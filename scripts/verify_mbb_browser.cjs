@@ -185,15 +185,20 @@ assert.ok((await page.locator('#domesticFoodReference').innerText()).includes('K
 assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-dau-nanh-the-gioi'));
 await product(3);assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-bap-ngo-the-gioi'));
 assert.ok((await page.locator('#domesticFoodReferenceData').innerText()).includes('211,8'));
+await page.locator('#domesticBenchmarkHistory summary').click();
+await page.locator('#domesticBenchmarkSelect').selectOption('wb-monthly-maize');
+await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticBenchmarkData canvas'));return ch?.data.labels[0]==='01/2026'&&ch.data.datasets[0].data.filter(v=>v!==null).length===11&&ch.data.datasets[0].spanGaps===false;});
 await product(0);await assertEmbed('lua-gao');
 await group('fruit');assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Trái cây');
 assert.equal(await productCount(),8);await assertEmbed('trai-cay');
 await product(6);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());
-await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticAgriHistory canvas'));return ch?.data.datasets[1].data.join(',')==='11000,12000'&&ch.data.datasets.every(d=>d.spanGaps===false);});
+await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticAgriHistory canvas'));return ch?.data.datasets[1].data.filter(v=>v!==null).join(',')==='11000,12000'&&ch.data.labels.length>300&&ch.data.datasets.every(d=>d.spanGaps===false);});
 assert.ok((await page.locator('#domesticAgriHistory').innerText()).includes('Thanh long ruột trắng'));
 await product(7);assert.ok((await page.locator('#domesticAgriHistory').innerText()).includes('Chưa có quan sát nội địa'));
 assert.equal(await page.locator('#domesticAgriHistory a').getAttribute('href'),'https://banggianongsan.com/gia-chuoi/');
 await group('agriculture');assert.equal(await productCount(),9);
+await page.waitForFunction(()=>document.querySelector('#domesticOfficialHistory')?.textContent.includes('bình quân tuần'));
+assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),2);
 for(const [i,slug] of [[0,'ca-phe'],[1,'tieu'],[2,'cao-su'],[3,'hat-dieu'],[4,'sau-rieng']]){
  await product(i);await assertEmbed(slug);
  assert.equal(await page.locator('#domesticProductButtons [data-domestic-product="'+i+'"]').getAttribute('aria-pressed'),'true');

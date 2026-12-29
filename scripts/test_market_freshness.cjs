@@ -97,7 +97,7 @@ const wb=rows.filter(r=>String(r.id).startsWith('wb-monthly-'));
 assert.equal(wb.length,60);
 assert.equal(new Set(wb.map(r=>r.id)).size,60);
 assert.deepEqual(Object.fromEntries(['agriculture','metals','energy','materials','meat-seafood'].map(g=>[g,wb.filter(r=>r.group===g).length])),{agriculture:29,metals:10,energy:8,materials:10,'meat-seafood':3});
-for(const r of wb){assert.equal(r.scope,'global');assert.equal(r.isRealtime,false);assert.equal(r.priceType,'monthly_average');assert.equal(r.frequency,'monthly');assert.ok(r.sourceUrl.startsWith('https://thedocs.worldbank.org/'));assert.ok(r.referenceUrl.startsWith('https://www.thitruonghanghoa.com/'));assert.equal(r.releaseDate,'2026-12-02');assert.deepEqual(r.observations.map(o=>o.date),['2026-09-30','2026-10-31','2026-11-30']);assert.ok(r.observations.every(o=>Number.isFinite(o.value)&&o.value>0));assert.equal(r.value,r.observations.at(-1).value);assert.equal(r.date,r.observations.at(-1).date);}
+for(const r of wb){assert.equal(r.scope,'global');assert.equal(r.isRealtime,false);assert.equal(r.priceType,'monthly_average');assert.equal(r.frequency,'monthly');assert.ok(r.sourceUrl.startsWith('https://thedocs.worldbank.org/'));assert.ok(r.referenceUrl.startsWith('https://www.thitruonghanghoa.com/'));assert.equal(r.releaseDate,'2026-12-02');assert.deepEqual(r.observations.map(o=>o.date),Array.from({length:11},(_,i)=>new Date(Date.UTC(2026,i+1,0)).toISOString().slice(0,10)));assert.ok(r.observations.every(o=>Number.isFinite(o.value)&&o.value>0));assert.ok(r.observations.slice(0,8).every(o=>o.sourceUrl.startsWith('https://thedocs.worldbank.org/')&&o.releaseDate>o.date));assert.equal(r.value,r.observations.at(-1).value);assert.equal(r.date,r.observations.at(-1).date);}
 for(const [id,value,unit] of [['urea',414.4,'USD/tấn'],['nickel',15646,'USD/tấn'],['gas-eu',28.37,'USD/MMBtu'],['rubber-tsr20',2.42,'USD/kg'],['plywood',343.4,'US cent/tấm']]){const r=wb.find(x=>x.id==='wb-monthly-'+id);assert.equal(r.value,value);assert.equal(r.unit,unit);}
 // Remove the standalone global monthly and online panels, preserving the snapshot and domestic food references.
 for(const marker of ['commodity-global-column','global-reference-panel','globalCommodityReference','globalCommodityReferenceStatus','globalReferenceRelease','globalReferenceOfficialSource','globalOnlineQuotes','globalOnlineQuotesStatus','data-global-reference-group','Giá hàng hóa thế giới · trực tuyến / theo tháng','Giá hàng hóa thế giới trực tuyến']){
@@ -131,3 +131,11 @@ assert.equal(agriPointTest.rows.length,2);assert.equal(agriPointTest.points.leng
 assert.equal(items.filter(i=>i.agriKey).length,21);assert.equal(new Set(items.filter(i=>i.agriKey).map(i=>i.agriKey)).size,21);
 assert.ok(html.includes('id="domesticAgriHistory"')&&js.includes('spanGaps:false'));
 require('node:child_process').execFileSync('python',['scripts/sync_agri_reference.py','--self-test'],{stdio:'inherit'});
+
+const market=JSON.parse(fs.readFileSync('data/market-prices.json','utf8'));
+assert.equal(market.officialAgriHistory.length,3);
+for(const series of market.officialAgriHistory){assert.equal(series.scope,'domestic');assert.ok(series.observations.every(o=>o.date.startsWith('2026-')&&o.value>0&&/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn)\//.test(o.sourceUrl)));assert.equal(new Set(series.observations.map(o=>o.date)).size,series.observations.length);}
+const ytd=vm.runInNewContext(agriHistoryCode+"\nagriHistoryPoints({observations:[{date:'2025-12-31',low:1,high:2,sourceUrl:'https://banggianongsan.com/'},{date:'2026-12-28',low:10,high:12,sourceUrl:'https://banggianongsan.com/'}]},'2026-12-29',true)",{goldDayOffset:(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10)});
+assert.equal(ytd.points[0].date,'2026-01-01');assert.equal(ytd.points.at(-1).date,'2026-12-29');assert.equal(ytd.rows.length,1);assert.equal(ytd.points.at(-1).row,null);
+assert.ok(html.includes('id="domesticBenchmarkHistory"')&&html.includes('id="domesticOfficialHistory"'));
+console.log('Commodity YTD monthly sources, separate domestic observations and null gaps PASS');

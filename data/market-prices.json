@@ -496,6 +496,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 109.8,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 118.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 138.6,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 130.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 136.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 138.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 131.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 135.2,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 147.1
         },
@@ -527,6 +575,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 90.6,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 91.2,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 93.8,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 94.8,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 95.6,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 96.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 96.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 96.8,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 98.2
@@ -560,6 +656,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 66.8,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 71.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 103.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 120.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 107.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 85.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 83.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 90.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 116.8
         },
@@ -591,6 +735,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 63.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 68.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 91.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 92.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 94.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 77.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 76.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 79.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 93.3
@@ -624,6 +816,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 60.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 64.6,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 91.2,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 98.6,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 99.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 81.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 79.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 82.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 96.9
         },
@@ -655,6 +895,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 11.76,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 11.24,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 17.91,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 15.41,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 16.17,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 15.17,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 18.06,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 21.11,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 25.42
@@ -688,6 +976,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 7.58,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 3.61,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 3.05,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 2.77,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 2.93,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 3.15,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 2.89,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 2.77,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 2.95
         },
@@ -719,6 +1055,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 11.49,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 11.32,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 14.85,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 15.65,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 12.88,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 12.83,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 13.85,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 13.94,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 16.26
@@ -752,6 +1136,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 3142,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 3065,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 3373,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 3600,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 3666,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 3439,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 3161,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 3251,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 3283
         },
@@ -783,6 +1215,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 13012,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 12951,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 12529,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 12951,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 13543,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 13552,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 13543,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 14326,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 14474
@@ -816,6 +1296,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 105.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 98.8,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 104.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 106.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 108.6,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 100.8,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 98.2,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 96.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 97.7
         },
@@ -847,6 +1375,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 1995,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 1917,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 1878,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 1930,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 1991,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 1946,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 1842,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 1855,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 1873
@@ -880,6 +1456,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 17769,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 17173,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 17076,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 17962,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 18806,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 17588,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 16651,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 16751,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 16324
         },
@@ -911,6 +1535,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 49538,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 48694,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 47324,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 48806,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 53563,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 53037,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 52971,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 55385,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 53712
@@ -944,6 +1616,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 3213,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 3324,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 3182,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 3364,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 3482,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 3539,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 3599,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 3875,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 4021
         },
@@ -975,6 +1695,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 4753,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 5020,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 4856,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 4721,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 4587,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 4228,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 4073,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 4411,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 4319
@@ -1008,6 +1776,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 92.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 81.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 77.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 75.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 78,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 66.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 58.8,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 65.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 64.6
         },
@@ -1039,6 +1855,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 2434,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 2137,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 2046,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 2028,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 1998,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 1726,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 1622,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 1780,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 1784
@@ -1072,6 +1936,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 4.97,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 3.59,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 3.24,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 3.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 4.16,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 4.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 5.61,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 5.95,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 5.92
         },
@@ -1103,6 +2015,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 8.02,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 7.08,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 7.37,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 7.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 6.95,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 6.79,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 7.91,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 7.97,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 7.26
@@ -1136,6 +2096,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 4.24,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 3.96,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 3.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 3.63,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 3.67,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 3.73,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 4.07,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 3.98,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 3.69
         },
@@ -1167,6 +2175,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 2.73,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 2.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 2.69,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 2.83,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 2.97,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 2.98,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 2.91,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 2.86
@@ -1200,6 +2256,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 2.14,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 2.26,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 2.39,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 2.51,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 2.69,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 2.86,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 2.78,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 2.73,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 2.75
         },
@@ -1231,6 +2335,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 1.84,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 1.93,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 1.95,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 2.06,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 2.21,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 2.25,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 2.14,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 2.24,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 2.41
@@ -1264,6 +2416,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 1.64,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 1.63,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 1.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 1.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 2.03,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 1.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 1.96,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 2.11,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 2.1
         },
@@ -1295,6 +2495,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 204.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 209.6,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 212.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 214,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 216.2,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 197.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 213.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 224,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 239.6
@@ -1328,6 +2576,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 249.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 257.6,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 275.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 282,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 303,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 286,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 310,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 330,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 347
         },
@@ -1359,6 +2655,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 217.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 232.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 247.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 246.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 259.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 237.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 258.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 263.2,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 278.6
@@ -1392,6 +2736,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 351.2,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 349.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 345.8,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 352.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 376.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 391.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 396.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 410.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 418.5
         },
@@ -1423,6 +2815,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 408,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 409,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 381,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 403,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 440,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 494,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 467,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 471,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 482
@@ -1456,6 +2896,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 402,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 404,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 379,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 399,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 435,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 479,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 453,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 447,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 461
         },
@@ -1487,6 +2975,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 382.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 385.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 365.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 385.2,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 420.2,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 469.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 454.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 452.8,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 473.2
@@ -1520,6 +3056,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 425,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 459,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 473,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 463,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 473,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 468,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 478,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 482,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 524
         },
@@ -1551,6 +3135,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 386,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 391,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 404,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 416,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 422,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 425,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 410,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 403,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 447
@@ -1584,6 +3216,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 1154,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 1282,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 1482,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 1643,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 1781,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 1765,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 1658,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 1638,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 1615
         },
@@ -1615,6 +3295,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 1005,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 1039,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 1103,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 1146,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 1136,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 1105,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 1101,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 1117,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 1180
@@ -1648,6 +3376,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 2125,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 2295,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 2574,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 2606,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 2416,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 2163,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 2413,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 2264,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 2355
         },
@@ -1679,6 +3455,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 2197,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 2259,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 2360,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 2332,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 2172,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 1979,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 1924,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 1853,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 2079
@@ -1712,6 +3536,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 1206,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 1238,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 1250,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 1250,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 1250,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 1250,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 1250,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 1250,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 1563
         },
@@ -1743,6 +3615,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 1723,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 1800,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 1690,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 1906,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 1831,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 1815,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 1691,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 1833,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 1860
@@ -1776,6 +3696,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 1820,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 1840,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 1837,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 1946,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 2045,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 2145,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 2103,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 2500,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 2916
         },
@@ -1807,6 +3775,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 0.32,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 0.31,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 0.33,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 0.32,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 0.34,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 0.32,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 0.34,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 0.38,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 0.41
@@ -1840,6 +3856,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 0.38,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 0.39,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 0.38,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 0.38,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 0.38,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 0.38,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 0.37,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 0.38,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 0.38
         },
@@ -1871,6 +3935,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 0.74,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 0.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 0.74,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 0.77,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 0.79,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 0.78,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 0.79,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 0.82,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 0.85
@@ -1904,6 +4016,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 1.12,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 1.14,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 1.11,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 1.12,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 1.14,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 1.11,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 1.09,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 1.07,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 1.12
         },
@@ -1935,6 +4095,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 1.2,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 1.21,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 1.21,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 1.15,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 1.12,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 1.18,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 1.17,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 1.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 1.12
@@ -1968,6 +4176,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 1.11,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 0.94,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 0.97,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 0.95,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 0.92,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 0.82,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 0.78,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 0.77,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 0.79
         },
@@ -1999,6 +4255,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 415.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 472,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 725.6,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 856.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 770.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 453.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 400,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 390,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 407.5
@@ -2032,6 +4336,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 619.2,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 626.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 658.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 725.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 769.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 783.8,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 781.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 793.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 800.6
         },
@@ -2063,6 +4415,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 366,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 372.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 380.6,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 401.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 405,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 402.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 396.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 386.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 367.5
@@ -2096,6 +4496,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 529.2,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 536.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 558.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 658.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 713.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 735.6,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 719.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 704.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 690
         },
@@ -2127,6 +4575,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 152.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 152.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 152.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 152.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 152.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 156.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 170,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 170,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 170
@@ -2160,6 +4656,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 410.8,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 413.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 404.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 409.2,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 408.8,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 403.2,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 399.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 405.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 402.9
         },
@@ -2191,6 +4735,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 190,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 191.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 187.6,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 187,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 188.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 185.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 183.2,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 187.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 190.3
@@ -2224,6 +4816,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 647.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 651.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 639.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 644,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 646.4,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 639,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 640.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 648.7,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 642.9
         },
@@ -2255,6 +4895,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 736.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 740.6,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 726.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 732.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 735.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 726.8,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 728.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 737.9,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 731.3
@@ -2288,6 +4976,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 348.5,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 352,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 344.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=2",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 343,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 345.3,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 339.8,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=2",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 336.1,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 343.8,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=2",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 349.1
         },
@@ -2319,6 +5055,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 7.97,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 8.12,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 8.21,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 8.21,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 7.95,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 7.46,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 7.31,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 7.28,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 6.86
@@ -2352,6 +5136,54 @@
       "isRealtime": false,
       "observations": [
         {
+          "date": "2026-01-31",
+          "value": 1.75,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 1.79,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 1.66,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 1.75,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 1.86,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 1.77,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 1.73,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 1.69,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
           "date": "2026-09-30",
           "value": 1.81
         },
@@ -2383,6 +5215,54 @@
       "scope": "global",
       "isRealtime": false,
       "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 6.57,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-02-28",
+          "value": 6.52,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-03-31",
+          "value": 6.54,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-April-2026.pdf#page=1",
+          "releaseDate": "2026-04-02"
+        },
+        {
+          "date": "2026-04-30",
+          "value": 7.11,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-05-31",
+          "value": 7.28,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 7.47,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-July-2026.pdf#page=1",
+          "releaseDate": "2026-07-02"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 7.59,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 7.43,
+          "sourceUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-September-2026.pdf#page=1",
+          "releaseDate": "2026-09-02"
+        },
         {
           "date": "2026-09-30",
           "value": 7.26
@@ -4940,6 +7820,88 @@
           "sourceUrl": "https://banggianongsan.com/bang-gia-dua-hau/",
           "evidenceLocator": "Dòng ghi rõ tham khảo 01/12, không dùng ngày tiêu đề",
           "reviewedOn": "2026-12-29"
+        }
+      ]
+    }
+  ],
+  "officialAgriHistory": [
+    {
+      "productKey": "coffee",
+      "name": "Cà phê nhân xô · Đắk Lắk · bình quân tuần",
+      "unit": "đồng/kg",
+      "sourceName": "ISPAE / AGROINFOS",
+      "frequency": "weekly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-01-09",
+          "periodStart": "2026-01-05",
+          "value": 97493,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2002_2026.pdf#page=5"
+        },
+        {
+          "date": "2026-01-30",
+          "periodStart": "2026-01-26",
+          "value": 101653,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2005_2026.pdf#page=5"
+        },
+        {
+          "date": "2026-03-13",
+          "periodStart": "2026-03-09",
+          "value": 95013,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Ca%20phe/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2010_2026.pdf#page=5"
+        },
+        {
+          "date": "2026-04-03",
+          "periodStart": "2026-03-30",
+          "value": 89573,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Ca%20phe/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2013_2026.pdf#page=5"
+        },
+        {
+          "date": "2026-06-05",
+          "periodStart": "2026-06-01",
+          "value": 86713,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Ca%20phe/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2022_2026.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "productKey": "coffee",
+      "name": "Cà phê · Đắk Lắk · bình quân tháng",
+      "unit": "đồng/kg",
+      "sourceName": "ISPAE / AGROINFOS",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-02-28",
+          "value": 96502,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/DANGNHAP/B%C3%A1o%20c%C3%A1o%20c%C3%A0%20ph%C3%AA%20th%C3%A1ng%202.pdf#page=23"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 94698,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/B%C3%A1o%20c%C3%A1o%20c%C3%A0%20ph%C3%AA%20th%C3%A1ng%208%281%29.pdf#page=21"
+        }
+      ]
+    },
+    {
+      "productKey": "pepper",
+      "name": "Hạt tiêu · giá thu mua Đắk Lắk",
+      "unit": "đồng/kg",
+      "sourceName": "Bản tin thị trường nông, lâm, thủy sản – Bộ Công Thương",
+      "frequency": "irregular",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-05-19",
+          "value": 142000,
+          "sourceUrl": "https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_21_5_2026_f8918.pdf#page=17"
+        },
+        {
+          "date": "2026-11-10",
+          "value": 138000,
+          "sourceUrl": "https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_11_11_2026_67bd0.pdf#page=12"
         }
       ]
     }
