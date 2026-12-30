@@ -79,3 +79,9 @@ Native fuel ceiling observations: https://moit.gov.vn/tin-tuc/cong-thuong-cong-l
 - Cao su Bình Long tại nhà máy 21 mốc. Điều tươi Bình Phước 11 mức đơn và 10 khoảng. Ca cao xô 21, mắc ca tươi Đắk Lắk 20, cà phê và tiêu Đắk Lắk mỗi loại 21, bơ 105, mật ong 42. Ri6 ĐBSCL loại A có 14 khoảng và 2 mức đơn, loại B có 11 khoảng và 5 mức đơn. Nếu bảng lặp cùng dòng và cùng giá, chỉ ghi một lần. Ngày 28/09 ghi Ri6 A theo khoảng, B theo mức đơn.
 - Mốc theo tiêu đề bản tin, có thể khác giờ đăng. Tiêu đề 16/4//2026 và 15/6//2026 có dấu gạch chéo lặp, đã đối chiếu đường dẫn của Sở. Chưa có bản tháng 1 cùng cơ sở cho mủ nước Bình Long và điều tươi Bình Phước. Không thay bằng mủ chén hoặc điều nhân.
 - [Kho lưu trữ của Sở, trang 44](https://socongthuong.daklak.gov.vn/vi/news/author/SCT-Gia-ca-thi-truong/page-44/) tại thời điểm kiểm tra chuyển từ bản tin 04/02/2026 sang 31/12/2025. Khi tìm lại, đối chiếu tiêu đề vì số trang thay đổi theo bài mới.
+
+## Khôi phục các mốc tháng 2 và bổ sung đến tháng 11 — 31/12/2026
+
+- Bổ sung 354 mốc thuộc 18 chuỗi từ 25 bản tin Sở Công Thương Đắk Lắk. Tổng 1.821 mốc thuộc 107 chuỗi. Các ngày 09, 23, 25, 26/02 có 13 quan sát mỗi ngày. Khi liên kết trực tiếp không tải được, đối chiếu nội dung bảng được lập chỉ mục đúng URL, tiêu đề ngày và dòng sản phẩm. Không lấy số từ cột thay đổi. Không suy diễn tháng 1 từ báo giá tháng 2.
+- Mủ nước Bình Long tại nhà máy, điều tươi Bình Phước, cà phê, tiêu và mắc ca mỗi loại thêm 25 mốc. Thêm 24 mốc ca cao xô, 125 khoảng giá bán lẻ bơ, 50 khoảng giá mật ong nuôi và 30 mốc Ri6 ĐBSCL. Không nhập giá ca cao ngày 01/04 do chưa thấy dòng tương ứng. Đơn giá và khoảng giá tách theo chuỗi cũ.
+- Mỗi quan sát trong officialAgriHistory được trình bày trên một dòng JSON. Kiểm tra dữ liệu sau khi đọc JSON để phân biệt thay đổi khoảng trắng với thay đổi giá. Giữ nguyên 1.467 mốc đã duyệt và mọi trường ngoài chuỗi này.
