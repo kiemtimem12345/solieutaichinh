@@ -8210,7 +8210,7 @@
       ]
     }
   ],
-  "officialAgriHistory": [
+"officialAgriHistory": [
     {
       "productKey": "coffee",
       "name": "Cà phê nhân xô · Đắk Lắk · bình quân tuần",
@@ -8430,9 +8430,25 @@
           "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20Rau%20qua%20thang%201-2026_Final.pdf#page=24"
         },
         {
+          "date": "2026-02-28",
+          "value": 22400,
+          "periodStart": "2026-02-01",
+          "periodLabel": "Tháng 2/2026",
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20phan%20tich%20thi%20truong%20nam%202026%20nganh%20hang%20rau%20qua.pdf#page=32",
+          "evidenceLocator": "Báo cáo thường niên ngành rau quả 2026, mục 2.4, trang in 31; giá thu mua bình quân tại ĐBSCL ghi trực tiếp trong phần diễn giải của nguồn (nghìn đồng/kg nhân 1000), mốc cuối tháng quy ước, độ chính xác theo số đã làm tròn của báo cáo; không đọc xấp xỉ đường biểu đồ."
+        },
+        {
           "date": "2026-07-31",
           "value": 13000,
           "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20Rau%20qua%20thang%207-2026_Final.pdf#page=24"
+        },
+        {
+          "date": "2026-11-30",
+          "value": 16500,
+          "periodStart": "2026-11-01",
+          "periodLabel": "Tháng 11/2026",
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20phan%20tich%20thi%20truong%20nam%202026%20nganh%20hang%20rau%20qua.pdf#page=32",
+          "evidenceLocator": "Báo cáo thường niên ngành rau quả 2026, mục 2.4, trang in 31; giá thu mua bình quân tại ĐBSCL ghi trực tiếp trong phần diễn giải của nguồn (nghìn đồng/kg nhân 1000), mốc cuối tháng quy ước, độ chính xác theo số đã làm tròn của báo cáo; không đọc xấp xỉ đường biểu đồ."
         }
       ]
     },
@@ -9797,6 +9813,20 @@
           "evidenceLocator": "Bảng giá cao su, Bình Long, giá mủ nước tại nhà máy; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-03-18",
+          "value": 432,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-18-3-2026-6189.html",
+          "periodLabel": "Bản tin 18/03/2026",
+          "evidenceLocator": "Bảng cao su, Bình Long, mủ nước thu mua tại nhà máy, đơn vị đồng/độ TSC/kg (đồng/TSC/kg ở mẫu mới); mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
+          "date": "2026-03-30",
+          "value": 432,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-3-2026-6206.html",
+          "periodLabel": "Bản tin 30/03/2026",
+          "evidenceLocator": "Bảng cao su, Bình Long, mủ nước thu mua tại nhà máy, đơn vị đồng/độ TSC/kg (đồng/TSC/kg ở mẫu mới); mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi. Đọc mục giá từ nội dung lập chỉ mục; mở trực tiếp không ổn định."
+        },
+        {
           "date": "2026-04-03",
           "value": 432,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-4-2026-6214.html",
@@ -9818,11 +9848,46 @@
           "evidenceLocator": "Bảng giá cao su, Bình Long, giá mủ nước tại nhà máy; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-05-11",
+          "value": 432,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-11-5-2026-6260.html",
+          "periodLabel": "Bản tin 11/05/2026",
+          "evidenceLocator": "Bảng cao su, Bình Long, mủ nước thu mua tại nhà máy, đơn vị đồng/độ TSC/kg (đồng/TSC/kg ở mẫu mới); mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi. Đọc mục giá từ nội dung lập chỉ mục; mở trực tiếp không ổn định."
+        },
+        {
+          "date": "2026-05-25",
+          "value": 505,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-5-2026-6279.html",
+          "periodLabel": "Bản tin 25/05/2026",
+          "evidenceLocator": "Bảng cao su, Bình Long, mủ nước thu mua tại nhà máy, đơn vị đồng/độ TSC/kg (đồng/TSC/kg ở mẫu mới); mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
           "date": "2026-06-05",
           "value": 505,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html",
           "periodLabel": "Bản tin 05/06/2026",
           "evidenceLocator": "Bảng giá cao su, Bình Long, giá mủ nước tại nhà máy; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-06-08",
+          "value": 505,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-08-6-2026-6299.html",
+          "periodLabel": "Bản tin 08/06/2026",
+          "evidenceLocator": "Bảng cao su, Bình Long, mủ nước thu mua tại nhà máy, đơn vị đồng/độ TSC/kg (đồng/TSC/kg ở mẫu mới); mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
+          "date": "2026-06-26",
+          "value": 505,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-26-6-2026-6339.html",
+          "periodLabel": "Bản tin 26/06/2026",
+          "evidenceLocator": "Bảng cao su, Bình Long, mủ nước thu mua tại nhà máy, đơn vị đồng/độ TSC/kg (đồng/TSC/kg ở mẫu mới); mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
+          "date": "2026-07-06",
+          "value": 545,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-6-7-2026-6350.html",
+          "periodLabel": "Bản tin 06/07/2026",
+          "evidenceLocator": "Bảng cao su, Bình Long, mủ nước thu mua tại nhà máy, đơn vị đồng/độ TSC/kg (đồng/TSC/kg ở mẫu mới); mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
         },
         {
           "date": "2026-07-10",
@@ -9832,6 +9897,13 @@
           "evidenceLocator": "Bảng giá cao su, Bình Long, giá mủ nước tại nhà máy; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-07-27",
+          "value": 540,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-27-7-2026-6397.html",
+          "periodLabel": "Bản tin 27/07/2026",
+          "evidenceLocator": "Bảng cao su, Bình Long, mủ nước thu mua tại nhà máy, đơn vị đồng/độ TSC/kg (đồng/TSC/kg ở mẫu mới); mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
           "date": "2026-08-07",
           "value": 540,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html",
@@ -9839,11 +9911,32 @@
           "evidenceLocator": "Bảng giá cao su, Bình Long, giá mủ nước tại nhà máy; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-08-11",
+          "value": 540,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-11-8-2026-6431.html",
+          "periodLabel": "Bản tin 11/08/2026",
+          "evidenceLocator": "Bảng cao su, Bình Long, mủ nước thu mua tại nhà máy, đơn vị đồng/độ TSC/kg (đồng/TSC/kg ở mẫu mới); mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
+          "date": "2026-08-28",
+          "value": 540,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-8-2026-6462.html",
+          "periodLabel": "Bản tin 28/08/2026",
+          "evidenceLocator": "Bảng cao su, Bình Long, mủ nước thu mua tại nhà máy, đơn vị đồng/độ TSC/kg (đồng/TSC/kg ở mẫu mới); mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
           "date": "2026-09-09",
           "value": 540,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html",
           "periodLabel": "Bản tin 09/09/2026",
           "evidenceLocator": "Bảng giá cao su, Bình Long, giá mủ nước tại nhà máy; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-09-10",
+          "value": 540,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-9-2026-6475.html",
+          "periodLabel": "Bản tin 10/09/2026",
+          "evidenceLocator": "Bảng cao su, Bình Long, mủ nước thu mua tại nhà máy, đơn vị đồng/độ TSC/kg (đồng/TSC/kg ở mẫu mới); mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
         },
         {
           "date": "2026-10-08",
@@ -9874,11 +9967,25 @@
           "evidenceLocator": "Bảng giá cao su, Bình Long, giá mủ nước tại nhà máy; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-11-10",
+          "value": 540,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-11-2026-6602.html",
+          "periodLabel": "Bản tin 10/11/2026",
+          "evidenceLocator": "Bảng cao su, Bình Long, mủ nước thu mua tại nhà máy, đơn vị đồng/độ TSC/kg (đồng/TSC/kg ở mẫu mới); mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
           "date": "2026-11-19",
           "value": 540,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html",
           "periodLabel": "Bản tin 19/11/2026",
           "evidenceLocator": "Bảng giá cao su, Bình Long, giá mủ nước tại nhà máy; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-11-30",
+          "value": 540,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-11-2026-6648.html",
+          "periodLabel": "Bản tin 30/11/2026",
+          "evidenceLocator": "Bảng cao su, Bình Long, mủ nước thu mua tại nhà máy, đơn vị đồng/độ TSC/kg (đồng/TSC/kg ở mẫu mới); mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
         },
         {
           "date": "2026-12-11",
@@ -9968,6 +10075,20 @@
           "evidenceLocator": "Bảng giá hạt điều, điều tươi Bình Phước; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-03-18",
+          "value": 28900,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-18-3-2026-6189.html",
+          "periodLabel": "Bản tin 18/03/2026",
+          "evidenceLocator": "Bảng giá điều tươi, dòng Bình Phước, đồng/kg; giữ nguyên mức đơn hoặc hai biên; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
+          "date": "2026-03-30",
+          "value": 29200,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-3-2026-6206.html",
+          "periodLabel": "Bản tin 30/03/2026",
+          "evidenceLocator": "Bảng giá điều tươi, dòng Bình Phước, đồng/kg; giữ nguyên mức đơn hoặc hai biên; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi. Đọc mục giá từ nội dung lập chỉ mục; mở trực tiếp không ổn định."
+        },
+        {
           "date": "2026-04-03",
           "value": 29200,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-4-2026-6214.html",
@@ -9989,11 +10110,39 @@
           "evidenceLocator": "Bảng giá hạt điều, điều tươi Bình Phước; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-05-25",
+          "value": 29200,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-5-2026-6279.html",
+          "periodLabel": "Bản tin 25/05/2026",
+          "evidenceLocator": "Bảng giá điều tươi, dòng Bình Phước, đồng/kg; giữ nguyên mức đơn hoặc hai biên; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
           "date": "2026-06-05",
           "value": 29200,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html",
           "periodLabel": "Bản tin 05/06/2026",
           "evidenceLocator": "Bảng giá hạt điều, điều tươi Bình Phước; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-06-08",
+          "value": 29200,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-08-6-2026-6299.html",
+          "periodLabel": "Bản tin 08/06/2026",
+          "evidenceLocator": "Bảng giá điều tươi, dòng Bình Phước, đồng/kg; giữ nguyên mức đơn hoặc hai biên; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
+          "date": "2026-06-26",
+          "value": 29200,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-26-6-2026-6339.html",
+          "periodLabel": "Bản tin 26/06/2026",
+          "evidenceLocator": "Bảng giá điều tươi, dòng Bình Phước, đồng/kg; giữ nguyên mức đơn hoặc hai biên; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
+          "date": "2026-07-06",
+          "value": 29200,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-6-7-2026-6350.html",
+          "periodLabel": "Bản tin 06/07/2026",
+          "evidenceLocator": "Bảng giá điều tươi, dòng Bình Phước, đồng/kg; giữ nguyên mức đơn hoặc hai biên; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
         },
         {
           "date": "2026-07-10",
@@ -10003,11 +10152,32 @@
           "evidenceLocator": "Bảng giá hạt điều, điều tươi Bình Phước; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-07-27",
+          "value": 29200,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-27-7-2026-6397.html",
+          "periodLabel": "Bản tin 27/07/2026",
+          "evidenceLocator": "Bảng giá điều tươi, dòng Bình Phước, đồng/kg; giữ nguyên mức đơn hoặc hai biên; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
           "date": "2026-08-07",
           "value": 29200,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html",
           "periodLabel": "Bản tin 07/08/2026",
           "evidenceLocator": "Bảng giá hạt điều, điều tươi Bình Phước; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-08-11",
+          "value": 29200,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-11-8-2026-6431.html",
+          "periodLabel": "Bản tin 11/08/2026",
+          "evidenceLocator": "Bảng giá điều tươi, dòng Bình Phước, đồng/kg; giữ nguyên mức đơn hoặc hai biên; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
+          "date": "2026-08-28",
+          "value": 29200,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-8-2026-6462.html",
+          "periodLabel": "Bản tin 28/08/2026",
+          "evidenceLocator": "Bảng giá điều tươi, dòng Bình Phước, đồng/kg; giữ nguyên mức đơn hoặc hai biên; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
         }
       ]
     },
@@ -10027,6 +10197,14 @@
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html",
           "periodLabel": "Bản tin 09/09/2026",
           "evidenceLocator": "Bảng giá hạt điều, điều tươi Bình Phước; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-09-10",
+          "low": 30000,
+          "high": 35000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-9-2026-6475.html",
+          "periodLabel": "Bản tin 10/09/2026",
+          "evidenceLocator": "Bảng giá điều tươi, dòng Bình Phước, đồng/kg; giữ nguyên mức đơn hoặc hai biên; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
         },
         {
           "date": "2026-10-08",
@@ -10061,12 +10239,28 @@
           "evidenceLocator": "Bảng giá hạt điều, điều tươi Bình Phước; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-11-10",
+          "low": 30000,
+          "high": 35000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-11-2026-6602.html",
+          "periodLabel": "Bản tin 10/11/2026",
+          "evidenceLocator": "Bảng giá điều tươi, dòng Bình Phước, đồng/kg; giữ nguyên mức đơn hoặc hai biên; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
           "date": "2026-11-19",
           "low": 30000,
           "high": 35000,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html",
           "periodLabel": "Bản tin 19/11/2026",
           "evidenceLocator": "Bảng giá hạt điều, điều tươi Bình Phước; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-11-30",
+          "low": 30000,
+          "high": 35000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-11-2026-6648.html",
+          "periodLabel": "Bản tin 30/11/2026",
+          "evidenceLocator": "Bảng giá điều tươi, dòng Bình Phước, đồng/kg; giữ nguyên mức đơn hoặc hai biên; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
         },
         {
           "date": "2026-12-11",
@@ -11730,6 +11924,20 @@
           "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-03-18",
+          "value": 90500,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-18-3-2026-6189.html",
+          "periodLabel": "Bản tin 18/03/2026",
+          "evidenceLocator": "Bảng cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đồng/kg theo định nghĩa chuỗi; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
+          "date": "2026-03-30",
+          "value": 92300,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-3-2026-6206.html",
+          "periodLabel": "Bản tin 30/03/2026",
+          "evidenceLocator": "Bảng cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đồng/kg theo định nghĩa chuỗi; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi. Đọc mục giá từ nội dung lập chỉ mục; mở trực tiếp không ổn định."
+        },
+        {
           "date": "2026-04-03",
           "value": 89200,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-4-2026-6214.html",
@@ -11751,11 +11959,39 @@
           "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-05-25",
+          "value": 88000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-5-2026-6279.html",
+          "periodLabel": "Bản tin 25/05/2026",
+          "evidenceLocator": "Bảng cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đồng/kg theo định nghĩa chuỗi; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
           "date": "2026-06-05",
           "value": 86000,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html",
           "periodLabel": "Bản tin 05/06/2026",
           "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-06-08",
+          "value": 85200,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-08-6-2026-6299.html",
+          "periodLabel": "Bản tin 08/06/2026",
+          "evidenceLocator": "Bảng cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đồng/kg theo định nghĩa chuỗi; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
+          "date": "2026-06-26",
+          "value": 89400,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-26-6-2026-6339.html",
+          "periodLabel": "Bản tin 26/06/2026",
+          "evidenceLocator": "Bảng cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đồng/kg theo định nghĩa chuỗi; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
+          "date": "2026-07-06",
+          "value": 92800,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-6-7-2026-6350.html",
+          "periodLabel": "Bản tin 06/07/2026",
+          "evidenceLocator": "Bảng cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đồng/kg theo định nghĩa chuỗi; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
         },
         {
           "date": "2026-07-10",
@@ -11765,6 +12001,13 @@
           "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-07-27",
+          "value": 95800,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-27-7-2026-6397.html",
+          "periodLabel": "Bản tin 27/07/2026",
+          "evidenceLocator": "Bảng cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đồng/kg theo định nghĩa chuỗi; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
           "date": "2026-08-07",
           "value": 98800,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html",
@@ -11772,11 +12015,32 @@
           "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-08-11",
+          "value": 97000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-11-8-2026-6431.html",
+          "periodLabel": "Bản tin 11/08/2026",
+          "evidenceLocator": "Bảng cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đồng/kg theo định nghĩa chuỗi; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
+          "date": "2026-08-28",
+          "value": 96200,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-8-2026-6462.html",
+          "periodLabel": "Bản tin 28/08/2026",
+          "evidenceLocator": "Bảng cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đồng/kg theo định nghĩa chuỗi; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
           "date": "2026-09-09",
           "value": 94200,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html",
           "periodLabel": "Bản tin 09/09/2026",
           "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-09-10",
+          "value": 95500,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-9-2026-6475.html",
+          "periodLabel": "Bản tin 10/09/2026",
+          "evidenceLocator": "Bảng cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đồng/kg theo định nghĩa chuỗi; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
         },
         {
           "date": "2026-10-08",
@@ -11807,11 +12071,25 @@
           "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-11-10",
+          "value": 85000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-11-2026-6602.html",
+          "periodLabel": "Bản tin 10/11/2026",
+          "evidenceLocator": "Bảng cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đồng/kg theo định nghĩa chuỗi; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
           "date": "2026-11-19",
           "value": 77000,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html",
           "periodLabel": "Bản tin 19/11/2026",
           "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-11-30",
+          "value": 72700,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-11-2026-6648.html",
+          "periodLabel": "Bản tin 30/11/2026",
+          "evidenceLocator": "Bảng cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đồng/kg theo định nghĩa chuỗi; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
         },
         {
           "date": "2026-12-11",
@@ -11909,6 +12187,20 @@
           "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-03-18",
+          "value": 143000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-18-3-2026-6189.html",
+          "periodLabel": "Bản tin 18/03/2026",
+          "evidenceLocator": "Bảng hồ tiêu, dòng Đắk Lắk, cột giá thu mua VNĐ/kg; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
+          "date": "2026-03-30",
+          "value": 140500,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-3-2026-6206.html",
+          "periodLabel": "Bản tin 30/03/2026",
+          "evidenceLocator": "Bảng hồ tiêu, dòng Đắk Lắk, cột giá thu mua VNĐ/kg; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi. Đọc mục giá từ nội dung lập chỉ mục; mở trực tiếp không ổn định."
+        },
+        {
           "date": "2026-04-03",
           "value": 140000,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-4-2026-6214.html",
@@ -11930,11 +12222,39 @@
           "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-05-25",
+          "value": 142000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-5-2026-6279.html",
+          "periodLabel": "Bản tin 25/05/2026",
+          "evidenceLocator": "Bảng hồ tiêu, dòng Đắk Lắk, cột giá thu mua VNĐ/kg; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
           "date": "2026-06-05",
           "value": 140000,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html",
           "periodLabel": "Bản tin 05/06/2026",
           "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-06-08",
+          "value": 140000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-08-6-2026-6299.html",
+          "periodLabel": "Bản tin 08/06/2026",
+          "evidenceLocator": "Bảng hồ tiêu, dòng Đắk Lắk, cột giá thu mua VNĐ/kg; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
+          "date": "2026-06-26",
+          "value": 139000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-26-6-2026-6339.html",
+          "periodLabel": "Bản tin 26/06/2026",
+          "evidenceLocator": "Bảng hồ tiêu, dòng Đắk Lắk, cột giá thu mua VNĐ/kg; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
+          "date": "2026-07-06",
+          "value": 135000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-6-7-2026-6350.html",
+          "periodLabel": "Bản tin 06/07/2026",
+          "evidenceLocator": "Bảng hồ tiêu, dòng Đắk Lắk, cột giá thu mua VNĐ/kg; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
         },
         {
           "date": "2026-07-10",
@@ -11944,6 +12264,13 @@
           "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-07-27",
+          "value": 140000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-27-7-2026-6397.html",
+          "periodLabel": "Bản tin 27/07/2026",
+          "evidenceLocator": "Bảng hồ tiêu, dòng Đắk Lắk, cột giá thu mua VNĐ/kg; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
           "date": "2026-08-07",
           "value": 140000,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html",
@@ -11951,11 +12278,32 @@
           "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-08-11",
+          "value": 138500,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-11-8-2026-6431.html",
+          "periodLabel": "Bản tin 11/08/2026",
+          "evidenceLocator": "Bảng hồ tiêu, dòng Đắk Lắk, cột giá thu mua VNĐ/kg; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
+          "date": "2026-08-28",
+          "value": 138000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-8-2026-6462.html",
+          "periodLabel": "Bản tin 28/08/2026",
+          "evidenceLocator": "Bảng hồ tiêu, dòng Đắk Lắk, cột giá thu mua VNĐ/kg; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
           "date": "2026-09-09",
           "value": 140000,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html",
           "periodLabel": "Bản tin 09/09/2026",
           "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-09-10",
+          "value": 140000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-9-2026-6475.html",
+          "periodLabel": "Bản tin 10/09/2026",
+          "evidenceLocator": "Bảng hồ tiêu, dòng Đắk Lắk, cột giá thu mua VNĐ/kg; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
         },
         {
           "date": "2026-10-08",
@@ -11986,11 +12334,25 @@
           "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
         },
         {
+          "date": "2026-11-10",
+          "value": 138000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-11-2026-6602.html",
+          "periodLabel": "Bản tin 10/11/2026",
+          "evidenceLocator": "Bảng hồ tiêu, dòng Đắk Lắk, cột giá thu mua VNĐ/kg; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
+        },
+        {
           "date": "2026-11-19",
           "value": 133000,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html",
           "periodLabel": "Bản tin 19/11/2026",
           "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-11-30",
+          "value": 126000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-11-2026-6648.html",
+          "periodLabel": "Bản tin 30/11/2026",
+          "evidenceLocator": "Bảng hồ tiêu, dòng Đắk Lắk, cột giá thu mua VNĐ/kg; mốc ngày tiêu đề bản tin, không xác nhận ngày giao dịch; không suy diễn từ cột thay đổi."
         },
         {
           "date": "2026-12-11",
@@ -12510,11 +12872,35 @@
           "evidenceLocator": "Trang 24, thị trường trong nước, mức giá xoài Cát Chu tại ĐBSCL ghi trực tiếp; mốc cuối tháng quy ước"
         },
         {
+          "date": "2026-02-28",
+          "value": 25800,
+          "periodStart": "2026-02-01",
+          "periodLabel": "Tháng 2/2026",
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20phan%20tich%20thi%20truong%20nam%202026%20nganh%20hang%20rau%20qua.pdf#page=33",
+          "evidenceLocator": "Báo cáo thường niên ngành rau quả 2026, mục 2.4, trang in 32; giá thu mua bình quân tại ĐBSCL ghi trực tiếp trong phần diễn giải của nguồn (nghìn đồng/kg nhân 1000), mốc cuối tháng quy ước, độ chính xác theo số đã làm tròn của báo cáo; không đọc xấp xỉ đường biểu đồ."
+        },
+        {
+          "date": "2026-05-31",
+          "value": 12500,
+          "periodStart": "2026-05-01",
+          "periodLabel": "Tháng 5/2026",
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20phan%20tich%20thi%20truong%20nam%202026%20nganh%20hang%20rau%20qua.pdf#page=33",
+          "evidenceLocator": "Báo cáo thường niên ngành rau quả 2026, mục 2.4, trang in 32; giá thu mua bình quân tại ĐBSCL ghi trực tiếp trong phần diễn giải của nguồn (nghìn đồng/kg nhân 1000), mốc cuối tháng quy ước, độ chính xác theo số đã làm tròn của báo cáo; không đọc xấp xỉ đường biểu đồ."
+        },
+        {
           "date": "2026-07-31",
           "value": 20048,
           "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20Rau%20qua%20thang%207-2026_Final.pdf#page=24",
           "periodLabel": "Tháng 7/2026",
           "evidenceLocator": "Trang 24, thị trường trong nước, mức giá xoài Cát Chu tại ĐBSCL ghi trực tiếp; mốc cuối tháng quy ước"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 23700,
+          "periodStart": "2026-08-01",
+          "periodLabel": "Tháng 8/2026",
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20phan%20tich%20thi%20truong%20nam%202026%20nganh%20hang%20rau%20qua.pdf#page=33",
+          "evidenceLocator": "Báo cáo thường niên ngành rau quả 2026, mục 2.4, trang in 32; giá thu mua bình quân tại ĐBSCL ghi trực tiếp trong phần diễn giải của nguồn (nghìn đồng/kg nhân 1000), mốc cuối tháng quy ước, độ chính xác theo số đã làm tròn của báo cáo; không đọc xấp xỉ đường biểu đồ."
         }
       ]
     },
@@ -13992,6 +14378,87 @@
           "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/4/tinh-hinh-gia-thuy-san-tai-tinh-ca-mau",
           "periodLabel": "Khảo sát 20/04/2026",
           "evidenceLocator": "Bảng giá thủy sản, tôm thẻ chân trắng (ao bạt), quy cách 40 con/kg, ngày ghi đầu bảng, giữ khoảng giá nguồn."
+        }
+      ]
+    },
+    {
+      "productKey": "durian",
+      "name": "Sầu riêng Ri6 loại đẹp · ĐBSCL · bình quân thu mua tháng",
+      "unit": "đồng/kg",
+      "sourceName": "ISPAE / AGROINFOS",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "valueType": "point",
+      "observations": [
+        {
+          "date": "2026-03-31",
+          "value": 88000,
+          "periodStart": "2026-03-01",
+          "periodLabel": "Tháng 3/2026",
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20phan%20tich%20thi%20truong%20nam%202026%20nganh%20hang%20rau%20qua.pdf#page=32",
+          "evidenceLocator": "Báo cáo thường niên ngành rau quả 2026, mục 2.4, trang in 31; giá thu mua bình quân tại ĐBSCL ghi trực tiếp trong phần diễn giải của nguồn (nghìn đồng/kg nhân 1000), mốc cuối tháng quy ước, độ chính xác theo số đã làm tròn của báo cáo; không đọc xấp xỉ đường biểu đồ."
+        },
+        {
+          "date": "2026-08-31",
+          "value": 43300,
+          "periodStart": "2026-08-01",
+          "periodLabel": "Tháng 8/2026",
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20phan%20tich%20thi%20truong%20nam%202026%20nganh%20hang%20rau%20qua.pdf#page=32",
+          "evidenceLocator": "Báo cáo thường niên ngành rau quả 2026, mục 2.4, trang in 31; giá thu mua bình quân tại ĐBSCL ghi trực tiếp trong phần diễn giải của nguồn (nghìn đồng/kg nhân 1000), mốc cuối tháng quy ước, độ chính xác theo số đã làm tròn của báo cáo; không đọc xấp xỉ đường biểu đồ."
+        }
+      ]
+    },
+    {
+      "productKey": "banana",
+      "name": "Chuối già · ĐBSCL · bình quân thu mua tháng",
+      "unit": "đồng/kg",
+      "sourceName": "ISPAE / AGROINFOS",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "valueType": "point",
+      "observations": [
+        {
+          "date": "2026-09-30",
+          "value": 5000,
+          "periodStart": "2026-09-01",
+          "periodLabel": "Tháng 9/2026",
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20phan%20tich%20thi%20truong%20nam%202026%20nganh%20hang%20rau%20qua.pdf#page=33",
+          "evidenceLocator": "Báo cáo thường niên ngành rau quả 2026, mục 2.4, trang in 32; giá thu mua bình quân tại ĐBSCL ghi trực tiếp trong phần diễn giải của nguồn (nghìn đồng/kg nhân 1000), mốc cuối tháng quy ước, độ chính xác theo số đã làm tròn của báo cáo; không đọc xấp xỉ đường biểu đồ."
+        },
+        {
+          "date": "2026-10-31",
+          "value": 5000,
+          "periodStart": "2026-10-01",
+          "periodLabel": "Tháng 10/2026",
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20phan%20tich%20thi%20truong%20nam%202026%20nganh%20hang%20rau%20qua.pdf#page=33",
+          "evidenceLocator": "Báo cáo thường niên ngành rau quả 2026, mục 2.4, trang in 32; giá thu mua bình quân tại ĐBSCL ghi trực tiếp trong phần diễn giải của nguồn (nghìn đồng/kg nhân 1000), mốc cuối tháng quy ước, độ chính xác theo số đã làm tròn của báo cáo; không đọc xấp xỉ đường biểu đồ."
+        },
+        {
+          "date": "2026-11-30",
+          "value": 5000,
+          "periodStart": "2026-11-01",
+          "periodLabel": "Tháng 11/2026",
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20phan%20tich%20thi%20truong%20nam%202026%20nganh%20hang%20rau%20qua.pdf#page=33",
+          "evidenceLocator": "Báo cáo thường niên ngành rau quả 2026, mục 2.4, trang in 32; giá thu mua bình quân tại ĐBSCL ghi trực tiếp trong phần diễn giải của nguồn (nghìn đồng/kg nhân 1000), mốc cuối tháng quy ước, độ chính xác theo số đã làm tròn của báo cáo; không đọc xấp xỉ đường biểu đồ."
+        }
+      ]
+    },
+    {
+      "productKey": "vegetables",
+      "name": "Dưa leo · ĐBSCL · bình quân thu mua tháng",
+      "unit": "đồng/kg",
+      "sourceName": "ISPAE / AGROINFOS",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "valueType": "point",
+      "observations": [
+        {
+          "date": "2026-10-31",
+          "value": 10900,
+          "periodStart": "2026-10-01",
+          "periodLabel": "Tháng 10/2026",
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20phan%20tich%20thi%20truong%20nam%202026%20nganh%20hang%20rau%20qua.pdf#page=32",
+          "evidenceLocator": "Báo cáo thường niên ngành rau quả 2026, mục 2.4, trang in 31; giá thu mua bình quân tại ĐBSCL ghi trực tiếp trong phần diễn giải của nguồn (nghìn đồng/kg nhân 1000), mốc cuối tháng quy ước, độ chính xác theo số đã làm tròn của báo cáo; không đọc xấp xỉ đường biểu đồ."
         }
       ]
     }
