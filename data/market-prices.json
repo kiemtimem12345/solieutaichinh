@@ -8332,6 +8332,27 @@
           "value": 92093,
           "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Ca%20phe/2026/Tu%E1%BA%A7n/B%C3%81O%20C%C3%81O%20TU%E1%BA%A6N%20NG%C3%80NH%20H%C3%80NG%20C%C3%80%20PH%C3%8A%20S%E1%BB%90%2041%20N%C4%82M%202026.pdf#page=4",
           "evidenceLocator": "Mục giá cà phê trong nước, bình quân tuần Đắk Lắk; kỳ ghi trong nội dung hoặc nhãn cuối trục thời gian, không đọc xấp xỉ giá từ đồ thị"
+        },
+        {
+          "date": "2026-10-30",
+          "periodStart": "2026-10-26",
+          "value": 88553,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/B%C3%81O%20C%C3%81O%20TU%E1%BA%A6N%20NG%C3%80NH%20H%C3%80NG%20C%C3%80%20PH%C3%8A%20S%E1%BB%90%2042%20N%C4%82M%202026.pdf#page=7",
+          "evidenceLocator": "Trang 7, phụ lục giá nhân xô trong nước, dòng Đắk Lắk, cột BQ tuần; xác nhận kỳ theo tiêu đề các cột ngày và chú thích cuối bảng, không suy diễn."
+        },
+        {
+          "date": "2026-11-06",
+          "periodStart": "2026-11-02",
+          "value": 84280,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/B%C3%81O%20C%C3%81O%20TU%E1%BA%A6N%20NG%C3%80NH%20H%C3%80NG%20C%C3%80%20PH%C3%8A%20S%E1%BB%90%2043%20N%C4%82M%202026.pdf#page=6",
+          "evidenceLocator": "Trang 6, phụ lục giá nhân xô trong nước, dòng Đắk Lắk, cột BQ tuần; xác nhận kỳ theo tiêu đề các cột ngày và chú thích cuối bảng, không suy diễn."
+        },
+        {
+          "date": "2026-12-04",
+          "periodStart": "2026-11-30",
+          "value": 73573,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2047.2026.pdf#page=6",
+          "evidenceLocator": "Trang 6, phụ lục giá nhân xô trong nước, dòng Đắk Lắk, cột BQ tuần; xác nhận kỳ theo tiêu đề các cột ngày và chú thích cuối bảng, không suy diễn."
         }
       ]
     },
@@ -9900,6 +9921,13 @@
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-28-12-2026-6707.html",
           "periodLabel": "Bản tin 28/12/2026",
           "evidenceLocator": "Bảng giá cao su, Bình Long, giá mủ nước tại nhà máy; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-30",
+          "value": 540,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-tin-gia-ca-ngay-30-12-2026-6718.html",
+          "periodLabel": "Bản tin 30/12/2026",
+          "evidenceLocator": "Bảng giá cao su, Bình Long, giá mủ nước tại nhà máy; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
         }
       ]
     },
@@ -10086,6 +10114,14 @@
           "high": 35000,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-28-12-2026-6707.html",
           "periodLabel": "Bản tin 28/12/2026",
+          "evidenceLocator": "Bảng giá hạt điều, điều tươi Bình Phước; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-30",
+          "low": 30000,
+          "high": 35000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-tin-gia-ca-ngay-30-12-2026-6718.html",
+          "periodLabel": "Bản tin 30/12/2026",
           "evidenceLocator": "Bảng giá hạt điều, điều tươi Bình Phước; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
         }
       ]
@@ -11522,6 +11558,14 @@
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html",
           "periodLabel": "Bản tin 29/12/2026",
           "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa cà phê, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-30",
+          "low": 250000,
+          "high": 450000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-tin-gia-ca-ngay-30-12-2026-6718.html",
+          "periodLabel": "Bản tin 30/12/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa cà phê, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
         }
       ]
     },
@@ -11636,6 +11680,14 @@
           "high": 400000,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html",
           "periodLabel": "Bản tin 29/12/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa nhãn, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-30",
+          "low": 250000,
+          "high": 400000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-tin-gia-ca-ngay-30-12-2026-6718.html",
+          "periodLabel": "Bản tin 30/12/2026",
           "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa nhãn, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
         }
       ]
@@ -11809,6 +11861,13 @@
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html",
           "periodLabel": "Bản tin 29/12/2026",
           "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-30",
+          "value": 74600,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-tin-gia-ca-ngay-30-12-2026-6718.html",
+          "periodLabel": "Bản tin 30/12/2026",
+          "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
         }
       ]
     },
@@ -11980,6 +12039,13 @@
           "value": 133500,
           "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html",
           "periodLabel": "Bản tin 29/12/2026",
+          "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-30",
+          "value": 133500,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-tin-gia-ca-ngay-30-12-2026-6718.html",
+          "periodLabel": "Bản tin 30/12/2026",
           "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
         }
       ]
@@ -13033,6 +13099,13 @@
           "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/B%C3%81O%20C%C3%81O%20TU%E1%BA%A6N%20NG%C3%80NH%20H%C3%80NG%20RAU%20QU%E1%BA%A2%20S%E1%BB%90%2039%20N%C4%82M%202026.pdf#page=4",
           "periodLabel": "Bản tin tuần 39 · 12/10/2026 (05/10–09/10)",
           "evidenceLocator": "Trang 4, giá bình quân tuần dưa leo tại ĐBSCL; ngày công bố, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-07",
+          "value": 9500,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2047.2026.pdf#page=6",
+          "periodLabel": "Bản tin tuần 47 · 07/12/2026 (30/11–04/12)",
+          "evidenceLocator": "Trang 6, phụ lục giá rau quả tại ĐBSCL trong tuần, dòng Dưa leo, cột Giá tuần này; mốc ngày công bố, không phải ngày giao dịch"
         }
       ]
     },
@@ -13545,6 +13618,380 @@
           "sourceUrl": "https://congthuong.vn/gia-nong-san-hom-nay-ngay-30-4-nhieu-mat-hang-co-muc-gia-tot-454546.html?device=pc",
           "periodLabel": "Bản tin 30/04/2026",
           "evidenceLocator": "Mức giá ghi trực tiếp trong bài; mốc ngày công bố, không phải ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "vegetables",
+      "name": "Bí đao · ĐBSCL · bình quân thu mua quý",
+      "unit": "đồng/kg",
+      "sourceName": "ISPAE / AGROINFOS",
+      "frequency": "quarterly",
+      "scope": "domestic",
+      "valueType": "point",
+      "observations": [
+        {
+          "date": "2026-03-31",
+          "periodStart": "2026-01-01",
+          "periodLabel": "Quý I/2026",
+          "value": 13789,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao_cao_Rau_qua_Quy_I_2026_Final.pdf#page=21",
+          "evidenceLocator": "Trang 21, diễn biến giá rau quả Việt Nam trong quý, Bí đao ĐBSCL; mức bình quân ghi rõ bằng số tại nội dung, không đọc xấp xỉ từ đồ thị; date là cuối quý."
+        },
+        {
+          "date": "2026-06-30",
+          "periodStart": "2026-04-01",
+          "periodLabel": "Quý II/2026",
+          "value": 13600,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Qu%C3%BD/Bao_cao_Rau_qua_Quy_II_2026_Final.pdf#page=31",
+          "evidenceLocator": "Trang 31, diễn biến giá rau quả Việt Nam trong quý, Bí đao ĐBSCL; mức bình quân ghi rõ bằng số tại nội dung, không đọc xấp xỉ từ đồ thị; date là cuối quý."
+        },
+        {
+          "date": "2026-09-30",
+          "periodStart": "2026-07-01",
+          "periodLabel": "Quý III/2026",
+          "value": 13143,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao_cao_Rau_qua_Quy_III_2026_Final.pdf#page=38",
+          "evidenceLocator": "Trang 38, diễn biến giá rau quả Việt Nam trong quý, Bí đao ĐBSCL; mức bình quân ghi rõ bằng số tại nội dung, không đọc xấp xỉ từ đồ thị; date là cuối quý."
+        }
+      ]
+    },
+    {
+      "productKey": "banana",
+      "name": "Chuối sim · ĐBSCL · bình quân thu mua quý",
+      "unit": "đồng/kg",
+      "sourceName": "ISPAE / AGROINFOS",
+      "frequency": "quarterly",
+      "scope": "domestic",
+      "valueType": "point",
+      "observations": [
+        {
+          "date": "2026-03-31",
+          "periodStart": "2026-01-01",
+          "periodLabel": "Quý I/2026",
+          "value": 10000,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao_cao_Rau_qua_Quy_I_2026_Final.pdf#page=21",
+          "evidenceLocator": "Trang 21, diễn biến giá rau quả Việt Nam trong quý, Chuối sim ĐBSCL; mức bình quân ghi rõ bằng số tại nội dung, không đọc xấp xỉ từ đồ thị; date là cuối quý."
+        },
+        {
+          "date": "2026-06-30",
+          "periodStart": "2026-04-01",
+          "periodLabel": "Quý II/2026",
+          "value": 10167,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Qu%C3%BD/Bao_cao_Rau_qua_Quy_II_2026_Final.pdf#page=31",
+          "evidenceLocator": "Trang 31, diễn biến giá rau quả Việt Nam trong quý, Chuối sim ĐBSCL; mức bình quân ghi rõ bằng số tại nội dung, không đọc xấp xỉ từ đồ thị; date là cuối quý."
+        },
+        {
+          "date": "2026-09-30",
+          "periodStart": "2026-07-01",
+          "periodLabel": "Quý III/2026",
+          "value": 10625,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao_cao_Rau_qua_Quy_III_2026_Final.pdf#page=38",
+          "evidenceLocator": "Trang 38, diễn biến giá rau quả Việt Nam trong quý, Chuối sim ĐBSCL; mức bình quân ghi rõ bằng số tại nội dung, không đọc xấp xỉ từ đồ thị; date là cuối quý."
+        }
+      ]
+    },
+    {
+      "productKey": "watermelon",
+      "name": "Dưa hấu · ĐBSCL · bình quân thu mua quý",
+      "unit": "đồng/kg",
+      "sourceName": "ISPAE / AGROINFOS",
+      "frequency": "quarterly",
+      "scope": "domestic",
+      "valueType": "point",
+      "observations": [
+        {
+          "date": "2026-03-31",
+          "periodStart": "2026-01-01",
+          "periodLabel": "Quý I/2026",
+          "value": 10993,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao_cao_Rau_qua_Quy_I_2026_Final.pdf#page=21",
+          "evidenceLocator": "Trang 21, diễn biến giá rau quả Việt Nam trong quý, Dưa hấu ĐBSCL; mức bình quân ghi rõ bằng số tại nội dung, không đọc xấp xỉ từ đồ thị; date là cuối quý."
+        },
+        {
+          "date": "2026-06-30",
+          "periodStart": "2026-04-01",
+          "periodLabel": "Quý II/2026",
+          "value": 9853,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Qu%C3%BD/Bao_cao_Rau_qua_Quy_II_2026_Final.pdf#page=31",
+          "evidenceLocator": "Trang 31, diễn biến giá rau quả Việt Nam trong quý, Dưa hấu ĐBSCL; mức bình quân ghi rõ bằng số tại nội dung, không đọc xấp xỉ từ đồ thị; date là cuối quý."
+        },
+        {
+          "date": "2026-09-30",
+          "periodStart": "2026-07-01",
+          "periodLabel": "Quý III/2026",
+          "value": 9981,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao_cao_Rau_qua_Quy_III_2026_Final.pdf#page=38",
+          "evidenceLocator": "Trang 38, diễn biến giá rau quả Việt Nam trong quý, Dưa hấu ĐBSCL; mức bình quân ghi rõ bằng số tại nội dung, không đọc xấp xỉ từ đồ thị; date là cuối quý."
+        }
+      ]
+    },
+    {
+      "productKey": "jackfruit",
+      "name": "Mít ruột đỏ · ĐBSCL · bình quân thu mua quý",
+      "unit": "đồng/kg",
+      "sourceName": "ISPAE / AGROINFOS",
+      "frequency": "quarterly",
+      "scope": "domestic",
+      "valueType": "point",
+      "observations": [
+        {
+          "date": "2026-03-31",
+          "periodStart": "2026-01-01",
+          "periodLabel": "Quý I/2026",
+          "value": 32714,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao_cao_Rau_qua_Quy_I_2026_Final.pdf#page=21",
+          "evidenceLocator": "Trang 21, diễn biến giá rau quả Việt Nam trong quý, Mít ruột đỏ ĐBSCL; mức bình quân ghi rõ bằng số tại nội dung, không đọc xấp xỉ từ đồ thị; date là cuối quý."
+        },
+        {
+          "date": "2026-06-30",
+          "periodStart": "2026-04-01",
+          "periodLabel": "Quý II/2026",
+          "value": 33500,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Qu%C3%BD/Bao_cao_Rau_qua_Quy_II_2026_Final.pdf#page=31",
+          "evidenceLocator": "Trang 31, diễn biến giá rau quả Việt Nam trong quý, Mít ruột đỏ ĐBSCL; mức bình quân ghi rõ bằng số tại nội dung, không đọc xấp xỉ từ đồ thị; date là cuối quý."
+        },
+        {
+          "date": "2026-09-30",
+          "periodStart": "2026-07-01",
+          "periodLabel": "Quý III/2026",
+          "value": 16900,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao_cao_Rau_qua_Quy_III_2026_Final.pdf#page=38",
+          "evidenceLocator": "Trang 38, diễn biến giá rau quả Việt Nam trong quý, Mít ruột đỏ ĐBSCL; mức bình quân ghi rõ bằng số tại nội dung, không đọc xấp xỉ từ đồ thị; date là cuối quý."
+        }
+      ]
+    },
+    {
+      "productKey": "durian",
+      "name": "Sầu riêng Ri6 loại xô · ĐBSCL · bình quân thu mua quý",
+      "unit": "đồng/kg",
+      "sourceName": "ISPAE / AGROINFOS",
+      "frequency": "quarterly",
+      "scope": "domestic",
+      "valueType": "point",
+      "observations": [
+        {
+          "date": "2026-03-31",
+          "periodStart": "2026-01-01",
+          "periodLabel": "Quý I/2026",
+          "value": 56292,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao_cao_Rau_qua_Quy_I_2026_Final.pdf#page=21",
+          "evidenceLocator": "Trang 21, diễn biến giá rau quả Việt Nam trong quý, Sầu riêng Ri6 loại xô ĐBSCL; mức bình quân ghi rõ bằng số tại nội dung, không đọc xấp xỉ từ đồ thị; date là cuối quý."
+        },
+        {
+          "date": "2026-06-30",
+          "periodStart": "2026-04-01",
+          "periodLabel": "Quý II/2026",
+          "value": 66063,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Qu%C3%BD/Bao_cao_Rau_qua_Quy_II_2026_Final.pdf#page=31",
+          "evidenceLocator": "Trang 31, diễn biến giá rau quả Việt Nam trong quý, Sầu riêng Ri6 loại xô ĐBSCL; mức bình quân ghi rõ bằng số tại nội dung, không đọc xấp xỉ từ đồ thị; date là cuối quý."
+        },
+        {
+          "date": "2026-09-30",
+          "periodStart": "2026-07-01",
+          "periodLabel": "Quý III/2026",
+          "value": 34253,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao_cao_Rau_qua_Quy_III_2026_Final.pdf#page=38",
+          "evidenceLocator": "Trang 38, diễn biến giá rau quả Việt Nam trong quý, Sầu riêng Ri6 loại xô ĐBSCL; mức bình quân ghi rõ bằng số tại nội dung, không đọc xấp xỉ từ đồ thị; date là cuối quý."
+        }
+      ]
+    },
+    {
+      "productKey": "vegetables",
+      "name": "Dưa leo · Cà Mau · khoảng giá thu mua khảo sát",
+      "unit": "đồng/kg",
+      "sourceName": "Thương mại biên giới miền núi · dẫn Nông nghiệp Cà Mau",
+      "frequency": "irregular",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-01-20",
+          "low": 10000,
+          "high": 14000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/1/tinh-hinh-gia-ca-nong-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 20/01/2026",
+          "evidenceLocator": "Bảng giá nông sản, dòng Dưa leo, quy cách Giá thu mua, đơn vị kg, ngày ghi đầu bảng; giữ cả hai biên."
+        },
+        {
+          "date": "2026-02-13",
+          "low": 10000,
+          "high": 14000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/2/tinh-hinh-gia-ca-nong-thuy-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 13/02/2026",
+          "evidenceLocator": "Bảng giá nông sản, dòng Dưa leo, quy cách Giá thu mua, đơn vị kg, ngày ghi đầu bảng; giữ cả hai biên."
+        }
+      ]
+    },
+    {
+      "productKey": "watermelon",
+      "name": "Dưa hấu · Cà Mau · khoảng giá thu mua khảo sát",
+      "unit": "đồng/kg",
+      "sourceName": "Thương mại biên giới miền núi · dẫn Nông nghiệp Cà Mau",
+      "frequency": "irregular",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-01-20",
+          "low": 7000,
+          "high": 8000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/1/tinh-hinh-gia-ca-nong-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 20/01/2026",
+          "evidenceLocator": "Bảng giá nông sản, dòng Dưa hấu, quy cách Giá thu mua, đơn vị kg, ngày ghi đầu bảng; giữ cả hai biên."
+        },
+        {
+          "date": "2026-02-13",
+          "low": 7000,
+          "high": 8000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/2/tinh-hinh-gia-ca-nong-thuy-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 13/02/2026",
+          "evidenceLocator": "Bảng giá nông sản, dòng Dưa hấu, quy cách Giá thu mua, đơn vị kg, ngày ghi đầu bảng; giữ cả hai biên."
+        }
+      ]
+    },
+    {
+      "productKey": "banana",
+      "name": "Chuối · Cà Mau · khoảng giá thu mua khảo sát",
+      "unit": "đồng/kg",
+      "sourceName": "Thương mại biên giới miền núi · dẫn Nông nghiệp Cà Mau",
+      "frequency": "irregular",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-01-20",
+          "low": 2500,
+          "high": 4000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/1/tinh-hinh-gia-ca-nong-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 20/01/2026",
+          "evidenceLocator": "Bảng giá nông sản, dòng Chuối, quy cách Giá thu mua, đơn vị kg, ngày ghi đầu bảng; giữ cả hai biên."
+        },
+        {
+          "date": "2026-02-13",
+          "low": 2500,
+          "high": 4000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/2/tinh-hinh-gia-ca-nong-thuy-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 13/02/2026",
+          "evidenceLocator": "Bảng giá nông sản, dòng Chuối, quy cách Giá thu mua, đơn vị kg, ngày ghi đầu bảng; giữ cả hai biên."
+        }
+      ]
+    },
+    {
+      "productKey": "shrimp",
+      "name": "Tôm thẻ chân trắng ao bạt 30 con/kg · Cà Mau · khoảng giá khảo sát",
+      "unit": "đồng/kg",
+      "sourceName": "Thương mại biên giới miền núi · dẫn Nông nghiệp Cà Mau",
+      "frequency": "irregular",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-01-15",
+          "low": 180000,
+          "high": 185000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/1/tinh-hinh-gia-hai-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 15/01/2026",
+          "evidenceLocator": "Bảng giá thủy sản, tôm thẻ chân trắng (ao bạt), quy cách 30 con/kg, ngày ghi đầu bảng, giữ khoảng giá nguồn."
+        },
+        {
+          "date": "2026-01-20",
+          "low": 176000,
+          "high": 181000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/1/tinh-hinh-gia-ca-nong-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 20/01/2026",
+          "evidenceLocator": "Bảng giá thủy sản, tôm thẻ chân trắng (ao bạt), quy cách 30 con/kg, ngày ghi đầu bảng, giữ khoảng giá nguồn."
+        },
+        {
+          "date": "2026-01-26",
+          "low": 169000,
+          "high": 174000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/1/tinh-hinh-gia-ca-thuy-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 26/01/2026",
+          "evidenceLocator": "Bảng giá thủy sản, tôm thẻ chân trắng (ao bạt), quy cách 30 con/kg, ngày ghi đầu bảng, giữ khoảng giá nguồn."
+        },
+        {
+          "date": "2026-02-13",
+          "low": 169000,
+          "high": 174000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/2/tinh-hinh-gia-ca-nong-thuy-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 13/02/2026",
+          "evidenceLocator": "Bảng giá thủy sản, tôm thẻ chân trắng (ao bạt), quy cách 30 con/kg, ngày ghi đầu bảng, giữ khoảng giá nguồn."
+        },
+        {
+          "date": "2026-03-08",
+          "low": 176000,
+          "high": 181000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/3/tinh-hinh-gia-ca-nong-thuy-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 08/03/2026",
+          "evidenceLocator": "Bảng giá thủy sản, tôm thẻ chân trắng (ao bạt), quy cách 30 con/kg, ngày ghi đầu bảng, giữ khoảng giá nguồn."
+        },
+        {
+          "date": "2026-04-20",
+          "low": 176000,
+          "high": 181000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/4/tinh-hinh-gia-thuy-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 20/04/2026",
+          "evidenceLocator": "Bảng giá thủy sản, tôm thẻ chân trắng (ao bạt), quy cách 30 con/kg, ngày ghi đầu bảng, giữ khoảng giá nguồn."
+        }
+      ]
+    },
+    {
+      "productKey": "shrimp",
+      "name": "Tôm thẻ chân trắng ao bạt 40 con/kg · Cà Mau · khoảng giá khảo sát",
+      "unit": "đồng/kg",
+      "sourceName": "Thương mại biên giới miền núi · dẫn Nông nghiệp Cà Mau",
+      "frequency": "irregular",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-01-15",
+          "low": 151000,
+          "high": 156000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/1/tinh-hinh-gia-hai-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 15/01/2026",
+          "evidenceLocator": "Bảng giá thủy sản, tôm thẻ chân trắng (ao bạt), quy cách 40 con/kg, ngày ghi đầu bảng, giữ khoảng giá nguồn."
+        },
+        {
+          "date": "2026-01-20",
+          "low": 147000,
+          "high": 152000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/1/tinh-hinh-gia-ca-nong-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 20/01/2026",
+          "evidenceLocator": "Bảng giá thủy sản, tôm thẻ chân trắng (ao bạt), quy cách 40 con/kg, ngày ghi đầu bảng, giữ khoảng giá nguồn."
+        },
+        {
+          "date": "2026-01-26",
+          "low": 141000,
+          "high": 146000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/1/tinh-hinh-gia-ca-thuy-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 26/01/2026",
+          "evidenceLocator": "Bảng giá thủy sản, tôm thẻ chân trắng (ao bạt), quy cách 40 con/kg, ngày ghi đầu bảng, giữ khoảng giá nguồn."
+        },
+        {
+          "date": "2026-02-13",
+          "low": 141000,
+          "high": 146000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/2/tinh-hinh-gia-ca-nong-thuy-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 13/02/2026",
+          "evidenceLocator": "Bảng giá thủy sản, tôm thẻ chân trắng (ao bạt), quy cách 40 con/kg, ngày ghi đầu bảng, giữ khoảng giá nguồn."
+        },
+        {
+          "date": "2026-03-08",
+          "low": 147000,
+          "high": 152000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/3/tinh-hinh-gia-ca-nong-thuy-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 08/03/2026",
+          "evidenceLocator": "Bảng giá thủy sản, tôm thẻ chân trắng (ao bạt), quy cách 40 con/kg, ngày ghi đầu bảng, giữ khoảng giá nguồn."
+        },
+        {
+          "date": "2026-04-20",
+          "low": 147000,
+          "high": 152000,
+          "sourceUrl": "https://thuongmaibiengioimiennui.gov.vn/gia-hang-hoa/2026/4/tinh-hinh-gia-thuy-san-tai-tinh-ca-mau",
+          "periodLabel": "Khảo sát 20/04/2026",
+          "evidenceLocator": "Bảng giá thủy sản, tôm thẻ chân trắng (ao bạt), quy cách 40 con/kg, ngày ghi đầu bảng, giữ khoảng giá nguồn."
         }
       ]
     }
