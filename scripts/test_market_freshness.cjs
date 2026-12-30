@@ -177,9 +177,9 @@ for(const s of avocado){assert.equal(s.frequency,'bulletin');assert.equal(s.valu
 assert.deepEqual(avocado.map(s=>[s.observations.at(-1).low,s.observations.at(-1).high]),[[18000,35000],[25000,45000],[18000,35000],[35000,55000],[35000,55000]]);
 assert.deepEqual(avocado.map(s=>[s.observations.find(o=>o.date==='2026-08-07').low,s.observations.find(o=>o.date==='2026-08-07').high]),[[18000,35000],[25000,40000],[20000,35000],[35000,55000],[35000,55000]]);
 
-const addedCommodity=market.officialAgriHistory.filter(s=>s.productKey==='honey'||s.productKey==='mango'||['banana','coconut','chili'].includes(s.productKey)||(['coffee','pepper','durian'].includes(s.productKey)&&s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'));
-assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',13],['honey',13],['coffee',23],['pepper',23],['durian',12],['durian',4],['durian',12],['durian',4],['mango',13],['mango',2],['banana',1],['coconut',1],['chili',1]]);
-assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=493);
+const addedCommodity=market.officialAgriHistory.filter(s=>s.productKey==='honey'||s.productKey==='mango'||(['banana','coconut','chili'].includes(s.productKey)&&!s.sourceName.includes('giá tham khảo theo bản tin'))||(['coffee','pepper','durian'].includes(s.productKey)&&s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'));
+assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',13],['honey',13],['coffee',23],['pepper',23],['durian',12],['durian',4],['durian',12],['durian',4],['mango',20],['mango',2],['banana',1],['coconut',1],['chili',1]]);
+assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=594);
 for(const s of addedCommodity){
  assert.equal(officialValid(s).length,s.observations.length);
  assert.ok(s.observations.every(o=>o.evidenceLocator&&o.periodLabel));
@@ -194,6 +194,14 @@ assert.equal(addedCommodity[8].observations.at(-1).value,23500);
 assert.deepEqual(addedCommodity[9].observations.map(o=>o.value),[24136,20048]);
 assert.equal(addedCommodity[11].unit,'đồng/chục 12 trái');
 assert.deepEqual(addedCommodity.slice(-3).map(s=>[s.observations[0].low,s.observations[0].high]),[[16000,18000],[20000,35000],[20000,25000]]);
+const marketFruitBulletins=market.officialAgriHistory.filter(s=>s.name.endsWith('bình quân tuần (mốc bản tin)'));
+assert.deepEqual(marketFruitBulletins.map(s=>[s.productKey,s.observations.length]),[['mango',20],['watermelon',20],['vegetables',21],['durian',18],['dragonfruit',17]]);
+for(const [key,first,last] of [['watermelon',9722,8244],['vegetables',11000,11000],['durian',61417,47167],['dragonfruit',17500,12000]]){const s=marketFruitBulletins.find(x=>x.productKey===key);assert.equal(s.observations[0].value,first);assert.equal(s.observations.at(-1).value,last);assert.ok(s.observations.every(o=>o.periodLabel.includes('Bản tin tuần')));}
+for(const [key,value] of [['watermelon',8750],['durian',54833],['dragonfruit',14000]])assert.ok(market.officialAgriHistory.some(s=>s.productKey===key&&s.frequency==='weekly'&&s.observations.some(o=>o.date==='2026-10-09'&&o.periodStart==='2026-10-05'&&o.value===value)));
+const localizedFruit=market.officialAgriHistory.filter(s=>['Báo Vĩnh Long · dẫn Sở Nông nghiệp và Môi trường','Đài Tiếng nói Việt Nam · giá tham khảo theo bản tin','Báo Công Thương · giá tham khảo theo bản tin'].includes(s.sourceName));
+assert.deepEqual(localizedFruit.map(s=>[s.productKey,s.observations.length]),[['sweetpotato',2],['sweetpotato',2],['sweetpotato',1],['sweetpotato',1],['jackfruit',2],['jackfruit',1],['jackfruit',1],['jackfruit',1],['chili',1],['mangosteen',1],['coconut',1],['coconut',1]]);
+for(const s of localizedFruit){assert.equal(officialValid(s).length,s.observations.length);assert.equal(officialValid({...s,observations:[{...s.observations[0],sourceUrl:s.observations[0].sourceUrl.replace(/^(https:\/\/[^/]+)/,'$1.evil.example')}]}).length,0);}
+assert.deepEqual(localizedFruit[0].observations.map(o=>o.value),[500000,300000]);assert.deepEqual(localizedFruit[4].observations.map(o=>[o.low,o.high]),[[5000,7000],[25000,30000]]);
 const newsAgri=market.officialAgriHistory.filter(s=>s.sourceName==='Báo Quân đội nhân dân · bản tin nông sản');
 assert.deepEqual(newsAgri.map(s=>s.productKey),['coffee','pepper']);
 for(const s of newsAgri){

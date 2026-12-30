@@ -193,7 +193,7 @@ assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),2);as
 await group('food');
 assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Lương thực');
 assert.equal(await productCount(),5);
-await assertEmbed('lua-gao');assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Lúa IR50404 khô'));await product(1);await assertEmbed('rau-cu');await page.waitForFunction(()=>document.querySelector('#domesticOfficialHistory')?.textContent.includes('Cà chua · Hà Nội'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),3);
+await assertEmbed('lua-gao');assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Lúa IR50404 khô'));await product(1);await assertEmbed('rau-cu');await page.waitForFunction(()=>document.querySelector('#domesticOfficialHistory')?.textContent.includes('Cà chua · Hà Nội'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),4);
 await product(2);
 assert.ok(await page.locator('#domesticCommodityFrame').isHidden());
 assert.ok(await page.locator('#domesticFoodReference').isVisible());
@@ -207,6 +207,7 @@ await page.locator('#domesticBenchmarkHistory > summary').click();
 await page.locator('#domesticBenchmarkSelect').selectOption('wb-monthly-maize');
 await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticBenchmarkData canvas'));return ch?.data.labels[0]==='01/2026'&&ch.data.datasets[0].data.filter(v=>v!==null).length===11&&ch.data.datasets[0].spanGaps===false;});
 await product(0);await assertEmbed('lua-gao');
+await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Khoai lang trắng sữa'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),4);
 await group('fruit');assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Trái cây');
 assert.equal(await productCount(),9);await assertEmbed('trai-cay');assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Bưởi da xanh · Hà Nội'));await product(1);await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===13&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===18000&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===35000&&ch.data.datasets.every(d=>d.showLine&&d.spanGaps&&d.data.includes(null));});assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),5);await product(2);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dưa hấu · Hà Nội'));
 await product(6);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());
@@ -216,8 +217,10 @@ await product(7);assert.ok((await page.locator('#domesticAgriHistory').innerText
 assert.equal(await page.locator('#domesticAgriHistory a').getAttribute('href'),'https://banggianongsan.com/gia-chuoi/');
 assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Chuối cấy mô tươi'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),1);
 await product(3);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dừa khô nguyên liệu'));assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('đồng/chục 12 trái'));
+await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Măng cụt bán xô'));
+await product(5);await page.waitForFunction(()=>{const c=document.querySelector('#domesticOfficialHistory canvas');const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='5000,25000'&&ch.data.datasets[1].data.filter(v=>v!==null).join(',')==='7000,30000'&&ch.data.datasets.every(d=>d.spanGaps&&d.data.includes(null));});
 await product(8);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());assert.ok(await page.locator('#domesticAgriHistory').isHidden());
-await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===1&&ch.data.datasets[0].data.filter(v=>v!==null).length===13&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===23500&&ch.data.datasets[0].data.includes(null)&&ch.data.datasets[0].showLine;});assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),2);
+await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===1&&ch.data.datasets[0].data.filter(v=>v!==null).length===20&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===23500&&ch.data.datasets[0].data.includes(null)&&ch.data.datasets[0].showLine;});assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),2);
 await group('agriculture');assert.equal(await productCount(),9);
 await page.waitForFunction(()=>document.querySelector('#domesticOfficialHistory')?.textContent.includes('bình quân tuần'));
 assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),4);
@@ -228,8 +231,8 @@ for(const [i,slug] of [[0,'ca-phe'],[1,'tieu'],[2,'cao-su'],[3,'hat-dieu'],[4,'s
 }
 await product(1);assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),3);
 assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Báo Quân đội nhân dân'));
-await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại B'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),5);
-await product(7);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Ớt vụ xuân'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),1);
+await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại B'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),6);
+await product(7);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Ớt vụ xuân'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),2);
 for(const [i,label,count] of [[2,'Mủ nước cao su',1],[3,'Hạt điều tươi',2],[5,'Hạt ca cao xô',1],[6,'Mắc ca tươi',1]]){
  await product(i);
  await page.waitForFunction(label=>document.querySelector('#domesticOfficialHistory')?.textContent.includes(label),label);
