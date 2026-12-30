@@ -51,6 +51,11 @@ def parse(body, symbol, provider, start, end):
     return result, len(rows), sorted(rows[0]) if rows else []
 
 def retrieve(symbol, provider, start, end):
+    if provider == "cafef" and start.year < end.year:
+        boundary = date(start.year,12,31)
+        a,ae,ax = retrieve(symbol,provider,start,boundary)
+        b,be,bx = retrieve(symbol,provider,boundary+timedelta(days=1),end)
+        return {**a,**b},ae+be,ax or bx
     accepted, evidence = {}, []
     try:
         for page in range(1, 21):
@@ -65,7 +70,6 @@ def retrieve(symbol, provider, start, end):
                 body = resp.read(2_000_001)
             if len(body)>2_000_000: raise ValueError("oversize")
             rows,n,fields = parse(body,symbol,provider,start,end)
-            if symbol == "MBB" and page == 1: print("FIELDS",provider,fields, list(rows.values())[:1],flush=True)
             evidence.append({"provider":provider,"url":url,"sha256":hashlib.sha256(body).hexdigest(),"rows":len(rows),"first":min(rows,default=None),"last":max(rows,default=None)})
             if any(d in accepted and accepted[d] != v for d,v in rows.items()): raise ValueError("cross-page conflicting observation")
             fresh = set(rows)-set(accepted)
@@ -118,7 +122,7 @@ def main():
         if prior.exists(): old[s]=validate(json.loads(prior.read_text()),s,end)
         start=FIRST if s not in old or not old[s]["bars"] else max(FIRST,date.fromisoformat(old[s]["bars"][-1]["date"])-timedelta(days=14))
         jobs.extend((s,provider,start,end) for provider in PROVIDERS)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         results=list(pool.map(lambda x:retrieve(*x),jobs))
     summary={}
     for i,s in enumerate(syms):
