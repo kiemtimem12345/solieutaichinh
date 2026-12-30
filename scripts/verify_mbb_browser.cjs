@@ -183,7 +183,7 @@ for(const [i,slug] of [[0,'heo-hoi'],[1,'thit-trung'],[2,'thuy-san'],[3,'tom']])
   assert.ok(await page.locator('#domesticOfficialHistory').isVisible());
   const contents=await page.locator('#domesticOfficialHistory').innerText();
   assert.ok(contents.includes(i===0?'Heo hơi · Đồng Nai':i===2?'Cá tra nguyên liệu':'tôm sú 20 con/kg'));
-  if(i===0)await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).join(',')==='57000,54500'&&ch.data.datasets[1].data.filter(v=>v!==null).join(',')==='58000,55500'&&ch.data.datasets.every(d=>!d.showLine&&!d.spanGaps);});
+  if(i===0)await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).join(',')==='57000,54500'&&ch.data.datasets[1].data.filter(v=>v!==null).join(',')==='58000,55500'&&ch.data.datasets.every(d=>d.showLine===true&&d.spanGaps===true&&d.tension===0&&d.data.includes(null)&&d.segment.borderDash({p0:{skip:false},p1:{skip:false},p0DataIndex:10,p1DataIndex:12}).join(',')==='5,4'&&d.segment.borderDash({p0:{skip:false},p1:{skip:false},p0DataIndex:10,p1DataIndex:11}).length===0);});
  }
 }
 assert.ok((await page.locator('#domesticShrimpRetailFrame').getAttribute('src')).endsWith('/gia-thuy-san-hom-nay'));
@@ -205,9 +205,9 @@ await page.locator('#domesticBenchmarkSelect').selectOption('wb-monthly-maize');
 await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticBenchmarkData canvas'));return ch?.data.labels[0]==='01/2026'&&ch.data.datasets[0].data.filter(v=>v!==null).length===11&&ch.data.datasets[0].spanGaps===false;});
 await product(0);await assertEmbed('lua-gao');
 await group('fruit');assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Trái cây');
-assert.equal(await productCount(),8);await assertEmbed('trai-cay');assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Bưởi da xanh · Hà Nội'));await product(2);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dưa hấu · Hà Nội'));
+assert.equal(await productCount(),8);await assertEmbed('trai-cay');assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Bưởi da xanh · Hà Nội'));await product(1);await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===13&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===18000&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===35000&&ch.data.datasets.every(d=>d.showLine&&d.spanGaps&&d.data.includes(null));});assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),5);await product(2);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dưa hấu · Hà Nội'));
 await product(6);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());
-await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticAgriHistory canvas'));return ch?.data.datasets[1].data.filter(v=>v!==null).join(',')==='11000,12000'&&ch.data.labels.length>300&&ch.data.datasets.every(d=>d.spanGaps===false);});
+await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticAgriHistory canvas'));return ch?.data.datasets[1].data.filter(v=>v!==null).join(',')==='11000,12000'&&ch.data.labels.length>300&&ch.data.datasets.every(d=>d.showLine===true&&d.spanGaps===true&&d.tension===0&&d.data.includes(null));});
 assert.ok((await page.locator('#domesticAgriHistory').innerText()).includes('Thanh long ruột trắng'));
 await product(7);assert.ok((await page.locator('#domesticAgriHistory').innerText()).includes('Chưa có quan sát nội địa'));
 assert.equal(await page.locator('#domesticAgriHistory a').getAttribute('href'),'https://banggianongsan.com/gia-chuoi/');

@@ -129,7 +129,13 @@ const agriHistoryCode=js.slice(js.indexOf('  function agriHistoryPoints('),js.in
 const agriPointTest=vm.runInNewContext(agriHistoryCode+"\nagriHistoryPoints({observations:[{date:'2026-12-25',low:10,high:20,sourceUrl:'https://banggianongsan.com/'},{date:'2026-12-27',low:11,high:21,sourceUrl:'https://banggianongsan.com/'},{date:'2027-01-01',low:1,high:2,sourceUrl:'https://banggianongsan.com/'}]},'2026-12-29')",{goldDayOffset:(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10)});
 assert.equal(agriPointTest.rows.length,2);assert.equal(agriPointTest.points.length,3);assert.equal(agriPointTest.points[1].row,null);
 assert.equal(items.filter(i=>i.agriKey).length,21);assert.equal(new Set(items.filter(i=>i.agriKey).map(i=>i.agriKey)).size,21);
-assert.ok(html.includes('id="domesticAgriHistory"')&&js.includes('spanGaps:false'));
+assert.ok(html.includes('id="domesticAgriHistory"'));
+const lineCode=js.slice(js.indexOf('  function commodityObservationLine('),js.indexOf('  function agriHistoryPoints('));
+const observationLine=vm.runInNewContext(lineCode+'\ncommodityObservationLine()');
+assert.equal(observationLine.showLine,true);assert.equal(observationLine.spanGaps,true);assert.equal(observationLine.tension,0);
+const dash=(p0DataIndex,p1DataIndex,skip=false)=>Array.from(observationLine.segment.borderDash({p0:{skip},p1:{skip:false},p0DataIndex,p1DataIndex}));
+assert.deepEqual(dash(10,11),[]);assert.deepEqual(dash(10,12),[5,4]);assert.deepEqual(dash(10,11,true),[5,4]);
+assert.equal((js.match(/\.\.\.commodityObservationLine\(\)/g)||[]).length,3);
 require('node:child_process').execFileSync('python',['scripts/sync_agri_reference.py','--self-test'],{stdio:'inherit'});
 
 const market=JSON.parse(fs.readFileSync('data/market-prices.json','utf8'));
@@ -150,7 +156,7 @@ for(const series of market.officialAgriHistory){
 assert.equal(items.filter(i=>i.officialKey).map(i=>i.officialKey).join(','),'steel,cement,sand,stone,brick,hog,seafood,shrimp,vegetables,fruit-retail');
 for(const key of ['rice','shrimp','hog','seafood','fertilizer','steel','cement','sand','stone','brick'])assert.ok(market.officialAgriHistory.some(s=>s.productKey===key));
 
-const cropSeries=market.officialAgriHistory.filter(s=>s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo');
+const cropSeries=market.officialAgriHistory.filter(s=>s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'&&s.productKey!=='avocado');
 assert.deepEqual(cropSeries.map(s=>[s.productKey,s.observations.length]),[['rubber',12],['cashew',7],['cashew',5],['cacao',12],['macadamia',12]]);
 for(const s of cropSeries) {
  assert.equal(s.frequency,'bulletin');assert.equal(officialValid(s).length,s.observations.length);
@@ -164,6 +170,12 @@ assert.deepEqual([cropSeries[3].observations.at(-1).low,cropSeries[3].observatio
 assert.deepEqual([cropSeries[4].observations.at(-1).low,cropSeries[4].observations.at(-1).high],[73000,83000]);
 assert.ok(cropSeries[3].name.includes('không nêu vùng'));
 assert.equal(officialValid({...cropSeries[0],observations:[{...cropSeries[0].observations[0],sourceUrl:'https://socongthuong.daklak.gov.vn.evil.example/x'}]}).length,0);
+
+const avocado=market.officialAgriHistory.filter(s=>s.productKey==='avocado');
+assert.equal(avocado.length,5);
+for(const s of avocado){assert.equal(s.frequency,'bulletin');assert.equal(s.valueType,'range');assert.equal(s.unit,'đồng/kg');assert.equal(s.observations.length,13);assert.equal(s.observations[0].date,'2026-02-12');assert.equal(s.observations.at(-1).date,'2026-12-29');assert.equal(officialValid(s).length,13);}
+assert.deepEqual(avocado.map(s=>[s.observations.at(-1).low,s.observations.at(-1).high]),[[18000,35000],[25000,45000],[18000,35000],[35000,55000],[35000,55000]]);
+assert.deepEqual(avocado.map(s=>[s.observations.find(o=>o.date==='2026-08-07').low,s.observations.find(o=>o.date==='2026-08-07').high]),[[18000,35000],[25000,40000],[20000,35000],[35000,55000],[35000,55000]]);
 
 const retailFood=market.officialAgriHistory.filter(s=>s.name.includes('khoảng giá khảo sát bán lẻ')||s.name.includes('nguyên liệu thức ăn chăn nuôi · bình quân kỳ tháng')||s.name.includes('Thanh Hóa · giá khảo sát chợ/siêu thị'));
 assert.deepEqual(retailFood.map(s=>[s.productKey,s.observations.length]),[['vegetables',9],['vegetables',9],['vegetables',4],['soy',3],['watermelon',3],['fruit-retail',2],['corn',3],['corn',1],['soy',1]]);

@@ -10425,6 +10425,581 @@
           "evidenceLocator": "Đoạn giá sản phẩm từ cây có hạt, mức giá ghi trực tiếp tại điểm chợ/siêu thị phường Hạc Thành; mốc cuối tháng, không phải ngày giao dịch"
         }
       ]
+    },
+    {
+      "productKey": "avocado",
+      "name": "Bơ sáp · giá bán lẻ trong nước (không nêu vùng)",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Công Thương Đắk Lắk · bản tin giá tham khảo",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-02-12",
+          "low": 30000,
+          "high": 50000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-02-2026-6151.html",
+          "periodLabel": "Bản tin 12/02/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ sáp, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-03-02",
+          "low": 30000,
+          "high": 50000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-03-2026-6164.html",
+          "periodLabel": "Bản tin 02/03/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ sáp, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-04-03",
+          "low": 30000,
+          "high": 50000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-4-2026-6214.html",
+          "periodLabel": "Bản tin 03/04/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ sáp, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-05-04",
+          "low": 30000,
+          "high": 50000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-5-2026-6252.html",
+          "periodLabel": "Bản tin 04/05/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ sáp, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-06-05",
+          "low": 30000,
+          "high": 50000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html",
+          "periodLabel": "Bản tin 05/06/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ sáp, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-07-10",
+          "low": 30000,
+          "high": 50000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-7-2026-6357.html",
+          "periodLabel": "Bản tin 10/07/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ sáp, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-08-07",
+          "low": 18000,
+          "high": 35000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html",
+          "periodLabel": "Bản tin 07/08/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ sáp, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-09-09",
+          "low": 18000,
+          "high": 35000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html",
+          "periodLabel": "Bản tin 09/09/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ sáp, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-10-21",
+          "low": 18000,
+          "high": 35000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-10-2026-6562.html",
+          "periodLabel": "Bản tin 21/10/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ sáp, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-11-19",
+          "low": 18000,
+          "high": 35000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html",
+          "periodLabel": "Bản tin 19/11/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ sáp, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-23",
+          "low": 18000,
+          "high": 35000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-12-2026-6689.html",
+          "periodLabel": "Bản tin 23/12/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ sáp, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-28",
+          "low": 18000,
+          "high": 35000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-28-12-2026-6707.html",
+          "periodLabel": "Bản tin 28/12/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ sáp, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-29",
+          "low": 18000,
+          "high": 35000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html",
+          "periodLabel": "Bản tin 29/12/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ sáp, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "avocado",
+      "name": "Bơ Booth · giá bán lẻ trong nước (không nêu vùng)",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Công Thương Đắk Lắk · bản tin giá tham khảo",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-02-12",
+          "low": 40000,
+          "high": 60000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-02-2026-6151.html",
+          "periodLabel": "Bản tin 12/02/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Booth, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-03-02",
+          "low": 40000,
+          "high": 60000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-03-2026-6164.html",
+          "periodLabel": "Bản tin 02/03/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Booth, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-04-03",
+          "low": 40000,
+          "high": 60000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-4-2026-6214.html",
+          "periodLabel": "Bản tin 03/04/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Booth, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-05-04",
+          "low": 40000,
+          "high": 60000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-5-2026-6252.html",
+          "periodLabel": "Bản tin 04/05/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Booth, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-06-05",
+          "low": 40000,
+          "high": 60000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html",
+          "periodLabel": "Bản tin 05/06/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Booth, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-07-10",
+          "low": 40000,
+          "high": 60000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-7-2026-6357.html",
+          "periodLabel": "Bản tin 10/07/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Booth, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-08-07",
+          "low": 25000,
+          "high": 40000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html",
+          "periodLabel": "Bản tin 07/08/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Booth, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-09-09",
+          "low": 25000,
+          "high": 40000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html",
+          "periodLabel": "Bản tin 09/09/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Booth, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-10-21",
+          "low": 30000,
+          "high": 50000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-10-2026-6562.html",
+          "periodLabel": "Bản tin 21/10/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Booth, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-11-19",
+          "low": 30000,
+          "high": 50000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html",
+          "periodLabel": "Bản tin 19/11/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Booth, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-23",
+          "low": 30000,
+          "high": 50000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-12-2026-6689.html",
+          "periodLabel": "Bản tin 23/12/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Booth, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-28",
+          "low": 25000,
+          "high": 45000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-28-12-2026-6707.html",
+          "periodLabel": "Bản tin 28/12/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Booth, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-29",
+          "low": 25000,
+          "high": 45000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html",
+          "periodLabel": "Bản tin 29/12/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Booth, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "avocado",
+      "name": "Bơ 034 · giá bán lẻ trong nước (không nêu vùng)",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Công Thương Đắk Lắk · bản tin giá tham khảo",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-02-12",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-02-2026-6151.html",
+          "periodLabel": "Bản tin 12/02/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ 034, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-03-02",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-03-2026-6164.html",
+          "periodLabel": "Bản tin 02/03/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ 034, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-04-03",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-4-2026-6214.html",
+          "periodLabel": "Bản tin 03/04/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ 034, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-05-04",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-5-2026-6252.html",
+          "periodLabel": "Bản tin 04/05/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ 034, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-06-05",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html",
+          "periodLabel": "Bản tin 05/06/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ 034, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-07-10",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-7-2026-6357.html",
+          "periodLabel": "Bản tin 10/07/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ 034, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-08-07",
+          "low": 20000,
+          "high": 35000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html",
+          "periodLabel": "Bản tin 07/08/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ 034, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-09-09",
+          "low": 20000,
+          "high": 35000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html",
+          "periodLabel": "Bản tin 09/09/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ 034, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-10-21",
+          "low": 18000,
+          "high": 30000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-10-2026-6562.html",
+          "periodLabel": "Bản tin 21/10/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ 034, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-11-19",
+          "low": 18000,
+          "high": 30000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html",
+          "periodLabel": "Bản tin 19/11/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ 034, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-23",
+          "low": 18000,
+          "high": 30000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-12-2026-6689.html",
+          "periodLabel": "Bản tin 23/12/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ 034, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-28",
+          "low": 18000,
+          "high": 35000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-28-12-2026-6707.html",
+          "periodLabel": "Bản tin 28/12/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ 034, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-29",
+          "low": 18000,
+          "high": 35000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html",
+          "periodLabel": "Bản tin 29/12/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ 034, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "avocado",
+      "name": "Bơ Hass · giá bán lẻ trong nước (không nêu vùng)",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Công Thương Đắk Lắk · bản tin giá tham khảo",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-02-12",
+          "low": 50000,
+          "high": 70000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-02-2026-6151.html",
+          "periodLabel": "Bản tin 12/02/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Hass, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-03-02",
+          "low": 50000,
+          "high": 70000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-03-2026-6164.html",
+          "periodLabel": "Bản tin 02/03/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Hass, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-04-03",
+          "low": 50000,
+          "high": 70000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-4-2026-6214.html",
+          "periodLabel": "Bản tin 03/04/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Hass, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-05-04",
+          "low": 50000,
+          "high": 70000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-5-2026-6252.html",
+          "periodLabel": "Bản tin 04/05/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Hass, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-06-05",
+          "low": 50000,
+          "high": 70000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html",
+          "periodLabel": "Bản tin 05/06/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Hass, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-07-10",
+          "low": 50000,
+          "high": 70000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-7-2026-6357.html",
+          "periodLabel": "Bản tin 10/07/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Hass, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-08-07",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html",
+          "periodLabel": "Bản tin 07/08/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Hass, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-09-09",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html",
+          "periodLabel": "Bản tin 09/09/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Hass, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-10-21",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-10-2026-6562.html",
+          "periodLabel": "Bản tin 21/10/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Hass, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-11-19",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html",
+          "periodLabel": "Bản tin 19/11/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Hass, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-23",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-12-2026-6689.html",
+          "periodLabel": "Bản tin 23/12/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Hass, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-28",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-28-12-2026-6707.html",
+          "periodLabel": "Bản tin 28/12/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Hass, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-29",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html",
+          "periodLabel": "Bản tin 29/12/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Hass, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "avocado",
+      "name": "Bơ Pinkerton · giá bán lẻ trong nước (không nêu vùng)",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Công Thương Đắk Lắk · bản tin giá tham khảo",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-02-12",
+          "low": 60000,
+          "high": 80000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-02-2026-6151.html",
+          "periodLabel": "Bản tin 12/02/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Pinkerton, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-03-02",
+          "low": 60000,
+          "high": 80000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-03-2026-6164.html",
+          "periodLabel": "Bản tin 02/03/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Pinkerton, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-04-03",
+          "low": 60000,
+          "high": 80000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-4-2026-6214.html",
+          "periodLabel": "Bản tin 03/04/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Pinkerton, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-05-04",
+          "low": 60000,
+          "high": 80000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-5-2026-6252.html",
+          "periodLabel": "Bản tin 04/05/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Pinkerton, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-06-05",
+          "low": 60000,
+          "high": 80000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html",
+          "periodLabel": "Bản tin 05/06/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Pinkerton, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-07-10",
+          "low": 60000,
+          "high": 80000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-7-2026-6357.html",
+          "periodLabel": "Bản tin 10/07/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Pinkerton, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-08-07",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html",
+          "periodLabel": "Bản tin 07/08/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Pinkerton, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-09-09",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html",
+          "periodLabel": "Bản tin 09/09/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Pinkerton, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-10-21",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-10-2026-6562.html",
+          "periodLabel": "Bản tin 21/10/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Pinkerton, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-11-19",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html",
+          "periodLabel": "Bản tin 19/11/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Pinkerton, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-23",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-12-2026-6689.html",
+          "periodLabel": "Bản tin 23/12/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Pinkerton, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-28",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-28-12-2026-6707.html",
+          "periodLabel": "Bản tin 28/12/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Pinkerton, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-29",
+          "low": 35000,
+          "high": 55000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html",
+          "periodLabel": "Bản tin 29/12/2026",
+          "evidenceLocator": "Mục giá bơ trong nước, Bơ Pinkerton, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
+        }
+      ]
     }
   ]
 }
