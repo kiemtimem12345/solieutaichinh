@@ -461,7 +461,8 @@
             {
               "label": "Rau củ bán lẻ",
               "embed": "https://www.thitruonghanghoa.com/nhung/gia-rau-cu-hom-nay",
-              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-rau-cu-hom-nay"
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-rau-cu-hom-nay",
+            "officialKey": "vegetables"
             },
             {
               "label": "Đậu nành (đậu tương)",
@@ -493,7 +494,8 @@
             {
               "label": "Trái cây bán lẻ",
               "embed": "https://www.thitruonghanghoa.com/nhung/gia-trai-cay-hom-nay",
-              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-trai-cay-hom-nay"
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-trai-cay-hom-nay",
+            "officialKey": "fruit-retail"
             },
             {
               "label": "Bơ",
