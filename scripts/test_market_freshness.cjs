@@ -157,7 +157,7 @@ assert.equal(items.filter(i=>i.officialKey).map(i=>i.officialKey).join(','),'ste
 for(const key of ['rice','shrimp','hog','seafood','fertilizer','steel','cement','sand','stone','brick'])assert.ok(market.officialAgriHistory.some(s=>s.productKey===key));
 
 const cropSeries=market.officialAgriHistory.filter(s=>s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'&&['rubber','cashew','cacao','macadamia'].includes(s.productKey));
-assert.deepEqual(cropSeries.map(s=>[s.productKey,s.observations.length]),[['rubber',75],['cashew',38],['cashew',37],['cacao',73],['macadamia',72]]);
+assert.deepEqual(cropSeries.map(s=>[s.productKey,s.observations.length]),[['rubber',76],['cashew',39],['cashew',37],['cacao',74],['macadamia',73]]);
 for(const s of cropSeries) {
  assert.equal(s.frequency,'bulletin');assert.equal(officialValid(s).length,s.observations.length);
  assert.ok(s.observations.every(o=>o.sourceUrl.startsWith('https://socongthuong.daklak.gov.vn/')&&o.periodLabel.startsWith('Bản tin ')&&o.evidenceLocator.includes('không xác nhận ngày giao dịch')));
@@ -173,13 +173,13 @@ assert.equal(officialValid({...cropSeries[0],observations:[{...cropSeries[0].obs
 
 const avocado=market.officialAgriHistory.filter(s=>s.productKey==='avocado');
 assert.equal(avocado.length,5);
-for(const s of avocado){assert.equal(s.frequency,'bulletin');assert.equal(s.valueType,'range');assert.equal(s.unit,'đồng/kg');assert.equal(s.observations.length,72);assert.equal(s.observations[0].date,'2026-02-05');assert.equal(s.observations.at(-1).date,'2026-12-29');assert.equal(officialValid(s).length,72);}
+for(const s of avocado){assert.equal(s.frequency,'bulletin');assert.equal(s.valueType,'range');assert.equal(s.unit,'đồng/kg');assert.equal(s.observations.length,73);assert.equal(s.observations[0].date,'2026-02-05');assert.equal(s.observations.at(-1).date,'2026-12-29');assert.equal(officialValid(s).length,73);}
 assert.deepEqual(avocado.map(s=>[s.observations.at(-1).low,s.observations.at(-1).high]),[[18000,35000],[25000,45000],[18000,35000],[35000,55000],[35000,55000]]);
 assert.deepEqual(avocado.map(s=>[s.observations.find(o=>o.date==='2026-08-07').low,s.observations.find(o=>o.date==='2026-08-07').high]),[[18000,35000],[25000,40000],[20000,35000],[35000,55000],[35000,55000]]);
 
 const addedCommodity=market.officialAgriHistory.filter(s=>s.productKey==='honey'||s.productKey==='mango'||(['banana','coconut','chili'].includes(s.productKey)&&s.frequency==='bulletin'&&!s.sourceName.includes('giá tham khảo theo bản tin'))||(['coffee','pepper','durian'].includes(s.productKey)&&s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'));
-assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',74],['honey',74],['coffee',75],['pepper',75],['durian',44],['durian',11],['durian',41],['durian',14],['mango',20],['mango',5],['banana',1],['coconut',1],['chili',1]]);
-assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=1454);
+assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',75],['honey',75],['coffee',76],['pepper',76],['durian',44],['durian',11],['durian',41],['durian',14],['mango',20],['mango',5],['banana',1],['coconut',1],['chili',1]]);
+assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=1467);
 for(const s of addedCommodity){
  assert.equal(officialValid(s).length,s.observations.length);
  assert.ok(s.observations.every(o=>o.evidenceLocator&&o.periodLabel));
