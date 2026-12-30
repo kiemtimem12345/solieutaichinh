@@ -66,7 +66,7 @@ const refs=items.filter(i=>i.referenceId);
 assert.equal(embeds.length,19);
 assert.equal(new Set(embeds.map(x=>x.embed)).size,19);
 assert.equal(refs.length,2);
-for(const g of categoryRegistry){assert.ok(html.includes('data-domestic-category="'+g.id+'"'));for(const item of g.items){if(item.embed){assert.ok(item.embed.startsWith('https://www.thitruonghanghoa.com/nhung/'));assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam'));assert.ok(!item.referenceId);}else if(item.retailMode){assert.ok(['lpg','lng','gold'].includes(item.retailMode));assert.ok(item.source.startsWith('https://'));assert.ok(!item.referenceId);}else if(item.agriKey&&!item.referenceId){assert.ok(item.agriUrl.startsWith('https://banggianongsan.com/'));assert.equal(item.source,item.agriUrl);}else{assert.ok(item.referenceId);assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-hang-hoa/'));const r=rows.find(r=>r.id===item.referenceId);assert.ok(r&&r.scope==='global'&&r.isRealtime===false&&r.priceType==='monthly_average');}}}
+for(const g of categoryRegistry){assert.ok(html.includes('data-domestic-category="'+g.id+'"'));for(const item of g.items){if(item.embed){assert.ok(item.embed.startsWith('https://www.thitruonghanghoa.com/nhung/'));assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam'));assert.ok(!item.referenceId);}else if(item.retailMode){assert.ok(['lpg','lng','gold'].includes(item.retailMode));assert.ok(item.source.startsWith('https://'));assert.ok(!item.referenceId);}else if(item.agriKey&&!item.referenceId){assert.ok(item.agriUrl.startsWith('https://banggianongsan.com/'));assert.equal(item.source,item.agriUrl);}else if(item.officialKey&&!item.referenceId){assert.ok(/^https:\/\/(socongthuong\.daklak\.gov\.vn|thitruongnongsan\.gov\.vn)\//.test(item.source));assert.ok(!item.agriUrl);}else{assert.ok(item.referenceId);assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-hang-hoa/'));const r=rows.find(r=>r.id===item.referenceId);assert.ok(r&&r.scope==='global'&&r.isRealtime===false&&r.priceType==='monthly_average');}}}
 assert.ok(html.includes('id="domesticProductButtons"'));
 assert.ok(!html.includes('id="domesticProductSelect"'));
 assert.ok(js.includes('setupDomesticCommodityCategories();'));
@@ -153,10 +153,10 @@ for(const series of market.officialAgriHistory){
  assert.equal(new Set(series.observations.map(o=>o.date)).size,series.observations.length);
  assert.ok(series.observations.every(o=>o.date.startsWith('2026-')));
 }
-assert.equal(items.filter(i=>i.officialKey).map(i=>i.officialKey).join(','),'steel,cement,sand,stone,brick,hog,seafood,shrimp,vegetables,fruit-retail');
+assert.equal(items.filter(i=>i.officialKey).map(i=>i.officialKey).join(','),'steel,cement,sand,stone,brick,hog,seafood,shrimp,honey,vegetables,fruit-retail,mango');
 for(const key of ['rice','shrimp','hog','seafood','fertilizer','steel','cement','sand','stone','brick'])assert.ok(market.officialAgriHistory.some(s=>s.productKey===key));
 
-const cropSeries=market.officialAgriHistory.filter(s=>s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'&&s.productKey!=='avocado');
+const cropSeries=market.officialAgriHistory.filter(s=>s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'&&['rubber','cashew','cacao','macadamia'].includes(s.productKey));
 assert.deepEqual(cropSeries.map(s=>[s.productKey,s.observations.length]),[['rubber',12],['cashew',7],['cashew',5],['cacao',12],['macadamia',12]]);
 for(const s of cropSeries) {
  assert.equal(s.frequency,'bulletin');assert.equal(officialValid(s).length,s.observations.length);
@@ -177,6 +177,23 @@ for(const s of avocado){assert.equal(s.frequency,'bulletin');assert.equal(s.valu
 assert.deepEqual(avocado.map(s=>[s.observations.at(-1).low,s.observations.at(-1).high]),[[18000,35000],[25000,45000],[18000,35000],[35000,55000],[35000,55000]]);
 assert.deepEqual(avocado.map(s=>[s.observations.find(o=>o.date==='2026-08-07').low,s.observations.find(o=>o.date==='2026-08-07').high]),[[18000,35000],[25000,40000],[20000,35000],[35000,55000],[35000,55000]]);
 
+const addedCommodity=market.officialAgriHistory.filter(s=>s.productKey==='honey'||s.productKey==='mango'||['banana','coconut','chili'].includes(s.productKey)||(['coffee','pepper','durian'].includes(s.productKey)&&s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'));
+assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',13],['honey',13],['coffee',13],['pepper',13],['durian',6],['durian',3],['durian',7],['durian',2],['mango',13],['mango',2],['banana',1],['coconut',1],['chili',1]]);
+assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=379);
+for(const s of addedCommodity){
+ assert.equal(officialValid(s).length,s.observations.length);
+ assert.ok(s.observations.every(o=>o.evidenceLocator&&o.periodLabel));
+ assert.equal(officialValid({...s,observations:[{...s.observations[0],sourceUrl:s.observations[0].sourceUrl.replace('.gov.vn/','.gov.vn.evil.example/')}]}).length,0);
+}
+assert.deepEqual(addedCommodity.slice(0,2).map(s=>[s.unit,s.observations.at(-1).low,s.observations.at(-1).high]),[['đồng/lít',250000,450000],['đồng/lít',250000,400000]]);
+assert.deepEqual(addedCommodity.slice(2,4).map(s=>s.observations.at(-1).value),[74600,133500]);
+assert.deepEqual(addedCommodity.slice(4,8).map(s=>s.valueType),['range','point','range','point']);
+assert.equal(addedCommodity[5].observations.at(-1).value,87000);
+assert.deepEqual([addedCommodity[6].observations.at(-1).low,addedCommodity[6].observations.at(-1).high],[50000,70000]);
+assert.equal(addedCommodity[8].observations.at(-1).value,23500);
+assert.deepEqual(addedCommodity[9].observations.map(o=>o.value),[24136,20048]);
+assert.equal(addedCommodity[11].unit,'đồng/chục 12 trái');
+assert.deepEqual(addedCommodity.slice(-3).map(s=>[s.observations[0].low,s.observations[0].high]),[[16000,18000],[20000,35000],[20000,25000]]);
 const retailFood=market.officialAgriHistory.filter(s=>s.name.includes('khoảng giá khảo sát bán lẻ')||s.name.includes('nguyên liệu thức ăn chăn nuôi · bình quân kỳ tháng')||s.name.includes('Thanh Hóa · giá khảo sát chợ/siêu thị'));
 assert.deepEqual(retailFood.map(s=>[s.productKey,s.observations.length]),[['vegetables',9],['vegetables',9],['vegetables',4],['soy',3],['watermelon',3],['fruit-retail',2],['corn',3],['corn',1],['soy',1]]);
 for(const s of retailFood)assert.equal(officialValid(s).length,s.observations.length);

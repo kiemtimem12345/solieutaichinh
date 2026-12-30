@@ -1476,6 +1476,11 @@
         "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-tom-hom-nay",
         "retailReference": true,
         "officialKey": "shrimp"
+      },
+      {
+        "label": "Mật ong",
+        "source": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/",
+        "officialKey": "honey"
       }
     ],
     "links": []
@@ -1571,6 +1576,11 @@
         "source": "https://banggianongsan.com/gia-chuoi/",
         "agriKey": "banana",
         "agriUrl": "https://banggianongsan.com/gia-chuoi/"
+      },
+      {
+        "label": "Xoài",
+        "source": "https://thitruongnongsan.gov.vn/images/users/4/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2047.2026.pdf#page=4",
+        "officialKey": "mango"
       }
     ],
     "links": []
@@ -1624,7 +1634,7 @@
     const start=today.slice(0,4)+'-01-01',range=series.valueType==='range';
     if(series.scope!=='domestic'||!Array.isArray(series.observations))return [];
     const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(Date.parse(d)).toISOString().slice(0,10)===d;
-    const approved=/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn|stc\.dongnai\.gov\.vn|www\.nso\.gov\.vn|thongkecantho\.nso\.gov\.vn|dongthap\.gov\.vn|stc\.angiang\.gov\.vn|datafiles\.nghean\.gov\.vn|kinhtexaydung\.gov\.vn|khuyennonghanoi\.gov\.vn|socongthuong\.daklak\.gov\.vn|chicucclcbpttt\.lamdong\.gov\.vn|trungtamtuvanquyhoach\.gov\.vn)\//;
+    const approved=/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn|stc\.dongnai\.gov\.vn|www\.nso\.gov\.vn|thongkecantho\.nso\.gov\.vn|dongthap\.gov\.vn|stc\.angiang\.gov\.vn|datafiles\.nghean\.gov\.vn|kinhtexaydung\.gov\.vn|khuyennonghanoi\.gov\.vn|socongthuong\.daklak\.gov\.vn|chicucclcbpttt\.lamdong\.gov\.vn|trungtamtuvanquyhoach\.gov\.vn|bauham\.dongnai\.gov\.vn|portal\.vinhlong\.gov\.vn|mauson\.langson\.gov\.vn)\//;
     return series.observations.filter(o=>validDate(o.date)&&o.date>=start&&o.date<=today&&(!o.periodStart||(validDate(o.periodStart)&&o.periodStart<=o.date))&&approved.test(o.sourceUrl||'')&&(range?(Number.isFinite(o.low)&&Number.isFinite(o.high)&&o.low>0&&o.low<=o.high&&o.value===undefined):(Number.isFinite(o.value)&&o.value>0&&o.low===undefined&&o.high===undefined))).sort((a,b)=>a.date.localeCompare(b.date));
   }
   function officialPeriodLabel(o,frequency){
@@ -1708,8 +1718,8 @@
         retailFrame.src=retailFrame.dataset.src;
       }
       source.href=item.source;
-      source.textContent=item.label+(item.referenceId?' – giá thế giới trực tuyến tại nguồn':item.embed?' – Thị Trường Hàng Hóa':' – Bảng Giá Nông Sản');
-      sourceNote.textContent=item.referenceId?'Mở bảng giá thế giới gốc; không phải giá tại Việt Nam.':'Ngày và đơn vị theo bảng nguồn; không nội suy khi thiếu giá.';
+      source.textContent=item.label+(item.referenceId?' – giá thế giới trực tuyến tại nguồn':item.embed?' – Thị Trường Hàng Hóa':item.officialKey?' – nguồn công bố':' – Bảng Giá Nông Sản');
+      sourceNote.textContent=item.referenceId?'Mở bảng giá thế giới gốc; không phải giá tại Việt Nam.':item.officialKey&&!item.embed?'Mở nguồn công bố; các kỳ đã xác minh nằm trong biểu đồ, không phải giá trực tuyến.':'Ngày và đơn vị theo bảng nguồn; không nội suy khi thiếu giá.';
     }
     function selectGroup(id){
       const next=DOMESTIC_COMMODITY_GROUPS.find(g=>g.id===id);if(!next)return;group=next;
