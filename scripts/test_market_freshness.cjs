@@ -66,7 +66,7 @@ const refs=items.filter(i=>i.referenceId);
 assert.equal(embeds.length,19);
 assert.equal(new Set(embeds.map(x=>x.embed)).size,19);
 assert.equal(refs.length,2);
-for(const g of categoryRegistry){assert.ok(html.includes('data-domestic-category="'+g.id+'"'));for(const item of g.items){if(item.embed){assert.ok(item.embed.startsWith('https://www.thitruonghanghoa.com/nhung/'));assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam'));assert.ok(!item.referenceId);}else if(item.retailMode){assert.ok(['lpg','lng','gold'].includes(item.retailMode));assert.ok(item.source.startsWith('https://'));assert.ok(!item.referenceId);}else{assert.ok(item.referenceId);assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-hang-hoa/'));const r=rows.find(r=>r.id===item.referenceId);assert.ok(r&&r.scope==='global'&&r.isRealtime===false&&r.priceType==='monthly_average');}}}
+for(const g of categoryRegistry){assert.ok(html.includes('data-domestic-category="'+g.id+'"'));for(const item of g.items){if(item.embed){assert.ok(item.embed.startsWith('https://www.thitruonghanghoa.com/nhung/'));assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam'));assert.ok(!item.referenceId);}else if(item.retailMode){assert.ok(['lpg','lng','gold'].includes(item.retailMode));assert.ok(item.source.startsWith('https://'));assert.ok(!item.referenceId);}else if(item.agriKey&&!item.referenceId){assert.ok(item.agriUrl.startsWith('https://banggianongsan.com/'));assert.equal(item.source,item.agriUrl);}else if(item.officialKey&&!item.referenceId){assert.ok(/^https:\/\/(socongthuong\.daklak\.gov\.vn|thitruongnongsan\.gov\.vn)\//.test(item.source));assert.ok(!item.agriUrl);}else{assert.ok(item.referenceId);assert.ok(item.source.startsWith('https://www.thitruonghanghoa.com/gia-hang-hoa/'));const r=rows.find(r=>r.id===item.referenceId);assert.ok(r&&r.scope==='global'&&r.isRealtime===false&&r.priceType==='monthly_average');}}}
 assert.ok(html.includes('id="domesticProductButtons"'));
 assert.ok(!html.includes('id="domesticProductSelect"'));
 assert.ok(js.includes('setupDomesticCommodityCategories();'));
@@ -76,7 +76,7 @@ for(const g of categoryRegistry)assert.equal(g.items.filter(x=>x.embed).map(x=>x
 assert.ok(!html.includes('data-domestic-category="overview"')&&!html.includes('data-domestic-category="other"'));
 assert.equal(JSON.stringify(categoryRegistry),JSON.stringify(JSON.parse(fs.readFileSync('config/market-economic-source-routing.json','utf8')).commodity_daily.domestic_groups.groups));
 assert.equal(categoryRegistry.find(g=>g.id==='meat-seafood').name,'Chăn nuôi – thủy sản');
-assert.equal(categoryRegistry.find(g=>g.id==='food').items.map(i=>i.label).join(','),'Lúa gạo,Rau củ bán lẻ,Đậu nành (đậu tương),Ngô (bắp)');
+assert.equal(categoryRegistry.find(g=>g.id==='food').items.map(i=>i.label).join(','),'Lúa gạo,Rau củ bán lẻ,Đậu nành (đậu tương),Ngô (bắp),Khoai lang');
 assert.equal(refs.map(i=>i.referenceId).join(','),'wb-monthly-soybeans,wb-monthly-maize');
 assert.ok(categoryRegistry.find(g=>g.id==='meat-seafood').items.find(i=>i.retailReference).embed.endsWith('gia-tom-hom-nay'));
 assert.ok(html.includes('>Chăn nuôi – thủy sản</button>')&&html.includes('>Lương thực</button>')&&html.includes('>Trái cây</button>'));
@@ -97,7 +97,7 @@ const wb=rows.filter(r=>String(r.id).startsWith('wb-monthly-'));
 assert.equal(wb.length,60);
 assert.equal(new Set(wb.map(r=>r.id)).size,60);
 assert.deepEqual(Object.fromEntries(['agriculture','metals','energy','materials','meat-seafood'].map(g=>[g,wb.filter(r=>r.group===g).length])),{agriculture:29,metals:10,energy:8,materials:10,'meat-seafood':3});
-for(const r of wb){assert.equal(r.scope,'global');assert.equal(r.isRealtime,false);assert.equal(r.priceType,'monthly_average');assert.equal(r.frequency,'monthly');assert.ok(r.sourceUrl.startsWith('https://thedocs.worldbank.org/'));assert.ok(r.referenceUrl.startsWith('https://www.thitruonghanghoa.com/'));assert.equal(r.releaseDate,'2026-12-02');assert.deepEqual(r.observations.map(o=>o.date),['2026-09-30','2026-10-31','2026-11-30']);assert.ok(r.observations.every(o=>Number.isFinite(o.value)&&o.value>0));assert.equal(r.value,r.observations.at(-1).value);assert.equal(r.date,r.observations.at(-1).date);}
+for(const r of wb){assert.equal(r.scope,'global');assert.equal(r.isRealtime,false);assert.equal(r.priceType,'monthly_average');assert.equal(r.frequency,'monthly');assert.ok(r.sourceUrl.startsWith('https://thedocs.worldbank.org/'));assert.ok(r.referenceUrl.startsWith('https://www.thitruonghanghoa.com/'));assert.equal(r.releaseDate,'2026-12-02');assert.deepEqual(r.observations.map(o=>o.date),Array.from({length:11},(_,i)=>new Date(Date.UTC(2026,i+1,0)).toISOString().slice(0,10)));assert.ok(r.observations.every(o=>Number.isFinite(o.value)&&o.value>0));assert.ok(r.observations.slice(0,8).every(o=>o.sourceUrl.startsWith('https://thedocs.worldbank.org/')&&o.releaseDate>o.date));assert.equal(r.value,r.observations.at(-1).value);assert.equal(r.date,r.observations.at(-1).date);}
 for(const [id,value,unit] of [['urea',414.4,'USD/tấn'],['nickel',15646,'USD/tấn'],['gas-eu',28.37,'USD/MMBtu'],['rubber-tsr20',2.42,'USD/kg'],['plywood',343.4,'US cent/tấm']]){const r=wb.find(x=>x.id==='wb-monthly-'+id);assert.equal(r.value,value);assert.equal(r.unit,unit);}
 // Remove the standalone global monthly and online panels, preserving the snapshot and domestic food references.
 for(const marker of ['commodity-global-column','global-reference-panel','globalCommodityReference','globalCommodityReferenceStatus','globalReferenceRelease','globalReferenceOfficialSource','globalOnlineQuotes','globalOnlineQuotesStatus','data-global-reference-group','Giá hàng hóa thế giới · trực tuyến / theo tháng','Giá hàng hóa thế giới trực tuyến']){
@@ -123,3 +123,166 @@ for(const key of ["corporate-bonds-property","agri-exports-rubber","agri-imports
 
 assert.deepEqual(Array.from(items.filter(i=>i.retailMode).map(i=>i.retailMode)),['lpg','lng','gold']);
 assert.ok(html.includes('id="dailyRetailMarket"'));
+
+// Bounded local agricultural history: source routes, distinct bounds and missing days.
+const agriHistoryCode=js.slice(js.indexOf('  function agriHistoryPoints('),js.indexOf('  function renderAgriPriceHistory('));
+const agriPointTest=vm.runInNewContext(agriHistoryCode+"\nagriHistoryPoints({observations:[{date:'2026-12-25',low:10,high:20,sourceUrl:'https://banggianongsan.com/'},{date:'2026-12-27',low:11,high:21,sourceUrl:'https://banggianongsan.com/'},{date:'2027-01-01',low:1,high:2,sourceUrl:'https://banggianongsan.com/'}]},'2026-12-29')",{goldDayOffset:(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10)});
+assert.equal(agriPointTest.rows.length,2);assert.equal(agriPointTest.points.length,3);assert.equal(agriPointTest.points[1].row,null);
+assert.equal(items.filter(i=>i.agriKey).length,21);assert.equal(new Set(items.filter(i=>i.agriKey).map(i=>i.agriKey)).size,21);
+assert.ok(html.includes('id="domesticAgriHistory"'));
+const lineCode=js.slice(js.indexOf('  function commodityObservationLine('),js.indexOf('  function agriHistoryPoints('));
+const observationLine=vm.runInNewContext(lineCode+'\ncommodityObservationLine()');
+assert.equal(observationLine.showLine,true);assert.equal(observationLine.spanGaps,true);assert.equal(observationLine.tension,0);
+const dash=(p0DataIndex,p1DataIndex,skip=false)=>Array.from(observationLine.segment.borderDash({p0:{skip},p1:{skip:false},p0DataIndex,p1DataIndex}));
+assert.deepEqual(dash(10,11),[]);assert.deepEqual(dash(10,12),[5,4]);assert.deepEqual(dash(10,11,true),[5,4]);
+assert.equal((js.match(/\.\.\.commodityObservationLine\(\)/g)||[]).length,3);
+require('node:child_process').execFileSync('python',['scripts/sync_agri_reference.py','--self-test'],{stdio:'inherit'});
+
+const market=JSON.parse(fs.readFileSync('data/market-prices.json','utf8'));
+assert.ok(market.officialAgriHistory.length>=8);
+for(const [key,freq,date,value] of [['watermelon','monthly','2026-01-31',11680],['watermelon','monthly','2026-07-31',10534],['dragonfruit','monthly','2026-01-31',22267],['dragonfruit','monthly','2026-07-31',13000],['watermelon','weekly','2026-01-16',9833],['watermelon','weekly','2026-02-27',9167],['durian','weekly','2026-01-16',61417],['durian','weekly','2026-02-27',78167],['durian','weekly','2026-11-27',60833],['durian','weekly','2026-12-04',64167],['dragonfruit','weekly','2026-01-16',17500],['dragonfruit','weekly','2026-02-27',23000],['dragonfruit','weekly','2026-11-27',16000],['dragonfruit','weekly','2026-12-04',16500]]){
+ assert.ok(market.officialAgriHistory.some(s=>s.productKey===key&&s.frequency===freq&&s.observations.some(o=>o.date===date&&o.value===value&&o.sourceUrl.startsWith('https://thitruongnongsan.gov.vn/'))),key+' '+freq+' '+date+' preserved');
+}
+assert.ok(market.retailQuotes.some(r=>r.id==='lpg-pvgas-hn-45'&&r.date==='2026-12-29'&&r.value===2461515));
+assert.ok(market.goldDailyHistory.some(r=>r.id==='gold-sjc-hcm-benchmark'&&r.date==='2026-12-29'&&r.buy===130400000&&r.sell===134400000));
+assert.ok(market.agriPriceHistory.some(r=>r.productKey==='fertilizer'&&r.observations.some(o=>o.date==='2026-12-29')));
+const officialCode=js.slice(js.indexOf('  function officialHistoryRows('),js.indexOf('  function renderOfficialAgriHistory('));
+const officialValid=(s,today='2026-12-30')=>vm.runInNewContext(officialCode+'\nofficialHistoryRows(series,today)',{series:s,today});
+for(const series of market.officialAgriHistory){
+ assert.equal(series.scope,'domestic');assert.equal(officialValid(series).length,series.observations.length,series.name+' source/date/values');
+ assert.equal(new Set(series.observations.map(o=>o.date)).size,series.observations.length);
+ assert.ok(series.observations.every(o=>o.date.startsWith('2026-')));
+}
+assert.equal(items.filter(i=>i.officialKey).map(i=>i.officialKey).join(','),'steel,cement,sand,stone,brick,hog,seafood,shrimp,honey,vegetables,fruit-retail,mango');
+for(const key of ['rice','shrimp','hog','seafood','fertilizer','steel','cement','sand','stone','brick'])assert.ok(market.officialAgriHistory.some(s=>s.productKey===key));
+
+const cropSeries=market.officialAgriHistory.filter(s=>s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'&&['rubber','cashew','cacao','macadamia'].includes(s.productKey));
+assert.deepEqual(cropSeries.map(s=>[s.productKey,s.observations.length]),[['rubber',36],['cashew',19],['cashew',16],['cacao',22],['macadamia',22]]);
+for(const s of cropSeries) {
+ assert.equal(s.frequency,'bulletin');assert.equal(officialValid(s).length,s.observations.length);
+ assert.ok(s.observations.every(o=>o.sourceUrl.startsWith('https://socongthuong.daklak.gov.vn/')&&o.periodLabel.startsWith('Bản tin ')&&o.evidenceLocator.includes('không xác nhận ngày giao dịch')));
+}
+assert.equal(cropSeries[0].unit,'đồng/độ TSC/kg');
+assert.equal(cropSeries[0].observations.find(o=>o.date==='2026-07-10').value,545);
+assert.equal(cropSeries[1].observations.at(-1).value,29200);
+assert.deepEqual([cropSeries[2].observations.at(-1).low,cropSeries[2].observations.at(-1).high],[30000,35000]);
+assert.deepEqual([cropSeries[3].observations.at(-1).low,cropSeries[3].observations.at(-1).high],[70000,79000]);
+assert.deepEqual([cropSeries[4].observations.at(-1).low,cropSeries[4].observations.at(-1).high],[73000,83000]);
+assert.ok(cropSeries[3].name.includes('không nêu vùng'));
+assert.equal(officialValid({...cropSeries[0],observations:[{...cropSeries[0].observations[0],sourceUrl:'https://socongthuong.daklak.gov.vn.evil.example/x'}]}).length,0);
+
+const avocado=market.officialAgriHistory.filter(s=>s.productKey==='avocado');
+assert.equal(avocado.length,5);
+for(const s of avocado){assert.equal(s.frequency,'bulletin');assert.equal(s.valueType,'range');assert.equal(s.unit,'đồng/kg');assert.equal(s.observations.length,13);assert.equal(s.observations[0].date,'2026-02-12');assert.equal(s.observations.at(-1).date,'2026-12-29');assert.equal(officialValid(s).length,13);}
+assert.deepEqual(avocado.map(s=>[s.observations.at(-1).low,s.observations.at(-1).high]),[[18000,35000],[25000,45000],[18000,35000],[35000,55000],[35000,55000]]);
+assert.deepEqual(avocado.map(s=>[s.observations.find(o=>o.date==='2026-08-07').low,s.observations.find(o=>o.date==='2026-08-07').high]),[[18000,35000],[25000,40000],[20000,35000],[35000,55000],[35000,55000]]);
+
+const addedCommodity=market.officialAgriHistory.filter(s=>s.productKey==='honey'||s.productKey==='mango'||(['banana','coconut','chili'].includes(s.productKey)&&s.frequency==='bulletin'&&!s.sourceName.includes('giá tham khảo theo bản tin'))||(['coffee','pepper','durian'].includes(s.productKey)&&s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'));
+assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',14],['honey',14],['coffee',36],['pepper',36],['durian',12],['durian',4],['durian',12],['durian',4],['mango',20],['mango',5],['banana',1],['coconut',1],['chili',1]]);
+assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=697);
+for(const s of addedCommodity){
+ assert.equal(officialValid(s).length,s.observations.length);
+ assert.ok(s.observations.every(o=>o.evidenceLocator&&o.periodLabel));
+ assert.equal(officialValid({...s,observations:[{...s.observations[0],sourceUrl:s.observations[0].sourceUrl.replace('.gov.vn/','.gov.vn.evil.example/')}]}).length,0);
+}
+assert.deepEqual(addedCommodity.slice(0,2).map(s=>[s.unit,s.observations.at(-1).low,s.observations.at(-1).high]),[['đồng/lít',250000,450000],['đồng/lít',250000,400000]]);
+assert.deepEqual(addedCommodity.slice(2,4).map(s=>s.observations.at(-1).value),[74600,133500]);
+assert.deepEqual(addedCommodity.slice(4,8).map(s=>s.valueType),['range','point','range','point']);
+assert.equal(addedCommodity[5].observations.at(-1).value,87000);
+assert.deepEqual([addedCommodity[6].observations.at(-1).low,addedCommodity[6].observations.at(-1).high],[50000,70000]);
+assert.equal(addedCommodity[8].observations.at(-1).value,23500);
+assert.deepEqual(addedCommodity[9].observations.map(o=>o.value),[24136,25800,12500,20048,23700]);
+assert.equal(addedCommodity[11].unit,'đồng/chục 12 trái');
+assert.deepEqual(addedCommodity.slice(-3).map(s=>[s.observations[0].low,s.observations[0].high]),[[16000,18000],[20000,35000],[20000,25000]]);
+const marketFruitBulletins=market.officialAgriHistory.filter(s=>s.name.endsWith('bình quân tuần (mốc bản tin)'));
+assert.deepEqual(marketFruitBulletins.map(s=>[s.productKey,s.observations.length]),[['mango',20],['watermelon',20],['vegetables',22],['durian',18],['dragonfruit',17]]);
+for(const [key,first,last] of [['watermelon',9722,8244],['vegetables',11000,9500],['durian',61417,47167],['dragonfruit',17500,12000]]){const s=marketFruitBulletins.find(x=>x.productKey===key);assert.equal(s.observations[0].value,first);assert.equal(s.observations.at(-1).value,last);assert.ok(s.observations.every(o=>o.periodLabel.includes('Bản tin tuần')));}
+for(const [key,value] of [['watermelon',8750],['durian',54833],['dragonfruit',14000]])assert.ok(market.officialAgriHistory.some(s=>s.productKey===key&&s.frequency==='weekly'&&s.observations.some(o=>o.date==='2026-10-09'&&o.periodStart==='2026-10-05'&&o.value===value)));
+const localizedFruit=market.officialAgriHistory.filter(s=>['Báo Vĩnh Long · dẫn Sở Nông nghiệp và Môi trường','Đài Tiếng nói Việt Nam · giá tham khảo theo bản tin','Báo Công Thương · giá tham khảo theo bản tin'].includes(s.sourceName));
+assert.deepEqual(localizedFruit.map(s=>[s.productKey,s.observations.length]),[['sweetpotato',2],['sweetpotato',2],['sweetpotato',1],['sweetpotato',1],['jackfruit',2],['jackfruit',1],['jackfruit',1],['jackfruit',1],['chili',1],['mangosteen',1],['coconut',1],['coconut',1]]);
+for(const s of localizedFruit){assert.equal(officialValid(s).length,s.observations.length);assert.equal(officialValid({...s,observations:[{...s.observations[0],sourceUrl:s.observations[0].sourceUrl.replace(/^(https:\/\/[^/]+)/,'$1.evil.example')}]}).length,0);}
+assert.deepEqual(localizedFruit[0].observations.map(o=>o.value),[500000,300000]);assert.deepEqual(localizedFruit[4].observations.map(o=>[o.low,o.high]),[[5000,7000],[25000,30000]]);
+const newsAgri=market.officialAgriHistory.filter(s=>s.sourceName==='Báo Quân đội nhân dân · bản tin nông sản');
+assert.deepEqual(newsAgri.map(s=>s.productKey),['coffee','pepper']);
+for(const s of newsAgri){
+ assert.equal(s.unit,'đồng/kg');assert.equal(s.frequency,'bulletin');assert.equal(s.observations.length,14);
+ assert.equal(new Set(s.observations.map(o=>o.date.slice(0,7))).size,12);
+ assert.equal(s.observations[0].date,'2026-01-02');assert.equal(s.observations.at(-1).date,'2026-12-30');
+ assert.ok(s.observations.every(o=>o.sourceUrl.startsWith('https://www.qdnd.vn/kinh-te/tin-tuc/')&&o.evidenceLocator.includes('không xác nhận ngày giao dịch')));
+ assert.equal(officialValid({...s,observations:[{...s.observations[0],sourceUrl:'https://www.qdnd.vn.evil.example/kinh-te/tin-tuc/x'}]}).length,0);
+ assert.equal(officialValid({...s,observations:[{...s.observations[0],sourceUrl:'https://www.qdnd.vn/quang-cao/x'}]}).length,0);
+ assert.equal(officialValid(s,'2026-12-29').length,13);
+}
+assert.deepEqual(newsAgri.map(s=>[s.observations[0].value,s.observations.at(-1).value]),[[98300,74600],[151500,133500]]);
+const coffeeWeekly=market.officialAgriHistory.find(s=>s.productKey==='coffee'&&s.frequency==='weekly');
+assert.equal(coffeeWeekly.observations.length,20);
+assert.equal(coffeeWeekly.observations[0].date,'2026-01-02');
+assert.ok(coffeeWeekly.observations.some(o=>o.date==='2026-09-18'&&o.value===94513));
+assert.ok(coffeeWeekly.observations.some(o=>o.date==='2026-10-23'&&o.value===92093));
+const retailFood=market.officialAgriHistory.filter(s=>s.name.includes('khoảng giá khảo sát bán lẻ')||s.name.includes('nguyên liệu thức ăn chăn nuôi · bình quân kỳ tháng')||s.name.includes('Thanh Hóa · giá khảo sát chợ/siêu thị'));
+assert.deepEqual(retailFood.map(s=>[s.productKey,s.observations.length]),[['vegetables',9],['vegetables',9],['vegetables',4],['soy',3],['watermelon',3],['fruit-retail',2],['corn',3],['corn',1],['soy',1]]);
+for(const s of retailFood)assert.equal(officialValid(s).length,s.observations.length);
+assert.deepEqual([retailFood[0].observations.at(-1).low,retailFood[0].observations.at(-1).high],[20000,22000]);
+assert.deepEqual([retailFood[3].observations[0].low,retailFood[3].observations[0].high],[25000,40000]);
+assert.equal(retailFood[6].observations[2].value,11000);
+assert.equal(retailFood[7].observations[0].value,89500);
+assert.equal(retailFood[8].observations[0].value,49165);
+for(const s of retailFood.slice(-3))assert.equal(officialValid({...s,observations:[{...s.observations[0],sourceUrl:s.observations[0].sourceUrl.replace('.gov.vn/','.gov.vn.evil.example/')}]}).length,0);
+const materialChecks=[['steel','Thép Tây Đô cuộn D6','2026-11-30',14310],['cement','Xi măng Tây Đô PCB40','2026-11-30',79000],['stone','Đá 1x2','2026-09-30',493182],['sand','Cát vàng','2026-03-31',300000],['brick','Gạch xây · An Giang','2026-08-31',2041],['fertilizer','Urê Cà Mau','2026-08-31',14271]];
+for(const [key,name,date,value] of materialChecks)assert.ok(market.officialAgriHistory.some(s=>s.productKey===key&&s.name.startsWith(name)&&s.observations.some(o=>o.date===date&&o.value===value)),name);
+assert.ok(market.officialAgriHistory.some(s=>s.productKey==='fertilizer'&&s.name.startsWith('Kali · Hà Nội')&&s.observations.some(o=>o.date==='2026-12-21'&&o.low===12000&&o.high===13000)));
+const materialSample=market.officialAgriHistory.find(s=>s.name.startsWith('Thép Tây Đô cuộn D6'));
+assert.equal(officialValid({...materialSample,observations:[{...materialSample.observations[0],sourceUrl:'https://kinhtexaydung.gov.vn.evil.example/a'}]}).length,0);
+const sampleRange=market.officialAgriHistory.find(s=>s.name.startsWith('Heo hơi · Đồng Nai'));
+assert.deepEqual(sampleRange.observations.map(o=>[o.low,o.high]),[[57000,58000],[54500,55500]]);
+const good=sampleRange.observations[0],bad=[{...good,low:60000},{...good,date:'2026-12-31'},{...good,date:'2026-02-30'},{...good,sourceUrl:'https://stc.dongnai.gov.vn.evil.example/x'},{...good,value:57500},{...good,low:null}];
+assert.equal(officialValid({...sampleRange,observations:[good,...bad]}).length,1);
+assert.ok(market.officialAgriHistory.some(s=>s.name.startsWith('Lúa IR50404 khô')&&s.frequency==='weekly'&&s.observations.some(o=>o.date==='2026-12-18'&&o.value===7360)));
+assert.ok(market.officialAgriHistory.some(s=>s.name.includes('tôm sú 20 con/kg')&&s.observations.some(o=>o.date==='2026-12-10'&&o.value===300000&&o.datePrecision==='period_chart_anchor')));
+assert.ok(js.includes("official.dataset.agriKey=item.officialKey||item.agriKey||''"));
+
+// Verified additional 2026 observations: latest bulletin, quarterly and actual survey dates.
+for(const [name,values] of [
+ ['Bí đao · ĐBSCL · bình quân thu mua quý',[13789,13600,13143]],
+ ['Chuối sim · ĐBSCL · bình quân thu mua quý',[10000,10167,10625]],
+ ['Dưa hấu · ĐBSCL · bình quân thu mua quý',[10993,9853,9981]],
+ ['Mít ruột đỏ · ĐBSCL · bình quân thu mua quý',[32714,33500,16900]],
+ ['Sầu riêng Ri6 loại xô · ĐBSCL · bình quân thu mua quý',[56292,66063,34253]]
+]){
+ const series=market.officialAgriHistory.find(s=>s.name===name);
+ assert.equal(series.frequency,'quarterly'); assert.equal(series.unit,'đồng/kg');
+ assert.deepEqual(series.observations.map(o=>o.date),['2026-03-31','2026-06-30','2026-09-30']);
+ assert.deepEqual(series.observations.map(o=>o.value),values);
+ assert.ok(series.observations.every(o=>o.periodStart&&o.periodLabel&&o.evidenceLocator&&o.sourceUrl.startsWith('https://thitruongnongsan.gov.vn/')));
+}
+for(const [day,value] of [['2026-10-30',88553],['2026-11-06',84280],['2026-12-04',73573]])assert.ok(coffeeWeekly.observations.some(o=>o.date===day&&o.value===value));
+const cm=market.officialAgriHistory.filter(s=>s.sourceName==='Thương mại biên giới miền núi · dẫn Nông nghiệp Cà Mau');
+assert.deepEqual(cm.map(s=>[s.productKey,s.observations.length]),[['vegetables',2],['watermelon',2],['banana',2],['shrimp',6],['shrimp',6]]);
+for(const s of cm){
+ assert.equal(officialValid(s).length,s.observations.length);
+ const sample=s.observations[0];
+ for(const sourceUrl of [sample.sourceUrl.replace('.gov.vn/','.gov.vn.evil.example/'),sample.sourceUrl.replace('/gia-hang-hoa/','/quang-cao/'),sample.sourceUrl+'/other'])assert.equal(officialValid({...s,observations:[{...sample,sourceUrl}]}).length,0);
+ assert.ok(s.observations.every(o=>o.low<=o.high&&o.low>0&&o.value===undefined));
+}
+assert.deepEqual(cm[3].observations.map(o=>[o.low,o.high]),[[180000,185000],[176000,181000],[169000,174000],[169000,174000],[176000,181000],[176000,181000]]);
+assert.deepEqual(cm[4].observations.map(o=>[o.low,o.high]),[[151000,156000],[147000,152000],[141000,146000],[141000,146000],[147000,152000],[147000,152000]]);
+for(const s of [...addedCommodity.slice(0,4),cropSeries[0],cropSeries[2]])assert.equal(s.observations.at(-1).date,'2026-12-30');
+assert.equal(marketFruitBulletins.find(s=>s.productKey==='vegetables').observations.at(-1).value,9500);
+
+const ytd=vm.runInNewContext(agriHistoryCode+"\nagriHistoryPoints({observations:[{date:'2025-12-31',low:1,high:2,sourceUrl:'https://banggianongsan.com/'},{date:'2026-12-28',low:10,high:12,sourceUrl:'https://banggianongsan.com/'}]},'2026-12-29',true)",{goldDayOffset:(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10)});
+assert.equal(ytd.points[0].date,'2026-01-01');assert.equal(ytd.points.at(-1).date,'2026-12-29');assert.equal(ytd.rows.length,1);assert.equal(ytd.points.at(-1).row,null);
+assert.ok(html.includes('id="domesticBenchmarkHistory"')&&html.includes('id="domesticOfficialHistory"'));
+console.log('Commodity YTD monthly sources, separate domestic observations and null gaps PASS');
+
+// Additional reviewed 2026 bulletins and exact monthly values in the annual narrative.
+for(const [name,days] of [
+ ['Mủ nước cao su · Bình Long · tại nhà máy',[['2026-03-18',432],['2026-05-25',505],['2026-07-06',545],['2026-11-30',540]]],
+ ['Hạt điều tươi · Bình Phước · mức giá công bố',[['2026-03-18',28900],['2026-08-28',29200]]],
+ ['Cà phê nhân xô · Đắk Lắk · giá bình quân tại mốc bản tin',[['2026-06-26',89400],['2026-11-30',72700]]],
+ ['Hồ tiêu · Đắk Lắk · giá thu mua tại mốc bản tin',[['2026-03-30',140500],['2026-11-30',126000]]],
+ ['Thanh long ruột trắng · ĐBSCL · bình quân tháng',[['2026-02-28',22400],['2026-07-31',13000],['2026-11-30',16500]]],
+ ['Sầu riêng Ri6 loại đẹp · ĐBSCL · bình quân thu mua tháng',[['2026-03-31',88000],['2026-08-31',43300]]],
+ ['Chuối già · ĐBSCL · bình quân thu mua tháng',[['2026-09-30',5000],['2026-10-31',5000],['2026-11-30',5000]]],
+ ['Dưa leo · ĐBSCL · bình quân thu mua tháng',[['2026-10-31',10900]]]
+]){const s=market.officialAgriHistory.find(x=>x.name===name);assert.ok(s,name);for(const [date,value] of days)assert.ok(s.observations.some(o=>o.date===date&&o.value===value),name+' '+date);}
+for(const name of ['Sầu riêng Ri6 loại đẹp · ĐBSCL · bình quân thu mua tháng','Chuối già · ĐBSCL · bình quân thu mua tháng','Dưa leo · ĐBSCL · bình quân thu mua tháng']){const s=market.officialAgriHistory.find(s=>s.name===name);assert.equal(s.frequency,'monthly');assert.equal(s.unit,'đồng/kg');assert.ok(s.observations.every(o=>o.date<'2026-12-01'&&o.periodStart===o.date.slice(0,7)+'-01'&&o.evidenceLocator.includes('không đọc xấp xỉ')));}

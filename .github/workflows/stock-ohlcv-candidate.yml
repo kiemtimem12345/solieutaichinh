@@ -5,6 +5,9 @@ on:
       - 'scripts/sync_stock_ohlcv.py'
       - 'scripts/test_sync_stock_ohlcv.py'
       - '.github/workflows/stock-ohlcv-candidate.yml'
+      - 'assets/technical.html'
+      - 'data/ohlcv/*.json'
+      - 'scripts/test_technical_history.cjs'
   workflow_dispatch:
   schedule:
     - cron: '45 9 * * 1-5'
@@ -14,7 +17,19 @@ concurrency:
   group: stock-ohlcv-candidate-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/test_sync_stock_ohlcv.py
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/technical" --no-save --ignore-scripts playwright-core@1.56.1
+          export NODE_PATH="$RUNNER_TEMP/technical/node_modules"
+          export CHROME_PATH="$(which google-chrome)"
+          node scripts/test_technical_history.cjs
   collect:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
