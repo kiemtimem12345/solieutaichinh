@@ -38,7 +38,7 @@ def parse(body, symbol, provider, start, end):
             if r.get("Symbol") != symbol: raise ValueError("invalid ticker")
             when = datetime.strptime(r["Ngay"], "%d/%m/%Y").date()
             keys = ["GiaMoCua","GiaCaoNhat","GiaThapNhat","GiaDongCua"]
-            volume = number(r.get("KLKhopLenh"))
+            volume = number(r.get("KhoiLuongKhopLenh", r.get("KLKhopLenh")))
         if not start <= when <= end or when.weekday() >= 5: continue
         try:
             o,h,l,c = (as_vnd(r[k]) for k in keys)
@@ -53,11 +53,11 @@ def parse(body, symbol, provider, start, end):
 def retrieve(symbol, provider, start, end):
     accepted, evidence = {}, []
     try:
-        for page in range(1, 7):
+        for page in range(1, 21):
             if provider == "vndirect":
                 url = "https://api-finfo.vndirect.com.vn/v4/stock_prices?" + urlencode({"q":f"code:{symbol}","sort":"date:desc","size":500,"page":page})
             else:
-                url = "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?" + urlencode({"Symbol":symbol,"StartDate":start.strftime("%m/%d/%Y"),"EndDate":end.strftime("%m/%d/%Y"),"PageIndex":page,"PageSize":500})
+                url = "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?" + urlencode({"Symbol":symbol,"StartDate":start.strftime("%m/%d/%Y"),"EndDate":end.strftime("%m/%d/%Y"),"PageIndex":page,"PageSize":30})
             req = Request(url, headers={"User-Agent":"Mozilla/5.0","Accept":"application/json"})
             with urlopen(req,timeout=25) as resp:
                 p = urlsplit(resp.url)
@@ -65,6 +65,7 @@ def retrieve(symbol, provider, start, end):
                 body = resp.read(2_000_001)
             if len(body)>2_000_000: raise ValueError("oversize")
             rows,n,fields = parse(body,symbol,provider,start,end)
+            if symbol == "MBB" and page == 1: print("FIELDS",provider,fields, list(rows.values())[:1],flush=True)
             evidence.append({"provider":provider,"url":url,"sha256":hashlib.sha256(body).hexdigest(),"rows":len(rows),"first":min(rows,default=None),"last":max(rows,default=None)})
             if any(d in accepted and accepted[d] != v for d,v in rows.items()): raise ValueError("cross-page conflicting observation")
             fresh = set(rows)-set(accepted)
@@ -72,10 +73,10 @@ def retrieve(symbol, provider, start, end):
             if not fresh or min(accepted,default=end.isoformat())<=start.isoformat() or n==0: break
             # VNDIRECT requested 500 rows. CafeF may cap page size; advance
             # only when a response fills a plausible page and adds observations.
-            if n < 20 or (provider=="vndirect" and n<500): break
+            if n < 30 or (provider=="vndirect" and n<500): break
         return accepted,evidence,None
     except Exception as exc:
-        return accepted,evidence,str(exc)[:160]
+        return {},[],str(exc)[:160]
 
 def reconcile(a,b):
     matched = []
