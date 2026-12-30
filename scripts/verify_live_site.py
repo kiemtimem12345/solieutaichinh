@@ -92,6 +92,10 @@ def main():
     targets = ["/", "index.html", "assets/app.js", "assets/styles.css", "assets/bond-viewer.html"] + [
         path.as_posix() for path in snapshots
     ]
+    candles = sorted(Path("data/ohlcv").glob("*.json"))
+    if {p.stem for p in candles} != {p.stem.removeprefix("financials-") for p in snapshots if p.name.startswith("financials-")}:
+        raise ValueError("Expected one history per financial ticker")
+    targets += ["assets/technical.html"] + [p.as_posix() for p in candles]
     failures = []
     with ThreadPoolExecutor(max_workers=4) as pool:
         futures = {pool.submit(check_one, name): name for name in targets}
