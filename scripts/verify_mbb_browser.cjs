@@ -222,7 +222,14 @@ await product(4);assert.ok((await page.locator('#domesticOfficialHistory').inner
 await group('fruit');assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Trái cây');
 assert.equal(await productCount(),9);await assertEmbed('trai-cay');assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Bưởi da xanh · Hà Nội'));await product(1);await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===52&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===18000&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===35000&&ch.data.datasets.every(d=>d.showLine&&d.spanGaps&&d.data.includes(null));});assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),5);await product(2);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dưa hấu · Hà Nội'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),6);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dưa hấu · Cà Mau'));
 await product(6);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());
-await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticAgriHistory canvas'));return ch?.data.datasets[1].data.filter(v=>v!==null).join(',')==='11000,12000'&&ch.data.labels.length>300&&ch.data.datasets.every(d=>d.showLine===true&&d.spanGaps===true&&d.tension===0&&d.data.includes(null));});
+const dragonRows=JSON.parse(require('node:fs').readFileSync('data/market-prices.json','utf8')).agriPriceHistory.find(s=>s.id==='bgns-dragonfruit').observations;
+assert.deepEqual(dragonRows.filter(o=>o.date<='2026-12-30').map(o=>[o.date,o.low,o.high]),[['2026-12-27',11000,11000],['2026-12-28',11000,12000],['2026-12-30',10000,11000]]);
+await page.waitForFunction(rows=>{
+ const ch=window.Chart?.getChart(document.querySelector('#domesticAgriHistory canvas'));
+ return ch?.data.datasets.length===2&&ch.data.labels.length>300&&ch.data.datasets.every((d,i)=>
+   d.data.filter(v=>v!==null).join(',')===rows.map(o=>i?o.high:o.low).join(',')&&
+   d.showLine===true&&d.spanGaps===true&&d.tension===0&&d.data.includes(null));
+},dragonRows);
 assert.ok((await page.locator('#domesticAgriHistory').innerText()).includes('Thanh long ruột trắng'));
 await product(7);assert.ok((await page.locator('#domesticAgriHistory').innerText()).includes('Chưa có quan sát nội địa'));
 assert.equal(await page.locator('#domesticAgriHistory a').getAttribute('href'),'https://banggianongsan.com/gia-chuoi/');
