@@ -64,7 +64,7 @@ def retrieve(symbol, provider, start, end):
             else:
                 url = "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?" + urlencode({"Symbol":symbol,"StartDate":start.strftime("%m/%d/%Y"),"EndDate":end.strftime("%m/%d/%Y"),"PageIndex":page,"PageSize":30})
             req = Request(url, headers={"User-Agent":"Mozilla/5.0","Accept":"application/json"})
-            with urlopen(req,timeout=25) as resp:
+            with urlopen(req,timeout=40) as resp:
                 p = urlsplit(resp.url)
                 if p.scheme != "https" or p.hostname not in HOSTS[provider]: raise ValueError("unapproved redirect")
                 body = resp.read(2_000_001)
@@ -115,6 +115,8 @@ def main():
     end=trading_cutoff(datetime.now(VN))
     syms=sorted(x.stem.removeprefix("financials-") for x in Path("data").glob("financials-*.json"))
     if len(syms)!=32: raise ValueError("unexpected universe")
+    end=date(2025,12,29)
+    syms=["ACB","BID","DPG","FPT","VCB","VCI","VDS"]
     out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
     jobs=[]; old={}
     for s in syms:
@@ -122,7 +124,7 @@ def main():
         if prior.exists(): old[s]=validate(json.loads(prior.read_text()),s,end)
         start=FIRST if s not in old or not old[s]["bars"] else max(FIRST,date.fromisoformat(old[s]["bars"][-1]["date"])-timedelta(days=14))
         jobs.extend((s,provider,start,end) for provider in PROVIDERS)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         results=list(pool.map(lambda x:retrieve(*x),jobs))
     summary={}
     for i,s in enumerate(syms):
