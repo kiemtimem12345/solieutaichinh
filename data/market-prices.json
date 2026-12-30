@@ -6792,6 +6792,366 @@
       "sourceKind": "bounded_public_report_reviewed",
       "evidenceLocator": "Bảng giá gas theo thương hiệu ngày 29/12, khảo sát 10h20: Saigon Petro, Không nêu khu vực, bình 45 kg, VND/bình; giá không đổi. Quan sát khảo sát ngày mới, không đổi kỳ niêm yết tháng.",
       "value": 2256500
+    },
+    {
+      "id": "gold-btmc-bar",
+      "market": "gold_domestic",
+      "brand": "Bảo Tín Minh Châu",
+      "product": "Vàng miếng SJC",
+      "region": "Hà Nội",
+      "unit": "VND/lượng",
+      "period": "day",
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T21:23:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "Báo Lâm Đồng",
+      "sourceUrl": "https://baolamdong.vn/gia-vang/",
+      "sourceKind": "bounded_public_report_reviewed",
+      "evidenceLocator": "Bảng chi tiết BTMC Hà Nội, VÀNG MIẾNG SJC, khảo sát 21:23 30/12, đơn vị VND/lượng; nguồn báo giá công khai giới hạn.",
+      "buy": 129200000,
+      "sell": 133200000
+    },
+    {
+      "id": "gold-btmc-ring",
+      "market": "gold_domestic",
+      "brand": "Bảo Tín Minh Châu",
+      "product": "Nhẫn tròn trơn 9999",
+      "region": "Hà Nội",
+      "unit": "VND/lượng",
+      "period": "day",
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T21:23:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "Báo Lâm Đồng",
+      "sourceUrl": "https://baolamdong.vn/gia-vang/",
+      "sourceKind": "bounded_public_report_reviewed",
+      "evidenceLocator": "Bảng chi tiết BTMC Hà Nội, NHẪN TRÒN TRƠN BẢO TÍN MINH CHÂU, khảo sát 21:23 30/12; VND/lượng.",
+      "buy": 129500000,
+      "sell": 133500000
+    },
+    {
+      "id": "gold-doji-bar",
+      "market": "gold_domestic",
+      "brand": "DOJI",
+      "product": "Vàng miếng SJC",
+      "region": "Không nêu khu vực",
+      "unit": "VND/lượng",
+      "period": "day",
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T21:51:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "DOJI",
+      "sourceUrl": "https://giavang.doji.vn/",
+      "sourceKind": "issuer_public_quote",
+      "evidenceLocator": "Trang niêm yết DOJI chuyển hướng banggia.doji.vn/gold-price, BẢNG GIÁ VÀNG DOJI cập nhật 21:51 30/12; VÀNG MIẾNG SJC 12.920/13.320 nghìn VND/chỉ × 10.000; không nêu khu vực.",
+      "buy": 129200000,
+      "sell": 133200000
+    },
+    {
+      "id": "gold-doji-ring",
+      "market": "gold_domestic",
+      "brand": "DOJI",
+      "product": "Nhẫn tròn 9999 Hưng Thịnh Vượng",
+      "region": "Không nêu khu vực",
+      "unit": "VND/lượng",
+      "period": "day",
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T21:51:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "DOJI",
+      "sourceUrl": "https://giavang.doji.vn/",
+      "sourceKind": "issuer_public_quote",
+      "evidenceLocator": "Trang niêm yết DOJI, BẢNG GIÁ VÀNG DOJI 21:51 30/12; NHẪN TRÒN 9999 HƯNG THỊNH VƯỢNG 12.850/13.300 nghìn VND/chỉ × 10.000; không lấy AVPL hoặc gán khu vực.",
+      "buy": 128500000,
+      "sell": 133000000
+    },
+    {
+      "id": "gold-global-spot",
+      "market": "gold_global",
+      "brand": "XAU/USD",
+      "product": "XAU/USD giao ngay",
+      "region": "Quốc tế",
+      "unit": "USD/oz troy",
+      "period": "day",
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T20:38:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "Báo Lâm Đồng",
+      "sourceUrl": "https://baolamdong.vn/gia-vang/",
+      "sourceKind": "bounded_public_report_reviewed",
+      "evidenceLocator": "Mục Giá vàng thế giới hôm nay: XAU/USD 3.528,10 USD/oz; Cập nhật 20:38 30/12. Không lấy giá quy đổi, futures hoặc iframe; giá tham chiếu giao ngay, không realtime.",
+      "value": 3528.1
+    },
+    {
+      "id": "gold-phuquy-bar",
+      "market": "gold_domestic",
+      "brand": "Phú Quý",
+      "product": "Vàng miếng SJC",
+      "region": "Không nêu khu vực",
+      "unit": "VND/lượng",
+      "period": "day",
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T21:22:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "Báo Lâm Đồng",
+      "sourceUrl": "https://baolamdong.vn/gia-vang/",
+      "sourceKind": "bounded_public_report_reviewed",
+      "evidenceLocator": "Mục bảng chi tiết Phú Quý, Vàng miếng SJC, 21:22 30/12, VND/lượng, không nêu khu vực; khảo sát mới hơn bảng hãng 14:30 (129,2/133,2 triệu đồng/lượng).",
+      "buy": 129200000,
+      "sell": 133200000
+    },
+    {
+      "id": "gold-pnj-bar",
+      "market": "gold_domestic",
+      "brand": "PNJ",
+      "product": "Vàng miếng SJC 999.9",
+      "region": "TP.HCM",
+      "unit": "VND/lượng",
+      "period": "day",
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T09:10:33+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "PNJ",
+      "sourceUrl": "https://www.pnj.com.vn/site/gia-vang?r=1719021932806",
+      "sourceKind": "issuer_public_quote",
+      "evidenceLocator": "Bảng giá PNJ 09:10:33 30/12, Hồ Chí Minh, Vàng miếng SJC 999.9, 12.840/13.240 nghìn đồng/chỉ × 10.000; sử dụng nguồn hãng thay cho khảo sát khác khu vực.",
+      "buy": 128400000,
+      "sell": 132400000
+    },
+    {
+      "id": "gold-pnj-ring",
+      "market": "gold_domestic",
+      "brand": "PNJ",
+      "product": "Nhẫn trơn PNJ 999.9",
+      "region": "TP.HCM",
+      "unit": "VND/lượng",
+      "period": "day",
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T09:10:33+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "PNJ",
+      "sourceUrl": "https://www.pnj.com.vn/site/gia-vang?r=1719021932806",
+      "sourceKind": "issuer_public_quote",
+      "evidenceLocator": "Bảng giá PNJ 09:10:33 30/12, Hồ Chí Minh, Nhẫn Trơn PNJ 999.9, 12.400/12.850 nghìn đồng/chỉ × 10.000.",
+      "buy": 124000000,
+      "sell": 128500000
+    },
+    {
+      "id": "gold-sjc-bar",
+      "market": "gold_domestic",
+      "brand": "SJC",
+      "product": "Vàng miếng SJC",
+      "region": "Không nêu khu vực",
+      "unit": "VND/lượng",
+      "period": "day",
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T21:22:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "Báo Lâm Đồng",
+      "sourceUrl": "https://baolamdong.vn/gia-vang/",
+      "sourceKind": "bounded_public_report_reviewed",
+      "evidenceLocator": "Bảng giá vàng hôm nay, dòng SJC Vàng miếng khảo sát 21:22 ngày 30/12, 129,2/133,2 triệu VND/lượng, không nêu khu vực. Không coi giờ khảo sát là giờ hãng điều chỉnh.",
+      "buy": 129200000,
+      "sell": 133200000
+    },
+    {
+      "id": "lpg-pacificpetro-12",
+      "market": "lpg_domestic",
+      "brand": "Pacific Petro",
+      "product": "LPG bình 12 kg",
+      "region": "Không nêu khu vực",
+      "unit": "VND/bình",
+      "period": "day",
+      "weightKg": 12,
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T10:20:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "Vietnambiz",
+      "sourceUrl": "https://vietnambiz.vn/gia-gas-hom-nay-3012-cap-nhat-gia-doi-binh-gas-12kg-truoc-khi-sang-thang-1-2026123010652516.htm",
+      "sourceKind": "bounded_public_report_reviewed",
+      "evidenceLocator": "Mục giá gas theo thương hiệu, bảng khảo sát 30/12 lúc 10h20; Pacific Petro, Không nêu khu vực, bình 12 kg, VND/bình, giá không đổi. Quan sát khảo sát ngày mới; không thay đổi kỳ niêm yết tháng.",
+      "value": 609500
+    },
+    {
+      "id": "lpg-pacificpetro-45",
+      "market": "lpg_domestic",
+      "brand": "Pacific Petro",
+      "product": "LPG bình 45 kg",
+      "region": "Không nêu khu vực",
+      "unit": "VND/bình",
+      "period": "day",
+      "weightKg": 45,
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T10:20:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "Vietnambiz",
+      "sourceUrl": "https://vietnambiz.vn/gia-gas-hom-nay-3012-cap-nhat-gia-doi-binh-gas-12kg-truoc-khi-sang-thang-1-2026123010652516.htm",
+      "sourceKind": "bounded_public_report_reviewed",
+      "evidenceLocator": "Mục giá gas theo thương hiệu, bảng khảo sát 30/12 lúc 10h20; Pacific Petro, Không nêu khu vực, bình 45 kg, VND/bình, giá không đổi. Quan sát khảo sát ngày mới; không thay đổi kỳ niêm yết tháng.",
+      "value": 2255500
+    },
+    {
+      "id": "lpg-petrolimex-hn-12",
+      "market": "lpg_domestic",
+      "brand": "Petrolimex",
+      "product": "LPG bình 12 kg",
+      "region": "Hà Nội",
+      "unit": "VND/bình",
+      "period": "day",
+      "weightKg": 12,
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T10:20:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "Vietnambiz",
+      "sourceUrl": "https://vietnambiz.vn/gia-gas-hom-nay-3012-cap-nhat-gia-doi-binh-gas-12kg-truoc-khi-sang-thang-1-2026123010652516.htm",
+      "sourceKind": "bounded_public_report_reviewed",
+      "evidenceLocator": "Mục giá gas theo thương hiệu, bảng khảo sát 30/12 lúc 10h20; Petrolimex, Hà Nội, bình 12 kg, VND/bình, giá không đổi. Quan sát khảo sát ngày mới; không thay đổi kỳ niêm yết tháng.",
+      "value": 609120
+    },
+    {
+      "id": "lpg-petrolimex-hn-48",
+      "market": "lpg_domestic",
+      "brand": "Petrolimex",
+      "product": "LPG bình 48 kg",
+      "region": "Hà Nội",
+      "unit": "VND/bình",
+      "period": "day",
+      "weightKg": 48,
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T10:20:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "Vietnambiz",
+      "sourceUrl": "https://vietnambiz.vn/gia-gas-hom-nay-3012-cap-nhat-gia-doi-binh-gas-12kg-truoc-khi-sang-thang-1-2026123010652516.htm",
+      "sourceKind": "bounded_public_report_reviewed",
+      "evidenceLocator": "Mục giá gas theo thương hiệu, bảng khảo sát 30/12 lúc 10h20; Petrolimex, Hà Nội, bình 48 kg, VND/bình, giá không đổi. Quan sát khảo sát ngày mới; không thay đổi kỳ niêm yết tháng.",
+      "value": 2514240
+    },
+    {
+      "id": "lpg-pvgas-hcm-12",
+      "market": "lpg_domestic",
+      "brand": "PV GAS",
+      "product": "LPG bình 12 kg",
+      "region": "TP.HCM",
+      "unit": "VND/bình",
+      "period": "day",
+      "weightKg": 12,
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T10:20:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "Vietnambiz",
+      "sourceUrl": "https://vietnambiz.vn/gia-gas-hom-nay-3012-cap-nhat-gia-doi-binh-gas-12kg-truoc-khi-sang-thang-1-2026123010652516.htm",
+      "sourceKind": "bounded_public_report_reviewed",
+      "evidenceLocator": "Mục giá gas theo thương hiệu, bảng khảo sát 30/12 lúc 10h20; PV GAS, TP.HCM, bình 12 kg, VND/bình, giá không đổi. Quan sát khảo sát ngày mới; không thay đổi kỳ niêm yết tháng.",
+      "value": 677081
+    },
+    {
+      "id": "lpg-pvgas-hcm-45",
+      "market": "lpg_domestic",
+      "brand": "PV GAS",
+      "product": "LPG bình 45 kg",
+      "region": "TP.HCM",
+      "unit": "VND/bình",
+      "period": "day",
+      "weightKg": 45,
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T10:20:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "Vietnambiz",
+      "sourceUrl": "https://vietnambiz.vn/gia-gas-hom-nay-3012-cap-nhat-gia-doi-binh-gas-12kg-truoc-khi-sang-thang-1-2026123010652516.htm",
+      "sourceKind": "bounded_public_report_reviewed",
+      "evidenceLocator": "Mục giá gas theo thương hiệu, bảng khảo sát 30/12 lúc 10h20; PV GAS, TP.HCM, bình 45 kg, VND/bình, giá không đổi. Quan sát khảo sát ngày mới; không thay đổi kỳ niêm yết tháng.",
+      "value": 2539069
+    },
+    {
+      "id": "lpg-pvgas-hn-12",
+      "market": "lpg_domestic",
+      "brand": "PV GAS",
+      "product": "LPG bình 12 kg",
+      "region": "Hà Nội",
+      "unit": "VND/bình",
+      "period": "day",
+      "weightKg": 12,
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T10:20:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "Vietnambiz",
+      "sourceUrl": "https://vietnambiz.vn/gia-gas-hom-nay-3012-cap-nhat-gia-doi-binh-gas-12kg-truoc-khi-sang-thang-1-2026123010652516.htm",
+      "sourceKind": "bounded_public_report_reviewed",
+      "evidenceLocator": "Mục giá gas theo thương hiệu, bảng khảo sát 30/12 lúc 10h20; PV GAS, Hà Nội, bình 12 kg, VND/bình, giá không đổi. Quan sát khảo sát ngày mới; không thay đổi kỳ niêm yết tháng.",
+      "value": 656404
+    },
+    {
+      "id": "lpg-pvgas-hn-45",
+      "market": "lpg_domestic",
+      "brand": "PV GAS",
+      "product": "LPG bình 45 kg",
+      "region": "Hà Nội",
+      "unit": "VND/bình",
+      "period": "day",
+      "weightKg": 45,
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T10:20:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "Vietnambiz",
+      "sourceUrl": "https://vietnambiz.vn/gia-gas-hom-nay-3012-cap-nhat-gia-doi-binh-gas-12kg-truoc-khi-sang-thang-1-2026123010652516.htm",
+      "sourceKind": "bounded_public_report_reviewed",
+      "evidenceLocator": "Mục giá gas theo thương hiệu, bảng khảo sát 30/12 lúc 10h20; PV GAS, Hà Nội, bình 45 kg, VND/bình, giá không đổi. Quan sát khảo sát ngày mới; không thay đổi kỳ niêm yết tháng.",
+      "value": 2461515
+    },
+    {
+      "id": "lpg-saigonpetro-12",
+      "market": "lpg_domestic",
+      "brand": "Saigon Petro",
+      "product": "LPG bình 12 kg",
+      "region": "Không nêu khu vực",
+      "unit": "VND/bình",
+      "period": "day",
+      "weightKg": 12,
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T10:20:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "Vietnambiz",
+      "sourceUrl": "https://vietnambiz.vn/gia-gas-hom-nay-3012-cap-nhat-gia-doi-binh-gas-12kg-truoc-khi-sang-thang-1-2026123010652516.htm",
+      "sourceKind": "bounded_public_report_reviewed",
+      "evidenceLocator": "Mục giá gas theo thương hiệu, bảng khảo sát 30/12 lúc 10h20; Saigon Petro, Không nêu khu vực, bình 12 kg, VND/bình, giá không đổi. Quan sát khảo sát ngày mới; không thay đổi kỳ niêm yết tháng.",
+      "value": 601500
+    },
+    {
+      "id": "lpg-saigonpetro-45",
+      "market": "lpg_domestic",
+      "brand": "Saigon Petro",
+      "product": "LPG bình 45 kg",
+      "region": "Không nêu khu vực",
+      "unit": "VND/bình",
+      "period": "day",
+      "weightKg": 45,
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30T10:20:00+07:00",
+      "isRealtime": false,
+      "reviewedOn": "2026-12-30",
+      "source": "Vietnambiz",
+      "sourceUrl": "https://vietnambiz.vn/gia-gas-hom-nay-3012-cap-nhat-gia-doi-binh-gas-12kg-truoc-khi-sang-thang-1-2026123010652516.htm",
+      "sourceKind": "bounded_public_report_reviewed",
+      "evidenceLocator": "Mục giá gas theo thương hiệu, bảng khảo sát 30/12 lúc 10h20; Saigon Petro, Không nêu khu vực, bình 45 kg, VND/bình, giá không đổi. Quan sát khảo sát ngày mới; không thay đổi kỳ niêm yết tháng.",
+      "value": 2256500
     }
   ],
   "goldDailyHistory": [
@@ -7812,6 +8172,25 @@
       "kind": "archive_held",
       "evidenceLocator": "Kho ngày 29/12 ghi SJC 130,40/134,40 triệu đồng/lượng, giữ nguyên so ngày trước; trang ngày 29/12 của GiaVang.TV nêu đúng sản phẩm SJC 1L, 10L, 1KG, lần đổi giá gần nhất 13:15 28/12. Webgia ngày 29/12 dòng Hồ Chí Minh, 1L, 10L, 1KG 13.040.000/13.440.000 đồng/chỉ × 10 ghi nguồn SJC; VTC bảng sản phẩm HCM ngày 29/12 cũng khớp. Không biến giờ cập nhật bảng thành giờ niêm yết mới.",
       "referenceUrl": "https://webgia.com/gia-vang/sjc/29-12-2026.html"
+    },
+    {
+      "id": "gold-sjc-hcm-benchmark",
+      "brand": "SJC",
+      "product": "Vàng SJC 1L, 10L, 1KG",
+      "region": "TP.HCM",
+      "unit": "VND/lượng",
+      "date": "2026-12-30",
+      "buy": 129200000,
+      "sell": 133200000,
+      "reviewedOn": "2026-12-30",
+      "isRealtime": false,
+      "source": "SJC",
+      "sourceUrl": "https://www.sjc.com.vn/?n=0",
+      "sourceKind": "issuer_public_quote",
+      "kind": "observed",
+      "observedAt": "2026-12-30T13:48:00+07:00",
+      "evidenceLocator": "Bảng giá vàng SJC chính thức ghi 13:48 30/12/2026, Hồ Chí Minh, Vàng SJC 1L, 10L, 1KG, 129.200/133.200 nghìn đồng/lượng × 1.000. Trang biểu đồ SJC ngày 30/12 và GiaVang.TV bảng tháng lúc 18:38 đúng sản phẩm/khu vực, 129,2/133,2 triệu đồng/lượng. Kho Webgia lúc kiểm tra còn mốc 29/12, không dùng để gán giá 30/12. Giữ giờ nguồn hãng, không phải giờ truy xuất.",
+      "referenceUrl": "https://giavang.tv/lich-su/2026/12"
     }
   ],
   "agriPriceHistory": [
@@ -7833,6 +8212,14 @@
           "sourceUrl": "https://banggianongsan.com/",
           "evidenceLocator": "Cà phê trong nước; Đắk Lắk",
           "reviewedOn": "2026-12-29"
+        },
+        {
+          "date": "2026-12-30",
+          "low": 74600,
+          "high": 74600,
+          "sourceUrl": "https://banggianongsan.com/",
+          "evidenceLocator": "Bảng giá cà phê cập nhật 30/12; Cà phê Đắk Lắk, VND/kg, không đổi.",
+          "reviewedOn": "2026-12-30"
         }
       ]
     },
@@ -7854,6 +8241,14 @@
           "sourceUrl": "https://banggianongsan.com/",
           "evidenceLocator": "Hồ tiêu Đắk Lắk",
           "reviewedOn": "2026-12-29"
+        },
+        {
+          "date": "2026-12-30",
+          "low": 133500,
+          "high": 133500,
+          "sourceUrl": "https://banggianongsan.com/",
+          "evidenceLocator": "Bảng hồ tiêu cập nhật 30/12, Hồ tiêu Đắk Lắk, cột giá mới, VND/kg.",
+          "reviewedOn": "2026-12-30"
         }
       ]
     },
@@ -7875,6 +8270,14 @@
           "sourceUrl": "https://banggianongsan.com/",
           "evidenceLocator": "Cao su Bà Rịa, DRC ≥ 50%",
           "reviewedOn": "2026-12-29"
+        },
+        {
+          "date": "2026-12-30",
+          "low": 18000,
+          "high": 18000,
+          "sourceUrl": "https://banggianongsan.com/bang-gia-cao-su-hom-nay/",
+          "evidenceLocator": "Bảng đăng 09:03 30/12, Cao su Bà Rịa - Mủ chén/đông DRC ≥ 50%, VND/kg; cột mới.",
+          "reviewedOn": "2026-12-30"
         }
       ]
     },
@@ -7896,6 +8299,14 @@
           "sourceUrl": "https://banggianongsan.com/",
           "evidenceLocator": "Điều tươi Bình Phước",
           "reviewedOn": "2026-12-29"
+        },
+        {
+          "date": "2026-12-30",
+          "low": 30000,
+          "high": 35000,
+          "sourceUrl": "https://banggianongsan.com/bang-gia-hat-dieu/",
+          "evidenceLocator": "Bảng ngày 30/12, 09:06, Điều tươi Bình Phước, VND/kg, giữ biên thấp/cao.",
+          "reviewedOn": "2026-12-30"
         }
       ]
     },
@@ -7917,6 +8328,14 @@
           "sourceUrl": "https://banggianongsan.com/",
           "evidenceLocator": "Sầu Thái loại A, ĐBSCL",
           "reviewedOn": "2026-12-29"
+        },
+        {
+          "date": "2026-12-30",
+          "low": 125000,
+          "high": 125000,
+          "sourceUrl": "https://banggianongsan.com/bang-gia-sau-rieng/",
+          "evidenceLocator": "Bảng 30/12, cập nhật ghi nhận khoảng 7:30 sáng, Sầu Thái loại A – ĐBSCL, cột giá mới, VND/kg.",
+          "reviewedOn": "2026-12-30"
         }
       ]
     },
@@ -7938,6 +8357,14 @@
           "sourceUrl": "https://banggianongsan.com/",
           "evidenceLocator": "Hạt cacao xô, khu vực không nêu",
           "reviewedOn": "2026-12-29"
+        },
+        {
+          "date": "2026-12-30",
+          "low": 70000,
+          "high": 79000,
+          "sourceUrl": "https://banggianongsan.com/",
+          "evidenceLocator": "Bảng ca cao cập nhật ngày 30/12, Hạt cacao xô, không nêu khu vực, VND/kg.",
+          "reviewedOn": "2026-12-30"
         }
       ]
     },
@@ -7959,6 +8386,14 @@
           "sourceUrl": "https://banggianongsan.com/",
           "evidenceLocator": "Macca tươi Đắk Lắk",
           "reviewedOn": "2026-12-29"
+        },
+        {
+          "date": "2026-12-30",
+          "low": 73000,
+          "high": 83000,
+          "sourceUrl": "https://banggianongsan.com/",
+          "evidenceLocator": "Bảng macca cập nhật 30/12, Macca tươi Đắk Lắk, VND/kg.",
+          "reviewedOn": "2026-12-30"
         }
       ]
     },
@@ -7980,6 +8415,14 @@
           "sourceUrl": "https://banggianongsan.com/",
           "evidenceLocator": "Bảng giá ớt miền Tây, chỉ thiên xuất khẩu",
           "reviewedOn": "2026-12-29"
+        },
+        {
+          "date": "2026-12-30",
+          "low": 23000,
+          "high": 30000,
+          "sourceUrl": "https://banggianongsan.com/bang-gia-ot/",
+          "evidenceLocator": "Bảng giá ớt miền Tây, 09:49 30/12, Ớt chỉ thiên xuất khẩu, cột giá mới, VND/kg.",
+          "reviewedOn": "2026-12-30"
         }
       ]
     },
@@ -8001,6 +8444,14 @@
           "sourceUrl": "https://banggianongsan.com/",
           "evidenceLocator": "Bơ sáp, cột tại vườn/thương lái",
           "reviewedOn": "2026-12-29"
+        },
+        {
+          "date": "2026-12-30",
+          "low": 4000,
+          "high": 12000,
+          "sourceUrl": "https://banggianongsan.com/",
+          "evidenceLocator": "Giá bơ cập nhật 30/12, Bơ Sáp, cột giá tại vườn/thương lái, VND/kg.",
+          "reviewedOn": "2026-12-30"
         }
       ]
     },
@@ -8085,6 +8536,14 @@
           "sourceUrl": "https://banggianongsan.com/gia-mit-hom-nay/",
           "evidenceLocator": "Mít Thái B từ 9 kg, 09:00",
           "reviewedOn": "2026-12-29"
+        },
+        {
+          "date": "2026-12-30",
+          "low": 20000,
+          "high": 20000,
+          "sourceUrl": "https://banggianongsan.com/gia-mit-hom-nay/",
+          "evidenceLocator": "Bảng giá mít cập nhật 07:48 30/12, Mít Thái loại B từ 9 kg trở lên, giá mới VND/kg.",
+          "reviewedOn": "2026-12-30"
         }
       ]
     },
@@ -8114,6 +8573,14 @@
           "sourceUrl": "https://banggianongsan.com/gia-thanh-long/",
           "evidenceLocator": "Giá thu mua Phan Thiết, bảng ngày 28/12",
           "reviewedOn": "2026-12-29"
+        },
+        {
+          "date": "2026-12-30",
+          "low": 10000,
+          "high": 11000,
+          "sourceUrl": "https://banggianongsan.com/gia-thanh-long/",
+          "evidenceLocator": "Bảng thu mua thanh long ruột trắng, Hàng lớn đẹp to cồ, cột Giá mới (30/12), VND/kg; cùng dòng giá cũ 28/12 11.000–12.000 đã lưu; không gán thêm khu vực.",
+          "reviewedOn": "2026-12-30"
         }
       ]
     },
@@ -8210,7 +8677,7 @@
       ]
     }
   ],
-"officialAgriHistory": [
+  "officialAgriHistory": [
     {
       "productKey": "coffee",
       "name": "Cà phê nhân xô · Đắk Lắk · bình quân tuần",
