@@ -11000,6 +11000,807 @@
           "evidenceLocator": "Mục giá bơ trong nước, Bơ Pinkerton, giá lẻ tại thị trường; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
         }
       ]
+    },
+    {
+      "productKey": "honey",
+      "name": "Mật ong hoa cà phê · mật ong nuôi · giá tham khảo trong nước",
+      "unit": "đồng/lít",
+      "sourceName": "Sở Công Thương Đắk Lắk · bản tin giá tham khảo",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-02-12",
+          "low": 200000,
+          "high": 260000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-02-2026-6151.html",
+          "periodLabel": "Bản tin 12/02/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa cà phê, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-03-02",
+          "low": 200000,
+          "high": 260000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-03-2026-6164.html",
+          "periodLabel": "Bản tin 02/03/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa cà phê, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-04-03",
+          "low": 200000,
+          "high": 260000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-4-2026-6214.html",
+          "periodLabel": "Bản tin 03/04/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa cà phê, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-05-04",
+          "low": 250000,
+          "high": 450000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-5-2026-6252.html",
+          "periodLabel": "Bản tin 04/05/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa cà phê, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-06-05",
+          "low": 250000,
+          "high": 450000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html",
+          "periodLabel": "Bản tin 05/06/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa cà phê, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-07-10",
+          "low": 250000,
+          "high": 450000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-7-2026-6357.html",
+          "periodLabel": "Bản tin 10/07/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa cà phê, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-08-07",
+          "low": 250000,
+          "high": 450000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html",
+          "periodLabel": "Bản tin 07/08/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa cà phê, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-09-09",
+          "low": 250000,
+          "high": 450000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html",
+          "periodLabel": "Bản tin 09/09/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa cà phê, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-10-21",
+          "low": 250000,
+          "high": 450000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-10-2026-6562.html",
+          "periodLabel": "Bản tin 21/10/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa cà phê, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-11-19",
+          "low": 250000,
+          "high": 450000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html",
+          "periodLabel": "Bản tin 19/11/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa cà phê, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-23",
+          "low": 250000,
+          "high": 450000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-12-2026-6689.html",
+          "periodLabel": "Bản tin 23/12/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa cà phê, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-28",
+          "low": 250000,
+          "high": 450000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-28-12-2026-6707.html",
+          "periodLabel": "Bản tin 28/12/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa cà phê, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-29",
+          "low": 250000,
+          "high": 450000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html",
+          "periodLabel": "Bản tin 29/12/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa cà phê, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "honey",
+      "name": "Mật ong hoa nhãn · mật ong nuôi · giá tham khảo trong nước",
+      "unit": "đồng/lít",
+      "sourceName": "Sở Công Thương Đắk Lắk · bản tin giá tham khảo",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-02-12",
+          "low": 260000,
+          "high": 360000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-02-2026-6151.html",
+          "periodLabel": "Bản tin 12/02/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa nhãn, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-03-02",
+          "low": 260000,
+          "high": 360000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-03-2026-6164.html",
+          "periodLabel": "Bản tin 02/03/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa nhãn, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-04-03",
+          "low": 260000,
+          "high": 360000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-4-2026-6214.html",
+          "periodLabel": "Bản tin 03/04/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa nhãn, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-05-04",
+          "low": 250000,
+          "high": 400000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-5-2026-6252.html",
+          "periodLabel": "Bản tin 04/05/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa nhãn, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-06-05",
+          "low": 250000,
+          "high": 400000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html",
+          "periodLabel": "Bản tin 05/06/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa nhãn, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-07-10",
+          "low": 250000,
+          "high": 400000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-7-2026-6357.html",
+          "periodLabel": "Bản tin 10/07/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa nhãn, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-08-07",
+          "low": 250000,
+          "high": 400000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html",
+          "periodLabel": "Bản tin 07/08/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa nhãn, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-09-09",
+          "low": 250000,
+          "high": 400000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html",
+          "periodLabel": "Bản tin 09/09/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa nhãn, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-10-21",
+          "low": 250000,
+          "high": 400000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-10-2026-6562.html",
+          "periodLabel": "Bản tin 21/10/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa nhãn, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-11-19",
+          "low": 250000,
+          "high": 400000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html",
+          "periodLabel": "Bản tin 19/11/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa nhãn, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-23",
+          "low": 250000,
+          "high": 400000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-12-2026-6689.html",
+          "periodLabel": "Bản tin 23/12/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa nhãn, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-28",
+          "low": 250000,
+          "high": 400000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-28-12-2026-6707.html",
+          "periodLabel": "Bản tin 28/12/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa nhãn, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-29",
+          "low": 250000,
+          "high": 400000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html",
+          "periodLabel": "Bản tin 29/12/2026",
+          "evidenceLocator": "Mục mật ong trong nước, mật ong nuôi, Mật ong hoa nhãn, giá thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "coffee",
+      "name": "Cà phê nhân xô · Đắk Lắk · giá bình quân tại mốc bản tin",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Công Thương Đắk Lắk · bản tin giá tham khảo",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "point",
+      "observations": [
+        {
+          "date": "2026-02-12",
+          "value": 95300,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-02-2026-6151.html",
+          "periodLabel": "Bản tin 12/02/2026",
+          "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-03-02",
+          "value": 96000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-03-2026-6164.html",
+          "periodLabel": "Bản tin 02/03/2026",
+          "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-04-03",
+          "value": 89200,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-4-2026-6214.html",
+          "periodLabel": "Bản tin 03/04/2026",
+          "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-05-04",
+          "value": 86500,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-5-2026-6252.html",
+          "periodLabel": "Bản tin 04/05/2026",
+          "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-06-05",
+          "value": 86000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html",
+          "periodLabel": "Bản tin 05/06/2026",
+          "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-07-10",
+          "value": 92200,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-7-2026-6357.html",
+          "periodLabel": "Bản tin 10/07/2026",
+          "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-08-07",
+          "value": 98800,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html",
+          "periodLabel": "Bản tin 07/08/2026",
+          "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-09-09",
+          "value": 94200,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html",
+          "periodLabel": "Bản tin 09/09/2026",
+          "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-10-21",
+          "value": 93800,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-10-2026-6562.html",
+          "periodLabel": "Bản tin 21/10/2026",
+          "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-11-19",
+          "value": 77000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html",
+          "periodLabel": "Bản tin 19/11/2026",
+          "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-23",
+          "value": 73500,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-12-2026-6689.html",
+          "periodLabel": "Bản tin 23/12/2026",
+          "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-28",
+          "value": 75000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-28-12-2026-6707.html",
+          "periodLabel": "Bản tin 28/12/2026",
+          "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-29",
+          "value": 74600,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html",
+          "periodLabel": "Bản tin 29/12/2026",
+          "evidenceLocator": "Mục cà phê nhân xô, dòng Đắk Lắk, giá trung bình, đơn vị đồng/kg đối chiếu tin thị trường; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "pepper",
+      "name": "Hồ tiêu · Đắk Lắk · giá thu mua tại mốc bản tin",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Công Thương Đắk Lắk · bản tin giá tham khảo",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "point",
+      "observations": [
+        {
+          "date": "2026-02-12",
+          "value": 150500,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-02-2026-6151.html",
+          "periodLabel": "Bản tin 12/02/2026",
+          "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-03-02",
+          "value": 148000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-03-2026-6164.html",
+          "periodLabel": "Bản tin 02/03/2026",
+          "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-04-03",
+          "value": 140000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-4-2026-6214.html",
+          "periodLabel": "Bản tin 03/04/2026",
+          "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-05-04",
+          "value": 144000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-5-2026-6252.html",
+          "periodLabel": "Bản tin 04/05/2026",
+          "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-06-05",
+          "value": 140000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html",
+          "periodLabel": "Bản tin 05/06/2026",
+          "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-07-10",
+          "value": 140000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-7-2026-6357.html",
+          "periodLabel": "Bản tin 10/07/2026",
+          "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-08-07",
+          "value": 140000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html",
+          "periodLabel": "Bản tin 07/08/2026",
+          "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-09-09",
+          "value": 140000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html",
+          "periodLabel": "Bản tin 09/09/2026",
+          "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-10-21",
+          "value": 138500,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-10-2026-6562.html",
+          "periodLabel": "Bản tin 21/10/2026",
+          "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-11-19",
+          "value": 133000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html",
+          "periodLabel": "Bản tin 19/11/2026",
+          "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-23",
+          "value": 132500,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-12-2026-6689.html",
+          "periodLabel": "Bản tin 23/12/2026",
+          "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-28",
+          "value": 133000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-28-12-2026-6707.html",
+          "periodLabel": "Bản tin 28/12/2026",
+          "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-29",
+          "value": 133500,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html",
+          "periodLabel": "Bản tin 29/12/2026",
+          "evidenceLocator": "Mục tiêu, dòng Đắk Lắk, cột giá thu mua (VNĐ/kg); mốc ngày bản tin, không xác nhận ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "durian",
+      "name": "Sầu riêng Ri6 loại A · ĐBSCL · khoảng giá công bố",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Công Thương Đắk Lắk · bản tin giá tham khảo",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-06-05",
+          "low": 42000,
+          "high": 45000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html",
+          "periodLabel": "Bản tin 05/06/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại A ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-07-10",
+          "low": 33000,
+          "high": 40000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-7-2026-6357.html",
+          "periodLabel": "Bản tin 10/07/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại A ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-08-07",
+          "low": 35000,
+          "high": 40000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html",
+          "periodLabel": "Bản tin 07/08/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại A ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-10-21",
+          "low": 73000,
+          "high": 80000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-10-2026-6562.html",
+          "periodLabel": "Bản tin 21/10/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại A ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-23",
+          "low": 83000,
+          "high": 85000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-12-2026-6689.html",
+          "periodLabel": "Bản tin 23/12/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại A ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-28",
+          "low": 83000,
+          "high": 85000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-28-12-2026-6707.html",
+          "periodLabel": "Bản tin 28/12/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại A ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "durian",
+      "name": "Sầu riêng Ri6 loại A · ĐBSCL · mức giá đơn công bố",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Công Thương Đắk Lắk · bản tin giá tham khảo",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "point",
+      "observations": [
+        {
+          "date": "2026-09-09",
+          "value": 40000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html",
+          "periodLabel": "Bản tin 09/09/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại A ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-11-19",
+          "value": 65000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html",
+          "periodLabel": "Bản tin 19/11/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại A ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-29",
+          "value": 87000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html",
+          "periodLabel": "Bản tin 29/12/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại A ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "durian",
+      "name": "Sầu riêng Ri6 loại B · ĐBSCL · khoảng giá công bố",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Công Thương Đắk Lắk · bản tin giá tham khảo",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-06-05",
+          "low": 26000,
+          "high": 30000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html",
+          "periodLabel": "Bản tin 05/06/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại B ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-07-10",
+          "low": 18000,
+          "high": 25000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-7-2026-6357.html",
+          "periodLabel": "Bản tin 10/07/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại B ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-08-07",
+          "low": 20000,
+          "high": 30000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html",
+          "periodLabel": "Bản tin 07/08/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại B ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-10-21",
+          "low": 63000,
+          "high": 65000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-10-2026-6562.html",
+          "periodLabel": "Bản tin 21/10/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại B ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-23",
+          "low": 60000,
+          "high": 70000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-12-2026-6689.html",
+          "periodLabel": "Bản tin 23/12/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại B ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-28",
+          "low": 68000,
+          "high": 69000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-28-12-2026-6707.html",
+          "periodLabel": "Bản tin 28/12/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại B ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-12-29",
+          "low": 50000,
+          "high": 70000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html",
+          "periodLabel": "Bản tin 29/12/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại B ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "durian",
+      "name": "Sầu riêng Ri6 loại B · ĐBSCL · mức giá đơn công bố",
+      "unit": "đồng/kg",
+      "sourceName": "Sở Công Thương Đắk Lắk · bản tin giá tham khảo",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "point",
+      "observations": [
+        {
+          "date": "2026-09-09",
+          "value": 25000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html",
+          "periodLabel": "Bản tin 09/09/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại B ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        },
+        {
+          "date": "2026-11-19",
+          "value": 50000,
+          "sourceUrl": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html",
+          "periodLabel": "Bản tin 19/11/2026",
+          "evidenceLocator": "Mục giá sầu riêng trong nước, Ri6 loại B ĐBSCL, đồng/kg; mốc ngày bản tin, không xác nhận ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "mango",
+      "name": "Xoài Cát Chu · ĐBSCL · bình quân tuần (mốc bản tin)",
+      "unit": "đồng/kg",
+      "sourceName": "ISPAE / AGROINFOS",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "point",
+      "observations": [
+        {
+          "date": "2026-01-05",
+          "value": 23500,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2001_2026%281%29.pdf#page=4",
+          "periodLabel": "Bản tin tuần 1 · 05/01/2026",
+          "evidenceLocator": "Trang 4, thị trường trong nước, giá xoài Cát Chu bình quân tuần tại ĐBSCL; mốc ngày công bố bản tin, không phải ngày giao dịch hoặc ngày cuối tuần"
+        },
+        {
+          "date": "2026-01-12",
+          "value": 23500,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2002_2026.pdf#page=4",
+          "periodLabel": "Bản tin tuần 2 · 12/01/2026",
+          "evidenceLocator": "Trang 4, thị trường trong nước, giá xoài Cát Chu bình quân tuần tại ĐBSCL; mốc ngày công bố bản tin, không phải ngày giao dịch hoặc ngày cuối tuần"
+        },
+        {
+          "date": "2026-03-09",
+          "value": 21667,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2009_2026.pdf#page=4",
+          "periodLabel": "Bản tin tuần 9 · 09/03/2026",
+          "evidenceLocator": "Trang 4, thị trường trong nước, giá xoài Cát Chu bình quân tuần tại ĐBSCL; mốc ngày công bố bản tin, không phải ngày giao dịch hoặc ngày cuối tuần"
+        },
+        {
+          "date": "2026-03-16",
+          "value": 18444,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2010_2026.pdf#page=4",
+          "periodLabel": "Bản tin tuần 10 · 16/03/2026",
+          "evidenceLocator": "Trang 4, thị trường trong nước, giá xoài Cát Chu bình quân tuần tại ĐBSCL; mốc ngày công bố bản tin, không phải ngày giao dịch hoặc ngày cuối tuần"
+        },
+        {
+          "date": "2026-03-30",
+          "value": 16333,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2012_2026.pdf#page=4",
+          "periodLabel": "Bản tin tuần 12 · 30/03/2026",
+          "evidenceLocator": "Trang 4, thị trường trong nước, giá xoài Cát Chu bình quân tuần tại ĐBSCL; mốc ngày công bố bản tin, không phải ngày giao dịch hoặc ngày cuối tuần"
+        },
+        {
+          "date": "2026-04-13",
+          "value": 16333,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2014_2026.pdf#page=4",
+          "periodLabel": "Bản tin tuần 14 · 13/04/2026",
+          "evidenceLocator": "Trang 4, thị trường trong nước, giá xoài Cát Chu bình quân tuần tại ĐBSCL; mốc ngày công bố bản tin, không phải ngày giao dịch hoặc ngày cuối tuần"
+        },
+        {
+          "date": "2026-05-11",
+          "value": 13444,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2018_2026.pdf#page=4",
+          "periodLabel": "Bản tin tuần 18 · 11/05/2026",
+          "evidenceLocator": "Trang 4, thị trường trong nước, giá xoài Cát Chu bình quân tuần tại ĐBSCL; mốc ngày công bố bản tin, không phải ngày giao dịch hoặc ngày cuối tuần"
+        },
+        {
+          "date": "2026-05-18",
+          "value": 14667,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2019_2026.pdf#page=4",
+          "periodLabel": "Bản tin tuần 19 · 18/05/2026",
+          "evidenceLocator": "Trang 4, thị trường trong nước, giá xoài Cát Chu bình quân tuần tại ĐBSCL; mốc ngày công bố bản tin, không phải ngày giao dịch hoặc ngày cuối tuần"
+        },
+        {
+          "date": "2026-05-25",
+          "value": 14667,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2020_2026.pdf#page=4",
+          "periodLabel": "Bản tin tuần 20 · 25/05/2026",
+          "evidenceLocator": "Trang 4, thị trường trong nước, giá xoài Cát Chu bình quân tuần tại ĐBSCL; mốc ngày công bố bản tin, không phải ngày giao dịch hoặc ngày cuối tuần"
+        },
+        {
+          "date": "2026-06-01",
+          "value": 14222,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2021_2026.pdf#page=4",
+          "periodLabel": "Bản tin tuần 21 · 01/06/2026",
+          "evidenceLocator": "Trang 4, thị trường trong nước, giá xoài Cát Chu bình quân tuần tại ĐBSCL; mốc ngày công bố bản tin, không phải ngày giao dịch hoặc ngày cuối tuần"
+        },
+        {
+          "date": "2026-06-08",
+          "value": 14444,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2022_2026.pdf#page=4",
+          "periodLabel": "Bản tin tuần 22 · 08/06/2026",
+          "evidenceLocator": "Trang 4, thị trường trong nước, giá xoài Cát Chu bình quân tuần tại ĐBSCL; mốc ngày công bố bản tin, không phải ngày giao dịch hoặc ngày cuối tuần"
+        },
+        {
+          "date": "2026-06-15",
+          "value": 16000,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2023_2026.pdf#page=4",
+          "periodLabel": "Bản tin tuần 23 · 15/06/2026",
+          "evidenceLocator": "Trang 4, thị trường trong nước, giá xoài Cát Chu bình quân tuần tại ĐBSCL; mốc ngày công bố bản tin, không phải ngày giao dịch hoặc ngày cuối tuần"
+        },
+        {
+          "date": "2026-12-07",
+          "value": 23500,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2047.2026.pdf#page=4",
+          "periodLabel": "Bản tin tuần 47 · 07/12/2026 (30/11–04/12)",
+          "evidenceLocator": "Trang 4, thị trường trong nước, giá xoài Cát Chu bình quân tuần tại ĐBSCL; mốc ngày công bố bản tin, không phải ngày giao dịch hoặc ngày cuối tuần"
+        }
+      ]
+    },
+    {
+      "productKey": "mango",
+      "name": "Xoài Cát Chu · ĐBSCL · bình quân tháng",
+      "unit": "đồng/kg",
+      "sourceName": "ISPAE / AGROINFOS",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "valueType": "point",
+      "observations": [
+        {
+          "date": "2026-01-31",
+          "value": 24136,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20Rau%20qua%20thang%201-2026_Final.pdf#page=24",
+          "periodLabel": "Tháng 1/2026",
+          "evidenceLocator": "Trang 24, thị trường trong nước, mức giá xoài Cát Chu tại ĐBSCL ghi trực tiếp; mốc cuối tháng quy ước"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 20048,
+          "sourceUrl": "https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20Rau%20qua%20thang%207-2026_Final.pdf#page=24",
+          "periodLabel": "Tháng 7/2026",
+          "evidenceLocator": "Trang 24, thị trường trong nước, mức giá xoài Cát Chu tại ĐBSCL ghi trực tiếp; mốc cuối tháng quy ước"
+        }
+      ]
+    },
+    {
+      "productKey": "banana",
+      "name": "Chuối cấy mô tươi · Bàu Hàm, Đồng Nai · khoảng giá theo bài địa phương",
+      "unit": "đồng/kg",
+      "sourceName": "UBND xã Bàu Hàm, Đồng Nai",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-01-30",
+          "low": 16000,
+          "high": 18000,
+          "sourceUrl": "https://bauham.dongnai.gov.vn/vi/news/kinh-te-moi-truong/bau-ham-nong-dan-phan-khoi-voi-vu-chuoi-cay-mo-duoc-mua-duoc-gia-224.html",
+          "periodLabel": "Bản tin 30/01/2026",
+          "evidenceLocator": "Đoạn thu nhập theo giá bán, khoảng giá chuối tươi theo chất lượng; không coi là mức giá loại xuất khẩu"
+        }
+      ]
+    },
+    {
+      "productKey": "coconut",
+      "name": "Dừa khô nguyên liệu · một số vùng Vĩnh Long · khoảng giá thu mua đầu tháng 8",
+      "unit": "đồng/chục 12 trái",
+      "sourceName": "Liên hiệp các Hội Khoa học và Kỹ thuật tỉnh Vĩnh Long",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-08-15",
+          "low": 20000,
+          "high": 35000,
+          "sourceUrl": "https://portal.vinhlong.gov.vn/portal/wplienhiephoi/lienhiephoi/page/xemtin.cpx?item=6a811fd41a3f9b30e0522463",
+          "periodLabel": "Đầu tháng 8/2026 (bài đăng 15/08/2026)",
+          "evidenceLocator": "Đoạn giá dừa khô nguyên liệu đầu tháng 8, quy cách chục 12 trái; mốc là ngày đăng, không phải ngày thu mua"
+        }
+      ]
+    },
+    {
+      "productKey": "chili",
+      "name": "Ớt vụ xuân · Mẫu Sơn, Lạng Sơn · khoảng giá thị trường",
+      "unit": "đồng/kg",
+      "sourceName": "Cổng thông tin xã Mẫu Sơn, Lạng Sơn",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-05-12",
+          "low": 20000,
+          "high": 25000,
+          "sourceUrl": "https://mauson.langson.gov.vn/tin-tuc-su-kien/xa-mau-son-buoc-vao-mua-thu-hoach-ot-vu-xuan-nam-2026.html",
+          "periodLabel": "Bản tin 12/05/2026",
+          "evidenceLocator": "Đoạn giá ớt trên thị trường trong vụ xuân, không đồng nhất ớt chỉ thiên xuất khẩu"
+        }
+      ]
     }
   ]
 }

@@ -443,6 +443,11 @@
               "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-tom-hom-nay",
               "retailReference": true,
               "officialKey": "shrimp"
+            },
+            {
+              "label": "Mật ong",
+              "source": "https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/",
+              "officialKey": "honey"
             }
           ],
           "links": []
@@ -538,6 +543,11 @@
               "source": "https://banggianongsan.com/gia-chuoi/",
               "agriKey": "banana",
               "agriUrl": "https://banggianongsan.com/gia-chuoi/"
+            },
+            {
+              "label": "Xoài",
+              "source": "https://thitruongnongsan.gov.vn/images/users/4/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2047.2026.pdf#page=4",
+              "officialKey": "mango"
             }
           ],
           "links": []
