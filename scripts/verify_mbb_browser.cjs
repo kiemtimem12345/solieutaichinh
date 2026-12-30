@@ -63,7 +63,13 @@ await page.waitForFunction(expected=>document.querySelector('#stockProfilePrice'
 assert.ok((await page.locator('#stockProfilePriceDate').innerText()).includes(daily.date.split('-').reverse().join('/')));
 if(Number.isFinite(daily.change_vnd)&&Number.isFinite(daily.change_pct)){
  const sign=n=>n>0?'+':n<0?'−':'';
- const expected=sign(daily.change_vnd)+new Intl.NumberFormat('vi-VN').format(Math.abs(daily.change_vnd))+' đ ('+sign(daily.change_pct)+new Intl.NumberFormat('vi-VN',{maximumFractionDigits:2}).format(Math.abs(daily.change_pct))+'%)';
+ // The persisted percentage is rounded to 4 decimals; the UI formats the exact
+ // ratio of the two verified closes, avoiding double rounding (e.g. 50/16950).
+ assert.ok(Number.isInteger(daily.previous_close_vnd)&&daily.previous_close_vnd>0);
+ const delta=daily.close_vnd-daily.previous_close_vnd, exactPct=delta/daily.previous_close_vnd*100;
+ assert.equal(daily.change_vnd,delta);
+ assert.ok(Math.abs(daily.change_pct-exactPct)<=0.0000500001,'stored change_pct agrees with the exact ratio to four decimals');
+ const expected=sign(delta)+new Intl.NumberFormat('vi-VN').format(Math.abs(delta))+' đ ('+sign(exactPct)+new Intl.NumberFormat('vi-VN',{maximumFractionDigits:2}).format(Math.abs(exactPct))+'%)';
  await page.waitForFunction(expected=>document.querySelector('#stockProfileChange')?.textContent===expected,expected);
  assert.ok((await page.locator('#stockProfileIntraday').textContent()).includes('Mở'));
 }
