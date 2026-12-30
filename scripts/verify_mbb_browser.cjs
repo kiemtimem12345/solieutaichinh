@@ -217,6 +217,12 @@ for(const [i,slug] of [[0,'ca-phe'],[1,'tieu'],[2,'cao-su'],[3,'hat-dieu'],[4,'s
  await product(i);await assertEmbed(slug);
  assert.equal(await page.locator('#domesticProductButtons [data-domestic-product="'+i+'"]').getAttribute('aria-pressed'),'true');
 }
+for(const [i,label,count] of [[2,'Mủ nước cao su',1],[3,'Hạt điều tươi',2],[5,'Hạt ca cao xô',1],[6,'Mắc ca tươi',1]]){
+ await product(i);
+ await page.waitForFunction(label=>document.querySelector('#domesticOfficialHistory')?.textContent.includes(label),label);
+ assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),count);
+ assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sở Công Thương Đắk Lắk'));
+}
 await product(5);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());
 assert.ok((await page.locator('#domesticAgriHistory').innerText()).includes('Hạt ca cao xô'));
 await page.setViewportSize({width:390,height:844});
