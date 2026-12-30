@@ -147,7 +147,7 @@ for(const series of market.officialAgriHistory){
  assert.equal(new Set(series.observations.map(o=>o.date)).size,series.observations.length);
  assert.ok(series.observations.every(o=>o.date.startsWith('2026-')));
 }
-assert.equal(items.filter(i=>i.officialKey).map(i=>i.officialKey).join(','),'steel,cement,sand,stone,brick,hog,seafood,shrimp');
+assert.equal(items.filter(i=>i.officialKey).map(i=>i.officialKey).join(','),'steel,cement,sand,stone,brick,hog,seafood,shrimp,vegetables,fruit-retail');
 for(const key of ['rice','shrimp','hog','seafood','fertilizer','steel','cement','sand','stone','brick'])assert.ok(market.officialAgriHistory.some(s=>s.productKey===key));
 
 const cropSeries=market.officialAgriHistory.filter(s=>s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo');
@@ -165,6 +165,15 @@ assert.deepEqual([cropSeries[4].observations.at(-1).low,cropSeries[4].observatio
 assert.ok(cropSeries[3].name.includes('không nêu vùng'));
 assert.equal(officialValid({...cropSeries[0],observations:[{...cropSeries[0].observations[0],sourceUrl:'https://socongthuong.daklak.gov.vn.evil.example/x'}]}).length,0);
 
+const retailFood=market.officialAgriHistory.filter(s=>s.name.includes('khoảng giá khảo sát bán lẻ')||s.name.includes('nguyên liệu thức ăn chăn nuôi · bình quân kỳ tháng')||s.name.includes('Thanh Hóa · giá khảo sát chợ/siêu thị'));
+assert.deepEqual(retailFood.map(s=>[s.productKey,s.observations.length]),[['vegetables',9],['vegetables',9],['vegetables',4],['soy',3],['watermelon',3],['fruit-retail',2],['corn',3],['corn',1],['soy',1]]);
+for(const s of retailFood)assert.equal(officialValid(s).length,s.observations.length);
+assert.deepEqual([retailFood[0].observations.at(-1).low,retailFood[0].observations.at(-1).high],[20000,22000]);
+assert.deepEqual([retailFood[3].observations[0].low,retailFood[3].observations[0].high],[25000,40000]);
+assert.equal(retailFood[6].observations[2].value,11000);
+assert.equal(retailFood[7].observations[0].value,89500);
+assert.equal(retailFood[8].observations[0].value,49165);
+for(const s of retailFood.slice(-3))assert.equal(officialValid({...s,observations:[{...s.observations[0],sourceUrl:s.observations[0].sourceUrl.replace('.gov.vn/','.gov.vn.evil.example/')}]}).length,0);
 const materialChecks=[['steel','Thép Tây Đô cuộn D6','2026-11-30',14310],['cement','Xi măng Tây Đô PCB40','2026-11-30',79000],['stone','Đá 1x2','2026-09-30',493182],['sand','Cát vàng','2026-03-31',300000],['brick','Gạch xây · An Giang','2026-08-31',2041],['fertilizer','Urê Cà Mau','2026-08-31',14271]];
 for(const [key,name,date,value] of materialChecks)assert.ok(market.officialAgriHistory.some(s=>s.productKey===key&&s.name.startsWith(name)&&s.observations.some(o=>o.date===date&&o.value===value)),name);
 assert.ok(market.officialAgriHistory.some(s=>s.productKey==='fertilizer'&&s.name.startsWith('Kali · Hà Nội')&&s.observations.some(o=>o.date==='2026-12-21'&&o.low===12000&&o.high===13000)));

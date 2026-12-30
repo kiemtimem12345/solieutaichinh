@@ -10054,6 +10054,377 @@
           "evidenceLocator": "Bảng giá mắc ca, mắc ca tươi Đắk Lắk; mốc ngày trên tiêu đề bản tin, không xác nhận ngày giao dịch"
         }
       ]
+    },
+    {
+      "productKey": "vegetables",
+      "name": "Cà chua · Hà Nội · khoảng giá khảo sát bán lẻ",
+      "unit": "đồng/kg",
+      "sourceName": "Trung tâm Khuyến nông Hà Nội",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-05-20",
+          "low": 15000,
+          "high": 25000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/ban-tin-danh-gia-thi-truong-nong-san-so-8-nam-2026",
+          "periodLabel": "Bản tin 20/05/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Cà chua tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-07-13",
+          "low": 10000,
+          "high": 15000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/ban-tin-danh-gia-thi-truong-nong-san-so-13-nam-2026",
+          "periodLabel": "Bản tin 13/07/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Cà chua tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-07-22",
+          "low": 20000,
+          "high": 25000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/ban-tin-danh-gia-thi-truong-nong-san-so-14-nam-2026",
+          "periodLabel": "Bản tin 22/07/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Cà chua tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-09-30",
+          "low": 17000,
+          "high": 19000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-21-nam-2026",
+          "periodLabel": "Bản tin 30/09/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Cà chua tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-10-08",
+          "low": 20000,
+          "high": 25000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-22-nam-2026",
+          "periodLabel": "Bản tin 08/10/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Cà chua tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-11-11",
+          "low": 19000,
+          "high": 20000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-25-nam-2026",
+          "periodLabel": "Bản tin 11/11/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Cà chua tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-11-20",
+          "low": 20000,
+          "high": 25000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/tong-hop-thong-tin-thi-truong-ban-tin-san-xuat--thi-truong-so-26",
+          "periodLabel": "Bản tin 20/11/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Cà chua tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-02",
+          "low": 19000,
+          "high": 20000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-27-nam-2026",
+          "periodLabel": "Bản tin 02/12/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Cà chua tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-21",
+          "low": 20000,
+          "high": 22000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-29",
+          "periodLabel": "Bản tin 21/12/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Cà chua tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "vegetables",
+      "name": "Khoai tây · Hà Nội · khoảng giá khảo sát bán lẻ",
+      "unit": "đồng/kg",
+      "sourceName": "Trung tâm Khuyến nông Hà Nội",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-05-20",
+          "low": 15000,
+          "high": 30000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/ban-tin-danh-gia-thi-truong-nong-san-so-8-nam-2026",
+          "periodLabel": "Bản tin 20/05/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Khoai tây tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-07-13",
+          "low": 18000,
+          "high": 20000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/ban-tin-danh-gia-thi-truong-nong-san-so-13-nam-2026",
+          "periodLabel": "Bản tin 13/07/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Khoai tây tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-09-14",
+          "low": 18000,
+          "high": 20000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-19",
+          "periodLabel": "Bản tin 14/09/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Khoai tây tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-09-30",
+          "low": 18000,
+          "high": 20000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-21-nam-2026",
+          "periodLabel": "Bản tin 30/09/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Khoai tây tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-10-08",
+          "low": 15000,
+          "high": 20000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-22-nam-2026",
+          "periodLabel": "Bản tin 08/10/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Khoai tây tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-11-11",
+          "low": 18000,
+          "high": 20000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-25-nam-2026",
+          "periodLabel": "Bản tin 11/11/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Khoai tây tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-11-20",
+          "low": 15000,
+          "high": 20000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/tong-hop-thong-tin-thi-truong-ban-tin-san-xuat--thi-truong-so-26",
+          "periodLabel": "Bản tin 20/11/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Khoai tây tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-02",
+          "low": 19000,
+          "high": 20000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-27-nam-2026",
+          "periodLabel": "Bản tin 02/12/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Khoai tây tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-21",
+          "low": 19000,
+          "high": 20000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-29",
+          "periodLabel": "Bản tin 21/12/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Khoai tây tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "vegetables",
+      "name": "Dưa chuột · Hà Nội · khoảng giá khảo sát bán lẻ",
+      "unit": "đồng/kg",
+      "sourceName": "Trung tâm Khuyến nông Hà Nội",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-09-14",
+          "low": 19000,
+          "high": 20000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-19",
+          "periodLabel": "Bản tin 14/09/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Dưa chuột tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-09-30",
+          "low": 19000,
+          "high": 20000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-21-nam-2026",
+          "periodLabel": "Bản tin 30/09/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Dưa chuột tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-02",
+          "low": 20000,
+          "high": 22000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-27-nam-2026",
+          "periodLabel": "Bản tin 02/12/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Dưa chuột tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-21",
+          "low": 19000,
+          "high": 20000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-29",
+          "periodLabel": "Bản tin 21/12/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Dưa chuột tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "soy",
+      "name": "Đậu tương khô · Hà Nội · khoảng giá khảo sát bán lẻ",
+      "unit": "đồng/kg",
+      "sourceName": "Trung tâm Khuyến nông Hà Nội",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-07-13",
+          "low": 25000,
+          "high": 40000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/ban-tin-danh-gia-thi-truong-nong-san-so-13-nam-2026",
+          "periodLabel": "Bản tin 13/07/2026",
+          "evidenceLocator": "Nhóm nông sản khô, mức giá ghi rõ cho Đậu tương khô tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-11-11",
+          "low": 30000,
+          "high": 40000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-25-nam-2026",
+          "periodLabel": "Bản tin 11/11/2026",
+          "evidenceLocator": "Nhóm nông sản khô, mức giá ghi rõ cho Đậu tương khô tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-02",
+          "low": 30000,
+          "high": 40000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-27-nam-2026",
+          "periodLabel": "Bản tin 02/12/2026",
+          "evidenceLocator": "Nhóm nông sản khô, mức giá ghi rõ cho Đậu tương khô tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "watermelon",
+      "name": "Dưa hấu · Hà Nội · khoảng giá khảo sát bán lẻ",
+      "unit": "đồng/kg",
+      "sourceName": "Trung tâm Khuyến nông Hà Nội",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-07-13",
+          "low": 20000,
+          "high": 25000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/ban-tin-danh-gia-thi-truong-nong-san-so-13-nam-2026",
+          "periodLabel": "Bản tin 13/07/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Dưa hấu tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-07-22",
+          "low": 20000,
+          "high": 25000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/ban-tin-danh-gia-thi-truong-nong-san-so-14-nam-2026",
+          "periodLabel": "Bản tin 22/07/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Dưa hấu tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-10-08",
+          "low": 20000,
+          "high": 25000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-22-nam-2026",
+          "periodLabel": "Bản tin 08/10/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Dưa hấu tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "fruit-retail",
+      "name": "Bưởi da xanh · Hà Nội · khoảng giá khảo sát bán lẻ",
+      "unit": "đồng/kg",
+      "sourceName": "Trung tâm Khuyến nông Hà Nội",
+      "frequency": "bulletin",
+      "scope": "domestic",
+      "valueType": "range",
+      "observations": [
+        {
+          "date": "2026-11-11",
+          "low": 65000,
+          "high": 70000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-25-nam-2026",
+          "periodLabel": "Bản tin 11/11/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Bưởi da xanh tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-12-02",
+          "low": 65000,
+          "high": 70000,
+          "sourceUrl": "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-27-nam-2026",
+          "periodLabel": "Bản tin 02/12/2026",
+          "evidenceLocator": "Nhóm rau, củ, quả, mức giá ghi rõ cho Bưởi da xanh tại Hà Nội; mốc ngày đăng bản tin, không phải ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "corn",
+      "name": "Ngô hạt · Lâm Đồng · nguyên liệu thức ăn chăn nuôi · bình quân kỳ tháng",
+      "unit": "đồng/kg",
+      "sourceName": "Chi cục Chất lượng, Chế biến và Phát triển thị trường Lâm Đồng",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-05-31",
+          "value": 11000,
+          "sourceUrl": "https://chicucclcbpttt.lamdong.gov.vn/News/thongtinthitruong/2026/07/759.aspx",
+          "periodLabel": "Tháng 05/2026",
+          "evidenceLocator": "Nhóm nguyên liệu thức ăn chăn nuôi, ngô hạt, mức giá kỳ hiện tại; date là cuối kỳ tháng báo cáo, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-06-30",
+          "value": 11000,
+          "sourceUrl": "https://chicucclcbpttt.lamdong.gov.vn/News/thongtinthitruong/thongtinhangthang/2026/08/792.aspx",
+          "periodLabel": "Tháng 06/2026",
+          "evidenceLocator": "Nhóm nguyên liệu thức ăn chăn nuôi, ngô hạt, mức giá kỳ hiện tại; date là cuối kỳ tháng báo cáo, không phải ngày giao dịch"
+        },
+        {
+          "date": "2026-07-31",
+          "value": 11000,
+          "sourceUrl": "https://chicucclcbpttt.lamdong.gov.vn/News/thongtinthitruong/2026/08/793.aspx",
+          "periodLabel": "Tháng 07/2026",
+          "evidenceLocator": "Nhóm nguyên liệu thức ăn chăn nuôi, ngô hạt, mức giá kỳ hiện tại; date là cuối kỳ tháng báo cáo, không phải ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "corn",
+      "name": "Ngô ngọt · phường Hạc Thành, Thanh Hóa · giá khảo sát chợ/siêu thị cuối tháng",
+      "unit": "đồng/kg",
+      "sourceName": "Trung tâm tư vấn quy hoạch thị trường & chiến lược phát triển Nông nghiệp Thanh Hóa",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-02-28",
+          "value": 89500,
+          "sourceUrl": "https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-2-2026/",
+          "periodLabel": "Cuối tháng 02/2026",
+          "evidenceLocator": "Đoạn giá sản phẩm từ cây có hạt, mức giá ghi trực tiếp tại điểm chợ/siêu thị phường Hạc Thành; mốc cuối tháng, không phải ngày giao dịch"
+        }
+      ]
+    },
+    {
+      "productKey": "soy",
+      "name": "Đậu tương · phường Hạc Thành, Thanh Hóa · giá khảo sát chợ/siêu thị cuối tháng",
+      "unit": "đồng/kg",
+      "sourceName": "Trung tâm tư vấn quy hoạch thị trường & chiến lược phát triển Nông nghiệp Thanh Hóa",
+      "frequency": "monthly",
+      "scope": "domestic",
+      "observations": [
+        {
+          "date": "2026-02-28",
+          "value": 49165,
+          "sourceUrl": "https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-2-2026/",
+          "periodLabel": "Cuối tháng 02/2026",
+          "evidenceLocator": "Đoạn giá sản phẩm từ cây có hạt, mức giá ghi trực tiếp tại điểm chợ/siêu thị phường Hạc Thành; mốc cuối tháng, không phải ngày giao dịch"
+        }
+      ]
     }
   ]
 }
