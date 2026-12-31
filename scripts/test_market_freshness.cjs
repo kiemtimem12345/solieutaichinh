@@ -466,3 +466,25 @@ for(const [date,value,file] of [['2026-01-31',10000,'02/1331'],['2026-02-28',100
   assert.equal(matches[0].periodLabel,'Tháng '+date.slice(5,7)+'/2026');
 }
 assert.equal(officialValid(lamDongCorn,'2026-12-31').length,lamDongCorn.observations.length);
+
+const anGiangMonthly = [
+  ["Urê Cà Mau · An Giang · giá tháng theo báo cáo SNNMT","đồng/kg",[["2026-06-30",16990,"609",3]]],
+  ["DAP Cà Mau · An Giang · khảo sát xã/phường/đặc khu","đồng/kg",[["2026-06-30",22943,"609",3]]],
+  ["Thép cuộn D6 CB240 · An Giang · giá công bố tháng","đồng/kg",[["2026-01-31",16250,"523",2],["2026-05-31",18360,"609",2],["2026-06-30",18165,"609",2],["2026-07-31",18165,"624",2]]],
+  ["Xi măng PCB40 · An Giang · giá công bố tháng (bao 50 kg)","đồng/bao 50 kg",[["2026-05-31",85320,"609",2],["2026-06-30",86625,"609",2],["2026-07-31",86625,"624",2]]],
+  ["Cát xây · An Giang · bình quân khảo sát địa phương","đồng/m³",[["2026-01-31",335667,"523",3],["2026-05-31",325000,"609",2],["2026-06-30",346500,"609",2],["2026-07-31",311250,"624",2]]],
+  ["Gạch xây · An Giang · giá công bố tháng","đồng/viên",[["2026-01-31",1530,"523",3],["2026-05-31",1945,"609",3],["2026-06-30",2041,"609",3],["2026-07-31",2041,"624",3]]]
+];
+for(const [name,unit,checks] of anGiangMonthly){
+  const series=market.officialAgriHistory.find(s=>s.name===name);
+  assert.equal(series.unit,unit);
+  assert.equal(series.frequency,'monthly');
+  const visible=officialValid(series,'2026-12-31');
+  for(const [date,value,folder,page] of checks){
+    const matches=visible.filter(o=>o.date===date);
+    assert.equal(matches.length,1,name+' '+date);
+    assert.equal(matches[0].value,value);
+    assert.ok(matches[0].sourceUrl.startsWith('https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/'+folder+'/'));
+    assert.ok(matches[0].sourceUrl.endsWith('#page='+page));
+  }
+}
