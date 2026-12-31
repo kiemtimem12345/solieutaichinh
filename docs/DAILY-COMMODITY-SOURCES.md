@@ -227,3 +227,9 @@ Thêm 17 giá tháng cho 6 chuỗi, nâng officialAgriHistory lên 2.059 quan s�
 
 - [Phụ lục tháng 2](https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/523/B%E1%BA%A3ng%20gi%C3%A1%20TT%20th%C3%A1ng%2002.2026%20%28trinh.pdf), [tháng 6](https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/609/B%E1%BA%A3ng%20gi%C3%A1%20TT%20th%C3%A1ng%2006.2026.pdf) và [tháng 8](https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/624/Bang%20gia%20thi%20truong%20thang%2008.2026.signed.pdf) ghi trực tiếp giá bình quân kỳ trước cho tháng 1, 5 và 7. Dùng STT 28 (PCB40 bao 50 kg), 30 (D6 CB240), 41 (cát xây) và 44 (gạch xây). Giữ trống PCB40 tháng 1–2 vì hai phụ lục tháng 2 và 3 mâu thuẫn. Tháng 6 dùng cột kỳ này, đối chiếu trang 4 báo cáo. Ngày cuối tháng là mốc kỳ.
 - [Báo cáo 668/BC-STC](https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/609/6Th-2026-AGI.pdf#page=3) ghi riêng giá tháng 6 của Urê Cà Mau và DAP Cà Mau, lần lượt theo SNNMT và khảo sát địa phương. Không dùng giá chung cho 6 tháng. Chưa ghép kỳ trước của phân bón vì phụ lục cho phép hàng tương đương. NPK ghi 16-6-8 trong báo cáo nhưng 16-16-8 trong phụ lục, chờ xác nhận.
+
+### Giá Đắk Lắk theo ngày đăng báo · 01/01/2027
+
+Đối chiếu 18 bản tin Báo Quân đội nhân dân từ [21/10](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-21-10-gia-ca-phe-tang-nhe-tren-hai-san-quoc-te-1061404) đến [26/12/2026](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-26-12-gia-ca-phe-va-ho-tieu-dong-loat-tang-1070574). Bổ sung 17 mốc cà phê và 13 mốc hồ tiêu theo đồng/kg. Hai chuỗi lần lượt có 114 và 107 mốc, còn thiếu 251 và 258 ngày trong năm. Không gán giá cho ngày thiếu bản tin. Ngày 26/10 chỉ lấy hồ tiêu vì giá cà phê nêu xấp xỉ. Liên kết gốc nằm ở từng quan sát.
+
+Giữ riêng chuỗi của Sở Công Thương Đắk Lắk và các phép quy đổi khoai tím. Tổng 2.089 quan sát trong officialAgriHistory, còn 12 chuỗi một mốc sau ghép. Bảng tháng thiếu giữ nguyên vì dữ liệu bổ sung theo ngày đăng.
