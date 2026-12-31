@@ -1636,7 +1636,7 @@
     const start='2026-01-01',range=series.valueType==='range';
     if(series.scope!=='domestic'||!Array.isArray(series.observations))return [];
     const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(Date.parse(d)).toISOString().slice(0,10)===d;
-    const approved=/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn|stc\.dongnai\.gov\.vn|www\.nso\.gov\.vn|thongkecantho\.nso\.gov\.vn|dongthap\.gov\.vn|stc\.angiang\.gov\.vn|datafiles\.nghean\.gov\.vn|kinhtexaydung\.gov\.vn|khuyennonghanoi\.gov\.vn|socongthuong\.daklak\.gov\.vn|chicucclcbpttt\.lamdong\.gov\.vn|trungtamtuvanquyhoach\.gov\.vn|bauham\.dongnai\.gov\.vn|portal\.vinhlong\.gov\.vn|mauson\.langson\.gov\.vn|www\.qdnd\.vn\/kinh-te\/tin-tuc|baovinhlong\.com\.vn\/kinh-te|vov\.vn\/thi-truong)\/|^https:\/\/vov\.gov\.vn\/nong-dan-dong-thap-trong-ot-|^https:\/\/congthuong\.vn\/gia-nong-san-|^https:\/\/thuongmaibiengioimiennui\.gov\.vn\/gia-hang-hoa\/2026\/(?:1|2|3|4)\/tinh-hinh-gia(?:-ca)?-(?:nong-san|nong-thuy-san|thuy-san|hai-san)-tai-tinh-ca-mau$/;
+    const approved=/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn|stc\.dongnai\.gov\.vn|www\.nso\.gov\.vn|thongkecantho\.nso\.gov\.vn|dongthap\.gov\.vn|stc\.angiang\.gov\.vn|datafiles\.nghean\.gov\.vn|kinhtexaydung\.gov\.vn|khuyennonghanoi\.gov\.vn|socongthuong\.daklak\.gov\.vn|chicucclcbpttt\.lamdong\.gov\.vn|trungtamtuvanquyhoach\.gov\.vn|bauham\.dongnai\.gov\.vn|portal\.vinhlong\.gov\.vn|mauson\.langson\.gov\.vn|www\.qdnd\.vn\/kinh-te\/tin-tuc|baovinhlong\.com\.vn\/kinh-te|vov\.vn\/thi-truong)\/|^https:\/\/vov\.gov\.vn\/nong-dan-dong-thap-trong-ot-|^https:\/\/congthuong\.vn\/gia-nong-san-|^https:\/\/thuongmaibiengioimiennui\.gov\.vn\/gia-hang-hoa\/2026\/(?:1|2|3|4)\/tinh-hinh-gia(?:-ca)?-(?:nong-san|nong-thuy-san|thuy-san|hai-san)-tai-tinh-ca-mau$|^https:\/\/baocantho\.com\.vn\/dao-quanh-thi-truong-a\d+\.html$/;
     return series.observations.filter(o=>validDate(o.date)&&o.date>=start&&o.date<=today&&(!o.periodStart||(validDate(o.periodStart)&&o.periodStart<=o.date))&&approved.test(o.sourceUrl||'')&&(range?(Number.isFinite(o.low)&&Number.isFinite(o.high)&&o.low>0&&o.low<=o.high&&o.value===undefined):(Number.isFinite(o.value)&&o.value>0&&o.low===undefined&&o.high===undefined))).sort((a,b)=>a.date.localeCompare(b.date));
   }
   function officialPeriodLabel(o,frequency){
@@ -1725,7 +1725,7 @@
   function energySeries(items,bulletins,mode,today){
     const result=[];
     const valid=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&d>='2026-01-01'&&d<=today&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
-    const source=/^https:\/\/(?:moit\.gov\.vn\/(?:tin-tuc|quan-ly-thi-truong)\/|(?:(?:www2\.en|cms)\.)?baochinhphu\.vn\/|www\.qdnd\.vn\/kinh-te\/tin-tuc\/)[a-z0-9./-]+$/i;
+    const source=/^https:\/\/(?:www\.dms\.gov\.vn\/web\/guest\/tin-chi-tiet\/-\/chi-tiet\/gia-xang-dau-ky-dieu-hanh-ngay-|moit\.gov\.vn\/(?:tin-tuc|quan-ly-thi-truong|van-ban-phap-luat\/van-ban-phap-quy)\/|(?:(?:www2\.en|cms)\.)?baochinhphu\.vn\/|www\.qdnd\.vn\/kinh-te\/tin-tuc\/)[a-z0-9./-]+$/i;
     const fuel=[
       ['e5','moit-e5ron92','Xăng E5RON92'],
       ['e10','moit-e10ron95','Xăng E10RON95-III'],
@@ -1740,7 +1740,7 @@
       function add(date,value,url,time,opening){
         if(!valid(date)||!Number.isSafeInteger(value)||value<=0||!source.test(url)||!(/^(?:[01]\d|2[0-3]):[0-5]\d$|^24:00$/.test(time)))return;
         const day=date.split('-').reverse().join('/');
-        const periodLabel=opening?day+' · mức áp dụng từ 15:00 ngày 31/12/2025':day+' · '+time+' (giờ Việt Nam)';
+        const periodLabel=opening?day+' · mức áp dụng từ 15:00 ngày 31/12/2025':day+' · '+time+' (giờ Việt Nam)'+(date==='2026-12-31'&&time==='15:00'?' · đến trước 00:00 ngày 01/01/2027':'');
         points.set(date,{date,value,sourceUrl:url,periodLabel});
       }
       for(const r of bulletins)add(r.date,r[key],r.url,r.time,r.effectiveDate==='2025-12-31');
