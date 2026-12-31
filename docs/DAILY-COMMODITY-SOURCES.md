@@ -145,6 +145,7 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 
 ### Bổ sung giá tại nông hộ ngày 31/12/2026
 
+- Sở Tài chính Đồng Nai, báo cáo tháng 3 và quý I, phần mặt bằng giá tháng 3. Bổ sung 65.000–69.000 đồng/kg heo hơi.
 - VOV ngày 11/11 dẫn lại mức mít Thái siêu sớm của khoảng một tháng trước. Dùng mốc đăng bài và ghi rõ kỳ hồi cứu trên biểu đồ và bảng. Không phải giá giao dịch ngày 11/11.
 - Trung tâm Khuyến nông Vĩnh Long, bảng giá tại nông hộ. 15 bản tin từ 05/01 đến 11/05, 386 mốc trên 33 chuỗi. Dữ liệu trong phần JSON vinhLongFarmPrices của index.html, theo thứ tự ngày và mã bài. Liên kết nguồn ở từng dòng biểu đồ. Máy chạy CI gặp lỗi DNS của trang gốc, các bảng được đối chiếu qua bản công khai đã lập chỉ mục. Các ảnh tháng 9–10 chưa đọc được.
 - Không tự sửa hai ô cá tra 16 và 19/01 có cận trên 33.5000, năm ô tôm sú 20 con có cận dưới 315.00. Với chuỗi có cả giá đơn và khoảng, giá đơn hiển thị một số và hai đường gặp nhau.
@@ -160,7 +161,7 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 |Lúa Jasmine khô · ĐBSCL · bình quân tháng|1, 2, 3, 4, 6, 8, 9, 10, 11, 12|
 |Lúa IR50404 khô · ĐBSCL · bình quân tháng|1, 2, 3, 4, 6, 8, 9, 10, 11, 12|
 |Lúa OM6976 khô · ĐBSCL · bình quân tháng|1, 2, 3, 4, 6, 8, 9, 10, 11, 12|
-|Heo hơi · Đồng Nai · khoảng giá phổ biến theo tháng|1, 3, 12|
+|Heo hơi · Đồng Nai · khoảng giá phổ biến theo tháng|1, 12|
 |Lợn hơi · Cần Thơ · khoảng giá theo tháng|1, 2, 3, 4, 5, 6, 7, 8, 11, 12|
 |Tôm thẻ chân trắng 30–40 con/kg · Đồng Nai · khoảng giá theo tháng|1, 2, 3, 4, 12|
 |Cá tra nguyên liệu · Việt Nam · khoảng giá tháng|1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12|

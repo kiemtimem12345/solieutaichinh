@@ -255,7 +255,7 @@ assert.ok(market.officialAgriHistory.some(s=>s.productKey==='fertilizer'&&s.name
 const materialSample=market.officialAgriHistory.find(s=>s.name.startsWith('Thép Tây Đô cuộn D6'));
 assert.equal(officialValid({...materialSample,observations:[{...materialSample.observations[0],sourceUrl:'https://kinhtexaydung.gov.vn.evil.example/a'}]}).length,0);
 const sampleRange=market.officialAgriHistory.find(s=>s.name.startsWith('Heo hơi · Đồng Nai'));
-assert.deepEqual(sampleRange.observations.map(o=>[o.low,o.high]),[[70000,72000],[69000,70000],[68000,69000],[63000,67000],[60000,62000],[57000,60000],[57000,58000],[56000,57000],[54500,55500]]);
+assert.deepEqual(sampleRange.observations.map(o=>[o.low,o.high]),[[70000,72000],[65000,69000],[69000,70000],[68000,69000],[63000,67000],[60000,62000],[57000,60000],[57000,58000],[56000,57000],[54500,55500]]);
 const good=sampleRange.observations[0],bad=[{...good,low:good.high+1},{...good,date:'2026-12-31'},{...good,date:'2026-02-30'},{...good,sourceUrl:'https://stc.dongnai.gov.vn.evil.example/x'},{...good,value:57500},{...good,low:null}];
 assert.equal(officialValid({...sampleRange,observations:[good,...bad]}).length,1);
 assert.ok(market.officialAgriHistory.some(s=>s.name.startsWith('Lúa IR50404 khô')&&s.frequency==='weekly'&&s.observations.some(o=>o.date==='2026-12-18'&&o.value===7360)));
