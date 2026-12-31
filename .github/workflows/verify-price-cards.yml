@@ -14,11 +14,13 @@ jobs:
           import subprocess, pathlib, hashlib
           urls={"r37":"https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2037_2026.pdf","r48":"https://thitruongnongsan.gov.vn/images/users/4/B%C3%A1o%20c%C3%A1o%20l%C3%BAa%20G%E1%BA%A1o%20s%E1%BB%91%2048.2026.pdf","r46":"https://thitruongnongsan.gov.vn/images/users/4/B%C3%81O%20C%C3%81O%20TU%E1%BA%A6N%20NG%C3%80NH%20H%C3%80NG%20L%C3%9AA%20G%E1%BA%A0O%20S%E1%BB%90%2046%20N%C4%82M%202026.pdf","r44":"https://thitruongnongsan.gov.vn/images/2013/B%C3%81O%20C%C3%81O%20TU%E1%BA%A6N%20NG%C3%80NH%20H%C3%80NG%20L%C3%9AA%20G%E1%BA%A0O%20S%E1%BB%90%2044%20N%C4%82M%202026.pdf","fr37":"https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2037_2026.pdf","fr40":"https://thitruongnongsan.gov.vn/images/2013/B%C3%81O%20C%C3%81O%20TU%E1%BA%A6N%20NG%C3%80NH%20H%C3%80NG%20RAU%20QU%E1%BA%A2%20S%E1%BB%90%2040%20N%C4%82M%202026.pdf"}
           pathlib.Path('cards').mkdir()
-          from concurrent.futures import ProcessPoolExecutor
+          from concurrent.futures import ThreadPoolExecutor
+          pool=ThreadPoolExecutor(max_workers=3)
+          downloads={k:pool.submit(subprocess.check_output,["curl","-fsSL","--max-time","35","--retry","1",u]) for k,u in urls.items()}
           def check(item):
               key,url=item
               try:
-                  raw=subprocess.check_output(['curl','-fsSL','--max-time','45','--retry','1',url])
+                  raw=downloads[key].result()
                   print(key,hashlib.sha256(raw).hexdigest())
                   import pymupdf as pdf
                   doc=pdf.open(stream=raw,filetype='pdf')
@@ -28,7 +30,7 @@ jobs:
                   page.get_pixmap(matrix=pdf.Matrix(800/w,800/w),clip=pdf.Rect(0,0,w,h*0.081),colorspace=pdf.csGRAY).save('cards/'+key+'date.jpg')
                   page.get_pixmap(matrix=pdf.Matrix(1150/w,1150/w),clip=clip,colorspace=pdf.csGRAY).save('cards/'+key+'.jpg',jpg_quality=88)
               except Exception as e: print(key,str(e)[:140])
-          with ProcessPoolExecutor(max_workers=3) as pool: list(pool.map(check,urls.items()))
+          for item in urls.items(): check(item)
       - uses: actions/upload-artifact@v4
         with:
           name: price-cards
