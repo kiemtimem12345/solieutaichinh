@@ -347,6 +347,7 @@
       officialAgriHistory=[...mergeDakLakBulletins(Array.isArray(snapshot.officialAgriHistory)?snapshot.officialAgriHistory:[],
         document.getElementById('dakLakPriceBulletins')?.textContent),
         ...vinhLongSeries(document.getElementById('vinhLongFarmPrices')?.textContent)];
+      officialAgriHistory=withVinhLongPotatoHighs(officialAgriHistory);
       renderAgriPriceHistory();
       renderDailyRetailMarket();
       renderDomesticCommodityHistory();
@@ -1686,12 +1687,32 @@
         sourceName:'Trung tâm Khuyến nông Vĩnh Long',valueType:range?'range':'point',observations};
     });
   }
+  function withVinhLongPotatoHighs(series){
+    const matches=s=>s.scope==='domestic'&&s.productKey==='sweetpotato';
+    const kg=series.find(s=>matches(s)&&s.unit==='đồng/kg'&&s.valueType==='range'&&
+      s.name==='Khoai lang tím Nhật (loại xô) (Mỹ Thuận, Tân Lược) · Vĩnh Long · tại nông hộ');
+    const target=series.find(s=>matches(s)&&s.unit==='đồng/tạ'&&s.valueType==='point'&&
+      s.name==='Khoai lang tím Nhật loại xô · Tân Lược và Mỹ Thuận · mức giá cao nhất');
+    if(!kg||!target)return series;
+    const byDay=new Map(target.observations.map(o=>[o.date,o]));
+    for(const o of kg.observations){
+      if(byDay.has(o.date)||!Number.isSafeInteger(o.high)||!(o.low>0&&o.low<=o.high)||
+        !/^https:\/\/nongnghiep\.nsvl\.com\.vn\/Info\.aspx\?id=\d{12,18}$/.test(o.sourceUrl))continue;
+      byDay.set(o.date,{date:o.date,value:o.high*60,sourceUrl:o.sourceUrl,
+        periodLabel:o.date.split('-').reverse().join('/')+' · cận trên '+o.high.toLocaleString('vi-VN')+' đ/kg × 60'});
+    }
+    return series.map(s=>s!==target?s:{...s,unit:'đồng/tạ 60 kg',frequency:'survey',
+      sourceName:'Báo Vĩnh Long và Trung tâm Khuyến nông Vĩnh Long',
+      conversionNote:'Giá cao nhất loại xô. Các mốc theo kg dùng cận trên nhân 60 theo quy ước địa phương. Mốc 17/03 ghi trực tiếp theo tạ.',
+      observations:[...byDay.values()].sort((a,b)=>a.date.localeCompare(b.date))});
+  }
   function officialHistoryRows(series,today){
     const start='2026-01-01',range=series.valueType==='range';
     if(series.scope!=='domestic'||!Array.isArray(series.observations))return [];
     const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(Date.parse(d)).toISOString().slice(0,10)===d;
     const approved=/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn|stc\.dongnai\.gov\.vn|www\.nso\.gov\.vn|thongkecantho\.nso\.gov\.vn|dongthap\.gov\.vn|stc\.angiang\.gov\.vn|datafiles\.nghean\.gov\.vn|kinhtexaydung\.gov\.vn|khuyennonghanoi\.gov\.vn|socongthuong\.daklak\.gov\.vn|chicucclcbpttt\.lamdong\.gov\.vn|trungtamtuvanquyhoach\.gov\.vn|bauham\.dongnai\.gov\.vn|portal\.vinhlong\.gov\.vn|mauson\.langson\.gov\.vn|www\.qdnd\.vn\/kinh-te\/tin-tuc|baovinhlong\.com\.vn\/kinh-te|vov\.vn\/thi-truong)\/|^https:\/\/vov\.gov\.vn\/nong-dan-dong-thap-trong-ot-|^https:\/\/congthuong\.vn\/gia-nong-san-|^https:\/\/thuongmaibiengioimiennui\.gov\.vn\/gia-hang-hoa\/2026\/(?:1|2|3|4)\/tinh-hinh-gia(?:-ca)?-(?:nong-san|nong-thuy-san|thuy-san|hai-san)-tai-tinh-ca-mau$|^https:\/\/baocantho\.com\.vn\/dao-quanh-thi-truong-a\d+\.html$|^https:\/\/nongnghiep\.nsvl\.com\.vn\/Info\.aspx\?id=\d{12,18}$/;
     const verifiedArticles=new Set([
+      'https://www.vietnam.vn/gia-nhieu-loai-nong-san-giam-manh',
       'https://vov.vn/kinh-te/gia-dua-kho-giam-manh-nong-dan-vinh-long-gap-kho-post1312593.vov',
       "https://viennongnghiepthanhhoa.gov.vn/2026/08/29/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-8-2026/",
       "https://www.vietnam.vn/nong-dan-trong-chuoi-ky-vong-vu-cuoi-nam",
@@ -1840,7 +1861,7 @@
     const price=(r,o)=>r.valueType==='range'?(o.low===o.high?fmt(o.low,0):fmt(o.low,0)+' – '+fmt(o.high,0)):fmt(o.value,r.scope==='global'||r.unit==='USD/tấn'?2:0);
     host.innerHTML=series.map(r=>{
       const last=r.observations.at(-1);
-      return '<div class="gold-chart-card"><h4>'+escapeHtml(r.name)+'</h4><p><strong>'+escapeHtml(price(r,last)+' '+r.unit)+'</strong> · '+escapeHtml(officialPeriodLabel(last,r.frequency))+'</p><p class="small muted">'+escapeHtml(r.sourceName)+' · '+r.observations.length+' kỳ xác minh; nét đứt chỉ nối các mốc qua ngày thiếu, không phải giá những ngày thiếu. Không nội suy. '+(r.valueType==='range'?'Khoảng giá công bố, không phải giá bình quân. ':'')+(r.observations.some(o=>o.datePrecision==='period_chart_anchor')?'Mốc trên trục là ngày cuối biểu đồ bản tin; kỳ giá theo nhãn, không phải ngày giao dịch chính xác. ':'')+(['steel','cement','sand','stone','brick'].includes(r.productKey)?'Giá tham khảo theo địa phương và kỳ công bố/khảo sát, không phải giá giao dịch toàn quốc. ':'')+(r.frequency==='bulletin'?'Mốc ngày đăng bản tin, không phải ngày giao dịch. ':'')+(r.scope==='global'?'Giá tham chiếu quốc tế, tách riêng khỏi giá trong nước. ':r.frequency==='official_adjustment'?'Mức tối đa công bố, không phải giá tại từng cửa hàng. ':'')+'Chuỗi độc lập với bảng giá trực tuyến.</p><div class="gold-chart-canvas"><canvas role="img" aria-label="'+escapeHtml(r.name)+'"></canvas></div><details><summary>Bảng số liệu và nguồn</summary><div class="table-scroll"><table><thead><tr><th>Kỳ quan sát</th><th>Giá ('+escapeHtml(r.unit)+')</th><th>Nguồn</th></tr></thead><tbody>'+r.observations.slice().reverse().map(o=>'<tr><td>'+escapeHtml(officialPeriodLabel(o,r.frequency))+'</td><td>'+escapeHtml(price(r,o))+'</td><td><a href="'+escapeHtml(o.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Bản tin gốc</a></td></tr>').join('')+'</tbody></table></div></details></div>';
+      return '<div class="gold-chart-card"><h4>'+escapeHtml(r.name)+'</h4><p><strong>'+escapeHtml(price(r,last)+' '+r.unit)+'</strong> · '+escapeHtml(officialPeriodLabel(last,r.frequency))+'</p><p class="small muted">'+escapeHtml(r.sourceName)+' · '+r.observations.length+' kỳ xác minh; nét đứt chỉ nối các mốc qua ngày thiếu, không phải giá những ngày thiếu. Không nội suy. '+(r.valueType==='range'?'Khoảng giá công bố, không phải giá bình quân. ':'')+(r.observations.some(o=>o.datePrecision==='period_chart_anchor')?'Mốc trên trục là ngày cuối biểu đồ bản tin; kỳ giá theo nhãn, không phải ngày giao dịch chính xác. ':'')+(['steel','cement','sand','stone','brick'].includes(r.productKey)?'Giá tham khảo theo địa phương và kỳ công bố/khảo sát, không phải giá giao dịch toàn quốc. ':'')+(r.conversionNote?escapeHtml(r.conversionNote)+' <a href="https://baovinhlong.com.vn/kinh-te/202408/gia-khoai-lang-tim-nhat-giam-59c0d60/" target="_blank" rel="noopener noreferrer">Đơn vị địa phương</a>. ':'')+(r.frequency==='bulletin'?'Mốc ngày đăng bản tin, không phải ngày giao dịch. ':'')+(r.scope==='global'?'Giá tham chiếu quốc tế, tách riêng khỏi giá trong nước. ':r.frequency==='official_adjustment'?'Mức tối đa công bố, không phải giá tại từng cửa hàng. ':'')+'Chuỗi độc lập với bảng giá trực tuyến.</p><div class="gold-chart-canvas"><canvas role="img" aria-label="'+escapeHtml(r.name)+'"></canvas></div><details><summary>Bảng số liệu và nguồn</summary><div class="table-scroll"><table><thead><tr><th>Kỳ quan sát</th><th>Giá ('+escapeHtml(r.unit)+')</th><th>Nguồn</th></tr></thead><tbody>'+r.observations.slice().reverse().map(o=>'<tr><td>'+escapeHtml(officialPeriodLabel(o,r.frequency))+'</td><td>'+escapeHtml(price(r,o))+'</td><td><a href="'+escapeHtml(o.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Bản tin gốc</a></td></tr>').join('')+'</tbody></table></div></details></div>';
     }).join('');
     if(typeof Chart==='undefined'){renderQuoteBoard(series,today);return;}
     const dates=[];for(let day=start;day<=today;day=goldDayOffset(day,1))dates.push(day);
