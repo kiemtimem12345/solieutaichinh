@@ -275,11 +275,11 @@ assert.equal(coffeeWeekly.observations[0].date,'2026-01-02');
 assert.ok(coffeeWeekly.observations.some(o=>o.date==='2026-09-18'&&o.value===94513));
 assert.ok(coffeeWeekly.observations.some(o=>o.date==='2026-10-23'&&o.value===92093));
 const retailFood=market.officialAgriHistory.filter(s=>s.name.includes('khoảng giá khảo sát bán lẻ')||s.name.includes('nguyên liệu thức ăn chăn nuôi · bình quân kỳ tháng')||s.name.includes('Thanh Hóa · giá khảo sát chợ/siêu thị'));
-assert.deepEqual(retailFood.map(s=>[s.productKey,s.observations.length]),[['vegetables',9],['vegetables',9],['vegetables',4],['soy',3],['watermelon',3],['fruit-retail',2],['corn',3],['corn',1],['soy',2]]);
+assert.deepEqual(retailFood.map(s=>[s.productKey,s.observations.length]),[['vegetables',9],['vegetables',9],['vegetables',4],['soy',3],['watermelon',3],['fruit-retail',2],['corn',6],['corn',1],['soy',2]]);
 for(const s of retailFood)assert.equal(officialValid(s).length,s.observations.length);
 assert.deepEqual([retailFood[0].observations.at(-1).low,retailFood[0].observations.at(-1).high],[20000,22000]);
 assert.deepEqual([retailFood[3].observations[0].low,retailFood[3].observations[0].high],[25000,40000]);
-assert.equal(retailFood[6].observations[2].value,11000);
+assert.equal(retailFood[6].observations.find(o=>o.date==='2026-07-31').value,11000);
 assert.equal(retailFood[7].observations[0].value,89500);
 assert.deepEqual(retailFood[8].observations.map(o=>o.value),[49165,34500]);
 assert.equal(addedCommodity[10].observations[1].low,9000);
@@ -454,3 +454,15 @@ assert.equal(energy([],market.fuelBulletins,'oil','2026-01-01').length,5);
 assert.equal(energy([],[{...market.fuelBulletins[0],url:'https://moit.gov.vn.invalid/tin-tuc/x'}],'oil','2026-12-31').length,0);
 const shrimpDN=market.officialAgriHistory.find(s=>s.name.includes('Tôm thẻ')&&s.name.includes('Đồng Nai'));
 assert.deepEqual(shrimpDN.observations.map(o=>o.date.slice(5,7)),['05','06','07','08','09','10','11']);
+
+const lamDongCorn = market.officialAgriHistory.find(s=>s.name==="Ngô hạt · Lâm Đồng · nguyên liệu thức ăn chăn nuôi · bình quân kỳ tháng");
+assert.equal(lamDongCorn.unit,'đồng/kg');
+assert.equal(lamDongCorn.frequency,'monthly');
+for(const [date,value,file] of [['2026-01-31',10000,'02/1331'],['2026-02-28',10000,'03/1345'],['2026-04-30',10500,'07/759']]){
+  const matches=lamDongCorn.observations.filter(o=>o.date===date);
+  assert.equal(matches.length,1);
+  assert.equal(matches[0].value,value);
+  assert.equal(matches[0].sourceUrl,'https://chicucclcbpttt.lamdong.gov.vn/News/thongtinthitruong/2026/'+file+'.aspx');
+  assert.equal(matches[0].periodLabel,'Tháng '+date.slice(5,7)+'/2026');
+}
+assert.equal(officialValid(lamDongCorn,'2026-12-31').length,lamDongCorn.observations.length);
