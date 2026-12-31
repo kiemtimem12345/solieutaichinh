@@ -162,14 +162,14 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 |Cá tra nguyên liệu · Việt Nam · khoảng giá tháng|1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12|
 |Cá tra thương phẩm · Cần Thơ · khoảng giá tháng|2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12|
 |Cá tra nguyên liệu · Cần Thơ · khoảng giá tháng|1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12|
-|Urê Cà Mau · An Giang · giá tháng theo báo cáo SNNMT|1, 5, 6, 7, 9, 10, 11, 12|
+|Urê Cà Mau · An Giang · giá tháng theo báo cáo SNNMT|1, 5, 7, 9, 10, 11, 12|
 |NPK Việt Nhật 16-6-8 · An Giang · giá tháng theo báo cáo SNNMT|1, 5, 6, 7, 9, 10, 11, 12|
 |DAP Cà Mau · An Giang · theo báo cáo SNNMT|1, 4, 5, 6, 7, 8, 9, 10, 11, 12|
-|DAP Cà Mau · An Giang · khảo sát xã/phường/đặc khu|1, 2, 3, 5, 6, 7, 9, 10, 11, 12|
-|Thép cuộn D6 CB240 · An Giang · giá công bố tháng|1, 5, 6, 7, 9, 10, 11, 12|
-|Xi măng PCB40 · An Giang · giá công bố tháng (bao 50 kg)|1, 2, 5, 6, 7, 9, 10, 11, 12|
-|Cát xây · An Giang · bình quân khảo sát địa phương|1, 5, 6, 7, 9, 10, 11, 12|
-|Gạch xây · An Giang · giá công bố tháng|1, 5, 6, 7, 9, 10, 11, 12|
+|DAP Cà Mau · An Giang · khảo sát xã/phường/đặc khu|1, 2, 3, 5, 7, 9, 10, 11, 12|
+|Thép cuộn D6 CB240 · An Giang · giá công bố tháng|9, 10, 11, 12|
+|Xi măng PCB40 · An Giang · giá công bố tháng (bao 50 kg)|1, 2, 9, 10, 11, 12|
+|Cát xây · An Giang · bình quân khảo sát địa phương|9, 10, 11, 12|
+|Gạch xây · An Giang · giá công bố tháng|9, 10, 11, 12|
 |Xi măng Tây Đô PCB40 · Cần Thơ · tại nhà máy chưa VAT|1, 2, 3, 4, 5, 6, 7, 8, 9, 12|
 |Thép Tây Đô cuộn D6 CB240T · Cần Thơ · tại nhà máy chưa VAT|1, 2, 3, 4, 5, 6, 12|
 |Ngô hạt · Lâm Đồng · nguyên liệu thức ăn chăn nuôi · bình quân kỳ tháng|3, 8, 9, 10, 11, 12|
@@ -220,3 +220,10 @@ Dữ liệu bổ sung nằm trong JSON dakLakPriceBulletins của index.html. M�
 Chi cục công bố bình quân [tháng 1](https://chicucclcbpttt.lamdong.gov.vn/News/thongtinthitruong/2026/02/1331.aspx) và [tháng 2](https://chicucclcbpttt.lamdong.gov.vn/News/thongtinthitruong/2026/03/1345.aspx) cùng 10.000 đồng/kg. Cột giá phổ biến ghi 8.000 đồng/kg. [Bảng tháng 5](https://chicucclcbpttt.lamdong.gov.vn/News/thongtinthitruong/2026/07/759.aspx) ghi trực tiếp 10.500 đồng/kg ở cột bình quân kỳ trước của dòng đầu nhóm nguyên liệu thức ăn chăn nuôi. Phần diễn giải xác nhận mặt hàng qua mức 11.000 đồng/kg và mức tăng 500 đồng/kg. Dùng ngày cuối tháng làm mốc biểu đồ.
 
 Đã có 6 tháng, còn thiếu tháng 3 và tháng 8–12. Tổng cộng 2.042 quan sát trong officialAgriHistory, vẫn còn 12 chuỗi một mốc sau ghép. Hai bảng nhúng và quy đổi khoai tím không chứa ngô hạt Lâm Đồng.
+
+### An Giang · đối chiếu ngày 01/01/2027
+
+Thêm 17 giá tháng cho 6 chuỗi, nâng officialAgriHistory lên 2.059 quan sát. Sau ghép vẫn còn 12 chuỗi một mốc. Bảng thiếu phía trên đã trừ các kỳ này.
+
+- [Phụ lục tháng 2](https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/523/B%E1%BA%A3ng%20gi%C3%A1%20TT%20th%C3%A1ng%2002.2026%20%28trinh.pdf), [tháng 6](https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/609/B%E1%BA%A3ng%20gi%C3%A1%20TT%20th%C3%A1ng%2006.2026.pdf) và [tháng 8](https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/624/Bang%20gia%20thi%20truong%20thang%2008.2026.signed.pdf) ghi trực tiếp giá bình quân kỳ trước cho tháng 1, 5 và 7. Dùng STT 28 (PCB40 bao 50 kg), 30 (D6 CB240), 41 (cát xây) và 44 (gạch xây). Giữ trống PCB40 tháng 1–2 vì hai phụ lục tháng 2 và 3 mâu thuẫn. Tháng 6 dùng cột kỳ này, đối chiếu trang 4 báo cáo. Ngày cuối tháng là mốc kỳ.
+- [Báo cáo 668/BC-STC](https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/609/6Th-2026-AGI.pdf#page=3) ghi riêng giá tháng 6 của Urê Cà Mau và DAP Cà Mau, lần lượt theo SNNMT và khảo sát địa phương. Không dùng giá chung cho 6 tháng. Chưa ghép kỳ trước của phân bón vì phụ lục cho phép hàng tương đương. NPK ghi 16-6-8 trong báo cáo nhưng 16-16-8 trong phụ lục, chờ xác nhận.
