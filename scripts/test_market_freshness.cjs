@@ -179,7 +179,7 @@ assert.deepEqual(avocado.map(s=>[s.observations.find(o=>o.date==='2026-08-07').l
 
 const addedCommodity=market.officialAgriHistory.filter(s=>s.productKey==='honey'||s.productKey==='mango'||(['banana','coconut','chili'].includes(s.productKey)&&s.frequency==='bulletin'&&!s.sourceName.includes('giá tham khảo theo bản tin'))||(['coffee','pepper','durian'].includes(s.productKey)&&s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'));
 assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',100],['honey',100],['coffee',101],['pepper',101],['durian',58],['durian',12],['durian',54],['durian',16],['mango',20],['mango',5],['banana',1],['coconut',1],['chili',1]]);
-assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=2006);
+assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=2018);
 for(const s of addedCommodity){
  assert.equal(officialValid(s).length,s.observations.length);
  assert.ok(s.observations.every(o=>o.evidenceLocator&&o.periodLabel));
@@ -237,8 +237,8 @@ assert.ok(market.officialAgriHistory.some(s=>s.productKey==='fertilizer'&&s.name
 const materialSample=market.officialAgriHistory.find(s=>s.name.startsWith('Thép Tây Đô cuộn D6'));
 assert.equal(officialValid({...materialSample,observations:[{...materialSample.observations[0],sourceUrl:'https://kinhtexaydung.gov.vn.evil.example/a'}]}).length,0);
 const sampleRange=market.officialAgriHistory.find(s=>s.name.startsWith('Heo hơi · Đồng Nai'));
-assert.deepEqual(sampleRange.observations.map(o=>[o.low,o.high]),[[57000,58000],[54500,55500]]);
-const good=sampleRange.observations[0],bad=[{...good,low:60000},{...good,date:'2026-12-31'},{...good,date:'2026-02-30'},{...good,sourceUrl:'https://stc.dongnai.gov.vn.evil.example/x'},{...good,value:57500},{...good,low:null}];
+assert.deepEqual(sampleRange.observations.map(o=>[o.low,o.high]),[[70000,72000],[69000,70000],[68000,69000],[63000,67000],[60000,62000],[57000,60000],[57000,58000],[56000,57000],[54500,55500]]);
+const good=sampleRange.observations[0],bad=[{...good,low:good.high+1},{...good,date:'2026-12-31'},{...good,date:'2026-02-30'},{...good,sourceUrl:'https://stc.dongnai.gov.vn.evil.example/x'},{...good,value:57500},{...good,low:null}];
 assert.equal(officialValid({...sampleRange,observations:[good,...bad]}).length,1);
 assert.ok(market.officialAgriHistory.some(s=>s.name.startsWith('Lúa IR50404 khô')&&s.frequency==='weekly'&&s.observations.some(o=>o.date==='2026-12-18'&&o.value===7360)));
 assert.ok(market.officialAgriHistory.some(s=>s.name.includes('tôm sú 20 con/kg')&&s.observations.some(o=>o.date==='2026-12-10'&&o.value===300000&&o.datePrecision==='period_chart_anchor')));
@@ -370,3 +370,26 @@ for(const [day,coffee,pepper] of [
   if(row)assert.ok(row.sourceUrl.includes('hom-nay-'+day.split('-').reverse().map(Number).join('-')+'-'));
  });
 }
+
+const energy=vm.runInNewContext(officialCode+'\nenergySeries');
+const oil=energy(rows,market.fuelBulletins,'oil','2026-12-31');
+const gas=energy(rows,market.fuelBulletins,'gas','2026-12-31');
+assert.equal(market.fuelBulletins.length,58);
+assert.equal(new Set(market.fuelBulletins.map(o=>o.date)).size,58);
+assert.deepEqual([...oil,...gas].map(s=>s.observations.length),[59,29,60,60,28,19,251,249,248]);
+assert.equal(oil[0].observations[0].value,18438);
+assert.equal(oil[1].observations[0].date,'2026-06-18');
+assert.equal(oil[4].observations.at(-1).date,'2026-05-28');
+assert.equal(oil[3].unit,'VND/kg');
+assert.equal(oil[6].observations.at(-1).value,88.09);
+assert.equal(oil[7].observations.at(-1).value,80.9);
+assert.equal(gas[0].observations.at(-1).value,2.62);
+for(const s of [...oil,...gas]){
+ const dates=s.observations.map(o=>o.date);
+ assert.equal(dates.join(),[...new Set(dates)].sort().join());
+ assert.ok(s.observations.every(o=>o.sourceUrl.startsWith('https://')&&o.value>0));
+}
+assert.equal(energy([],market.fuelBulletins,'oil','2026-01-01').length,5);
+assert.equal(energy([],[{...market.fuelBulletins[0],url:'https://moit.gov.vn.invalid/tin-tuc/x'}],'oil','2026-12-31').length,0);
+const shrimpDN=market.officialAgriHistory.find(s=>s.name.includes('Tôm thẻ')&&s.name.includes('Đồng Nai'));
+assert.deepEqual(shrimpDN.observations.map(o=>o.date.slice(5,7)),['05','06','07','08','09','10','11']);

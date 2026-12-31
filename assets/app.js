@@ -239,6 +239,7 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
+  let fuelBulletins=[];
   let retailQuotes=[],goldDailyHistory=[],agriPriceHistory=[],agriHistoryChart=null,officialAgriHistory=[],officialAgriCharts=[],benchmarkHistoryChart=null;
   function goldDayOffset(day,offset){
     const ms=Date.parse(day+'T00:00:00Z');
@@ -342,6 +343,7 @@
       retailQuotes=Array.isArray(snapshot.retailQuotes)?snapshot.retailQuotes:[];
       goldDailyHistory=Array.isArray(snapshot.goldDailyHistory)?snapshot.goldDailyHistory:[];
       agriPriceHistory=Array.isArray(snapshot.agriPriceHistory)?snapshot.agriPriceHistory:[];
+      fuelBulletins=Array.isArray(snapshot.fuelBulletins)?snapshot.fuelBulletins:[];
       officialAgriHistory=Array.isArray(snapshot.officialAgriHistory)?snapshot.officialAgriHistory:[];
       renderAgriPriceHistory();
       renderDailyRetailMarket();
@@ -1719,16 +1721,65 @@
     });
   }
 
+  // Each bulletin carries its own prices. Never derive a missing price from the stated change.
+  function energySeries(items,bulletins,mode,today){
+    const result=[];
+    const valid=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&d>='2026-01-01'&&d<=today&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+    const source=/^https:\/\/(?:moit\.gov\.vn\/(?:tin-tuc|quan-ly-thi-truong)\/|(?:(?:www2\.en|cms)\.)?baochinhphu\.vn\/|www\.qdnd\.vn\/kinh-te\/tin-tuc\/)[a-z0-9./-]+$/i;
+    const fuel=[
+      ['e5','moit-e5ron92','Xăng E5RON92'],
+      ['e10','moit-e10ron95','Xăng E10RON95-III'],
+      ['diesel','moit-diesel005s','Dầu điêzen 0,05S'],
+      ['mazut','moit-mazut180','Dầu madút 180CST 3,5S'],
+      ['ron95',null,'Xăng khoáng RON95-III'],
+      ['kerosene',null,'Dầu hỏa']
+    ];
+    if(mode==='oil')for(const [key,id,label] of fuel){
+      const unit=key==='mazut'?'VND/kg':'VND/lít';
+      const points=new Map();
+      function add(date,value,url,time,opening){
+        if(!valid(date)||!Number.isSafeInteger(value)||value<=0||!source.test(url)||!(/^(?:[01]\d|2[0-3]):[0-5]\d$|^24:00$/.test(time)))return;
+        const day=date.split('-').reverse().join('/');
+        const periodLabel=opening?day+' · mức áp dụng từ 15:00 ngày 31/12/2025':day+' · '+time+' (giờ Việt Nam)';
+        points.set(date,{date,value,sourceUrl:url,periodLabel});
+      }
+      for(const r of bulletins)add(r.date,r[key],r.url,r.time,r.effectiveDate==='2025-12-31');
+      const current=id&&items.find(r=>r.id===id&&r.scope==='domestic'&&r.priceType==='regulated_ceiling'&&r.unit===unit);
+      if(current)for(const o of current.observations||[])add(o.date,o.value,o.source_url,o.effective_at?.slice(11,16),false);
+      const observations=[...points.values()].sort((a,b)=>a.date.localeCompare(b.date));
+      if(observations.length)result.push({name:label+' · Việt Nam',unit,scope:'domestic',frequency:'official_adjustment',sourceName:'Giá tối đa theo kỳ điều hành',observations});
+    }
+    const ids=mode==='oil'?['eia-brent-spot','eia-wti-spot']:mode==='gas'?['eia-henry-hub-spot']:[];
+    for(const id of ids){
+      const s=items.find(r=>r.id===id&&r.scope==='global'&&r.priceType==='spot_daily'&&r.isRealtime===false);
+      if(!s||s.unit!==(mode==='oil'?'USD/bbl':'USD/MMBtu'))continue;
+      const url=s.historySourceUrl||s.sourceUrl;
+      if(!/^https:\/\/www\.eia\.gov\/dnav\/(?:pet\/hist\/(?:rbrted|rwtcd)|ng\/hist\/rngwhhdD)\.htm$/.test(url))continue;
+      const observations=(s.observations||[]).filter(o=>valid(o.date)&&Number.isFinite(o.value)&&o.value>0)
+        .map(o=>({...o,sourceUrl:url})).sort((a,b)=>a.date.localeCompare(b.date));
+      if(observations.length)result.push({name:'Quốc tế · '+s.name,unit:s.unit,scope:'global',frequency:'daily_observation',sourceName:'EIA · giá giao ngay theo ngày',observations});
+    }
+    return result;
+  }
+
   function renderOfficialAgriHistory(){
     const host=$('#domesticOfficialHistory');if(!host)return;
     officialAgriCharts.forEach(c=>c.destroy());officialAgriCharts=[];
     const today=new Date(Date.now()+7*3600000).toISOString().slice(0,10),start='2026-01-01';
-    const series=officialAgriHistory.filter(r=>r.productKey===host.dataset.agriKey).map(r=>({...r,observations:officialHistoryRows(r,today)})).filter(r=>r.observations.length);
+    const series=host.dataset.energy?energySeries(state.commodities||[],fuelBulletins,host.dataset.energy,today):officialAgriHistory.filter(r=>r.productKey===host.dataset.agriKey).map(r=>({...r,observations:officialHistoryRows(r,today)})).filter(r=>r.observations.length);
+    if(host.dataset.agriKey==='rubber'){
+      for(const r of state.commodities||[]){
+        if(![33392,33408].includes(r.id)||r.scope!=='domestic'||r.unit!=='USD/tấn'||!r.sourceUrl?.startsWith('https://dulieukinhte.com/du-lieu-dong/'))continue;
+        const observations=(r.observations||[]).filter(o=>/^\d{4}-\d\d-01$/.test(o.date)&&o.date>=start&&o.date<=today&&Number.isFinite(o.value)&&o.value>0)
+          .map(o=>({...o,sourceUrl:r.sourceUrl})).sort((a,b)=>a.date.localeCompare(b.date));
+        if(observations.length)series.push({...r,frequency:'monthly',sourceName:r.source,observations});
+      }
+    }
     host.hidden=!series.length;if(host.hidden){host.replaceChildren();renderQuoteBoard([],today);return;}
-    const price=(r,o)=>r.valueType==='range'?fmt(o.low,0)+' – '+fmt(o.high,0):fmt(o.value,0);
+    const price=(r,o)=>r.valueType==='range'?fmt(o.low,0)+' – '+fmt(o.high,0):fmt(o.value,r.scope==='global'||r.unit==='USD/tấn'?2:0);
     host.innerHTML=series.map(r=>{
       const last=r.observations.at(-1);
-      return '<div class="gold-chart-card"><h4>'+escapeHtml(r.name)+'</h4><p><strong>'+escapeHtml(price(r,last)+' '+r.unit)+'</strong> · '+escapeHtml(officialPeriodLabel(last,r.frequency))+'</p><p class="small muted">'+escapeHtml(r.sourceName)+' · '+r.observations.length+' kỳ xác minh; nét đứt chỉ nối các mốc qua ngày thiếu, không phải giá những ngày thiếu. Không nội suy. '+(r.valueType==='range'?'Khoảng giá công bố, không phải giá bình quân. ':'')+(r.observations.some(o=>o.datePrecision==='period_chart_anchor')?'Mốc trên trục là ngày cuối biểu đồ bản tin; kỳ giá theo nhãn, không phải ngày giao dịch chính xác. ':'')+(['steel','cement','sand','stone','brick'].includes(r.productKey)?'Giá tham khảo theo địa phương và kỳ công bố/khảo sát, không phải giá giao dịch toàn quốc. ':'')+(r.frequency==='bulletin'?'Mốc ngày đăng bản tin, không phải ngày giao dịch. ':'')+'Chuỗi độc lập với bảng giá trực tuyến.</p><div class="gold-chart-canvas"><canvas role="img" aria-label="'+escapeHtml(r.name)+'"></canvas></div><details><summary>Bảng số liệu và nguồn</summary><div class="table-scroll"><table><thead><tr><th>Kỳ quan sát</th><th>Giá ('+escapeHtml(r.unit)+')</th><th>Nguồn</th></tr></thead><tbody>'+r.observations.slice().reverse().map(o=>'<tr><td>'+escapeHtml(officialPeriodLabel(o,r.frequency))+'</td><td>'+escapeHtml(price(r,o))+'</td><td><a href="'+escapeHtml(o.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Bản tin gốc</a></td></tr>').join('')+'</tbody></table></div></details></div>';
+      return '<div class="gold-chart-card"><h4>'+escapeHtml(r.name)+'</h4><p><strong>'+escapeHtml(price(r,last)+' '+r.unit)+'</strong> · '+escapeHtml(officialPeriodLabel(last,r.frequency))+'</p><p class="small muted">'+escapeHtml(r.sourceName)+' · '+r.observations.length+' kỳ xác minh; nét đứt chỉ nối các mốc qua ngày thiếu, không phải giá những ngày thiếu. Không nội suy. '+(r.valueType==='range'?'Khoảng giá công bố, không phải giá bình quân. ':'')+(r.observations.some(o=>o.datePrecision==='period_chart_anchor')?'Mốc trên trục là ngày cuối biểu đồ bản tin; kỳ giá theo nhãn, không phải ngày giao dịch chính xác. ':'')+(['steel','cement','sand','stone','brick'].includes(r.productKey)?'Giá tham khảo theo địa phương và kỳ công bố/khảo sát, không phải giá giao dịch toàn quốc. ':'')+(r.frequency==='bulletin'?'Mốc ngày đăng bản tin, không phải ngày giao dịch. ':'')+(r.scope==='global'?'Giá tham chiếu quốc tế, tách riêng khỏi giá trong nước. ':r.frequency==='official_adjustment'?'Mức tối đa công bố, không phải giá tại từng cửa hàng. ':'')+'Chuỗi độc lập với bảng giá trực tuyến.</p><div class="gold-chart-canvas"><canvas role="img" aria-label="'+escapeHtml(r.name)+'"></canvas></div><details><summary>Bảng số liệu và nguồn</summary><div class="table-scroll"><table><thead><tr><th>Kỳ quan sát</th><th>Giá ('+escapeHtml(r.unit)+')</th><th>Nguồn</th></tr></thead><tbody>'+r.observations.slice().reverse().map(o=>'<tr><td>'+escapeHtml(officialPeriodLabel(o,r.frequency))+'</td><td>'+escapeHtml(price(r,o))+'</td><td><a href="'+escapeHtml(o.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Bản tin gốc</a></td></tr>').join('')+'</tbody></table></div></details></div>';
     }).join('');
     if(typeof Chart==='undefined'){renderQuoteBoard(series,today);return;}
     const dates=[];for(let day=start;day<=today;day=goldDayOffset(day,1))dates.push(day);
@@ -1782,7 +1833,7 @@
       [...products.querySelectorAll('button')].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
       const agri=$('#domesticAgriHistory');
       if(agri){agri.hidden=!item.agriKey;agri.dataset.agriKey=item.agriKey||'';agri.dataset.agriUrl=item.agriUrl||'';renderAgriPriceHistory();}
-      const official=$('#domesticOfficialHistory');if(official){official.dataset.agriKey=item.officialKey||item.agriKey||'';renderOfficialAgriHistory();}
+      const official=$('#domesticOfficialHistory');if(official){official.dataset.energy=group.id==='energy'?(item.embed?'oil':item.retailMode==='lng'?'gas':''):'';official.dataset.agriKey=item.officialKey||item.agriKey||'';renderOfficialAgriHistory();}
       const market=$('#dailyRetailMarket');
       market.hidden=!item.retailMode;
       if(item.retailMode){market.dataset.mode=item.retailMode;renderDailyRetailMarket();}
