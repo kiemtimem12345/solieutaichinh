@@ -1,0 +1,35 @@
+name: Review Can Tho material prices
+on:
+  pull_request:
+    paths: ['.github/workflows/verify-price-cards.yml']
+permissions: {}
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - run: python -m pip install -q pymupdf
+      - shell: python
+        run: |
+          import subprocess, pathlib, pymupdf, hashlib
+          from concurrent.futures import ThreadPoolExecutor
+          urls=["https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/CBGVLXD-Can-Tho-T1-2026.pdf","https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/1578.-Cong-bo-gia-thang-02-nam-2026-da-gop.pdf","https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/2473-CV-Cong-bo-gia-VLXD-TPCT-Thang-03-da-gop.pdf","https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/CV-Cong-bo-gia-VLXD-TPCT-T4.signed-da-gop.pdf","https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/CV-Cong-bo-gia-VLXD-TPCT-T5.signed-da-gop.pdf","https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/CBGVLXD-T6.pdf","https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/CBGVLXD-T7.pdf","https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/CBGVLXD-T8.pdf","https://kinhtexaydung.gov.vn/wp-content/uploads/2026/10/CBGVLXD-Can-Tho-T9-2026.pdf","https://kinhtexaydung.gov.vn/wp-content/uploads/2026/12/CBGVLXD-Can-Tho-T10-2026.pdf"]
+          pathlib.Path('cards').mkdir()
+          with ThreadPoolExecutor(max_workers=3) as pool:
+              downloads=[pool.submit(subprocess.check_output,['curl','-fsSL','--max-time','45','--max-filesize','36000000','--retry','1',u]) for u in urls]
+              for key,dl in enumerate(downloads,1):
+                  try:
+                      raw=dl.result()
+                      print(key,hashlib.sha256(raw).hexdigest())
+                      doc=pymupdf.open(stream=raw,filetype='pdf')
+                      for i in [2,3,4]:
+                          page=doc[i]
+                          w,h=page.rect.width,page.rect.height
+                          clip=pymupdf.Rect(0,0,w,h*(0.68 if i==3 else 0.36))
+                          page.get_pixmap(matrix=pymupdf.Matrix(1300/w,1300/w),clip=clip,colorspace=pymupdf.csGRAY).save('cards/%d-%d.jpg'%(key,i+1),jpg_quality=90)
+                  except Exception as e: print(key,str(e)[:140])
+      - uses: actions/upload-artifact@v4
+        with:
+          name: material-prices
+          path: cards/*.jpg
+          retention-days: 1
