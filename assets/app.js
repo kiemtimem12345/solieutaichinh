@@ -1603,13 +1603,13 @@
   function commodityObservationLine(){
     return {showLine:true,spanGaps:true,tension:0,borderWidth:2,segment:{borderDash:ctx=>ctx.p0.skip||ctx.p1.skip||ctx.p1DataIndex-ctx.p0DataIndex>1?[5,4]:[]}};
   }
-  function agriHistoryPoints(series,today,yearToDate=false){
-    const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T00:00:00Z'))&&new Date(Date.parse(d+'T00:00:00Z')).toISOString().slice(0,10)===d&&d<=today&&(!yearToDate||d>=today.slice(0,4)+'-01-01');
+  function agriHistoryPoints(series,today,fullHistory=false){
+    const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T00:00:00Z'))&&new Date(Date.parse(d+'T00:00:00Z')).toISOString().slice(0,10)===d&&d<=today&&(!fullHistory||d>='2026-01-01');
     const rows=(Array.isArray(series?.observations)?series.observations:[]).filter(p=>validDate(p.date)&&Number.isFinite(p.low)&&Number.isFinite(p.high)&&p.low>0&&p.high>=p.low&&p.sourceUrl?.startsWith('https://banggianongsan.com/')).sort((a,b)=>a.date.localeCompare(b.date));
     const dates=new Map(rows.map(p=>[p.date,p])),first=rows[0]?.date,last=rows.at(-1)?.date;
     if(!last)return {rows,points:[]};
-    const start=yearToDate?today.slice(0,4)+'-01-01':goldDayOffset(last,-89)>first?goldDayOffset(last,-89):first;
-    const points=[];for(let d=start;d<=(yearToDate?today:last);d=goldDayOffset(d,1))points.push({date:d,row:dates.get(d)||null});
+    const start=fullHistory?'2026-01-01':goldDayOffset(last,-89)>first?goldDayOffset(last,-89):first;
+    const points=[];for(let d=start;d<=(fullHistory?today:last);d=goldDayOffset(d,1))points.push({date:d,row:dates.get(d)||null});
     return {rows,points};
   }
   function renderAgriPriceHistory(){
@@ -1624,14 +1624,14 @@
     if(!last){host.innerHTML='<h4>Giá tham khảo bổ sung</h4><p class="small muted">Chưa có quan sát nội địa đủ căn cứ để lưu. '+link+'</p>';return;}
     const price=p=>fmt(p.low,0)+(p.high===p.low?'':' – '+fmt(p.high,0));
     const age=Math.floor((Date.parse(today)-Date.parse(last.date))/86400000);
-    host.innerHTML='<h4>'+escapeHtml(series.name)+'</h4><p><strong>'+escapeHtml(price(last))+' '+escapeHtml(series.unit)+'</strong> · '+escapeHtml(dateFmt(last.date))+(age>1?' · <strong>Giá lưu gần nhất, chưa có kỳ mới xác minh</strong>':'')+'</p><p class="small muted">Giá tham khảo của nguồn, không phải giá giao dịch trực tuyến. '+link+'</p><div class="gold-chart-canvas"><canvas aria-label="'+escapeHtml(series.name+' – giá thấp và cao theo ngày')+'" role="img"></canvas></div><p class="small muted">'+rows.length+' quan sát đã lưu; trục thời gian từ 01/01 đến hôm nay. Nét liền nối các ngày liền kề có giá; nét đứt nối qua ngày thiếu, không phải giá của ngày thiếu. Không nội suy; giữ riêng từng quy cách và đơn vị.</p><details class="gold-sources"><summary>Bảng số liệu lịch sử</summary><div class="table-scroll"><table><thead><tr><th>Ngày</th><th>Giá ('+escapeHtml(series.unit)+')</th><th>Nguồn</th></tr></thead><tbody>'+rows.slice().reverse().map(p=>'<tr><td>'+escapeHtml(dateFmt(p.date))+'</td><td>'+escapeHtml(price(p))+'</td><td><a href="'+escapeHtml(p.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Nguồn gốc</a></td></tr>').join('')+'</tbody></table></div></details>';
+    host.innerHTML='<h4>'+escapeHtml(series.name)+'</h4><p><strong>'+escapeHtml(price(last))+' '+escapeHtml(series.unit)+'</strong> · '+escapeHtml(dateFmt(last.date))+(age>1?' · <strong>Giá lưu gần nhất, chưa có kỳ mới xác minh</strong>':'')+'</p><p class="small muted">Giá tham khảo của nguồn, không phải giá giao dịch trực tuyến. '+link+'</p><div class="gold-chart-canvas"><canvas aria-label="'+escapeHtml(series.name+' – giá thấp và cao theo ngày')+'" role="img"></canvas></div><p class="small muted">'+rows.length+' quan sát đã lưu; trục thời gian từ 01/01/2026 đến hôm nay. Nét liền nối các ngày liền kề có giá; nét đứt nối qua ngày thiếu, không phải giá của ngày thiếu. Không nội suy; giữ riêng từng quy cách và đơn vị.</p><details class="gold-sources"><summary>Bảng số liệu lịch sử</summary><div class="table-scroll"><table><thead><tr><th>Ngày</th><th>Giá ('+escapeHtml(series.unit)+')</th><th>Nguồn</th></tr></thead><tbody>'+rows.slice().reverse().map(p=>'<tr><td>'+escapeHtml(dateFmt(p.date))+'</td><td>'+escapeHtml(price(p))+'</td><td><a href="'+escapeHtml(p.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Nguồn gốc</a></td></tr>').join('')+'</tbody></table></div></details>';
     const canvas=host.querySelector('canvas');if(canvas&&typeof Chart!=='undefined')agriHistoryChart=new Chart(canvas,{type:'line',data:{labels:points.map(p=>dateFmt(p.date)),datasets:[{label:'Giá thấp',data:points.map(p=>p.row?.low??null),borderColor:'#2563a6',backgroundColor:'#2563a6',pointRadius:3,...commodityObservationLine()},{label:'Giá cao',data:points.map(p=>p.row?.high??null),borderColor:'#c62828',backgroundColor:'#c62828',pointRadius:3,...commodityObservationLine()}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{title:{display:true,text:'Ngày/tháng/năm'}},y:{title:{display:true,text:series.unit}}}}});
   }
 
 
   // Separate source-specific observations: point values and reported ranges are never mixed.
   function officialHistoryRows(series,today){
-    const start=today.slice(0,4)+'-01-01',range=series.valueType==='range';
+    const start='2026-01-01',range=series.valueType==='range';
     if(series.scope!=='domestic'||!Array.isArray(series.observations))return [];
     const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(Date.parse(d)).toISOString().slice(0,10)===d;
     const approved=/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn|stc\.dongnai\.gov\.vn|www\.nso\.gov\.vn|thongkecantho\.nso\.gov\.vn|dongthap\.gov\.vn|stc\.angiang\.gov\.vn|datafiles\.nghean\.gov\.vn|kinhtexaydung\.gov\.vn|khuyennonghanoi\.gov\.vn|socongthuong\.daklak\.gov\.vn|chicucclcbpttt\.lamdong\.gov\.vn|trungtamtuvanquyhoach\.gov\.vn|bauham\.dongnai\.gov\.vn|portal\.vinhlong\.gov\.vn|mauson\.langson\.gov\.vn|www\.qdnd\.vn\/kinh-te\/tin-tuc|baovinhlong\.com\.vn\/kinh-te|vov\.vn\/thi-truong)\/|^https:\/\/vov\.gov\.vn\/nong-dan-dong-thap-trong-ot-|^https:\/\/congthuong\.vn\/gia-nong-san-|^https:\/\/thuongmaibiengioimiennui\.gov\.vn\/gia-hang-hoa\/2026\/(?:1|2|3|4)\/tinh-hinh-gia(?:-ca)?-(?:nong-san|nong-thuy-san|thuy-san|hai-san)-tai-tinh-ca-mau$/;
@@ -1645,7 +1645,7 @@
   function renderOfficialAgriHistory(){
     const host=$('#domesticOfficialHistory');if(!host)return;
     officialAgriCharts.forEach(c=>c.destroy());officialAgriCharts=[];
-    const today=new Date(Date.now()+7*3600000).toISOString().slice(0,10),start=today.slice(0,4)+'-01-01';
+    const today=new Date(Date.now()+7*3600000).toISOString().slice(0,10),start='2026-01-01';
     const series=officialAgriHistory.filter(r=>r.productKey===host.dataset.agriKey).map(r=>({...r,observations:officialHistoryRows(r,today)})).filter(r=>r.observations.length);
     host.hidden=!series.length;if(host.hidden){host.replaceChildren();return;}
     const price=(r,o)=>r.valueType==='range'?fmt(o.low,0)+' – '+fmt(o.high,0):fmt(o.value,0);
@@ -1671,6 +1671,12 @@
     if(/^(maize$|wheat-|rice-|soy|palmoil$|palmkernel$|coconutoil$|groundnut|fishmeal$|sugar)/.test(id))return 'food';
     return 'agriculture';
   }
+  function benchmarkTimeline(row,today){
+    const obs=(row.observations||[]).filter(o=>o.date>='2026-01-01'&&o.date<=today&&Number.isFinite(o.value)&&o.value>0).sort((a,b)=>a.date.localeCompare(b.date));
+    const count=(Number(today.slice(0,4))-2026)*12+Number(today.slice(5,7));
+    const months=Array.from({length:count},(_,i)=>new Date(Date.UTC(2026,i,1)).toISOString().slice(0,7));
+    return {obs,months};
+  }
   function renderBenchmarkHistory(){
     const host=$('#domesticBenchmarkHistory'),select=$('#domesticBenchmarkSelect'),data=$('#domesticBenchmarkData');
     if(!host||!select||!data)return;
@@ -1680,12 +1686,11 @@
     const chosen=select.value;select.replaceChildren();rows.forEach(r=>{const op=document.createElement('option');op.value=r.id;op.textContent=r.name;select.append(op);});
     select.value=rows.some(r=>r.id===chosen)?chosen:rows[0].id;
     const row=rows.find(r=>r.id===select.value);
-    const today=new Date(Date.now()+7*3600000).toISOString().slice(0,10),year=today.slice(0,4);
-    const obs=(row.observations||[]).filter(o=>o.date.startsWith(year+'-')&&o.date<=today&&Number.isFinite(o.value)&&o.value>0).sort((a,b)=>a.date.localeCompare(b.date));
-    const months=Array.from({length:Number(today.slice(5,7))},(_,i)=>year+'-'+String(i+1).padStart(2,'0'));
+    const today=new Date(Date.now()+7*3600000).toISOString().slice(0,10);
+    const {obs,months}=benchmarkTimeline(row,today);
     const map=new Map(obs.map(o=>[o.date.slice(0,7),o.value]));
-    data.innerHTML='<p class="small muted">'+obs.length+' kỳ bình quân tháng · World Bank Pink Sheet · không phải giá thu mua nội địa; tháng chưa công bố để trống.</p><div class="gold-chart-canvas"><canvas role="img" aria-label="'+escapeHtml(row.name)+'"></canvas></div><details><summary>Bảng số liệu và nguồn</summary><div class="table-scroll"><table><thead><tr><th>Tháng/năm</th><th>Giá ('+escapeHtml(row.unit)+')</th><th>Nguồn</th></tr></thead><tbody>'+obs.slice().reverse().map(o=>'<tr><td>'+escapeHtml(o.date.slice(5,7)+'/'+year)+'</td><td>'+fmt(o.value,3)+'</td><td><a href="'+escapeHtml(o.sourceUrl?.startsWith('https://thedocs.worldbank.org/')?o.sourceUrl:row.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Bản công bố</a></td></tr>').join('')+'</tbody></table></div></details>';
-    const canvas=data.querySelector('canvas');if(canvas&&typeof Chart!=='undefined')benchmarkHistoryChart=new Chart(canvas,{type:'line',data:{labels:months.map(m=>m.slice(5,7)+'/'+year),datasets:[{label:row.name,data:months.map(m=>map.get(m)??null),borderColor:'#2563a6',backgroundColor:'#2563a6',pointRadius:3,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{title:{display:true,text:'Tháng/năm'}},y:{title:{display:true,text:row.unit}}}}});
+    data.innerHTML='<p class="small muted">'+obs.length+' kỳ bình quân tháng · World Bank Pink Sheet · không phải giá thu mua nội địa; tháng chưa công bố để trống.</p><div class="gold-chart-canvas"><canvas role="img" aria-label="'+escapeHtml(row.name)+'"></canvas></div><details><summary>Bảng số liệu và nguồn</summary><div class="table-scroll"><table><thead><tr><th>Tháng/năm</th><th>Giá ('+escapeHtml(row.unit)+')</th><th>Nguồn</th></tr></thead><tbody>'+obs.slice().reverse().map(o=>'<tr><td>'+escapeHtml(o.date.slice(5,7)+'/'+o.date.slice(0,4))+'</td><td>'+fmt(o.value,3)+'</td><td><a href="'+escapeHtml(o.sourceUrl?.startsWith('https://thedocs.worldbank.org/')?o.sourceUrl:row.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Bản công bố</a></td></tr>').join('')+'</tbody></table></div></details>';
+    const canvas=data.querySelector('canvas');if(canvas&&typeof Chart!=='undefined')benchmarkHistoryChart=new Chart(canvas,{type:'line',data:{labels:months.map(m=>m.slice(5,7)+'/'+m.slice(0,4)),datasets:[{label:row.name,data:months.map(m=>map.get(m)??null),borderColor:'#2563a6',backgroundColor:'#2563a6',pointRadius:3,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{title:{display:true,text:'Tháng/năm'}},y:{title:{display:true,text:row.unit}}}}});
   }
 
   function setupDomesticCommodityCategories(){

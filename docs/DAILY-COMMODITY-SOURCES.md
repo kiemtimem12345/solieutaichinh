@@ -85,3 +85,10 @@ Native fuel ceiling observations: https://moit.gov.vn/tin-tuc/cong-thuong-cong-l
 - Bổ sung 354 mốc thuộc 18 chuỗi từ 25 bản tin Sở Công Thương Đắk Lắk. Tổng 1.821 mốc thuộc 107 chuỗi. Các ngày 09, 23, 25, 26/02 có 13 quan sát mỗi ngày. Khi liên kết trực tiếp không tải được, đối chiếu nội dung bảng được lập chỉ mục đúng URL, tiêu đề ngày và dòng sản phẩm. Không lấy số từ cột thay đổi. Không suy diễn tháng 1 từ báo giá tháng 2.
 - Mủ nước Bình Long tại nhà máy, điều tươi Bình Phước, cà phê, tiêu và mắc ca mỗi loại thêm 25 mốc. Thêm 24 mốc ca cao xô, 125 khoảng giá bán lẻ bơ, 50 khoảng giá mật ong nuôi và 30 mốc Ri6 ĐBSCL. Không nhập giá ca cao ngày 01/04 do chưa thấy dòng tương ứng. Đơn giá và khoảng giá tách theo chuỗi cũ.
 - Mỗi quan sát trong officialAgriHistory được trình bày trên một dòng JSON. Kiểm tra dữ liệu sau khi đọc JSON để phân biệt thay đổi khoảng trắng với thay đổi giá. Giữ nguyên 1.467 mốc đã duyệt và mọi trường ngoài chuỗi này.
+
+## 31/12/2026 — Bổ sung 98 quan sát và giữ lịch sử qua năm mới
+
+- Thêm 45 bản tin Báo Quân đội nhân dân cho từng chuỗi cà phê và hồ tiêu Đắk Lắk. Mỗi chuỗi có 62 mốc theo ngày đăng, từ 01/01 đến 30/12/2026.
+- Bổ sung khoảng giá hạt ca cao xô ngày 01/04/2026 theo dòng Hạt cacao xô trong bản tin 6209 của Sở Công Thương Đắk Lắk. Không gán vùng thu mua.
+- Trang 4 của hai bản tin tuần 38 cung cấp 3 giá lúa khô ĐBSCL theo ngày cuối kỳ 02/10 và 4 giá rau quả ĐBSCL theo ngày công bố 05/10. Chỉ nhập số in trên thẻ. Các trang còn mơ hồ khi nhận dạng chữ chưa được dùng.
+- Biểu đồ lịch sử nông sản và giá bình quân tháng World Bank giữ dữ liệu từ 01/01/2026 khi qua năm mới. Đường nối giữa các mốc có nguồn không tạo thêm quan sát. Kiểm tra ngày 01/01/2027 trong scripts/test_market_freshness.cjs.
