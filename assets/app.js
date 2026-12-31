@@ -344,7 +344,8 @@
       goldDailyHistory=Array.isArray(snapshot.goldDailyHistory)?snapshot.goldDailyHistory:[];
       agriPriceHistory=Array.isArray(snapshot.agriPriceHistory)?snapshot.agriPriceHistory:[];
       fuelBulletins=Array.isArray(snapshot.fuelBulletins)?snapshot.fuelBulletins:[];
-      officialAgriHistory=[...(Array.isArray(snapshot.officialAgriHistory)?snapshot.officialAgriHistory:[]),
+      officialAgriHistory=[...mergeDakLakBulletins(Array.isArray(snapshot.officialAgriHistory)?snapshot.officialAgriHistory:[],
+        document.getElementById('dakLakPriceBulletins')?.textContent),
         ...vinhLongSeries(document.getElementById('vinhLongFarmPrices')?.textContent)];
       renderAgriPriceHistory();
       renderDailyRetailMarket();
@@ -1634,6 +1635,36 @@
 
 
   // Separate source-specific observations: point values and reported ranges are never mixed.
+  function mergeDakLakBulletins(series,raw){
+    let table;
+    try{table=JSON.parse(raw);}catch{return series;}
+    if(!Array.isArray(table?.columns)||!Array.isArray(table.rows))return series;
+    const pending=new Map();
+    for(const entry of table.rows){
+      if(!Array.isArray(entry))continue;
+      const [date,sourceUrl,prices]=entry;
+      if(!/^2026-\d\d-\d\d$/.test(date)||!Number.isFinite(Date.parse(date))||
+        new Date(date).toISOString().slice(0,10)!==date||
+        !/^https:\/\/socongthuong\.daklak\.gov\.vn\/vi\/news\/thong-tin-gia-ca-thi-truong\/[a-z0-9-]+\.html$/.test(sourceUrl)||
+        !Array.isArray(prices)||prices.length!==table.columns.length)continue;
+      prices.forEach((p,i)=>{
+        const col=table.columns[i];
+        if(!Array.isArray(col)||!Array.isArray(p)||p.length!==col[2]||
+          ![1,2].includes(p.length)||!p.every(v=>Number.isSafeInteger(v)&&v>0)||p[0]>p[1])return;
+        const [name,unit,size]=col;
+        const s=series.find(item=>item.name===name&&item.unit===unit&&item.scope==='domestic'&&
+          item.frequency==='bulletin'&&(item.valueType==='range'?2:1)===size);
+        if(!s||!Array.isArray(s.observations)||s.observations.some(o=>o.date===date))return;
+        if(!pending.has(s))pending.set(s,new Map());
+        const points=pending.get(s);
+        if(points.has(date)){points.set(date,null);return;}
+        const periodLabel='Bản tin '+date.split('-').reverse().join('/');
+        points.set(date,{date,sourceUrl,periodLabel,...(size===2?{low:p[0],high:p[1]}:{value:p[0]})});
+      });
+    }
+    return series.map(s=>pending.has(s)?{...s,observations:[...s.observations,...pending.get(s).values()]
+      .filter(Boolean).sort((a,b)=>a.date.localeCompare(b.date))}:s);
+  }
   function vinhLongSeries(raw){
     if(!raw)return [];
     let data;

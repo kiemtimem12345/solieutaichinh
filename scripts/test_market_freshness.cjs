@@ -148,6 +148,31 @@ assert.ok(market.goldDailyHistory.some(r=>r.id==='gold-sjc-hcm-benchmark'&&r.dat
 assert.ok(market.agriPriceHistory.some(r=>r.productKey==='fertilizer'&&r.observations.some(o=>o.date==='2026-12-29')));
 const officialCode=js.slice(js.indexOf('  function officialHistoryRows('),js.indexOf('  function renderOfficialAgriHistory('));
 const officialValid=(s,today='2026-12-30')=>vm.runInNewContext(officialCode+'\nofficialHistoryRows(series,today)',{series:s,today});
+const dakCode=js.slice(js.indexOf('  function mergeDakLakBulletins('),js.indexOf('  function vinhLongSeries('));
+const dakTable=JSON.parse(html.split('id="dakLakPriceBulletins">')[1].split('</script>')[0]);
+const withDak=table=>vm.runInNewContext(dakCode+'\nmergeDakLakBulletins(series,raw)',{series:market.officialAgriHistory,raw:JSON.stringify(table)});
+const enriched=withDak(dakTable);
+assert.equal(dakTable.rows.length,96);
+assert.equal(new Set(dakTable.rows.map(r=>r[0])).size,96);
+let newCount=0;
+for(const [i,s] of enriched.entries()){
+ const original=market.officialAgriHistory[i];
+ if(original===s)continue;
+ const dates=s.observations.map(o=>o.date);
+ assert.equal(dates.join(),[...new Set(dates)].sort().join());
+ assert.equal(officialValid(s,'2026-12-31').length,dates.length);
+ assert.ok(original.observations.every(o=>s.observations.includes(o)));
+ newCount+=dates.length-original.observations.length;
+}
+assert.equal(newCount,1367);
+const dakCoffee=ss=>ss.find(s=>s.name.startsWith('Cà phê nhân xô · Đắk Lắk · giá bình quân tại mốc bản tin'));
+assert.equal(dakCoffee(enriched).observations.at(-1).value,74000);
+assert.equal(dakCoffee(enriched).observations.find(o=>o.date==='2026-03-03').value,95500);
+assert.equal(enriched.find(s=>s.name.startsWith('Hồ tiêu · Đắk Lắk · giá thu mua')).observations.at(-1).value,136000);
+const [dd,du,dp]=dakTable.rows.at(-1);
+for(const rows of [[[dd,du.replace('.gov.vn/','.gov.vn.invalid/'),dp]],[[dd,du,dp],[dd,du,dp]],[['2026-02-30',du,dp]]]){
+ assert.equal(dakCoffee(withDak({...dakTable,rows})).observations.length,dakCoffee(market.officialAgriHistory).observations.length);
+}
 const farmCode=js.slice(js.indexOf('  function vinhLongSeries('),js.indexOf('  function officialHistoryRows('));
 const farmRaw=html.split('id="vinhLongFarmPrices">')[1].split('</script>')[0];
 const farm=vm.runInNewContext(farmCode+'\nvinhLongSeries(raw)',{raw:farmRaw});
