@@ -206,7 +206,7 @@ await group('food');
 assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Lương thực');
 assert.equal(await productCount(),5);
 await assertEmbed('lua-gao');assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Lúa IR50404 khô'));await product(1);await assertEmbed('rau-cu');await page.waitForFunction(()=>document.querySelector('#domesticOfficialHistory')?.textContent.includes('Cà chua · Hà Nội'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),8);
- await page.waitForFunction(()=>{const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label').includes('Dưa leo · ĐBSCL · bình quân thu mua tháng'));const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='10900'&&ch.data.datasets[0].data.includes(null);});
+ await page.waitForFunction(()=>{const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label').includes('Dưa leo · ĐBSCL · bình quân thu mua tháng'));const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='8700,10900'&&ch.data.datasets[0].data.includes(null);});
  await page.waitForFunction(()=>{const c=Array.from(document.querySelectorAll('#domesticOfficialHistory canvas')).find(c=>c.getAttribute('aria-label').includes('Bí đao · ĐBSCL'));const a=c&&window.Chart?.getChart(c);return a?.data.datasets[0].data.filter(v=>v!==null).join(',')==='13789,13600,13143'&&a.data.datasets[0].spanGaps===true;});
  assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dưa leo · Cà Mau'));
 await product(2);
@@ -227,6 +227,11 @@ await page.waitForFunction(()=>{
  const c=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Khoai lang tím Nhật (loại xô)"]');
  const ch=c&&window.Chart?.getChart(c);
  return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===15&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===6700;
+});
+await page.waitForFunction(()=>{
+ const c=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Khoai lang tím Nhật loại xô"]');
+ const values=c&&window.Chart?.getChart(c)?.data.datasets[0].data.filter(v=>v!==null);
+ return values?.length===16&&values.at(-1)===402000;
 });
 await group('fruit');assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Trái cây');
 assert.equal(await productCount(),9);await assertEmbed('trai-cay');assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Bưởi da xanh · Hà Nội'));await product(1);await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===194&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===18000&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===35000&&ch.data.datasets.every(d=>d.showLine&&d.spanGaps&&d.data.includes(null));});assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),5);await product(2);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dưa hấu · Hà Nội'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),6);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dưa hấu · Cà Mau'));
