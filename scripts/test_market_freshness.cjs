@@ -179,7 +179,7 @@ assert.deepEqual(avocado.map(s=>[s.observations.find(o=>o.date==='2026-08-07').l
 
 const addedCommodity=market.officialAgriHistory.filter(s=>s.productKey==='honey'||s.productKey==='mango'||(['banana','coconut','chili'].includes(s.productKey)&&s.frequency==='bulletin'&&!s.sourceName.includes('giá tham khảo theo bản tin'))||(['coffee','pepper','durian'].includes(s.productKey)&&s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'));
 assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',100],['honey',100],['coffee',101],['pepper',101],['durian',58],['durian',12],['durian',54],['durian',16],['mango',20],['mango',5],['banana',1],['coconut',1],['chili',1]]);
-assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=1919);
+assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=1939);
 for(const s of addedCommodity){
  assert.equal(officialValid(s).length,s.observations.length);
  assert.ok(s.observations.every(o=>o.evidenceLocator&&o.periodLabel));
@@ -195,8 +195,8 @@ assert.deepEqual(addedCommodity[9].observations.map(o=>o.value),[24136,25800,125
 assert.equal(addedCommodity[11].unit,'đồng/chục 12 trái');
 assert.deepEqual(addedCommodity.slice(-3).map(s=>[s.observations[0].low,s.observations[0].high]),[[16000,18000],[20000,35000],[20000,25000]]);
 const marketFruitBulletins=market.officialAgriHistory.filter(s=>s.name.endsWith('bình quân tuần (mốc bản tin)'));
-assert.deepEqual(marketFruitBulletins.map(s=>[s.productKey,s.observations.length]),[['mango',20],['watermelon',21],['vegetables',23],['durian',19],['dragonfruit',18]]);
-for(const [key,first,last] of [['watermelon',9722,8433],['vegetables',11000,9500],['durian',61417,54583],['dragonfruit',17500,13000]]){const s=marketFruitBulletins.find(x=>x.productKey===key);assert.equal(s.observations[0].value,first);assert.equal(s.observations.at(-1).value,last);assert.ok(s.observations.every(o=>o.periodLabel.includes('Bản tin tuần')));}
+assert.deepEqual(marketFruitBulletins.map(s=>[s.productKey,s.observations.length]),[['mango',20],['watermelon',23],['vegetables',25],['durian',21],['dragonfruit',20]]);
+for(const [key,first,last] of [['watermelon',9722,8833],['vegetables',11000,9500],['durian',61417,56500],['dragonfruit',17500,14500]]){const s=marketFruitBulletins.find(x=>x.productKey===key);assert.equal(s.observations[0].value,first);assert.equal(s.observations.at(-1).value,last);assert.ok(s.observations.every(o=>o.periodLabel.includes('Bản tin tuần')));}
 for(const [key,value] of [['watermelon',8750],['durian',54833],['dragonfruit',14000]])assert.ok(market.officialAgriHistory.some(s=>s.productKey===key&&s.frequency==='weekly'&&s.observations.some(o=>o.date==='2026-10-09'&&o.periodStart==='2026-10-05'&&o.value===value)));
 const localizedFruit=market.officialAgriHistory.filter(s=>['Báo Vĩnh Long · dẫn Sở Nông nghiệp và Môi trường','Đài Tiếng nói Việt Nam · giá tham khảo theo bản tin','Báo Công Thương · giá tham khảo theo bản tin'].includes(s.sourceName));
 assert.deepEqual(localizedFruit.map(s=>[s.productKey,s.observations.length]),[['sweetpotato',2],['sweetpotato',2],['sweetpotato',1],['sweetpotato',1],['jackfruit',2],['jackfruit',1],['jackfruit',1],['jackfruit',1],['chili',1],['mangosteen',1],['coconut',1],['coconut',1]]);
@@ -334,4 +334,25 @@ assert.equal(timeline.obs[0].date,'2026-12-01');
 for(const s of market.officialAgriHistory.filter(s=>s.name.includes('Báo Quân đội nhân dân'))){
  assert.equal(officialValid(s,'2027-01-01').length,62);
  assert.equal(s.observations.find(o=>o.date==='2026-12-28').value,s.name.startsWith('Cà phê')?75000:133000);
+}
+
+const riceCards=['Jasmine','IR50404','OM9764'].map(variety=>market.officialAgriHistory.find(s=>s.name==='Lúa '+variety+' khô · ĐBSCL · bình quân tuần'));
+const fruitCards=['watermelon','vegetables','durian','dragonfruit'].map(key=>marketFruitBulletins.find(s=>s.productKey===key));
+for(const [series,date,week,values] of [
+ [riceCards,'2026-09-28',37,[7500,6820,7267]],
+ [riceCards,'2026-11-13',44,[7300,6960,7600]],
+ [riceCards,'2026-11-27',46,[7300,7340,7967]],
+ [riceCards,'2026-12-11',48,[7500,7320,8100]],
+ [fruitCards,'2026-09-28',37,[8633,9500,45417,12500]],
+ [fruitCards,'2026-10-19',40,[8833,12500,56500,14500]],
+]){
+ series.forEach((s,i)=>{
+  const rows=officialValid(s).filter(o=>o.date===date);
+  assert.equal(rows.length,1);
+  const row=s.observations.find(o=>o.date===date);
+  assert.equal(row.value,values[i]);
+  assert.equal(s.unit,'đồng/kg');
+  assert.ok(row.periodLabel.includes(String(week)));
+  assert.ok(row.sourceUrl.endsWith('.pdf#page=4'));
+ });
 }
