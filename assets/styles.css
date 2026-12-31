@@ -794,3 +794,36 @@ main > section.section{padding-block:16px 24px}
 #hang-hoa .gold-flat{color:#69717b}
 #hang-hoa #goldWorldLiveChart{height:480px;max-width:100%;min-width:0;overflow:hidden}
 @media(max-width:600px){#hang-hoa .gold-chart-canvas{height:280px}#hang-hoa #goldWorldLiveChart{height:390px}#hang-hoa .gold-chart-card{padding:10px}}
+
+/* Domestic quotes and chart navigation */
+#domesticQuoteBoard{margin:14px 0 20px;border:1px solid var(--commodity-border);border-radius:12px;background:white;overflow:hidden;font-variant-numeric:tabular-nums}
+#domesticQuoteBoard[hidden]{display:none}
+#domesticQuoteBoard .quote-head,#hang-hoa .quote-range{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#domesticQuoteBoard .quote-head{justify-content:space-between;background:var(--commodity-tint);padding:12px 16px;color:var(--commodity-ink);font-size:12px}
+#domesticQuoteBoard .quote-head h4{font-size:15px;margin:0;color:inherit}
+#domesticQuoteBoard .quote-columns,#domesticQuoteBoard .quote-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,20%) minmax(130px,19%) 116px;align-items:center;gap:10px;text-align:right;padding:10px 16px}
+#domesticQuoteBoard .quote-columns{color:#58647c;font-size:11px;font-weight:600}
+#domesticQuoteBoard .quote-row{width:100%;border:0;border-top:1px solid #e9ecf4;border-radius:0;background:#fff;color:#17254a;font:inherit;font-size:13px;line-height:1.4;cursor:pointer;box-shadow:none;white-space:normal}
+#domesticQuoteBoard .quote-row[data-latest=true]{box-shadow:inset 3px 0 var(--commodity-accent);background:#fafaff}
+#domesticQuoteBoard .quote-row:hover,#domesticQuoteBoard .quote-row:focus-visible{background:#efedff;outline:2px solid var(--commodity-accent);outline-offset:-2px}
+#domesticQuoteBoard .quote-row span{min-width:0;overflow-wrap:anywhere}
+#domesticQuoteBoard .quote-name,#domesticQuoteBoard .quote-columns span:first-child{text-align:left}
+#domesticQuoteBoard small{display:block;font-size:11px;color:#59667c;margin-top:2px}
+#domesticQuoteBoard .quote-value b{font-size:16px;letter-spacing:-.3px}
+#domesticQuoteBoard .quote-stamp small{color:#493db5;font-weight:600}
+#domesticQuoteBoard .rise{color:#08754e}
+#domesticQuoteBoard .fall{color:#bb2634}
+#domesticQuoteBoard .flat{color:#58647c;font-weight:500}
+#hang-hoa .gold-chart-card[id]{scroll-margin-top:92px}
+#hang-hoa .gold-chart-card[id]:focus{outline:2px solid var(--commodity-accent);outline-offset:1px}
+#hang-hoa .quote-range{justify-content:flex-end;margin:10px 0;color:#58647c;font-size:12px}
+#hang-hoa .quote-range span{margin-right:auto}
+#hang-hoa .quote-range button{border:1px solid var(--commodity-border);background:white;border-radius:7px;color:var(--commodity-ink);padding:7px 11px;cursor:pointer;font-size:12px}
+#hang-hoa .quote-range button[aria-pressed=true]{background:var(--commodity-accent);border-color:var(--commodity-accent);color:white}
+@media(max-width:850px){
+ #domesticQuoteBoard .quote-columns{display:none}
+ #domesticQuoteBoard .quote-row{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding:12px;gap:8px}
+ #domesticQuoteBoard .quote-change{text-align:left}
+ #domesticQuoteBoard .quote-value b{font-size:14px}
+ #hang-hoa .quote-range span{flex-basis:100%}
+}

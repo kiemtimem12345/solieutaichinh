@@ -1642,18 +1642,95 @@
     if(frequency==='monthly')return 'Tháng '+o.date.slice(5,7)+'/'+o.date.slice(0,4);
     return (o.periodStart?dateFmt(o.periodStart)+' – ':'')+dateFmt(o.date);
   }
+  function quoteChange(rows,range){
+    const previous=rows.at(-2),last=rows.at(-1);
+    if(!previous)return {tone:'flat',label:'Chưa có kỳ trước'};
+    const prev=range?[previous.low,previous.high]:[previous.value];
+    const next=range?[last.low,last.high]:[last.value];
+    const delta=next.map((n,i)=>n-prev[i]);
+    if(delta.every(n=>n===0))return {tone:'flat',label:'Không đổi'};
+    if(range&&(prev[0]!==prev[1]||next[0]!==next[1])){
+      return {tone:'flat',label:'Trước '+fmt(prev[0],2)+' – '+fmt(prev[1],2)};
+    }
+    const pct=delta[0]/prev[0]*100;
+    return {tone:pct>0?'rise':'fall',label:(pct>0?'▲ +':'▼ −')+fmt(Math.abs(pct),2)+'%'};
+  }
+
+  function renderQuoteBoard(series,today){
+    const board=$('#domesticQuoteBoard'),host=$('#domesticOfficialHistory'),agri=$('#domesticAgriHistory');
+    if(!board)return;
+    const cards=[...host.querySelectorAll('.gold-chart-card')];
+    const entries=series.map((s,i)=>({s,rows:s.observations,card:cards[i],range:s.valueType==='range'}));
+    if(agri&&!agri.hidden){
+      const s=agriPriceHistory.find(r=>r.productKey===agri.dataset.agriKey&&r.scope==='domestic'&&r.isRealtime===false&&r.priceType==='reference_range');
+      const {rows}=agriHistoryPoints(s,today,true);
+      if(rows.length)entries.push({s:{...s,sourceName:'Bảng Giá Nông Sản'},rows,card:agri,range:true});
+    }
+    entries.sort((a,b)=>b.rows.at(-1).date.localeCompare(a.rows.at(-1).date)||b.rows.length-a.rows.length);
+    board.hidden=!entries.length;
+    board.replaceChildren();
+    if(board.hidden)return;
+    const shortDate=d=>d.split('-').reverse().join('/');
+    const newest=entries[0].rows.at(-1).date;
+    board.innerHTML='<div class="quote-head"><h4>Giá gần nhất theo nguồn</h4><span>'+entries.length+' chuỗi giá</span></div>'+
+      '<div class="quote-columns" aria-hidden="true"><span>Mặt hàng và nguồn</span><span>Giá và đơn vị</span><span>So với kỳ trước</span><span>Mốc ghi nhận</span></div>';
+    entries.forEach(({s,rows,card,range},index)=>{
+      const last=rows.at(-1),prev=rows.at(-2),change=quoteChange(rows,range);
+      const value=range?fmt(last.low,2)+(last.low===last.high?'':' – '+fmt(last.high,2)):fmt(last.value,2);
+      const row=document.createElement('button');
+      row.type='button';row.className='quote-row';
+      row.dataset.latest=String(newest===last.date);
+      const name=s.name.split(' · giá theo bản tin')[0];
+      const period=s.frequency?officialPeriodLabel(last,s.frequency):shortDate(last.date);
+      const stamp=last.datePrecision==='period_chart_anchor'||s.frequency==='monthly'||s.frequency==='weekly'?period:shortDate(last.date);
+      row.innerHTML='<span class="quote-name"><b>'+escapeHtml(name)+'</b><small>'+escapeHtml(s.sourceName)+'</small></span>'+
+        '<span class="quote-value"><b>'+escapeHtml(value)+'</b><small>'+escapeHtml(s.unit)+'</small></span>'+
+        '<span class="quote-change"><b class="'+change.tone+'">'+escapeHtml(change.label)+'</b><small>'+(prev?'So với '+shortDate(prev.date):'Một kỳ ghi nhận')+'</small></span>'+
+        '<span class="quote-stamp" title="'+escapeHtml(period)+'"><b>'+escapeHtml(stamp)+'</b><small>'+rows.length+' mốc · Xem ↘</small></span>';
+      card.tabIndex=-1;
+      card.id=card===agri?'domesticAgriHistory':'quoteSeries'+index;
+      row.setAttribute('aria-controls',card.id);
+      row.addEventListener('click',()=>{
+        card.focus({preventScroll:true});card.scrollIntoView({block:'start'});
+      });
+      board.append(row);
+      const canvas=card.querySelector('canvas');
+      const chart=canvas&&window.Chart?.getChart?.(canvas);
+      if(!chart||rows.length<2)return;
+      const toolbar=document.createElement('div');
+      toolbar.className='quote-range';toolbar.setAttribute('role','group');
+      toolbar.setAttribute('aria-label','Khoảng thời gian · '+s.name);
+      toolbar.innerHTML='<span>Đến '+shortDate(last.date)+'</span>';
+      for(const [days,label] of [[30,'30 ngày'],[90,'90 ngày'],[0,'Tất cả']]){
+        const button=document.createElement('button');button.type='button';button.textContent=label;
+        button.setAttribute('aria-pressed',String(!days));
+        button.addEventListener('click',()=>{
+          const axis=chart.options.scales.x;
+          if(days){
+            const end=chart.data.labels.length-1-Math.round((Date.parse(today)-Date.parse(last.date))/86400000);
+            axis.min=Math.max(0,end-days+1);axis.max=end;
+          }else{axis.min=0;axis.max=chart.data.labels.length-1;}
+          chart.update('none');
+          toolbar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(button===b)));
+        });
+        toolbar.append(button);
+      }
+      card.querySelector('.gold-chart-canvas').before(toolbar);
+    });
+  }
+
   function renderOfficialAgriHistory(){
     const host=$('#domesticOfficialHistory');if(!host)return;
     officialAgriCharts.forEach(c=>c.destroy());officialAgriCharts=[];
     const today=new Date(Date.now()+7*3600000).toISOString().slice(0,10),start='2026-01-01';
     const series=officialAgriHistory.filter(r=>r.productKey===host.dataset.agriKey).map(r=>({...r,observations:officialHistoryRows(r,today)})).filter(r=>r.observations.length);
-    host.hidden=!series.length;if(host.hidden){host.replaceChildren();return;}
+    host.hidden=!series.length;if(host.hidden){host.replaceChildren();renderQuoteBoard([],today);return;}
     const price=(r,o)=>r.valueType==='range'?fmt(o.low,0)+' – '+fmt(o.high,0):fmt(o.value,0);
     host.innerHTML=series.map(r=>{
       const last=r.observations.at(-1);
       return '<div class="gold-chart-card"><h4>'+escapeHtml(r.name)+'</h4><p><strong>'+escapeHtml(price(r,last)+' '+r.unit)+'</strong> · '+escapeHtml(officialPeriodLabel(last,r.frequency))+'</p><p class="small muted">'+escapeHtml(r.sourceName)+' · '+r.observations.length+' kỳ xác minh; nét đứt chỉ nối các mốc qua ngày thiếu, không phải giá những ngày thiếu. Không nội suy. '+(r.valueType==='range'?'Khoảng giá công bố, không phải giá bình quân. ':'')+(r.observations.some(o=>o.datePrecision==='period_chart_anchor')?'Mốc trên trục là ngày cuối biểu đồ bản tin; kỳ giá theo nhãn, không phải ngày giao dịch chính xác. ':'')+(['steel','cement','sand','stone','brick'].includes(r.productKey)?'Giá tham khảo theo địa phương và kỳ công bố/khảo sát, không phải giá giao dịch toàn quốc. ':'')+(r.frequency==='bulletin'?'Mốc ngày đăng bản tin, không phải ngày giao dịch. ':'')+'Chuỗi độc lập với bảng giá trực tuyến.</p><div class="gold-chart-canvas"><canvas role="img" aria-label="'+escapeHtml(r.name)+'"></canvas></div><details><summary>Bảng số liệu và nguồn</summary><div class="table-scroll"><table><thead><tr><th>Kỳ quan sát</th><th>Giá ('+escapeHtml(r.unit)+')</th><th>Nguồn</th></tr></thead><tbody>'+r.observations.slice().reverse().map(o=>'<tr><td>'+escapeHtml(officialPeriodLabel(o,r.frequency))+'</td><td>'+escapeHtml(price(r,o))+'</td><td><a href="'+escapeHtml(o.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Bản tin gốc</a></td></tr>').join('')+'</tbody></table></div></details></div>';
     }).join('');
-    if(typeof Chart==='undefined')return;
+    if(typeof Chart==='undefined'){renderQuoteBoard(series,today);return;}
     const dates=[];for(let day=start;day<=today;day=goldDayOffset(day,1))dates.push(day);
     [...host.querySelectorAll('canvas')].forEach((canvas,i)=>{
       const r=series[i],values=new Map(r.observations.map(o=>[o.date,o]));
@@ -1661,6 +1738,7 @@
       const datasets=r.valueType==='range'?[ds('low','Biên dưới','#2563a6'),ds('high','Biên trên','#c62828')]:[ds('value',r.name,'#2563a6')];
       officialAgriCharts.push(new Chart(canvas,{type:'line',data:{labels:dates.map(dateFmt),datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{title:items=>{const o=values.get(dates[items[0]?.dataIndex]);return o?officialPeriodLabel(o,r.frequency):'';}}}},scales:{x:{title:{display:true,text:'Ngày/tháng/năm (mốc kỳ)'}},y:{title:{display:true,text:r.unit}}}}}));
     });
+    renderQuoteBoard(series,today);
   }
 
   function benchmarkGroup(row){

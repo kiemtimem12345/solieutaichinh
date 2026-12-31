@@ -244,6 +244,28 @@ await group('agriculture');assert.equal(await productCount(),9);
 await page.waitForFunction(()=>document.querySelector('#domesticOfficialHistory')?.textContent.includes('bình quân tuần'));
 assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),4);
 await page.waitForFunction(()=>{const canvases=[...document.querySelectorAll('#domesticOfficialHistory canvas')];const c=canvases.find(c=>c.getAttribute('aria-label')?.includes('Báo Quân đội nhân dân'));const ch=c&&window.Chart?.getChart(c);const ds=ch?.data.datasets[0];return ds?.data.filter(v=>v!==null).length===97&&ds.data.filter(v=>v!==null)[0]===98700&&ds.data.filter(v=>v!==null).at(-1)===74600&&ds.data.includes(null)&&ds.showLine&&ds.spanGaps;});
+const quoteBoard=page.locator('#domesticQuoteBoard');
+const coffeeRow=quoteBoard.locator('.quote-row').filter({hasText:'Báo Quân đội nhân dân'});
+assert.equal(await quoteBoard.locator('.quote-row').count(),5);
+assert.equal(await coffeeRow.getAttribute('data-latest'),'true');
+assert.match(await coffeeRow.innerText(),/74[.]600/);
+assert.match(await coffeeRow.innerText(),/30\/12\/2026/);
+assert.match(await coffeeRow.innerText(),/Không đổi/);
+await coffeeRow.click();
+const target=page.locator('#'+await coffeeRow.getAttribute('aria-controls'));
+assert.ok(await target.evaluate(el=>document.activeElement===el));
+const axisSpan=()=>target.locator('canvas').evaluate(c=>{const x=window.Chart.getChart(c).scales.x;return x.max-x.min+1;});
+const originalSpan=await axisSpan();
+for(const [label,span] of [['30 ngày',30],['90 ngày',90],['Tất cả',originalSpan]]){
+ await target.getByRole('button',{name:label,exact:true}).click();
+ assert.equal(await axisSpan(),span);
+}
+await page.setViewportSize({width:390,height:844});
+assert.ok(await quoteBoard.evaluate(n=>n.scrollWidth<=n.clientWidth+1&&n.getBoundingClientRect().right<=innerWidth+1));
+await page.setViewportSize({width:1440,height:1000});
+await product(1);
+assert.equal(await coffeeRow.count(),0);
+assert.match(await quoteBoard.innerText(),/133[.]500/);
 for(const [i,slug] of [[0,'ca-phe'],[1,'tieu'],[2,'cao-su'],[3,'hat-dieu'],[4,'sau-rieng']]){
  await product(i);await assertEmbed(slug);
  assert.equal(await page.locator('#domesticProductButtons [data-domestic-product="'+i+'"]').getAttribute('aria-pressed'),'true');
