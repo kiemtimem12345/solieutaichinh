@@ -117,7 +117,6 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 
 |Chuỗi|Mốc|Nguồn|
 |---|---|---|
-|Lợn hơi · Cần Thơ · khoảng giá theo tháng|2026-10-31|[Thống kê Cần Thơ](https://thongkecantho.nso.gov.vn/storage/manager/report_ktxh/TAVNktG-b46b7c21-2552-4283-b52c-edfafd47f4e4.pdf#page=5)|
 |Cá tra nguyên liệu · Việt Nam · khoảng giá tháng|2026-03-31|[Cục Thống kê](https://www.nso.gov.vn/bai-top/2026/04/mot-so-net-chinh-tinh-hinh-kinh-te-xa-hoi-quy-i-nam-2026/)|
 |Cá tra nguyên liệu · Việt Nam · khoảng giá quý|2026-09-30|[Cục Thống kê](https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/10/thuy-san-viet-nam-chin-thang-nam-2026-nuoi-trong-tiep-tuc-dan-dat-tang-truong-huong-den-nang-cao-gia-tri-va-phat-trien-ben-vung/)|
 |Cá tra thương phẩm · Cần Thơ · khoảng giá tháng|2026-01-31|[Thống kê Cần Thơ](https://thongkecantho.nso.gov.vn/storage/manager/report_ktxh/XKzAYG0-e92c62df-7537-4f28-94c4-8052933ecd3b.pdf#page=6)|
@@ -142,4 +141,5 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 
 - Bổ sung 5 giá trần kỳ 23h ngày 24/03 theo Cục Quản lý và Phát triển thị trường trong nước và 4 giá trần từ 15h ngày 31/12 theo công văn 11608/BCT-TTTN. Tách riêng mức áp dụng từ 0h ngày 01/01/2027 ngoài phạm vi. Xem liên kết trong từng quan sát.
 - [Công bố của Sở Xây dựng Cần Thơ](https://kinhtexaydung.gov.vn/tinh-thanh/thanh-pho-can-tho/) bổ sung thép Tây Đô cuộn D6 CB240T tháng 7–10 và xi măng Tây Đô PCB40 tháng 10, tại nhà máy trước VAT. Tháng 1–9 phải tìm thêm công văn giá xi măng của Tây Đô, không thay bằng nhãn khác.
-- Báo Cần Thơ ngày 14/11 bổ sung khoảng giá dừa khô loại lớn tại vườn ĐBSCL theo chục 12 trái. Chỉ tính bản gốc. Còn 20 chuỗi một mốc trong bảng trên. Đường nối không tạo giá trung gian.
+- Báo Cần Thơ ngày 14/11 bổ sung khoảng giá dừa khô loại lớn tại vườn ĐBSCL theo chục 12 trái. Chỉ tính bản gốc. 
+- Thống kê Cần Thơ, phần Chăn nuôi trang PDF 15, bổ sung lợn hơi tháng 9 từ 57.000 đến 63.000 đồng/kg. Còn 19 chuỗi một mốc trong bảng trên. Đường nối không tạo giá trung gian.
