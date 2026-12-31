@@ -157,7 +157,7 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 |Lúa IR50404 khô · ĐBSCL · bình quân tháng|1, 2, 3, 4, 6, 8, 9, 10, 11, 12|
 |Lúa OM6976 khô · ĐBSCL · bình quân tháng|1, 2, 3, 4, 6, 8, 9, 10, 11, 12|
 |Heo hơi · Đồng Nai · khoảng giá phổ biến theo tháng|1, 12|
-|Lợn hơi · Cần Thơ · khoảng giá theo tháng|1, 2, 3, 4, 5, 6, 7, 8, 11, 12|
+|Lợn hơi · Cần Thơ · khoảng giá theo tháng|1, 3, 4, 5, 6, 8, 11, 12|
 |Tôm thẻ chân trắng 30–40 con/kg · Đồng Nai · khoảng giá theo tháng|1, 2, 3, 4, 12|
 |Cá tra nguyên liệu · Việt Nam · khoảng giá tháng|1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12|
 |Cá tra thương phẩm · Cần Thơ · khoảng giá tháng|2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12|
@@ -233,3 +233,9 @@ Thêm 17 giá tháng cho 6 chuỗi, nâng officialAgriHistory lên 2.059 quan s�
 Đối chiếu 18 bản tin Báo Quân đội nhân dân từ [21/10](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-21-10-gia-ca-phe-tang-nhe-tren-hai-san-quoc-te-1061404) đến [26/12/2026](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-26-12-gia-ca-phe-va-ho-tieu-dong-loat-tang-1070574). Bổ sung 17 mốc cà phê và 13 mốc hồ tiêu theo đồng/kg. Hai chuỗi lần lượt có 114 và 107 mốc, còn thiếu 251 và 258 ngày trong năm. Không gán giá cho ngày thiếu bản tin. Ngày 26/10 chỉ lấy hồ tiêu vì giá cà phê nêu xấp xỉ. Liên kết gốc nằm ở từng quan sát.
 
 Giữ riêng chuỗi của Sở Công Thương Đắk Lắk và các phép quy đổi khoai tím. Tổng 2.089 quan sát trong officialAgriHistory, còn 12 chuỗi một mốc sau ghép. Bảng tháng thiếu giữ nguyên vì dữ liệu bổ sung theo ngày đăng.
+
+### Cần Thơ và Đắk Lắk · 01/01/2027
+
+- Thống kê Cần Thơ, trang PDF 5 của hai báo cáo. Giá heo hơi [tháng 2](https://thongkecantho.nso.gov.vn/storage/manager/news/eEsSO5U-5405a239-da29-4a2a-8d5c-dad653c133ae.pdf#page=5) 73.000–79.000 đồng/kg và [tháng 7](https://thongkecantho.nso.gov.vn/storage/manager/news/hF932cL-010d5023-42a8-472e-89cf-65cd20abca00.pdf#page=5) 58.000–65.000 đồng/kg. Báo cáo tháng 2 phát hành tháng 3. Giữ trống tháng 1 vì chỉ có ngưỡng dưới và tháng 3 vì chưa tách rõ kỳ quý I.
+- Báo Quân đội nhân dân, [01/10](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-1-10-gia-ho-tieu-gia-ca-phe-tang-giam-trai-chieu-1058947) đến [20/10](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-20-10-gia-ca-phe-tang-1061267). Thêm 17 giá cà phê và 16 giá hồ tiêu Đắk Lắk theo ngày đăng, đồng/kg. Riêng 07/10 chỉ xác minh cà phê. Tổng lần lượt 131 và 123 mốc, còn 234 và 242 ngày chưa có giá trên hai chuỗi này. Tách riêng bảng Sở Công Thương.
+- Tổng 2.124 quan sát trong officialAgriHistory. Sau ghép còn 12 chuỗi một mốc. Bảng thiếu đã cập nhật cho lợn hơi Cần Thơ.
