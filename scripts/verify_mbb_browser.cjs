@@ -149,7 +149,7 @@ const assertEmbed=async slug=>{
 await group('metals');await assertEmbed('thep');assert.equal(await page.locator('#domesticCategoryLinks a').count(),2);
 await group('energy');await assertEmbed('xang-dau');assert.equal(await productCount(),3);
 const energyCounts=()=>page.locator('#domesticOfficialHistory canvas').evaluateAll(list=>list.map(c=>window.Chart.getChart(c).data.datasets[0].data.filter(Number.isFinite).length));
-assert.deepEqual(await energyCounts(),[59,29,60,60,28,19,251,249]);
+assert.deepEqual(await energyCounts(),[61,30,62,62,29,20,251,249]);
 assert.match(await page.locator('#domesticQuoteBoard').innerText(),/Quốc tế · Dầu Brent/);
 await product(1);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());
 await page.waitForFunction(()=>document.querySelector('#dailyRetailMarket')?.textContent.includes('Petrolimex'));
