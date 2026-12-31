@@ -259,7 +259,11 @@ const c=canvases.find(c=>c.getAttribute('aria-label')?.includes('Báo Quân đ�
 const quoteBoard=page.locator('#domesticQuoteBoard');
 const coffeeRow=quoteBoard.locator('.quote-row').filter({hasText:'Báo Quân đội nhân dân'}).filter({hasText:'Cà phê'});
 assert.equal(await quoteBoard.locator('.quote-row').count(),5);
-assert.equal(await coffeeRow.getAttribute('data-latest'),'true');
+assert.equal(await coffeeRow.getAttribute('data-latest'),'false');
+const newestCoffee=quoteBoard.locator('.quote-row').filter({hasText:'Cà phê nhân xô · Đắk Lắk · giá bình quân tại mốc bản tin'});
+assert.equal(await newestCoffee.getAttribute('data-latest'),'true');
+assert.match(await newestCoffee.innerText(),/74[.]000/);
+assert.match(await newestCoffee.innerText(),/31\/12\/2026/);
 assert.match(await coffeeRow.innerText(),/74[.]600/);
 assert.match(await coffeeRow.innerText(),/30\/12\/2026/);
 assert.match(await coffeeRow.innerText(),/Không đổi/);
@@ -278,6 +282,7 @@ await page.setViewportSize({width:1440,height:1000});
 await product(1);
 assert.equal(await coffeeRow.count(),0);
 assert.match(await quoteBoard.innerText(),/133[.]500/);
+assert.match(await quoteBoard.locator('.quote-row[data-latest="true"]').first().innerText(),/136[.]000/);
 for(const [i,slug] of [[0,'ca-phe'],[1,'tieu'],[2,'cao-su'],[3,'hat-dieu'],[4,'sau-rieng']]){
  await product(i);await assertEmbed(slug);
  assert.equal(await page.locator('#domesticProductButtons [data-domestic-product="'+i+'"]').getAttribute('aria-pressed'),'true');
