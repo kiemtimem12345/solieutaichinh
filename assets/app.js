@@ -344,7 +344,8 @@
       goldDailyHistory=Array.isArray(snapshot.goldDailyHistory)?snapshot.goldDailyHistory:[];
       agriPriceHistory=Array.isArray(snapshot.agriPriceHistory)?snapshot.agriPriceHistory:[];
       fuelBulletins=Array.isArray(snapshot.fuelBulletins)?snapshot.fuelBulletins:[];
-      officialAgriHistory=Array.isArray(snapshot.officialAgriHistory)?snapshot.officialAgriHistory:[];
+      officialAgriHistory=[...(Array.isArray(snapshot.officialAgriHistory)?snapshot.officialAgriHistory:[]),
+        ...vinhLongSeries(document.getElementById('vinhLongFarmPrices')?.textContent)];
       renderAgriPriceHistory();
       renderDailyRetailMarket();
       renderDomesticCommodityHistory();
@@ -1464,7 +1465,8 @@
       {
         "label": "Thịt và trứng",
         "embed": "https://www.thitruonghanghoa.com/nhung/gia-thit-trung-hom-nay",
-        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thit-trung-hom-nay"
+        "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thit-trung-hom-nay",
+        "officialKey": "cattle"
       },
       {
         "label": "Thủy sản",
@@ -1632,11 +1634,32 @@
 
 
   // Separate source-specific observations: point values and reported ranges are never mixed.
+  function vinhLongSeries(raw){
+    if(!raw)return [];
+    let data;
+    try{data=JSON.parse(raw);}catch{return [];}
+    if(!Array.isArray(data?.dates)||!Array.isArray(data.rows))return [];
+    const {dates,rows}=data;
+    if(dates.some((entry,i)=>!Array.isArray(entry)||!/^2026-\d\d-\d\d$/.test(entry[0])||!/^\d{12,18}$/.test(entry[1])||(i&&entry[0]<=dates[i-1][0])))return [];
+    return rows.filter(r=>Array.isArray(r)&&Array.isArray(r[3])&&r[3].length===dates.length).map(([productKey,title,unit,prices])=>{
+      const range=prices.some(p=>Array.isArray(p)&&p.length===2);
+      const observations=[];
+      prices.forEach((p,i)=>{
+        if(!Array.isArray(p)||![1,2].includes(p.length)||!p.every(n=>Number.isSafeInteger(n)&&n>0)||p[0]>p[1])return;
+        const [date,id]=dates[i];
+        const sourceUrl='https://nongnghiep.nsvl.com.vn/Info.aspx?id='+id;
+        const quote=range?{low:p[0],high:p[1]??p[0]}:{value:p[0]};
+        observations.push({date,sourceUrl,...quote});
+      });
+      return {productKey,name:title+' · Vĩnh Long · tại nông hộ',unit,frequency:'survey',scope:'domestic',
+        sourceName:'Trung tâm Khuyến nông Vĩnh Long',valueType:range?'range':'point',observations};
+    });
+  }
   function officialHistoryRows(series,today){
     const start='2026-01-01',range=series.valueType==='range';
     if(series.scope!=='domestic'||!Array.isArray(series.observations))return [];
     const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(Date.parse(d)).toISOString().slice(0,10)===d;
-    const approved=/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn|stc\.dongnai\.gov\.vn|www\.nso\.gov\.vn|thongkecantho\.nso\.gov\.vn|dongthap\.gov\.vn|stc\.angiang\.gov\.vn|datafiles\.nghean\.gov\.vn|kinhtexaydung\.gov\.vn|khuyennonghanoi\.gov\.vn|socongthuong\.daklak\.gov\.vn|chicucclcbpttt\.lamdong\.gov\.vn|trungtamtuvanquyhoach\.gov\.vn|bauham\.dongnai\.gov\.vn|portal\.vinhlong\.gov\.vn|mauson\.langson\.gov\.vn|www\.qdnd\.vn\/kinh-te\/tin-tuc|baovinhlong\.com\.vn\/kinh-te|vov\.vn\/thi-truong)\/|^https:\/\/vov\.gov\.vn\/nong-dan-dong-thap-trong-ot-|^https:\/\/congthuong\.vn\/gia-nong-san-|^https:\/\/thuongmaibiengioimiennui\.gov\.vn\/gia-hang-hoa\/2026\/(?:1|2|3|4)\/tinh-hinh-gia(?:-ca)?-(?:nong-san|nong-thuy-san|thuy-san|hai-san)-tai-tinh-ca-mau$|^https:\/\/baocantho\.com\.vn\/dao-quanh-thi-truong-a\d+\.html$/;
+    const approved=/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn|stc\.dongnai\.gov\.vn|www\.nso\.gov\.vn|thongkecantho\.nso\.gov\.vn|dongthap\.gov\.vn|stc\.angiang\.gov\.vn|datafiles\.nghean\.gov\.vn|kinhtexaydung\.gov\.vn|khuyennonghanoi\.gov\.vn|socongthuong\.daklak\.gov\.vn|chicucclcbpttt\.lamdong\.gov\.vn|trungtamtuvanquyhoach\.gov\.vn|bauham\.dongnai\.gov\.vn|portal\.vinhlong\.gov\.vn|mauson\.langson\.gov\.vn|www\.qdnd\.vn\/kinh-te\/tin-tuc|baovinhlong\.com\.vn\/kinh-te|vov\.vn\/thi-truong)\/|^https:\/\/vov\.gov\.vn\/nong-dan-dong-thap-trong-ot-|^https:\/\/congthuong\.vn\/gia-nong-san-|^https:\/\/thuongmaibiengioimiennui\.gov\.vn\/gia-hang-hoa\/2026\/(?:1|2|3|4)\/tinh-hinh-gia(?:-ca)?-(?:nong-san|nong-thuy-san|thuy-san|hai-san)-tai-tinh-ca-mau$|^https:\/\/baocantho\.com\.vn\/dao-quanh-thi-truong-a\d+\.html$|^https:\/\/nongnghiep\.nsvl\.com\.vn\/Info\.aspx\?id=\d{12,18}$/;
     return series.observations.filter(o=>validDate(o.date)&&o.date>=start&&o.date<=today&&(!o.periodStart||(validDate(o.periodStart)&&o.periodStart<=o.date))&&approved.test(o.sourceUrl||'')&&(range?(Number.isFinite(o.low)&&Number.isFinite(o.high)&&o.low>0&&o.low<=o.high&&o.value===undefined):(Number.isFinite(o.value)&&o.value>0&&o.low===undefined&&o.high===undefined))).sort((a,b)=>a.date.localeCompare(b.date));
   }
   function officialPeriodLabel(o,frequency){
@@ -1776,7 +1799,7 @@
       }
     }
     host.hidden=!series.length;if(host.hidden){host.replaceChildren();renderQuoteBoard([],today);return;}
-    const price=(r,o)=>r.valueType==='range'?fmt(o.low,0)+' – '+fmt(o.high,0):fmt(o.value,r.scope==='global'||r.unit==='USD/tấn'?2:0);
+    const price=(r,o)=>r.valueType==='range'?(o.low===o.high?fmt(o.low,0):fmt(o.low,0)+' – '+fmt(o.high,0)):fmt(o.value,r.scope==='global'||r.unit==='USD/tấn'?2:0);
     host.innerHTML=series.map(r=>{
       const last=r.observations.at(-1);
       return '<div class="gold-chart-card"><h4>'+escapeHtml(r.name)+'</h4><p><strong>'+escapeHtml(price(r,last)+' '+r.unit)+'</strong> · '+escapeHtml(officialPeriodLabel(last,r.frequency))+'</p><p class="small muted">'+escapeHtml(r.sourceName)+' · '+r.observations.length+' kỳ xác minh; nét đứt chỉ nối các mốc qua ngày thiếu, không phải giá những ngày thiếu. Không nội suy. '+(r.valueType==='range'?'Khoảng giá công bố, không phải giá bình quân. ':'')+(r.observations.some(o=>o.datePrecision==='period_chart_anchor')?'Mốc trên trục là ngày cuối biểu đồ bản tin; kỳ giá theo nhãn, không phải ngày giao dịch chính xác. ':'')+(['steel','cement','sand','stone','brick'].includes(r.productKey)?'Giá tham khảo theo địa phương và kỳ công bố/khảo sát, không phải giá giao dịch toàn quốc. ':'')+(r.frequency==='bulletin'?'Mốc ngày đăng bản tin, không phải ngày giao dịch. ':'')+(r.scope==='global'?'Giá tham chiếu quốc tế, tách riêng khỏi giá trong nước. ':r.frequency==='official_adjustment'?'Mức tối đa công bố, không phải giá tại từng cửa hàng. ':'')+'Chuỗi độc lập với bảng giá trực tuyến.</p><div class="gold-chart-canvas"><canvas role="img" aria-label="'+escapeHtml(r.name)+'"></canvas></div><details><summary>Bảng số liệu và nguồn</summary><div class="table-scroll"><table><thead><tr><th>Kỳ quan sát</th><th>Giá ('+escapeHtml(r.unit)+')</th><th>Nguồn</th></tr></thead><tbody>'+r.observations.slice().reverse().map(o=>'<tr><td>'+escapeHtml(officialPeriodLabel(o,r.frequency))+'</td><td>'+escapeHtml(price(r,o))+'</td><td><a href="'+escapeHtml(o.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Bản tin gốc</a></td></tr>').join('')+'</tbody></table></div></details></div>';

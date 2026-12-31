@@ -429,7 +429,8 @@
             {
               "label": "Thịt và trứng",
               "embed": "https://www.thitruonghanghoa.com/nhung/gia-thit-trung-hom-nay",
-              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thit-trung-hom-nay"
+              "source": "https://www.thitruonghanghoa.com/gia-ca-thi-truong-viet-nam/gia-thit-trung-hom-nay",
+              "officialKey": "cattle"
             },
             {
               "label": "Thủy sản",
