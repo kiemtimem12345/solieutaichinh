@@ -179,7 +179,7 @@ assert.deepEqual(avocado.map(s=>[s.observations.find(o=>o.date==='2026-08-07').l
 
 const addedCommodity=market.officialAgriHistory.filter(s=>s.productKey==='honey'||s.productKey==='mango'||(['banana','coconut','chili'].includes(s.productKey)&&s.frequency==='bulletin'&&!s.sourceName.includes('giá tham khảo theo bản tin'))||(['coffee','pepper','durian'].includes(s.productKey)&&s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'));
 assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',100],['honey',100],['coffee',101],['pepper',101],['durian',58],['durian',12],['durian',54],['durian',16],['mango',20],['mango',5],['banana',1],['coconut',1],['chili',1]]);
-assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=1939);
+assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=2006);
 for(const s of addedCommodity){
  assert.equal(officialValid(s).length,s.observations.length);
  assert.ok(s.observations.every(o=>o.evidenceLocator&&o.periodLabel));
@@ -204,14 +204,17 @@ for(const s of localizedFruit){assert.equal(officialValid(s).length,s.observatio
 assert.deepEqual(localizedFruit[0].observations.map(o=>o.value),[500000,300000]);assert.deepEqual(localizedFruit[4].observations.map(o=>[o.low,o.high]),[[5000,7000],[25000,30000]]);
 const newsAgri=market.officialAgriHistory.filter(s=>s.sourceName==='Báo Quân đội nhân dân · bản tin nông sản');
 assert.deepEqual(newsAgri.map(s=>s.productKey),['coffee','pepper']);
+const newsCounts={coffee:97,pepper:94};
 for(const s of newsAgri){
- assert.equal(s.unit,'đồng/kg');assert.equal(s.frequency,'bulletin');assert.equal(s.observations.length,62);
+ assert.equal(new Set(s.observations.map(o=>o.date)).size,s.observations.length);
+ assert.equal(new Set(s.observations.map(o=>o.sourceUrl)).size,s.observations.length);
+ assert.equal(s.unit,'đồng/kg');assert.equal(s.frequency,'bulletin');assert.equal(s.observations.length,newsCounts[s.productKey]);
  assert.equal(new Set(s.observations.map(o=>o.date.slice(0,7))).size,12);
  assert.equal(s.observations[0].date,'2026-01-01');assert.equal(s.observations.at(-1).date,'2026-12-30');
  assert.ok(s.observations.every(o=>o.sourceUrl.startsWith('https://www.qdnd.vn/kinh-te/tin-tuc/')&&o.evidenceLocator.includes('không xác nhận ngày giao dịch')));
  assert.equal(officialValid({...s,observations:[{...s.observations[0],sourceUrl:'https://www.qdnd.vn.evil.example/kinh-te/tin-tuc/x'}]}).length,0);
  assert.equal(officialValid({...s,observations:[{...s.observations[0],sourceUrl:'https://www.qdnd.vn/quang-cao/x'}]}).length,0);
- assert.equal(officialValid(s,'2026-12-29').length,61);
+ assert.equal(officialValid(s,'2026-12-29').length,newsCounts[s.productKey]-1);
 }
 assert.deepEqual(newsAgri.map(s=>[s.observations[0].value,s.observations.at(-1).value]),[[98700,74600],[151500,133500]]);
 const coffeeWeekly=market.officialAgriHistory.find(s=>s.productKey==='coffee'&&s.frequency==='weekly');
@@ -332,7 +335,7 @@ assert.equal(timeline.months.at(-1),'2027-01');
 assert.equal(timeline.obs.length,1);
 assert.equal(timeline.obs[0].date,'2026-12-01');
 for(const s of market.officialAgriHistory.filter(s=>s.name.includes('Báo Quân đội nhân dân'))){
- assert.equal(officialValid(s,'2027-01-01').length,62);
+ assert.equal(officialValid(s,'2027-01-01').length,newsCounts[s.productKey]);
  assert.equal(s.observations.find(o=>o.date==='2026-12-28').value,s.name.startsWith('Cà phê')?75000:133000);
 }
 
@@ -354,5 +357,16 @@ for(const [series,date,week,values] of [
   assert.equal(s.unit,'đồng/kg');
   assert.ok(row.periodLabel.includes(String(week)));
   assert.ok(row.sourceUrl.endsWith('.pdf#page=4'));
+ });
+}
+
+for(const [day,coffee,pepper] of [
+ ['11-01',87000,137500],['11-02',87000,null],['11-15',83000,null],
+ ['12-08',73600,null],['12-11',null,130500],['12-19',71400,null],['12-29',74600,133000]
+]){
+ newsAgri.forEach((s,i)=>{
+  const row=s.observations.find(o=>o.date==='2026-'+day);
+  assert.equal(row?.value??null,[coffee,pepper][i]);
+  if(row)assert.ok(row.sourceUrl.includes('hom-nay-'+day.split('-').reverse().map(Number).join('-')+'-'));
  });
 }

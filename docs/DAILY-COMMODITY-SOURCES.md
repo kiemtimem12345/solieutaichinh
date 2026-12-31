@@ -99,3 +99,9 @@ Native fuel ceiling observations: https://moit.gov.vn/tin-tuc/cong-thuong-cong-l
 - Bổ sung 8 giá dưa hấu, dưa leo, sầu riêng Ri6 loại đẹp và thanh long ruột trắng tuần 37, 40 theo ngày bản tin 28/09 và 19/10. Giữ kỳ khảo sát trong nhãn.
 - Đọc trực tiếp thẻ giá trang 4 từng bản tin. Jasmine tuần 44 và 46 đều 7.300 đồng/kg, trùng mức cao nhất và thấp nhất in trên thẻ. Loại kết quả OCR 7.500. Không suy giá từ đường biểu đồ.
 - Kiểm thử đủ giá, ngày, tuần, đơn vị và nguồn trang 4. Giữ 1.919 điểm cũ, tổng mới 1.939.
+
+## 31/12/2026 — Bổ sung 67 giá cà phê và hồ tiêu Đắk Lắk tháng 11–12/2026
+
+Đọc trực tiếp 36 bản tin nông sản Báo Quân đội nhân dân. Theo ngày đăng, bổ sung 35 mốc cà phê và 32 mốc hồ tiêu Đắk Lắk, đơn vị đồng/kg. Tổng hai chuỗi lần lượt 97 và 94 mốc. Giữ mốc cuối 30/12. Không gán bình quân cả nước hoặc giá tỉnh khác cho Đắk Lắk.
+
+Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 11/12 chỉ bổ sung hồ tiêu. Ngày 21/12 chưa có giá riêng phù hợp. Kiểm thử ngày, giá, nguồn, trùng lặp và khoảng trống. Đã đối chiếu giữ nguyên 1.939 mốc cũ, tổng mới 2.006. Rút gọn khoảng trắng ở data, retailQuotes và goldDailyHistory để giữ tệp dưới 1 MiB, dữ liệu ba nhóm này không đổi.
