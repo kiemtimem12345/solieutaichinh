@@ -105,3 +105,38 @@ Native fuel ceiling observations: https://moit.gov.vn/tin-tuc/cong-thuong-cong-l
 Đọc trực tiếp 36 bản tin nông sản Báo Quân đội nhân dân. Theo ngày đăng, bổ sung 35 mốc cà phê và 32 mốc hồ tiêu Đắk Lắk, đơn vị đồng/kg. Tổng hai chuỗi lần lượt 97 và 94 mốc. Giữ mốc cuối 30/12. Không gán bình quân cả nước hoặc giá tỉnh khác cho Đắk Lắk.
 
 Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 11/12 chỉ bổ sung hồ tiêu. Ngày 21/12 chưa có giá riêng phù hợp. Kiểm thử ngày, giá, nguồn, trùng lặp và khoảng trống. Đã đối chiếu giữ nguyên 1.939 mốc cũ, tổng mới 2.006. Rút gọn khoảng trắng ở data, retailQuotes và goldDailyHistory để giữ tệp dưới 1 MiB, dữ liệu ba nhóm này không đổi.
+
+## 31/12/2026 — Bổ sung 977 mốc giá năm 2026 và biểu đồ năng lượng, cao su, heo hơi, tôm thẻ
+
+- EIA công bố 30/12, 748 giá giao ngay từ đầu năm đến 29/12 (Brent 251, WTI 249, Henry Hub 248). Bổ sung 718 mốc, đối chiếu 30 giá đã lưu. Dùng cột thứ Hai đến thứ Sáu của từng tuần, để trống ô thiếu.
+- 58 bản ghi xăng dầu bổ sung 247 giá tối đa. Mốc 01/01 là giá đang có hiệu lực theo thông báo 31/12/2025, đối chiếu bản tin ngày 01/01. Giữ nhãn giờ Việt Nam theo văn bản, kể cả 24:00 ngày 26/03. Tách xăng khoáng và E10, giữ riêng madút theo kg. Hai kỳ 17 và 24/12 lấy từ dữ liệu sẵn có. Chưa xác minh được kỳ 24/03 và kỳ mới sau 24/12.
+- Sở Tài chính Đồng Nai bổ sung 7 khoảng giá heo hơi và 5 khoảng giá tôm thẻ 30–40 con/kg. Tháng 6 dùng dòng chi tiết 63.000–67.000 đồng/kg, đoạn dẫn ghi thiếu số 0. Loại giá tôm không ghi kích cỡ.
+- Hiển thị thêm hai biểu đồ giá cao su xuất và nhập khẩu theo tháng từ 20 quan sát hiện có. Các đồ thị dùng chung bộ chọn thời gian, trục từ 01/01/2026, đường nối qua ngày thiếu không tạo dữ liệu. Rút gọn khoảng trắng JSON để giữ giới hạn đọc tệp.
+
+### Các chuỗi nội địa còn một mốc, cần nguồn cùng quy cách
+
+|Chuỗi|Mốc|Nguồn|
+|---|---|---|
+|Lợn hơi · Cần Thơ · khoảng giá theo tháng|2026-10-31|[Thống kê Cần Thơ](https://thongkecantho.nso.gov.vn/storage/manager/report_ktxh/TAVNktG-b46b7c21-2552-4283-b52c-edfafd47f4e4.pdf#page=5)|
+|Cá tra nguyên liệu · Việt Nam · khoảng giá tháng|2026-03-31|[Cục Thống kê](https://www.nso.gov.vn/bai-top/2026/04/mot-so-net-chinh-tinh-hinh-kinh-te-xa-hoi-quy-i-nam-2026/)|
+|Cá tra nguyên liệu · Việt Nam · khoảng giá quý|2026-09-30|[Cục Thống kê](https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/10/thuy-san-viet-nam-chin-thang-nam-2026-nuoi-trong-tiep-tuc-dan-dat-tang-truong-huong-den-nang-cao-gia-tri-va-phat-trien-ben-vung/)|
+|Cá tra thương phẩm · Cần Thơ · khoảng giá tháng|2026-01-31|[Thống kê Cần Thơ](https://thongkecantho.nso.gov.vn/storage/manager/report_ktxh/XKzAYG0-e92c62df-7537-4f28-94c4-8052933ecd3b.pdf#page=6)|
+|Cá tra nguyên liệu · Cần Thơ · khoảng giá tháng|2026-11-30|[Thống kê Cần Thơ](https://thongkecantho.nso.gov.vn/storage/manager/news/pYsssQV-8c607bec-6ced-4b8e-aef3-d5ba58502d77.pdf#page=6)|
+|Cá tra nguyên liệu 600–900 g/con · Đồng Tháp · khoảng giá 9 tháng|2026-09-30|[Sở NN&MT Đồng Tháp / Cổng TTĐT tỉnh](https://dongthap.gov.vn/tin-tuc/chi-tiet?id=12374905)|
+|Xi măng Tây Đô PCB40 · Cần Thơ · tại nhà máy chưa VAT|2026-11-30|[Sở Xây dựng Cần Thơ](https://kinhtexaydung.gov.vn/wp-content/uploads/2026/12/CBGVLXD-Can-Tho-T11-2026.pdf#page=4)|
+|Thép Tây Đô cuộn D6 CB240T · Cần Thơ · tại nhà máy chưa VAT|2026-11-30|[Sở Xây dựng Cần Thơ](https://kinhtexaydung.gov.vn/wp-content/uploads/2026/12/CBGVLXD-Can-Tho-T11-2026.pdf#page=4)|
+|Ngô ngọt · phường Hạc Thành, Thanh Hóa · giá khảo sát chợ/siêu thị cuối tháng|2026-02-28|[Trung tâm tư vấn quy hoạch thị trường & chiến lược phát triển Nông nghiệp Thanh Hóa](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-2-2026/)|
+|Đậu tương · phường Hạc Thành, Thanh Hóa · giá khảo sát chợ/siêu thị cuối tháng|2026-02-28|[Trung tâm tư vấn quy hoạch thị trường & chiến lược phát triển Nông nghiệp Thanh Hóa](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-2-2026/)|
+|Chuối cấy mô tươi · Bàu Hàm, Đồng Nai · khoảng giá theo bài địa phương|2026-01-30|[UBND xã Bàu Hàm, Đồng Nai](https://bauham.dongnai.gov.vn/vi/news/kinh-te-moi-truong/bau-ham-nong-dan-phan-khoi-voi-vu-chuoi-cay-mo-duoc-mua-duoc-gia-224.html)|
+|Dừa khô nguyên liệu · một số vùng Vĩnh Long · khoảng giá thu mua đầu tháng 8|2026-08-15|[Liên hiệp các Hội Khoa học và Kỹ thuật tỉnh Vĩnh Long](https://portal.vinhlong.gov.vn/portal/wplienhiephoi/lienhiephoi/page/xemtin.cpx?item=6a811fd41a3f9b30e0522463)|
+|Ớt vụ xuân · Mẫu Sơn, Lạng Sơn · khoảng giá thị trường|2026-05-12|[Cổng thông tin xã Mẫu Sơn, Lạng Sơn](https://mauson.langson.gov.vn/tin-tuc-su-kien/xa-mau-son-buoc-vao-mua-thu-hoach-ot-vu-xuan-nam-2026.html)|
+|Khoai lang tím Nhật loại xô · Tân Lược và Mỹ Thuận · mức giá cao nhất|2026-03-17|[Báo Vĩnh Long · dẫn Sở Nông nghiệp và Môi trường](https://baovinhlong.com.vn/kinh-te/202603/gia-khoai-lang-tang-tro-lai-4b664f9/)|
+|Khoai lang tím Nhật · Tân Lược và Mỹ Thuận · khoảng giá công bố|2026-12-01|[Báo Vĩnh Long · dẫn Sở Nông nghiệp và Môi trường](https://baovinhlong.com.vn/kinh-te/thi-truong/202612/gia-khoai-lang-tang-manh-b0626b7/)|
+|Mít Thái siêu sớm · Đồng Tháp · khoảng giá công bố|2026-03-28|[Đài Tiếng nói Việt Nam · giá tham khảo theo bản tin](https://vov.vn/thi-truong/gia-mit-giam-the-tham-nguoi-mua-thua-thot-post1279350.vov)|
+|Mít Thái loại A · Đồng Tháp · giá công bố|2026-11-11|[Đài Tiếng nói Việt Nam · giá tham khảo theo bản tin](https://vov.vn/thi-truong/cung-vuot-cau-gia-mit-tai-dong-thap-giam-sau-post1349140.vov)|
+|Mít Thái loại B · Đồng Tháp · giá công bố|2026-11-11|[Đài Tiếng nói Việt Nam · giá tham khảo theo bản tin](https://vov.vn/thi-truong/cung-vuot-cau-gia-mit-tai-dong-thap-giam-sau-post1349140.vov)|
+|Ớt thương phẩm · Đồng Tháp · khoảng giá thu mua (tùy giống)|2026-08-31|[Đài Tiếng nói Việt Nam · giá tham khảo theo bản tin](https://vov.gov.vn/nong-dan-dong-thap-trong-ot-lai-hon-10000-dongkg-dtnew-1162843)|
+|Măng cụt bán xô · Cần Thơ và ĐBSCL · khoảng giá thu mua|2026-04-30|[Báo Công Thương · giá tham khảo theo bản tin](https://congthuong.vn/gia-nong-san-hom-nay-ngay-30-4-nhieu-mat-hang-co-muc-gia-tot-454546.html?device=pc)|
+|Dừa khô bán xô · Vĩnh Long · khoảng giá thu mua tại vườn|2026-08-05|[Đài Tiếng nói Việt Nam · giá tham khảo theo bản tin](https://vov.vn/thi-truong/nguoi-trong-dua-vinh-long-lao-dao-vi-gia-cham-day-post1321396.vov)|
+|Dừa khô loại lớn · ĐBSCL · khoảng giá thu mua tại vườn|2026-04-30|[Báo Công Thương · giá tham khảo theo bản tin](https://congthuong.vn/gia-nong-san-hom-nay-ngay-30-4-nhieu-mat-hang-co-muc-gia-tot-454546.html?device=pc)|
+|Dưa leo · ĐBSCL · bình quân thu mua tháng|2026-10-31|[ISPAE / AGROINFOS](https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20phan%20tich%20thi%20truong%20nam%202026%20nganh%20hang%20rau%20qua.pdf#page=32)|

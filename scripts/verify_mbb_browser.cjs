@@ -148,10 +148,14 @@ const assertEmbed=async slug=>{
 };
 await group('metals');await assertEmbed('thep');assert.equal(await page.locator('#domesticCategoryLinks a').count(),2);
 await group('energy');await assertEmbed('xang-dau');assert.equal(await productCount(),3);
+const energyCounts=()=>page.locator('#domesticOfficialHistory canvas').evaluateAll(list=>list.map(c=>window.Chart.getChart(c).data.datasets[0].data.filter(Number.isFinite).length));
+assert.deepEqual(await energyCounts(),[59,29,60,60,28,19,251,249]);
+assert.match(await page.locator('#domesticQuoteBoard').innerText(),/Quốc tế · Dầu Brent/);
 await product(1);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());
 await page.waitForFunction(()=>document.querySelector('#dailyRetailMarket')?.textContent.includes('Petrolimex'));
 for(const brand of ['Saigon Petro','Pacific Petro','PV GAS'])assert.ok((await page.locator('#dailyRetailMarket').innerText()).includes(brand));
 await product(2);await page.waitForFunction(()=>document.querySelector('#dailyRetailMarket').textContent.includes('LNG Nhật Bản'));
+assert.deepEqual(await energyCounts(),[248]);
 await group('gold');assert.ok(await page.locator('#domesticProductButtons').isHidden());
 await page.waitForFunction(()=>document.querySelector('#dailyRetailMarket')?.textContent.includes('XAU/USD'));
 const goldText=await page.locator('#dailyRetailMarket').innerText();
@@ -189,7 +193,7 @@ for(const [i,slug] of [[0,'heo-hoi'],[1,'thit-trung'],[2,'thuy-san'],[3,'tom']])
   assert.ok(await page.locator('#domesticOfficialHistory').isVisible());
   const contents=await page.locator('#domesticOfficialHistory').innerText();
   assert.ok(contents.includes(i===0?'Heo hơi · Đồng Nai':i===2?'Cá tra nguyên liệu':'tôm sú 20 con/kg'));
-  if(i===0)await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).join(',')==='57000,54500'&&ch.data.datasets[1].data.filter(v=>v!==null).join(',')==='58000,55500'&&ch.data.datasets.every(d=>d.showLine===true&&d.spanGaps===true&&d.tension===0&&d.data.includes(null)&&d.segment.borderDash({p0:{skip:false},p1:{skip:false},p0DataIndex:10,p1DataIndex:12}).join(',')==='5,4'&&d.segment.borderDash({p0:{skip:false},p1:{skip:false},p0DataIndex:10,p1DataIndex:11}).length===0);});
+  if(i===0)await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).join(',')==='70000,69000,68000,63000,60000,57000,57000,56000,54500'&&ch.data.datasets[1].data.filter(v=>v!==null).join(',')==='72000,70000,69000,67000,62000,60000,58000,57000,55500'&&ch.data.datasets.every(d=>d.showLine===true&&d.spanGaps===true&&d.tension===0&&d.data.includes(null)&&d.segment.borderDash({p0:{skip:false},p1:{skip:false},p0DataIndex:10,p1DataIndex:12}).join(',')==='5,4'&&d.segment.borderDash({p0:{skip:false},p1:{skip:false},p0DataIndex:10,p1DataIndex:11}).length===0);});
  }
 }
 assert.ok((await page.locator('#domesticShrimpRetailFrame').getAttribute('src')).endsWith('/gia-thuy-san-hom-nay'));
@@ -275,7 +279,7 @@ assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes(
 await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại B'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),8);
  await page.waitForFunction(()=>{const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label').includes('Ri6 loại đẹp · ĐBSCL · bình quân thu mua tháng'));const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='88000,43300'&&ch.data.datasets[0].spanGaps===true;});assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại xô'));
 await product(7);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Ớt vụ xuân'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),2);
-for(const [i,label,count] of [[2,'Mủ nước cao su',1],[3,'Hạt điều tươi',2],[5,'Hạt ca cao xô',1],[6,'Mắc ca tươi',1]]){
+for(const [i,label,count] of [[2,'Mủ nước cao su',3],[3,'Hạt điều tươi',2],[5,'Hạt ca cao xô',1],[6,'Mắc ca tươi',1]]){
  await product(i);
  await page.waitForFunction(label=>document.querySelector('#domesticOfficialHistory')?.textContent.includes(label),label);
  assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),count);
