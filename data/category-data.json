@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-31T15:01:45.482526+00:00",
   "source_name": "Cục Thống kê, Hải quan và các nguồn đã ghi theo từng chuỗi/điểm",
-  "data_cutoff": "2026-12-18",
+  "data_cutoff": "2026-12-21",
   "coverage_note": "51 chuỗi; bổ sung GDP thực, IIP, thương mại, cán cân thanh toán (NHNN qua báo chính thống, chỉ cấu phần đã xác minh), TPDN/TPCP tháng 11, tỷ giá tự do tham khảo và OMO 18/12. Không sửa các quan sát đã lưu. Đơn vị, nguồn, ngày và trạng thái theo từng điểm. Bổ sung lịch sử vĩ mô từ T1/2025 đến kỳ mới nhất có căn cứ cho 10 chuỗi tháng/quý; bảo toàn các quan sát đã có. 53 chuỗi tổng cộng.",
   "data": [
     {
@@ -559,14 +559,25 @@
           "value": 14.67,
           "source_url": "https://www.tinnhanhchungkhoan.vn/ngan-hang-truoc-suc-ep-giu-nhip-sinh-loi-post403177.html",
           "source_updated_at": "2026-12-18"
+        },
+        {
+          "date": "2026-12-21",
+          "value": 15.5,
+          "url": "https://www.sbv.gov.vn/vi/w/%C4%91i%E1%BB%81u-h%C3%A0nh-ch%C3%ADnh-s%C3%A1ch-ti%E1%BB%81n-t%E1%BB%87-n%C4%83m-2026-v%E1%BB%AFng-v%C3%A0ng-tr%C6%B0%E1%BB%9Bc-th%C3%A1ch-th%E1%BB%A9c-%C4%91%E1%BB%93ng-h%C3%A0nh-c%C3%B9ng-m%E1%BB%A5c-ti%C3%AAu-t%C4%83ng-tr%C6%B0%E1%BB%9Fng-hai-con-s",
+          "source": "NHNN – công bố Phó Thống đốc tại họp báo 23/12/2026",
+          "published_at": "2026-12-23",
+          "reviewed_at": "2026-12-31",
+          "evidence_locator": "Phần điều hành tín dụng: Phó Thống đốc báo cáo đến 21/12/2026, tăng 15,5% so cuối 2025. Xem công bố tại họp báo 23/12/2026, đối chiếu bài DIV cùng ngày.",
+          "reference_url": "https://www.div.gov.vn/ngan-hang-nha-nuoc-viet-nam-hop-bao-thong-tin-ket-qua-hoat-dong-ngan-hang-nam-2026-va-trien-khai-nhiem-vu-nam-2027",
+          "review_mode": "bounded_official_publication_reviewed"
         }
       ],
-      "note": "Tăng trưởng lũy kế so cuối 2025; kỳ mới nhất 30/11/2026, báo chí dẫn NHNN ngày 18/12. Không thay các kỳ trước.",
-      "source_updated_at": "2026-12-18",
-      "date": "2026-11-30",
-      "value": 14.67,
-      "latest_observation_url": "https://www.tinnhanhchungkhoan.vn/ngan-hang-truoc-suc-ep-giu-nhip-sinh-loi-post403177.html",
-      "latest_observation_source": "NHNN qua Tin nhanh Chứng khoán"
+      "note": "Tăng trưởng lũy kế so cuối 2025; mốc 21/12/2026 do Phó Thống đốc NHNN công bố tại họp báo ngày 23/12/2026. Đây là số đến ngày quan sát, không phải số cuối tháng 12; không tính ngược từ dư nợ làm tròn. Nguồn NHNN được đối chiếu bản tin Bảo hiểm tiền gửi Việt Nam cùng ngày.",
+      "source_updated_at": "2026-12-23",
+      "date": "2026-12-21",
+      "value": 15.5,
+      "latest_observation_url": "https://www.sbv.gov.vn/vi/w/%C4%91i%E1%BB%81u-h%C3%A0nh-ch%C3%ADnh-s%C3%A1ch-ti%E1%BB%81n-t%E1%BB%87-n%C4%83m-2026-v%E1%BB%AFng-v%C3%A0ng-tr%C6%B0%E1%BB%9Bc-th%C3%A1ch-th%E1%BB%A9c-%C4%91%E1%BB%93ng-h%C3%A0nh-c%C3%B9ng-m%E1%BB%A5c-ti%C3%AAu-t%C4%83ng-tr%C6%B0%E1%BB%9Fng-hai-con-s",
+      "latest_observation_source": "NHNN – công bố Phó Thống đốc tại họp báo 23/12/2026"
     },
     {
       "category": "exports",
