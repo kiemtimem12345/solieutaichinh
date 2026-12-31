@@ -92,3 +92,10 @@ Native fuel ceiling observations: https://moit.gov.vn/tin-tuc/cong-thuong-cong-l
 - Bổ sung khoảng giá hạt ca cao xô ngày 01/04/2026 theo dòng Hạt cacao xô trong bản tin 6209 của Sở Công Thương Đắk Lắk. Không gán vùng thu mua.
 - Trang 4 của hai bản tin tuần 38 cung cấp 3 giá lúa khô ĐBSCL theo ngày cuối kỳ 02/10 và 4 giá rau quả ĐBSCL theo ngày công bố 05/10. Chỉ nhập số in trên thẻ. Các trang còn mơ hồ khi nhận dạng chữ chưa được dùng.
 - Biểu đồ lịch sử nông sản và giá bình quân tháng World Bank giữ dữ liệu từ 01/01/2026 khi qua năm mới. Đường nối giữa các mốc có nguồn không tạo thêm quan sát. Kiểm tra ngày 01/01/2027 trong scripts/test_market_freshness.cjs.
+
+## 31/12/2026 — Bổ sung 20 giá lúa và rau quả ĐBSCL từ 6 bản tin tuần năm 2026
+
+- Bổ sung 12 giá lúa khô Jasmine, IR50404 và OM9764 tuần 37, 44, 46, 48. Dùng ngày cuối kỳ in trên bảng. Riêng tuần 37 ghi 21–28/09, lấy đơn vị VNĐ/kg trên từng thẻ vì chú thích đồ thị bên dưới ghi USD/tấn.
+- Bổ sung 8 giá dưa hấu, dưa leo, sầu riêng Ri6 loại đẹp và thanh long ruột trắng tuần 37, 40 theo ngày bản tin 28/09 và 19/10. Giữ kỳ khảo sát trong nhãn.
+- Đọc trực tiếp thẻ giá trang 4 từng bản tin. Jasmine tuần 44 và 46 đều 7.300 đồng/kg, trùng mức cao nhất và thấp nhất in trên thẻ. Loại kết quả OCR 7.500. Không suy giá từ đường biểu đồ.
+- Kiểm thử đủ giá, ngày, tuần, đơn vị và nguồn trang 4. Giữ 1.919 điểm cũ, tổng mới 1.939.
