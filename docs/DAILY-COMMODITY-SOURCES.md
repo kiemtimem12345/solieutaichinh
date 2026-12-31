@@ -127,9 +127,7 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 |Ớt vụ xuân · Mẫu Sơn, Lạng Sơn · khoảng giá thị trường|2026-05-12|[Cổng thông tin xã Mẫu Sơn, Lạng Sơn](https://mauson.langson.gov.vn/tin-tuc-su-kien/xa-mau-son-buoc-vao-mua-thu-hoach-ot-vu-xuan-nam-2026.html)|
 |Khoai lang tím Nhật loại xô · Tân Lược và Mỹ Thuận · mức giá cao nhất|2026-03-17|[Báo Vĩnh Long · dẫn Sở Nông nghiệp và Môi trường](https://baovinhlong.com.vn/kinh-te/202603/gia-khoai-lang-tang-tro-lai-4b664f9/)|
 |Khoai lang tím Nhật · Tân Lược và Mỹ Thuận · khoảng giá công bố|2026-12-01|[Báo Vĩnh Long · dẫn Sở Nông nghiệp và Môi trường](https://baovinhlong.com.vn/kinh-te/thi-truong/202612/gia-khoai-lang-tang-manh-b0626b7/)|
-|Mít Thái loại B · Đồng Tháp · giá công bố|2026-11-11|[Đài Tiếng nói Việt Nam · giá tham khảo theo bản tin](https://vov.vn/thi-truong/cung-vuot-cau-gia-mit-tai-dong-thap-giam-sau-post1349140.vov)|
 |Măng cụt bán xô · Cần Thơ và ĐBSCL · khoảng giá thu mua|2026-04-30|[Báo Công Thương · giá tham khảo theo bản tin](https://congthuong.vn/gia-nong-san-hom-nay-ngay-30-4-nhieu-mat-hang-co-muc-gia-tot-454546.html?device=pc)|
-|Dừa khô bán xô · Vĩnh Long · khoảng giá thu mua tại vườn|2026-08-05|[Đài Tiếng nói Việt Nam · giá tham khảo theo bản tin](https://vov.vn/thi-truong/nguoi-trong-dua-vinh-long-lao-dao-vi-gia-cham-day-post1321396.vov)|
 |Dưa leo · ĐBSCL · bình quân thu mua tháng|2026-10-31|[ISPAE / AGROINFOS](https://thitruongnongsan.gov.vn/images/users/4/Bao%20cao%20phan%20tich%20thi%20truong%20nam%202026%20nganh%20hang%20rau%20qua.pdf#page=32)|
 
 ### Rà soát ngày 31/12/2026
@@ -145,9 +143,11 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 - VOV ngày 11/11 dẫn lại mức mít Thái siêu sớm của khoảng một tháng trước. Dùng mốc đăng bài và ghi rõ kỳ hồi cứu trên biểu đồ và bảng. Không phải giá giao dịch ngày 11/11.
 - Trung tâm Khuyến nông Vĩnh Long, bảng giá tại nông hộ. 15 bản tin từ 05/01 đến 11/05, 386 mốc trên 33 chuỗi. Dữ liệu trong phần JSON vinhLongFarmPrices của index.html, theo thứ tự ngày và mã bài. Liên kết nguồn ở từng dòng biểu đồ. Máy chạy CI gặp lỗi DNS của trang gốc, các bảng được đối chiếu qua bản công khai đã lập chỉ mục. Các ảnh tháng 9–10 chưa đọc được.
 - Không tự sửa hai ô cá tra 16 và 19/01 có cận trên 33.5000, năm ô tôm sú 20 con có cận dưới 315.00. Với chuỗi có cả giá đơn và khoảng, giá đơn hiển thị một số và hai đường gặp nhau.
-- Còn 14 chuỗi cũ trong bảng trên. Cá tra tại Vĩnh Long khác phạm vi toàn quốc, Cần Thơ và Đồng Tháp. Mít xô khác mít loại A/B. Dừa khô tính theo chục của doanh nghiệp khác dừa bán xô tại vườn tính 12 trái. Khoai lang theo kg khác theo tạ. Chưa có kỳ phù hợp cho ngô ngọt theo kg, ớt Mẫu Sơn, măng cụt bán xô, dưa leo bình quân tháng. Hai giá sầu riêng Ri 6 xô mới chỉ có một mốc mỗi nơi, An Bình 04/05 và Chợ Lách, Phụ Phụng 11/05.
+- Còn 12 chuỗi cũ trong bảng trên. Cá tra tại Vĩnh Long khác phạm vi toàn quốc, Cần Thơ và Đồng Tháp. Mít xô khác mít loại A/B. Dừa khô tính theo chục của doanh nghiệp khác dừa bán xô tại vườn tính 12 trái. Khoai lang theo kg khác theo tạ. Chưa có kỳ phù hợp cho ngô ngọt theo kg, ớt Mẫu Sơn, măng cụt bán xô, dưa leo bình quân tháng. Hai giá sầu riêng Ri 6 xô mới chỉ có một mốc mỗi nơi, An Bình 04/05 và Chợ Lách, Phụ Phụng 11/05.
 
 - Bổ sung giá khảo sát đậu tương Hạc Thành ở cột đầu bảng III tháng 8. Ngô ngọt cùng bảng có đơn vị đồng/bắp nên mở chuỗi riêng. Báo Đồng Nai qua Vietnam.vn ngày 11/12 ghi nhận chuối cấy mô tại vườn ở Bàu Hàm. TTXVN ngày 14/07 xác nhận giá ớt tại ruộng Đồng Tháp. Mít Thái loại A tại Hiệp Đức theo Báo Đồng Tháp ngày 23/05 có khoảng giá, mốc đơn 10.000 đồng/kg của VOV giữ nguyên, hai biên trùng nhau.
+
+- Mít Thái B tại Thạnh Phú ngày 23/05 theo Báo Đồng Tháp. VOV ngày 05/07 và 05/08 cùng ghi giá dừa khô khi thương lái tự thu hoạch tại vườn, không dùng giá chủ vườn thu hoạch sẵn. Đơn vị chục 12 trái. Các nhãn tháng trùng hoàn toàn định dạng mặc định được sinh từ ngày cuối kỳ.
 
 ### Tháng chưa có quan sát năm 2026 trong các chuỗi tháng nội địa
 
