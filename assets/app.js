@@ -1660,7 +1660,13 @@
     if(series.scope!=='domestic'||!Array.isArray(series.observations))return [];
     const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(Date.parse(d)).toISOString().slice(0,10)===d;
     const approved=/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn|stc\.dongnai\.gov\.vn|www\.nso\.gov\.vn|thongkecantho\.nso\.gov\.vn|dongthap\.gov\.vn|stc\.angiang\.gov\.vn|datafiles\.nghean\.gov\.vn|kinhtexaydung\.gov\.vn|khuyennonghanoi\.gov\.vn|socongthuong\.daklak\.gov\.vn|chicucclcbpttt\.lamdong\.gov\.vn|trungtamtuvanquyhoach\.gov\.vn|bauham\.dongnai\.gov\.vn|portal\.vinhlong\.gov\.vn|mauson\.langson\.gov\.vn|www\.qdnd\.vn\/kinh-te\/tin-tuc|baovinhlong\.com\.vn\/kinh-te|vov\.vn\/thi-truong)\/|^https:\/\/vov\.gov\.vn\/nong-dan-dong-thap-trong-ot-|^https:\/\/congthuong\.vn\/gia-nong-san-|^https:\/\/thuongmaibiengioimiennui\.gov\.vn\/gia-hang-hoa\/2026\/(?:1|2|3|4)\/tinh-hinh-gia(?:-ca)?-(?:nong-san|nong-thuy-san|thuy-san|hai-san)-tai-tinh-ca-mau$|^https:\/\/baocantho\.com\.vn\/dao-quanh-thi-truong-a\d+\.html$|^https:\/\/nongnghiep\.nsvl\.com\.vn\/Info\.aspx\?id=\d{12,18}$/;
-    return series.observations.filter(o=>validDate(o.date)&&o.date>=start&&o.date<=today&&(!o.periodStart||(validDate(o.periodStart)&&o.periodStart<=o.date))&&approved.test(o.sourceUrl||'')&&(range?(Number.isFinite(o.low)&&Number.isFinite(o.high)&&o.low>0&&o.low<=o.high&&o.value===undefined):(Number.isFinite(o.value)&&o.value>0&&o.low===undefined&&o.high===undefined))).sort((a,b)=>a.date.localeCompare(b.date));
+    const verifiedArticles=new Set([
+      "https://viennongnghiepthanhhoa.gov.vn/2026/08/29/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-8-2026/",
+      "https://www.vietnam.vn/nong-dan-trong-chuoi-ky-vong-vu-cuoi-nam",
+      "https://baodongthap.vn/mit-rot-gia-keo-dai-can-nang-cao-tieu-chuan-san-xuat-va-mo-rong-thi-truong-tieu-thu-a241200.html",
+      "https://vnanet.vn/vi/anh/anh-thoi-su-trong-nuoc-1014/gia-ot-tang-nong-dan-dong-thap-thu-lai-kha-8885845.html"
+]);
+    return series.observations.filter(o=>validDate(o.date)&&o.date>=start&&o.date<=today&&(!o.periodStart||(validDate(o.periodStart)&&o.periodStart<=o.date))&&(approved.test(o.sourceUrl||'')||verifiedArticles.has(o.sourceUrl))&&(range?(Number.isFinite(o.low)&&Number.isFinite(o.high)&&o.low>0&&o.low<=o.high&&o.value===undefined):(Number.isFinite(o.value)&&o.value>0&&o.low===undefined&&o.high===undefined))).sort((a,b)=>a.date.localeCompare(b.date));
   }
   function officialPeriodLabel(o,frequency){
     if(o.periodLabel)return o.periodLabel;

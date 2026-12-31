@@ -216,7 +216,7 @@ await page.waitForFunction(()=>document.querySelector('#domesticFoodReferenceDat
 assert.ok((await page.locator('#domesticFoodReference').innerText()).includes('Không dùng giá thế giới thay giá nội địa.'));
 assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-dau-nanh-the-gioi'));
 assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Đậu tương khô · Hà Nội'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),2);
-await product(3);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Ngô hạt · Lâm Đồng'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),2);assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-bap-ngo-the-gioi'));
+await product(3);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Ngô hạt · Lâm Đồng'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),3);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('đồng/bắp'));assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-bap-ngo-the-gioi'));
 assert.ok((await page.locator('#domesticFoodReferenceData').innerText()).includes('211,8'));
 await page.locator('#domesticBenchmarkHistory > summary').click();
 await page.locator('#domesticBenchmarkSelect').selectOption('wb-monthly-maize');
