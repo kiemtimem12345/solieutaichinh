@@ -245,7 +245,7 @@ await page.waitForFunction(()=>document.querySelector('#domesticOfficialHistory'
 assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),4);
 await page.waitForFunction(()=>{const canvases=[...document.querySelectorAll('#domesticOfficialHistory canvas')];const c=canvases.find(c=>c.getAttribute('aria-label')?.includes('Báo Quân đội nhân dân'));const ch=c&&window.Chart?.getChart(c);const ds=ch?.data.datasets[0];return ds?.data.filter(v=>v!==null).length===97&&ds.data.filter(v=>v!==null)[0]===98700&&ds.data.filter(v=>v!==null).at(-1)===74600&&ds.data.includes(null)&&ds.showLine&&ds.spanGaps;});
 const quoteBoard=page.locator('#domesticQuoteBoard');
-const coffeeRow=quoteBoard.locator('.quote-row').filter({hasText:'Báo Quân đội nhân dân'});
+const coffeeRow=quoteBoard.locator('.quote-row').filter({hasText:'Báo Quân đội nhân dân'}).filter({hasText:'Cà phê'});
 assert.equal(await quoteBoard.locator('.quote-row').count(),5);
 assert.equal(await coffeeRow.getAttribute('data-latest'),'true');
 assert.match(await coffeeRow.innerText(),/74[.]600/);
