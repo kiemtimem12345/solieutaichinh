@@ -188,16 +188,16 @@ assert.equal(await productCount(),5);
 for(const [i,slug] of [[0,'heo-hoi'],[1,'thit-trung'],[2,'thuy-san'],[3,'tom']]){
  await product(i);await assertEmbed(slug);
  assert.equal(await page.locator('#domesticShrimpRetail').isVisible(),i===3);
- if(i===1)assert.ok(await page.locator('#domesticOfficialHistory').isHidden());
+ if(i===1)assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Bò hơi (Hiếu Phụng)'));
  else{
   assert.ok(await page.locator('#domesticOfficialHistory').isVisible());
   const contents=await page.locator('#domesticOfficialHistory').innerText();
   assert.ok(contents.includes(i===0?'Heo hơi · Đồng Nai':i===2?'Cá tra nguyên liệu':'tôm sú 20 con/kg'));
-  if(i===0)await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).join(',')==='70000,69000,68000,63000,60000,57000,57000,56000,54500'&&ch.data.datasets[1].data.filter(v=>v!==null).join(',')==='72000,70000,69000,67000,62000,60000,58000,57000,55500'&&ch.data.datasets.every(d=>d.showLine===true&&d.spanGaps===true&&d.tension===0&&d.data.includes(null)&&d.segment.borderDash({p0:{skip:false},p1:{skip:false},p0DataIndex:10,p1DataIndex:12}).join(',')==='5,4'&&d.segment.borderDash({p0:{skip:false},p1:{skip:false},p0DataIndex:10,p1DataIndex:11}).length===0);});
+  if(i===0)await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).join(',')==='70000,65000,69000,68000,63000,60000,57000,57000,56000,54500'&&ch.data.datasets[1].data.filter(v=>v!==null).join(',')==='72000,69000,70000,69000,67000,62000,60000,58000,57000,55500'&&ch.data.datasets.every(d=>d.showLine===true&&d.spanGaps===true&&d.tension===0&&d.data.includes(null)&&d.segment.borderDash({p0:{skip:false},p1:{skip:false},p0DataIndex:10,p1DataIndex:12}).join(',')==='5,4'&&d.segment.borderDash({p0:{skip:false},p1:{skip:false},p0DataIndex:10,p1DataIndex:11}).length===0);});
  }
 }
 assert.ok((await page.locator('#domesticShrimpRetailFrame').getAttribute('src')).endsWith('/gia-thuy-san-hom-nay'));
- assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),6);
+ assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),12);
  await page.waitForFunction(()=>{const canvases=[...document.querySelectorAll('#domesticOfficialHistory canvas')];const check=(size,lo,hi)=>{const c=canvases.find(c=>c.getAttribute('aria-label').includes('ao bạt '+size+' con/kg'));const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===6&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===lo&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===hi&&ch.data.datasets.every(d=>d.spanGaps&&d.data.includes(null));};return check(30,176000,181000)&&check(40,147000,152000);});
 await product(4);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());assert.ok(await page.locator('#domesticAgriHistory').isHidden());assert.ok(await page.locator('#domesticShrimpRetail').isHidden());
 await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===100&&ch.data.datasets[1].data.filter(v=>v!==null).length===100&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===250000&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===450000&&ch.data.datasets.every(d=>d.showLine&&d.spanGaps&&d.data.includes(null));});
@@ -205,7 +205,7 @@ assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),2);as
 await group('food');
 assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Lương thực');
 assert.equal(await productCount(),5);
-await assertEmbed('lua-gao');assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Lúa IR50404 khô'));await product(1);await assertEmbed('rau-cu');await page.waitForFunction(()=>document.querySelector('#domesticOfficialHistory')?.textContent.includes('Cà chua · Hà Nội'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),7);
+await assertEmbed('lua-gao');assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Lúa IR50404 khô'));await product(1);await assertEmbed('rau-cu');await page.waitForFunction(()=>document.querySelector('#domesticOfficialHistory')?.textContent.includes('Cà chua · Hà Nội'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),8);
  await page.waitForFunction(()=>{const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label').includes('Dưa leo · ĐBSCL · bình quân thu mua tháng'));const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='10900'&&ch.data.datasets[0].data.includes(null);});
  await page.waitForFunction(()=>{const c=Array.from(document.querySelectorAll('#domesticOfficialHistory canvas')).find(c=>c.getAttribute('aria-label').includes('Bí đao · ĐBSCL'));const a=c&&window.Chart?.getChart(c);return a?.data.datasets[0].data.filter(v=>v!==null).join(',')==='13789,13600,13143'&&a.data.datasets[0].spanGaps===true;});
  assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dưa leo · Cà Mau'));
@@ -216,13 +216,18 @@ await page.waitForFunction(()=>document.querySelector('#domesticFoodReferenceDat
 assert.ok((await page.locator('#domesticFoodReference').innerText()).includes('Không dùng giá thế giới thay giá nội địa.'));
 assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-dau-nanh-the-gioi'));
 assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Đậu tương khô · Hà Nội'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),2);
-await product(3);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Ngô hạt · Lâm Đồng'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),2);assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-bap-ngo-the-gioi'));
+await product(3);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Ngô hạt · Lâm Đồng'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),3);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('đồng/bắp'));assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-bap-ngo-the-gioi'));
 assert.ok((await page.locator('#domesticFoodReferenceData').innerText()).includes('211,8'));
 await page.locator('#domesticBenchmarkHistory > summary').click();
 await page.locator('#domesticBenchmarkSelect').selectOption('wb-monthly-maize');
 await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticBenchmarkData canvas'));return ch?.data.labels[0]==='01/2026'&&ch.data.datasets[0].data.filter(v=>v!==null).length===11&&ch.data.datasets[0].spanGaps===false;});
 await product(0);await assertEmbed('lua-gao');
-await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Khoai lang trắng sữa'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),4);
+await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Khoai lang trắng sữa'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),5);
+await page.waitForFunction(()=>{
+ const c=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Khoai lang tím Nhật (loại xô)"]');
+ const ch=c&&window.Chart?.getChart(c);
+ return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===15&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===6700;
+});
 await group('fruit');assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Trái cây');
 assert.equal(await productCount(),9);await assertEmbed('trai-cay');assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Bưởi da xanh · Hà Nội'));await product(1);await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===98&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===18000&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===35000&&ch.data.datasets.every(d=>d.showLine&&d.spanGaps&&d.data.includes(null));});assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),5);await product(2);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dưa hấu · Hà Nội'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),6);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dưa hấu · Cà Mau'));
 await product(6);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());
@@ -276,7 +281,7 @@ for(const [i,slug] of [[0,'ca-phe'],[1,'tieu'],[2,'cao-su'],[3,'hat-dieu'],[4,'s
 }
 await product(1);assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),3);
 assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Báo Quân đội nhân dân'));
-await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại B'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),8);
+await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại B'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),10);
  await page.waitForFunction(()=>{const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label').includes('Ri6 loại đẹp · ĐBSCL · bình quân thu mua tháng'));const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='88000,43300'&&ch.data.datasets[0].spanGaps===true;});assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại xô'));
 await product(7);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Ớt vụ xuân'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),2);
 for(const [i,label,count] of [[2,'Mủ nước cao su',3],[3,'Hạt điều tươi',2],[5,'Hạt ca cao xô',1],[6,'Mắc ca tươi',1]]){
