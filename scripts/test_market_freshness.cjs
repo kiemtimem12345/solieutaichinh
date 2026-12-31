@@ -256,7 +256,7 @@ for(const s of localizedFruit){assert.equal(officialValid(s).length,s.observatio
 assert.deepEqual(localizedFruit[0].observations.map(o=>o.value),[500000,300000]);assert.deepEqual(localizedFruit[4].observations.map(o=>[o.low,o.high]),[[5000,7000],[25000,30000]]);
 const newsAgri=market.officialAgriHistory.filter(s=>s.sourceName==='Báo Quân đội nhân dân · bản tin nông sản');
 assert.deepEqual(newsAgri.map(s=>s.productKey),['coffee','pepper']);
-const newsCounts={coffee:97,pepper:94};
+const newsCounts={coffee:114,pepper:107};
 for(const s of newsAgri){
  assert.equal(new Set(s.observations.map(o=>o.date)).size,s.observations.length);
  assert.equal(new Set(s.observations.map(o=>o.sourceUrl)).size,s.observations.length);
@@ -419,6 +419,18 @@ for(const [series,date,week,values] of [
 }
 
 for(const [day,coffee,pepper] of [
+ ["10-22",91800,138500],
+ ["10-24",90800,140000],
+ ["10-25",89500,140000],
+ ["10-28",88800,140000],
+ ["10-29",89000,140000],
+ ["10-30",88300,140000],
+ ["11-12",84300,138000],
+ ["11-14",83000,138000],
+ ["11-20",74800,133000],
+ ["11-27",69700,130000],
+ ["12-14",69800,131500],
+ ["12-26",75000,132500],
  ['11-01',87000,137500],['11-02',87000,null],['11-15',83000,null],
  ['12-08',73600,null],['12-11',null,130500],['12-19',71400,null],['12-29',74600,133000]
 ]){
@@ -487,4 +499,10 @@ for(const [name,unit,checks] of anGiangMonthly){
     assert.ok(matches[0].sourceUrl.startsWith('https://stc.angiang.gov.vn/Lists/QuanLyVanBan/Attachments/'+folder+'/'));
     assert.ok(matches[0].sourceUrl.endsWith('#page='+page));
   }
+}
+
+for(const [day,key,value] of [['10-21','coffee',93800],['10-23','coffee',91400],['10-26','pepper',140000],['11-25','coffee',71000],['11-28','coffee',70500],['11-29','coffee',72700]]){
+ const row=newsAgri.find(s=>s.productKey===key).observations.find(o=>o.date==='2026-'+day);
+ assert.equal(row?.value,value);
+ assert.ok(row.sourceUrl.includes('hom-nay-'+day.split('-').reverse().join('-')+'-'));
 }
