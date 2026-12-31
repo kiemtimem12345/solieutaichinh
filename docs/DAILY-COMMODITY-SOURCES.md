@@ -183,3 +183,30 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 |Dưa leo · ĐBSCL · bình quân thu mua tháng|1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12|
 |Đậu tương · Hạc Thành · theo tháng|1, 3, 4, 5, 6, 7, 9, 10, 11, 12|
 |Ngô ngọt · Hạc Thành · bán lẻ theo bắp|1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12|
+
+### Đối chiếu bổ sung bản tin Sở Công Thương Đắk Lắk đến 31/12/2026
+
+96 ngày từ 24/02 đến 31/12, bổ sung 1.367 quan sát cho 18 chuỗi đã có. Mốc ngày theo tiêu đề bản tin, không xác nhận ngày giao dịch. Hai bản 26/03 trùng số chỉ tính một lần. Bản 09/06 có tiêu đề đầy đủ dù đường dẫn thiếu tháng. [Bản tin cuối năm](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-31-12-2026-6719.html) ghi ngày 31/12, thời gian đăng 23:16 ngày 30/12.
+
+Dữ liệu bổ sung nằm trong JSON dakLakPriceBulletins của index.html. Mỗi hàng có ngày, URL và các giá xếp theo cột tên chuỗi, đơn vị, số trị số. Giá đơn và khoảng giá tách riêng. Không ghép Ri6 đẹp lựa với loại A hoặc Ri6 xô với loại B. Chỉ đọc dòng mủ nước tại nhà máy Bình Long. Khi đồng bộ thêm, đối chiếu cả bảng này lẫn market-prices.json, ưu tiên mốc đã có trong tệp JSON. Danh sách 15 chuỗi một mốc chưa thay đổi.
+
+|Chuỗi|Mốc thêm|Tổng|
+|---|---:|---:|
+|Mủ nước cao su · Bình Long · tại nhà máy|96|197|
+|Hạt điều tươi · Bình Phước · mức giá công bố|64|122|
+|Hạt điều tươi · Bình Phước · khoảng giá công bố|32|75|
+|Hạt ca cao xô · giá tham khảo (không nêu vùng)|96|195|
+|Mắc ca tươi · Đắk Lắk · khoảng giá tham khảo|95|193|
+|Bơ sáp · giá bán lẻ trong nước (không nêu vùng)|96|194|
+|Bơ Booth · giá bán lẻ trong nước (không nêu vùng)|96|194|
+|Bơ 034 · giá bán lẻ trong nước (không nêu vùng)|96|194|
+|Bơ Hass · giá bán lẻ trong nước (không nêu vùng)|96|194|
+|Bơ Pinkerton · giá bán lẻ trong nước (không nêu vùng)|96|194|
+|Mật ong hoa cà phê · mật ong nuôi · giá tham khảo trong nước|96|196|
+|Mật ong hoa nhãn · mật ong nuôi · giá tham khảo trong nước|96|196|
+|Cà phê nhân xô · Đắk Lắk · giá bình quân tại mốc bản tin|96|197|
+|Hồ tiêu · Đắk Lắk · giá thu mua tại mốc bản tin|96|197|
+|Sầu riêng Ri6 loại A · ĐBSCL · khoảng giá công bố|50|108|
+|Sầu riêng Ri6 loại A · ĐBSCL · mức giá đơn công bố|10|22|
+|Sầu riêng Ri6 loại B · ĐBSCL · khoảng giá công bố|45|99|
+|Sầu riêng Ri6 loại B · ĐBSCL · mức giá đơn công bố|15|31|
