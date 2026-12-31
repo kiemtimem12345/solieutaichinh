@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Dữ liệu kinh tế Việt Nam, thị trường hàng hóa và báo cáo tài chính doanh nghiệp từ nguồn có thể kiểm chứng.">
   <title>Dữ Liệu Kinh Tế Việt Nam</title>
-  <link rel="stylesheet" href="assets/styles.css?v=category-red-v1">
+  <link rel="stylesheet" href="assets/styles.css?v=quotes-20261231">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-  <script src="assets/app.js?v=commodity-ytd-v2" defer></script>
+  <script src="assets/app.js?v=quotes-20261231" defer></script>
 </head>
 <body>
   <aside class="site-sidebar" id="siteSidebar">
@@ -259,6 +259,7 @@
             <div class="domestic-category-controls"><h4 id="domesticCategoryTitle">Nông sản</h4></div>
             <div id="domesticProductButtons" class="domestic-product-nav" role="group" aria-label="Chọn mặt hàng"><button type="button" aria-pressed="true" data-domestic-product="0">Giá Cà phê</button><button type="button" aria-pressed="false" data-domestic-product="1">Giá Hồ tiêu</button><button type="button" aria-pressed="false" data-domestic-product="2">Giá Cao su</button><button type="button" aria-pressed="false" data-domestic-product="3">Giá Hạt điều</button><button type="button" aria-pressed="false" data-domestic-product="4">Giá Sầu riêng</button></div>
             <p id="domesticCategoryNote" class="small muted" role="status">Chọn mặt hàng để xem giá thu mua theo khu vực, quy cách và ngày công bố.</p>
+            <section id="domesticQuoteBoard" aria-label="Giá gần nhất theo nguồn" hidden></section>
             <section id="domesticAgriHistory" class="gold-chart-card" hidden aria-live="polite"></section>
             <section id="domesticOfficialHistory" hidden></section>
             <details id="domesticBenchmarkHistory" class="gold-chart-card" hidden><summary>Chuỗi giá tham chiếu quốc tế từ đầu năm</summary><label for="domesticBenchmarkSelect">Mặt hàng tham chiếu</label> <select id="domesticBenchmarkSelect"></select><div id="domesticBenchmarkData"></div></details>
