@@ -172,7 +172,7 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 |Gạch xây · An Giang · giá công bố tháng|1, 5, 6, 7, 9, 10, 11, 12|
 |Xi măng Tây Đô PCB40 · Cần Thơ · tại nhà máy chưa VAT|1, 2, 3, 4, 5, 6, 7, 8, 9, 12|
 |Thép Tây Đô cuộn D6 CB240T · Cần Thơ · tại nhà máy chưa VAT|1, 2, 3, 4, 5, 6, 12|
-|Ngô hạt · Lâm Đồng · nguyên liệu thức ăn chăn nuôi · bình quân kỳ tháng|1, 2, 3, 4, 8, 9, 10, 11, 12|
+|Ngô hạt · Lâm Đồng · nguyên liệu thức ăn chăn nuôi · bình quân kỳ tháng|3, 8, 9, 10, 11, 12|
 |Ngô ngọt · phường Hạc Thành, Thanh Hóa · giá khảo sát chợ/siêu thị cuối tháng|1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12|
 |Xoài Cát Chu · ĐBSCL · bình quân tháng|3, 4, 6, 9, 10, 11, 12|
 |Sầu riêng Ri6 loại đẹp · ĐBSCL · bình quân thu mua tháng|1, 2, 4, 5, 6, 7, 9, 10, 11, 12|
@@ -214,3 +214,9 @@ Dữ liệu bổ sung nằm trong JSON dakLakPriceBulletins của index.html. M�
 - Dừa khô nguyên liệu Vĩnh Long thêm ngày 12/04 và 08/07. Dừa thương lái tự hái tại Nhơn Phú thêm 16/01 và 17/03, ghi rõ lần tháng 3 là mức hỏi mua. Không gộp báo giá doanh nghiệp tính chục 10 trái.
 - Khoai lang tím Nhật loại xô, Tân Lược và Mỹ Thuận. Giữ đúng 15 khoảng giá nông hộ theo kg. Cận trên nhân 60 để hiển thị cùng giá cao nhất theo tạ ngày 17/03. [Báo Vĩnh Long về đơn vị khoai tím Nhật](https://baovinhlong.com.vn/kinh-te/202408/gia-khoai-lang-tim-nhat-giam-59c0d60/) và [ghi nhận tại Tân Lược 08/07/2026](https://www.vietnam.vn/gia-nhieu-loai-nong-san-giam-manh). Các giá quy đổi không cộng vào số quan sát gốc. Không gán loại xô cho bản tin tháng 11 không nêu loại.
 - Sau ghép còn 12 chuỗi một mốc. Bảng trên còn 9 dòng, cộng ngô ngọt Hạc Thành theo bắp, Ri6 xô An Bình và Ri6 xô Chợ Lách, Phụ Phụng. Giữ nguyên kỳ 9 tháng của Đồng Tháp vì mỗi năm chỉ có một kỳ như vậy. Khi cập nhật kiểm tra cả hai bảng nhúng và dữ liệu JSON.
+
+### Đối chiếu ngô hạt Lâm Đồng ngày 01/01/2027
+
+Chi cục công bố bình quân [tháng 1](https://chicucclcbpttt.lamdong.gov.vn/News/thongtinthitruong/2026/02/1331.aspx) và [tháng 2](https://chicucclcbpttt.lamdong.gov.vn/News/thongtinthitruong/2026/03/1345.aspx) cùng 10.000 đồng/kg. Cột giá phổ biến ghi 8.000 đồng/kg. [Bảng tháng 5](https://chicucclcbpttt.lamdong.gov.vn/News/thongtinthitruong/2026/07/759.aspx) ghi trực tiếp 10.500 đồng/kg ở cột bình quân kỳ trước của dòng đầu nhóm nguyên liệu thức ăn chăn nuôi. Phần diễn giải xác nhận mặt hàng qua mức 11.000 đồng/kg và mức tăng 500 đồng/kg. Dùng ngày cuối tháng làm mốc biểu đồ.
+
+Đã có 6 tháng, còn thiếu tháng 3 và tháng 8–12. Tổng cộng 2.042 quan sát trong officialAgriHistory, vẫn còn 12 chuỗi một mốc sau ghép. Hai bảng nhúng và quy đổi khoai tím không chứa ngô hạt Lâm Đồng.
