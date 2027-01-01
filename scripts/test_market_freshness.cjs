@@ -256,7 +256,7 @@ for(const s of localizedFruit){assert.equal(officialValid(s).length,s.observatio
 assert.deepEqual(localizedFruit[0].observations.map(o=>o.value),[500000,300000]);assert.deepEqual(localizedFruit[4].observations.map(o=>[o.low,o.high]),[[5000,7000],[25000,30000]]);
 const newsAgri=market.officialAgriHistory.filter(s=>s.sourceName==='Báo Quân đội nhân dân · bản tin nông sản');
 assert.deepEqual(newsAgri.map(s=>s.productKey),['coffee','pepper']);
-const newsCounts={coffee:175,pepper:167};
+const newsCounts={coffee:201,pepper:195};
 for(const s of newsAgri){
  assert.equal(new Set(s.observations.map(o=>o.date)).size,s.observations.length);
  assert.equal(new Set(s.observations.map(o=>o.sourceUrl)).size,s.observations.length);
@@ -431,6 +431,34 @@ for(const [day,coffee,pepper] of [
  ["11-27",69700,130000],
  ["12-14",69800,131500],
  ["12-26",75000,132500],
+ ["07-01",89200,139000],
+ ["07-02",90400,139000],
+ ["07-03",92000,137000],
+ ["07-04",93000,135000],
+ ["07-05",92800,135000],
+ ["07-06",null,135000],
+ ["07-07",92800,135000],
+ ["07-08",96700,135000],
+ ["07-09",94700,136000],
+ ["07-11",98200,140000],
+ ["07-13",95200,140000],
+ ["07-14",95200,137000],
+ ["07-15",96000,140000],
+ ["07-17",98400,140000],
+ ["07-18",96200,141000],
+ ["07-19",96200,140000],
+ ["07-20",97700,140000],
+ ["07-21",98000,140000],
+ ["07-22",98500,140000],
+ ["07-23",96600,140000],
+ ["07-24",96400,140000],
+ ["07-25",94600,140000],
+ ["07-26",null,140000],
+ ["07-27",95800,140000],
+ ["07-28",96000,140000],
+ ["07-29",96500,140000],
+ ["07-30",98300,141000],
+ ["07-31",96500,141000],
  ["08-01",96500,141000],
  ["08-03",96700,140000],
  ["08-04",96500,140000],
@@ -576,6 +604,8 @@ for(const date of ['2026-02-28','2026-07-31']){
 }
 
 for(const series of newsAgri){
+ const july=officialValid(series,'2026-07-31').filter(o=>o.date.startsWith('2026-07-'));
+ assert.equal(july.length,series.productKey==='coffee'?29:31);
  const august=officialValid(series,'2026-08-31').filter(o=>o.date.startsWith('2026-08-'));
  assert.equal(august.length,31);
  august.forEach((o,i)=>assert.equal(o.date,'2026-08-'+String(i+1).padStart(2,'0')));
