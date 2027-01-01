@@ -152,8 +152,8 @@ const dakCode=js.slice(js.indexOf('  function mergeDakLakBulletins('),js.indexOf
 const dakTable=JSON.parse(html.split('id="dakLakPriceBulletins">')[1].split('</script>')[0]);
 const withDak=table=>vm.runInNewContext(dakCode+'\nmergeDakLakBulletins(series,raw)',{series:market.officialAgriHistory,raw:JSON.stringify(table)});
 const enriched=withDak(dakTable);
-assert.equal(dakTable.rows.length,117);
-assert.equal(new Set(dakTable.rows.map(r=>r[0])).size,117);
+assert.equal(dakTable.rows.length,118);
+assert.equal(new Set(dakTable.rows.map(r=>r[0])).size,118);
 let newCount=0;
 for(const [i,s] of enriched.entries()){
  const original=market.officialAgriHistory[i];
@@ -164,8 +164,19 @@ for(const [i,s] of enriched.entries()){
  assert.ok(original.observations.every(o=>s.observations.includes(o)));
  newCount+=dates.length-original.observations.length;
 }
-assert.equal(newCount,1678);
-assert.equal(new Set(dakTable.rows.map(r=>r[1])).size,117);
+assert.equal(newCount,1693);
+const october13=dakTable.rows.find(r=>r[0]==='2026-10-13');
+assert.equal(october13[1],'https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-13-10-226-6535.html');
+assert.equal(october13[2].filter(Boolean).length,15);
+assert.deepEqual(october13[2].slice(12),[[93000],[139000],[65000,70000],null,null,[58000]]);
+for(const [i,quote] of october13[2].entries()){
+ if(!quote)continue;
+ const series=enriched.find(s=>s.name===dakTable.columns[i][0]);
+ const point=series.observations.find(o=>o.date===october13[0]);
+ assert.equal(point.sourceUrl,october13[1]);
+ assert.deepEqual(quote.length===2?[point.low,point.high]:[point.value],quote);
+}
+assert.equal(new Set(dakTable.rows.map(r=>r[1])).size,118);
 for(const [day,id,coffee,pepper] of [["06-12",6308,85300,140000],
  ["07-02",6347,90400,137000],
  ["07-20",6378,97700,140000],
