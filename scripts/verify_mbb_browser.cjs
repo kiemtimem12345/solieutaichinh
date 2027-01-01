@@ -195,7 +195,10 @@ for(const [i,slug] of [[0,'heo-hoi'],[1,'thit-trung'],[2,'thuy-san'],[3,'tom']])
   if(i===2)await page.waitForFunction(()=>{
    const c=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Cá tra giống · Cần Thơ"]');
    const ch=c&&window.Chart?.getChart(c);
-   return ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='82000,67000'&&ch.data.datasets[1].data.filter(v=>v!==null).join(',')==='84000,70000';
+   const fish=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Cá tra thương phẩm · Cần Thơ"]');
+   const prices=fish&&window.Chart?.getChart(fish)?.data.datasets;
+   return prices?.[0].data.filter(v=>v!==null).join(',')==='34500,29000'&&prices[1].data.filter(v=>v!==null).join(',')==='35000,30000'&&
+    ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='82000,67000'&&ch.data.datasets[1].data.filter(v=>v!==null).join(',')==='84000,70000';
   });
   assert.ok(contents.includes(i===0?'Heo hơi · Đồng Nai':i===2?'Cá tra nguyên liệu':'tôm sú 20 con/kg'));
   if(i===0)await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).join(',')==='70000,65000,69000,68000,63000,60000,57000,57000,56000,54500'&&ch.data.datasets[1].data.filter(v=>v!==null).join(',')==='72000,69000,70000,69000,67000,62000,60000,58000,57000,55500'&&ch.data.datasets.every(d=>d.showLine===true&&d.spanGaps===true&&d.tension===0&&d.data.includes(null)&&d.segment.borderDash({p0:{skip:false},p1:{skip:false},p0DataIndex:10,p1DataIndex:12}).join(',')==='5,4'&&d.segment.borderDash({p0:{skip:false},p1:{skip:false},p0DataIndex:10,p1DataIndex:11}).length===0);});
