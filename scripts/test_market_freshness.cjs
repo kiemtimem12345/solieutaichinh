@@ -256,7 +256,7 @@ for(const s of localizedFruit){assert.equal(officialValid(s).length,s.observatio
 assert.deepEqual(localizedFruit[0].observations.map(o=>o.value),[500000,300000]);assert.deepEqual(localizedFruit[4].observations.map(o=>[o.low,o.high]),[[5000,7000],[25000,30000]]);
 const newsAgri=market.officialAgriHistory.filter(s=>s.sourceName==='Báo Quân đội nhân dân · bản tin nông sản');
 assert.deepEqual(newsAgri.map(s=>s.productKey),['coffee','pepper']);
-const newsCounts={coffee:201,pepper:195};
+const newsCounts={coffee:224,pepper:219};
 for(const s of newsAgri){
  assert.equal(new Set(s.observations.map(o=>o.date)).size,s.observations.length);
  assert.equal(new Set(s.observations.map(o=>o.sourceUrl)).size,s.observations.length);
@@ -431,6 +431,30 @@ for(const [day,coffee,pepper] of [
  ["11-27",69700,130000],
  ["12-14",69800,131500],
  ["12-26",75000,132500],
+ ["06-01",87300,142000],
+ ["06-03",86700,139000],
+ ["06-05",86000,139000],
+ ["06-06",85900,140000],
+ ["06-07",85200,140000],
+ ["06-08",85200,140000],
+ ["06-09",85100,140000],
+ ["06-10",85500,140000],
+ ["06-13",87500,140000],
+ ["06-14",89500,140500],
+ ["06-15",89500,140500],
+ ["06-16",89500,140500],
+ ["06-17",89300,140500],
+ ["06-18",89100,140500],
+ ["06-20",89900,140500],
+ ["06-22",89200,138000],
+ ["06-23",89300,138000],
+ ["06-24",89300,139000],
+ ["06-25",88700,139000],
+ ["06-26",89400,139000],
+ ["06-27",null,139000],
+ ["06-28",89800,139000],
+ ["06-29",89400,139000],
+ ["06-30",89900,139000],
  ["07-01",89200,139000],
  ["07-02",90400,139000],
  ["07-03",92000,137000],
@@ -604,6 +628,9 @@ for(const date of ['2026-02-28','2026-07-31']){
 }
 
 for(const series of newsAgri){
+ const june=officialValid(series,'2026-06-30').filter(o=>o.date.startsWith('2026-06-'));
+ assert.equal(june.length,series.productKey==='coffee'?29:30);
+ if(series.productKey==='coffee')for(const day of ['03','06','16'])assert.match(june.find(o=>o.date==='2026-06-'+day).periodLabel,/xấp xỉ/);
  const july=officialValid(series,'2026-07-31').filter(o=>o.date.startsWith('2026-07-'));
  assert.equal(july.length,series.productKey==='coffee'?29:31);
  const august=officialValid(series,'2026-08-31').filter(o=>o.date.startsWith('2026-08-'));
