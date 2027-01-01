@@ -170,7 +170,7 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 |Cát xây · An Giang · bình quân khảo sát địa phương|9, 10, 11, 12|
 |Gạch xây · An Giang · giá công bố tháng|9, 10, 11, 12|
 |Xi măng Tây Đô PCB40 · Cần Thơ · tại nhà máy chưa VAT|1, 2, 3, 4, 5, 6, 7, 8, 9, 12|
-|Thép Tây Đô cuộn D6 CB240T · Cần Thơ · tại nhà máy chưa VAT|1, 2, 3, 4, 5, 6, 12|
+|Thép Tây Đô cuộn D6 CB240T · Cần Thơ · tại nhà máy chưa VAT|12|
 |Ngô hạt · Lâm Đồng · nguyên liệu thức ăn chăn nuôi · bình quân kỳ tháng|3, 8, 9, 10, 11, 12|
 |Ngô ngọt · phường Hạc Thành, Thanh Hóa · giá khảo sát chợ/siêu thị cuối tháng|4–12 (nguồn chuyển sang đồng/bắp)|
 |Xoài Cát Chu · ĐBSCL · bình quân tháng|3, 4, 6, 9, 10, 11, 12|
@@ -335,3 +335,18 @@ Bổ sung 311 mốc trên 16 chuỗi từ 21 bảng giá gốc của Sở Công 
 - Bảng dakLakPriceBulletins trong index.html đạt 117 ngày, 1.678 mốc. market-prices.json giữ 2.564 mốc officialAgriHistory. Sau ghép còn 10 chuỗi một mốc. Bảng tháng thiếu và các ngày thiếu của Báo Quân đội nhân dân giữ nguyên.
 
 Nguồn năm 2026 gồm [12/06](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-6-2026-6308.html), [02/07](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-7-2026-6347.html), [20/07](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-20-7-2026-6378.html), [21/07](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-7-2026-6381.html), [22/07](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-22-7-2026-6388.html), [23/07](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-7-2026-6391.html), [24/07](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-24-7-2026-6393.html), [28/07](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-7-2026-6401.html), [30/07](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-7-2026-6408.html), [31/07](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-31-7-2026-6407.html), [04/08](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-8-2026-6410.html), [05/08](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-8-2026-6411.html), [10/08](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-8-2026-6427.html), [13/08](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/ban-tin-nong-san-ngay-13-8-2026-6437.html), [14/08](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/ban-tin-nong-san-ngay-14-8-2026-6438.html), [20/08](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay20-8-2026-6449.html), [04/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/ban-tin-nong-san-ngay-4-9-2026-6469.html), [05/11](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-11-2026-6595.html), [06/11](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-06-11-2026-6598.html), [12/11](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-11-2026-6608.html), [02/12](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-2-12-2026-6651.html).
+
+### Thép Tây Đô · bổ sung tháng 1–6/2026 · 01/01/2027
+
+Đối chiếu sáu phụ lục công bố giá vật liệu xây dựng của Sở Xây dựng TP Cần Thơ, mục V, doanh nghiệp 5.1, cột [5]. Thép Tây Đô cuộn phi 6 CB240T tại nhà máy trước VAT, đồng/kg. Ngày cuối tháng là mốc biểu đồ cho kỳ công bố. Lưu ngày báo giá của doanh nghiệp riêng trong evidenceLocator. Đọc độc lập từng phụ lục kể cả khi giá không đổi.
+
+|Kỳ công bố|Trang PDF|STT|Ngày báo giá|Đồng/kg|
+|---|---:|---:|---|---:|
+|[Tháng 1/2026](https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/CBGVLXD-Can-Tho-T1-2026.pdf#page=16)|16|203|12/01/2026|13.360|
+|[Tháng 2/2026](https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/1578.-Cong-bo-gia-thang-02-nam-2026-da-gop.pdf#page=16)|16|203|10/02/2026|13.760|
+|[Tháng 3/2026](https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/2473-CV-Cong-bo-gia-VLXD-TPCT-Thang-03-da-gop.pdf#page=15)|15|198|10/02/2026|13.760|
+|[Tháng 4/2026](https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/CV-Cong-bo-gia-VLXD-TPCT-T4.signed-da-gop.pdf#page=18)|18|233|31/03/2026|14.810|
+|[Tháng 5/2026](https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/CV-Cong-bo-gia-VLXD-TPCT-T5.signed-da-gop.pdf#page=18)|18|233|29/04/2026|14.810|
+|[Tháng 6/2026](https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/CBGVLXD-T6.pdf#page=18)|18|233|29/04/2026|14.810|
+
+Chuỗi có 11 tháng liên tiếp, thiếu tháng 12. Giữ nguyên các mốc tháng 7–11 và khoảng trống xi măng Tây Đô PCB40. Tổng 2.570 mốc trong officialAgriHistory, sau ghép còn 10 chuỗi một mốc.
