@@ -257,3 +257,9 @@ Cà phê có 175 mốc, còn 190 ngày trống. Hồ tiêu có 167 mốc, còn 1
 Bổ sung 54 giá Đắk Lắk (đồng/kg) từ 28 bản tin Báo Quân đội nhân dân, theo ngày đăng. Hồ tiêu đủ 31/31 ngày tháng 7, cà phê đạt 29/31. Giữ trống cà phê [06/07](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-6-7-gia-ca-phe-cao-nhat-trong-3-thang-gia-ho-tieu-on-dinh-1047806) do thiếu giá tỉnh và [26/07](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-26-7-gia-ca-phe-duy-tri-o-muc-thap-1050787) do có hai mức riêng ở Cư M’gar và Buôn Hồ. Không gộp với giá của Sở Công Thương.
 
 Năm 2026 có 201 mốc cà phê (thiếu 164 ngày) và 195 mốc hồ tiêu (thiếu 170 ngày). Tổng 2.266 quan sát trong officialAgriHistory. Sau ghép còn 12 chuỗi một mốc, bảng thiếu theo tháng không đổi.
+
+### Đắk Lắk · bản tin tháng 6/2026 · 01/01/2027
+
+Bổ sung 47 giá Đắk Lắk (đồng/kg) từ 24 bản tin Báo Quân đội nhân dân theo ngày đăng. Hồ tiêu đủ 30/30 ngày tháng 6, cà phê đạt 29/30. [Ngày 27/06](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-27-6-gia-ca-phe-tang-ho-tieu-on-dinh-1046426) chưa có mức cà phê riêng của tỉnh. Giữ chú thích xấp xỉ cho giá cà phê các ngày [03/06](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-3-6-gia-ca-phe-va-ho-tieu-dong-loat-giam-1042216), [06/06](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-6-6-gia-ho-tieu-dao-chieu-tang-tro-lai-1042974) và [16/06](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-16-6-gia-ho-tieu-on-dinh-1044475) theo cách diễn đạt của nguồn.
+
+Năm 2026 có 224 mốc cà phê (thiếu 141 ngày) và 219 mốc hồ tiêu (thiếu 146 ngày). Tổng 2.313 quan sát trong officialAgriHistory. Sau ghép còn 12 chuỗi một mốc, bảng thiếu theo tháng không đổi.
