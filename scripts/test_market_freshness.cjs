@@ -256,7 +256,7 @@ for(const s of localizedFruit){assert.equal(officialValid(s).length,s.observatio
 assert.deepEqual(localizedFruit[0].observations.map(o=>o.value),[500000,300000]);assert.deepEqual(localizedFruit[4].observations.map(o=>[o.low,o.high]),[[5000,7000],[25000,30000]]);
 const newsAgri=market.officialAgriHistory.filter(s=>s.sourceName==='Báo Quân đội nhân dân · bản tin nông sản');
 assert.deepEqual(newsAgri.map(s=>s.productKey),['coffee','pepper']);
-const newsCounts={coffee:272,pepper:266};
+const newsCounts={coffee:299,pepper:291};
 for(const s of newsAgri){
  assert.equal(new Set(s.observations.map(o=>o.date)).size,s.observations.length);
  assert.equal(new Set(s.observations.map(o=>o.sourceUrl)).size,s.observations.length);
@@ -431,6 +431,33 @@ for(const [day,coffee,pepper] of [
  ["11-27",69700,130000],
  ["12-14",69800,131500],
  ["12-26",75000,132500],
+ ["03-01",96000,148000],
+ ["03-02",96000,148000],
+ ["03-04",96200,146000],
+ ["03-06",96000,146000],
+ ["03-07",96000,146000],
+ ["03-08",96500,146000],
+ ["03-09",96500,null],
+ ["03-10",96500,146500],
+ ["03-12",95700,146500],
+ ["03-13",92700,144000],
+ ["03-15",90500,144500],
+ ["03-16",90500,144500],
+ ["03-17",90300,144500],
+ ["03-18",90500,143000],
+ ["03-19",92000,143000],
+ ["03-20",92500,138000],
+ ["03-21",93500,136000],
+ ["03-22",93500,136000],
+ ["03-23",94000,136000],
+ ["03-24",94000,136000],
+ ["03-25",93500,null],
+ ["03-26",94000,139000],
+ ["03-27",93200,139000],
+ ["03-28",92500,139000],
+ ["03-29",92300,141000],
+ ["03-30",92300,140500],
+ ["03-31",92300,141000],
  ["04-01",87500,141000],
  ["04-05",89200,139000],
  ["04-06",89200,139000],
@@ -599,7 +626,8 @@ for(const [day,coffee,pepper] of [
  newsAgri.forEach((s,i)=>{
   const row=s.observations.find(o=>o.date==='2026-'+day);
   assert.equal(row?.value??null,[coffee,pepper][i]);
-  if(row)assert.ok(row.sourceUrl.includes('hom-nay-'+day.split('-').reverse().map(Number).join('-')+'-'));
+  if(day==='03-24')assert.equal(row.sourceUrl,'https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-gia-ca-phe-ho-tieu-di-ngang-1031702');
+  else if(row)assert.ok(row.sourceUrl.includes('hom-nay-'+day.split('-').reverse().map(Number).join('-')+'-'));
  });
 }
 
@@ -678,6 +706,12 @@ for(const date of ['2026-02-28','2026-07-31']){
 }
 
 for(const series of newsAgri){
+ const march=officialValid(series,'2026-03-31').filter(o=>o.date.startsWith('2026-03-'));
+ assert.equal(march.length,series.productKey==='coffee'?30:28);
+ assert.ok(!march.some(o=>o.date==='2026-03-14'));
+ for(const day of series.productKey==='coffee'?['12','16']:['02','16','20']){
+  assert.match(march.find(o=>o.date==='2026-03-'+day).periodLabel,/xấp xỉ/);
+ }
  const april=officialValid(series,'2026-04-30').filter(o=>o.date.startsWith('2026-04-'));
  assert.equal(april.length,series.productKey==='coffee'?30:27);
  for(const day of series.productKey==='coffee'?['09','13','18','19','23']:['06']){
