@@ -174,8 +174,8 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 |Xi măng PCB40 · An Giang · giá công bố tháng (bao 50 kg)|1, 2, 9, 10, 11, 12|
 |Cát xây · An Giang · bình quân khảo sát địa phương|9, 10, 11, 12|
 |Gạch xây · An Giang · giá công bố tháng|9, 10, 11, 12|
-|Xi măng Tây Đô PCB40 · Cần Thơ · tại nhà máy chưa VAT|1, 2, 3, 4, 5, 6, 7, 8, 9, 12|
-|Thép Tây Đô cuộn D6 CB240T · Cần Thơ · tại nhà máy chưa VAT|12|
+|Xi măng Tây Đô PCB40 · Cần Thơ · tại nhà máy chưa VAT|1, 2, 3, 4, 5, 6, 7, 8, 9|
+|Thép Tây Đô cuộn D6 CB240T · Cần Thơ · tại nhà máy chưa VAT|Đủ 12 tháng|
 |Ngô hạt · Lâm Đồng · nguyên liệu thức ăn chăn nuôi · bình quân kỳ tháng|3, 8, 9, 10, 11, 12|
 |Ngô ngọt · phường Hạc Thành, Thanh Hóa · giá khảo sát chợ/siêu thị cuối tháng|4–12 (nguồn chuyển sang đồng/bắp)|
 |Xoài Cát Chu · ĐBSCL · bình quân tháng|3, 4, 6, 9, 10, 11, 12|
@@ -425,3 +425,12 @@ Tổng 2.590 quan sát trong officialAgriHistory. Sau ghép còn 9 chuỗi một
 [Thống kê Cần Thơ, báo cáo tháng 8, mục c) Thủy sản, trang in 3, trang PDF 5](https://thongkecantho.nso.gov.vn/storage/manager/news/6pxdtqV-e4df9631-3329-4e27-bc92-4143f942f49f.pdf#page=5) ghi giá cá tra thương phẩm 29.000–30.000 đồng/kg. Mốc 31/08 biểu thị kỳ tháng 8. Không áp dụng cho cá tra nguyên liệu, cá giống hay các tháng khác.
 
 Chuỗi có giá tháng 1 và 8, còn thiếu tháng 2–7 và 9–12. Tổng 2.591 quan sát trong officialAgriHistory. Sau ghép còn 8 chuỗi một mốc gồm 7 chuỗi trong bảng và Ri6 xô xã An Bình. Vĩnh Long còn 44 dòng của 66 bảng và 9 dòng ngày 17/08 chờ xác minh.
+
+### Vật liệu Tây Đô tháng 12/2026 · đối chiếu 02/01/2027
+
+Đối chiếu [Công văn 11799 ngày 23/12/2026](https://cdn.thuvienphapluat.vn/uploads/tvpldatanew/phap-luat/tramydangtran/2026-12-26/CV-11799.pdf) và [phụ lục đóng dấu, trang 1](https://cdn.thuvienphapluat.vn/uploads/tvpldatanew/phap-luat/tramydangtran/2026-12-26/PL-CV-11799.pdf#page=1) của Sở Xây dựng Cần Thơ, bản lưu trên Thư Viện Pháp Luật. Phần A, dòng 1 của từng doanh nghiệp, cột [12] là giá bán tại nhà máy chưa VAT.
+
+- Mục I, 1.1, xi măng bao Tây Đô PCB40 80.000 đồng/bao 50 kg theo văn bản ngày 25/11. Còn thiếu tháng 1–9.
+- Mục III, 3.1, thép cuộn phi 6 CB240T 14.310 đồng/kg theo báo giá ngày 03/11. Đã đủ 12 tháng.
+
+Mốc 31/12 đại diện tháng công bố. Giữ nguyên kỳ tháng 11. Tổng 2.593 quan sát trong officialAgriHistory. Sau ghép còn 8 chuỗi một mốc, gồm 7 chuỗi trong bảng và Ri6 xô xã An Bình. Vĩnh Long còn 44 dòng của 66 bảng và 9 dòng ngày 17/08 chờ xác minh.

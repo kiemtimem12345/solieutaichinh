@@ -401,8 +401,16 @@ assert.ok(market.officialAgriHistory.some(s=>s.productKey==='fertilizer'&&s.name
 const materialSample=market.officialAgriHistory.find(s=>s.name.startsWith('Thép Tây Đô cuộn D6'));
 assert.equal(materialSample.frequency,'monthly');
 assert.equal(materialSample.unit,'đồng/kg');
-assert.equal(new Set(materialSample.observations.map(o=>o.sourceUrl.split('#')[0])).size,11);
-assert.deepEqual(materialSample.observations.map(o=>o.value),[13360,13760,13760,14810,14810,14810,14310,14310,14310,14310,14310]);
+assert.equal(new Set(materialSample.observations.map(o=>o.sourceUrl.split('#')[0])).size,12);
+assert.deepEqual(materialSample.observations.map(o=>o.value),[13360,13760,13760,14810,14810,14810,14310,14310,14310,14310,14310,14310]);
+for(const [key,value,unit] of [['steel',14310,'đồng/kg'],['cement',80000,'đồng/bao 50 kg']]){
+ const s=market.officialAgriHistory.find(s=>s.productKey===key&&s.name.includes('Tây Đô'));
+ assert.equal(s.unit,unit);
+ const row=officialValid(s).find(o=>o.date==='2026-12-31');
+ assert.equal(row.value,value);
+ assert.equal(row.sourceUrl,'https://cdn.thuvienphapluat.vn/uploads/tvpldatanew/phap-luat/tramydangtran/2026-12-26/PL-CV-11799.pdf#page=1');
+ assert.equal(officialValid({...s,observations:[{...row,sourceUrl:row.sourceUrl.replace('11799','11798')}]}).length,0);
+}
 materialSample.observations.forEach((o,i)=>{
  assert.equal(o.date,new Date(Date.UTC(2026,i+1,0)).toISOString().slice(0,10));
  if(i<6){
