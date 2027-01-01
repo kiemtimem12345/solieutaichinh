@@ -207,7 +207,7 @@ for(const rows of [[[dd,du.replace('.gov.vn/','.gov.vn.invalid/'),dp]],[[dd,du,d
 const farmCode=js.slice(js.indexOf('  function vinhLongSeries('),js.indexOf('  function officialHistoryRows('));
 const farmRaw=html.split('id="vinhLongFarmPrices">')[1].split('</script>')[0];
 const farm=vm.runInNewContext(farmCode+'\nvinhLongSeries(raw)',{raw:farmRaw});
-assert.equal(farm.length,35);
+assert.equal(farm.length,38);
 const potatoMerge=items=>vm.runInNewContext(farmCode+'\nwithVinhLongPotatoHighs(items)',{items});
 const highSeries=items=>items.find(s=>s.name.startsWith('Khoai lang tím Nhật loại xô'));
 const combined=potatoMerge([...market.officialAgriHistory,...farm]);
@@ -218,11 +218,25 @@ assert.equal(highs.observations.find(o=>o.date==='2026-03-17').value,620000);
 assert.equal(highs.observations.find(o=>o.date==='2026-05-11').value,402000);
 assert.equal(highSeries(potatoMerge(combined)).observations.length,86);
 assert.equal(highSeries(market.officialAgriHistory).observations.length,1);
-assert.equal(farm.reduce((sum,s)=>sum+s.observations.length,0),777);
+assert.equal(farm.reduce((sum,s)=>sum+s.observations.length,0),2358);
 for(const s of farm){
  assert.equal(officialValid(s).length,s.observations.length);
  assert.equal(new Set(s.observations.map(o=>o.date)).size,s.observations.length);
 }
+const surveyFor=(name,date)=>farm.find(s=>s.name.startsWith(name)).observations.find(o=>o.date===date);
+const summerRice=farm.filter(s=>s.name.includes('vụ Hè Thu'));
+assert.deepEqual(Array.from(summerRice,s=>s.observations.length),[23,23,10]);
+assert.ok(summerRice.every(s=>s.unit==='đồng/kg'&&s.frequency==='survey'&&s.productKey==='rice'));
+assert.equal(surveyFor('Lúa OM 18 (ướt) vụ Hè Thu','2026-07-10').sourceUrl,'https://giaca.nsvl.com.vn/Info.aspx?id=1072026102727281');
+assert.equal(surveyFor('Lúa OM 5454','2026-03-20').high,5800);
+assert.equal(surveyFor('Lúa OM 5451','2026-03-27').high,5700);
+assert.equal(surveyFor('Lúa OM 5454','2026-03-27'),undefined);
+assert.equal(surveyFor('Lúa ML','2026-09-07'),undefined);
+assert.equal(surveyFor('Lúa OM 18','2026-03-02'),undefined);
+assert.equal(surveyFor('Tôm sú loại 20','2026-01-30'),undefined);
+assert.equal(surveyFor('Xà lách xoong','2026-06-15'),undefined);
+assert.equal(surveyFor('Dừa Xiêm xanh','2026-05-22').value,170000);
+assert.equal(farm.filter(s=>s.unit==='đồng/chục'&&s.observations.length===90).length,3);
 const khoai=farm.find(s=>s.productKey==='sweetpotato');
 assert.equal(khoai.observations.length,85);
 assert.equal(khoai.observations[0].low,8000);

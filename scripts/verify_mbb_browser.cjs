@@ -222,6 +222,12 @@ await page.locator('#domesticBenchmarkHistory > summary').click();
 await page.locator('#domesticBenchmarkSelect').selectOption('wb-monthly-maize');
 await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticBenchmarkData canvas'));return ch?.data.labels[0]==='01/2026'&&ch.data.datasets[0].data.filter(v=>v!==null).length===11&&ch.data.datasets[0].spanGaps===false;});
 await product(0);await assertEmbed('lua-gao');
+await page.waitForFunction(()=>{
+ const c=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Lúa OM 18 (ướt) vụ Hè Thu"]');
+ const ch=c&&window.Chart?.getChart(c);
+ return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===23&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===6200;
+});
+
 await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Khoai lang trắng sữa'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),5);
 await page.waitForFunction(()=>{
  const c=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Khoai lang tím Nhật (loại xô)"]');
