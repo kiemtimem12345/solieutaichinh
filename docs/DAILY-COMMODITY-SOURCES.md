@@ -245,3 +245,9 @@ Giữ riêng chuỗi của Sở Công Thương Đắk Lắk và các phép quy �
 Bổ sung 44 giá từ 22 bản tin Báo Quân đội nhân dân, từ [01/09](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-1-9-gia-ca-phe-tang-1055486) đến [29/09](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-29-9-gia-ca-phe-tiep-tuc-di-ngang-1058709). Mỗi chuỗi đủ 30 ngày tháng 9, theo ngày đăng, đơn vị đồng/kg. [Bản tin 27/09](https://www.qdnd.vn/quoc-te/doi-song/ban-tin-nong-san-hom-nay-27-9-gia-ca-phe-tang-nhe-ho-tieu-on-dinh-1058502) được duyệt theo URL riêng vì nằm ở chuyên mục khác. Giữ riêng bảng của Sở Công Thương và chuỗi bình quân tháng.
 
 Cà phê có 153 mốc, còn 212 ngày trống. Hồ tiêu có 145 mốc, còn 220 ngày trống. Tổng 2.168 quan sát trong officialAgriHistory. Sau ghép còn 12 chuỗi một mốc. Các kỳ thiếu theo tháng không đổi.
+
+### Đắk Lắk · hoàn tất tháng 8/2026 theo bản tin ngày · 01/01/2027
+
+Bổ sung 44 giá từ 22 bản tin Báo Quân đội nhân dân, gồm [03/08](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-3-8-gia-ca-phe-tang-gia-ho-tieu-giam-1051828), [04/08](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-4-8-gia-ca-phe-giam-1051947) và [05/08](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-5-8-gia-ca-phe-chung-lai-ho-tieu-on-dinh-1052089) tra từ danh mục lưu trữ. Từng quan sát có liên kết riêng. Cà phê và hồ tiêu Đắk Lắk có đủ 31 ngày tháng 8, theo ngày đăng, đơn vị đồng/kg. Không quy thành giá bình quân tháng hoặc gộp với bảng của Sở Công Thương.
+
+Cà phê có 175 mốc, còn 190 ngày trống. Hồ tiêu có 167 mốc, còn 198 ngày trống. Tổng 2.212 quan sát trong officialAgriHistory. Sau ghép còn 12 chuỗi một mốc. Các kỳ thiếu theo tháng không đổi.
