@@ -378,7 +378,7 @@ Từ 66 bảng tại nông hộ của Trung tâm Khuyến nông Vĩnh Long, thê
 - Cá tra tại các công ty chế biến thêm 66, đạt 88 mốc. Không ghép sang địa bàn khác.
 - Khoai tím Nhật xô Mỹ Thuận, Tân Lược thêm 61, đạt 85 mốc. Biểu đồ giá cao nhất có 86 mốc sau quy đổi theo tạ 60 kg.
 - Ri6 xô Chợ Lách, Phụ Phụng thêm 21, đạt 22 mốc từ [08/05](https://giaca.nsvl.com.vn/Info.aspx?id=85202610958637) đến [20/07](https://giaca.nsvl.com.vn/Info.aspx?id=2072026101534626). An Bình vẫn chỉ có 04/05.
-- Khoai tím ngày 22, 25/05 và 15, 19, 22/06 chờ xác minh vì giá 49.000–80.000 có dấu hiệu lệch dòng với xà lách xoong và chanh. Không đảo giá. Hai bảng [17/08](https://giaca.nsvl.com.vn/Info.aspx?id=178202694929794) và [21/08](https://giaca.nsvl.com.vn/Info.aspx?id=218202610658328) cùng ghi 17/08 nhưng khác giá nên để trống. Các ngày 17/04, 09/10, 26/10 chưa rõ ngày khảo sát. Ngày 27/07 chỉ lấy một bảng.
+- Khoai tím ngày 22, 25/05 và 15, 19, 22/06 chờ xác minh vì giá 49.000–80.000 có dấu hiệu lệch dòng với xà lách xoong và chanh. Không đảo giá. Hai bảng [17/08](https://giaca.nsvl.com.vn/Info.aspx?id=178202694929794) và [21/08](https://giaca.nsvl.com.vn/Info.aspx?id=218202610658328) cùng ghi 17/08, xem kết quả đối chiếu từng dòng ngày 02/01/2027 bên dưới. Các ngày 17/04, 09/10, 26/10 chưa rõ ngày khảo sát. Ngày 27/07 chỉ lấy một bảng.
 - Còn rà các mặt hàng khác trong 66 bảng. Tổng nhúng Vĩnh Long 777 quan sát trên 35 chuỗi, 90 ngày. officialAgriHistory giữ 2.576 quan sát. Sau ghép còn 9 chuỗi một mốc gồm 8 chuỗi trong bảng và Ri6 An Bình. Bảng tháng thiếu giữ nguyên.
 
 ### Giá nông hộ Vĩnh Long năm 2026 · các mặt hàng còn lại trong 66 bảng
@@ -396,3 +396,11 @@ Bổ sung 15 giá trong [bản tin 6535 của Sở Công Thương Đắk Lắk](
 Giữ riêng hồ tiêu Đắk Lắk 139.000 đồng/kg của Sở và 138.500 đồng/kg của Báo Quân đội nhân dân. Ri6 ĐBSCL loại A 65.000–70.000 đồng/kg và loại B 58.000 đồng/kg không ghép với Ri6 xô theo xã. Những giá khác lấy trực tiếp từ các bảng mủ nước, điều tươi, ca cao, mắc ca, bơ, mật ong và cà phê.
 
 dakLakPriceBulletins có 1.693 giá trên 118 ngày. Sau khi ghép với dữ liệu gốc, cà phê và tiêu của Sở đều đạt 219 ngày, mỗi chuỗi còn 146 ngày chưa có mốc. officialAgriHistory giữ 2.576 quan sát, Vĩnh Long giữ 2.358. Còn 9 chuỗi một mốc, 44 dòng Vĩnh Long chờ xác minh và các khoảng trống trong bảng tháng.
+
+### Vĩnh Long · đối chiếu hai bảng cùng ghi 17/08/2026 ngày 02/01/2027
+
+[Bảng đăng ngày 17/08](https://giaca.nsvl.com.vn/Info.aspx?id=178202694929794) và [bảng đăng ngày 21/08](https://giaca.nsvl.com.vn/Info.aspx?id=218202610658328) đều ghi ngày khảo sát 17/08/2026. Đối chiếu từng dòng của hai ảnh gốc theo mặt hàng, địa bàn, quy cách, đơn vị và cả hai cận giá. Ghi một lần 19 dòng khớp hoàn toàn vào ngày 17/08, dùng URL bản đăng cùng ngày. Giữ dừa theo chục, các mặt hàng khác theo kg. Không tạo mốc 21/08.
+
+Tám dòng khác giá gồm lúa OM 18 và OM 5451 vụ Hè Thu, cá tra, heo hơi, mít Thái, xà lách xoong, khoai tím và tôm sú 20 con. Lúa ML chỉ có ở bảng đăng sau. Giữ trống cả 9 dòng này và không quy đổi khoai tím.
+
+Vĩnh Long có 2.377 quan sát trên 38 chuỗi, 91 ngày. Vẫn còn 44 dòng chờ xác minh trong 66 bảng trước đó. Các ngày 17/04, 09/10 và 26/10 chưa có ngày khảo sát rõ ràng. Sau ghép còn 9 chuỗi một mốc, bảng thiếu theo tháng giữ nguyên.

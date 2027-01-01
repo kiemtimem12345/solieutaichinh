@@ -229,7 +229,7 @@ assert.equal(highs.observations.find(o=>o.date==='2026-03-17').value,620000);
 assert.equal(highs.observations.find(o=>o.date==='2026-05-11').value,402000);
 assert.equal(highSeries(potatoMerge(combined)).observations.length,86);
 assert.equal(highSeries(market.officialAgriHistory).observations.length,1);
-assert.equal(farm.reduce((sum,s)=>sum+s.observations.length,0),2358);
+assert.equal(farm.reduce((sum,s)=>sum+s.observations.length,0),2377);
 for(const s of farm){
  assert.equal(officialValid(s).length,s.observations.length);
  assert.equal(new Set(s.observations.map(o=>o.date)).size,s.observations.length);
@@ -247,7 +247,7 @@ assert.equal(surveyFor('Lúa OM 18','2026-03-02'),undefined);
 assert.equal(surveyFor('Tôm sú loại 20','2026-01-30'),undefined);
 assert.equal(surveyFor('Xà lách xoong','2026-06-15'),undefined);
 assert.equal(surveyFor('Dừa Xiêm xanh','2026-05-22').value,170000);
-assert.equal(farm.filter(s=>s.unit==='đồng/chục'&&s.observations.length===90).length,3);
+assert.equal(farm.filter(s=>s.unit==='đồng/chục'&&s.observations.length===91).length,3);
 const khoai=farm.find(s=>s.productKey==='sweetpotato');
 assert.equal(khoai.observations.length,85);
 assert.equal(khoai.observations[0].low,8000);
@@ -276,7 +276,18 @@ for(const date of ['05-22','05-25','06-15','06-19','06-22']){
  assert.ok(!khoai.observations.some(o=>o.date==='2026-'+date));
  assert.ok(!highs.observations.some(o=>o.date==='2026-'+date));
 }
-assert.ok(farm.every(s=>!s.observations.some(o=>o.date==='2026-08-17')));
+// Only matching rows in the two bulletins dated 17 August.
+const aug17=farm.flatMap(s=>s.observations.filter(o=>o.date==='2026-08-17'));
+assert.equal(aug17.length,19);
+assert.ok(aug17.every(o=>o.sourceUrl==='https://giaca.nsvl.com.vn/Info.aspx?id=178202694929794'));
+assert.equal(surveyFor('Dừa Xiêm xanh','2026-08-17').value,75000);
+assert.equal(surveyFor('Tôm thẻ chân trắng loại 20','2026-08-17').low,148000);
+assert.equal(surveyFor('Cá điêu hồng','2026-08-17').high,47000);
+for(const name of ['Lúa ','Cá tra','Heo hơi','Mít Thái','Xà lách xoong','Khoai lang','Tôm sú loại 20']){
+ assert.ok(farm.filter(s=>s.name.startsWith(name)).every(s=>!s.observations.some(o=>o.date==='2026-08-17')));
+}
+assert.ok(farm.every(s=>!s.observations.some(o=>o.date==='2026-08-21')));
+assert.ok(!highs.observations.some(o=>o.date==='2026-08-17'));
 assert.equal(farm[0].observations.some(o=>o.date==='2026-01-16'),false);
 assert.equal(market.officialAgriHistory.find(s=>s.name.startsWith('Mít Thái siêu sớm')).observations.at(-1).low,35000);
 for(const series of market.officialAgriHistory){
