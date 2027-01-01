@@ -340,6 +340,18 @@ const materialChecks=[['steel','Thép Tây Đô cuộn D6','2026-07-31',14310],[
 for(const [key,name,date,value] of materialChecks)assert.ok(market.officialAgriHistory.some(s=>s.productKey===key&&s.name.startsWith(name)&&s.observations.some(o=>o.date===date&&o.value===value)),name);
 assert.ok(market.officialAgriHistory.some(s=>s.productKey==='fertilizer'&&s.name.startsWith('Kali · Hà Nội')&&s.observations.some(o=>o.date==='2026-12-21'&&o.low===12000&&o.high===13000)));
 const materialSample=market.officialAgriHistory.find(s=>s.name.startsWith('Thép Tây Đô cuộn D6'));
+assert.equal(materialSample.frequency,'monthly');
+assert.equal(materialSample.unit,'đồng/kg');
+assert.equal(new Set(materialSample.observations.map(o=>o.sourceUrl.split('#')[0])).size,11);
+assert.deepEqual(materialSample.observations.map(o=>o.value),[13360,13760,13760,14810,14810,14810,14310,14310,14310,14310,14310]);
+materialSample.observations.forEach((o,i)=>{
+ assert.equal(o.date,new Date(Date.UTC(2026,i+1,0)).toISOString().slice(0,10));
+ if(i<6){
+  assert.ok(o.sourceUrl.endsWith('#page='+[16,16,15,18,18,18][i]));
+  assert.ok(o.evidenceLocator.includes('STT '+[203,203,198,233,233,233][i]+', cột [5]'));
+ }
+});
+assert.equal(officialValid(materialSample,'2026-06-30').length,6);
 assert.equal(officialValid({...materialSample,observations:[{...materialSample.observations[0],sourceUrl:'https://kinhtexaydung.gov.vn.evil.example/a'}]}).length,0);
 const sampleRange=market.officialAgriHistory.find(s=>s.name.startsWith('Heo hơi · Đồng Nai'));
 assert.deepEqual(sampleRange.observations.map(o=>[o.low,o.high]),[[70000,72000],[65000,69000],[69000,70000],[68000,69000],[63000,67000],[60000,62000],[57000,60000],[57000,58000],[56000,57000],[54500,55500]]);
