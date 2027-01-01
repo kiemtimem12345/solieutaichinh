@@ -306,7 +306,7 @@ Ngày chưa có giá đơn theo bản tin QĐND tại Đắk Lắk năm 2026, t�
 |07|06, 26|Đủ|
 |08|Đủ|Đủ|
 |09|Đủ|Đủ|
-|10|14, 26|07, 14, 21, 23|
+|10|Đủ|07, 21, 23|
 |11|21|02, 15, 21, 25, 28, 29|
 |12|09, 10, 11, 12, 21, 24, 31|08, 09, 10, 12, 19, 21, 24, 31|
 
@@ -319,3 +319,9 @@ Bổ sung 20 giá tại phường Hạc Thành, Thanh Hóa từ 10 phụ lục t
 - Tổng 2.561 quan sát trong officialAgriHistory. Sau ghép còn 10 chuỗi một mốc, gồm 8 chuỗi trong bảng và 2 chuỗi Ri6 xô theo xã ở bảng nhúng.
 
 Bản tin Trung tâm tư vấn quy hoạch Thanh Hóa theo tháng năm 2026 gồm [T1](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-1-2026/), [T2](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-2-2026/), [T3](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-3-2026/), [T4](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-4-2026/), [T5](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-5-2026/), [T6](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-6-2026/), [T7](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-7-2026/), [T8](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-8-2026/), [T9](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-9-2026/), [T10](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-10-2026/), [T11](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-11-2026/), [T12](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-12-2026/).
+
+### Đắk Lắk · bổ sung bản tin tháng 10/2026 · 01/01/2027
+
+Đối chiếu bản tin Báo Quân đội nhân dân tại Đắk Lắk theo ngày đăng, đơn vị đồng/kg. [Ngày 14/10](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-14-10-gia-ca-phe-va-ho-tieu-tang-nhe-1060531) ghi cà phê 93.200, hồ tiêu 139.000. [Ngày 26/10](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-26-10-gia-ca-phe-tai-tay-nguyen-duoi-muc-90-000-dong-kg-1062056) ghi cà phê quanh 89.500, giữ nhãn xấp xỉ như các bản tin tháng 2–5. Giữ nguyên giá hồ tiêu 26/10 đã có. Các mức giá khớp bảng Sở Công Thương nhúng trong index.html, hai nguồn có chuỗi riêng trong app.js. Chỉ thêm ba mốc còn thiếu của báo.
+
+Cà phê đủ 31 ngày tháng 10, đạt 339/365 ngày năm 2026, còn thiếu 26. Hồ tiêu có 28 ngày tháng 10, thiếu 07, 21 và 23, đạt 335/365 ngày năm 2026, còn thiếu 30. Tổng 2.564 quan sát trong officialAgriHistory. Sau ghép còn 10 chuỗi một mốc. Các khoảng trống theo tháng không đổi.

@@ -256,7 +256,7 @@ for(const s of localizedFruit){assert.equal(officialValid(s).length,s.observatio
 assert.deepEqual(localizedFruit[0].observations.map(o=>o.value),[500000,300000]);assert.deepEqual(localizedFruit[4].observations.map(o=>[o.low,o.high]),[[5000,7000],[25000,30000]]);
 const newsAgri=market.officialAgriHistory.filter(s=>s.sourceName==='Báo Quân đội nhân dân · bản tin nông sản');
 assert.deepEqual(newsAgri.map(s=>s.productKey),['coffee','pepper']);
-const newsCounts={coffee:337,pepper:334};
+const newsCounts={coffee:339,pepper:335};
 for(const s of newsAgri){
  assert.equal(new Set(s.observations.map(o=>o.date)).size,s.observations.length);
  assert.equal(new Set(s.observations.map(o=>o.sourceUrl)).size,s.observations.length);
@@ -773,6 +773,18 @@ for(const date of ['2026-02-28','2026-07-31']){
 }
 
 for(const series of newsAgri){
+ const october=officialValid(series,'2026-10-31').filter(o=>o.date.startsWith('2026-10-'));
+ const isCoffee=series.productKey==='coffee';
+ assert.equal(october.length,isCoffee?31:28);
+ const mid=october.find(o=>o.date==='2026-10-14');
+ assert.equal(mid.value,isCoffee?93200:139000);
+ assert.ok(mid.sourceUrl.endsWith('14-10-gia-ca-phe-va-ho-tieu-tang-nhe-1060531'));
+ if(isCoffee){
+  const approx=october.find(o=>o.date==='2026-10-26');
+  assert.equal(approx.value,89500);
+  assert.match(approx.periodLabel,/xấp xỉ/);
+  assert.ok(approx.sourceUrl.endsWith('26-10-gia-ca-phe-tai-tay-nguyen-duoi-muc-90-000-dong-kg-1062056'));
+ }else assert.deepEqual(['07','21','23'].filter(d=>october.some(o=>o.date==='2026-10-'+d)),[]);
  const january=officialValid(series,'2026-01-31').filter(o=>o.date.startsWith('2026-01-'));
  assert.equal(january.length,series.productKey==='coffee'?26:27);
  const february=officialValid(series,'2026-02-28').filter(o=>o.date.startsWith('2026-02-'));
