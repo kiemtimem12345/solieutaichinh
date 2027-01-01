@@ -256,7 +256,7 @@ for(const s of localizedFruit){assert.equal(officialValid(s).length,s.observatio
 assert.deepEqual(localizedFruit[0].observations.map(o=>o.value),[500000,300000]);assert.deepEqual(localizedFruit[4].observations.map(o=>[o.low,o.high]),[[5000,7000],[25000,30000]]);
 const newsAgri=market.officialAgriHistory.filter(s=>s.sourceName==='Báo Quân đội nhân dân · bản tin nông sản');
 assert.deepEqual(newsAgri.map(s=>s.productKey),['coffee','pepper']);
-const newsCounts={coffee:224,pepper:219};
+const newsCounts={coffee:247,pepper:244};
 for(const s of newsAgri){
  assert.equal(new Set(s.observations.map(o=>o.date)).size,s.observations.length);
  assert.equal(new Set(s.observations.map(o=>o.sourceUrl)).size,s.observations.length);
@@ -431,6 +431,31 @@ for(const [day,coffee,pepper] of [
  ["11-27",69700,130000],
  ["12-14",69800,131500],
  ["12-26",75000,132500],
+ ["05-01",87600,144000],
+ ["05-02",86400,144000],
+ ["05-03",null,144000],
+ ["05-04",86500,144000],
+ ["05-05",85600,144000],
+ ["05-07",86000,144000],
+ ["05-08",87000,144000],
+ ["05-09",87500,144000],
+ ["05-11",87100,144000],
+ ["05-12",87000,144000],
+ ["05-14",87900,144000],
+ ["05-15",88900,144000],
+ ["05-16",87700,144000],
+ ["05-18",87700,144000],
+ ["05-19",87000,144000],
+ ["05-20",85300,142000],
+ ["05-21",86100,142000],
+ ["05-22",86000,142000],
+ ["05-23",86700,142000],
+ ["05-24",null,142000],
+ ["05-26",87600,142000],
+ ["05-27",87600,142000],
+ ["05-28",88500,142000],
+ ["05-30",89100,142000],
+ ["05-31",87300,142000],
  ["06-01",87300,142000],
  ["06-03",86700,139000],
  ["06-05",86000,139000],
@@ -628,6 +653,13 @@ for(const date of ['2026-02-28','2026-07-31']){
 }
 
 for(const series of newsAgri){
+ const may=officialValid(series,'2026-05-31').filter(o=>o.date.startsWith('2026-05-'));
+ const coffee=series.productKey==='coffee';
+ assert.equal(may.length,coffee?28:30);
+ assert.ok(!may.some(o=>o.date==='2026-05-25'));
+ for(const day of coffee?['08','11','12','14','15','16','18','19','20','27']:['12','18','19','22','26']){
+  assert.match(may.find(o=>o.date==='2026-05-'+day).periodLabel,/xấp xỉ/);
+ }
  const june=officialValid(series,'2026-06-30').filter(o=>o.date.startsWith('2026-06-'));
  assert.equal(june.length,series.productKey==='coffee'?29:30);
  if(series.productKey==='coffee')for(const day of ['03','06','16'])assert.match(june.find(o=>o.date==='2026-06-'+day).periodLabel,/xấp xỉ/);
