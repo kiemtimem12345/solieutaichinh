@@ -287,3 +287,26 @@ Năm 2026 có 299 mốc cà phê (thiếu 66 ngày) và 291 mốc hồ tiêu (th
 Bổ sung 38 giá Đắk Lắk (đồng/kg) từ 22 bản tin Báo Quân đội nhân dân theo ngày đăng. Giữ nhãn xấp xỉ cho 6 mức giá. Cà phê đạt 22/28 ngày tháng 2. Ngày 04, 12, 20 và 23 chỉ có giá theo địa bàn nhỏ hơn tỉnh, [16/02](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-gia-ca-phe-va-ho-tieu-duy-tri-o-muc-cao-1026530) tổng kết tuần trước, [26/02](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-26-2-gia-ca-phe-tang-manh-1027620) chưa rõ giá riêng Đắk Lắk. Hồ tiêu đạt 26/28 ngày. [12/02](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-12-2-gia-ca-phe-tang-gia-ho-tieu-giam-nhe-1025874) chỉ nêu mức giảm, [27/02](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-27-2-gia-ca-phe-duy-tri-da-tang-ho-tieu-tiep-tuc-giam-1027774) nêu khoảng giá theo chất lượng.
 
 Năm 2026 có 316 mốc cà phê (thiếu 49 ngày) và 312 mốc hồ tiêu (thiếu 53 ngày). Tổng 2.498 quan sát trong officialAgriHistory. Sau ghép còn 12 chuỗi một mốc, bảng thiếu theo tháng không đổi.
+
+### Đắk Lắk · bản tin tháng 1/2026 · 01/01/2027
+
+Bổ sung 43 giá Đắk Lắk (đồng/kg) từ 23 bản tin Báo Quân đội nhân dân theo ngày đăng. Cà phê đạt 26/31 ngày tháng 1, thiếu 11, 12, 13, 24 và 25. Hồ tiêu đạt 27/31 ngày, thiếu 11, 13, 26 và 28. Chưa xác minh được ngày 11. [Ngày 13/01](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-13-1-gia-ca-phe-ho-tieu-di-ngang-1021293) chỉ có khoảng giá hồ tiêu và không có giá cà phê đơn của tỉnh. Ngày 12 và 24 chỉ có giá cà phê theo địa bàn nhỏ hơn tỉnh. Không lấy giá hồ tiêu từ liên kết [25/01](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-25-1-gia-ho-tieu-cham-moc-150-000-dong-1023023) trong bài [26/01](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-26-1-gia-ca-phe-neo-cao-1023062) làm giá ngày 26.
+
+Năm 2026 có 337 mốc cà phê (thiếu 28 ngày) và 334 mốc hồ tiêu (thiếu 31 ngày). Tổng 2.541 quan sát trong officialAgriHistory. Sau ghép còn 12 chuỗi một mốc, bảng thiếu theo tháng không đổi.
+
+Ngày chưa có giá đơn theo bản tin QĐND tại Đắk Lắk năm 2026, tách khỏi các chuỗi của Sở Công Thương.
+
+|Tháng|Cà phê|Hồ tiêu|
+|---|---|---|
+|01|11, 12, 13, 24, 25|11, 13, 26, 28|
+|02|04, 12, 16, 20, 23, 26|12, 27|
+|03|14|09, 14, 25|
+|04|Đủ|20, 29, 30|
+|05|03, 24, 25|25|
+|06|27|Đủ|
+|07|06, 26|Đủ|
+|08|Đủ|Đủ|
+|09|Đủ|Đủ|
+|10|14, 26|07, 14, 21, 23|
+|11|21|02, 15, 21, 25, 28, 29|
+|12|09, 10, 11, 12, 21, 24, 31|08, 09, 10, 12, 19, 21, 24, 31|
