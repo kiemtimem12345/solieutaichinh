@@ -261,7 +261,7 @@ assert.deepEqual(avocado.map(s=>[s.observations.at(-1).low,s.observations.at(-1)
 assert.deepEqual(avocado.map(s=>[s.observations.find(o=>o.date==='2026-08-07').low,s.observations.find(o=>o.date==='2026-08-07').high]),[[18000,35000],[25000,40000],[20000,35000],[35000,55000],[35000,55000]]);
 
 const addedCommodity=market.officialAgriHistory.filter(s=>s.productKey==='honey'||s.productKey==='mango'||(['banana','coconut','chili'].includes(s.productKey)&&s.frequency==='bulletin'&&!s.sourceName.includes('giá tham khảo theo bản tin'))||(['coffee','pepper','durian'].includes(s.productKey)&&s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'));
-assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',100],['honey',100],['coffee',101],['pepper',101],['durian',58],['durian',12],['durian',54],['durian',16],['mango',20],['mango',5],['banana',2],['coconut',3],['chili',1]]);
+assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',100],['honey',100],['coffee',101],['pepper',101],['durian',58],['durian',12],['durian',54],['durian',16],['mango',21],['mango',5],['banana',2],['coconut',3],['chili',1]]);
 assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=2018);
 for(const s of addedCommodity){
  assert.equal(officialValid(s).length,s.observations.length);
@@ -278,8 +278,8 @@ assert.deepEqual(addedCommodity[9].observations.map(o=>o.value),[24136,25800,125
 assert.equal(addedCommodity[11].unit,'đồng/chục 12 trái');
 assert.deepEqual(addedCommodity.slice(-3).map(s=>[s.observations[0].low,s.observations[0].high]),[[16000,18000],[35000,70000],[20000,25000]]);
 const marketFruitBulletins=market.officialAgriHistory.filter(s=>s.name.endsWith('bình quân tuần (mốc bản tin)'));
-assert.deepEqual(marketFruitBulletins.map(s=>[s.productKey,s.observations.length]),[['mango',20],['watermelon',23],['vegetables',25],['durian',21],['dragonfruit',20]]);
-for(const [key,first,last] of [['watermelon',9722,8833],['vegetables',11000,9500],['durian',61417,56500],['dragonfruit',17500,14500]]){const s=marketFruitBulletins.find(x=>x.productKey===key);assert.equal(s.observations[0].value,first);assert.equal(s.observations.at(-1).value,last);assert.ok(s.observations.every(o=>o.periodLabel.includes('Bản tin tuần')));}
+assert.deepEqual(marketFruitBulletins.map(s=>[s.productKey,s.observations.length]),[['mango',21],['watermelon',23],['vegetables',25],['durian',23],['dragonfruit',23]]);
+for(const [key,first,last] of [['watermelon',9722,8833],['vegetables',11000,9500],['durian',62333,56500],['dragonfruit',19000,14500]]){const s=marketFruitBulletins.find(x=>x.productKey===key);assert.equal(s.observations[0].value,first);assert.equal(s.observations.at(-1).value,last);assert.ok(s.observations.every(o=>o.periodLabel.includes('Bản tin tuần')));}
 for(const [key,value] of [['watermelon',8750],['durian',54833],['dragonfruit',14000]])assert.ok(market.officialAgriHistory.some(s=>s.productKey===key&&s.frequency==='weekly'&&s.observations.some(o=>o.date==='2026-10-09'&&o.periodStart==='2026-10-05'&&o.value===value)));
 const localizedFruit=market.officialAgriHistory.filter(s=>['Báo Vĩnh Long và VOV · giá tham khảo theo bản tin','Báo Đồng Tháp và VOV · giá tham khảo theo bản tin','TTXVN và VOV · giá tham khảo theo bản tin','Báo Vĩnh Long · dẫn Sở Nông nghiệp và Môi trường','Đài Tiếng nói Việt Nam · giá tham khảo theo bản tin','Báo Công Thương · giá tham khảo theo bản tin','Báo Công Thương và Báo Cần Thơ · giá tham khảo theo bản tin'].includes(s.sourceName));
 assert.deepEqual(localizedFruit.map(s=>[s.productKey,s.observations.length]),[['sweetpotato',2],['sweetpotato',2],['sweetpotato',1],['sweetpotato',1],['jackfruit',2],['jackfruit',2],['jackfruit',2],['jackfruit',2],['chili',2],['mangosteen',1],['coconut',4],['coconut',2]]);
@@ -457,6 +457,21 @@ for(const s of market.officialAgriHistory.filter(s=>s.name.includes('Báo Quân 
 }
 
 const riceCards=['Jasmine','IR50404','OM9764'].map(variety=>market.officialAgriHistory.find(s=>s.name==='Lúa '+variety+' khô · ĐBSCL · bình quân tuần'));
+for(const [date,week,prices] of [
+ ['2026-01-05',1,{durian:62333,dragonfruit:19000}],
+ ['2026-02-02',5,{mango:25667,dragonfruit:24000}],
+ ['2026-04-13',14,{durian:76833,dragonfruit:13500}]
+]){
+ for(const [key,value] of Object.entries(prices)){
+  const s=marketFruitBulletins.find(s=>s.productKey===key);
+  assert.equal(s.unit,'đồng/kg');
+  assert.equal(s.frequency,'bulletin');
+  const o=officialValid(s,date).find(o=>o.date===date);
+  assert.equal(o.value,value);
+  assert.ok(o.periodLabel.startsWith('Bản tin tuần '+week+' · '));
+  assert.ok(decodeURIComponent(o.sourceUrl).endsWith('Báo cáo Rau quả số '+String(week).padStart(2,'0')+'_2026'+(week===1?'(1)':'')+'.pdf#page=4'));
+ }
+}
 const fruitCards=['watermelon','vegetables','durian','dragonfruit'].map(key=>marketFruitBulletins.find(s=>s.productKey===key));
 for(const [series,date,week,values] of [
  [riceCards,'2026-09-28',37,[7500,6820,7267]],
