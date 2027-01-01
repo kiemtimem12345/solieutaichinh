@@ -256,7 +256,7 @@ for(const s of localizedFruit){assert.equal(officialValid(s).length,s.observatio
 assert.deepEqual(localizedFruit[0].observations.map(o=>o.value),[500000,300000]);assert.deepEqual(localizedFruit[4].observations.map(o=>[o.low,o.high]),[[5000,7000],[25000,30000]]);
 const newsAgri=market.officialAgriHistory.filter(s=>s.sourceName==='Báo Quân đội nhân dân · bản tin nông sản');
 assert.deepEqual(newsAgri.map(s=>s.productKey),['coffee','pepper']);
-const newsCounts={coffee:299,pepper:291};
+const newsCounts={coffee:316,pepper:312};
 for(const s of newsAgri){
  assert.equal(new Set(s.observations.map(o=>o.date)).size,s.observations.length);
  assert.equal(new Set(s.observations.map(o=>o.sourceUrl)).size,s.observations.length);
@@ -431,6 +431,29 @@ for(const [day,coffee,pepper] of [
  ["11-27",69700,130000],
  ["12-14",69800,131500],
  ["12-26",75000,132500],
+ ["02-03",101000,152000],
+ ["02-04",null,152000],
+ ["02-05",95500,151000],
+ ["02-06",94700,151000],
+ ["02-07",95800,150500],
+ ["02-08",94800,150500],
+ ["02-09",94800,150500],
+ ["02-10",95800,150500],
+ ["02-12",null,null],
+ ["02-13",95500,150500],
+ ["02-14",97500,150500],
+ ["02-15",97500,150500],
+ ["02-16",null,150500],
+ ["02-18",97700,151000],
+ ["02-20",null,151000],
+ ["02-21",97700,151000],
+ ["02-22",97700,151000],
+ ["02-23",null,151000],
+ ["02-24",93700,151000],
+ ["02-25",93400,152000],
+ ["02-26",null,151000],
+ ["02-27",97000,null],
+ ["02-28",96000,148000],
  ["03-01",96000,148000],
  ["03-02",96000,148000],
  ["03-04",96200,146000],
@@ -626,7 +649,8 @@ for(const [day,coffee,pepper] of [
  newsAgri.forEach((s,i)=>{
   const row=s.observations.find(o=>o.date==='2026-'+day);
   assert.equal(row?.value??null,[coffee,pepper][i]);
-  if(day==='03-24')assert.equal(row.sourceUrl,'https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-gia-ca-phe-ho-tieu-di-ngang-1031702');
+  if(row&&day==='02-16')assert.equal(row.sourceUrl,'https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-gia-ca-phe-va-ho-tieu-duy-tri-o-muc-cao-1026530');
+  else if(day==='03-24')assert.equal(row.sourceUrl,'https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-gia-ca-phe-ho-tieu-di-ngang-1031702');
   else if(row)assert.ok(row.sourceUrl.includes('hom-nay-'+day.split('-').reverse().map(Number).join('-')+'-'));
  });
 }
@@ -706,6 +730,11 @@ for(const date of ['2026-02-28','2026-07-31']){
 }
 
 for(const series of newsAgri){
+ const february=officialValid(series,'2026-02-28').filter(o=>o.date.startsWith('2026-02-'));
+ assert.equal(february.length,series.productKey==='coffee'?22:26);
+ for(const day of series.productKey==='coffee'?['03','05','06','10','14']:['05']){
+  assert.match(february.find(o=>o.date==='2026-02-'+day).periodLabel,/xấp xỉ/);
+ }
  const march=officialValid(series,'2026-03-31').filter(o=>o.date.startsWith('2026-03-'));
  assert.equal(march.length,series.productKey==='coffee'?30:28);
  assert.ok(!march.some(o=>o.date==='2026-03-14'));
