@@ -226,12 +226,12 @@ await product(4);assert.ok((await page.locator('#domesticOfficialHistory').inner
 await page.waitForFunction(()=>{
  const c=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Khoai lang tím Nhật (loại xô)"]');
  const ch=c&&window.Chart?.getChart(c);
- return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===24&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===11600;
+ return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===85&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===11600;
 });
 await page.waitForFunction(()=>{
  const c=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Khoai lang tím Nhật loại xô"]');
  const values=c&&window.Chart?.getChart(c)?.data.datasets[0].data.filter(v=>v!==null);
- return values?.length===25&&values.at(-1)===696000;
+ return values?.length===86&&values.at(-1)===696000;
 });
 await group('fruit');assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Trái cây');
 assert.equal(await productCount(),9);await assertEmbed('trai-cay');assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Bưởi da xanh · Hà Nội'));await product(1);await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===215&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===18000&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===35000&&ch.data.datasets.every(d=>d.showLine&&d.spanGaps&&d.data.includes(null));});assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),5);await product(2);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dưa hấu · Hà Nội'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),6);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dưa hấu · Cà Mau'));
