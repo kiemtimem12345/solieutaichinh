@@ -380,3 +380,11 @@ Từ 66 bảng tại nông hộ của Trung tâm Khuyến nông Vĩnh Long, thê
 - Ri6 xô Chợ Lách, Phụ Phụng thêm 21, đạt 22 mốc từ [08/05](https://giaca.nsvl.com.vn/Info.aspx?id=85202610958637) đến [20/07](https://giaca.nsvl.com.vn/Info.aspx?id=2072026101534626). An Bình vẫn chỉ có 04/05.
 - Khoai tím ngày 22, 25/05 và 15, 19, 22/06 chờ xác minh vì giá 49.000–80.000 có dấu hiệu lệch dòng với xà lách xoong và chanh. Không đảo giá. Hai bảng [17/08](https://giaca.nsvl.com.vn/Info.aspx?id=178202694929794) và [21/08](https://giaca.nsvl.com.vn/Info.aspx?id=218202610658328) cùng ghi 17/08 nhưng khác giá nên để trống. Các ngày 17/04, 09/10, 26/10 chưa rõ ngày khảo sát. Ngày 27/07 chỉ lấy một bảng.
 - Còn rà các mặt hàng khác trong 66 bảng. Tổng nhúng Vĩnh Long 777 quan sát trên 35 chuỗi, 90 ngày. officialAgriHistory giữ 2.576 quan sát. Sau ghép còn 9 chuỗi một mốc gồm 8 chuỗi trong bảng và Ri6 An Bình. Bảng tháng thiếu giữ nguyên.
+
+### Giá nông hộ Vĩnh Long năm 2026 · các mặt hàng còn lại trong 66 bảng
+
+Đã đối chiếu 66 bảng giá tại nông hộ của Trung tâm Khuyến nông Vĩnh Long từ [23/01](https://giaca.nsvl.com.vn/Info.aspx?id=2312026101747381) đến [27/11](https://giaca.nsvl.com.vn/Info.aspx?id=2711202695635476). Trong 1.773 dòng, giữ nguyên 148 mốc đã có, thêm 1.581 mốc trên 34 chuỗi và để trống 44 dòng chờ xác minh.
+
+- Giữ dừa theo chục, các mặt hàng khác theo kg. Tách nghêu, tôm theo cỡ và địa bàn. Tách lúa OM 5454 và OM 5451. Bổ sung riêng vụ Hè Thu cho OM 18 và OM 5451 từ [10/07](https://giaca.nsvl.com.vn/Info.aspx?id=1072026102727281), mỗi giống 23 mốc. Lúa ML tròn ướt vụ Hè Thu có 10 mốc.
+- Chưa dùng 30 dòng từ nhãn đến chanh ở năm bảng 22, 25/05 và 15, 19, 22/06 có dấu hiệu lệch giá. Bốn dòng lúa 02 và 06/03 thiếu đơn vị. Mười giá ghi số chưa rõ gồm tôm sú 20 con ngày 23 và 30/01, cam sành 30/01, chanh không hạt 01 và 05/06, xà lách xoong 29/06 và 30/10, lúa ML 07, 11 và 14/09.
+- vinhLongFarmPrices có 2.358 quan sát trên 38 chuỗi và 90 ngày. Giữ nguyên 2.576 quan sát trong officialAgriHistory và các phép quy đổi. Sau ghép còn 9 chuỗi một mốc, gồm 8 chuỗi trong bảng và Ri6 xô An Bình. Các ngày chưa rõ ở checkpoint trước và bảng thiếu theo tháng vẫn giữ nguyên.
