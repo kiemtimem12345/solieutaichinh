@@ -256,14 +256,14 @@ for(const s of localizedFruit){assert.equal(officialValid(s).length,s.observatio
 assert.deepEqual(localizedFruit[0].observations.map(o=>o.value),[500000,300000]);assert.deepEqual(localizedFruit[4].observations.map(o=>[o.low,o.high]),[[5000,7000],[25000,30000]]);
 const newsAgri=market.officialAgriHistory.filter(s=>s.sourceName==='Báo Quân đội nhân dân · bản tin nông sản');
 assert.deepEqual(newsAgri.map(s=>s.productKey),['coffee','pepper']);
-const newsCounts={coffee:131,pepper:123};
+const newsCounts={coffee:153,pepper:145};
 for(const s of newsAgri){
  assert.equal(new Set(s.observations.map(o=>o.date)).size,s.observations.length);
  assert.equal(new Set(s.observations.map(o=>o.sourceUrl)).size,s.observations.length);
  assert.equal(s.unit,'đồng/kg');assert.equal(s.frequency,'bulletin');assert.equal(s.observations.length,newsCounts[s.productKey]);
  assert.equal(new Set(s.observations.map(o=>o.date.slice(0,7))).size,12);
  assert.equal(s.observations[0].date,'2026-01-01');assert.equal(s.observations.at(-1).date,'2026-12-30');
- assert.ok(s.observations.every(o=>o.sourceUrl.startsWith('https://www.qdnd.vn/kinh-te/tin-tuc/')&&o.evidenceLocator.includes('không xác nhận ngày giao dịch')));
+ assert.ok(s.observations.every(o=>(o.sourceUrl.startsWith('https://www.qdnd.vn/kinh-te/tin-tuc/')||(o.date==='2026-09-27'&&o.sourceUrl==='https://www.qdnd.vn/quoc-te/doi-song/ban-tin-nong-san-hom-nay-27-9-gia-ca-phe-tang-nhe-ho-tieu-on-dinh-1058502'))&&o.evidenceLocator.includes('không xác nhận ngày giao dịch')));
  assert.equal(officialValid({...s,observations:[{...s.observations[0],sourceUrl:'https://www.qdnd.vn.evil.example/kinh-te/tin-tuc/x'}]}).length,0);
  assert.equal(officialValid({...s,observations:[{...s.observations[0],sourceUrl:'https://www.qdnd.vn/quang-cao/x'}]}).length,0);
  assert.equal(officialValid(s,'2026-12-29').length,newsCounts[s.productKey]-1);
@@ -431,6 +431,28 @@ for(const [day,coffee,pepper] of [
  ["11-27",69700,130000],
  ["12-14",69800,131500],
  ["12-26",75000,132500],
+ ["09-01",95500,136500],
+ ["09-05",93700,136500],
+ ["09-06",94700,136500],
+ ["09-07",94700,136500],
+ ["09-08",94700,136500],
+ ["09-09",94200,136500],
+ ["09-10",95500,140000],
+ ["09-11",95500,140000],
+ ["09-12",95800,140000],
+ ["09-13",95200,140000],
+ ["09-16",95400,140000],
+ ["09-18",94200,139000],
+ ["09-19",93600,139000],
+ ["09-20",93600,140000],
+ ["09-21",93600,139000],
+ ["09-22",93600,139000],
+ ["09-23",92800,139000],
+ ["09-24",91800,138000],
+ ["09-25",92800,138000],
+ ["09-26",92500,138000],
+ ["09-27",93600,138000],
+ ["09-29",93600,138000],
  ["10-01",93600,138500],
  ["10-02",94600,138500],
  ["10-03",93800,138500],
@@ -529,4 +551,11 @@ for(const date of ['2026-02-28','2026-07-31']){
  const row=officialValid(canThoHog,'2026-12-31').find(o=>o.date===date);
  assert.ok(row.sourceUrl.startsWith('https://thongkecantho.nso.gov.vn/storage/manager/news/'));
  assert.ok(row.sourceUrl.endsWith('.pdf#page=5'));
+}
+
+for(const series of newsAgri){
+ const september=officialValid(series,'2026-09-30').filter(o=>o.date.startsWith('2026-09-'));
+ assert.equal(september.length,30);
+ assert.equal(september[26].sourceUrl,'https://www.qdnd.vn/quoc-te/doi-song/ban-tin-nong-san-hom-nay-27-9-gia-ca-phe-tang-nhe-ho-tieu-on-dinh-1058502');
+ assert.equal(officialValid({...series,observations:[{...september[26],sourceUrl:september[26].sourceUrl+'-other'}]}).length,0);
 }
