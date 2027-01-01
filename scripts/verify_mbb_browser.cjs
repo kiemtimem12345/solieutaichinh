@@ -146,7 +146,15 @@ const assertEmbed=async slug=>{
  assert.ok((await page.locator('#domesticCommodityFrame').getAttribute('src')).endsWith('/gia-'+slug+'-hom-nay'));
  assert.ok(await page.locator('#domesticFoodReference').isHidden());
 };
-await group('metals');await assertEmbed('thep');assert.equal(await page.locator('#domesticCategoryLinks a').count(),2);
+async function checkTayDo(label,expected){
+ await page.waitForFunction(({label,expected})=>{
+  const c=Array.from(document.querySelectorAll('#domesticOfficialHistory canvas')).find(el=>el.getAttribute('aria-label')?.includes(label));
+  const data=c&&window.Chart?.getChart(c)?.data;
+  const dateLabel=new Intl.DateTimeFormat('vi-VN',{dateStyle:'medium'}).format(new Date(2026,11,31));
+  return data?.datasets[0].data[data.labels.indexOf(dateLabel)]===expected;
+ },{label,expected});
+}
+await group('metals');await assertEmbed('thep');await checkTayDo('Thép Tây Đô cuộn D6',14310);assert.equal(await page.locator('#domesticCategoryLinks a').count(),2);
 await group('energy');await assertEmbed('xang-dau');assert.equal(await productCount(),3);
 const energyCounts=()=>page.locator('#domesticOfficialHistory canvas').evaluateAll(list=>list.map(c=>window.Chart.getChart(c).data.datasets[0].data.filter(Number.isFinite).length));
 assert.deepEqual(await energyCounts(),[61,30,62,62,29,20,251,249]);
@@ -179,7 +187,7 @@ for(const [i,slug,label] of [[0,'phan-bon','Urê Cà Mau'],[1,'xi-mang','Xi măn
  assert.ok(await page.locator('#domesticOfficialHistory').isVisible());
  assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes(label));
 }
-await group('materials');await product(1);await assertEmbed('xi-mang');
+await group('materials');await product(1);await assertEmbed('xi-mang');await checkTayDo('Xi măng Tây Đô PCB40',80000);
 assert.equal(await page.locator('#hang-hoa [data-domestic-category="overview"]').count(),0);
 assert.equal(await page.locator('#hang-hoa [data-domestic-category]').count(),8);
 await group('meat-seafood');
