@@ -256,7 +256,7 @@ for(const s of localizedFruit){assert.equal(officialValid(s).length,s.observatio
 assert.deepEqual(localizedFruit[0].observations.map(o=>o.value),[500000,300000]);assert.deepEqual(localizedFruit[4].observations.map(o=>[o.low,o.high]),[[5000,7000],[25000,30000]]);
 const newsAgri=market.officialAgriHistory.filter(s=>s.sourceName==='Báo Quân đội nhân dân · bản tin nông sản');
 assert.deepEqual(newsAgri.map(s=>s.productKey),['coffee','pepper']);
-const newsCounts={coffee:247,pepper:244};
+const newsCounts={coffee:272,pepper:266};
 for(const s of newsAgri){
  assert.equal(new Set(s.observations.map(o=>o.date)).size,s.observations.length);
  assert.equal(new Set(s.observations.map(o=>o.sourceUrl)).size,s.observations.length);
@@ -431,6 +431,31 @@ for(const [day,coffee,pepper] of [
  ["11-27",69700,130000],
  ["12-14",69800,131500],
  ["12-26",75000,132500],
+ ["04-01",87500,141000],
+ ["04-05",89200,139000],
+ ["04-06",89200,139000],
+ ["04-07",89200,139000],
+ ["04-09",85200,139500],
+ ["04-10",85800,139000],
+ ["04-11",85500,139500],
+ ["04-12",85700,139500],
+ ["04-13",85700,139500],
+ ["04-14",86000,139500],
+ ["04-15",86500,140000],
+ ["04-17",88300,141000],
+ ["04-18",87000,141000],
+ ["04-19",85000,141000],
+ ["04-20",85000,null],
+ ["04-21",85300,141000],
+ ["04-22",87300,141000],
+ ["04-23",86800,142000],
+ ["04-24",87800,142000],
+ ["04-25",89300,142000],
+ ["04-26",88000,142000],
+ ["04-27",88000,142000],
+ ["04-28",88000,142000],
+ ["04-29",87000,null],
+ ["04-30",88600,null],
  ["05-01",87600,144000],
  ["05-02",86400,144000],
  ["05-03",null,144000],
@@ -653,6 +678,11 @@ for(const date of ['2026-02-28','2026-07-31']){
 }
 
 for(const series of newsAgri){
+ const april=officialValid(series,'2026-04-30').filter(o=>o.date.startsWith('2026-04-'));
+ assert.equal(april.length,series.productKey==='coffee'?30:27);
+ for(const day of series.productKey==='coffee'?['09','13','18','19','23']:['06']){
+  assert.match(april.find(o=>o.date==='2026-04-'+day).periodLabel,/xấp xỉ/);
+ }
  const may=officialValid(series,'2026-05-31').filter(o=>o.date.startsWith('2026-05-'));
  const coffee=series.productKey==='coffee';
  assert.equal(may.length,coffee?28:30);
