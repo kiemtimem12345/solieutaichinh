@@ -257,18 +257,6 @@ await page.waitForFunction(()=>{
 });
 await group('fruit');assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Trái cây');
 assert.equal(await productCount(),9);await assertEmbed('trai-cay');assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Bưởi da xanh · Hà Nội'));await product(1);await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===216&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===18000&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===35000&&ch.data.datasets.every(d=>d.showLine&&d.spanGaps&&d.data.includes(null));});assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),5);await product(2);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dưa hấu · Hà Nội'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),6);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dưa hấu · Cà Mau'));
-await product(5);
-await page.waitForFunction(()=>{
- const charts=Array.from(document.querySelectorAll('#domesticOfficialHistory canvas'));
- const matches=(name,month,low,high)=>{
-  const canvas=charts.find(c=>c.getAttribute('aria-label')?.startsWith(name));
-  const data=canvas&&window.Chart?.getChart(canvas)?.data;
-  if(!data)return false;
-  const i=data.labels.indexOf(new Intl.DateTimeFormat('vi-VN',{dateStyle:'medium'}).format(new Date(2026,month-1,9)));
-  return data.datasets[0].data[i]===low&&data.datasets[1].data[i]===high;
- };
- return matches('Mít ruột đỏ · Đồng Tháp',11,25000,30000)&&matches('Mít Thái siêu sớm · Đồng Tháp',10,40000,40000);
-});
 await product(6);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());
 const dragonRows=JSON.parse(require('node:fs').readFileSync('data/market-prices.json','utf8')).agriPriceHistory.find(s=>s.id==='bgns-dragonfruit').observations;
 assert.deepEqual(dragonRows.filter(o=>o.date<='2026-12-30').map(o=>[o.date,o.low,o.high]),[['2026-12-27',11000,11000],['2026-12-28',11000,12000],['2026-12-30',10000,11000]]);
@@ -285,7 +273,19 @@ assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes(
  await page.waitForFunction(()=>{const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label').includes('Chuối già · ĐBSCL'));const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='5000,5000,5000'&&ch.data.datasets[0].data.includes(null);});assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Chuối sim · ĐBSCL'));assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Chuối · Cà Mau'));
 await product(3);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dừa khô nguyên liệu'));assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('đồng/chục 12 trái'));
 await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Măng cụt bán xô'));
-await product(5);await page.waitForFunction(()=>{const c=document.querySelector('#domesticOfficialHistory canvas');const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='5000,25000'&&ch.data.datasets[1].data.filter(v=>v!==null).join(',')==='7000,30000'&&ch.data.datasets.every(d=>d.spanGaps&&d.data.includes(null));});
+await product(5);
+await page.waitForFunction(()=>{
+ const charts=Array.from(document.querySelectorAll('#domesticOfficialHistory canvas'));
+ const matches=(name,month,low,high)=>{
+  const canvas=charts.find(c=>c.getAttribute('aria-label')?.startsWith(name));
+  const data=canvas&&window.Chart?.getChart(canvas)?.data;
+  if(!data)return false;
+  const i=data.labels.indexOf(new Intl.DateTimeFormat('vi-VN',{dateStyle:'medium'}).format(new Date(2026,month-1,9)));
+  return data.datasets[0].data[i]===low&&data.datasets[1].data[i]===high;
+ };
+ return matches('Mít ruột đỏ · Đồng Tháp',11,25000,30000)&&matches('Mít Thái siêu sớm · Đồng Tháp',10,40000,40000);
+});
+await page.waitForFunction(()=>{const c=document.querySelector('#domesticOfficialHistory canvas');const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='5000,25000,25000'&&ch.data.datasets[1].data.filter(v=>v!==null).join(',')==='7000,30000,30000'&&ch.data.datasets.every(d=>d.spanGaps&&d.data.includes(null));});
 await product(8);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());assert.ok(await page.locator('#domesticAgriHistory').isHidden());
 await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===1&&ch.data.datasets[0].data.filter(v=>v!==null).length===21&&ch.data.datasets[0].data.includes(25667)&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===23500&&ch.data.datasets[0].data.includes(null)&&ch.data.datasets[0].showLine;});assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),3);
 await group('agriculture');assert.equal(await productCount(),9);
