@@ -275,3 +275,9 @@ Năm 2026 có 247 mốc cà phê (thiếu 118 ngày) và 244 mốc hồ tiêu (t
 Bổ sung 47 giá Đắk Lắk (đồng/kg) từ 25 bản tin Báo Quân đội nhân dân theo ngày đăng. Giữ nhãn xấp xỉ cho 6 mức giá. Cà phê đủ 30/30 ngày tháng 4, hồ tiêu đạt 27/30. Các bản tin [20/04](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-20-4-gia-ca-phe-giam-ho-tieu-phuc-hoi-nhe-lua-gao-di-ngang-1035878), [29/04](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-29-4-gia-ca-phe-giam-nhe-1037301) và [30/04](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-30-4-gia-ca-phe-tang-manh-1037503) chưa có giá hồ tiêu riêng cho Đắk Lắk.
 
 Năm 2026 có 272 mốc cà phê (thiếu 93 ngày) và 266 mốc hồ tiêu (thiếu 99 ngày). Tổng 2.408 quan sát trong officialAgriHistory. Sau ghép còn 12 chuỗi một mốc, bảng thiếu theo tháng không đổi. [Bài đăng ngày 05/05 tại Vĩnh Long](https://giaca.nsvl.com.vn/Info.aspx?id=55202614515154) dẫn lại bản tin Báo Cần Thơ 30/04, không tạo mốc măng cụt mới.
+
+### Đắk Lắk · bản tin tháng 3/2026 · 01/01/2027
+
+Bổ sung 52 giá Đắk Lắk (đồng/kg) từ 27 bản tin Báo Quân đội nhân dân theo ngày đăng. Giữ nhãn xấp xỉ cho 5 mức giá. Cà phê đạt 30/31 ngày tháng 3, hồ tiêu đạt 28/31. Chưa xác minh được bản tin 14/03. Các bản tin [09/03](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-9-3-gia-ca-phe-di-ngang-ho-tieu-tang-nhe-1029372) và [25/03](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-25-3-gia-ca-phe-giam-lua-gao-lang-song-ho-tieu-on-dinh-1031857) chưa có giá hồ tiêu riêng cho Đắk Lắk. [Bản tin 24/03](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-gia-ca-phe-ho-tieu-di-ngang-1031702) có ngày trong bài nhưng không có ngày trong URL, kiểm thử bằng đường dẫn chính xác.
+
+Năm 2026 có 299 mốc cà phê (thiếu 66 ngày) và 291 mốc hồ tiêu (thiếu 74 ngày). Tổng 2.460 quan sát trong officialAgriHistory. Sau ghép còn 12 chuỗi một mốc, bảng thiếu theo tháng không đổi.
