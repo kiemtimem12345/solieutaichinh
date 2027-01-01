@@ -328,7 +328,7 @@ Cà phê đủ 31 ngày tháng 10, đạt 339/365 ngày năm 2026, còn thiếu 
 
 ### Đắk Lắk · rà soát bảng giá tháng 6–12/2026 · 01/01/2027
 
-Bổ sung 311 mốc trên 16 chuỗi từ 21 bảng giá gốc của Sở Công Thương Đắk Lắk. Dùng ngày ở tiêu đề, trong đó bản 30/07 đăng 03/08 và bản 05/08 đăng 04/08. Ngày 12/06 khớp ngày đăng và URL dù tiêu đề thừa một dấu gạch chéo. Bỏ qua tiêu đề ghi sai năm 13/10/226.
+Bổ sung 311 mốc trên 16 chuỗi từ 21 bảng giá gốc của Sở Công Thương Đắk Lắk. Dùng ngày ở tiêu đề, trong đó bản 30/07 đăng 03/08 và bản 05/08 đăng 04/08. Ngày 12/06 khớp ngày đăng và URL dù tiêu đề thừa một dấu gạch chéo. Khi đó chưa dùng bản ghi sai năm 13/10/226, đã đối chiếu bổ sung ngày 02/01/2027.
 
 - Mỗi ngày có giá cà phê và tiêu Đắk Lắk, mủ nước tại nhà máy Bình Long, điều tươi Bình Phước (17 giá đơn, 4 khoảng), 5 loại bơ bán lẻ, 2 loại mật ong nuôi và Ri6 loại A, B ĐBSCL. Giữ riêng Ri6 xô theo xã.
 - Ca cao xô và mắc ca tươi Đắk Lắk có 19 mốc mỗi chuỗi. Ngày 20 và 21/07 có hai khoảng ca cao mâu thuẫn, không có dòng mắc ca tươi Đắk Lắk. Dòng mắc ca lặp cùng giá chỉ tính một lần.
@@ -388,3 +388,11 @@ Từ 66 bảng tại nông hộ của Trung tâm Khuyến nông Vĩnh Long, thê
 - Giữ dừa theo chục, các mặt hàng khác theo kg. Tách nghêu, tôm theo cỡ và địa bàn. Tách lúa OM 5454 và OM 5451. Bổ sung riêng vụ Hè Thu cho OM 18 và OM 5451 từ [10/07](https://giaca.nsvl.com.vn/Info.aspx?id=1072026102727281), mỗi giống 23 mốc. Lúa ML tròn ướt vụ Hè Thu có 10 mốc.
 - Chưa dùng 30 dòng từ nhãn đến chanh ở năm bảng 22, 25/05 và 15, 19, 22/06 có dấu hiệu lệch giá. Bốn dòng lúa 02 và 06/03 thiếu đơn vị. Mười giá ghi số chưa rõ gồm tôm sú 20 con ngày 23 và 30/01, cam sành 30/01, chanh không hạt 01 và 05/06, xà lách xoong 29/06 và 30/10, lúa ML 07, 11 và 14/09.
 - vinhLongFarmPrices có 2.358 quan sát trên 38 chuỗi và 90 ngày. Giữ nguyên 2.576 quan sát trong officialAgriHistory và các phép quy đổi. Sau ghép còn 9 chuỗi một mốc, gồm 8 chuỗi trong bảng và Ri6 xô An Bình. Các ngày chưa rõ ở checkpoint trước và bảng thiếu theo tháng vẫn giữ nguyên.
+
+### Đắk Lắk · xác minh bản tin ngày 13/10/2026 · 02/01/2027
+
+Bổ sung 15 giá trong [bản tin 6535 của Sở Công Thương Đắk Lắk](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-13-10-226-6535.html). Tiêu đề và URL ghi năm 226. Mục giá tiêu ghi hôm nay 13/10, trang gốc hiển thị 13/10/2026 lúc 11:02. Cả [bản 12/10](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-10-2026-6533.html) và [bản 14/10](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-14-10-2026-6536.html) đều dẫn đến bài 6535 và ghi 13/10/2026. Dùng ngày bản tin theo các bằng chứng này.
+
+Giữ riêng hồ tiêu Đắk Lắk 139.000 đồng/kg của Sở và 138.500 đồng/kg của Báo Quân đội nhân dân. Ri6 ĐBSCL loại A 65.000–70.000 đồng/kg và loại B 58.000 đồng/kg không ghép với Ri6 xô theo xã. Những giá khác lấy trực tiếp từ các bảng mủ nước, điều tươi, ca cao, mắc ca, bơ, mật ong và cà phê.
+
+dakLakPriceBulletins có 1.693 giá trên 118 ngày. Sau khi ghép với dữ liệu gốc, cà phê và tiêu của Sở đều đạt 219 ngày, mỗi chuỗi còn 146 ngày chưa có mốc. officialAgriHistory giữ 2.576 quan sát, Vĩnh Long giữ 2.358. Còn 9 chuỗi một mốc, 44 dòng Vĩnh Long chờ xác minh và các khoảng trống trong bảng tháng.
