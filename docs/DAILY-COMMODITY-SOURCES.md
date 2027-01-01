@@ -350,3 +350,15 @@ Nguồn năm 2026 gồm [12/06](https://socongthuong.daklak.gov.vn/vi/news/thong
 |[Tháng 6/2026](https://kinhtexaydung.gov.vn/wp-content/uploads/2026/09/CBGVLXD-T6.pdf#page=18)|18|233|29/04/2026|14.810|
 
 Chuỗi có 11 tháng liên tiếp, thiếu tháng 12. Giữ nguyên các mốc tháng 7–11 và khoảng trống xi măng Tây Đô PCB40. Tổng 2.570 mốc trong officialAgriHistory, sau ghép còn 10 chuỗi một mốc.
+
+### Rau quả ĐBSCL · đối chiếu bản tin 1, 5 và 14 · 01/01/2027
+
+Bổ sung 6 giá bình quân tuần tại ĐBSCL theo ngày phát hành bản tin ISPAE / AGROINFOS. Đọc mức giá in trực tiếp trong phần diễn giải trang 4, đơn vị đồng/kg. Cột giá tuần này ở [phụ lục trang 7 số 14](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2014_2026.pdf#page=7) cũng xác nhận cả hai mức tháng 4.
+
+|Bản tin|Ri 6 loại đẹp|Thanh long ruột trắng|Xoài Cát Chu|
+|---|---:|---:|---:|
+|[05/01/2026 · số 1](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2001_2026%281%29.pdf#page=4)|62.333|19.000|Đã có|
+|[02/02/2026 · số 5](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2005_2026.pdf#page=4)|Đã có|24.000|25.667|
+|[13/04/2026 · số 14](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2014_2026.pdf#page=4)|76.833|13.500|Đã có|
+
+Giữ nhãn ước tính tuần theo ngày công bố, tách khỏi chuỗi ngày cuối kỳ, giá tháng và Ri6 xô theo xã. Ba chuỗi trên lần lượt đạt 23, 23 và 21 mốc. Tổng 2.576 quan sát trong officialAgriHistory. Sau ghép còn 10 chuỗi một mốc, bảng tháng thiếu giữ nguyên.
