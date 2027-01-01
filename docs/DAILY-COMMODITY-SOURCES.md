@@ -122,7 +122,6 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 |Cá tra thương phẩm · Cần Thơ · khoảng giá tháng|2026-01-31|[Thống kê Cần Thơ](https://thongkecantho.nso.gov.vn/storage/manager/report_ktxh/XKzAYG0-e92c62df-7537-4f28-94c4-8052933ecd3b.pdf#page=6)|
 |Cá tra nguyên liệu · Cần Thơ · khoảng giá tháng|2026-11-30|[Thống kê Cần Thơ](https://thongkecantho.nso.gov.vn/storage/manager/news/pYsssQV-8c607bec-6ced-4b8e-aef3-d5ba58502d77.pdf#page=6)|
 |Cá tra nguyên liệu 600–900 g/con · Đồng Tháp · khoảng giá 9 tháng|2026-09-30|[Sở NN&MT Đồng Tháp / Cổng TTĐT tỉnh](https://dongthap.gov.vn/tin-tuc/chi-tiet?id=12374905)|
-|Ngô ngọt · phường Hạc Thành, Thanh Hóa · giá khảo sát chợ/siêu thị cuối tháng|2026-02-28|[Trung tâm tư vấn quy hoạch thị trường & chiến lược phát triển Nông nghiệp Thanh Hóa](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-2-2026/)|
 |Ớt vụ xuân · Mẫu Sơn, Lạng Sơn · khoảng giá thị trường|2026-05-12|[Cổng thông tin xã Mẫu Sơn, Lạng Sơn](https://mauson.langson.gov.vn/tin-tuc-su-kien/xa-mau-son-buoc-vao-mua-thu-hoach-ot-vu-xuan-nam-2026.html)|
 |Khoai lang tím Nhật · Tân Lược và Mỹ Thuận · khoảng giá công bố|2026-12-01|[Báo Vĩnh Long · dẫn Sở Nông nghiệp và Môi trường](https://baovinhlong.com.vn/kinh-te/thi-truong/202612/gia-khoai-lang-tang-manh-b0626b7/)|
 |Măng cụt bán xô · Cần Thơ và ĐBSCL · khoảng giá thu mua|2026-04-30|[Báo Công Thương · giá tham khảo theo bản tin](https://congthuong.vn/gia-nong-san-hom-nay-ngay-30-4-nhieu-mat-hang-co-muc-gia-tot-454546.html?device=pc)|
@@ -173,13 +172,13 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 |Xi măng Tây Đô PCB40 · Cần Thơ · tại nhà máy chưa VAT|1, 2, 3, 4, 5, 6, 7, 8, 9, 12|
 |Thép Tây Đô cuộn D6 CB240T · Cần Thơ · tại nhà máy chưa VAT|1, 2, 3, 4, 5, 6, 12|
 |Ngô hạt · Lâm Đồng · nguyên liệu thức ăn chăn nuôi · bình quân kỳ tháng|3, 8, 9, 10, 11, 12|
-|Ngô ngọt · phường Hạc Thành, Thanh Hóa · giá khảo sát chợ/siêu thị cuối tháng|1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12|
+|Ngô ngọt · phường Hạc Thành, Thanh Hóa · giá khảo sát chợ/siêu thị cuối tháng|4–12 (nguồn chuyển sang đồng/bắp)|
 |Xoài Cát Chu · ĐBSCL · bình quân tháng|3, 4, 6, 9, 10, 11, 12|
 |Sầu riêng Ri6 loại đẹp · ĐBSCL · bình quân thu mua tháng|1, 2, 4, 5, 6, 7, 9, 10, 11, 12|
 |Chuối già · ĐBSCL · bình quân thu mua tháng|1, 2, 3, 4, 5, 6, 7, 8, 12|
 |Dưa leo · ĐBSCL · bình quân thu mua tháng|1, 2, 4, 5, 6, 7, 8, 9, 11, 12|
-|Đậu tương · Hạc Thành · theo tháng|1, 3, 4, 5, 6, 7, 9, 10, 11, 12|
-|Ngô ngọt · Hạc Thành · bán lẻ theo bắp|1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12|
+|Đậu tương · Hạc Thành · theo tháng|Đủ 12 tháng|
+|Ngô ngọt · Hạc Thành · bán lẻ theo bắp|1–3 (nguồn ghi đồng/kg)|
 
 ### Đối chiếu bổ sung bản tin Sở Công Thương Đắk Lắk đến 31/12/2026
 
@@ -310,3 +309,13 @@ Ngày chưa có giá đơn theo bản tin QĐND tại Đắk Lắk năm 2026, t�
 |10|14, 26|07, 14, 21, 23|
 |11|21|02, 15, 21, 25, 28, 29|
 |12|09, 10, 11, 12, 21, 24, 31|08, 09, 10, 12, 19, 21, 24, 31|
+
+### Hạc Thành · đối chiếu 12 phụ lục năm 2026 · 01/01/2027
+
+Bổ sung 20 giá tại phường Hạc Thành, Thanh Hóa từ 10 phụ lục tháng. Giữ nguyên 4 quan sát tháng 2 và 8 đã có. Đối chiếu cột Hạc Thành với đơn vị ở từng dòng mục III, không lấy bình quân tỉnh. Mốc cuối tháng dùng để định danh kỳ khảo sát.
+
+- Đậu tương đủ 12 tháng theo đồng/kg, dòng 8 quý I và dòng 9 từ tháng 4.
+- Ngô ngọt có 3 tháng theo đồng/kg (dòng 6 tháng 1–3) và 9 tháng theo đồng/bắp (dòng 7 tháng 4–12). Giữ hai biểu đồ riêng, không nối giá khác đơn vị hoặc quy đổi trọng lượng bắp.
+- Tổng 2.561 quan sát trong officialAgriHistory. Sau ghép còn 10 chuỗi một mốc, gồm 8 chuỗi trong bảng và 2 chuỗi Ri6 xô theo xã ở bảng nhúng.
+
+Bản tin Trung tâm tư vấn quy hoạch Thanh Hóa theo tháng năm 2026 gồm [T1](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-1-2026/), [T2](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-2-2026/), [T3](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-3-2026/), [T4](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-4-2026/), [T5](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-5-2026/), [T6](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-6-2026/), [T7](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-7-2026/), [T8](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-8-2026/), [T9](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-9-2026/), [T10](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-10-2026/), [T11](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-11-2026/), [T12](https://trungtamtuvanquyhoach.gov.vn/tin-van-dien-bien-thi-truong-cac-mat-hang-nong-lam-thuy-san-trong-tinh-thang-12-2026/).
