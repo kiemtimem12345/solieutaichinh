@@ -882,7 +882,7 @@ for(const [day,key,value] of [['10-21','coffee',93800],['10-23','coffee',91400],
 }
 
 assert.equal(newsAgri[0].observations.find(o=>o.date==='2026-10-07').value,94000);
-const ctPrices=[["Cá tra giống",[["2026-01-31",82000,84000],["2026-02-28",67000,70000]]],["Mít Thái",[["2026-10-31",12000,35000],["2026-11-30",12000,35000],["2026-12-31",12000,35000]]],["Bưởi da xanh",[["2026-10-31",22000,28000],["2026-11-30",22000,28000],["2026-12-31",22000,28000]]],["Cam sành",[["2026-10-31",4000,11000],["2026-11-30",4000,11000]]],["Sầu riêng",[["2026-10-31",30000,55000],["2026-11-30",30000,55000]]],["Xoài cát Hòa Lộc",[["2026-11-30",35000,45000],["2026-12-31",35000,45000]]]];
+const ctPrices=[["Cá tra thương phẩm",[["2026-01-31",34500,35000],["2026-08-31",29000,30000]]],["Cá tra giống",[["2026-01-31",82000,84000],["2026-02-28",67000,70000]]],["Mít Thái",[["2026-10-31",12000,35000],["2026-11-30",12000,35000],["2026-12-31",12000,35000]]],["Bưởi da xanh",[["2026-10-31",22000,28000],["2026-11-30",22000,28000],["2026-12-31",22000,28000]]],["Cam sành",[["2026-10-31",4000,11000],["2026-11-30",4000,11000]]],["Sầu riêng",[["2026-10-31",30000,55000],["2026-11-30",30000,55000]]],["Xoài cát Hòa Lộc",[["2026-11-30",35000,45000],["2026-12-31",35000,45000]]]];
 for(const [name,expected] of ctPrices){
  const s=market.officialAgriHistory.find(r=>r.name===name+' · Cần Thơ · khoảng giá tháng');
  assert.equal(s.unit,'đồng/kg');
@@ -892,9 +892,10 @@ for(const [name,expected] of ctPrices){
  assert.equal(new Set(s.observations.map(o=>o.sourceUrl)).size,expected.length);
  for(const o of s.observations){
   assert.ok(o.sourceUrl.startsWith('https://thongkecantho.nso.gov.vn/storage/manager/'));
-  assert.ok(o.sourceUrl.endsWith('#page='+({'01':6,'02':5,'10':4,'11':4,'12':17})[o.date.slice(5,7)]));
+  assert.ok(o.sourceUrl.endsWith('#page='+({'01':6,'02':5,'08':5,'10':4,'11':4,'12':17})[o.date.slice(5,7)]));
  }
 }
+assert.equal(market.officialAgriHistory.find(s=>s.name==='Cá tra thương phẩm · Cần Thơ · khoảng giá tháng').observations[1].sourceUrl,'https://thongkecantho.nso.gov.vn/storage/manager/news/6pxdtqV-e4df9631-3329-4e27-bc92-4143f942f49f.pdf#page=5');
 const canThoHog=market.officialAgriHistory.find(s=>s.name.startsWith('Lợn hơi · Cần Thơ'));
 for(const date of ['2026-02-28','2026-07-31']){
  const row=officialValid(canThoHog,'2026-12-31').find(o=>o.date===date);

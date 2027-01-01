@@ -119,7 +119,6 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 |---|---|---|
 |Cá tra nguyên liệu · Việt Nam · khoảng giá tháng|2026-03-31|[Cục Thống kê](https://www.nso.gov.vn/bai-top/2026/04/mot-so-net-chinh-tinh-hinh-kinh-te-xa-hoi-quy-i-nam-2026/)|
 |Cá tra nguyên liệu · Việt Nam · khoảng giá quý|2026-09-30|[Cục Thống kê](https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/10/thuy-san-viet-nam-chin-thang-nam-2026-nuoi-trong-tiep-tuc-dan-dat-tang-truong-huong-den-nang-cao-gia-tri-va-phat-trien-ben-vung/)|
-|Cá tra thương phẩm · Cần Thơ · khoảng giá tháng|2026-01-31|[Thống kê Cần Thơ](https://thongkecantho.nso.gov.vn/storage/manager/report_ktxh/XKzAYG0-e92c62df-7537-4f28-94c4-8052933ecd3b.pdf#page=6)|
 |Cá tra nguyên liệu · Cần Thơ · khoảng giá tháng|2026-11-30|[Thống kê Cần Thơ](https://thongkecantho.nso.gov.vn/storage/manager/news/pYsssQV-8c607bec-6ced-4b8e-aef3-d5ba58502d77.pdf#page=6)|
 |Cá tra nguyên liệu 600–900 g/con · Đồng Tháp · khoảng giá 9 tháng|2026-09-30|[Sở NN&MT Đồng Tháp / Cổng TTĐT tỉnh](https://dongthap.gov.vn/tin-tuc/chi-tiet?id=12374905)|
 |Ớt vụ xuân · Mẫu Sơn, Lạng Sơn · khoảng giá thị trường|2026-05-12|[Cổng thông tin xã Mẫu Sơn, Lạng Sơn](https://mauson.langson.gov.vn/tin-tuc-su-kien/xa-mau-son-buoc-vao-mua-thu-hoach-ot-vu-xuan-nam-2026.html)|
@@ -159,7 +158,7 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 |Lợn hơi · Cần Thơ · khoảng giá theo tháng|1, 3, 4, 5, 6, 8, 11, 12|
 |Tôm thẻ chân trắng 30–40 con/kg · Đồng Nai · khoảng giá theo tháng|1, 2, 3, 4, 12|
 |Cá tra nguyên liệu · Việt Nam · khoảng giá tháng|1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12|
-|Cá tra thương phẩm · Cần Thơ · khoảng giá tháng|2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12|
+|Cá tra thương phẩm · Cần Thơ · khoảng giá tháng|2, 3, 4, 5, 6, 7, 9, 10, 11, 12|
 |Cá tra nguyên liệu · Cần Thơ · khoảng giá tháng|1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12|
 |Cá tra giống · Cần Thơ · khoảng giá tháng|3–12|
 |Mít Thái · Cần Thơ · khoảng giá tháng|1–9|
@@ -420,3 +419,9 @@ Bổ sung 14 khoảng giá theo tháng từ năm báo cáo của Thống kê C�
 - [Báo cáo năm, trang PDF 17](https://thongkecantho.nso.gov.vn/storage/manager/news/zx18Y9u-03f47db4-ea20-42ca-8d0e-2e86c0c0b0d1.pdf#page=17) ghi rõ giá tháng 12 của mít Thái, bưởi da xanh và xoài cát Hòa Lộc, từng mức trùng với tháng 11. Không lấy giá sầu riêng ghi chung cuối năm làm giá tháng 12. Không gộp sầu riêng với Ri6 xô, xoài cát Hòa Lộc với Cát Chu hoặc mít Thái với mít phân loại.
 
 Tổng 2.590 quan sát trong officialAgriHistory. Sau ghép còn 9 chuỗi một mốc. Vĩnh Long vẫn còn 44 dòng của 66 bảng và 9 dòng ngày 17/08 chờ xác minh.
+
+### Cá tra thương phẩm Cần Thơ · đối chiếu 02/01/2027
+
+[Thống kê Cần Thơ, báo cáo tháng 8, mục c) Thủy sản, trang in 3, trang PDF 5](https://thongkecantho.nso.gov.vn/storage/manager/news/6pxdtqV-e4df9631-3329-4e27-bc92-4143f942f49f.pdf#page=5) ghi giá cá tra thương phẩm 29.000–30.000 đồng/kg. Mốc 31/08 biểu thị kỳ tháng 8. Không áp dụng cho cá tra nguyên liệu, cá giống hay các tháng khác.
+
+Chuỗi có giá tháng 1 và 8, còn thiếu tháng 2–7 và 9–12. Tổng 2.591 quan sát trong officialAgriHistory. Sau ghép còn 8 chuỗi một mốc gồm 7 chuỗi trong bảng và Ri6 xô xã An Bình. Vĩnh Long còn 44 dòng của 66 bảng và 9 dòng ngày 17/08 chờ xác minh.
