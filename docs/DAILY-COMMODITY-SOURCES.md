@@ -161,6 +161,12 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 |Cá tra nguyên liệu · Việt Nam · khoảng giá tháng|1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12|
 |Cá tra thương phẩm · Cần Thơ · khoảng giá tháng|2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12|
 |Cá tra nguyên liệu · Cần Thơ · khoảng giá tháng|1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12|
+|Cá tra giống · Cần Thơ · khoảng giá tháng|3–12|
+|Mít Thái · Cần Thơ · khoảng giá tháng|1–9|
+|Bưởi da xanh · Cần Thơ · khoảng giá tháng|1–9|
+|Cam sành · Cần Thơ · khoảng giá tháng|1–9, 12|
+|Sầu riêng · Cần Thơ · khoảng giá tháng|1–9, 12|
+|Xoài cát Hòa Lộc · Cần Thơ · khoảng giá tháng|1–10|
 |Urê Cà Mau · An Giang · giá tháng theo báo cáo SNNMT|1, 5, 7, 9, 10, 11, 12|
 |NPK Việt Nhật 16-6-8 · An Giang · giá tháng theo báo cáo SNNMT|1, 5, 6, 7, 9, 10, 11, 12|
 |DAP Cà Mau · An Giang · theo báo cáo SNNMT|1, 4, 5, 6, 7, 8, 9, 10, 11, 12|
@@ -404,3 +410,13 @@ dakLakPriceBulletins có 1.693 giá trên 118 ngày. Sau khi ghép với dữ li
 Tám dòng khác giá gồm lúa OM 18 và OM 5451 vụ Hè Thu, cá tra, heo hơi, mít Thái, xà lách xoong, khoai tím và tôm sú 20 con. Lúa ML chỉ có ở bảng đăng sau. Giữ trống cả 9 dòng này và không quy đổi khoai tím.
 
 Vĩnh Long có 2.377 quan sát trên 38 chuỗi, 91 ngày. Vẫn còn 44 dòng chờ xác minh trong 66 bảng trước đó. Các ngày 17/04, 09/10 và 26/10 chưa có ngày khảo sát rõ ràng. Sau ghép còn 9 chuỗi một mốc, bảng thiếu theo tháng giữ nguyên.
+
+### Cần Thơ · cá tra giống và trái cây năm 2026 · đối chiếu 02/01/2027
+
+Bổ sung 14 khoảng giá theo tháng từ năm báo cáo của Thống kê Cần Thơ, đơn vị đồng/kg. Ngày cuối tháng dùng để đánh dấu kỳ báo cáo.
+
+- Cá tra giống [tháng 1](https://thongkecantho.nso.gov.vn/storage/manager/report_ktxh/XKzAYG0-e92c62df-7537-4f28-94c4-8052933ecd3b.pdf#page=6) 82.000–84.000 và [tháng 2](https://thongkecantho.nso.gov.vn/storage/manager/news/eEsSO5U-5405a239-da29-4a2a-8d5c-dad653c133ae.pdf#page=5) 67.000–70.000. Không dùng cho cá thương phẩm hoặc cá nguyên liệu.
+- [Tháng 10](https://thongkecantho.nso.gov.vn/storage/manager/report_ktxh/TAVNktG-b46b7c21-2552-4283-b52c-edfafd47f4e4.pdf#page=4) và [tháng 11](https://thongkecantho.nso.gov.vn/storage/manager/news/pYsssQV-8c607bec-6ced-4b8e-aef3-d5ba58502d77.pdf#page=4) đều ghi mít Thái 12.000–35.000, bưởi da xanh 22.000–28.000, cam sành 4.000–11.000 và sầu riêng 30.000–55.000. Xoài cát Hòa Lộc tháng 11 ở mức 35.000–45.000.
+- [Báo cáo năm, trang PDF 17](https://thongkecantho.nso.gov.vn/storage/manager/news/zx18Y9u-03f47db4-ea20-42ca-8d0e-2e86c0c0b0d1.pdf#page=17) ghi rõ giá tháng 12 của mít Thái, bưởi da xanh và xoài cát Hòa Lộc, từng mức trùng với tháng 11. Không lấy giá sầu riêng ghi chung cuối năm làm giá tháng 12. Không gộp sầu riêng với Ri6 xô, xoài cát Hòa Lộc với Cát Chu hoặc mít Thái với mít phân loại.
+
+Tổng 2.590 quan sát trong officialAgriHistory. Sau ghép còn 9 chuỗi một mốc. Vĩnh Long vẫn còn 44 dòng của 66 bảng và 9 dòng ngày 17/08 chờ xác minh.

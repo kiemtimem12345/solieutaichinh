@@ -319,7 +319,7 @@ for(const s of avocado){assert.equal(s.frequency,'bulletin');assert.equal(s.valu
 assert.deepEqual(avocado.map(s=>[s.observations.at(-1).low,s.observations.at(-1).high]),[[18000,35000],[25000,45000],[18000,35000],[35000,55000],[35000,55000]]);
 assert.deepEqual(avocado.map(s=>[s.observations.find(o=>o.date==='2026-08-07').low,s.observations.find(o=>o.date==='2026-08-07').high]),[[18000,35000],[25000,40000],[20000,35000],[35000,55000],[35000,55000]]);
 
-const addedCommodity=market.officialAgriHistory.filter(s=>s.productKey==='honey'||s.productKey==='mango'||(['banana','coconut','chili'].includes(s.productKey)&&s.frequency==='bulletin'&&!s.sourceName.includes('giá tham khảo theo bản tin'))||(['coffee','pepper','durian'].includes(s.productKey)&&s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'));
+const addedCommodity=market.officialAgriHistory.filter(s=>s.productKey==='honey'||(s.productKey==='mango'&&s.name.startsWith('Xoài Cát Chu'))||(['banana','coconut','chili'].includes(s.productKey)&&s.frequency==='bulletin'&&!s.sourceName.includes('giá tham khảo theo bản tin'))||(['coffee','pepper','durian'].includes(s.productKey)&&s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'));
 assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',100],['honey',100],['coffee',101],['pepper',101],['durian',58],['durian',12],['durian',54],['durian',16],['mango',21],['mango',5],['banana',2],['coconut',3],['chili',1]]);
 assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=2018);
 for(const s of addedCommodity){
@@ -882,6 +882,19 @@ for(const [day,key,value] of [['10-21','coffee',93800],['10-23','coffee',91400],
 }
 
 assert.equal(newsAgri[0].observations.find(o=>o.date==='2026-10-07').value,94000);
+const ctPrices=[["Cá tra giống",[["2026-01-31",82000,84000],["2026-02-28",67000,70000]]],["Mít Thái",[["2026-10-31",12000,35000],["2026-11-30",12000,35000],["2026-12-31",12000,35000]]],["Bưởi da xanh",[["2026-10-31",22000,28000],["2026-11-30",22000,28000],["2026-12-31",22000,28000]]],["Cam sành",[["2026-10-31",4000,11000],["2026-11-30",4000,11000]]],["Sầu riêng",[["2026-10-31",30000,55000],["2026-11-30",30000,55000]]],["Xoài cát Hòa Lộc",[["2026-11-30",35000,45000],["2026-12-31",35000,45000]]]];
+for(const [name,expected] of ctPrices){
+ const s=market.officialAgriHistory.find(r=>r.name===name+' · Cần Thơ · khoảng giá tháng');
+ assert.equal(s.unit,'đồng/kg');
+ assert.equal(s.frequency,'monthly');
+ assert.equal(s.valueType,'range');
+ assert.deepEqual(s.observations.map(o=>[o.date,o.low,o.high]),expected);
+ assert.equal(new Set(s.observations.map(o=>o.sourceUrl)).size,expected.length);
+ for(const o of s.observations){
+  assert.ok(o.sourceUrl.startsWith('https://thongkecantho.nso.gov.vn/storage/manager/'));
+  assert.ok(o.sourceUrl.endsWith('#page='+({'01':6,'02':5,'10':4,'11':4,'12':17})[o.date.slice(5,7)]));
+ }
+}
 const canThoHog=market.officialAgriHistory.find(s=>s.name.startsWith('Lợn hơi · Cần Thơ'));
 for(const date of ['2026-02-28','2026-07-31']){
  const row=officialValid(canThoHog,'2026-12-31').find(o=>o.date===date);
