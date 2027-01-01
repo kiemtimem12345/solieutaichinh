@@ -1672,14 +1672,14 @@
     try{data=JSON.parse(raw);}catch{return [];}
     if(!Array.isArray(data?.dates)||!Array.isArray(data.rows))return [];
     const {dates,rows}=data;
-    if(dates.some((entry,i)=>!Array.isArray(entry)||!/^2026-\d\d-\d\d$/.test(entry[0])||!/^\d{12,18}$/.test(entry[1])||(i&&entry[0]<=dates[i-1][0])))return [];
+    if(dates.some((entry,i)=>!Array.isArray(entry)||!(entry.length===2||(entry.length===3&&entry[2]==='giaca'))||!/^2026-\d\d-\d\d$/.test(entry[0])||!/^\d{12,18}$/.test(entry[1])||(i&&entry[0]<=dates[i-1][0])))return [];
     return rows.filter(r=>Array.isArray(r)&&Array.isArray(r[3])&&r[3].length===dates.length).map(([productKey,title,unit,prices])=>{
       const range=prices.some(p=>Array.isArray(p)&&p.length===2);
       const observations=[];
       prices.forEach((p,i)=>{
         if(!Array.isArray(p)||![1,2].includes(p.length)||!p.every(n=>Number.isSafeInteger(n)&&n>0)||p[0]>p[1])return;
-        const [date,id]=dates[i];
-        const sourceUrl='https://nongnghiep.nsvl.com.vn/Info.aspx?id='+id;
+        const [date,id,portal]=dates[i];
+        const sourceUrl='https://'+(portal==='giaca'?'giaca':'nongnghiep')+'.nsvl.com.vn/Info.aspx?id='+id;
         const quote=range?{low:p[0],high:p[1]??p[0]}:{value:p[0]};
         observations.push({date,sourceUrl,...quote});
       });
@@ -1697,7 +1697,7 @@
     const byDay=new Map(target.observations.map(o=>[o.date,o]));
     for(const o of kg.observations){
       if(byDay.has(o.date)||!Number.isSafeInteger(o.high)||!(o.low>0&&o.low<=o.high)||
-        !/^https:\/\/nongnghiep\.nsvl\.com\.vn\/Info\.aspx\?id=\d{12,18}$/.test(o.sourceUrl))continue;
+        !/^https:\/\/(?:nongnghiep|giaca)\.nsvl\.com\.vn\/Info\.aspx\?id=\d{12,18}$/.test(o.sourceUrl))continue;
       byDay.set(o.date,{date:o.date,value:o.high*60,sourceUrl:o.sourceUrl,
         periodLabel:o.date.split('-').reverse().join('/')+' · cận trên '+o.high.toLocaleString('vi-VN')+' đ/kg × 60'});
     }
@@ -1710,7 +1710,7 @@
     const start='2026-01-01',range=series.valueType==='range';
     if(series.scope!=='domestic'||!Array.isArray(series.observations))return [];
     const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(Date.parse(d)).toISOString().slice(0,10)===d;
-    const approved=/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn|stc\.dongnai\.gov\.vn|www\.nso\.gov\.vn|thongkecantho\.nso\.gov\.vn|dongthap\.gov\.vn|stc\.angiang\.gov\.vn|datafiles\.nghean\.gov\.vn|kinhtexaydung\.gov\.vn|khuyennonghanoi\.gov\.vn|socongthuong\.daklak\.gov\.vn|chicucclcbpttt\.lamdong\.gov\.vn|trungtamtuvanquyhoach\.gov\.vn|bauham\.dongnai\.gov\.vn|portal\.vinhlong\.gov\.vn|mauson\.langson\.gov\.vn|www\.qdnd\.vn\/kinh-te\/tin-tuc|baovinhlong\.com\.vn\/kinh-te|vov\.vn\/thi-truong)\/|^https:\/\/vov\.gov\.vn\/nong-dan-dong-thap-trong-ot-|^https:\/\/congthuong\.vn\/gia-nong-san-|^https:\/\/thuongmaibiengioimiennui\.gov\.vn\/gia-hang-hoa\/2026\/(?:1|2|3|4)\/tinh-hinh-gia(?:-ca)?-(?:nong-san|nong-thuy-san|thuy-san|hai-san)-tai-tinh-ca-mau$|^https:\/\/baocantho\.com\.vn\/dao-quanh-thi-truong-a\d+\.html$|^https:\/\/nongnghiep\.nsvl\.com\.vn\/Info\.aspx\?id=\d{12,18}$/;
+    const approved=/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn|stc\.dongnai\.gov\.vn|www\.nso\.gov\.vn|thongkecantho\.nso\.gov\.vn|dongthap\.gov\.vn|stc\.angiang\.gov\.vn|datafiles\.nghean\.gov\.vn|kinhtexaydung\.gov\.vn|khuyennonghanoi\.gov\.vn|socongthuong\.daklak\.gov\.vn|chicucclcbpttt\.lamdong\.gov\.vn|trungtamtuvanquyhoach\.gov\.vn|bauham\.dongnai\.gov\.vn|portal\.vinhlong\.gov\.vn|mauson\.langson\.gov\.vn|www\.qdnd\.vn\/kinh-te\/tin-tuc|baovinhlong\.com\.vn\/kinh-te|vov\.vn\/thi-truong)\/|^https:\/\/vov\.gov\.vn\/nong-dan-dong-thap-trong-ot-|^https:\/\/congthuong\.vn\/gia-nong-san-|^https:\/\/thuongmaibiengioimiennui\.gov\.vn\/gia-hang-hoa\/2026\/(?:1|2|3|4)\/tinh-hinh-gia(?:-ca)?-(?:nong-san|nong-thuy-san|thuy-san|hai-san)-tai-tinh-ca-mau$|^https:\/\/baocantho\.com\.vn\/dao-quanh-thi-truong-a\d+\.html$|^https:\/\/(?:nongnghiep|giaca)\.nsvl\.com\.vn\/Info\.aspx\?id=\d{12,18}$/;
     const verifiedArticles=new Set([
       'https://www.qdnd.vn/quoc-te/doi-song/ban-tin-nong-san-hom-nay-27-9-gia-ca-phe-tang-nhe-ho-tieu-on-dinh-1058502',
       'https://www.vietnam.vn/gia-nhieu-loai-nong-san-giam-manh',
