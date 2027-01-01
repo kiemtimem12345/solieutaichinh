@@ -256,7 +256,7 @@ for(const s of localizedFruit){assert.equal(officialValid(s).length,s.observatio
 assert.deepEqual(localizedFruit[0].observations.map(o=>o.value),[500000,300000]);assert.deepEqual(localizedFruit[4].observations.map(o=>[o.low,o.high]),[[5000,7000],[25000,30000]]);
 const newsAgri=market.officialAgriHistory.filter(s=>s.sourceName==='Báo Quân đội nhân dân · bản tin nông sản');
 assert.deepEqual(newsAgri.map(s=>s.productKey),['coffee','pepper']);
-const newsCounts={coffee:316,pepper:312};
+const newsCounts={coffee:337,pepper:334};
 for(const s of newsAgri){
  assert.equal(new Set(s.observations.map(o=>o.date)).size,s.observations.length);
  assert.equal(new Set(s.observations.map(o=>o.sourceUrl)).size,s.observations.length);
@@ -431,6 +431,33 @@ for(const [day,coffee,pepper] of [
  ["11-27",69700,130000],
  ["12-14",69800,131500],
  ["12-26",75000,132500],
+ ["01-03",98500,151500],
+ ["01-04",98500,151500],
+ ["01-06",98500,151000],
+ ["01-07",98000,152500],
+ ["01-08",99000,152500],
+ ["01-09",98000,152500],
+ ["01-10",97300,152500],
+ ["01-11",null,null],
+ ["01-12",null,152500],
+ ["01-13",null,null],
+ ["01-14",97500,152000],
+ ["01-15",98400,152000],
+ ["01-16",98500,151000],
+ ["01-17",99000,148500],
+ ["01-18",99000,148500],
+ ["01-19",99000,148500],
+ ["01-20",99000,148500],
+ ["01-21",99600,148500],
+ ["01-22",98200,148500],
+ ["01-24",null,150000],
+ ["01-25",null,150000],
+ ["01-26",101000,null],
+ ["01-27",101000,150000],
+ ["01-28",101600,null],
+ ["01-29",102300,152000],
+ ["01-30",101300,152000],
+ ["01-31",101800,152000],
  ["02-03",101000,152000],
  ["02-04",null,152000],
  ["02-05",95500,151000],
@@ -730,6 +757,8 @@ for(const date of ['2026-02-28','2026-07-31']){
 }
 
 for(const series of newsAgri){
+ const january=officialValid(series,'2026-01-31').filter(o=>o.date.startsWith('2026-01-'));
+ assert.equal(january.length,series.productKey==='coffee'?26:27);
  const february=officialValid(series,'2026-02-28').filter(o=>o.date.startsWith('2026-02-'));
  assert.equal(february.length,series.productKey==='coffee'?22:26);
  for(const day of series.productKey==='coffee'?['03','05','06','10','14']:['05']){

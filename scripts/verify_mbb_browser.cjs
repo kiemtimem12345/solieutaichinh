@@ -260,7 +260,7 @@ assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),4);
 await page.waitForFunction(()=>{const canvases=[...document.querySelectorAll('#domesticOfficialHistory canvas')];const coffee=canvases.find(c=>c.getAttribute('aria-label')?.includes('Cà phê nhân xô · Đắk Lắk · giá bình quân tại mốc bản tin'));
 const prices=coffee&&window.Chart?.getChart(coffee)?.data.datasets[0].data.filter(v=>v!==null);
 if(prices?.length!==197||prices.at(-1)!==74000)return false;
-const c=canvases.find(c=>c.getAttribute('aria-label')?.includes('Báo Quân đội nhân dân'));const ch=c&&window.Chart?.getChart(c);const ds=ch?.data.datasets[0];return ds?.data.filter(v=>v!==null).length===316&&ds.data.filter(v=>v!==null)[0]===98700&&ds.data.filter(v=>v!==null).at(-1)===74600&&ds.data.includes(null)&&ds.showLine&&ds.spanGaps;});
+const c=canvases.find(c=>c.getAttribute('aria-label')?.includes('Báo Quân đội nhân dân'));const ch=c&&window.Chart?.getChart(c);const ds=ch?.data.datasets[0];return ds?.data.filter(v=>v!==null).length===337&&ds.data.filter(v=>v!==null)[0]===98700&&ds.data.filter(v=>v!==null).at(-1)===74600&&ds.data.includes(null)&&ds.showLine&&ds.spanGaps;});
 const quoteBoard=page.locator('#domesticQuoteBoard');
 const coffeeRow=quoteBoard.locator('.quote-row').filter({hasText:'Báo Quân đội nhân dân'}).filter({hasText:'Cà phê'});
 assert.equal(await quoteBoard.locator('.quote-row').count(),5);
