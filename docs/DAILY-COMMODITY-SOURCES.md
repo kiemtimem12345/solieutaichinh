@@ -362,3 +362,11 @@ Bổ sung 6 giá bình quân tuần tại ĐBSCL theo ngày phát hành bản ti
 |[13/04/2026 · số 14](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2014_2026.pdf#page=4)|76.833|13.500|Đã có|
 
 Giữ nhãn ước tính tuần theo ngày công bố, tách khỏi chuỗi ngày cuối kỳ, giá tháng và Ri6 xô theo xã. Ba chuỗi trên lần lượt đạt 23, 23 và 21 mốc. Tổng 2.576 quan sát trong officialAgriHistory. Sau ghép còn 10 chuỗi một mốc, bảng tháng thiếu giữ nguyên.
+
+### Giá nông hộ Vĩnh Long từ 30/11 đến 28/12/2026
+
+Bổ sung 243 giá tại nông hộ Vĩnh Long từ 9 bảng gốc, mỗi bảng 27 mặt hàng. Hai bản ngày 14/12 có ảnh giống nhau, chỉ tính một lần. Tách riêng lúa OM 18 và OM 5451 ướt vụ Thu Đông. Không ghép cá tra tại doanh nghiệp chế biến với chuỗi khác. Giữ nguyên dừa theo chục. Khoai tím Nhật xô Mỹ Thuận, Tân Lược có 24 khoảng giá theo kg và 25 mốc cao nhất theo tạ 60 kg sau quy đổi, không tính thêm 9 giá quy đổi vào số quan sát gốc.
+
+[30/11](https://giaca.nsvl.com.vn/Info.aspx?id=3011202610368486) · [04/12](https://giaca.nsvl.com.vn/Info.aspx?id=4122026102745344) · [07/12](https://giaca.nsvl.com.vn/Info.aspx?id=712202695149189) · [11/12](https://giaca.nsvl.com.vn/Info.aspx?id=111220269502888) · [14/12](https://giaca.nsvl.com.vn/Info.aspx?id=14122026135520524) · [18/12](https://giaca.nsvl.com.vn/Info.aspx?id=18122026101843155) · [21/12](https://giaca.nsvl.com.vn/Info.aspx?id=2112202610026135) · [25/12](https://giaca.nsvl.com.vn/Info.aspx?id=2512202695922101) · [28/12](https://giaca.nsvl.com.vn/Info.aspx?id=281220269528298)
+
+vinhLongFarmPrices có 629 quan sát trên 35 chuỗi, 24 ngày khảo sát. Chưa có bảng từ 12/05 đến 29/11 trong tập này. Không có Ri6 ở 9 bảng mới. officialAgriHistory giữ 2.576 quan sát. Sau ghép còn 10 chuỗi một mốc, gồm hai chuỗi Ri6 xô theo xã. Bảng tháng thiếu giữ nguyên.
