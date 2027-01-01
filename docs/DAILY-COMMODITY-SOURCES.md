@@ -239,3 +239,9 @@ Giữ riêng chuỗi của Sở Công Thương Đắk Lắk và các phép quy �
 - Thống kê Cần Thơ, trang PDF 5 của hai báo cáo. Giá heo hơi [tháng 2](https://thongkecantho.nso.gov.vn/storage/manager/news/eEsSO5U-5405a239-da29-4a2a-8d5c-dad653c133ae.pdf#page=5) 73.000–79.000 đồng/kg và [tháng 7](https://thongkecantho.nso.gov.vn/storage/manager/news/hF932cL-010d5023-42a8-472e-89cf-65cd20abca00.pdf#page=5) 58.000–65.000 đồng/kg. Báo cáo tháng 2 phát hành tháng 3. Giữ trống tháng 1 vì chỉ có ngưỡng dưới và tháng 3 vì chưa tách rõ kỳ quý I.
 - Báo Quân đội nhân dân, [01/10](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-1-10-gia-ho-tieu-gia-ca-phe-tang-giam-trai-chieu-1058947) đến [20/10](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-20-10-gia-ca-phe-tang-1061267). Thêm 17 giá cà phê và 16 giá hồ tiêu Đắk Lắk theo ngày đăng, đồng/kg. Riêng 07/10 chỉ xác minh cà phê. Tổng lần lượt 131 và 123 mốc, còn 234 và 242 ngày chưa có giá trên hai chuỗi này. Tách riêng bảng Sở Công Thương.
 - Tổng 2.124 quan sát trong officialAgriHistory. Sau ghép còn 12 chuỗi một mốc. Bảng thiếu đã cập nhật cho lợn hơi Cần Thơ.
+
+### Đắk Lắk · hoàn tất tháng 9/2026 theo bản tin ngày · 01/01/2027
+
+Bổ sung 44 giá từ 22 bản tin Báo Quân đội nhân dân, từ [01/09](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-1-9-gia-ca-phe-tang-1055486) đến [29/09](https://www.qdnd.vn/kinh-te/tin-tuc/ban-tin-nong-san-hom-nay-29-9-gia-ca-phe-tiep-tuc-di-ngang-1058709). Mỗi chuỗi đủ 30 ngày tháng 9, theo ngày đăng, đơn vị đồng/kg. [Bản tin 27/09](https://www.qdnd.vn/quoc-te/doi-song/ban-tin-nong-san-hom-nay-27-9-gia-ca-phe-tang-nhe-ho-tieu-on-dinh-1058502) được duyệt theo URL riêng vì nằm ở chuyên mục khác. Giữ riêng bảng của Sở Công Thương và chuỗi bình quân tháng.
+
+Cà phê có 153 mốc, còn 212 ngày trống. Hồ tiêu có 145 mốc, còn 220 ngày trống. Tổng 2.168 quan sát trong officialAgriHistory. Sau ghép còn 12 chuỗi một mốc. Các kỳ thiếu theo tháng không đổi.
