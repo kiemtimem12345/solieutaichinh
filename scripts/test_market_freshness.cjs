@@ -152,8 +152,8 @@ const dakCode=js.slice(js.indexOf('  function mergeDakLakBulletins('),js.indexOf
 const dakTable=JSON.parse(html.split('id="dakLakPriceBulletins">')[1].split('</script>')[0]);
 const withDak=table=>vm.runInNewContext(dakCode+'\nmergeDakLakBulletins(series,raw)',{series:market.officialAgriHistory,raw:JSON.stringify(table)});
 const enriched=withDak(dakTable);
-assert.equal(dakTable.rows.length,96);
-assert.equal(new Set(dakTable.rows.map(r=>r[0])).size,96);
+assert.equal(dakTable.rows.length,117);
+assert.equal(new Set(dakTable.rows.map(r=>r[0])).size,117);
 let newCount=0;
 for(const [i,s] of enriched.entries()){
  const original=market.officialAgriHistory[i];
@@ -164,7 +164,38 @@ for(const [i,s] of enriched.entries()){
  assert.ok(original.observations.every(o=>s.observations.includes(o)));
  newCount+=dates.length-original.observations.length;
 }
-assert.equal(newCount,1367);
+assert.equal(newCount,1678);
+assert.equal(new Set(dakTable.rows.map(r=>r[1])).size,117);
+for(const [day,id,coffee,pepper] of [["06-12",6308,85300,140000],
+ ["07-02",6347,90400,137000],
+ ["07-20",6378,97700,140000],
+ ["07-21",6381,98000,140000],
+ ["07-22",6388,98500,140000],
+ ["07-23",6391,96600,140000],
+ ["07-24",6393,96400,140000],
+ ["07-28",6401,96000,140000],
+ ["07-30",6408,98300,141000],
+ ["07-31",6407,96500,141000],
+ ["08-04",6410,96500,140000],
+ ["08-05",6411,96500,140000],
+ ["08-10",6427,96800,138000],
+ ["08-13",6437,97300,138000],
+ ["08-14",6438,96800,138000],
+ ["08-20",6449,98300,138000],
+ ["09-04",6469,94200,136500],
+ ["11-05",6595,84000,136500],
+ ["11-06",6598,84100,136500],
+ ["11-12",6608,84300,138000],
+ ["12-02",6651,73900,128000]]){
+ const [,url,prices]=dakTable.rows.find(r=>r[0]==='2026-'+day);
+ assert.ok(url.endsWith('-'+id+'.html'));
+ assert.deepEqual(prices.slice(12,14),[[coffee],[pepper]]);
+ const conflict=['07-20','07-21'].includes(day);
+ assert.equal(prices.filter(Boolean).length,conflict?13:15);
+ if(conflict)assert.deepEqual(prices.slice(3,5),[null,null]);
+ assert.equal(prices[14].length,2);
+ assert.equal(prices[16].length,2);
+}
 const dakCoffee=ss=>ss.find(s=>s.name.startsWith('Cà phê nhân xô · Đắk Lắk · giá bình quân tại mốc bản tin'));
 assert.equal(dakCoffee(enriched).observations.at(-1).value,74000);
 assert.equal(dakCoffee(enriched).observations.find(o=>o.date==='2026-03-03').value,95500);
