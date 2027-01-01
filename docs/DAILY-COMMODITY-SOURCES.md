@@ -370,3 +370,13 @@ Bổ sung 243 giá tại nông hộ Vĩnh Long từ 9 bảng gốc, mỗi bảng
 [30/11](https://giaca.nsvl.com.vn/Info.aspx?id=3011202610368486) · [04/12](https://giaca.nsvl.com.vn/Info.aspx?id=4122026102745344) · [07/12](https://giaca.nsvl.com.vn/Info.aspx?id=712202695149189) · [11/12](https://giaca.nsvl.com.vn/Info.aspx?id=111220269502888) · [14/12](https://giaca.nsvl.com.vn/Info.aspx?id=14122026135520524) · [18/12](https://giaca.nsvl.com.vn/Info.aspx?id=18122026101843155) · [21/12](https://giaca.nsvl.com.vn/Info.aspx?id=2112202610026135) · [25/12](https://giaca.nsvl.com.vn/Info.aspx?id=2512202695922101) · [28/12](https://giaca.nsvl.com.vn/Info.aspx?id=281220269528298)
 
 vinhLongFarmPrices có 629 quan sát trên 35 chuỗi, 24 ngày khảo sát. Chưa có bảng từ 12/05 đến 29/11 trong tập này. Không có Ri6 ở 9 bảng mới. officialAgriHistory giữ 2.576 quan sát. Sau ghép còn 10 chuỗi một mốc, gồm hai chuỗi Ri6 xô theo xã. Bảng tháng thiếu giữ nguyên.
+
+### Khảo sát Vĩnh Long từ 23/01 đến 27/11/2026 · cá tra, khoai tím và Ri6
+
+Từ 66 bảng tại nông hộ của Trung tâm Khuyến nông Vĩnh Long, thêm 148 khoảng giá gốc theo ngày khảo sát, đơn vị đồng/kg. URL từng ngày nằm trong vinhLongFarmPrices.
+
+- Cá tra tại các công ty chế biến thêm 66, đạt 88 mốc. Không ghép sang địa bàn khác.
+- Khoai tím Nhật xô Mỹ Thuận, Tân Lược thêm 61, đạt 85 mốc. Biểu đồ giá cao nhất có 86 mốc sau quy đổi theo tạ 60 kg.
+- Ri6 xô Chợ Lách, Phụ Phụng thêm 21, đạt 22 mốc từ [08/05](https://giaca.nsvl.com.vn/Info.aspx?id=85202610958637) đến [20/07](https://giaca.nsvl.com.vn/Info.aspx?id=2072026101534626). An Bình vẫn chỉ có 04/05.
+- Khoai tím ngày 22, 25/05 và 15, 19, 22/06 chờ xác minh vì giá 49.000–80.000 có dấu hiệu lệch dòng với xà lách xoong và chanh. Không đảo giá. Hai bảng [17/08](https://giaca.nsvl.com.vn/Info.aspx?id=178202694929794) và [21/08](https://giaca.nsvl.com.vn/Info.aspx?id=218202610658328) cùng ghi 17/08 nhưng khác giá nên để trống. Các ngày 17/04, 09/10, 26/10 chưa rõ ngày khảo sát. Ngày 27/07 chỉ lấy một bảng.
+- Còn rà các mặt hàng khác trong 66 bảng. Tổng nhúng Vĩnh Long 777 quan sát trên 35 chuỗi, 90 ngày. officialAgriHistory giữ 2.576 quan sát. Sau ghép còn 9 chuỗi một mốc gồm 8 chuỗi trong bảng và Ri6 An Bình. Bảng tháng thiếu giữ nguyên.
