@@ -434,3 +434,12 @@ Chuỗi có giá tháng 1 và 8, còn thiếu tháng 2–7 và 9–12. Tổng 2.
 - Mục III, 3.1, thép cuộn phi 6 CB240T 14.310 đồng/kg theo báo giá ngày 03/11. Đã đủ 12 tháng.
 
 Mốc 31/12 đại diện tháng công bố. Giữ nguyên kỳ tháng 11. Tổng 2.593 quan sát trong officialAgriHistory. Sau ghép còn 8 chuỗi một mốc, gồm 7 chuỗi trong bảng và Ri6 xô xã An Bình. Vĩnh Long còn 44 dòng của 66 bảng và 9 dòng ngày 17/08 chờ xác minh.
+
+### Mít Đồng Tháp · đối chiếu 02/01/2027
+
+Bổ sung hai mốc theo ngày đăng tại Đồng Tháp, đơn vị đồng/kg.
+
+- [VOV ngày 09/10/2026](https://vov.vn/thuong-tru-nhap/dong-thap-trai-mit-tang-gia-ky-luc-nha-vuon-phan-khoi-post1339703.vov) ghi mít Thái siêu sớm khoảng 40.000. Hai biên trùng nhau để biểu diễn một mức xấp xỉ, ghi rõ trên nhãn. Giữ riêng mốc hồi cứu đăng 11/11.
+- [Báo Đồng Tháp ngày 09/11/2026](https://baodongthap.vn/gia-mit-giam-manh-a247041.html) ghi thương lái thu mua mít ruột đỏ tại Long Định khoảng 25.000–30.000. Bản tin VOV 11/11 có cùng khoảng giá nhưng khác ngày và nguồn. Không gộp giá loại A1, B hay mít Thái loại lớn.
+
+Hai chuỗi đều có 3 bản tin. Tổng 2.595 quan sát trong officialAgriHistory, còn 8 chuỗi một mốc sau ghép. Bảng thiếu theo tháng không đổi. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 chờ xác minh.
