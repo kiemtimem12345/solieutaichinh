@@ -150,7 +150,8 @@ async function checkTayDo(label,expected){
  await page.waitForFunction(({label,expected})=>{
   const c=Array.from(document.querySelectorAll('#domesticOfficialHistory canvas')).find(el=>el.getAttribute('aria-label')?.includes(label));
   const data=c&&window.Chart?.getChart(c)?.data;
-  return data?.datasets[0].data[data.labels.indexOf('2026-12-31')]===expected;
+  const dateLabel=new Intl.DateTimeFormat('vi-VN',{dateStyle:'medium'}).format(new Date(2026,11,31));
+  return data?.datasets[0].data[data.labels.indexOf(dateLabel)]===expected;
  },{label,expected});
 }
 await group('metals');await assertEmbed('thep');await checkTayDo('Thép Tây Đô cuộn D6',14310);assert.equal(await page.locator('#domesticCategoryLinks a').count(),2);
