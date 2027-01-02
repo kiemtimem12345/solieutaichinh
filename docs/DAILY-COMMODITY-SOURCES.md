@@ -506,3 +506,32 @@ Thêm 7 giá cà phê nhân xô Đắk Lắk từ trang 8 các báo cáo tuần,
 |[24](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Ca%20phe/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2024_2026.pdf#page=8)|19/06|89353|
 
 Chuỗi đạt 27 mốc tuần. Trong các báo cáo số 01–24 còn thiếu 15 và 23. Tổng 2.656 quan sát trong officialAgriHistory, còn 8 chuỗi một mốc sau ghép. Bảng thiếu tháng không đổi. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 chờ xác minh.
+
+### 02/01/2027 · Ri 6 loại đẹp theo địa phương
+
+Bổ sung 40 giá Ri 6 loại đẹp từ 20 phụ lục trang 7 của báo cáo rau quả ISPAE / AGROINFOS. Mỗi địa phương dùng dòng riêng và cột giá tuần này (ước tính), đồng/kg. Mốc là ngày phát hành. Giữ nguyên bình quân ĐBSCL, giá tháng và Ri 6 xô theo xã. Ngày 25/05 hai địa phương cùng ghi 48.667 đồng/kg.
+
+|Bản tin 2026|Đồng Tháp|TP. Cần Thơ|
+|---|---:|---:|
+|[2026-01-05](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2001_2026%281%29.pdf#page=7)|61667|63000|
+|[2026-01-12](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2002_2026.pdf#page=7)|60333|62500|
+|[2026-01-26](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2004_2026.pdf#page=7)|59333|64000|
+|[2026-02-02](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2005_2026.pdf#page=7)|69000|64000|
+|[2026-02-24](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20tu%E1%BA%A7n%207_2026.pdf#page=7)|74333|65000|
+|[2026-03-09](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2009_2026.pdf#page=7)|86000|70667|
+|[2026-03-16](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2010_2026.pdf#page=7)|95667|70000|
+|[2026-03-23](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2011_2026.pdf#page=7)|94000|70000|
+|[2026-03-30](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2012_2026.pdf#page=7)|87667|73000|
+|[2026-04-06](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2013_2026.pdf#page=7)|90333|78333|
+|[2026-04-13](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2014_2026.pdf#page=7)|79667|74000|
+|[2026-04-20](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2015_2026.pdf#page=7)|79333|75000|
+|[2026-04-28](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2016_2026.pdf#page=7)|76667|77000|
+|[2026-05-04](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2017_2026.pdf#page=7)|49000|65333|
+|[2026-05-11](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2018_2026.pdf#page=7)|50000|67333|
+|[2026-05-18](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2019_2026.pdf#page=7)|52000|51000|
+|[2026-05-25](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2020_2026.pdf#page=7)|48667|48667|
+|[2026-06-01](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2021_2026.pdf#page=7)|48000|50000|
+|[2026-06-08](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2022_2026.pdf#page=7)|46000|51667|
+|[2026-06-15](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Rau%20qua/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20Rau%20qu%E1%BA%A3%20s%E1%BB%91%2023_2026.pdf#page=7)|44333|50000|
+
+Hai chuỗi còn thiếu số 03, 06, 08 trong các bản tin 01–23 và chưa có kỳ sau 15/06. Tổng 2.696 quan sát trong officialAgriHistory. Sau ghép còn 8 chuỗi một mốc, gồm Ri 6 xô An Bình. Bảng thiếu tháng giữ nguyên. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 cần xác minh.
