@@ -319,7 +319,7 @@ for(const s of avocado){assert.equal(s.frequency,'bulletin');assert.equal(s.valu
 assert.deepEqual(avocado.map(s=>[s.observations.at(-1).low,s.observations.at(-1).high]),[[18000,35000],[25000,45000],[18000,35000],[35000,55000],[35000,55000]]);
 assert.deepEqual(avocado.map(s=>[s.observations.find(o=>o.date==='2026-08-07').low,s.observations.find(o=>o.date==='2026-08-07').high]),[[18000,35000],[25000,40000],[20000,35000],[35000,55000],[35000,55000]]);
 
-const addedCommodity=market.officialAgriHistory.filter(s=>s.productKey==='honey'||(s.productKey==='mango'&&s.name.startsWith('Xoài Cát Chu'))||(['banana','coconut','chili'].includes(s.productKey)&&s.frequency==='bulletin'&&!s.sourceName.includes('giá tham khảo theo bản tin'))||(['coffee','pepper','durian'].includes(s.productKey)&&s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'));
+const addedCommodity=market.officialAgriHistory.filter(s=>s.productKey==='honey'||(s.productKey==='mango'&&s.name.startsWith('Xoài Cát Chu · ĐBSCL'))||(['banana','coconut','chili'].includes(s.productKey)&&s.frequency==='bulletin'&&!s.sourceName.includes('giá tham khảo theo bản tin'))||(['coffee','pepper','durian'].includes(s.productKey)&&s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'));
 assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',100],['honey',100],['coffee',101],['pepper',101],['durian',58],['durian',12],['durian',54],['durian',16],['mango',21],['mango',5],['banana',2],['coconut',3],['chili',1]]);
 assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=2018);
 for(const s of addedCommodity){
@@ -336,6 +336,29 @@ assert.equal(addedCommodity[8].observations.at(-1).value,23500);
 assert.deepEqual(addedCommodity[9].observations.map(o=>o.value),[24136,25800,12500,20048,23700]);
 assert.equal(addedCommodity[11].unit,'đồng/chục 12 trái');
 assert.deepEqual(addedCommodity.slice(-3).map(s=>[s.observations[0].low,s.observations[0].high]),[[16000,18000],[35000,70000],[20000,25000]]);
+const districtFruitPrices=[
+ ["Dưa hấu · Đồng Tháp","watermelon",[14667,15000,14833,14333,12833,15333,13667,14167,13333,13000,12000,12667,12167,12333,12667,12000,11667,11667,12000,11333]],
+ ["Dưa hấu · TP. Cần Thơ","watermelon",[8000,8000,8000,8000,7500,7000,7000,7000,7000,7000,7000,7000,7000,7000,7000,7000,8000,8000,7000,7000]],
+ ["Dưa hấu · Vĩnh Long","watermelon",[6500,6500,6500,6500,7000,6500,7000,6500,6500,6500,6500,6500,6500,6500,6500,6500,6500,6400,6400,6400]],
+ ["Dưa leo · Đồng Tháp","vegetables",[10000,9200,9600,10000,12000,10000,10000,10000,10000,10000,10000,10500,11000,10000,10000,10250,10250,10000,10000,12000]],
+ ["Dưa leo · TP. Cần Thơ","vegetables",[12000,13000,12000,8000,9000,7000,8000,8000,7000,7000,8000,7000,8000,8000,8000,8000,9000,9000,8000,8000]],
+ ["Thanh long ruột trắng · Đồng Tháp","dragonfruit",[28000,25000,24000,30000,33500,34000,26000,24500,22000,22000,20000,19500,20000,19000,19000,18000,18000,17000,16500,17000]],
+ ["Thanh long ruột trắng · Tây Ninh","dragonfruit",[10000,10000,15000,18000,7000,9000,10000,10000,8000,7000,7000,10000,10000,9000,8000,8500,8500,8000,7000,7000]],
+ ["Xoài Cát Chu · Đồng Tháp","mango",[22000,22000,21000,27000,24000,24000,21333,20667,20000,20000,19000,18333,16667,16667,15333,15000,14000,12667,13333,18000]],
+ ["Xoài Cát Chu · Vĩnh Long","mango",[25000,25000,25000,25000,26000,25000,25000,25000,24000,25000,25000,25000,25000,23000,23000,24000,25000,25000,25000,25000]],
+ ["Xoài Cát Chu · An Giang","mango",[25000,25000,16000,9000,5000,5000,5000,5000,5000,2000,6000,2000,5000,5000,5000,5000,5000]]
+];
+const weeklySources=market.officialAgriHistory.find(s=>s.name==='Sầu riêng Ri 6 loại đẹp · TP. Cần Thơ · ước tính tuần theo bản tin').observations;
+for(const [name,key,prices] of districtFruitPrices){
+ const s=market.officialAgriHistory.find(s=>s.name===name+' · ước tính tuần theo bản tin');
+ assert.equal(s.productKey,key);
+ assert.equal(s.unit,'đồng/kg');
+ assert.equal(s.frequency,'bulletin');
+ const weeks=weeklySources.slice(name==='Xoài Cát Chu · An Giang'?3:0,20);
+ assert.deepEqual(Array.from(officialValid(s),o=>[o.date,o.value,o.sourceUrl,o.periodLabel]),
+  weeks.map((o,i)=>[o.date,prices[i],o.sourceUrl,o.periodLabel]));
+ assert.ok(s.observations.every(o=>o.evidenceLocator.includes(name)&&o.sourceUrl.endsWith('#page=7')));
+}
 const localRi6=['Đồng Tháp','TP. Cần Thơ'].map(place=>{
  const s=market.officialAgriHistory.find(x=>x.name==='Sầu riêng Ri 6 loại đẹp · '+place+' · ước tính tuần theo bản tin');
  assert.equal(s.productKey,'durian');
