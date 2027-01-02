@@ -1712,6 +1712,12 @@
     const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(Date.parse(d)).toISOString().slice(0,10)===d;
     const approved=/^https:\/\/(thitruongnongsan\.gov\.vn|moit\.gov\.vn|stc\.dongnai\.gov\.vn|www\.nso\.gov\.vn|thongkecantho\.nso\.gov\.vn|dongthap\.gov\.vn|stc\.angiang\.gov\.vn|datafiles\.nghean\.gov\.vn|kinhtexaydung\.gov\.vn|khuyennonghanoi\.gov\.vn|socongthuong\.daklak\.gov\.vn|chicucclcbpttt\.lamdong\.gov\.vn|trungtamtuvanquyhoach\.gov\.vn|bauham\.dongnai\.gov\.vn|portal\.vinhlong\.gov\.vn|mauson\.langson\.gov\.vn|www\.qdnd\.vn\/kinh-te\/tin-tuc|baovinhlong\.com\.vn\/kinh-te|vov\.vn\/thi-truong)\/|^https:\/\/vov\.gov\.vn\/nong-dan-dong-thap-trong-ot-|^https:\/\/congthuong\.vn\/gia-nong-san-|^https:\/\/thuongmaibiengioimiennui\.gov\.vn\/gia-hang-hoa\/2026\/(?:1|2|3|4)\/tinh-hinh-gia(?:-ca)?-(?:nong-san|nong-thuy-san|thuy-san|hai-san)-tai-tinh-ca-mau$|^https:\/\/baocantho\.com\.vn\/dao-quanh-thi-truong-a\d+\.html$|^https:\/\/(?:nongnghiep|giaca)\.nsvl\.com\.vn\/Info\.aspx\?id=\d{12,18}$/;
     const verifiedArticles=new Set([
+      'https://baocantho.com.vn/dao-quanh-thi-truong-ngay-29-5-a205791.html',
+      'https://baocantho.com.vn/dao-quanh-thi-truong-ngay-24-6-a207938.html',
+      'https://baocantho.com.vn/dao-quanh-thi-truong-17-07-2026--a209902.html',
+      'https://baocantho.com.vn/dao-quanh-thi-truong-ngay-19-9-a215738.html',
+      'https://baocantho.com.vn/dao-quanh-thi-truong-20-6-2026--a207619.html',
+      'https://baocantho.com.vn/dao-quanh-thi-truong-ngay-5-9-a214407.html',
       'https://baodongthap.vn/gia-mit-giam-manh-a247041.html',
       'https://vov.vn/thuong-tru-nhap/dong-thap-trai-mit-tang-gia-ky-luc-nha-vuon-phan-khoi-post1339703.vov',
       'https://cdn.thuvienphapluat.vn/uploads/tvpldatanew/phap-luat/tramydangtran/2026-12-26/PL-CV-11799.pdf#page=1',

@@ -271,8 +271,17 @@ await product(7);assert.ok((await page.locator('#domesticAgriHistory').innerText
 assert.equal(await page.locator('#domesticAgriHistory a').getAttribute('href'),'https://banggianongsan.com/gia-chuoi/');
 assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Chuối cấy mô tươi'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),4);
  await page.waitForFunction(()=>{const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label').includes('Chuối già · ĐBSCL'));const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='5000,5000,5000'&&ch.data.datasets[0].data.includes(null);});assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Chuối sim · ĐBSCL'));assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Chuối · Cà Mau'));
+async function checkFruitBulletins(rows){
+ await page.waitForFunction(rows=>rows.every(([name,low,high])=>{
+  const c=Array.from(document.querySelectorAll('#domesticOfficialHistory canvas')).find(c=>c.getAttribute('aria-label')===name);
+  const d=c&&window.Chart?.getChart(c)?.data.datasets;
+  return d?.[0].data.filter(Number.isFinite).join(',')===low&&d[1].data.filter(Number.isFinite).join(',')===high;
+ }),rows);
+}
 await product(3);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Dừa khô nguyên liệu'));assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('đồng/chục 12 trái'));
+await checkFruitBulletins([["Dừa khô · ĐBSCL · thương lái tự thu hoạch","35000,40000,20000,25000,50000","45000,45000,30000,40000,60000"],["Dừa khô · ĐBSCL · thu hoạch sẵn","50000,50000,35000,50000","55000,55000,45000,60000"],["Dừa khô · ĐBSCL · thu hoạch sẵn đạt chuẩn xuất khẩu","65000,75000","70000,80000"]]);
 await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Măng cụt bán xô'));
+await checkFruitBulletins([["Măng cụt · ĐBSCL · bán cho thương lái và vựa, không nêu hạng","22000,35000","30000,40000"]]);
 await product(5);
 await page.waitForFunction(()=>{
  const charts=Array.from(document.querySelectorAll('#domesticOfficialHistory canvas'));

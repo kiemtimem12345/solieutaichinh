@@ -443,3 +443,22 @@ Bổ sung hai mốc theo ngày đăng tại Đồng Tháp, đơn vị đồng/kg
 - [Báo Đồng Tháp ngày 09/11/2026](https://baodongthap.vn/gia-mit-giam-manh-a247041.html) ghi thương lái thu mua mít ruột đỏ tại Long Định khoảng 25.000–30.000. Bản tin VOV 11/11 có cùng khoảng giá nhưng khác ngày và nguồn. Không gộp giá loại A1, B hay mít Thái loại lớn.
 
 Hai chuỗi đều có 3 bản tin. Tổng 2.595 quan sát trong officialAgriHistory, còn 8 chuỗi một mốc sau ghép. Bảng thiếu theo tháng không đổi. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 chờ xác minh.
+
+### Dừa khô và măng cụt ĐBSCL · đối chiếu 02/01/2027
+
+Bổ sung 13 khoảng giá từ 8 bản tin gốc của Báo Cần Thơ. Mốc biểu đồ theo ngày đăng năm 2026, không tính lại bài đăng lại ở Vĩnh Long.
+
+|Ngày và nguồn|Dừa khô thương lái tự hái|Dừa khô hái sẵn|Dừa khô hái sẵn chuẩn xuất khẩu|Măng cụt bán cho thương lái và vựa|
+|---|---:|---:|---:|---:|
+|[29/05](https://baocantho.com.vn/dao-quanh-thi-truong-ngay-29-5-a205791.html)|35–45|50–55|—|—|
+|[24/06](https://baocantho.com.vn/dao-quanh-thi-truong-ngay-24-6-a207938.html)|40–45|50–55|—|—|
+|[20/06](https://baocantho.com.vn/dao-quanh-thi-truong-20-6-2026--a207619.html)|—|—|—|22–30|
+|[17/07](https://baocantho.com.vn/dao-quanh-thi-truong-17-07-2026--a209902.html)|20–30|35–45|—|—|
+|[22/08](https://baocantho.com.vn/dao-quanh-thi-truong-a213240.html)|25–40|50–60|—|—|
+|[05/09](https://baocantho.com.vn/dao-quanh-thi-truong-ngay-5-9-a214407.html)|—|—|—|35–40|
+|[19/09](https://baocantho.com.vn/dao-quanh-thi-truong-ngay-19-9-a215738.html)|50–60|—|65–70|—|
+|[24/10](https://baocantho.com.vn/dao-quanh-thi-truong-a219043.html)|—|—|75–80|—|
+
+Giá dừa tính bằng nghìn đồng/chục 12 trái, măng cụt bằng nghìn đồng/kg. Dữ liệu lưu bằng đồng. Ngày 20/06 và 24/10 nêu Cần Thơ và các tỉnh ĐBSCL. Măng cụt không nêu hạng, giữ riêng với măng cụt bán xô 30/04. Không gộp dừa loại lớn, giá riêng Vĩnh Long hay giá tại vựa vào các dòng mới. Ngày 24/10 không ghi rõ bên thu hoạch dừa tại vườn nên chỉ dùng giá dừa bẻ sẵn đạt chuẩn xuất khẩu.
+
+Tổng 2.608 quan sát trong officialAgriHistory. Sau ghép còn 8 chuỗi một mốc. Bảng thiếu tháng không đổi. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 chờ xác minh.
