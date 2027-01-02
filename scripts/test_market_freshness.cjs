@@ -1617,6 +1617,19 @@ const shrimpDN=market.officialAgriHistory.find(s=>s.name.includes('Tôm thẻ')&
 assert.deepEqual(shrimpDN.observations.map(o=>o.date.slice(5,7)),['05','06','07','08','09','10','11']);
 
 const lamDongCorn = market.officialAgriHistory.find(s=>s.name==="Ngô hạt · Lâm Đồng · nguyên liệu thức ăn chăn nuôi · bình quân kỳ tháng");
+for(const [name,key,values] of [["Gạo ST25 · Lâm Đồng · bình quân tháng","rice",[32500,33500,33500,33500,33500,33500]],["Gạo OM 5451 · Lâm Đồng · bình quân tháng","rice",[16000,19000,20000,20000,20000,20000]],["Gạo Đài Thơm 8 · Lâm Đồng · bình quân tháng","rice",[24200,22000,22000,22000,23000,null]],["Heo hơi · Lâm Đồng · bình quân tháng","hog",[65250,70750,70000,66500,61500,63500]],["Tôm thẻ chân trắng 40–45 con/kg · Lâm Đồng · bình quân tháng","shrimp",[180000,190000,null,135000,125000,150000]]]){
+ const found=market.officialAgriHistory.filter(s=>s.name===name);
+ assert.equal(found.length,1);
+ const s=found[0];
+ assert.deepEqual([s.productKey,s.frequency,s.unit,s.scope],[key,'monthly','đồng/kg','domestic']);
+ const expected=values.flatMap((v,i)=>{
+  if(v===null)return [];
+  const m=[1,2,4,5,6,7][i],src=key==='shrimp'&&m===5?6:m;
+  return [[new Date(Date.UTC(2026,m,0)).toISOString().slice(0,10),v,lamDongCorn.observations.find(o=>Number(o.date.slice(5,7))===src).sourceUrl]];
+ });
+ assert.equal(s.observations.length,expected.length);
+ assert.deepEqual(Array.from(officialValid(s),o=>[o.date,o.value,o.sourceUrl]),expected);
+}
 assert.equal(lamDongCorn.unit,'đồng/kg');
 assert.equal(lamDongCorn.frequency,'monthly');
 for(const [date,value,file] of [['2026-01-31',10000,'02/1331'],['2026-02-28',10000,'03/1345'],['2026-04-30',10500,'07/759']]){

@@ -139,7 +139,7 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
 }
 await page.setViewportSize({width:1440,height:1000});
 const group=key=>page.locator('#hang-hoa [data-domestic-category="'+key+'"]').click();
-async function checkHacThanh(rows){
+async function checkMonthlyPrices(rows){
  await page.waitForFunction(rows=>rows.every(([name,values])=>{
   const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label')===name);
   return c&&window.Chart?.getChart(c)?.data.datasets[0].data.filter(Number.isFinite).join(',')===values;
@@ -267,12 +267,14 @@ for(const [i,slug] of [[0,'heo-hoi'],[1,'thit-trung'],[2,'thuy-san'],[3,'tom']])
     ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='82000,67000'&&ch.data.datasets[1].data.filter(v=>v!==null).join(',')==='84000,70000';
   });
   assert.ok(contents.includes(i===0?'Heo hơi · Đồng Nai':i===2?'Cá tra nguyên liệu':'tôm sú 20 con/kg'));
-  if(i===3)await checkHacThanh([["Tôm thẻ (cỡ 30-40 con/kg) · phường Hạc Thành, Thanh Hóa · bán lẻ theo kg","205000,220000,180000,220000,230000,230000,220000,220000,220000,210000,210000,215000"]]);
+  if(i===3)await checkMonthlyPrices([["Tôm thẻ chân trắng 40–45 con/kg · Lâm Đồng · bình quân tháng","180000,190000,135000,125000,150000"]]);
+  if(i===3)await checkMonthlyPrices([["Tôm thẻ (cỡ 30-40 con/kg) · phường Hạc Thành, Thanh Hóa · bán lẻ theo kg","205000,220000,180000,220000,230000,230000,220000,220000,220000,210000,210000,215000"]]);
+  if(i===0)await checkMonthlyPrices([["Heo hơi · Lâm Đồng · bình quân tháng","65250,70750,70000,66500,61500,63500"]]);
   if(i===0)await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).join(',')==='70000,65000,69000,68000,63000,60000,57000,57000,56000,54500'&&ch.data.datasets[1].data.filter(v=>v!==null).join(',')==='72000,69000,70000,69000,67000,62000,60000,58000,57000,55500'&&ch.data.datasets.every(d=>d.showLine===true&&d.spanGaps===true&&d.tension===0&&d.data.includes(null)&&d.segment.borderDash({p0:{skip:false},p1:{skip:false},p0DataIndex:10,p1DataIndex:12}).join(',')==='5,4'&&d.segment.borderDash({p0:{skip:false},p1:{skip:false},p0DataIndex:10,p1DataIndex:11}).length===0);});
  }
 }
 assert.ok((await page.locator('#domesticShrimpRetailFrame').getAttribute('src')).endsWith('/gia-thuy-san-hom-nay'));
- assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),18);
+ assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),19);
  await page.waitForFunction(()=>{const canvases=[...document.querySelectorAll('#domesticOfficialHistory canvas')];const check=(size,lo,hi)=>{const c=canvases.find(c=>c.getAttribute('aria-label').includes('ao bạt '+size+' con/kg'));const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===6&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===lo&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===hi&&ch.data.datasets.every(d=>d.spanGaps&&d.data.includes(null));};return check(30,176000,181000)&&check(40,147000,152000);});
 await product(4);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());assert.ok(await page.locator('#domesticAgriHistory').isHidden());assert.ok(await page.locator('#domesticShrimpRetail').isHidden());
 await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===218&&ch.data.datasets[1].data.filter(v=>v!==null).length===218&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===250000&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===450000&&ch.data.datasets.every(d=>d.showLine&&d.spanGaps&&d.data.includes(null));});
@@ -281,6 +283,7 @@ await group('food');
 assert.equal(await page.locator('#domesticCategoryTitle').textContent(),'Lương thực');
 assert.equal(await productCount(),5);
 await assertEmbed('lua-gao');
+await checkMonthlyPrices([["Gạo ST25 · Lâm Đồng · bình quân tháng","32500,33500,33500,33500,33500,33500"],["Gạo OM 5451 · Lâm Đồng · bình quân tháng","16000,19000,20000,20000,20000,20000"],["Gạo Đài Thơm 8 · Lâm Đồng · bình quân tháng","24200,22000,22000,22000,23000"]]);
 await page.waitForFunction(()=>['Jasmine','IR50404','OM6976'].every((name,i)=>{
  const c=document.querySelector('#domesticOfficialHistory canvas[aria-label="Lúa '+name+' khô · ĐBSCL · bình quân tuần"]');
  const values=c&&window.Chart?.getChart(c)?.data.datasets[0].data.filter(Number.isFinite);
@@ -299,7 +302,7 @@ assert.ok((await page.locator('#domesticFoodReference').innerText()).includes('K
 assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-dau-nanh-the-gioi'));
 assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Đậu tương khô · Hà Nội'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),2);
 await product(3);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Ngô hạt · Lâm Đồng'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),5);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('đồng/bắp'));assert.ok((await page.locator('#domesticProductSource').getAttribute('href')).endsWith('/gia-bap-ngo-the-gioi'));
-await checkHacThanh([["Ngô nếp · phường Hạc Thành, Thanh Hóa · bán lẻ theo kg","47500,40000,30000"],["Ngô nếp · phường Hạc Thành, Thanh Hóa · bán lẻ theo bắp","3500,3000,3000,3000,4000,4000,4000,4000,4000"]]);
+await checkMonthlyPrices([["Ngô nếp · phường Hạc Thành, Thanh Hóa · bán lẻ theo kg","47500,40000,30000"],["Ngô nếp · phường Hạc Thành, Thanh Hóa · bán lẻ theo bắp","3500,3000,3000,3000,4000,4000,4000,4000,4000"]]);
 assert.ok((await page.locator('#domesticFoodReferenceData').innerText()).includes('211,8'));
 await page.locator('#domesticBenchmarkHistory > summary').click();
 await page.locator('#domesticBenchmarkSelect').selectOption('wb-monthly-maize');
@@ -312,7 +315,7 @@ await page.waitForFunction(()=>{
 });
 
 await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Khoai lang trắng sữa'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),6);
-await checkHacThanh([["Khoai lang vàng · phường Hạc Thành, Thanh Hóa · bán lẻ theo kg","24967,31450,29950,29950,29950,29950,29950,31750,31450,28950,29950,31450"]]);
+await checkMonthlyPrices([["Khoai lang vàng · phường Hạc Thành, Thanh Hóa · bán lẻ theo kg","24967,31450,29950,29950,29950,29950,29950,31750,31450,28950,29950,31450"]]);
 await page.waitForFunction(()=>{
  const c=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Khoai lang tím Nhật (loại xô)"]');
  const ch=c&&window.Chart?.getChart(c);
@@ -482,7 +485,7 @@ await page.waitForFunction(rows=>rows.every(([name,lo,hi])=>{
  }));
  await page.waitForFunction(()=>{const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label').includes('Ri6 loại đẹp · ĐBSCL · bình quân thu mua tháng'));const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='88000,43300'&&ch.data.datasets[0].spanGaps===true;});assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại xô'));
 await product(7);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Ớt vụ xuân'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),3);
-await checkHacThanh([["Ớt · phường Hạc Thành, Thanh Hóa · bán lẻ theo kg","82300,58500,40450,45450,42500,42500,45000,42500,48450,48450,50950,50950"]]);
+await checkMonthlyPrices([["Ớt · phường Hạc Thành, Thanh Hóa · bán lẻ theo kg","82300,58500,40450,45450,42500,42500,45000,42500,48450,48450,50950,50950"]]);
 for(const [i,label,count] of [[2,'Mủ nước cao su',3],[3,'Hạt điều tươi',6],[5,'Hạt ca cao xô',1],[6,'Mắc ca tươi',1]]){
  await product(i);
  await page.waitForFunction(label=>document.querySelector('#domesticOfficialHistory')?.textContent.includes(label),label);
