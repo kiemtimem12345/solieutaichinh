@@ -406,7 +406,19 @@ for(const [i,slug] of [[0,'ca-phe'],[1,'tieu'],[2,'cao-su'],[3,'hat-dieu'],[4,'s
 }
 await product(1);assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),3);
 assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Báo Quân đội nhân dân'));
-await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại B'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),13);
+await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại B'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),19);
+await page.waitForFunction(rows=>rows.every(([name,lo,hi])=>{
+ const canvas=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label')===name);
+ const ds=canvas&&window.Chart?.getChart(canvas)?.data.datasets;
+ return ds?.length===2&&[lo,hi].every((expected,i)=>ds[i].data.filter(Number.isFinite).join(',')===expected);
+}),[
+ ["Sầu riêng Ri6 xô · Tây Nam Bộ · khoảng giá theo bản tin","25000,25000,25000,25000,25000,25000,25000,25000,25000,25000,25000,25000,25000,25000,25000","28000,28000,28000,28000,28000,28000,28000,28000,28000,28000,28000,28000,28000,28000,28000"],
+ ["Sầu riêng Ri6 đẹp lựa · Tây Nam Bộ · khoảng giá theo bản tin","60000,55000,55000,55000,55000,55000,55000,55000,55000,55000,55000,55000,55000,55000,55000","65000,60000,60000,60000,60000,60000,60000,60000,60000,60000,60000,60000,60000,60000,60000"],
+ ["Sầu riêng Ri6 xô · Đông Nam Bộ · khoảng giá theo bản tin","25000,25000,25000,25000,25000,25000,25000,25000,25000,25000,25000,25000,25000,25000,25000","30000,30000,30000,30000,30000,30000,30000,30000,30000,30000,30000,30000,30000,30000,30000"],
+ ["Sầu riêng Ri6 đẹp lựa · Đông Nam Bộ · khoảng giá theo bản tin","55000,55000,55000,55000,55000,55000,55000,55000,55000,55000,55000,55000,55000,55000,55000","60000,60000,60000,60000,60000,60000,60000,60000,60000,60000,60000,60000,60000,60000,60000"],
+ ["Sầu riêng Ri6 xô · Tây Nguyên · khoảng giá theo bản tin","25000,25000,25000,25000,25000,25000,25000,25000,25000,25000,25000,25000,25000,25000,25000","30000,30000,30000,30000,30000,30000,30000,30000,30000,30000,30000,30000,30000,30000,30000"],
+ ["Sầu riêng Ri6 đẹp lựa · Tây Nguyên · khoảng giá theo bản tin","52000,52000,52000,52000,52000,52000,52000,52000,52000,52000,52000,52000,52000,52000,52000","54000,54000,54000,54000,54000,54000,54000,54000,54000,54000,54000,54000,54000,54000,54000"]
+]);
  await page.waitForFunction(()=>['Đồng Tháp','TP. Cần Thơ'].every((place,i)=>{
   const c=document.querySelector('#domesticOfficialHistory canvas[aria-label="Sầu riêng Ri 6 loại đẹp · '+place+' · ước tính tuần theo bản tin"]');
   const ch=c&&window.Chart?.getChart(c);

@@ -654,3 +654,29 @@ Thêm 20 giá cá ngừ đại dương tại Phú Yên trong mục giá nguyên 
 [Bản PDF 30/12, trang 27](https://cdn-v.congthuong.vn/files/2026/12/31/ban-tin-thi-truong-nlts-tong-ket-quy-iv-ra-ngay-30-12-2026-1798687284.pdf#page=27). Loại kỳ 30/01 vì mục Phú Yên ghi năm 2025. Các số 12/02, 20/03, 12/05, 21/05 và 12/06 ghi 30 con/kg, chưa xác minh được quy cách nên không đảo đơn vị.
 
 Chuỗi 30 kg/con chưa có tháng 1–5. Chuỗi không nêu cỡ thiếu tháng 2 và 4. Tổng 3.087 quan sát trong officialAgriHistory. Bảng thiếu theo tháng của các chuỗi cũ và 8 chuỗi một mốc sau ghép giữ nguyên. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 cần xác minh.
+
+### 02/01/2027 · Ri6 xô và đẹp lựa theo ba vùng
+
+Bổ sung 90 khoảng giá trong 15 bảng của Sở Công Thương Đắk Lắk. Mỗi cặp cột theo vùng ghi giá Ri6 xô và đẹp lựa, đơn vị đồng/kg, ngày theo bản tin. Giữ riêng giá cấp xã Vĩnh Long, giá loại A/B và các bình quân tuần, tháng, quý.
+
+|Ngày năm 2026|Tây Nam Bộ xô|Đẹp lựa|Đông Nam Bộ xô|Đẹp lựa|Tây Nguyên xô|Đẹp lựa|
+|---|---:|---:|---:|---:|---:|---:|
+|[04/02](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-02-2026-6137.html)|25000–28000|60000–65000|25000–30000|55000–60000|25000–30000|52000–54000|
+|[05/02](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-02-2026-6138.html)|25000–28000|55000–60000|25000–30000|55000–60000|25000–30000|52000–54000|
+|[06/02](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-06-02-2026-6140.html)|25000–28000|55000–60000|25000–30000|55000–60000|25000–30000|52000–54000|
+|[09/02](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-02-2026-6147.html)|25000–28000|55000–60000|25000–30000|55000–60000|25000–30000|52000–54000|
+|[10/02](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-02-2026-6149.html)|25000–28000|55000–60000|25000–30000|55000–60000|25000–30000|52000–54000|
+|[11/02](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-11-02-2026-6150.html)|25000–28000|55000–60000|25000–30000|55000–60000|25000–30000|52000–54000|
+|[12/02](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-02-2026-6151.html)|25000–28000|55000–60000|25000–30000|55000–60000|25000–30000|52000–54000|
+|[23/02](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-02-2026-6154.html)|25000–28000|55000–60000|25000–30000|55000–60000|25000–30000|52000–54000|
+|[24/02](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-24-02-2026-6157.html)|25000–28000|55000–60000|25000–30000|55000–60000|25000–30000|52000–54000|
+|[25/02](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-02-2026-6160.html)|25000–28000|55000–60000|25000–30000|55000–60000|25000–30000|52000–54000|
+|[26/02](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-26-02-2026-6161.html)|25000–28000|55000–60000|25000–30000|55000–60000|25000–30000|52000–54000|
+|[02/03](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-03-2026-6164.html)|25000–28000|55000–60000|25000–30000|55000–60000|25000–30000|52000–54000|
+|[03/03](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-3-2026-6165.html)|25000–28000|55000–60000|25000–30000|55000–60000|25000–30000|52000–54000|
+|[04/03](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-3-2026-6166.html)|25000–28000|55000–60000|25000–30000|55000–60000|25000–30000|52000–54000|
+|[05/03](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-3-2026-6168.html)|25000–28000|55000–60000|25000–30000|55000–60000|25000–30000|52000–54000|
+
+Có 11 kỳ tháng 2 và 4 kỳ tháng 3 trên mỗi chuỗi. Chưa có mốc tháng 1 và tháng 4–12 cho cùng quy cách. [Ngày 06/03](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-06-3-2026-6171.html) chuyển sang bảng phân loại khác, không dùng dòng loại C và xô lùa cho Ri6 xô.
+
+Checkpoint gồm 3.177 quan sát trong officialAgriHistory. Còn 8 chuỗi một mốc sau ghép, gồm Ri6 xô An Bình. Bảng thiếu tháng của các chuỗi cũ không đổi. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 cần xác minh.
