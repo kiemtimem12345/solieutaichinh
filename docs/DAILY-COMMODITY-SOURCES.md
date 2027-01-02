@@ -805,3 +805,173 @@ Bổ sung 235 mốc giá sầu riêng Ri6 từ 106 bảng của Sở Công Thư�
 - Sầu riêng Ri6 loại C · ĐBSCL · mức giá đơn công bố có 16 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7, 8, 9, 12.
 
 Tổng 3412 quan sát trong officialAgriHistory. Bảng thiếu tháng cũ giữ nguyên. Sau ghép còn 8 chuỗi một mốc, gồm Ri6 xô An Bình. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 cần xác minh.
+
+### 02/01/2027 · Ri6 loại A và B tại bốn địa phương
+
+Bổ sung 431 mốc Ri6 từ 145 bản tin của Sở Công Thương Đắk Lắk. Dùng ngày bản tin, giữ địa bàn và loại A/B theo từng dòng. Tách giá đơn và khoảng giá, không dùng cột thay đổi. Giá A/B của ĐBSCL đã khớp sau ghép nên giữ nguyên. Các chuỗi này không thay thế Ri6 xô theo xã.
+
+|Bản tin|Bình Phước A|Bình Phước B|Tây Ninh A|Tây Ninh B|Đắk Lắk A|Đắk Lắk B|Gia Lai A|Gia Lai B|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|[2026-05-21](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-5-2026-6275.html)|50000–55000|35000–40000|48000|35000|—|—|—|—|
+|[2026-05-22](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-22-5-2026-6276.html)|47000–52000|32000–35000|50000|35000|—|—|—|—|
+|[2026-05-25](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-5-2026-6279.html)|52000|37000|49000|34000|—|—|—|—|
+|[2026-05-26](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-26-5-2026-6281.html)|52000|37000|49000|34000|—|—|—|—|
+|[2026-05-27](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-27-5-2026-6282.html)|52000|37000|49000|34000|—|—|—|—|
+|[2026-05-28](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-5-2026-6283.html)|50000–51000|37000|47000|34000|—|—|—|—|
+|[2026-05-29](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-29-5-2026-6284.html)|40000–42000|27000|47000|34000|—|—|—|—|
+|[2026-06-01](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-01-6-2026-6286.html)|40000–42000|27000|47000|34000|—|—|—|—|
+|[2026-06-02](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-6-2026-6289.html)|42000–45000|25000–30000|—|—|—|—|—|—|
+|[2026-06-03](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-6-2026-6294.html)|42000–45000|25000–30000|—|—|—|—|—|—|
+|[2026-06-04](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-6-2026-6295.html)|42000–45000|25000–30000|41000|26000|—|—|—|—|
+|[2026-06-05](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html)|45000–48000|30000–34000|—|—|—|—|—|—|
+|[2026-06-08](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-08-6-2026-6299.html)|45000–48000|30000–34000|—|—|—|—|—|—|
+|[2026-06-09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-2026-6303.html)|—|—|42000|23000|—|—|—|—|
+|[2026-06-10](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-6-2026-6304.html)|—|—|42000|23000|—|—|—|—|
+|[2026-06-11](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-11-6-2026-6307.html)|—|—|42000|23000|—|—|—|—|
+|[2026-06-12](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-6-2026-6308.html)|—|—|42000|23000|—|—|—|—|
+|[2026-06-15](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-15-6-2026-6311.html)|—|—|41000|27000|—|—|—|—|
+|[2026-06-16](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-16-6-2026-6312.html)|—|—|41000|27000|—|—|—|—|
+|[2026-06-17](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-17-6-2026-6323.html)|—|—|41000|27000|—|—|—|—|
+|[2026-06-18](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-18-6-2026-6326.html)|—|—|41000|27000|—|—|—|—|
+|[2026-06-19](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-6-2026-6327.html)|—|—|41000|27000|—|—|—|—|
+|[2026-06-22](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-22-6-2026-6329.html)|—|—|41000|27000|—|—|—|—|
+|[2026-06-23](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-6-2026-6331.html)|—|—|41000|27000|—|—|—|—|
+|[2026-06-24](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-24-6-2026-6335.html)|—|—|42000–48000|—|—|—|—|—|
+|[2026-06-25](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-6-2026-6338.html)|—|—|40000–48000|—|—|—|—|—|
+|[2026-06-26](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-26-6-2026-6339.html)|—|—|40000–48000|—|—|—|—|—|
+|[2026-06-29](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-29-6-2026-6343.html)|—|—|40000–45000|—|—|—|—|—|
+|[2026-06-30](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-6-2026-6345.html)|—|—|40000–45000|—|—|—|—|—|
+|[2026-07-01](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-01-7-2026-6346.html)|—|—|40000–45000|—|—|—|—|—|
+|[2026-07-02](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-7-2026-6347.html)|—|—|40000–45000|—|—|—|—|—|
+|[2026-07-03](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-7-2026-6348.html)|—|—|40000–45000|—|—|—|—|—|
+|[2026-07-06](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-6-7-2026-6350.html)|—|—|40000–45000|—|—|—|—|—|
+|[2026-07-07](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-7-7-2026-6351.html)|—|—|40000–45000|—|—|—|—|—|
+|[2026-07-08](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-08-7-2026-6353.html)|—|—|40000–45000|—|—|—|—|—|
+|[2026-07-09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-9-7-2026-6355.html)|—|—|40000–45000|—|—|—|—|—|
+|[2026-07-10](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-7-2026-6357.html)|—|—|38000–42000|—|—|—|—|—|
+|[2026-07-13](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-13-7-2026-6363.html)|—|—|38000–42000|—|—|—|—|—|
+|[2026-07-14](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-14-7-2026-6364.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-07-15](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-15-7-2026-6369.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-07-16](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-16-7-2026-6371.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-07-17](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-17-7-2026-6374.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-07-20](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-20-7-2026-6378.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-07-21](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-7-2026-6381.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-07-22](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-22-7-2026-6388.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-07-23](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-7-2026-6391.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-07-24](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-24-7-2026-6393.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-07-27](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-27-7-2026-6397.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-07-28](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-7-2026-6401.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-07-29](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-29-7-2026-6403.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-07-30](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-7-2026-6408.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-07-31](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-31-7-2026-6407.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-08-03](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-8-2026-6409.html)|—|—|36000–42000|—|—|—|—|—|
+|[2026-08-04](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-8-2026-6410.html)|—|—|36000–42000|—|—|—|—|—|
+|[2026-08-05](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-8-2026-6411.html)|—|—|36000–42000|—|—|—|—|—|
+|[2026-08-06](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-06-8-2026-6417.html)|—|—|36000–42000|—|—|—|—|—|
+|[2026-08-07](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html)|—|—|36000–42000|—|—|—|—|—|
+|[2026-08-10](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-8-2026-6427.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-08-11](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-11-8-2026-6431.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-08-12](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-8-2026-6434.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-08-13](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/ban-tin-nong-san-ngay-13-8-2026-6437.html)|—|—|35000–42000|—|—|—|—|—|
+|[2026-08-14](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/ban-tin-nong-san-ngay-14-8-2026-6438.html)|—|—|—|—|35000–38000|20000–28000|—|—|
+|[2026-08-17](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-17-8-2026-6442.html)|—|—|—|—|38000–40000|21000–25000|—|—|
+|[2026-08-18](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-18-8-2026-6443.html)|—|—|—|—|35000–40000|20000–25000|—|—|
+|[2026-08-19](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-8-2026-6447.html)|—|—|—|—|35000–40000|20000–25000|35000|20000|
+|[2026-08-20](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay20-8-2026-6449.html)|—|—|—|—|35000–40000|20000–25000|35000|20000|
+|[2026-08-21](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-8-2026-6450.html)|—|—|—|—|38000–40000|23000–28000|35000|20000|
+|[2026-08-24](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-24-8-2026-6455.html)|—|—|—|—|35000–36000|20000–21000|35000|20000|
+|[2026-08-25](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-8-2026-6458.html)|—|—|—|—|35000|20000|35000|22000|
+|[2026-08-27](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-27-8-2026-6460.html)|—|—|—|—|35000|20000|35000|22000|
+|[2026-08-28](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-8-2026-6462.html)|—|—|—|—|35000|20000|35000|22000|
+|[2026-09-03](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-9-2026-6466.html)|—|—|—|—|35000|20000|35000|20000|
+|[2026-09-04](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/ban-tin-nong-san-ngay-4-9-2026-6469.html)|—|—|—|—|35000|20000|—|—|
+|[2026-09-07](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-7-9-2026-6472.html)|—|—|—|—|35000–36000|20000–23000|35000|20000|
+|[2026-09-08](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-08-9-2026-6473.html)|—|—|—|—|35000|20000|35000|20000|
+|[2026-09-09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html)|—|—|—|—|35000|20000|35000|20000|
+|[2026-09-10](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-9-2026-6475.html)|—|—|—|—|35000|20000|35000|20000|
+|[2026-09-11](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-11-9-2026-6477.html)|—|—|—|—|35000|20000|35000|20000|
+|[2026-09-14](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-14-9-2026-6486.html)|—|—|—|—|35000|20000|35000|20000|
+|[2026-09-15](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-15-9-2026-6488.html)|—|—|—|—|35000|20000|35000|20000|
+|[2026-09-16](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-16-9-2026-6490.html)|—|—|—|—|35000|20000|35000|20000|
+|[2026-09-17](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/gia-ca-thi-truong-ngay-17-09-2026-6493.html)|—|—|—|—|35000|20000|35000|20000|
+|[2026-09-18](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-18-09-2026-6495.html)|—|—|—|—|35000|20000|35000|20000|
+|[2026-09-30](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-9-2026-6517.html)|—|—|—|—|35000|20000|35000|20000|
+|[2026-10-02](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-10-2026-6522.html)|—|—|—|—|35000|20000|35000|20000|
+|[2026-10-05](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-10-2026-6523.html)|—|—|—|—|35000|20000|35000|20000|
+|[2026-10-06](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-06-10-2026-6526.html)|—|—|—|—|35000|20000|35000|20000|
+|[2026-10-07](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-10-2026-6529.html)|—|—|—|—|35000|20000|35000|20000|
+|[2026-10-08](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-08-10-2026-6530.html)|—|—|—|—|35000|20000|35000|20000|
+|[2026-10-09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-10-2026-6532.html)|—|—|—|—|35000–40000|25000|35000|20000|
+|[2026-10-12](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-10-2026-6533.html)|—|—|—|—|35000–40000|25000|35000|20000|
+|[2026-10-13](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-13-10-226-6535.html)|—|—|—|—|35000–40000|25000|35000|20000|
+|[2026-10-14](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-14-10-2026-6536.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-10-15](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-15-10-2026-6539.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-10-19](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-10-2026-6557.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-10-20](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-20-101003-6561.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-10-21](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-10-2026-6562.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-10-22](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-6563.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-10-23](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-10-2026-6566.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-10-26](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-26-10-2026-6568.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-10-27](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-27-10-2026-6569.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-10-28](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-10-2026-6571.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-10-29](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-29-10-2026-6573.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-10-30](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-10-2026-6577.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-02](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-2-11-2026-6589.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-03](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-3-11-2026-6591.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-04](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-11-2026-6592.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-05](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-11-2026-6595.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-06](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-06-11-2026-6598.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-11-2026-6600.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-10](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-11-2026-6602.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-11](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-nong-san-gia-ca-ngay-11-11-2026-6603.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-12](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-11-2026-6608.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-13](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-11-13-2026-6612.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-16](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-16-11-2026-6615.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-17](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-17-11-2026-6617.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-19](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-20](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-20-11-2026-6633.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-23](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-11-2026-6637.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-25](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-11-2026-6642.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-26](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-26-11-2026-6644.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-27](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-27-11-2026-6646.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-11-30](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-11-2026-6648.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-01](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-1-12-2026-6649.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-02](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-2-12-2026-6651.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-03](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-3-12-2026-6653.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-04](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-4-12-2026-6656.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-07](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-7-12-2026-6657.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-08](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-8-12-2026-6663.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-ca-nong-san-9-12-2026-6662.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-10](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-12-2026-6664.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-11](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-11-12-2026-6665.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-14](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-14-12-2026-6669.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-15](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-15-12-2026-6673.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-16](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-16-12-2026-6677.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-17](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-ngay-17-12-2026-6681.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-18](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-18-12-2026-6682.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-21](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-12-2026-6685.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-22](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-22-12-2026-6686.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-23](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-12-2026-6689.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-24](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-tin-gia-ca-ngay-24-12-2026-6690.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-25](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-25-12-2026-6692.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-28](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-28-12-2026-6707.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-29](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html)|—|—|—|—|35000|25000|35000|20000|
+|[2026-12-31](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-31-12-2026-6719.html)|—|—|—|—|35000|25000|35000|20000|
+
+Đơn vị đồng/kg. Dấu gạch ngang biểu thị không có giá nhập từ bản tin này. Chưa đưa vào các giá Đắk Lắk và Gia Lai trong 7 bản tin [21/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-9-2026-6496.html), [22/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-22-9-2026-6501.html), [23/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-9-2026-6505.html), [24/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-24-9-2026-6507.html), [25/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-9-2026-6509.html), [28/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-9-2026-6513.html), [29/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-29-9-2026-6514.html) vì bảng sầu riêng không ghi đơn vị. Bản 13/10 dùng ngày đăng đã đối chiếu ở mục bản tin 6535.
+
+- Sầu riêng Ri6 loại A · Bình Phước · khoảng giá công bố có 10 mốc, chưa có tháng 1, 2, 3, 4, 7, 8, 9, 10, 11, 12.
+- Sầu riêng Ri6 loại A · Bình Phước · mức giá đơn công bố có 3 mốc, chưa có tháng 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12.
+- Sầu riêng Ri6 loại B · Bình Phước · khoảng giá công bố có 7 mốc, chưa có tháng 1, 2, 3, 4, 7, 8, 9, 10, 11, 12.
+- Sầu riêng Ri6 loại B · Bình Phước · mức giá đơn công bố có 6 mốc, chưa có tháng 1, 2, 3, 4, 7, 8, 9, 10, 11, 12.
+- Sầu riêng Ri6 loại A · Tây Ninh · khoảng giá công bố có 37 mốc, chưa có tháng 1, 2, 3, 4, 5, 9, 10, 11, 12.
+- Sầu riêng Ri6 loại A · Tây Ninh · mức giá đơn công bố có 20 mốc, chưa có tháng 1, 2, 3, 4, 7, 8, 9, 10, 11, 12.
+- Sầu riêng Ri6 loại B · Tây Ninh · mức giá đơn công bố có 20 mốc, chưa có tháng 1, 2, 3, 4, 7, 8, 9, 10, 11, 12.
+- Sầu riêng Ri6 loại A · Đắk Lắk · khoảng giá công bố có 11 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7, 11, 12.
+- Sầu riêng Ri6 loại A · Đắk Lắk · mức giá đơn công bố có 73 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7.
+- Sầu riêng Ri6 loại B · Đắk Lắk · khoảng giá công bố có 8 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7, 10, 11, 12.
+- Sầu riêng Ri6 loại B · Đắk Lắk · mức giá đơn công bố có 76 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7.
+- Sầu riêng Ri6 loại A · Gia Lai · mức giá đơn công bố có 80 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7.
+- Sầu riêng Ri6 loại B · Gia Lai · mức giá đơn công bố có 80 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7.
+
+Tổng 3843 quan sát trong officialAgriHistory. Bảng thiếu tháng cũ giữ nguyên. Sau ghép còn 8 chuỗi một mốc, gồm Ri6 xô An Bình. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 cần xác minh.
