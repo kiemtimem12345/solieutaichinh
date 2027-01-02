@@ -200,6 +200,12 @@ for(const [i,slug] of [[0,'heo-hoi'],[1,'thit-trung'],[2,'thuy-san'],[3,'tom']])
  else{
   assert.ok(await page.locator('#domesticOfficialHistory').isVisible());
   const contents=await page.locator('#domesticOfficialHistory').innerText();
+  if(i===3)await page.waitForFunction(()=>{
+   const c=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Tôm thẻ chân trắng 40–45 con/kg"]');
+   const ch=c&&window.Chart?.getChart(c);
+   return ch?.data.datasets[0].data.filter(Number.isFinite).join(',')==='220000,220000,220000,220000,220000'&&
+    ch.data.datasets[1].data.filter(Number.isFinite).join(',')==='250000,240000,240000,240000,240000'&&ch.data.datasets[0].data.includes(null);
+  });
   if(i===2)await page.waitForFunction(()=>{
    const c=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Cá tra giống · Cần Thơ"]');
    const ch=c&&window.Chart?.getChart(c);
@@ -213,7 +219,7 @@ for(const [i,slug] of [[0,'heo-hoi'],[1,'thit-trung'],[2,'thuy-san'],[3,'tom']])
  }
 }
 assert.ok((await page.locator('#domesticShrimpRetailFrame').getAttribute('src')).endsWith('/gia-thuy-san-hom-nay'));
- assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),12);
+ assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),13);
  await page.waitForFunction(()=>{const canvases=[...document.querySelectorAll('#domesticOfficialHistory canvas')];const check=(size,lo,hi)=>{const c=canvases.find(c=>c.getAttribute('aria-label').includes('ao bạt '+size+' con/kg'));const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===6&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===lo&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===hi&&ch.data.datasets.every(d=>d.spanGaps&&d.data.includes(null));};return check(30,176000,181000)&&check(40,147000,152000);});
 await product(4);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());assert.ok(await page.locator('#domesticAgriHistory').isHidden());assert.ok(await page.locator('#domesticShrimpRetail').isHidden());
 await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===218&&ch.data.datasets[1].data.filter(v=>v!==null).length===218&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===250000&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===450000&&ch.data.datasets.every(d=>d.showLine&&d.spanGaps&&d.data.includes(null));});

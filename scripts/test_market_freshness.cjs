@@ -919,6 +919,11 @@ for(const [day,key,value] of [['10-21','coffee',93800],['10-23','coffee',91400],
 }
 
 assert.equal(newsAgri[0].observations.find(o=>o.date==='2026-10-07').value,94000);
+const dongNaiShrimp=market.officialAgriHistory.find(s=>s.name==='Tôm thẻ chân trắng 40–45 con/kg · Đồng Nai · khoảng giá tại chợ theo tháng');
+assert.equal(dongNaiShrimp.unit,'đồng/kg');
+assert.equal(dongNaiShrimp.frequency,'monthly');
+assert.equal(dongNaiShrimp.productKey,'shrimp');
+assert.deepEqual(Array.from(officialValid(dongNaiShrimp),o=>[o.date,o.low,o.high,o.sourceUrl]),[["2026-04-30",220000,250000,"https://stc.dongnai.gov.vn/uploads/stc/news/2026/05/phu-luc-thang-4.pdf#page=1"],["2026-05-31",220000,240000,"https://stc.dongnai.gov.vn/uploads/stc/news/2026/06/phu-luc-thang-5.pdf#page=1"],["2026-06-30",220000,240000,"https://stc.dongnai.gov.vn/uploads/stc/news/2026/07/bc-gia-thi-truong-thang-6.pdf#page=7"],["2026-08-31",220000,240000,"https://stc.dongnai.gov.vn/uploads/stc/news/2026/09/phu-luc-thang-8.xls"],["2026-09-30",220000,240000,"https://stc.dongnai.gov.vn/vi/news/Tin-Gia-ca-thi-truong/bao-cao-tinh-hinh-gia-ca-thi-truong-thang-9-nam-2026-12205.html?download=1&id=0#page=4"]]);
 const ctPrices=[["Cá tra thương phẩm",[["2026-01-31",34500,35000],["2026-08-31",29000,30000]]],["Cá tra giống",[["2026-01-31",82000,84000],["2026-02-28",67000,70000]]],["Mít Thái",[["2026-10-31",12000,35000],["2026-11-30",12000,35000],["2026-12-31",12000,35000]]],["Bưởi da xanh",[["2026-10-31",22000,28000],["2026-11-30",22000,28000],["2026-12-31",22000,28000]]],["Cam sành",[["2026-10-31",4000,11000],["2026-11-30",4000,11000]]],["Sầu riêng",[["2026-10-31",30000,55000],["2026-11-30",30000,55000]]],["Xoài cát Hòa Lộc",[["2026-11-30",35000,45000],["2026-12-31",35000,45000]]]];
 for(const [name,expected] of ctPrices){
  const s=market.officialAgriHistory.find(r=>r.name===name+' · Cần Thơ · khoảng giá tháng');
