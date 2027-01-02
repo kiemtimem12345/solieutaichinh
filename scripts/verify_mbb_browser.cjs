@@ -388,10 +388,21 @@ const quoteBoard=page.locator('#domesticQuoteBoard');
 const coffeeRow=quoteBoard.locator('.quote-row').filter({hasText:'Báo Quân đội nhân dân'}).filter({hasText:'Cà phê'});
 assert.equal(await quoteBoard.locator('.quote-row').count(),5);
 assert.equal(await coffeeRow.getAttribute('data-latest'),'false');
-const newestCoffee=quoteBoard.locator('.quote-row').filter({hasText:'Cà phê nhân xô · Đắk Lắk · giá bình quân tại mốc bản tin'});
-assert.equal(await newestCoffee.getAttribute('data-latest'),'true');
-assert.match(await newestCoffee.innerText(),/74[.]000/);
-assert.match(await newestCoffee.innerText(),/31\/12\/2026/);
+const decemberCoffee=quoteBoard.locator('.quote-row').filter({hasText:'Cà phê nhân xô · Đắk Lắk · giá bình quân tại mốc bản tin'});
+async function checkLatestReference(key){
+ const series=require('../data/market-prices.json').agriPriceHistory.find(s=>s.productKey===key&&s.scope==='domestic'&&s.priceType==='reference_range');
+ const last=series.observations.at(-1);
+ assert.ok(last.date>'2026-12-31');
+ const row=quoteBoard.locator('.quote-row').filter({hasText:'Bảng Giá Nông Sản'});
+ assert.equal(await row.getAttribute('data-latest'),'true');
+ const content=await row.innerText();
+ assert.ok(content.includes(last.date.split('-').reverse().join('/')));
+ for(const price of [last.low,last.high])assert.ok(content.includes(price.toLocaleString('vi-VN')));
+}
+await checkLatestReference('coffee');
+assert.equal(await decemberCoffee.getAttribute('data-latest'),'false');
+assert.match(await decemberCoffee.innerText(),/74[.]000/);
+assert.match(await decemberCoffee.innerText(),/31\/12\/2026/);
 assert.match(await coffeeRow.innerText(),/74[.]600/);
 assert.match(await coffeeRow.innerText(),/30\/12\/2026/);
 assert.match(await coffeeRow.innerText(),/Không đổi/);
@@ -410,7 +421,10 @@ await page.setViewportSize({width:1440,height:1000});
 await product(1);
 assert.equal(await coffeeRow.count(),0);
 assert.match(await quoteBoard.innerText(),/133[.]500/);
-assert.match(await quoteBoard.locator('.quote-row[data-latest="true"]').first().innerText(),/136[.]000/);
+await checkLatestReference('pepper');
+const decemberPepper=quoteBoard.locator('.quote-row').filter({hasText:'Hồ tiêu · Đắk Lắk · giá thu mua tại mốc bản tin'});
+assert.equal(await decemberPepper.getAttribute('data-latest'),'false');
+assert.match(await decemberPepper.innerText(),/136[.]000/);
 for(const [i,slug] of [[0,'ca-phe'],[1,'tieu'],[2,'cao-su'],[3,'hat-dieu'],[4,'sau-rieng']]){
  await product(i);await assertEmbed(slug);
  if(slug==='ca-phe')await page.waitForFunction(()=>{
@@ -469,10 +483,17 @@ await page.waitForFunction(rows=>rows.every(([name,lo,hi])=>{
  await page.waitForFunction(()=>{const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label').includes('Ri6 loại đẹp · ĐBSCL · bình quân thu mua tháng'));const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='88000,43300'&&ch.data.datasets[0].spanGaps===true;});assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại xô'));
 await product(7);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Ớt vụ xuân'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),3);
 await checkHacThanh([["Ớt · phường Hạc Thành, Thanh Hóa · bán lẻ theo kg","82300,58500,40450,45450,42500,42500,45000,42500,48450,48450,50950,50950"]]);
-for(const [i,label,count] of [[2,'Mủ nước cao su',3],[3,'Hạt điều tươi',2],[5,'Hạt ca cao xô',1],[6,'Mắc ca tươi',1]]){
+for(const [i,label,count] of [[2,'Mủ nước cao su',3],[3,'Hạt điều tươi',6],[5,'Hạt ca cao xô',1],[6,'Mắc ca tươi',1]]){
  await product(i);
  await page.waitForFunction(label=>document.querySelector('#domesticOfficialHistory')?.textContent.includes(label),label);
  assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),count);
+ if(i===3)await page.waitForFunction(rows=>rows.every(([name,n,first,last,high])=>{
+  const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label')===name);
+  const ds=c&&window.Chart?.getChart(c)?.data.datasets;
+  const prices=ds?.[0].data.filter(Number.isFinite);
+  return prices?.length===n&&prices[0]===first&&prices.at(-1)===last&&
+    (high?ds[1]?.data.filter(Number.isFinite).filter(v=>v===high).length===n:ds.length===1);
+ }),[["Hạt điều tươi · Đắk Lắk · mức giá công bố",138,27000,28000,null],["Hạt điều tươi · Đắk Lắk · khoảng giá công bố",80,25000,25000,30000],["Hạt điều tươi · Gia Lai · mức giá công bố",139,28400,29000,null],["Hạt điều tươi · Gia Lai · khoảng giá công bố",80,25000,25000,30000]]);
  if(i===2)await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets[0].data.filter(v=>v!==null).length===219&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===540&&ch.data.datasets[0].data.includes(null);});
  assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sở Công Thương Đắk Lắk'));
 }

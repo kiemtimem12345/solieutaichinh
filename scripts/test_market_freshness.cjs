@@ -299,10 +299,25 @@ assert.equal(items.filter(i=>i.officialKey).map(i=>i.officialKey).join(','),'ste
 for(const key of ['rice','shrimp','hog','seafood','fertilizer','steel','cement','sand','stone','brick'])assert.ok(market.officialAgriHistory.some(s=>s.productKey===key));
 
 const cropSeries=market.officialAgriHistory.filter(s=>s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'&&['rubber','cashew','cacao','macadamia'].includes(s.productKey));
-assert.deepEqual(cropSeries.map(s=>[s.productKey,s.observations.length]),[['rubber',101],['cashew',58],['cashew',43],['cacao',99],['macadamia',98]]);
+assert.deepEqual(cropSeries.map(s=>[s.productKey,s.observations.length]),[['rubber',101],['cashew',58],['cashew',43],['cacao',99],['macadamia',98],['cashew',138],['cashew',80],['cashew',139],['cashew',80]]);
 for(const s of cropSeries) {
  assert.equal(s.frequency,'bulletin');assert.equal(officialValid(s).length,s.observations.length);
  assert.ok(s.observations.every(o=>o.sourceUrl.startsWith('https://socongthuong.daklak.gov.vn/')&&o.periodLabel.startsWith('Bản tin ')&&o.evidenceLocator.includes('không xác nhận ngày giao dịch')));
+}
+const cashewBulletins=new Map(enriched.filter(s=>s.productKey==='cashew'&&s.name.includes('Bình Phước')).flatMap(s=>Array.from(s.observations,o=>[o.date,o.sourceUrl])));
+assert.equal(cashewBulletins.size,219);
+for(const [region,count,first,last] of [['Đắk Lắk',138,27000,28000],['Gia Lai',139,28400,29000]]){
+ const [single,range]=cropSeries.filter(s=>s.productKey==='cashew'&&s.name.includes(region));
+ assert.equal(single.observations.length,count);
+ assert.equal(single.observations[0].value,first);
+ assert.equal(single.observations.at(-1).value,last);
+ assert.equal(single.observations.at(-1).date,'2026-09-04');
+ assert.equal(range.observations[0].date,'2026-09-07');
+ assert.equal(range.observations.length,80);
+ assert.ok(range.observations.every(o=>o.low===25000&&o.high===30000));
+ const byDay=new Map([...single.observations,...range.observations].map(o=>[o.date,o.sourceUrl]));
+ assert.equal(byDay.size,count+80);
+ for(const [date,url] of cashewBulletins)assert.equal(byDay.get(date),region==='Đắk Lắk'&&date==='2026-03-06'?undefined:url);
 }
 assert.equal(cropSeries[0].unit,'đồng/độ TSC/kg');
 assert.equal(cropSeries[0].observations.find(o=>o.date==='2026-07-10').value,545);
