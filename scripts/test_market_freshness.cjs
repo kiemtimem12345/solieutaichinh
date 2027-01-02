@@ -340,6 +340,28 @@ const marketFruitBulletins=market.officialAgriHistory.filter(s=>s.name.endsWith(
 assert.deepEqual(marketFruitBulletins.map(s=>[s.productKey,s.observations.length]),[['mango',21],['watermelon',23],['vegetables',25],['durian',23],['dragonfruit',23]]);
 for(const [key,first,last] of [['watermelon',9722,8833],['vegetables',11000,9500],['durian',62333,56500],['dragonfruit',19000,14500]]){const s=marketFruitBulletins.find(x=>x.productKey===key);assert.equal(s.observations[0].value,first);assert.equal(s.observations.at(-1).value,last);assert.ok(s.observations.every(o=>o.periodLabel.includes('Bản tin tuần')));}
 for(const [key,value] of [['watermelon',8750],['durian',54833],['dragonfruit',14000]])assert.ok(market.officialAgriHistory.some(s=>s.productKey===key&&s.frequency==='weekly'&&s.observations.some(o=>o.date==='2026-10-09'&&o.periodStart==='2026-10-05'&&o.value===value)));
+const canThoBulletins=market.officialAgriHistory.filter(s=>s.sourceName==='Báo Cần Thơ · giá tham khảo theo bản tin');
+const canThoUrls=[
+  "https://baocantho.com.vn/dao-quanh-thi-truong-ngay-29-5-a205791.html",
+  "https://baocantho.com.vn/dao-quanh-thi-truong-ngay-24-6-a207938.html",
+  "https://baocantho.com.vn/dao-quanh-thi-truong-17-07-2026--a209902.html",
+  "https://baocantho.com.vn/dao-quanh-thi-truong-a213240.html",
+  "https://baocantho.com.vn/dao-quanh-thi-truong-ngay-19-9-a215738.html",
+  "https://baocantho.com.vn/dao-quanh-thi-truong-a219043.html",
+  "https://baocantho.com.vn/dao-quanh-thi-truong-20-6-2026--a207619.html",
+  "https://baocantho.com.vn/dao-quanh-thi-truong-ngay-5-9-a214407.html"
+];
+const canThoExpected=[["Dừa khô · ĐBSCL · thương lái tự thu hoạch","đồng/chục 12 trái",[["2026-05-29",35000,45000,0],["2026-06-24",40000,45000,1],["2026-07-17",20000,30000,2],["2026-08-22",25000,40000,3],["2026-09-19",50000,60000,4]]],["Dừa khô · ĐBSCL · thu hoạch sẵn","đồng/chục 12 trái",[["2026-05-29",50000,55000,0],["2026-06-24",50000,55000,1],["2026-07-17",35000,45000,2],["2026-08-22",50000,60000,3]]],["Dừa khô · ĐBSCL · thu hoạch sẵn đạt chuẩn xuất khẩu","đồng/chục 12 trái",[["2026-09-19",65000,70000,4],["2026-10-24",75000,80000,5]]],["Măng cụt · ĐBSCL · bán cho thương lái và vựa, không nêu hạng","đồng/kg",[["2026-06-20",22000,30000,6],["2026-09-05",35000,40000,7]]]];
+assert.equal(canThoBulletins.length,canThoExpected.length);
+for(const [name,unit,rows] of canThoExpected){
+ const s=canThoBulletins.find(r=>r.name===name);
+ assert.equal(s.frequency,'bulletin');
+ assert.equal(s.unit,unit);
+ assert.equal(s.valueType,'range');
+ assert.deepEqual(officialValid(s).map(o=>[o.date,o.low,o.high,canThoUrls.indexOf(o.sourceUrl)]),rows);
+ const o=s.observations[0];
+ assert.equal(officialValid({...s,observations:[{...o,sourceUrl:o.sourceUrl.replace('.vn/','.vn.invalid/')}]}).length,0);
+}
 const localizedFruit=market.officialAgriHistory.filter(s=>['Báo Vĩnh Long và VOV · giá tham khảo theo bản tin','Báo Đồng Tháp và VOV · giá tham khảo theo bản tin','TTXVN và VOV · giá tham khảo theo bản tin','Báo Vĩnh Long · dẫn Sở Nông nghiệp và Môi trường','Đài Tiếng nói Việt Nam · giá tham khảo theo bản tin','Báo Công Thương · giá tham khảo theo bản tin','Báo Công Thương và Báo Cần Thơ · giá tham khảo theo bản tin'].includes(s.sourceName));
 assert.deepEqual(localizedFruit.map(s=>[s.productKey,s.observations.length]),[['sweetpotato',2],['sweetpotato',2],['sweetpotato',1],['sweetpotato',1],['jackfruit',3],['jackfruit',3],['jackfruit',2],['jackfruit',2],['chili',2],['mangosteen',1],['coconut',4],['coconut',2]]);
 for(const s of localizedFruit){assert.equal(officialValid(s).length,s.observations.length);assert.equal(officialValid({...s,observations:[{...s.observations[0],sourceUrl:s.observations[0].sourceUrl.replace(/^(https:\/\/[^/]+)/,'$1.evil.example')}]}).length,0);}
