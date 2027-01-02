@@ -553,8 +553,11 @@ for(const s of market.officialAgriHistory.filter(s=>s.name.includes('Báo Quân 
 }
 
 const dryRiceWeeks=[
+ [1,"01-02","2025-12-29","https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2001_2026.pdf#page=4",7700,6700,7133],
+ [3,"01-16",null,"https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2003_2026.pdf#page=4",7800,6800,7233],
  [4,"01-23",null,"https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2004_2026.pdf#page=4",7800,6820,7267],
  [5,"01-30",null,"https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2005_2026.pdf#page=4",7900,6820,7233],
+ [7,"02-20",null,"https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2007_2026.pdf#page=4",8050,6960,7267],
  [9,"03-06",null,"https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2009_2026.pdf#page=4",7350,6920,7500],
  [11,"03-20",null,"https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2011_2026.pdf#page=4",7300,6520,6700],
  [15,"04-17","04-13","https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2015_2026.pdf#page=4",6900,6480,6733],
@@ -574,7 +577,7 @@ for(const [i,kind] of ['Jasmine','IR50404','OM6976'].entries()){
   const [o]=found;
   assert.equal(o.value,values[i]);
   assert.equal(o.sourceUrl,url);
-  assert.equal(o.periodStart,start?'2026-'+start:undefined);
+  assert.equal(o.periodStart,week===1?start:start?'2026-'+start:undefined);
   assert.ok(o.periodLabel.startsWith('Tuần '+week+' ·'));
  }
 }

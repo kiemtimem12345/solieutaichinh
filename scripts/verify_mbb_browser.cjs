@@ -231,7 +231,7 @@ await assertEmbed('lua-gao');
 await page.waitForFunction(()=>['Jasmine','IR50404','OM6976'].every((name,i)=>{
  const c=document.querySelector('#domesticOfficialHistory canvas[aria-label="Lúa '+name+' khô · ĐBSCL · bình quân tuần"]');
  const values=c&&window.Chart?.getChart(c)?.data.datasets[0].data.filter(Number.isFinite);
- return values&&values.slice(0,17).join(',')===['7800,7800,7900,7950,7850,7350,7250,7300,7200,6900,7150,7200,7200,7200,7200,7300,7400','6780,6820,6820,6840,6940,6920,6560,6520,6520,6480,6540,6700,6700,6720,6720,6620,6720','7200,7267,7233,7233,7533,7500,6833,6700,6633,6733,6800,7133,7100,7100,7067,6767,7133'][i];
+ return values&&values.slice(0,20).join(',')===['7700,7800,7800,7800,7900,7950,8050,7850,7350,7250,7300,7200,6900,7150,7200,7200,7200,7200,7300,7400','6700,6780,6800,6820,6820,6840,6960,6940,6920,6560,6520,6520,6480,6540,6700,6700,6720,6720,6620,6720','7133,7200,7233,7267,7233,7233,7267,7533,7500,6833,6700,6633,6733,6800,7133,7100,7100,7067,6767,7133'][i];
 }));
 assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Lúa IR50404 khô'));await product(1);await assertEmbed('rau-cu');await page.waitForFunction(()=>document.querySelector('#domesticOfficialHistory')?.textContent.includes('Cà chua · Hà Nội'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),8);
  await page.waitForFunction(()=>{const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label').includes('Dưa leo · ĐBSCL · bình quân thu mua tháng'));const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='8700,10900'&&ch.data.datasets[0].data.includes(null);});

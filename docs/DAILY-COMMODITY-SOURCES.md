@@ -472,12 +472,15 @@ Sau bổ sung có 2613 quan sát, 8 chuỗi một mốc. Vĩnh Long còn 44/66 b
 
 ### 02/01/2027 · Giá lúa khô ĐBSCL theo tuần
 
-Bổ sung 27 giá lúa khô trung bình tại một số tỉnh ĐBSCL, đồng/kg, theo mục thị trường trong nước trang 4 của từng báo cáo. Tuần 04, 05, 09 và 11 ghi năm bắt đầu 2025, chỉ lưu ngày kết thúc ghi rõ trong bản tin năm 2026. Bản số 15 xác nhận bằng đầu trang 20/04/2026 và kỳ 13–17/04 trong nội dung dù tiêu đề tệp còn ghi số 14. Chưa dùng số 14 do tháng kết thúc không khớp. Không quy đổi thành giá tháng.
+Bổ sung 36 giá lúa khô trung bình tại một số tỉnh ĐBSCL, đồng/kg, theo mục thị trường trong nước trang 4 của từng báo cáo. Tuần 01 giữ nguyên kỳ 29/12/2025–02/01/2026 và đặt mốc tại ngày kết thúc. Tuần 03, 04, 05, 07, 09 và 11 ghi năm bắt đầu 2025, chỉ lưu ngày kết thúc ghi rõ trong bản tin năm 2026. Bản số 15 xác nhận bằng đầu trang 20/04/2026 và kỳ 13–17/04 trong nội dung dù tiêu đề tệp còn ghi số 14. Chưa dùng số 14 do tháng kết thúc không khớp. Không quy đổi thành giá tháng.
 
 |Bản tin|Cuối tuần 2026|Jasmine|IR50404|OM6976|
 |---|---|---:|---:|---:|
+|[1](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2001_2026.pdf#page=4)|02/01|7700|6700|7133|
+|[3](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2003_2026.pdf#page=4)|16/01|7800|6800|7233|
 |[4](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2004_2026.pdf#page=4)|23/01|7800|6820|7267|
 |[5](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2005_2026.pdf#page=4)|30/01|7900|6820|7233|
+|[7](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2007_2026.pdf#page=4)|20/02|8050|6960|7267|
 |[9](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2009_2026.pdf#page=4)|06/03|7350|6920|7500|
 |[11](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2011_2026.pdf#page=4)|20/03|7300|6520|6700|
 |[15](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2015_2026.pdf#page=4)|17/04|6900|6480|6733|
@@ -486,4 +489,4 @@ Bổ sung 27 giá lúa khô trung bình tại một số tỉnh ĐBSCL, đồng/
 |[22](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2022_2026.pdf#page=4)|05/06|7200|6720|7067|
 |[24](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2024_2026.pdf#page=4)|19/06|7400|6720|7133|
 
-Jasmine và IR50404 mỗi chuỗi có 25 mốc tuần, OM6976 có 17 mốc. Trong các số 01–24 còn thiếu 01, 03, 07, 12, 14, 16 và 19. Giữ riêng OM9764. Tổng 2.640 quan sát trong officialAgriHistory. Bảng thiếu theo tháng và 8 chuỗi một mốc sau ghép không đổi. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 chờ xác minh.
+Jasmine và IR50404 mỗi chuỗi có 28 mốc tuần, OM6976 có 20 mốc. Trong các số 01–24 còn thiếu 12, 14, 16 và 19. Giữ riêng OM9764. Tổng 2.649 quan sát trong officialAgriHistory. Bảng thiếu theo tháng và 8 chuỗi một mốc sau ghép không đổi. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 chờ xác minh.
