@@ -117,6 +117,7 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 
 |Chuỗi|Mốc|Nguồn|
 |---|---|---|
+|Cá tra thương phẩm 0,7–1,0 kg/con · Việt Nam · giá bình quân tháng|2026-06-30|[Cục Thống kê](https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/07/thuy-san-viet-nam-sau-thang-dau-nam-2026-nuoi-trong-tiep-tuc-la-dong-luc-tang-truong-xuat-khau-ghi-nhan-tin-hieu-kha-quan/)|
 |Cá tra nguyên liệu · Việt Nam · khoảng giá tháng|2026-03-31|[Cục Thống kê](https://www.nso.gov.vn/bai-top/2026/04/mot-so-net-chinh-tinh-hinh-kinh-te-xa-hoi-quy-i-nam-2026/)|
 |Cá tra nguyên liệu · Việt Nam · khoảng giá quý|2026-09-30|[Cục Thống kê](https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/10/thuy-san-viet-nam-chin-thang-nam-2026-nuoi-trong-tiep-tuc-dan-dat-tang-truong-huong-den-nang-cao-gia-tri-va-phat-trien-ben-vung/)|
 |Cá tra nguyên liệu · Cần Thơ · khoảng giá tháng|2026-11-30|[Thống kê Cần Thơ](https://thongkecantho.nso.gov.vn/storage/manager/news/pYsssQV-8c607bec-6ced-4b8e-aef3-d5ba58502d77.pdf#page=6)|
@@ -159,6 +160,7 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 |Tôm thẻ chân trắng 30–40 con/kg · Đồng Nai · khoảng giá theo tháng|1, 2, 3, 4, 12|
 |Tôm thẻ chân trắng 40–45 con/kg · Đồng Nai · khoảng giá tại chợ theo tháng|1, 2, 3, 7, 10, 11, 12|
 |Cá tra nguyên liệu · Việt Nam · khoảng giá tháng|1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12|
+|Cá tra thương phẩm 0,7–1,0 kg/con · Việt Nam · giá bình quân tháng|1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12|
 |Cá tra thương phẩm · Cần Thơ · khoảng giá tháng|2, 3, 4, 5, 6, 7, 9, 10, 11, 12|
 |Cá tra nguyên liệu · Cần Thơ · khoảng giá tháng|1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12|
 |Cá tra giống · Cần Thơ · khoảng giá tháng|3–12|
@@ -991,3 +993,9 @@ Bổ sung 28 mốc cho bốn chuỗi giá đơn. Bảng Sở Công Thương Đ�
 |[2026-09-29](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-29-9-2026-6514.html)|35000|20000|35000|20000|[doanhnhan.congly.vn](https://doanhnhan.congly.vn/nong-san-trong-nuoc-29-9-ca-phe-ho-tieu-di-ngang-gao-nguyen-lieu-tang-nhe.html)|
 
 Bảy kỳ tháng 9 của bốn chuỗi trên đã được xác minh. Tổng 3.871 quan sát trong officialAgriHistory. Còn 8 chuỗi một mốc sau ghép, gồm Ri6 xô An Bình. Bảng thiếu theo tháng giữ nguyên. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 chờ xác minh.
+
+### 02/01/2027 · Cá tra thương phẩm 0,7–1,0 kg/con
+
+[Cục Thống kê công bố ngày 15/07/2026](https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/07/thuy-san-viet-nam-sau-thang-dau-nam-2026-nuoi-trong-tiep-tuc-la-dong-luc-tang-truong-xuat-khau-ghi-nhan-tin-hieu-kha-quan/) mức giá trung bình tháng 6 của cá tra thương phẩm cỡ 0,7–1,0 kg/con là 30.000 đồng/kg. Đoạn giá thủy sản trước biểu đồ sản lượng sáu tháng xác định riêng tháng 6. Mốc 30/06 đại diện tháng, không phải giá giao dịch ngày cuối tháng. Không gán cho các tháng 1–5 hoặc dùng để điền khoảng giá cá tra nguyên liệu, cá tra tại doanh nghiệp chế biến Vĩnh Long hay giá địa phương Cần Thơ.
+
+Tổng 3.872 quan sát trong officialAgriHistory. Sau ghép có 9 chuỗi một mốc, gồm 8 chuỗi cũ và chuỗi bình quân này, còn thiếu tháng 1–5 và 7–12. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 cần xác minh.
