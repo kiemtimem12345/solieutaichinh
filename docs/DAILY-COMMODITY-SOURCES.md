@@ -1032,3 +1032,9 @@ Tổng 4.385 quan sát trong officialAgriHistory, còn 9 chuỗi một mốc sau
 Bổ sung 4 khoảng giá bán lẻ Hà Nội (đồng/kg) từ Trung tâm Khuyến nông Hà Nội. [Bản tin 16 ngày 11/08](https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-16) ghi cà chua 20.000–25.000 và dưa chuột 15.000–25.000. [Bản tin 24 ngày 30/10](https://khuyennonghanoi.gov.vn/vi/bai-viet/tong-hop-thong-tin-thi-truong-so-24) ghi cà chua 25.000–30.000 và khoai tây 15.000–22.000 cuối tháng. Dùng ngày đăng, không tạo ngày cho mức so sánh đầu tháng. Bản tin 24 được xác minh qua nội dung gốc đã lập chỉ mục, đường dẫn trực tiếp trả lỗi khi kiểm tra. Chưa dùng bản tin 20/10 do chưa xác định rõ phạm vi khảo sát và có hai khoảng khoai tây khác nhau.
 
 Tổng 4.389 quan sát trong officialAgriHistory. Cà chua Hà Nội có 11 mốc, khoai tây 10 và dưa chuột 5. Sau ghép còn 9 chuỗi một mốc. Bảng thiếu tháng giữ nguyên. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 cần xác minh.
+
+### 03/01/2027 · Ri6 hàng dạt và hàng kém ĐBSCL
+
+Đã kiểm tra riêng từng bảng trong 27 bản tin Sở Công Thương Đắk Lắk từ [25/11](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-11-2026-6642.html) đến [31/12](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-31-12-2026-6719.html). Cột Giá tiền (đ/kg) ghi Ri6 hàng dạt ĐBSCL 34.000–35.000, hàng kém ĐBSCL 17.000. Thêm 54 quan sát theo ngày bản tin, mỗi mốc có URL gốc. Tách hai quy cách, giữ nguyên Ri6 loại A/B/C và Ri6 xô theo xã. Chưa có dòng cùng quy cách trước 25/11 trong 219 bản tin đã đối chiếu.
+
+Tổng 4.443 quan sát trong officialAgriHistory. Sau ghép còn 9 chuỗi một mốc, gồm Ri6 xô An Bình. Bảng thiếu tháng giữ nguyên. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 cần xác minh.
