@@ -1460,6 +1460,106 @@ const phuYenIssues=[
  assert.deepEqual(Array.from(officialValid(s),o=>[o.date,o.periodLabel,o.sourceUrl,o.value,o.datePrecision]),
   phuYenIssues.map(([date,label,url,...values])=>[date,label,url,values[k],'publication_date']));
 });
+for(const [name,key,unit,firstMonth,prices] of [
+ [
+  "Ngô nếp · phường Hạc Thành, Thanh Hóa · bán lẻ theo kg",
+  "corn",
+  "đồng/kg",
+  1,
+  [
+   47500,
+   40000,
+   30000
+  ]
+ ],
+ [
+  "Ngô nếp · phường Hạc Thành, Thanh Hóa · bán lẻ theo bắp",
+  "corn",
+  "đồng/bắp",
+  4,
+  [
+   3500,
+   3000,
+   3000,
+   3000,
+   4000,
+   4000,
+   4000,
+   4000,
+   4000
+  ]
+ ],
+ [
+  "Ớt · phường Hạc Thành, Thanh Hóa · bán lẻ theo kg",
+  "chili",
+  "đồng/kg",
+  1,
+  [
+   82300,
+   58500,
+   40450,
+   45450,
+   42500,
+   42500,
+   45000,
+   42500,
+   48450,
+   48450,
+   50950,
+   50950
+  ]
+ ],
+ [
+  "Khoai lang vàng · phường Hạc Thành, Thanh Hóa · bán lẻ theo kg",
+  "sweetpotato",
+  "đồng/kg",
+  1,
+  [
+   24967,
+   31450,
+   29950,
+   29950,
+   29950,
+   29950,
+   29950,
+   31750,
+   31450,
+   28950,
+   29950,
+   31450
+  ]
+ ],
+ [
+  "Tôm thẻ (cỡ 30-40 con/kg) · phường Hạc Thành, Thanh Hóa · bán lẻ theo kg",
+  "shrimp",
+  "đồng/kg",
+  1,
+  [
+   205000,
+   220000,
+   180000,
+   220000,
+   230000,
+   230000,
+   220000,
+   220000,
+   220000,
+   210000,
+   210000,
+   215000
+  ]
+ ]
+]){
+ const matches=market.officialAgriHistory.filter(s=>s.name===name);
+ assert.equal(matches.length,1);
+ const s=matches[0];
+ assert.deepEqual([s.productKey,s.unit,s.frequency,s.valueType],[key,unit,'monthly','point']);
+ assert.equal(s.observations.length,prices.length);
+ assert.deepEqual(Array.from(officialValid(s),o=>[o.date,o.value,o.sourceUrl]),prices.map((v,i)=>{
+  const m=firstMonth+i;
+  return [new Date(Date.UTC(2026,m,0)).toISOString().slice(0,10),v,market.officialAgriHistory.find(r=>r.productKey==='soy'&&r.name.includes('Hạc Thành')).observations[m-1].sourceUrl];
+ }));
+}
 const caMauInputs=["Giá nguyên liệu tôm sú 20 con/kg · Cà Mau · kỳ bản tin","Giá nguyên liệu tôm sú 30 con/kg · Cà Mau · kỳ bản tin","Giá nguyên liệu tôm thẻ 20 con/kg · Cà Mau · kỳ bản tin"].map(name=>{
  const s=market.officialAgriHistory.find(s=>s.name===name);
  assert.equal(s.frequency,'irregular');
