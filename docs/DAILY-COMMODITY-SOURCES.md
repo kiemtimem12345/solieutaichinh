@@ -469,3 +469,21 @@ Tổng 2.608 quan sát trong officialAgriHistory. Sau ghép còn 8 chuỗi một
 Thêm 5 kỳ tôm thẻ chân trắng 40–45 con/kg tại các chợ Đồng Nai. Phụ lục Sở Tài chính, STT 13, mã 01.011, cột (5) và (6) ghi giá phổ biến thấp nhất và cao nhất trong kỳ. [Tháng 4](https://stc.dongnai.gov.vn/uploads/stc/news/2026/05/phu-luc-thang-4.pdf#page=1), [Tháng 5](https://stc.dongnai.gov.vn/uploads/stc/news/2026/06/phu-luc-thang-5.pdf#page=1), [Tháng 6](https://stc.dongnai.gov.vn/uploads/stc/news/2026/07/bc-gia-thi-truong-thang-6.pdf#page=7), [Tháng 8](https://stc.dongnai.gov.vn/uploads/stc/news/2026/09/phu-luc-thang-8.xls), [Tháng 9](https://stc.dongnai.gov.vn/vi/news/Tin-Gia-ca-thi-truong/bao-cao-tinh-hinh-gia-ca-thi-truong-thang-9-nam-2026-12205.html?download=1&id=0#page=4). Tháng 4 ghi 220.000–250.000 đồng/kg, bốn kỳ còn lại đều ghi 220.000–240.000 đồng/kg. Tháng 8 dùng Sheet2!F22:G22, tháng 9 dùng trang 4 của PDF (bản quét đảo thứ tự). Ngày cuối tháng chỉ dùng để đặt mốc biểu đồ. Giữ riêng chuỗi 30–40 con/kg. Còn thiếu tháng 1–3, 7 và 10–12 cho cỡ 40–45.
 
 Sau bổ sung có 2613 quan sát, 8 chuỗi một mốc. Vĩnh Long còn 44/66 bảng cần xác minh và 9 dòng ngày 17/08 đang giữ lại.
+
+### 02/01/2027 · Giá lúa khô ĐBSCL theo tuần
+
+Bổ sung 27 giá lúa khô trung bình tại một số tỉnh ĐBSCL, đồng/kg, theo mục thị trường trong nước trang 4 của từng báo cáo. Tuần 04, 05, 09 và 11 ghi năm bắt đầu 2025, chỉ lưu ngày kết thúc ghi rõ trong bản tin năm 2026. Bản số 15 xác nhận bằng đầu trang 20/04/2026 và kỳ 13–17/04 trong nội dung dù tiêu đề tệp còn ghi số 14. Chưa dùng số 14 do tháng kết thúc không khớp. Không quy đổi thành giá tháng.
+
+|Bản tin|Cuối tuần 2026|Jasmine|IR50404|OM6976|
+|---|---|---:|---:|---:|
+|[4](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2004_2026.pdf#page=4)|23/01|7800|6820|7267|
+|[5](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2005_2026.pdf#page=4)|30/01|7900|6820|7233|
+|[9](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2009_2026.pdf#page=4)|06/03|7350|6920|7500|
+|[11](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2011_2026.pdf#page=4)|20/03|7300|6520|6700|
+|[15](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2015_2026.pdf#page=4)|17/04|6900|6480|6733|
+|[18](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2018_2026.pdf#page=4)|08/05|7200|6700|7133|
+|[21](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2021_2026.pdf#page=4)|29/05|7200|6720|7100|
+|[22](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2022_2026.pdf#page=4)|05/06|7200|6720|7067|
+|[24](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2024_2026.pdf#page=4)|19/06|7400|6720|7133|
+
+Jasmine và IR50404 mỗi chuỗi có 25 mốc tuần, OM6976 có 17 mốc. Trong các số 01–24 còn thiếu 01, 03, 07, 12, 14, 16 và 19. Giữ riêng OM9764. Tổng 2.640 quan sát trong officialAgriHistory. Bảng thiếu theo tháng và 8 chuỗi một mốc sau ghép không đổi. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 chờ xác minh.

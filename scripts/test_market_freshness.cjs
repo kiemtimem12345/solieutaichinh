@@ -552,6 +552,32 @@ for(const s of market.officialAgriHistory.filter(s=>s.name.includes('Báo Quân 
  assert.equal(s.observations.find(o=>o.date==='2026-12-28').value,s.name.startsWith('Cà phê')?75000:133000);
 }
 
+const dryRiceWeeks=[
+ [4,"01-23",null,"https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2004_2026.pdf#page=4",7800,6820,7267],
+ [5,"01-30",null,"https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2005_2026.pdf#page=4",7900,6820,7233],
+ [9,"03-06",null,"https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2009_2026.pdf#page=4",7350,6920,7500],
+ [11,"03-20",null,"https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2011_2026.pdf#page=4",7300,6520,6700],
+ [15,"04-17","04-13","https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2015_2026.pdf#page=4",6900,6480,6733],
+ [18,"05-08","05-04","https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2018_2026.pdf#page=4",7200,6700,7133],
+ [21,"05-29","05-25","https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2021_2026.pdf#page=4",7200,6720,7100],
+ [22,"06-05","06-01","https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2022_2026.pdf#page=4",7200,6720,7067],
+ [24,"06-19","06-15","https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2024_2026.pdf#page=4",7400,6720,7133]
+];
+for(const [i,kind] of ['Jasmine','IR50404','OM6976'].entries()){
+ const series=market.officialAgriHistory.find(s=>s.name==='Lúa '+kind+' khô · ĐBSCL · bình quân tuần');
+ assert.equal(series.unit,'đồng/kg');
+ assert.equal(series.frequency,'weekly');
+ const points=officialValid(series);
+ for(const [week,end,start,url,...values] of dryRiceWeeks){
+  const found=points.filter(o=>o.date==='2026-'+end);
+  assert.equal(found.length,1);
+  const [o]=found;
+  assert.equal(o.value,values[i]);
+  assert.equal(o.sourceUrl,url);
+  assert.equal(o.periodStart,start?'2026-'+start:undefined);
+  assert.ok(o.periodLabel.startsWith('Tuần '+week+' ·'));
+ }
+}
 const riceCards=['Jasmine','IR50404','OM9764'].map(variety=>market.officialAgriHistory.find(s=>s.name==='Lúa '+variety+' khô · ĐBSCL · bình quân tuần'));
 for(const [date,week,prices] of [
  ['2026-01-05',1,{durian:62333,dragonfruit:19000}],
