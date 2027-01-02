@@ -958,7 +958,7 @@ Bổ sung 431 mốc Ri6 từ 145 bản tin của Sở Công Thương Đắk Lắ
 |[2026-12-29](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-29-12-2026-6714.html)|—|—|—|—|35000|25000|35000|20000|
 |[2026-12-31](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-31-12-2026-6719.html)|—|—|—|—|35000|25000|35000|20000|
 
-Đơn vị đồng/kg. Dấu gạch ngang biểu thị không có giá nhập từ bản tin này. Chưa đưa vào các giá Đắk Lắk và Gia Lai trong 7 bản tin [21/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-9-2026-6496.html), [22/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-22-9-2026-6501.html), [23/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-9-2026-6505.html), [24/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-24-9-2026-6507.html), [25/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-9-2026-6509.html), [28/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-9-2026-6513.html), [29/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-29-9-2026-6514.html) vì bảng sầu riêng không ghi đơn vị. Bản 13/10 dùng ngày đăng đã đối chiếu ở mục bản tin 6535.
+Đơn vị đồng/kg. Dấu gạch ngang biểu thị không có giá nhập từ bản tin này. Đã đối chiếu bổ sung đơn vị ở mục tiếp theo cho 7 bản tin [21/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-9-2026-6496.html), [22/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-22-9-2026-6501.html), [23/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-9-2026-6505.html), [24/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-24-9-2026-6507.html), [25/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-9-2026-6509.html), [28/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-9-2026-6513.html), [29/09](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-29-9-2026-6514.html) có bảng sầu riêng không ghi đơn vị. Bản 13/10 dùng ngày đăng đã đối chiếu ở mục bản tin 6535.
 
 - Sầu riêng Ri6 loại A · Bình Phước · khoảng giá công bố có 10 mốc, chưa có tháng 1, 2, 3, 4, 7, 8, 9, 10, 11, 12.
 - Sầu riêng Ri6 loại A · Bình Phước · mức giá đơn công bố có 3 mốc, chưa có tháng 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12.
@@ -968,10 +968,26 @@ Bổ sung 431 mốc Ri6 từ 145 bản tin của Sở Công Thương Đắk Lắ
 - Sầu riêng Ri6 loại A · Tây Ninh · mức giá đơn công bố có 20 mốc, chưa có tháng 1, 2, 3, 4, 7, 8, 9, 10, 11, 12.
 - Sầu riêng Ri6 loại B · Tây Ninh · mức giá đơn công bố có 20 mốc, chưa có tháng 1, 2, 3, 4, 7, 8, 9, 10, 11, 12.
 - Sầu riêng Ri6 loại A · Đắk Lắk · khoảng giá công bố có 11 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7, 11, 12.
-- Sầu riêng Ri6 loại A · Đắk Lắk · mức giá đơn công bố có 73 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7.
+- Sầu riêng Ri6 loại A · Đắk Lắk · mức giá đơn công bố có 80 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7.
 - Sầu riêng Ri6 loại B · Đắk Lắk · khoảng giá công bố có 8 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7, 10, 11, 12.
-- Sầu riêng Ri6 loại B · Đắk Lắk · mức giá đơn công bố có 76 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7.
-- Sầu riêng Ri6 loại A · Gia Lai · mức giá đơn công bố có 80 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7.
-- Sầu riêng Ri6 loại B · Gia Lai · mức giá đơn công bố có 80 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7.
+- Sầu riêng Ri6 loại B · Đắk Lắk · mức giá đơn công bố có 83 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7.
+- Sầu riêng Ri6 loại A · Gia Lai · mức giá đơn công bố có 87 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7.
+- Sầu riêng Ri6 loại B · Gia Lai · mức giá đơn công bố có 87 mốc, chưa có tháng 1, 2, 3, 4, 5, 6, 7.
 
 Tổng 3843 quan sát trong officialAgriHistory. Bảng thiếu tháng cũ giữ nguyên. Sau ghép còn 8 chuỗi một mốc, gồm Ri6 xô An Bình. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 cần xác minh.
+
+### 02/01/2027 · Xác minh đơn vị giá Ri6 tháng 9
+
+Bổ sung 28 mốc cho bốn chuỗi giá đơn. Bảng Sở Công Thương Đắk Lắk ghi số nhưng thiếu đơn vị ở mục sầu riêng. Từng bài đối chiếu cùng ngày ghi đồng/kg, khớp cả hai loại Ri6 tại từng tỉnh. Giữ giá và ngày bản tin của Sở, lưu liên kết gốc trong sourceUrl và bài đối chiếu trong unitSourceUrl. Không áp dụng kết quả cho ĐBSCL hay hàng xô theo xã.
+
+|Ngày bản tin|Đắk Lắk A|Đắk Lắk B|Gia Lai A|Gia Lai B|Đối chiếu đồng/kg|
+|---|---:|---:|---:|---:|---|
+|[2026-09-21](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-9-2026-6496.html)|35000|20000|35000|20000|[congnghiepnongthon.vn](https://congnghiepnongthon.vn/gia-sau-rieng-hom-nay-21-9-2026--sau-thai-giam-tai-dak-lak--gia-tiep-tuc-phan-hoa-5022.htm)|
+|[2026-09-22](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-22-9-2026-6501.html)|35000|20000|35000|20000|[index.vn](https://index.vn/tin-tuc/gia-sau-rieng-ngay-hom-nay-22-9-dak-lak-giam-5-000-dong-kg-gia-lai-giu-gia-cao)|
+|[2026-09-23](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-9-2026-6505.html)|35000|20000|35000|20000|[doanhnghiepkinhtexanh.vn](https://doanhnghiepkinhtexanh.vn/gia-sau-rieng-hom-nay-2392026-thi-truong-bien-dong-a53732.html)|
+|[2026-09-24](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-24-9-2026-6507.html)|35000|20000|35000|20000|[doanhnghiepkinhtexanh.vn](https://doanhnghiepkinhtexanh.vn/gia-sau-rieng-hom-nay-2492026-on-dinh-sau-thai-dak-lak-cao-nhat-95000-dongkg-a53787.html)|
+|[2026-09-25](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-9-2026-6509.html)|35000|20000|35000|20000|[congnghiepnongthon.vn](https://congnghiepnongthon.vn/gia-sau-rieng-hom-nay-25-9--mot-so-phan-hang-tang-tai-dong-bang-song-cuu-long-5234.htm)|
+|[2026-09-28](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-9-2026-6513.html)|35000|20000|35000|20000|[doanhnghiepkinhtexanh.vn](https://doanhnghiepkinhtexanh.vn/gia-sau-rieng-hom-nay-2892026-tang-tai-dong-bang-song-cuu-long-a53946.html)|
+|[2026-09-29](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-29-9-2026-6514.html)|35000|20000|35000|20000|[doanhnhan.congly.vn](https://doanhnhan.congly.vn/nong-san-trong-nuoc-29-9-ca-phe-ho-tieu-di-ngang-gao-nguyen-lieu-tang-nhe.html)|
+
+Bảy kỳ tháng 9 của bốn chuỗi trên đã được xác minh. Tổng 3.871 quan sát trong officialAgriHistory. Còn 8 chuỗi một mốc sau ghép, gồm Ri6 xô An Bình. Bảng thiếu theo tháng giữ nguyên. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 chờ xác minh.

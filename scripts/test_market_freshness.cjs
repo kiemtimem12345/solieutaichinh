@@ -320,7 +320,7 @@ assert.deepEqual(avocado.map(s=>[s.observations.at(-1).low,s.observations.at(-1)
 assert.deepEqual(avocado.map(s=>[s.observations.find(o=>o.date==='2026-08-07').low,s.observations.find(o=>o.date==='2026-08-07').high]),[[18000,35000],[25000,40000],[20000,35000],[35000,55000],[35000,55000]]);
 
 const addedCommodity=market.officialAgriHistory.filter(s=>s.productKey==='honey'||(s.productKey==='mango'&&s.name.startsWith('Xoài Cát Chu · ĐBSCL'))||(['banana','coconut','chili'].includes(s.productKey)&&s.frequency==='bulletin'&&!s.sourceName.includes('giá tham khảo theo bản tin'))||(['coffee','pepper','durian'].includes(s.productKey)&&s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'));
-assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',100],['honey',100],['coffee',101],['pepper',101],['durian',58],['durian',12],['durian',54],['durian',16],['mango',21],['mango',5],['banana',2],['coconut',3],['chili',1],...Array.from({length:6},()=>['durian',15]),...[77,2,53,26,25,36,16,10,3,7,6,37,20,20,11,73,8,76,80,80].map(n=>['durian',n])]);
+assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',100],['honey',100],['coffee',101],['pepper',101],['durian',58],['durian',12],['durian',54],['durian',16],['mango',21],['mango',5],['banana',2],['coconut',3],['chili',1],...Array.from({length:6},()=>['durian',15]),...[77,2,53,26,25,36,16,10,3,7,6,37,20,20,11,80,8,83,87,87].map(n=>['durian',n])]);
 assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=2018);
 for(const s of addedCommodity){
  assert.equal(officialValid(s).length,s.observations.length);
@@ -478,6 +478,13 @@ const provincialRi6=[
  ["2026-09-16","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-16-9-2026-6490.html",null,null,null,null,[35000],[20000],[35000],[20000]],
  ["2026-09-17","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/gia-ca-thi-truong-ngay-17-09-2026-6493.html",null,null,null,null,[35000],[20000],[35000],[20000]],
  ["2026-09-18","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-18-09-2026-6495.html",null,null,null,null,[35000],[20000],[35000],[20000]],
+ ["2026-09-21","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-9-2026-6496.html",null,null,null,null,[35000],[20000],[35000],[20000]],
+ ["2026-09-22","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-22-9-2026-6501.html",null,null,null,null,[35000],[20000],[35000],[20000]],
+ ["2026-09-23","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-9-2026-6505.html",null,null,null,null,[35000],[20000],[35000],[20000]],
+ ["2026-09-24","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-24-9-2026-6507.html",null,null,null,null,[35000],[20000],[35000],[20000]],
+ ["2026-09-25","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-9-2026-6509.html",null,null,null,null,[35000],[20000],[35000],[20000]],
+ ["2026-09-28","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-9-2026-6513.html",null,null,null,null,[35000],[20000],[35000],[20000]],
+ ["2026-09-29","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-29-9-2026-6514.html",null,null,null,null,[35000],[20000],[35000],[20000]],
  ["2026-09-30","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-9-2026-6517.html",null,null,null,null,[35000],[20000],[35000],[20000]],
  ["2026-10-02","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-10-2026-6522.html",null,null,null,null,[35000],[20000],[35000],[20000]],
  ["2026-10-05","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-10-2026-6523.html",null,null,null,null,[35000],[20000],[35000],[20000]],
@@ -567,6 +574,26 @@ const provincialRi6=[
  assert.equal(s.observations.length,expected.length);
  assert.deepEqual(Array.from(officialValid(s),o=>[o.date,o.sourceUrl,...(type==='range'?[o.low,o.high]:[o.value])]),expected);
 });
+const ri6UnitSources=new Map([
+ ["2026-09-21","https://congnghiepnongthon.vn/gia-sau-rieng-hom-nay-21-9-2026--sau-thai-giam-tai-dak-lak--gia-tiep-tuc-phan-hoa-5022.htm"],
+ ["2026-09-22","https://index.vn/tin-tuc/gia-sau-rieng-ngay-hom-nay-22-9-dak-lak-giam-5-000-dong-kg-gia-lai-giu-gia-cao"],
+ ["2026-09-23","https://doanhnghiepkinhtexanh.vn/gia-sau-rieng-hom-nay-2392026-thi-truong-bien-dong-a53732.html"],
+ ["2026-09-24","https://doanhnghiepkinhtexanh.vn/gia-sau-rieng-hom-nay-2492026-on-dinh-sau-thai-dak-lak-cao-nhat-95000-dongkg-a53787.html"],
+ ["2026-09-25","https://congnghiepnongthon.vn/gia-sau-rieng-hom-nay-25-9--mot-so-phan-hang-tang-tai-dong-bang-song-cuu-long-5234.htm"],
+ ["2026-09-28","https://doanhnghiepkinhtexanh.vn/gia-sau-rieng-hom-nay-2892026-tang-tai-dong-bang-song-cuu-long-a53946.html"],
+ ["2026-09-29","https://doanhnhan.congly.vn/nong-san-trong-nuoc-29-9-ca-phe-ho-tieu-di-ngang-gao-nguyen-lieu-tang-nhe.html"]
+]);
+for(const name of [
+ "Sầu riêng Ri6 loại A · Đắk Lắk · mức giá đơn công bố",
+ "Sầu riêng Ri6 loại B · Đắk Lắk · mức giá đơn công bố",
+ "Sầu riêng Ri6 loại A · Gia Lai · mức giá đơn công bố",
+ "Sầu riêng Ri6 loại B · Gia Lai · mức giá đơn công bố"
+]){
+ const s=market.officialAgriHistory.find(x=>x.name===name);
+ const checked=officialValid(s).filter(o=>ri6UnitSources.has(o.date));
+ assert.deepEqual(Array.from(checked,o=>[o.date,o.unitSourceUrl]),[...ri6UnitSources]);
+ assert.ok(checked.every(o=>o.evidenceLocator.includes('đồng/kg')));
+}
 const ri6ByGrade=[
  ["2026-05-21","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-5-2026-6275.html",[46000,50000],[35000],null,null],
  ["2026-05-22","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-22-5-2026-6276.html",[48000,52000],[35000,37000],null,null],
