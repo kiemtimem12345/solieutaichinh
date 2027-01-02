@@ -336,6 +336,47 @@ assert.equal(addedCommodity[8].observations.at(-1).value,23500);
 assert.deepEqual(addedCommodity[9].observations.map(o=>o.value),[24136,25800,12500,20048,23700]);
 assert.equal(addedCommodity[11].unit,'đồng/chục 12 trái');
 assert.deepEqual(addedCommodity.slice(-3).map(s=>[s.observations[0].low,s.observations[0].high]),[[16000,18000],[35000,70000],[20000,25000]]);
+const localRi6=['Đồng Tháp','TP. Cần Thơ'].map(place=>{
+ const s=market.officialAgriHistory.find(x=>x.name==='Sầu riêng Ri 6 loại đẹp · '+place+' · ước tính tuần theo bản tin');
+ assert.equal(s.productKey,'durian');
+ assert.equal(s.frequency,'bulletin');
+ assert.equal(s.unit,'đồng/kg');
+ const points=officialValid(s);
+ for(const o of points){
+  assert.ok(o.periodLabel.includes('ước tính tuần'));
+  assert.ok(o.evidenceLocator.includes('dòng '+place+','));
+  assert.ok(o.sourceUrl.endsWith('#page=7'));
+ }
+ return points;
+});
+assert.deepEqual(Array.from(localRi6[0],(o,i)=>[o.date,o.value,localRi6[1][i].value]),[
+ ["2026-01-05",61667,63000],
+ ["2026-01-12",60333,62500],
+ ["2026-01-26",59333,64000],
+ ["2026-02-02",69000,64000],
+ ["2026-02-24",74333,65000],
+ ["2026-03-09",86000,70667],
+ ["2026-03-16",95667,70000],
+ ["2026-03-23",94000,70000],
+ ["2026-03-30",87667,73000],
+ ["2026-04-06",90333,78333],
+ ["2026-04-13",79667,74000],
+ ["2026-04-20",79333,75000],
+ ["2026-04-28",76667,77000],
+ ["2026-05-04",49000,65333],
+ ["2026-05-11",50000,67333],
+ ["2026-05-18",52000,51000],
+ ["2026-05-25",48667,48667],
+ ["2026-06-01",48000,50000],
+ ["2026-06-08",46000,51667],
+ ["2026-06-15",44333,50000]
+]);
+assert.equal(localRi6[1].length,localRi6[0].length);
+const regionalRi6=market.officialAgriHistory.find(s=>s.name==='Sầu riêng Ri 6 loại đẹp · ĐBSCL · bình quân tuần (mốc bản tin)');
+for(const points of localRi6)for(const o of points){
+ const report=regionalRi6.observations.find(r=>r.date===o.date);
+ assert.equal(o.sourceUrl,report.sourceUrl.split('#')[0]+'#page=7');
+}
 const marketFruitBulletins=market.officialAgriHistory.filter(s=>s.name.endsWith('bình quân tuần (mốc bản tin)'));
 assert.deepEqual(marketFruitBulletins.map(s=>[s.productKey,s.observations.length]),[['mango',21],['watermelon',23],['vegetables',25],['durian',23],['dragonfruit',23]]);
 for(const [key,first,last] of [['watermelon',9722,8833],['vegetables',11000,9500],['durian',62333,56500],['dragonfruit',19000,14500]]){const s=marketFruitBulletins.find(x=>x.productKey===key);assert.equal(s.observations[0].value,first);assert.equal(s.observations.at(-1).value,last);assert.ok(s.observations.every(o=>o.periodLabel.includes('Bản tin tuần')));}

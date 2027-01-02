@@ -354,7 +354,12 @@ for(const [i,slug] of [[0,'ca-phe'],[1,'tieu'],[2,'cao-su'],[3,'hat-dieu'],[4,'s
 }
 await product(1);assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),3);
 assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Báo Quân đội nhân dân'));
-await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại B'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),11);
+await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại B'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),13);
+ await page.waitForFunction(()=>['Đồng Tháp','TP. Cần Thơ'].every((place,i)=>{
+  const c=document.querySelector('#domesticOfficialHistory canvas[aria-label="Sầu riêng Ri 6 loại đẹp · '+place+' · ước tính tuần theo bản tin"]');
+  const ch=c&&window.Chart?.getChart(c);
+  return ch?.data.datasets[0].data.filter(Number.isFinite).join(',')===['61667,60333,59333,69000,74333,86000,95667,94000,87667,90333,79667,79333,76667,49000,50000,52000,48667,48000,46000,44333','63000,62500,64000,64000,65000,70667,70000,70000,73000,78333,74000,75000,77000,65333,67333,51000,48667,50000,51667,50000'][i];
+ }));
  await page.waitForFunction(()=>{const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label').includes('Ri6 loại đẹp · ĐBSCL · bình quân thu mua tháng'));const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='88000,43300'&&ch.data.datasets[0].spanGaps===true;});assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại xô'));
 await product(7);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Ớt vụ xuân'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),2);
 for(const [i,label,count] of [[2,'Mủ nước cao su',3],[3,'Hạt điều tươi',2],[5,'Hạt ca cao xô',1],[6,'Mắc ca tươi',1]]){
