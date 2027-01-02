@@ -987,6 +987,44 @@ for(const s of [...oil,...gas]){
 }
 assert.equal(energy([],market.fuelBulletins,'oil','2026-01-01').length,5);
 assert.equal(energy([],[{...market.fuelBulletins[0],url:'https://moit.gov.vn.invalid/tin-tuc/x'}],'oil','2026-12-31').length,0);
+const caMauInputs=["Giá nguyên liệu tôm sú 20 con/kg · Cà Mau · kỳ bản tin","Giá nguyên liệu tôm sú 30 con/kg · Cà Mau · kỳ bản tin","Giá nguyên liệu tôm thẻ 20 con/kg · Cà Mau · kỳ bản tin"].map(name=>{
+ const s=market.officialAgriHistory.find(s=>s.name===name);
+ assert.equal(s.frequency,'irregular');
+ assert.equal(s.unit,'đồng/kg');
+ assert.equal(s.productKey,'shrimp');
+ return officialValid(s);
+});
+for(const [date,label,url,...values] of [
+ ["2026-01-15","Giữa tháng 01/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_21_01_2026_f121c.pdf#page=24",280000,165000,255000],
+ ["2026-02-05","Đầu tháng 02/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_12_02_2026__1__15154.pdf#page=22",280000,166000,255000],
+ ["2026-03-26","Cuối tháng 03/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_31_03_2026_58610.pdf#page=27",280000,165000,250000],
+ ["2026-04-16","Giữa tháng 04/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_20_4_2026_8e393.pdf#page=28",280000,165000,248000],
+ ["2026-05-07","Đầu tháng 05/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_12_5_2026_9e791.pdf#page=22",285000,170000,255000],
+ ["2026-05-21","Cuối tháng 05/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_so_ra_ngay_29_5_2026_5bc2b.pdf#page=22",285000,170000,255000],
+ ["2026-06-04","Đầu tháng 06/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_12_6_2026_889ab.pdf#page=30",288000,170000,257000],
+ ["2026-06-11","Giữa tháng 06/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_22_6_2026_694be.pdf#page=22",288000,170000,257000],
+ ["2026-06-25","Cuối tháng 06/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_6_2026_a85f5.pdf#page=28",300000,170000,260000],
+ ["2026-07-09","Đầu tháng 07/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_13_7_2026_cb613.pdf#page=26",300000,170000,264000],
+ ["2026-07-23","Cuối tháng 07/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_T___ng_h___p_qu___II_2026_ra_ng__y_31_7_2026_b497a.pdf#page=25",300000,170000,264000],
+ ["2026-08-06","Đầu tháng 08/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_12_8_2026_93736.pdf#page=25",300000,170000,262000],
+ ["2026-08-13","Giữa tháng 08/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_21_8_2026_a226f.pdf#page=22",304000,173000,263000],
+ ["2026-08-20","Cuối tháng 08/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_28_8_2026_8ef66.pdf#page=26",304000,173000,263000],
+ ["2026-09-04","Đầu tháng 09/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_11_9_2026_3f96b.pdf#page=24",300000,177000,265000],
+ ["2026-09-17","Giữa tháng 09/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_21_9_2026_4217d.pdf#page=29",300000,175000,262000],
+ ["2026-09-24","Cuối tháng 09/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_9_2026_47bae.pdf#page=27",300000,175000,262000],
+ ["2026-10-15","Giữa tháng 10/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_20_10_2026_d237c.pdf#page=32",300000,171000,260000],
+ ["2026-10-22","Cuối tháng 10/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_T___ng_k___t_qu___III_2026_ra_ng__y_30_10_2026_480b4.pdf#page=26",300000,172000,262000],
+ ["2026-11-12","Giữa tháng 11/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_20_11_2026_a2d86.pdf#page=26",300000,170000,264000],
+ ["2026-11-26","Cuối tháng 11/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_11_2026_a7f04.pdf#page=28",300000,170000,265000],
+ ["2026-12-24","Cuối tháng 12/2026","https://moit.gov.vn/tin-tuc/ban-tin-thi-truong-nong-lam-thuy-san-so-ra-ngay-30-12-2026.html",306000,175000,270000]
+]){
+ caMauInputs.forEach((points,i)=>{
+  const matches=points.filter(o=>o.date===date||o.periodLabel===label);
+  assert.equal(matches.length,1);
+  const [o]=matches;
+  assert.deepEqual([o.date,o.periodLabel,o.sourceUrl,o.value,o.datePrecision],[date,label,url,values[i],'period_chart_anchor']);
+ });
+}
 const shrimpDN=market.officialAgriHistory.find(s=>s.name.includes('Tôm thẻ')&&s.name.includes('Đồng Nai'));
 assert.deepEqual(shrimpDN.observations.map(o=>o.date.slice(5,7)),['05','06','07','08','09','10','11']);
 

@@ -200,6 +200,15 @@ for(const [i,slug] of [[0,'heo-hoi'],[1,'thit-trung'],[2,'thuy-san'],[3,'tom']])
  else{
   assert.ok(await page.locator('#domesticOfficialHistory').isVisible());
   const contents=await page.locator('#domesticOfficialHistory').innerText();
+  if(i===3)await page.waitForFunction(rows=>rows.every(([name,values])=>{
+   const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label')===name);
+   const ch=c&&window.Chart?.getChart(c);
+   return ch?.data.datasets[0].data.filter(Number.isFinite).join(',')===values&&c.closest('.gold-chart-card').textContent.includes('Cuối tháng 12/2026');
+  }),[
+   ["Giá nguyên liệu tôm sú 20 con/kg · Cà Mau · kỳ bản tin","280000,280000,280000,280000,280000,280000,285000,285000,285000,288000,288000,300000,300000,300000,300000,304000,304000,300000,300000,300000,300000,300000,300000,300000,300000,300000,306000"],
+   ["Giá nguyên liệu tôm sú 30 con/kg · Cà Mau · kỳ bản tin","165000,165000,166000,165000,165000,165000,170000,170000,170000,170000,170000,170000,170000,170000,170000,173000,173000,177000,175000,175000,171000,172000,170000,170000,170000,170000,175000"],
+   ["Giá nguyên liệu tôm thẻ 20 con/kg · Cà Mau · kỳ bản tin","255000,255000,255000,252000,250000,248000,255000,255000,255000,257000,257000,260000,264000,264000,262000,263000,263000,265000,262000,262000,260000,262000,264000,264000,265000,265000,270000"]
+  ]);
   if(i===3)await page.waitForFunction(()=>{
    const c=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Tôm thẻ chân trắng 40–45 con/kg"]');
    const ch=c&&window.Chart?.getChart(c);
