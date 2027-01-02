@@ -246,6 +246,13 @@ for(const [i,slug] of [[0,'heo-hoi'],[1,'thit-trung'],[2,'thuy-san'],[3,'tom']])
    ["Cá ngừ đại dương · Phú Yên · bản tin không nêu cỡ","100000,102000,103000,103000,103000,103000,105000,105000,115000,115000"]
   ]);
   if(i===2)await page.waitForFunction(()=>{
+   const c=document.querySelector('#domesticOfficialHistory canvas[aria-label="Cá tra thương phẩm 0,7–1,0 kg/con · Việt Nam · giá bình quân tháng"]');
+   const ch=c&&window.Chart?.getChart(c);
+   const card=c?.closest('.gold-chart-card');
+   return ch?.data.datasets.length===1&&ch.data.datasets[0].data.filter(Number.isFinite).join(',')==='30000'&&
+    card.textContent.includes('Tháng 06/2026')&&card.querySelector('a')?.href==='https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/07/thuy-san-viet-nam-sau-thang-dau-nam-2026-nuoi-trong-tiep-tuc-la-dong-luc-tang-truong-xuat-khau-ghi-nhan-tin-hieu-kha-quan/';
+  });
+  if(i===2)await page.waitForFunction(()=>{
    const c=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Cá tra giống · Cần Thơ"]');
    const ch=c&&window.Chart?.getChart(c);
    const fish=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Cá tra thương phẩm · Cần Thơ"]');
