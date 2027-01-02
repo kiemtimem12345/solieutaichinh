@@ -180,6 +180,11 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 |Xi măng Tây Đô PCB40 · Cần Thơ · tại nhà máy chưa VAT|1, 2, 3, 4, 5, 6, 7, 8, 9|
 |Thép Tây Đô cuộn D6 CB240T · Cần Thơ · tại nhà máy chưa VAT|Đủ 12 tháng|
 |Ngô hạt · Lâm Đồng · nguyên liệu thức ăn chăn nuôi · bình quân kỳ tháng|3, 8, 9, 10, 11, 12|
+|Gạo ST25 · Lâm Đồng · bình quân tháng|3, 8, 9, 10, 11, 12|
+|Gạo OM 5451 · Lâm Đồng · bình quân tháng|3, 8, 9, 10, 11, 12|
+|Gạo Đài Thơm 8 · Lâm Đồng · bình quân tháng|3, 7, 8, 9, 10, 11, 12|
+|Heo hơi · Lâm Đồng · bình quân tháng|3, 8, 9, 10, 11, 12|
+|Tôm thẻ chân trắng 40–45 con/kg · Lâm Đồng · bình quân tháng|3, 4, 8, 9, 10, 11, 12|
 |Ngô ngọt · phường Hạc Thành, Thanh Hóa · giá khảo sát chợ/siêu thị cuối tháng|4–12 (nguồn chuyển sang đồng/bắp)|
 |Xoài Cát Chu · ĐBSCL · bình quân tháng|3, 4, 6, 9, 10, 11, 12|
 |Sầu riêng Ri6 loại đẹp · ĐBSCL · bình quân thu mua tháng|1, 2, 4, 5, 6, 7, 9, 10, 11, 12|
@@ -1013,3 +1018,11 @@ Tổng 3.920 quan sát trong officialAgriHistory. Vẫn còn 9 chuỗi một m�
 [06/03](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-06-3-2026-6171.html) không có dòng Đắk Lắk nên để trống. [21/05](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-5-2026-6275.html) lặp bảng trùng giá, chỉ lấy một lần. [13/10](https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-13-10-226-6535.html) ghi năm 226 ở tiêu đề, đối chiếu ngày đăng 13/10/2026 lúc 11:02. Chưa có bản tin tháng 1 cho hai vùng.
 
 Tổng 4.357 quan sát trong officialAgriHistory. Sau ghép vẫn còn 9 chuỗi một mốc. Giữ nguyên bảng thiếu cá tra, ớt Mẫu Sơn, măng cụt, khoai tím và Ri6 xô theo xã. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 cần xác minh.
+
+### 02/01/2027 · Gạo, heo hơi và tôm thẻ Lâm Đồng
+
+Bổ sung 28 giá bình quân tháng (đồng/kg) từ các bảng của Chi cục Chất lượng, Chế biến và Phát triển thị trường Lâm Đồng [tháng 1](https://chicucclcbpttt.lamdong.gov.vn/News/thongtinthitruong/2026/02/1331.aspx), [tháng 2](https://chicucclcbpttt.lamdong.gov.vn/News/thongtinthitruong/2026/03/1345.aspx), [tháng 5](https://chicucclcbpttt.lamdong.gov.vn/News/thongtinthitruong/2026/07/759.aspx), [tháng 6](https://chicucclcbpttt.lamdong.gov.vn/News/thongtinthitruong/thongtinhangthang/2026/08/792.aspx), [tháng 7](https://chicucclcbpttt.lamdong.gov.vn/News/thongtinthitruong/2026/08/793.aspx). Ngày cuối tháng đại diện kỳ. Giá tháng 4 được in ở cột bình quân kỳ trước của bảng tháng 5. Tôm thẻ tháng 5 lấy từ cột kỳ trước của bảng tháng 6 có cỡ 40–45 con/kg. Bảng tháng 5 không nêu cỡ, chưa dùng cho tôm tháng 4.
+
+Gạo Đài Thơm 8 tháng 1 có bình quân 24.200 đồng/kg trong cả hai bảng tháng 1 và tháng 2, khác cột giá phổ biến. Tháng 7 phần diễn giải ghi 23.000, bảng ghi 23.500 đồng/kg, để trống. Giữ riêng gạo với lúa khô ĐBSCL và heo hơi với khoảng giá địa phương khác.
+
+Tổng 4.385 quan sát trong officialAgriHistory, còn 9 chuỗi một mốc sau ghép. Chưa có thêm kỳ xác nhận cho cá tra, ngô, ớt Mẫu Sơn, măng cụt, khoai tím và Ri6 xô theo xã. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 cần xác minh.
