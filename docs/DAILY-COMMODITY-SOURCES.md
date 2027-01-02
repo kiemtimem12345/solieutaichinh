@@ -157,6 +157,7 @@ Các bản tin ngày 02/11, 15/11, 08/12, 19/12 chỉ bổ sung cà phê. Ngày 
 |Heo hơi · Đồng Nai · khoảng giá phổ biến theo tháng|1, 12|
 |Lợn hơi · Cần Thơ · khoảng giá theo tháng|1, 3, 4, 5, 6, 8, 11, 12|
 |Tôm thẻ chân trắng 30–40 con/kg · Đồng Nai · khoảng giá theo tháng|1, 2, 3, 4, 12|
+|Tôm thẻ chân trắng 40–45 con/kg · Đồng Nai · khoảng giá tại chợ theo tháng|1, 2, 3, 7, 10, 11, 12|
 |Cá tra nguyên liệu · Việt Nam · khoảng giá tháng|1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12|
 |Cá tra thương phẩm · Cần Thơ · khoảng giá tháng|2, 3, 4, 5, 6, 7, 9, 10, 11, 12|
 |Cá tra nguyên liệu · Cần Thơ · khoảng giá tháng|1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12|
@@ -462,3 +463,9 @@ Bổ sung 13 khoảng giá từ 8 bản tin gốc của Báo Cần Thơ. Mốc b
 Giá dừa tính bằng nghìn đồng/chục 12 trái, măng cụt bằng nghìn đồng/kg. Dữ liệu lưu bằng đồng. Ngày 20/06 và 24/10 nêu Cần Thơ và các tỉnh ĐBSCL. Măng cụt không nêu hạng, giữ riêng với măng cụt bán xô 30/04. Không gộp dừa loại lớn, giá riêng Vĩnh Long hay giá tại vựa vào các dòng mới. Ngày 24/10 không ghi rõ bên thu hoạch dừa tại vườn nên chỉ dùng giá dừa bẻ sẵn đạt chuẩn xuất khẩu.
 
 Tổng 2.608 quan sát trong officialAgriHistory. Sau ghép còn 8 chuỗi một mốc. Bảng thiếu tháng không đổi. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 chờ xác minh.
+
+### 02/01/2027 · Tôm thẻ tại chợ Đồng Nai năm 2026
+
+Thêm 5 kỳ tôm thẻ chân trắng 40–45 con/kg tại các chợ Đồng Nai. Phụ lục Sở Tài chính, STT 13, mã 01.011, cột (5) và (6) ghi giá phổ biến thấp nhất và cao nhất trong kỳ. [Tháng 4](https://stc.dongnai.gov.vn/uploads/stc/news/2026/05/phu-luc-thang-4.pdf#page=1), [Tháng 5](https://stc.dongnai.gov.vn/uploads/stc/news/2026/06/phu-luc-thang-5.pdf#page=1), [Tháng 6](https://stc.dongnai.gov.vn/uploads/stc/news/2026/07/bc-gia-thi-truong-thang-6.pdf#page=7), [Tháng 8](https://stc.dongnai.gov.vn/uploads/stc/news/2026/09/phu-luc-thang-8.xls), [Tháng 9](https://stc.dongnai.gov.vn/vi/news/Tin-Gia-ca-thi-truong/bao-cao-tinh-hinh-gia-ca-thi-truong-thang-9-nam-2026-12205.html?download=1&id=0#page=4). Tháng 4 ghi 220.000–250.000 đồng/kg, bốn kỳ còn lại đều ghi 220.000–240.000 đồng/kg. Tháng 8 dùng Sheet2!F22:G22, tháng 9 dùng trang 4 của PDF (bản quét đảo thứ tự). Ngày cuối tháng chỉ dùng để đặt mốc biểu đồ. Giữ riêng chuỗi 30–40 con/kg. Còn thiếu tháng 1–3, 7 và 10–12 cho cỡ 40–45.
+
+Sau bổ sung có 2613 quan sát, 8 chuỗi một mốc. Vĩnh Long còn 44/66 bảng cần xác minh và 9 dòng ngày 17/08 đang giữ lại.

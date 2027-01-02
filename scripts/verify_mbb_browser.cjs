@@ -200,6 +200,12 @@ for(const [i,slug] of [[0,'heo-hoi'],[1,'thit-trung'],[2,'thuy-san'],[3,'tom']])
  else{
   assert.ok(await page.locator('#domesticOfficialHistory').isVisible());
   const contents=await page.locator('#domesticOfficialHistory').innerText();
+  if(i===3)await page.waitForFunction(()=>{
+   const c=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Tôm thẻ chân trắng 40–45 con/kg"]');
+   const ch=c&&window.Chart?.getChart(c);
+   return ch?.data.datasets[0].data.filter(Number.isFinite).join(',')==='220000,220000,220000,220000,220000'&&
+    ch.data.datasets[1].data.filter(Number.isFinite).join(',')==='250000,240000,240000,240000,240000'&&ch.data.datasets[0].data.includes(null);
+  });
   if(i===2)await page.waitForFunction(()=>{
    const c=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Cá tra giống · Cần Thơ"]');
    const ch=c&&window.Chart?.getChart(c);
