@@ -205,6 +205,28 @@ for(const [i,slug] of [[0,'heo-hoi'],[1,'thit-trung'],[2,'thuy-san'],[3,'tom']])
    const ch=c&&window.Chart?.getChart(c);
    return ch?.data.datasets[0].data.filter(Number.isFinite).join(',')===values&&c.closest('.gold-chart-card').textContent.includes('Cuối tháng 12/2026');
   }),[
+  [
+    "Giá nguyên liệu tôm sú 50 con/kg · Phú Yên · kỳ bản tin",
+    "220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000,220000"
+  ],
+  [
+    "Giá nguyên liệu tôm sú 40 con/kg · Phú Yên · kỳ bản tin",
+    "250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000"
+  ],
+  [
+    "Giá nguyên liệu tôm sú 30 con/kg · Phú Yên · kỳ bản tin",
+    "300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000,300000"
+  ],
+  [
+    "Giá nguyên liệu tôm thẻ 100 con/kg · Phú Yên · kỳ bản tin",
+    "104000,105000,110000,95000,95000,95000,95000,95000,93000,93000,90000,90000,90000,90000,87000,87000,87000,90000,90000,92000,92000,93000,93000,93000,95000,97000,97000"
+  ]
+]);
+  if(i===3)await page.waitForFunction(rows=>rows.every(([name,values])=>{
+   const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label')===name);
+   const ch=c&&window.Chart?.getChart(c);
+   return ch?.data.datasets[0].data.filter(Number.isFinite).join(',')===values&&c.closest('.gold-chart-card').textContent.includes('Cuối tháng 12/2026');
+  }),[
    ["Giá nguyên liệu tôm sú 20 con/kg · Cà Mau · kỳ bản tin","280000,280000,280000,280000,280000,280000,285000,285000,285000,288000,288000,300000,300000,300000,300000,304000,304000,300000,300000,300000,300000,300000,300000,300000,300000,300000,306000"],
    ["Giá nguyên liệu tôm sú 30 con/kg · Cà Mau · kỳ bản tin","165000,165000,166000,165000,165000,165000,170000,170000,170000,170000,170000,170000,170000,170000,170000,173000,173000,177000,175000,175000,171000,172000,170000,170000,170000,170000,175000"],
    ["Giá nguyên liệu tôm thẻ 20 con/kg · Cà Mau · kỳ bản tin","255000,255000,255000,252000,250000,248000,255000,255000,255000,257000,257000,260000,264000,264000,262000,263000,263000,265000,262000,262000,260000,262000,264000,264000,265000,265000,270000"]
@@ -228,7 +250,7 @@ for(const [i,slug] of [[0,'heo-hoi'],[1,'thit-trung'],[2,'thuy-san'],[3,'tom']])
  }
 }
 assert.ok((await page.locator('#domesticShrimpRetailFrame').getAttribute('src')).endsWith('/gia-thuy-san-hom-nay'));
- assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),13);
+ assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),17);
  await page.waitForFunction(()=>{const canvases=[...document.querySelectorAll('#domesticOfficialHistory canvas')];const check=(size,lo,hi)=>{const c=canvases.find(c=>c.getAttribute('aria-label').includes('ao bạt '+size+' con/kg'));const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===6&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===lo&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===hi&&ch.data.datasets.every(d=>d.spanGaps&&d.data.includes(null));};return check(30,176000,181000)&&check(40,147000,152000);});
 await product(4);assert.ok(await page.locator('#domesticCommodityFrame').isHidden());assert.ok(await page.locator('#domesticAgriHistory').isHidden());assert.ok(await page.locator('#domesticShrimpRetail').isHidden());
 await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets.length===2&&ch.data.datasets[0].data.filter(v=>v!==null).length===218&&ch.data.datasets[1].data.filter(v=>v!==null).length===218&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===250000&&ch.data.datasets[1].data.filter(v=>v!==null).at(-1)===450000&&ch.data.datasets.every(d=>d.showLine&&d.spanGaps&&d.data.includes(null));});

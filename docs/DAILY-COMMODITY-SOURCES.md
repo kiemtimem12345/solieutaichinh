@@ -585,3 +585,41 @@ Thêm 66 giá tại Cà Mau từ 22 bản tin Bộ Công Thương. Ba chuỗi c�
 [Bản cuối tháng 12, trang PDF 27](https://cdn-v.congthuong.vn/files/2026/12/31/ban-tin-thi-truong-nlts-tong-ket-quy-iv-ra-ngay-30-12-2026-1798687284.pdf#page=27) theo liên kết của Bộ. Chưa nhập cuối tháng 1 vì [bản 30/01, trang 22](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_01_2026_e76ce.pdf#page=22) ghi năm 2025. Các khoảng chưa có mốc khác gồm giữa và cuối tháng 2, đầu tháng 3, đầu và cuối tháng 4, giữa tháng 7, đầu tháng 10 và đầu tháng 12. Không gộp tôm ao bạt hoặc giá chợ.
 
 Tổng 2.959 quan sát trong officialAgriHistory. Bảng thiếu tháng và 8 chuỗi một mốc sau ghép giữ nguyên. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 cần xác minh.
+
+### 02/01/2027 · Giá nguyên liệu tôm Phú Yên
+
+Thêm 108 giá nguyên liệu tôm ở Phú Yên từ 27 bản tin của Bộ Công Thương, đủ cả 12 tháng. Mỗi giá được nêu trực tiếp trong mục Tại Phú Yên. Biểu đồ dùng ngày phát hành và giữ nhãn kỳ, không lấy ngày của biểu đồ Cà Mau. Đơn vị đồng/kg, cỡ tính theo con/kg.
+
+|Bản tin và kỳ|Trang|Sú 50|Sú 40|Sú 30|Thẻ 100|
+|---|---|---:|---:|---:|---:|
+|[Đầu tháng 01/2026 · bản tin 12/01/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_12_01_2026_0c52a.pdf#page=30)|30|220000|250000|300000|104000|
+|[Giữa tháng 01/2026 · bản tin 21/01/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_21_01_2026_f121c.pdf#page=24)|24|220000|250000|300000|105000|
+|[Đầu tháng 02/2026 · bản tin 12/02/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_12_02_2026__1__15154.pdf#page=22)|22|220000|250000|300000|110000|
+|[Giữa tháng 3/2026 · bản tin 20/03/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_20_3_2026_3df22.pdf#page=24)|24|220000|250000|300000|95000|
+|[Cuối tháng 3/2026 · bản tin 31/03/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_31_03_2026_58610.pdf#page=27)|27|220000|250000|300000|95000|
+|[Giữa tháng 4/2026 · bản tin 20/04/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_20_4_2026_8e393.pdf#page=28)|28|220000|250000|300000|95000|
+|[Đầu tháng 5/2026 · bản tin 12/05/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_12_5_2026_9e791.pdf#page=22)|22|220000|250000|300000|95000|
+|[Giữa tháng 5/2026 · bản tin 21/05/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_21_5_2026_f8918.pdf#page=28)|28|220000|250000|300000|95000|
+|[Cuối tháng 5/2026 · bản tin 29/05/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_so_ra_ngay_29_5_2026_5bc2b.pdf#page=21)|21–22|220000|250000|300000|93000|
+|[Đầu tháng 6/2026 · bản tin 12/06/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_12_6_2026_889ab.pdf#page=30)|30|220000|250000|300000|93000|
+|[Giữa tháng 6/2026 · bản tin 22/06/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_22_6_2026_694be.pdf#page=22)|22|220000|250000|300000|90000|
+|[Cuối tháng 6/2026 · bản tin 30/06/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_6_2026_a85f5.pdf#page=28)|28|220000|250000|300000|90000|
+|[Đầu tháng 7/2026 · bản tin 13/07/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_13_7_2026_cb613.pdf#page=26)|26|220000|250000|300000|90000|
+|[Cuối tháng 7/2026 · bản tin 31/07/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_T___ng_h___p_qu___II_2026_ra_ng__y_31_7_2026_b497a.pdf#page=25)|25|220000|250000|300000|90000|
+|[Đầu tháng 8/2026 · bản tin 12/08/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_12_8_2026_93736.pdf#page=25)|25|220000|250000|300000|87000|
+|[Giữa tháng 8/2026 · bản tin 21/08/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_21_8_2026_a226f.pdf#page=22)|22|220000|250000|300000|87000|
+|[Cuối tháng 8/2026 · bản tin 28/08/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_28_8_2026_8ef66.pdf#page=26)|26|220000|250000|300000|87000|
+|[Đầu tháng 9/2026 · bản tin 11/09/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_11_9_2026_3f96b.pdf#page=23)|23|220000|250000|300000|90000|
+|[Giữa tháng 9/2026 · bản tin 21/09/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_21_9_2026_4217d.pdf#page=29)|29|220000|250000|300000|90000|
+|[Cuối tháng 9/2026 · bản tin 30/09/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_9_2026_47bae.pdf#page=27)|27|220000|250000|300000|92000|
+|[Giữa tháng 10/2026 · bản tin 20/10/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_20_10_2026_d237c.pdf#page=32)|32|220000|250000|300000|92000|
+|[Cuối tháng 10/2026 · bản tin 30/10/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_T___ng_k___t_qu___III_2026_ra_ng__y_30_10_2026_480b4.pdf#page=25)|25–26|220000|250000|300000|93000|
+|[Đầu tháng 11/2026 · bản tin 11/11/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_11_11_2026_67bd0.pdf#page=29)|29|220000|250000|300000|93000|
+|[Giữa tháng 11/2026 · bản tin 20/11/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_20_11_2026_a2d86.pdf#page=26)|26|220000|250000|300000|93000|
+|[Cuối tháng 11/2026 · bản tin 30/11/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_11_2026_a7f04.pdf#page=27)|27–28|220000|250000|300000|95000|
+|[Giữa tháng 12/2026 · bản tin 21/12/2026](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_21_12_2026_335ea.pdf#page=24)|24|220000|250000|300000|97000|
+|[Cuối tháng 12/2026 · bản tin 30/12/2026](https://moit.gov.vn/tin-tuc/ban-tin-thi-truong-nong-lam-thuy-san-so-ra-ngay-30-12-2026.html)|27|220000|250000|300000|97000|
+
+[Bản PDF 30/12, trang 27](https://cdn-v.congthuong.vn/files/2026/12/31/ban-tin-thi-truong-nlts-tong-ket-quy-iv-ra-ngay-30-12-2026-1798687284.pdf#page=27). Loại [kỳ cuối tháng 1](https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_01_2026_e76ce.pdf#page=22) vì đoạn Phú Yên ghi 01/2025. Chưa có giá đối chiếu cho giữa và cuối tháng 2, đầu tháng 3, đầu và cuối tháng 4, giữa tháng 7, đầu tháng 10 và đầu tháng 12.
+
+Checkpoint gồm 3067 quan sát trong officialAgriHistory. Bảng thiếu tháng và 8 chuỗi một mốc sau ghép giữ nguyên. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 cần xác minh.
