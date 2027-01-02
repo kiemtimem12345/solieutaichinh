@@ -1026,3 +1026,9 @@ Bổ sung 28 giá bình quân tháng (đồng/kg) từ các bảng của Chi c�
 Gạo Đài Thơm 8 tháng 1 có bình quân 24.200 đồng/kg trong cả hai bảng tháng 1 và tháng 2, khác cột giá phổ biến. Tháng 7 phần diễn giải ghi 23.000, bảng ghi 23.500 đồng/kg, để trống. Giữ riêng gạo với lúa khô ĐBSCL và heo hơi với khoảng giá địa phương khác.
 
 Tổng 4.385 quan sát trong officialAgriHistory, còn 9 chuỗi một mốc sau ghép. Chưa có thêm kỳ xác nhận cho cá tra, ngô, ớt Mẫu Sơn, măng cụt, khoai tím và Ri6 xô theo xã. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 cần xác minh.
+
+### 03/01/2027 · Rau củ Hà Nội tháng 8 và tháng 10/2026
+
+Bổ sung 4 khoảng giá bán lẻ Hà Nội (đồng/kg) từ Trung tâm Khuyến nông Hà Nội. [Bản tin 16 ngày 11/08](https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-16) ghi cà chua 20.000–25.000 và dưa chuột 15.000–25.000. [Bản tin 24 ngày 30/10](https://khuyennonghanoi.gov.vn/vi/bai-viet/tong-hop-thong-tin-thi-truong-so-24) ghi cà chua 25.000–30.000 và khoai tây 15.000–22.000 cuối tháng. Dùng ngày đăng, không tạo ngày cho mức so sánh đầu tháng. Bản tin 24 được xác minh qua nội dung gốc đã lập chỉ mục, đường dẫn trực tiếp trả lỗi khi kiểm tra. Chưa dùng bản tin 20/10 do chưa xác định rõ phạm vi khảo sát và có hai khoảng khoai tây khác nhau.
+
+Tổng 4.389 quan sát trong officialAgriHistory. Cà chua Hà Nội có 11 mốc, khoai tây 10 và dưa chuột 5. Sau ghép còn 9 chuỗi một mốc. Bảng thiếu tháng giữ nguyên. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 cần xác minh.
