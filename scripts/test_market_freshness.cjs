@@ -320,7 +320,7 @@ assert.deepEqual(avocado.map(s=>[s.observations.at(-1).low,s.observations.at(-1)
 assert.deepEqual(avocado.map(s=>[s.observations.find(o=>o.date==='2026-08-07').low,s.observations.find(o=>o.date==='2026-08-07').high]),[[18000,35000],[25000,40000],[20000,35000],[35000,55000],[35000,55000]]);
 
 const addedCommodity=market.officialAgriHistory.filter(s=>s.productKey==='honey'||(s.productKey==='mango'&&s.name.startsWith('Xoài Cát Chu · ĐBSCL'))||(['banana','coconut','chili'].includes(s.productKey)&&s.frequency==='bulletin'&&!s.sourceName.includes('giá tham khảo theo bản tin'))||(['coffee','pepper','durian'].includes(s.productKey)&&s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'));
-assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',100],['honey',100],['coffee',101],['pepper',101],['durian',58],['durian',12],['durian',54],['durian',16],['mango',21],['mango',5],['banana',2],['coconut',3],['chili',1],...Array.from({length:6},()=>['durian',15])]);
+assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',100],['honey',100],['coffee',101],['pepper',101],['durian',58],['durian',12],['durian',54],['durian',16],['mango',21],['mango',5],['banana',2],['coconut',3],['chili',1],...Array.from({length:6},()=>['durian',15]),...[77,2,53,26,25,36,16].map(n=>['durian',n])]);
 assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=2018);
 for(const s of addedCommodity){
  assert.equal(officialValid(s).length,s.observations.length);
@@ -393,6 +393,162 @@ const regionalDurianRows=[
  assert.equal(s.valueType,'range');
  assert.equal(s.observations.length,15);
  assert.deepEqual(Array.from(officialValid(s),o=>[o.date,o.sourceUrl,o.low,o.high]),regionalDurianRows.map(([date,url,...prices])=>[date,url,...prices[i]]));
+});
+const ri6ByGrade=[
+ ["2026-05-21","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-5-2026-6275.html",[46000,50000],[35000],null,null],
+ ["2026-05-22","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-22-5-2026-6276.html",[48000,52000],[35000,37000],null,null],
+ ["2026-05-25","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-5-2026-6279.html",[50000,52000],[35000,37000],null,null],
+ ["2026-05-26","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-26-5-2026-6281.html",[50000,52000],[35000,37000],null,null],
+ ["2026-05-27","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-27-5-2026-6282.html",[50000,52000],[35000,37000],null,null],
+ ["2026-05-28","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-5-2026-6283.html",[49000],[35000,37000],null,null],
+ ["2026-05-29","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-29-5-2026-6284.html",[40000,41000],[25000],null,null],
+ ["2026-06-01","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-01-6-2026-6286.html",[40000,41000],[25000],null,null],
+ ["2026-06-02","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-6-2026-6289.html",[41000,45000],[27000,30000],null,null],
+ ["2026-06-03","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-6-2026-6294.html",[41000,45000],[27000,30000],null,null],
+ ["2026-06-04","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-6-2026-6295.html",[41000],[26000],null,null],
+ ["2026-06-05","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-6-2026-6296.html",[45000,48000],[30000,34000],null,null],
+ ["2026-06-08","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-08-6-2026-6299.html",[45000,48000],[30000,34000],null,null],
+ ["2026-06-09","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-2026-6303.html",[40000,45000],[27000,29000],null,null],
+ ["2026-06-10","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-6-2026-6304.html",[40000,45000],[27000,30000],null,null],
+ ["2026-06-11","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-11-6-2026-6307.html",[40000,45000],[27000,30000],null,null],
+ ["2026-06-12","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-6-2026-6308.html",[40000,45000],[27000,30000],null,null],
+ ["2026-06-15","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-15-6-2026-6311.html",[41000,45000],[26000,29000],null,null],
+ ["2026-06-16","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-16-6-2026-6312.html",[41000,45000],[26000,29000],null,null],
+ ["2026-06-17","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-17-6-2026-6323.html",[41000,45000],[26000,29000],null,null],
+ ["2026-06-18","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-18-6-2026-6326.html",[40000,42000],[25000],null,null],
+ ["2026-06-19","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-6-2026-6327.html",[40000,42000],[25000],null,null],
+ ["2026-06-22","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-22-6-2026-6329.html",[40000,42000],[25000],null,null],
+ ["2026-06-23","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-6-2026-6331.html",[40000,42000],[25000],null,null],
+ ["2026-06-24","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-24-6-2026-6335.html",[42000,48000],[30000,38000],null,null],
+ ["2026-06-25","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-6-2026-6338.html",[40000,48000],[30000,38000],null,null],
+ ["2026-06-26","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-26-6-2026-6339.html",[40000,48000],[30000,38000],null,null],
+ ["2026-06-29","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-29-6-2026-6343.html",[40000,45000],[30000,35000],null,null],
+ ["2026-06-30","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-6-2026-6345.html",[40000,45000],[30000,35000],null,null],
+ ["2026-07-01","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-01-7-2026-6346.html",[40000,45000],[30000,35000],null,null],
+ ["2026-07-02","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-7-2026-6347.html",[40000,45000],[30000,35000],null,null],
+ ["2026-07-03","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-7-2026-6348.html",[40000,45000],[30000,35000],null,null],
+ ["2026-07-06","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-6-7-2026-6350.html",[40000,45000],[30000,35000],null,null],
+ ["2026-07-07","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-7-7-2026-6351.html",[40000,45000],[30000,35000],null,null],
+ ["2026-07-08","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-08-7-2026-6353.html",[40000,45000],[30000,35000],null,null],
+ ["2026-07-09","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-9-7-2026-6355.html",[40000,45000],[30000,35000],null,null],
+ ["2026-07-10","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-7-2026-6357.html",[38000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-07-13","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-13-7-2026-6363.html",[38000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-07-14","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-14-7-2026-6364.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-07-15","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-15-7-2026-6369.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-07-16","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-16-7-2026-6371.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-07-17","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-17-7-2026-6374.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-07-20","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-20-7-2026-6378.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-07-21","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-7-2026-6381.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-07-22","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-22-7-2026-6388.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-07-23","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-7-2026-6391.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-07-24","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-24-7-2026-6393.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-07-27","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-27-7-2026-6397.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-07-28","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-7-2026-6401.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-07-29","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-29-7-2026-6403.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-07-30","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-7-2026-6408.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-07-31","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-31-7-2026-6407.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-08-03","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-8-2026-6409.html",[36000,42000],[26000,30000],[16000,20000],[10000,15000]],
+ ["2026-08-04","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-8-2026-6410.html",[36000,42000],[26000,30000],[16000,20000],[10000,15000]],
+ ["2026-08-05","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-8-2026-6411.html",[36000,42000],[26000,30000],[16000,20000],[10000,15000]],
+ ["2026-08-06","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-06-8-2026-6417.html",[36000,42000],[26000,30000],[16000,20000],[10000,15000]],
+ ["2026-08-07","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-07-8-2026-6426.html",[36000,42000],[26000,30000],[16000,20000],[10000,15000]],
+ ["2026-08-10","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-8-2026-6427.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-08-11","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-11-8-2026-6431.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-08-12","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-8-2026-6434.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-08-13","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/ban-tin-nong-san-ngay-13-8-2026-6437.html",[35000,42000],[25000,30000],[15000,20000],[10000,15000]],
+ ["2026-08-14","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/ban-tin-nong-san-ngay-14-8-2026-6438.html",[37000,40000],[25000],null,null],
+ ["2026-08-17","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-17-8-2026-6442.html",[37000,40000],[25000],null,null],
+ ["2026-08-18","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-18-8-2026-6443.html",[37000,40000],[25000],null,null],
+ ["2026-08-19","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-8-2026-6447.html",[37000,40000],[25000],null,null],
+ ["2026-08-20","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay20-8-2026-6449.html",[37000,40000],[25000],null,null],
+ ["2026-08-21","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-8-2026-6450.html",[37000,40000],[25000],null,null],
+ ["2026-08-24","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-24-8-2026-6455.html",[37000,40000],[25000],null,null],
+ ["2026-08-25","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-8-2026-6458.html",[37000,40000],[25000],null,null],
+ ["2026-08-27","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-27-8-2026-6460.html",[37000,40000],[25000],null,null],
+ ["2026-08-28","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-8-2026-6462.html",[37000,40000],[25000],null,null],
+ ["2026-09-03","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-9-2026-6466.html",[37000,40000],[25000],null,null],
+ ["2026-09-04","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/ban-tin-nong-san-ngay-4-9-2026-6469.html",[25000,35000],[22000],null,null],
+ ["2026-09-07","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-7-9-2026-6472.html",[25000,35000],[22000],null,null],
+ ["2026-09-08","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-08-9-2026-6473.html",[25000,35000],[22000],null,null],
+ ["2026-09-09","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-9-2026-6474.html",[25000,35000],[22000],null,null],
+ ["2026-09-10","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-9-2026-6475.html",[25000,35000],[22000],null,null],
+ ["2026-09-11","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-11-9-2026-6477.html",[25000,35000],[22000],null,null],
+ ["2026-09-14","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-14-9-2026-6486.html",[25000,35000],[22000],null,null],
+ ["2026-10-14","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-14-10-2026-6536.html",null,null,null,[27000]],
+ ["2026-10-15","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-15-10-2026-6539.html",null,null,null,[27000]],
+ ["2026-10-19","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-10-2026-6557.html",null,null,null,[30000]],
+ ["2026-10-20","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-20-101003-6561.html",null,null,null,[30000,33000]],
+ ["2026-10-21","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-21-10-2026-6562.html",null,null,null,[30000,33000]],
+ ["2026-10-22","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-6563.html",null,null,null,[30000,33000]],
+ ["2026-10-23","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-10-2026-6566.html",null,null,null,[30000,33000]],
+ ["2026-10-26","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-26-10-2026-6568.html",null,null,null,[30000,33000]],
+ ["2026-10-27","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-27-10-2026-6569.html",null,null,null,[30000,33000]],
+ ["2026-10-28","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-28-10-2026-6571.html",null,null,null,[30000,33000]],
+ ["2026-10-29","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-29-10-2026-6573.html",null,null,null,[30000,33000]],
+ ["2026-10-30","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-30-10-2026-6577.html",null,null,null,[30000,33000]],
+ ["2026-11-02","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-2-11-2026-6589.html",null,null,null,[30000,33000]],
+ ["2026-11-03","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-3-11-2026-6591.html",null,null,null,[30000,33000]],
+ ["2026-11-04","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-11-2026-6592.html",null,null,null,[35000]],
+ ["2026-11-05","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-11-2026-6595.html",null,null,null,[35000]],
+ ["2026-11-06","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-06-11-2026-6598.html",null,null,null,[35000]],
+ ["2026-11-09","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-11-2026-6600.html",null,null,null,[35000]],
+ ["2026-11-10","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-11-2026-6602.html",null,null,null,[35000]],
+ ["2026-11-11","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-nong-san-gia-ca-ngay-11-11-2026-6603.html",null,null,null,[35000]],
+ ["2026-11-12","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-11-2026-6608.html",null,null,null,[35000]],
+ ["2026-11-13","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-11-13-2026-6612.html",null,null,null,[35000]],
+ ["2026-11-16","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-16-11-2026-6615.html",null,null,null,[30000]],
+ ["2026-11-17","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-17-11-2026-6617.html",null,null,null,[30000]],
+ ["2026-11-19","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-19-11-2026-6630.html",null,null,null,[32000]],
+ ["2026-11-20","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-20-11-2026-6633.html",null,null,null,[32000]],
+ ["2026-11-23","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-11-2026-6637.html",null,null,null,[32000]]
+];
+[
+ [
+  "Sầu riêng Ri6 loại A · Đồng Nai · khoảng giá công bố",
+  0,
+  "range"
+ ],
+ [
+  "Sầu riêng Ri6 loại A · Đồng Nai · mức giá đơn công bố",
+  0,
+  "point"
+ ],
+ [
+  "Sầu riêng Ri6 loại B · Đồng Nai · khoảng giá công bố",
+  1,
+  "range"
+ ],
+ [
+  "Sầu riêng Ri6 loại B · Đồng Nai · mức giá đơn công bố",
+  1,
+  "point"
+ ],
+ [
+  "Sầu riêng Ri6 loại C · Đồng Nai · khoảng giá công bố",
+  2,
+  "range"
+ ],
+ [
+  "Sầu riêng Ri6 loại C · ĐBSCL · khoảng giá công bố",
+  3,
+  "range"
+ ],
+ [
+  "Sầu riêng Ri6 loại C · ĐBSCL · mức giá đơn công bố",
+  3,
+  "point"
+ ]
+].forEach(([name,column,type])=>{
+ const matches=market.officialAgriHistory.filter(s=>s.name===name);
+ assert.equal(matches.length,1);
+ const [s]=matches;
+ assert.equal(s.productKey,'durian');
+ assert.equal(s.frequency,'bulletin');
+ assert.equal(s.unit,'đồng/kg');
+ assert.equal(s.valueType,type);
+ const expected=ri6ByGrade.filter(r=>r[column+2]?.length===(type==='range'?2:1)).map(r=>[r[0],r[1],...r[column+2]]);
+ assert.equal(s.observations.length,expected.length);
+ assert.deepEqual(Array.from(officialValid(s),o=>[o.date,o.sourceUrl,...(type==='range'?[o.low,o.high]:[o.value])]),expected);
 });
 const localRi6=['Đồng Tháp','TP. Cần Thơ'].map(place=>{
  const s=market.officialAgriHistory.find(x=>x.name==='Sầu riêng Ri 6 loại đẹp · '+place+' · ước tính tuần theo bản tin');
