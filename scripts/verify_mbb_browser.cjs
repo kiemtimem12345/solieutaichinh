@@ -388,10 +388,21 @@ const quoteBoard=page.locator('#domesticQuoteBoard');
 const coffeeRow=quoteBoard.locator('.quote-row').filter({hasText:'Báo Quân đội nhân dân'}).filter({hasText:'Cà phê'});
 assert.equal(await quoteBoard.locator('.quote-row').count(),5);
 assert.equal(await coffeeRow.getAttribute('data-latest'),'false');
-const newestCoffee=quoteBoard.locator('.quote-row').filter({hasText:'Cà phê nhân xô · Đắk Lắk · giá bình quân tại mốc bản tin'});
-assert.equal(await newestCoffee.getAttribute('data-latest'),'true');
-assert.match(await newestCoffee.innerText(),/74[.]000/);
-assert.match(await newestCoffee.innerText(),/31\/12\/2026/);
+const decemberCoffee=quoteBoard.locator('.quote-row').filter({hasText:'Cà phê nhân xô · Đắk Lắk · giá bình quân tại mốc bản tin'});
+async function checkLatestReference(key){
+ const series=require('../data/market-prices.json').agriPriceHistory.find(s=>s.productKey===key&&s.scope==='domestic'&&s.priceType==='reference_range');
+ const last=series.observations.at(-1);
+ assert.ok(last.date>'2026-12-31');
+ const row=quoteBoard.locator('.quote-row').filter({hasText:'Bảng Giá Nông Sản'});
+ assert.equal(await row.getAttribute('data-latest'),'true');
+ const content=await row.innerText();
+ assert.ok(content.includes(last.date.split('-').reverse().join('/')));
+ for(const price of [last.low,last.high])assert.ok(content.includes(price.toLocaleString('vi-VN')));
+}
+await checkLatestReference('coffee');
+assert.equal(await decemberCoffee.getAttribute('data-latest'),'false');
+assert.match(await decemberCoffee.innerText(),/74[.]000/);
+assert.match(await decemberCoffee.innerText(),/31\/12\/2026/);
 assert.match(await coffeeRow.innerText(),/74[.]600/);
 assert.match(await coffeeRow.innerText(),/30\/12\/2026/);
 assert.match(await coffeeRow.innerText(),/Không đổi/);
@@ -410,7 +421,10 @@ await page.setViewportSize({width:1440,height:1000});
 await product(1);
 assert.equal(await coffeeRow.count(),0);
 assert.match(await quoteBoard.innerText(),/133[.]500/);
-assert.match(await quoteBoard.locator('.quote-row[data-latest="true"]').first().innerText(),/136[.]000/);
+await checkLatestReference('pepper');
+const decemberPepper=quoteBoard.locator('.quote-row').filter({hasText:'Hồ tiêu · Đắk Lắk · giá thu mua tại mốc bản tin'});
+assert.equal(await decemberPepper.getAttribute('data-latest'),'false');
+assert.match(await decemberPepper.innerText(),/136[.]000/);
 for(const [i,slug] of [[0,'ca-phe'],[1,'tieu'],[2,'cao-su'],[3,'hat-dieu'],[4,'sau-rieng']]){
  await product(i);await assertEmbed(slug);
  if(slug==='ca-phe')await page.waitForFunction(()=>{
