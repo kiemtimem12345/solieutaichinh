@@ -237,6 +237,14 @@ for(const [i,slug] of [[0,'heo-hoi'],[1,'thit-trung'],[2,'thuy-san'],[3,'tom']])
    return ch?.data.datasets[0].data.filter(Number.isFinite).join(',')==='220000,220000,220000,220000,220000'&&
     ch.data.datasets[1].data.filter(Number.isFinite).join(',')==='250000,240000,240000,240000,240000'&&ch.data.datasets[0].data.includes(null);
   });
+  if(i===2)await page.waitForFunction(rows=>rows.every(([name,values])=>{
+   const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label')===name);
+   const ch=c&&window.Chart?.getChart(c);
+   return ch?.data.datasets[0].data.filter(Number.isFinite).join(',')===values;
+  }),[
+   ["Cá ngừ đại dương · Phú Yên · 30 kg/con","103000,103000,103000,103000,103000,103000,105000,115000,115000,115000"],
+   ["Cá ngừ đại dương · Phú Yên · bản tin không nêu cỡ","100000,102000,103000,103000,103000,103000,105000,105000,115000,115000"]
+  ]);
   if(i===2)await page.waitForFunction(()=>{
    const c=document.querySelector('#domesticOfficialHistory canvas[aria-label*="Cá tra giống · Cần Thơ"]');
    const ch=c&&window.Chart?.getChart(c);

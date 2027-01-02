@@ -987,6 +987,43 @@ for(const s of [...oil,...gas]){
 }
 assert.equal(energy([],market.fuelBulletins,'oil','2026-01-01').length,5);
 assert.equal(energy([],[{...market.fuelBulletins[0],url:'https://moit.gov.vn.invalid/tin-tuc/x'}],'oil','2026-12-31').length,0);
+const tunaIssues=[
+ ["Cá ngừ đại dương · Phú Yên · 30 kg/con",[
+  ["2026-06-22",103000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_22_6_2026_694be.pdf#page=22","Giữa tháng 6/2026 · bản tin 22/06/2026"],
+  ["2026-07-13",103000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_13_7_2026_cb613.pdf#page=26","Đầu tháng 7/2026 · bản tin 13/07/2026"],
+  ["2026-08-12",103000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_12_8_2026_93736.pdf#page=26","Đầu tháng 8/2026 · bản tin 12/08/2026"],
+  ["2026-08-21",103000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_21_8_2026_a226f.pdf#page=22","Giữa tháng 8/2026 · bản tin 21/08/2026"],
+  ["2026-09-11",103000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_11_9_2026_3f96b.pdf#page=23","Đầu tháng 9/2026 · bản tin 11/09/2026"],
+  ["2026-09-21",103000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_21_9_2026_4217d.pdf#page=29","Giữa tháng 9/2026 · bản tin 21/09/2026"],
+  ["2026-10-20",105000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_20_10_2026_d237c.pdf#page=32","Giữa tháng 10/2026 · bản tin 20/10/2026"],
+  ["2026-11-11",115000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_11_11_2026_67bd0.pdf#page=29","Đầu tháng 11/2026 · bản tin 11/11/2026"],
+  ["2026-11-20",115000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_20_11_2026_a2d86.pdf#page=26","Giữa tháng 11/2026 · bản tin 20/11/2026"],
+  ["2026-12-30",115000,"https://moit.gov.vn/tin-tuc/ban-tin-thi-truong-nong-lam-thuy-san-so-ra-ngay-30-12-2026.html","Cuối tháng 12/2026 · bản tin 30/12/2026"]
+ ]],
+ ["Cá ngừ đại dương · Phú Yên · bản tin không nêu cỡ",[
+  ["2026-01-21",100000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_21_01_2026_f121c.pdf#page=24","Giữa tháng 01/2026 · bản tin 21/01/2026"],
+  ["2026-03-31",102000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_31_03_2026_58610.pdf#page=27","Cuối tháng 3/2026 · bản tin 31/03/2026"],
+  ["2026-05-29",103000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_so_ra_ngay_29_5_2026_5bc2b.pdf#page=22","Cuối tháng 5/2026 · bản tin 29/05/2026"],
+  ["2026-06-30",103000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_6_2026_a85f5.pdf#page=28","Cuối tháng 6/2026 · bản tin 30/06/2026"],
+  ["2026-07-31",103000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_T___ng_h___p_qu___II_2026_ra_ng__y_31_7_2026_b497a.pdf#page=25","Cuối tháng 7/2026 · bản tin 31/07/2026"],
+  ["2026-08-28",103000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_28_8_2026_8ef66.pdf#page=26","Cuối tháng 8/2026 · bản tin 28/08/2026"],
+  ["2026-09-30",105000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_9_2026_47bae.pdf#page=27","Cuối tháng 9/2026 · bản tin 30/09/2026"],
+  ["2026-10-30",105000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_T___ng_k___t_qu___III_2026_ra_ng__y_30_10_2026_480b4.pdf#page=26","Cuối tháng 10/2026 · bản tin 30/10/2026"],
+  ["2026-11-30",115000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_11_2026_a7f04.pdf#page=28","Cuối tháng 11/2026 · bản tin 30/11/2026"],
+  ["2026-12-21",115000,"https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_21_12_2026_335ea.pdf#page=24","Giữa tháng 12/2026 · bản tin 21/12/2026"]
+ ]]
+];
+for(const [name,expected] of tunaIssues){
+ const matches=market.officialAgriHistory.filter(s=>s.name===name);
+ assert.equal(matches.length,1);
+ const [s]=matches;
+ assert.equal(s.productKey,'seafood');
+ assert.equal(s.frequency,'bulletin');
+ assert.equal(s.unit,'đồng/kg');
+ assert.equal(s.observations.length,expected.length);
+ assert.ok(s.observations.every(o=>o.datePrecision==='publication_date'));
+ assert.deepEqual(Array.from(officialValid(s),o=>[o.date,o.value,o.sourceUrl,o.periodLabel]),expected);
+}
 const phuYenIssues=[
  ["2026-01-12","Đầu tháng 01/2026 · bản tin 12/01/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_12_01_2026_0c52a.pdf#page=30",220000,250000,300000,104000],
  ["2026-01-21","Giữa tháng 01/2026 · bản tin 21/01/2026","https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_21_01_2026_f121c.pdf#page=24",220000,250000,300000,105000],
