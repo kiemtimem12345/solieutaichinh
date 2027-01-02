@@ -320,7 +320,7 @@ assert.deepEqual(avocado.map(s=>[s.observations.at(-1).low,s.observations.at(-1)
 assert.deepEqual(avocado.map(s=>[s.observations.find(o=>o.date==='2026-08-07').low,s.observations.find(o=>o.date==='2026-08-07').high]),[[18000,35000],[25000,40000],[20000,35000],[35000,55000],[35000,55000]]);
 
 const addedCommodity=market.officialAgriHistory.filter(s=>s.productKey==='honey'||(s.productKey==='mango'&&s.name.startsWith('Xoài Cát Chu · ĐBSCL'))||(['banana','coconut','chili'].includes(s.productKey)&&s.frequency==='bulletin'&&!s.sourceName.includes('giá tham khảo theo bản tin'))||(['coffee','pepper','durian'].includes(s.productKey)&&s.sourceName==='Sở Công Thương Đắk Lắk · bản tin giá tham khảo'));
-assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',100],['honey',100],['coffee',101],['pepper',101],['durian',58],['durian',12],['durian',54],['durian',16],['mango',21],['mango',5],['banana',2],['coconut',3],['chili',1]]);
+assert.deepEqual(addedCommodity.map(s=>[s.productKey,s.observations.length]),[['honey',100],['honey',100],['coffee',101],['pepper',101],['durian',58],['durian',12],['durian',54],['durian',16],['mango',21],['mango',5],['banana',2],['coconut',3],['chili',1],...Array.from({length:6},()=>['durian',15])]);
 assert.ok(market.officialAgriHistory.reduce((n,s)=>n+s.observations.length,0)>=2018);
 for(const s of addedCommodity){
  assert.equal(officialValid(s).length,s.observations.length);
@@ -335,7 +335,7 @@ assert.deepEqual([addedCommodity[6].observations.at(-1).low,addedCommodity[6].ob
 assert.equal(addedCommodity[8].observations.at(-1).value,23500);
 assert.deepEqual(addedCommodity[9].observations.map(o=>o.value),[24136,25800,12500,20048,23700]);
 assert.equal(addedCommodity[11].unit,'đồng/chục 12 trái');
-assert.deepEqual(addedCommodity.slice(-3).map(s=>[s.observations[0].low,s.observations[0].high]),[[16000,18000],[35000,70000],[20000,25000]]);
+assert.deepEqual(addedCommodity.slice(10,13).map(s=>[s.observations[0].low,s.observations[0].high]),[[16000,18000],[35000,70000],[20000,25000]]);
 const districtFruitPrices=[
  ["Dưa hấu · Đồng Tháp","watermelon",[14667,15000,14833,14333,12833,15333,13667,14167,13333,13000,12000,12667,12167,12333,12667,12000,11667,11667,12000,11333]],
  ["Dưa hấu · TP. Cần Thơ","watermelon",[8000,8000,8000,8000,7500,7000,7000,7000,7000,7000,7000,7000,7000,7000,7000,7000,8000,8000,7000,7000]],
@@ -359,6 +359,41 @@ for(const [name,key,prices] of districtFruitPrices){
   weeks.map((o,i)=>[o.date,prices[i],o.sourceUrl,o.periodLabel]));
  assert.ok(s.observations.every(o=>o.evidenceLocator.includes(name)&&o.sourceUrl.endsWith('#page=7')));
 }
+const regionalDurianRows=[
+ ["2026-02-04","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-02-2026-6137.html",[25000,28000],[60000,65000],[25000,30000],[55000,60000],[25000,30000],[52000,54000]],
+ ["2026-02-05","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-02-2026-6138.html",[25000,28000],[55000,60000],[25000,30000],[55000,60000],[25000,30000],[52000,54000]],
+ ["2026-02-06","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-06-02-2026-6140.html",[25000,28000],[55000,60000],[25000,30000],[55000,60000],[25000,30000],[52000,54000]],
+ ["2026-02-09","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-09-02-2026-6147.html",[25000,28000],[55000,60000],[25000,30000],[55000,60000],[25000,30000],[52000,54000]],
+ ["2026-02-10","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-10-02-2026-6149.html",[25000,28000],[55000,60000],[25000,30000],[55000,60000],[25000,30000],[52000,54000]],
+ ["2026-02-11","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-11-02-2026-6150.html",[25000,28000],[55000,60000],[25000,30000],[55000,60000],[25000,30000],[52000,54000]],
+ ["2026-02-12","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-12-02-2026-6151.html",[25000,28000],[55000,60000],[25000,30000],[55000,60000],[25000,30000],[52000,54000]],
+ ["2026-02-23","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-23-02-2026-6154.html",[25000,28000],[55000,60000],[25000,30000],[55000,60000],[25000,30000],[52000,54000]],
+ ["2026-02-24","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-24-02-2026-6157.html",[25000,28000],[55000,60000],[25000,30000],[55000,60000],[25000,30000],[52000,54000]],
+ ["2026-02-25","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-25-02-2026-6160.html",[25000,28000],[55000,60000],[25000,30000],[55000,60000],[25000,30000],[52000,54000]],
+ ["2026-02-26","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-26-02-2026-6161.html",[25000,28000],[55000,60000],[25000,30000],[55000,60000],[25000,30000],[52000,54000]],
+ ["2026-03-02","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-02-03-2026-6164.html",[25000,28000],[55000,60000],[25000,30000],[55000,60000],[25000,30000],[52000,54000]],
+ ["2026-03-03","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-03-3-2026-6165.html",[25000,28000],[55000,60000],[25000,30000],[55000,60000],[25000,30000],[52000,54000]],
+ ["2026-03-04","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-04-3-2026-6166.html",[25000,28000],[55000,60000],[25000,30000],[55000,60000],[25000,30000],[52000,54000]],
+ ["2026-03-05","https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/bang-gia-nong-san-ngay-05-3-2026-6168.html",[25000,28000],[55000,60000],[25000,30000],[55000,60000],[25000,30000],[52000,54000]]
+];
+[
+ "Sầu riêng Ri6 xô · Tây Nam Bộ · khoảng giá theo bản tin",
+ "Sầu riêng Ri6 đẹp lựa · Tây Nam Bộ · khoảng giá theo bản tin",
+ "Sầu riêng Ri6 xô · Đông Nam Bộ · khoảng giá theo bản tin",
+ "Sầu riêng Ri6 đẹp lựa · Đông Nam Bộ · khoảng giá theo bản tin",
+ "Sầu riêng Ri6 xô · Tây Nguyên · khoảng giá theo bản tin",
+ "Sầu riêng Ri6 đẹp lựa · Tây Nguyên · khoảng giá theo bản tin"
+].forEach((name,i)=>{
+ const matches=market.officialAgriHistory.filter(s=>s.name===name);
+ assert.equal(matches.length,1);
+ const [s]=matches;
+ assert.equal(s.productKey,'durian');
+ assert.equal(s.frequency,'bulletin');
+ assert.equal(s.unit,'đồng/kg');
+ assert.equal(s.valueType,'range');
+ assert.equal(s.observations.length,15);
+ assert.deepEqual(Array.from(officialValid(s),o=>[o.date,o.sourceUrl,o.low,o.high]),regionalDurianRows.map(([date,url,...prices])=>[date,url,...prices[i]]));
+});
 const localRi6=['Đồng Tháp','TP. Cần Thơ'].map(place=>{
  const s=market.officialAgriHistory.find(x=>x.name==='Sầu riêng Ri 6 loại đẹp · '+place+' · ước tính tuần theo bản tin');
  assert.equal(s.productKey,'durian');
