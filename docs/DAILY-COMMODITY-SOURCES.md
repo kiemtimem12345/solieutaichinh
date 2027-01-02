@@ -490,3 +490,19 @@ Bổ sung 36 giá lúa khô trung bình tại một số tỉnh ĐBSCL, đồng/
 |[24](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Lua%20gao/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2024_2026.pdf#page=4)|19/06|7400|6720|7133|
 
 Jasmine và IR50404 mỗi chuỗi có 28 mốc tuần, OM6976 có 20 mốc. Trong các số 01–24 còn thiếu 12, 14, 16 và 19. Giữ riêng OM9764. Tổng 2.649 quan sát trong officialAgriHistory. Bảng thiếu theo tháng và 8 chuỗi một mốc sau ghép không đổi. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 chờ xác minh.
+
+### 02/01/2027 · Cà phê nhân xô Đắk Lắk theo tuần
+
+Thêm 7 giá cà phê nhân xô Đắk Lắk từ trang 8 các báo cáo tuần, dòng tỉnh, cột Trung bình. Giữ riêng giá ngày của Sở Công Thương và Báo Quân đội nhân dân. Tuần 09 in sai năm bắt đầu, tuần 21 ghi ngày bắt đầu sau ngày kết thúc nên chỉ lưu ngày cuối kỳ. Tuần 24 dùng kỳ 15–19/06 ghi ở phần thị trường trong nước, khớp báo cáo phát hành 22/06.
+
+|Bản tin|Ngày cuối kỳ 2026|Đồng/kg|
+|---|---|---:|
+|[3](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2003_2026.pdf#page=8)|16/01|98113|
+|[9](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Ca%20phe/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2009_2026.pdf#page=8)|06/03|95753|
+|[11](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Ca%20phe/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2011_2026.pdf#page=8)|20/03|91693|
+|[19](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2019_2026.pdf#page=8)|15/05|87833|
+|[20](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2020_2026.pdf#page=8)|22/05|86153|
+|[21](https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2021_2026.pdf#page=8)|29/05|88073|
+|[24](https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Ca%20phe/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2024_2026.pdf#page=8)|19/06|89353|
+
+Chuỗi đạt 27 mốc tuần. Trong các báo cáo số 01–24 còn thiếu 15 và 23. Tổng 2.656 quan sát trong officialAgriHistory, còn 8 chuỗi một mốc sau ghép. Bảng thiếu tháng không đổi. Vĩnh Long còn 44 dòng trong 66 bảng và 9 dòng ngày 17/08 chờ xác minh.

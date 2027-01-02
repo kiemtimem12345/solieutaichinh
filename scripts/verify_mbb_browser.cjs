@@ -345,6 +345,11 @@ assert.match(await quoteBoard.innerText(),/133[.]500/);
 assert.match(await quoteBoard.locator('.quote-row[data-latest="true"]').first().innerText(),/136[.]000/);
 for(const [i,slug] of [[0,'ca-phe'],[1,'tieu'],[2,'cao-su'],[3,'hat-dieu'],[4,'sau-rieng']]){
  await product(i);await assertEmbed(slug);
+ if(slug==='ca-phe')await page.waitForFunction(()=>{
+  const c=document.querySelector('#domesticOfficialHistory canvas[aria-label="Cà phê nhân xô · Đắk Lắk · bình quân tuần"]');
+  const values=c&&window.Chart?.getChart(c)?.data.datasets[0].data.filter(Number.isFinite);
+  return values&&values.slice(0,22).join(',')==='97653,97493,98113,99013,101653,97520,96833,95153,95753,95013,91693,93373,89573,86913,87233,87453,86273,87833,86153,88073,86713,89353';
+ });
  assert.equal(await page.locator('#domesticProductButtons [data-domestic-product="'+i+'"]').getAttribute('aria-pressed'),'true');
 }
 await product(1);assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),3);

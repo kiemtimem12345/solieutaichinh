@@ -389,7 +389,7 @@ for(const s of newsAgri){
 }
 assert.deepEqual(newsAgri.map(s=>[s.observations[0].value,s.observations.at(-1).value]),[[98700,74600],[151500,133500]]);
 const coffeeWeekly=market.officialAgriHistory.find(s=>s.productKey==='coffee'&&s.frequency==='weekly');
-assert.equal(coffeeWeekly.observations.length,20);
+assert.equal(coffeeWeekly.observations.length,27);
 assert.equal(coffeeWeekly.observations[0].date,'2026-01-02');
 assert.ok(coffeeWeekly.observations.some(o=>o.date==='2026-09-18'&&o.value===94513));
 assert.ok(coffeeWeekly.observations.some(o=>o.date==='2026-10-23'&&o.value===92093));
@@ -552,6 +552,25 @@ for(const s of market.officialAgriHistory.filter(s=>s.name.includes('Báo Quân 
  assert.equal(s.observations.find(o=>o.date==='2026-12-28').value,s.name.startsWith('Cà phê')?75000:133000);
 }
 
+assert.equal(coffeeWeekly.unit,'đồng/kg');
+assert.equal(coffeeWeekly.frequency,'weekly');
+for(const [week,start,date,value,url] of [
+ [3,"2026-01-12","2026-01-16",98113,"https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2003_2026.pdf#page=8"],
+ [9,null,"2026-03-06",95753,"https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Ca%20phe/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2009_2026.pdf#page=8"],
+ [11,"2026-03-16","2026-03-20",91693,"https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Ca%20phe/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2011_2026.pdf#page=8"],
+ [19,"2026-05-11","2026-05-15",87833,"https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2019_2026.pdf#page=8"],
+ [20,"2026-05-18","2026-05-22",86153,"https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2020_2026.pdf#page=8"],
+ [21,null,"2026-05-29",88073,"https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2021_2026.pdf#page=8"],
+ [24,"2026-06-15","2026-06-19",89353,"https://thitruongnongsan.gov.vn/images/2013/DANGNHAP/VnSAT_Ca%20phe/2026/Tu%E1%BA%A7n/B%C3%A1o%20c%C3%A1o%20C%C3%A0%20ph%C3%AA%20s%E1%BB%91%2024_2026.pdf#page=8"]
+]){
+ const matches=officialValid(coffeeWeekly).filter(o=>o.date===date);
+ assert.equal(matches.length,1);
+ const [o]=matches;
+ assert.equal(o.periodStart,start??undefined);
+ assert.equal(o.value,value);
+ assert.equal(o.sourceUrl,url);
+ assert.ok(o.periodLabel.startsWith('Tuần '+week+' ·'));
+}
 const dryRiceWeeks=[
  [1,"01-02","2025-12-29","https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2001_2026.pdf#page=4",7700,6700,7133],
  [3,"01-16",null,"https://thitruongnongsan.gov.vn/images/2013/B%C3%A1o%20c%C3%A1o%20L%C3%BAa%20g%E1%BA%A1o%20s%E1%BB%91%2003_2026.pdf#page=4",7800,6800,7233],
