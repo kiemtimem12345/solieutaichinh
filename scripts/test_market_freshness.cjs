@@ -864,7 +864,41 @@ assert.equal(coffeeWeekly.observations[0].date,'2026-01-02');
 assert.ok(coffeeWeekly.observations.some(o=>o.date==='2026-09-18'&&o.value===94513));
 assert.ok(coffeeWeekly.observations.some(o=>o.date==='2026-10-23'&&o.value===92093));
 const retailFood=market.officialAgriHistory.filter(s=>s.name.includes('khoảng giá khảo sát bán lẻ')||s.name.includes('nguyên liệu thức ăn chăn nuôi · bình quân kỳ tháng')||s.name.includes('Thanh Hóa · giá khảo sát chợ/siêu thị'));
-assert.deepEqual(retailFood.map(s=>[s.productKey,s.observations.length]),[['vegetables',9],['vegetables',9],['vegetables',4],['soy',3],['watermelon',3],['fruit-retail',2],['corn',6],['corn',3],['soy',12]]);
+assert.deepEqual(retailFood.map(s=>[s.productKey,s.observations.length]),[['vegetables',11],['vegetables',10],['vegetables',5],['soy',3],['watermelon',3],['fruit-retail',2],['corn',6],['corn',3],['soy',12]]);
+for(const [name,date,low,high,url] of [
+ [
+  "Cà chua · Hà Nội · khoảng giá khảo sát bán lẻ",
+  "2026-08-11",
+  20000,
+  25000,
+  "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-16"
+ ],
+ [
+  "Dưa chuột · Hà Nội · khoảng giá khảo sát bán lẻ",
+  "2026-08-11",
+  15000,
+  25000,
+  "https://khuyennonghanoi.gov.vn/vi/bai-viet/danh-gia-thi-truong-so-16"
+ ],
+ [
+  "Cà chua · Hà Nội · khoảng giá khảo sát bán lẻ",
+  "2026-10-30",
+  25000,
+  30000,
+  "https://khuyennonghanoi.gov.vn/vi/bai-viet/tong-hop-thong-tin-thi-truong-so-24"
+ ],
+ [
+  "Khoai tây · Hà Nội · khoảng giá khảo sát bán lẻ",
+  "2026-10-30",
+  15000,
+  22000,
+  "https://khuyennonghanoi.gov.vn/vi/bai-viet/tong-hop-thong-tin-thi-truong-so-24"
+ ]
+]){
+ const s=retailFood.find(s=>s.name===name);
+ assert.deepEqual([s.unit,s.frequency,s.valueType],['đồng/kg','bulletin','range']);
+ assert.deepEqual(Array.from(officialValid(s)).filter(o=>o.date===date).map(o=>[o.low,o.high,o.sourceUrl]),[[low,high,url]]);
+}
 for(const s of retailFood)assert.equal(officialValid(s).length,s.observations.length);
 assert.deepEqual([retailFood[0].observations.at(-1).low,retailFood[0].observations.at(-1).high],[20000,22000]);
 assert.deepEqual([retailFood[3].observations[0].low,retailFood[3].observations[0].high],[25000,40000]);
