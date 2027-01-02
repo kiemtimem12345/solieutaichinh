@@ -440,7 +440,13 @@ for(const [i,slug] of [[0,'ca-phe'],[1,'tieu'],[2,'cao-su'],[3,'hat-dieu'],[4,'s
 }
 await product(1);assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),3);
 assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Báo Quân đội nhân dân'));
-await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại B'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),39);
+await product(4);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại B'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),41);
+await page.waitForFunction(()=>['dạt','kém'].every((kind,i)=>{
+ const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label').startsWith('Sầu riêng Ri6 hàng '+kind+' · ĐBSCL ·'));
+ const ds=c&&window.Chart?.getChart(c)?.data.datasets;
+ const expected=i?[17000]:[34000,35000];
+ return ds?.length===expected.length&&ds.every((s,j)=>s.data.filter(Number.isFinite).join(',')===Array(27).fill(expected[j]).join(','));
+}));
 await page.waitForFunction(rows=>rows.every(([name,...values])=>{
  const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label')===name);
  const ds=c&&window.Chart?.getChart(c)?.data.datasets;
