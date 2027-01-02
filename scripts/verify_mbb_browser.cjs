@@ -469,10 +469,17 @@ await page.waitForFunction(rows=>rows.every(([name,lo,hi])=>{
  await page.waitForFunction(()=>{const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label').includes('Ri6 loại đẹp · ĐBSCL · bình quân thu mua tháng'));const ch=c&&window.Chart?.getChart(c);return ch?.data.datasets[0].data.filter(v=>v!==null).join(',')==='88000,43300'&&ch.data.datasets[0].spanGaps===true;});assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sầu riêng Ri6 loại xô'));
 await product(7);assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Ớt vụ xuân'));assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),3);
 await checkHacThanh([["Ớt · phường Hạc Thành, Thanh Hóa · bán lẻ theo kg","82300,58500,40450,45450,42500,42500,45000,42500,48450,48450,50950,50950"]]);
-for(const [i,label,count] of [[2,'Mủ nước cao su',3],[3,'Hạt điều tươi',2],[5,'Hạt ca cao xô',1],[6,'Mắc ca tươi',1]]){
+for(const [i,label,count] of [[2,'Mủ nước cao su',3],[3,'Hạt điều tươi',6],[5,'Hạt ca cao xô',1],[6,'Mắc ca tươi',1]]){
  await product(i);
  await page.waitForFunction(label=>document.querySelector('#domesticOfficialHistory')?.textContent.includes(label),label);
  assert.equal(await page.locator('#domesticOfficialHistory canvas').count(),count);
+ if(i===3)await page.waitForFunction(rows=>rows.every(([name,n,first,last,high])=>{
+  const c=[...document.querySelectorAll('#domesticOfficialHistory canvas')].find(c=>c.getAttribute('aria-label')===name);
+  const ds=c&&window.Chart?.getChart(c)?.data.datasets;
+  const prices=ds?.[0].data.filter(Number.isFinite);
+  return prices?.length===n&&prices[0]===first&&prices.at(-1)===last&&
+    (high?ds[1]?.data.filter(Number.isFinite).filter(v=>v===high).length===n:ds.length===1);
+ }),[["Hạt điều tươi · Đắk Lắk · mức giá công bố",138,27000,28000,null],["Hạt điều tươi · Đắk Lắk · khoảng giá công bố",80,25000,25000,30000],["Hạt điều tươi · Gia Lai · mức giá công bố",139,28400,29000,null],["Hạt điều tươi · Gia Lai · khoảng giá công bố",80,25000,25000,30000]]);
  if(i===2)await page.waitForFunction(()=>{const ch=window.Chart?.getChart(document.querySelector('#domesticOfficialHistory canvas'));return ch?.data.datasets[0].data.filter(v=>v!==null).length===219&&ch.data.datasets[0].data.filter(v=>v!==null).at(-1)===540&&ch.data.datasets[0].data.includes(null);});
  assert.ok((await page.locator('#domesticOfficialHistory').innerText()).includes('Sở Công Thương Đắk Lắk'));
 }
